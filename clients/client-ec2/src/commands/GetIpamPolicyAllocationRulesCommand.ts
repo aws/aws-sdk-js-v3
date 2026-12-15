@@ -2,7 +2,7 @@
 import type { MetadataBearer as __MetadataBearer } from "@smithy/types";
 
 import { _ep0, _mw0, command } from "../commandBuilder";
-import type { GetIpamPolicyAllocationRulesRequest, GetIpamPolicyAllocationRulesResult } from "../models/models_6";
+import type { GetIpamPolicyAllocationRulesRequest, GetIpamPolicyAllocationRulesResult } from "../models/models_7";
 import { GetIpamPolicyAllocationRules$ } from "../schemas/schemas_0";
 
 /**
@@ -46,7 +46,7 @@ export interface GetIpamPolicyAllocationRulesCommandOutput extends GetIpamPolicy
  *     },
  *   ],
  *   Locale: "STRING_VALUE",
- *   ResourceType: "alb" || "eip" || "rds" || "rnat",
+ *   ResourceType: "alb" || "eip" || "rds" || "rnat" || "lambda-network-connector" || "igw-firewall",
  *   MaxResults: Number("int"),
  *   NextToken: "STRING_VALUE",
  * };
@@ -57,7 +57,7 @@ export interface GetIpamPolicyAllocationRulesCommandOutput extends GetIpamPolicy
  * //     { // IpamPolicyDocument
  * //       IpamPolicyId: "STRING_VALUE",
  * //       Locale: "STRING_VALUE",
- * //       ResourceType: "alb" || "eip" || "rds" || "rnat",
+ * //       ResourceType: "alb" || "eip" || "rds" || "rnat" || "lambda-network-connector" || "igw-firewall",
  * //       AllocationRules: [ // IpamPolicyAllocationRuleList
  * //         { // IpamPolicyAllocationRule
  * //           SourceIpamPoolId: "STRING_VALUE",

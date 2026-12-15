@@ -376,4 +376,49 @@ describe("getProcessArnablesMiddleware", () => {
       }
     });
   });
+
+  describe("ARN region that is not a valid host label", () => {
+    const invalidRegion = "us-west-2/";
+    const cases = [
+      {
+        parameter: "Name",
+        arn: `arn:aws:s3-outposts:${invalidRegion}:123456789012:outpost/op-01/accesspoint/my-ap`,
+      },
+      {
+        parameter: "Bucket",
+        arn: `arn:aws:s3-outposts:${invalidRegion}:123456789012:outpost/op-01/bucket/mybucket`,
+      },
+    ];
+    for (const { parameter, arn } of cases) {
+      for (const useArnRegion of [true, false]) {
+        it(`rejects ${parameter} ARN with useArnRegion ${useArnRegion}`, async () => {
+          const stack = constructStack();
+          const serializer = vi.fn();
+          const terminal = vi.fn();
+          stack.add(
+            (next) => (args) => {
+              serializer();
+              args.request = new HttpRequest({ hostname: "s3-control.us-west-2.amazonaws.com" });
+              return next(args);
+            },
+            { step: "serialize", name: "serializerMiddleware" }
+          );
+          stack.add(
+            () => async () => {
+              terminal();
+              return { response: "" as any, output: {} as any };
+            },
+            { step: "finalizeRequest" }
+          );
+          getProcessArnablesPlugin(setupPluginOptions({ region: "us-west-2", useArnRegion })).applyToStack(stack);
+          const handler = stack.resolve((() => {}) as any, {});
+          await expect(handler({ input: { [parameter]: arn } })).rejects.toThrow(
+            `Invalid region in ARN: \`${invalidRegion}\` (invalid DNS name)`
+          );
+          expect(serializer).not.toHaveBeenCalled();
+          expect(terminal).not.toHaveBeenCalled();
+        });
+      }
+    }
+  });
 });

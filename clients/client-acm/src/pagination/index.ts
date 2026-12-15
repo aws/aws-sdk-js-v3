@@ -6,4 +6,8 @@ export * from "./ListAcmeEndpointsPaginator";
 export * from "./ListAcmeExternalAccountBindingsPaginator";
 export * from "./ListCertificateDomainValidationsPaginator";
 export * from "./ListCertificatesPaginator";
+export * from "./ListInventoryFindingsPaginator";
+export * from "./ListInventoryRelatedResourcesPaginator";
+export * from "./ListInventoryUsagesPaginator";
 export * from "./SearchCertificatesPaginator";
+export * from "./SearchInventoryPaginator";

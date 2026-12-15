@@ -4,6 +4,7 @@ import type {
   AzureEventHubTier,
   AzureTelemetryType,
   CentralizationFailureReason,
+  CentralizeWithDataProtection,
   ConnectorProvider,
   ContextGraphStatus,
   DeletionProtection,
@@ -35,6 +36,7 @@ import type {
   TelemetryType,
   ThirdPartyTelemetryEnrichmentStatus,
   ThirdPartyTelemetrySource,
+  VPCFlowLogTagFieldResourceType,
   WAFLogType,
 } from "./enums";
 
@@ -1186,6 +1188,12 @@ export interface SourceLogsConfiguration {
    * @public
    */
   EncryptedLogGroupStrategy: EncryptedLogGroupStrategy | undefined;
+
+  /**
+   * <p>Specifies whether this centralization rule centralizes log events with data protection applied. If you don't specify this setting, or you set it to <code>DISABLED</code>, the rule centralizes the original log events, including any sensitive data that a data protection policy on the source log group masks.</p> <p>When you set this to <code>ENABLED</code>, the rule centralizes the same masked data that anyone in the source account without the <code>logs:Unmask</code> permission sees. The rule doesn't copy the original values to the destination, so you can't unmask them in the destination account. The rule centralizes log events from source log groups that don't have a data protection policy without changes.</p> <p>The setting applies only to log events that the rule centralizes after you enable it. It doesn't change log events that the rule already centralized.</p>
+   * @public
+   */
+  CentralizeWithDataProtection?: CentralizeWithDataProtection | undefined;
 }
 
 /**
@@ -1374,7 +1382,7 @@ export interface CloudtrailParameters {
  */
 export interface LabelNameCondition {
   /**
-   * <p> The label name to match, supporting alphanumeric characters, underscores, hyphens, and colons. </p>
+   * <p> The label name to match, supporting alphanumeric characters, underscores, hyphens, colons, and periods. </p>
    * @public
    */
   LabelName?: string | undefined;
@@ -1920,7 +1928,7 @@ export interface ELBLoadBalancerLoggingParameters {
 }
 
 /**
- * <p>The configuration parameters for log delivery, including <code>logType</code> settings. Applies to resource types that support configurable log delivery, such as Amazon Bedrock Knowledge Bases, Amazon Bedrock AgentCore payment managers, and Elastic Load Balancing Application Load Balancers.</p>
+ * <p>The configuration parameters for log delivery, including <code>logType</code> settings. Applies to resource types that support configurable log delivery, such as Amazon Bedrock Knowledge Bases, Amazon Bedrock AgentCore payment managers, Amazon Web Services Network Firewall firewalls, and Elastic Load Balancing Application Load Balancers.</p>
  * @public
  */
 export interface LogDeliveryParameters {
@@ -1941,6 +1949,24 @@ export interface MskMonitoringParameters {
    * @public
    */
   EnhancedMonitoring?: MskEnhancedMonitoringLevel | undefined;
+}
+
+/**
+ * <p> Specifies the tag keys to include in the flow log records for one resource type. The <code>ResourceType</code> field identifies the resource type, and the <code>TagKeys</code> field lists the tag keys whose values are included. </p>
+ * @public
+ */
+export interface VPCFlowLogTagFieldSpecification {
+  /**
+   * <p> Specify the resource type whose tags are included in the flow log records. Each resource type can appear only once. Valid values are the following: </p> <ul> <li> <p> <code>network-interface</code> - Used for <code>$\{interface-tag\}</code> and <code>$\{interface-tag-2\}</code>. </p> </li> <li> <p> <code>instance</code> - Used for <code>$\{instance-tag\}</code> and <code>$\{instance-tag-2\}</code>. </p> </li> <li> <p> <code>auto-scaling-group</code> - Used for <code>$\{asg-tag\}</code> and <code>$\{asg-tag-2\}</code>. </p> </li> </ul>
+   * @public
+   */
+  ResourceType: VPCFlowLogTagFieldResourceType | undefined;
+
+  /**
+   * <p> Specify one or two tag keys whose values are included in the flow log records. The first key populates the first tag field of the resource type, for example <code>$\{instance-tag\}</code>. The second key populates the second tag field, for example <code>$\{instance-tag-2\}</code>. </p> <p> The number of keys must equal the number of tag fields for the resource type in <code>LogFormat</code>. You can use the second tag field only together with the first. Each key must be unique within the entry. </p>
+   * @public
+   */
+  TagKeys: string[] | undefined;
 }
 
 /**
@@ -1965,6 +1991,12 @@ export interface VPCFlowLogParameters {
    * @public
    */
   MaxAggregationInterval?: number | undefined;
+
+  /**
+   * <p> The tag keys whose values are used to populate the Amazon EC2 tag fields in the flow log records. This parameter is required when <code>LogFormat</code> includes any of the following fields: <code>$\{interface-tag\}</code>, <code>$\{interface-tag-2\}</code>, <code>$\{instance-tag\}</code>, <code>$\{instance-tag-2\}</code>, <code>$\{asg-tag\}</code>, or <code>$\{asg-tag-2\}</code>. </p> <p> Specify one entry for each resource type whose tag fields are used in <code>LogFormat</code>. Don't specify entries for resource types whose tag fields aren't used. </p>
+   * @public
+   */
+  TagFieldSpecifications?: VPCFlowLogTagFieldSpecification[] | undefined;
 }
 
 /**
@@ -2123,7 +2155,7 @@ export interface TelemetryDestinationConfiguration {
   WAFLoggingParameters?: WAFLoggingParameters | undefined;
 
   /**
-   * <p>The configuration parameters for log delivery when the resource type supports configurable log types, such as Amazon Bedrock Knowledge Bases, Amazon Bedrock AgentCore payment managers, or Elastic Load Balancing Application Load Balancers.</p>
+   * <p>The configuration parameters for log delivery when the resource type supports configurable log types, such as Amazon Bedrock Knowledge Bases, Amazon Bedrock AgentCore payment managers, Amazon Web Services Network Firewall firewalls, or Elastic Load Balancing Application Load Balancers.</p>
    * @public
    */
   LogDeliveryParameters?: LogDeliveryParameters | undefined;
@@ -2147,7 +2179,7 @@ export interface TelemetryDestinationConfiguration {
  */
 export interface TelemetryRule {
   /**
-   * <p> The type of Amazon Web Services resource to configure telemetry for (for example, <code>AWS::EC2::VPC</code>, <code>AWS::EKS::Cluster</code>, <code>AWS::ElasticLoadBalancingV2::LoadBalancer</code>, <code>AWS::Bedrock::KnowledgeBase</code>, <code>AWS::BedrockAgentCore::PaymentManager</code>, or <code>AWS::XRay::TransactionSearchConfig</code>). </p>
+   * <p> The type of Amazon Web Services resource to configure telemetry for (for example, <code>AWS::EC2::VPC</code>, <code>AWS::EKS::Cluster</code>, <code>AWS::ElasticLoadBalancingV2::LoadBalancer</code>, <code>AWS::Bedrock::KnowledgeBase</code>, <code>AWS::BedrockAgentCore::PaymentManager</code>, <code>AWS::XRay::TransactionSearchConfig</code>, <code>AWS::CloudWatchOmni</code>, or <code>AWS::NetworkFirewall::Firewall</code>). </p>
    * @public
    */
   ResourceType?: ResourceType | undefined;

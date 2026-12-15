@@ -174,6 +174,11 @@ import {
   AssociateSoftwareTokenCommand,
 } from "./commands/AssociateSoftwareTokenCommand";
 import {
+  type CancelPointInTimeRecoveryCommandInput,
+  type CancelPointInTimeRecoveryCommandOutput,
+  CancelPointInTimeRecoveryCommand,
+} from "./commands/CancelPointInTimeRecoveryCommand";
+import {
   type ChangePasswordCommandInput,
   type ChangePasswordCommandOutput,
   ChangePasswordCommand,
@@ -198,6 +203,11 @@ import {
   type ConfirmSignUpCommandOutput,
   ConfirmSignUpCommand,
 } from "./commands/ConfirmSignUpCommand";
+import {
+  type CreateCIMDPolicyCommandInput,
+  type CreateCIMDPolicyCommandOutput,
+  CreateCIMDPolicyCommand,
+} from "./commands/CreateCIMDPolicyCommand";
 import {
   type CreateGroupCommandInput,
   type CreateGroupCommandOutput,
@@ -248,6 +258,11 @@ import {
   type CreateUserPoolReplicaCommandOutput,
   CreateUserPoolReplicaCommand,
 } from "./commands/CreateUserPoolReplicaCommand";
+import {
+  type DeleteCIMDPolicyCommandInput,
+  type DeleteCIMDPolicyCommandOutput,
+  DeleteCIMDPolicyCommand,
+} from "./commands/DeleteCIMDPolicyCommand";
 import {
   type DeleteGroupCommandInput,
   type DeleteGroupCommandOutput,
@@ -314,6 +329,11 @@ import {
   DeleteWebAuthnCredentialCommand,
 } from "./commands/DeleteWebAuthnCredentialCommand";
 import {
+  type DescribeCIMDPolicyCommandInput,
+  type DescribeCIMDPolicyCommandOutput,
+  DescribeCIMDPolicyCommand,
+} from "./commands/DescribeCIMDPolicyCommand";
+import {
   type DescribeIdentityProviderCommandInput,
   type DescribeIdentityProviderCommandOutput,
   DescribeIdentityProviderCommand,
@@ -328,6 +348,11 @@ import {
   type DescribeManagedLoginBrandingCommandOutput,
   DescribeManagedLoginBrandingCommand,
 } from "./commands/DescribeManagedLoginBrandingCommand";
+import {
+  type DescribePointInTimeRecoveryCommandInput,
+  type DescribePointInTimeRecoveryCommandOutput,
+  DescribePointInTimeRecoveryCommand,
+} from "./commands/DescribePointInTimeRecoveryCommand";
 import {
   type DescribeResourceServerCommandInput,
   type DescribeResourceServerCommandOutput,
@@ -462,6 +487,21 @@ import {
   InitiateAuthCommand,
 } from "./commands/InitiateAuthCommand";
 import {
+  type InitiatePointInTimeRecoveryCommandInput,
+  type InitiatePointInTimeRecoveryCommandOutput,
+  InitiatePointInTimeRecoveryCommand,
+} from "./commands/InitiatePointInTimeRecoveryCommand";
+import {
+  type ListCIMDPoliciesCommandInput,
+  type ListCIMDPoliciesCommandOutput,
+  ListCIMDPoliciesCommand,
+} from "./commands/ListCIMDPoliciesCommand";
+import {
+  type ListClientMetadataURLsCommandInput,
+  type ListClientMetadataURLsCommandOutput,
+  ListClientMetadataURLsCommand,
+} from "./commands/ListClientMetadataURLsCommand";
+import {
   type ListDevicesCommandInput,
   type ListDevicesCommandOutput,
   ListDevicesCommand,
@@ -476,6 +516,11 @@ import {
   type ListIdentityProvidersCommandOutput,
   ListIdentityProvidersCommand,
 } from "./commands/ListIdentityProvidersCommand";
+import {
+  type ListPointInTimeRecoveriesCommandInput,
+  type ListPointInTimeRecoveriesCommandOutput,
+  ListPointInTimeRecoveriesCommand,
+} from "./commands/ListPointInTimeRecoveriesCommand";
 import {
   type ListResourceServersCommandInput,
   type ListResourceServersCommandOutput,
@@ -590,6 +635,11 @@ import {
 } from "./commands/SetUserSettingsCommand";
 import { type SignUpCommandInput, type SignUpCommandOutput, SignUpCommand } from "./commands/SignUpCommand";
 import {
+  type StartPointInTimeRecoveryCommandInput,
+  type StartPointInTimeRecoveryCommandOutput,
+  StartPointInTimeRecoveryCommand,
+} from "./commands/StartPointInTimeRecoveryCommand";
+import {
   type StartUserImportJobCommandInput,
   type StartUserImportJobCommandOutput,
   StartUserImportJobCommand,
@@ -619,6 +669,16 @@ import {
   type UpdateAuthEventFeedbackCommandOutput,
   UpdateAuthEventFeedbackCommand,
 } from "./commands/UpdateAuthEventFeedbackCommand";
+import {
+  type UpdateCIMDPolicyCommandInput,
+  type UpdateCIMDPolicyCommandOutput,
+  UpdateCIMDPolicyCommand,
+} from "./commands/UpdateCIMDPolicyCommand";
+import {
+  type UpdateClientMetadataURLStateCommandInput,
+  type UpdateClientMetadataURLStateCommandOutput,
+  UpdateClientMetadataURLStateCommand,
+} from "./commands/UpdateClientMetadataURLStateCommand";
 import {
   type UpdateDeviceStatusCommandInput,
   type UpdateDeviceStatusCommandOutput,
@@ -691,6 +751,8 @@ import {
 } from "./commands/VerifyUserAttributeCommand";
 import { paginateAdminListGroupsForUser } from "./pagination/AdminListGroupsForUserPaginator";
 import { paginateAdminListUserAuthEvents } from "./pagination/AdminListUserAuthEventsPaginator";
+import { paginateListCIMDPolicies } from "./pagination/ListCIMDPoliciesPaginator";
+import { paginateListClientMetadataURLs } from "./pagination/ListClientMetadataURLsPaginator";
 import { paginateListGroups } from "./pagination/ListGroupsPaginator";
 import { paginateListIdentityProviders } from "./pagination/ListIdentityProvidersPaginator";
 import { paginateListResourceServers } from "./pagination/ListResourceServersPaginator";
@@ -733,11 +795,13 @@ const commands = {
   AdminUpdateUserAttributesCommand,
   AdminUserGlobalSignOutCommand,
   AssociateSoftwareTokenCommand,
+  CancelPointInTimeRecoveryCommand,
   ChangePasswordCommand,
   CompleteWebAuthnRegistrationCommand,
   ConfirmDeviceCommand,
   ConfirmForgotPasswordCommand,
   ConfirmSignUpCommand,
+  CreateCIMDPolicyCommand,
   CreateGroupCommand,
   CreateIdentityProviderCommand,
   CreateManagedLoginBrandingCommand,
@@ -748,6 +812,7 @@ const commands = {
   CreateUserPoolClientCommand,
   CreateUserPoolDomainCommand,
   CreateUserPoolReplicaCommand,
+  DeleteCIMDPolicyCommand,
   DeleteGroupCommand,
   DeleteIdentityProviderCommand,
   DeleteManagedLoginBrandingCommand,
@@ -761,9 +826,11 @@ const commands = {
   DeleteUserPoolDomainCommand,
   DeleteUserPoolReplicaCommand,
   DeleteWebAuthnCredentialCommand,
+  DescribeCIMDPolicyCommand,
   DescribeIdentityProviderCommand,
   DescribeManagedLoginBrandingCommand,
   DescribeManagedLoginBrandingByClientCommand,
+  DescribePointInTimeRecoveryCommand,
   DescribeResourceServerCommand,
   DescribeRiskConfigurationCommand,
   DescribeTermsCommand,
@@ -793,9 +860,13 @@ const commands = {
   GetUserPoolSessionConfigurationCommand,
   GlobalSignOutCommand,
   InitiateAuthCommand,
+  InitiatePointInTimeRecoveryCommand,
+  ListCIMDPoliciesCommand,
+  ListClientMetadataURLsCommand,
   ListDevicesCommand,
   ListGroupsCommand,
   ListIdentityProvidersCommand,
+  ListPointInTimeRecoveriesCommand,
   ListResourceServersCommand,
   ListTagsForResourceCommand,
   ListTermsCommand,
@@ -821,12 +892,15 @@ const commands = {
   SetUserPoolSessionConfigurationCommand,
   SetUserSettingsCommand,
   SignUpCommand,
+  StartPointInTimeRecoveryCommand,
   StartUserImportJobCommand,
   StartWebAuthnRegistrationCommand,
   StopUserImportJobCommand,
   TagResourceCommand,
   UntagResourceCommand,
   UpdateAuthEventFeedbackCommand,
+  UpdateCIMDPolicyCommand,
+  UpdateClientMetadataURLStateCommand,
   UpdateDeviceStatusCommand,
   UpdateGroupCommand,
   UpdateIdentityProviderCommand,
@@ -845,6 +919,8 @@ const commands = {
 const paginators = {
   paginateAdminListGroupsForUser,
   paginateAdminListUserAuthEvents,
+  paginateListCIMDPolicies,
+  paginateListClientMetadataURLs,
   paginateListGroups,
   paginateListIdentityProviders,
   paginateListResourceServers,
@@ -1425,6 +1501,23 @@ export interface CognitoIdentityProvider {
   ): void;
 
   /**
+   * @see {@link CancelPointInTimeRecoveryCommand}
+   */
+  cancelPointInTimeRecovery(
+    args: CancelPointInTimeRecoveryCommandInput,
+    options?: CognitoIdentityProviderRequestOptions
+  ): Promise<CancelPointInTimeRecoveryCommandOutput>;
+  cancelPointInTimeRecovery(
+    args: CancelPointInTimeRecoveryCommandInput,
+    cb: (err: any, data?: CancelPointInTimeRecoveryCommandOutput) => void
+  ): void;
+  cancelPointInTimeRecovery(
+    args: CancelPointInTimeRecoveryCommandInput,
+    options: CognitoIdentityProviderRequestOptions,
+    cb: (err: any, data?: CancelPointInTimeRecoveryCommandOutput) => void
+  ): void;
+
+  /**
    * @see {@link ChangePasswordCommand}
    */
   changePassword(
@@ -1507,6 +1600,23 @@ export interface CognitoIdentityProvider {
     args: ConfirmSignUpCommandInput,
     options: CognitoIdentityProviderRequestOptions,
     cb: (err: any, data?: ConfirmSignUpCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link CreateCIMDPolicyCommand}
+   */
+  createCIMDPolicy(
+    args: CreateCIMDPolicyCommandInput,
+    options?: CognitoIdentityProviderRequestOptions
+  ): Promise<CreateCIMDPolicyCommandOutput>;
+  createCIMDPolicy(
+    args: CreateCIMDPolicyCommandInput,
+    cb: (err: any, data?: CreateCIMDPolicyCommandOutput) => void
+  ): void;
+  createCIMDPolicy(
+    args: CreateCIMDPolicyCommandInput,
+    options: CognitoIdentityProviderRequestOptions,
+    cb: (err: any, data?: CreateCIMDPolicyCommandOutput) => void
   ): void;
 
   /**
@@ -1677,6 +1787,23 @@ export interface CognitoIdentityProvider {
     args: CreateUserPoolReplicaCommandInput,
     options: CognitoIdentityProviderRequestOptions,
     cb: (err: any, data?: CreateUserPoolReplicaCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link DeleteCIMDPolicyCommand}
+   */
+  deleteCIMDPolicy(
+    args: DeleteCIMDPolicyCommandInput,
+    options?: CognitoIdentityProviderRequestOptions
+  ): Promise<DeleteCIMDPolicyCommandOutput>;
+  deleteCIMDPolicy(
+    args: DeleteCIMDPolicyCommandInput,
+    cb: (err: any, data?: DeleteCIMDPolicyCommandOutput) => void
+  ): void;
+  deleteCIMDPolicy(
+    args: DeleteCIMDPolicyCommandInput,
+    options: CognitoIdentityProviderRequestOptions,
+    cb: (err: any, data?: DeleteCIMDPolicyCommandOutput) => void
   ): void;
 
   /**
@@ -1901,6 +2028,23 @@ export interface CognitoIdentityProvider {
   ): void;
 
   /**
+   * @see {@link DescribeCIMDPolicyCommand}
+   */
+  describeCIMDPolicy(
+    args: DescribeCIMDPolicyCommandInput,
+    options?: CognitoIdentityProviderRequestOptions
+  ): Promise<DescribeCIMDPolicyCommandOutput>;
+  describeCIMDPolicy(
+    args: DescribeCIMDPolicyCommandInput,
+    cb: (err: any, data?: DescribeCIMDPolicyCommandOutput) => void
+  ): void;
+  describeCIMDPolicy(
+    args: DescribeCIMDPolicyCommandInput,
+    options: CognitoIdentityProviderRequestOptions,
+    cb: (err: any, data?: DescribeCIMDPolicyCommandOutput) => void
+  ): void;
+
+  /**
    * @see {@link DescribeIdentityProviderCommand}
    */
   describeIdentityProvider(
@@ -1949,6 +2093,23 @@ export interface CognitoIdentityProvider {
     args: DescribeManagedLoginBrandingByClientCommandInput,
     options: CognitoIdentityProviderRequestOptions,
     cb: (err: any, data?: DescribeManagedLoginBrandingByClientCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link DescribePointInTimeRecoveryCommand}
+   */
+  describePointInTimeRecovery(
+    args: DescribePointInTimeRecoveryCommandInput,
+    options?: CognitoIdentityProviderRequestOptions
+  ): Promise<DescribePointInTimeRecoveryCommandOutput>;
+  describePointInTimeRecovery(
+    args: DescribePointInTimeRecoveryCommandInput,
+    cb: (err: any, data?: DescribePointInTimeRecoveryCommandOutput) => void
+  ): void;
+  describePointInTimeRecovery(
+    args: DescribePointInTimeRecoveryCommandInput,
+    options: CognitoIdentityProviderRequestOptions,
+    cb: (err: any, data?: DescribePointInTimeRecoveryCommandOutput) => void
   ): void;
 
   /**
@@ -2445,6 +2606,57 @@ export interface CognitoIdentityProvider {
   ): void;
 
   /**
+   * @see {@link InitiatePointInTimeRecoveryCommand}
+   */
+  initiatePointInTimeRecovery(
+    args: InitiatePointInTimeRecoveryCommandInput,
+    options?: CognitoIdentityProviderRequestOptions
+  ): Promise<InitiatePointInTimeRecoveryCommandOutput>;
+  initiatePointInTimeRecovery(
+    args: InitiatePointInTimeRecoveryCommandInput,
+    cb: (err: any, data?: InitiatePointInTimeRecoveryCommandOutput) => void
+  ): void;
+  initiatePointInTimeRecovery(
+    args: InitiatePointInTimeRecoveryCommandInput,
+    options: CognitoIdentityProviderRequestOptions,
+    cb: (err: any, data?: InitiatePointInTimeRecoveryCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link ListCIMDPoliciesCommand}
+   */
+  listCIMDPolicies(
+    args: ListCIMDPoliciesCommandInput,
+    options?: CognitoIdentityProviderRequestOptions
+  ): Promise<ListCIMDPoliciesCommandOutput>;
+  listCIMDPolicies(
+    args: ListCIMDPoliciesCommandInput,
+    cb: (err: any, data?: ListCIMDPoliciesCommandOutput) => void
+  ): void;
+  listCIMDPolicies(
+    args: ListCIMDPoliciesCommandInput,
+    options: CognitoIdentityProviderRequestOptions,
+    cb: (err: any, data?: ListCIMDPoliciesCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link ListClientMetadataURLsCommand}
+   */
+  listClientMetadataURLs(
+    args: ListClientMetadataURLsCommandInput,
+    options?: CognitoIdentityProviderRequestOptions
+  ): Promise<ListClientMetadataURLsCommandOutput>;
+  listClientMetadataURLs(
+    args: ListClientMetadataURLsCommandInput,
+    cb: (err: any, data?: ListClientMetadataURLsCommandOutput) => void
+  ): void;
+  listClientMetadataURLs(
+    args: ListClientMetadataURLsCommandInput,
+    options: CognitoIdentityProviderRequestOptions,
+    cb: (err: any, data?: ListClientMetadataURLsCommandOutput) => void
+  ): void;
+
+  /**
    * @see {@link ListDevicesCommand}
    */
   listDevices(
@@ -2493,6 +2705,23 @@ export interface CognitoIdentityProvider {
     args: ListIdentityProvidersCommandInput,
     options: CognitoIdentityProviderRequestOptions,
     cb: (err: any, data?: ListIdentityProvidersCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link ListPointInTimeRecoveriesCommand}
+   */
+  listPointInTimeRecoveries(
+    args: ListPointInTimeRecoveriesCommandInput,
+    options?: CognitoIdentityProviderRequestOptions
+  ): Promise<ListPointInTimeRecoveriesCommandOutput>;
+  listPointInTimeRecoveries(
+    args: ListPointInTimeRecoveriesCommandInput,
+    cb: (err: any, data?: ListPointInTimeRecoveriesCommandOutput) => void
+  ): void;
+  listPointInTimeRecoveries(
+    args: ListPointInTimeRecoveriesCommandInput,
+    options: CognitoIdentityProviderRequestOptions,
+    cb: (err: any, data?: ListPointInTimeRecoveriesCommandOutput) => void
   ): void;
 
   /**
@@ -2921,6 +3150,23 @@ export interface CognitoIdentityProvider {
   ): void;
 
   /**
+   * @see {@link StartPointInTimeRecoveryCommand}
+   */
+  startPointInTimeRecovery(
+    args: StartPointInTimeRecoveryCommandInput,
+    options?: CognitoIdentityProviderRequestOptions
+  ): Promise<StartPointInTimeRecoveryCommandOutput>;
+  startPointInTimeRecovery(
+    args: StartPointInTimeRecoveryCommandInput,
+    cb: (err: any, data?: StartPointInTimeRecoveryCommandOutput) => void
+  ): void;
+  startPointInTimeRecovery(
+    args: StartPointInTimeRecoveryCommandInput,
+    options: CognitoIdentityProviderRequestOptions,
+    cb: (err: any, data?: StartPointInTimeRecoveryCommandOutput) => void
+  ): void;
+
+  /**
    * @see {@link StartUserImportJobCommand}
    */
   startUserImportJob(
@@ -3020,6 +3266,40 @@ export interface CognitoIdentityProvider {
     args: UpdateAuthEventFeedbackCommandInput,
     options: CognitoIdentityProviderRequestOptions,
     cb: (err: any, data?: UpdateAuthEventFeedbackCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link UpdateCIMDPolicyCommand}
+   */
+  updateCIMDPolicy(
+    args: UpdateCIMDPolicyCommandInput,
+    options?: CognitoIdentityProviderRequestOptions
+  ): Promise<UpdateCIMDPolicyCommandOutput>;
+  updateCIMDPolicy(
+    args: UpdateCIMDPolicyCommandInput,
+    cb: (err: any, data?: UpdateCIMDPolicyCommandOutput) => void
+  ): void;
+  updateCIMDPolicy(
+    args: UpdateCIMDPolicyCommandInput,
+    options: CognitoIdentityProviderRequestOptions,
+    cb: (err: any, data?: UpdateCIMDPolicyCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link UpdateClientMetadataURLStateCommand}
+   */
+  updateClientMetadataURLState(
+    args: UpdateClientMetadataURLStateCommandInput,
+    options?: CognitoIdentityProviderRequestOptions
+  ): Promise<UpdateClientMetadataURLStateCommandOutput>;
+  updateClientMetadataURLState(
+    args: UpdateClientMetadataURLStateCommandInput,
+    cb: (err: any, data?: UpdateClientMetadataURLStateCommandOutput) => void
+  ): void;
+  updateClientMetadataURLState(
+    args: UpdateClientMetadataURLStateCommandInput,
+    options: CognitoIdentityProviderRequestOptions,
+    cb: (err: any, data?: UpdateClientMetadataURLStateCommandOutput) => void
   ): void;
 
   /**
@@ -3282,6 +3562,28 @@ export interface CognitoIdentityProvider {
     args: AdminListUserAuthEventsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
   ): Paginator<AdminListUserAuthEventsCommandOutput>;
+
+  /**
+   * @see {@link ListCIMDPoliciesCommand}
+   * @param args - command input.
+   * @param paginationConfig - optional pagination config.
+   * @returns AsyncIterable of {@link ListCIMDPoliciesCommandOutput}.
+   */
+  paginateListCIMDPolicies(
+    args: ListCIMDPoliciesCommandInput,
+    paginationConfig?: Omit<PaginationConfiguration, "client">
+  ): Paginator<ListCIMDPoliciesCommandOutput>;
+
+  /**
+   * @see {@link ListClientMetadataURLsCommand}
+   * @param args - command input.
+   * @param paginationConfig - optional pagination config.
+   * @returns AsyncIterable of {@link ListClientMetadataURLsCommandOutput}.
+   */
+  paginateListClientMetadataURLs(
+    args: ListClientMetadataURLsCommandInput,
+    paginationConfig?: Omit<PaginationConfiguration, "client">
+  ): Paginator<ListClientMetadataURLsCommandOutput>;
 
   /**
    * @see {@link ListGroupsCommand}

@@ -42,6 +42,7 @@ export interface CreateServiceCommandOutput extends CreateServiceResponse, __Met
  *   certificateArn: "STRING_VALUE",
  *   authType: "STRING_VALUE",
  *   idleTimeoutSeconds: Number("int"),
+ *   maxRequestDurationSeconds: Number("int"),
  * };
  * const command = new CreateServiceCommand(input);
  * const response = await client.send(command);
@@ -54,6 +55,7 @@ export interface CreateServiceCommandOutput extends CreateServiceResponse, __Met
  * //   status: "STRING_VALUE",
  * //   authType: "STRING_VALUE",
  * //   idleTimeoutSeconds: Number("int"),
+ * //   maxRequestDurationSeconds: Number("int"),
  * //   dnsEntry: { // DnsEntry
  * //     domainName: "STRING_VALUE",
  * //     hostedZoneId: "STRING_VALUE",

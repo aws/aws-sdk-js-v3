@@ -100,6 +100,11 @@ import {
   DeleteStackSetCommand,
 } from "./commands/DeleteStackSetCommand";
 import {
+  type DeleteTypePolicyCommandInput,
+  type DeleteTypePolicyCommandOutput,
+  DeleteTypePolicyCommand,
+} from "./commands/DeleteTypePolicyCommand";
+import {
   type DeregisterTypeCommandInput,
   type DeregisterTypeCommandOutput,
   DeregisterTypeCommand,
@@ -260,6 +265,11 @@ import {
   GetTemplateSummaryCommand,
 } from "./commands/GetTemplateSummaryCommand";
 import {
+  type GetTypePolicyCommandInput,
+  type GetTypePolicyCommandOutput,
+  GetTypePolicyCommand,
+} from "./commands/GetTypePolicyCommand";
+import {
   type ImportStacksToStackSetCommandInput,
   type ImportStacksToStackSetCommandOutput,
   ImportStacksToStackSetCommand,
@@ -370,6 +380,11 @@ import {
   type PublishTypeCommandOutput,
   PublishTypeCommand,
 } from "./commands/PublishTypeCommand";
+import {
+  type PutTypePolicyCommandInput,
+  type PutTypePolicyCommandOutput,
+  PutTypePolicyCommand,
+} from "./commands/PutTypePolicyCommand";
 import {
   type RecordHandlerProgressCommandInput,
   type RecordHandlerProgressCommandOutput,
@@ -512,6 +527,7 @@ const commands = {
   DeleteStackCommand,
   DeleteStackInstancesCommand,
   DeleteStackSetCommand,
+  DeleteTypePolicyCommand,
   DeregisterTypeCommand,
   DescribeAccountLimitsCommand,
   DescribeChangeSetCommand,
@@ -544,6 +560,7 @@ const commands = {
   GetStackPolicyCommand,
   GetTemplateCommand,
   GetTemplateSummaryCommand,
+  GetTypePolicyCommand,
   ImportStacksToStackSetCommand,
   ListChangeSetsCommand,
   ListExportsCommand,
@@ -567,6 +584,7 @@ const commands = {
   ListTypesCommand,
   ListTypeVersionsCommand,
   PublishTypeCommand,
+  PutTypePolicyCommand,
   RecordHandlerProgressCommand,
   RegisterPublisherCommand,
   RegisterTypeCommand,
@@ -942,6 +960,23 @@ export interface CloudFormation {
     args: DeleteStackSetCommandInput,
     options: CloudFormationRequestOptions,
     cb: (err: any, data?: DeleteStackSetCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link DeleteTypePolicyCommand}
+   */
+  deleteTypePolicy(
+    args: DeleteTypePolicyCommandInput,
+    options?: CloudFormationRequestOptions
+  ): Promise<DeleteTypePolicyCommandOutput>;
+  deleteTypePolicy(
+    args: DeleteTypePolicyCommandInput,
+    cb: (err: any, data?: DeleteTypePolicyCommandOutput) => void
+  ): void;
+  deleteTypePolicy(
+    args: DeleteTypePolicyCommandInput,
+    options: CloudFormationRequestOptions,
+    cb: (err: any, data?: DeleteTypePolicyCommandOutput) => void
   ): void;
 
   /**
@@ -1501,6 +1536,23 @@ export interface CloudFormation {
   ): void;
 
   /**
+   * @see {@link GetTypePolicyCommand}
+   */
+  getTypePolicy(
+    args: GetTypePolicyCommandInput,
+    options?: CloudFormationRequestOptions
+  ): Promise<GetTypePolicyCommandOutput>;
+  getTypePolicy(
+    args: GetTypePolicyCommandInput,
+    cb: (err: any, data?: GetTypePolicyCommandOutput) => void
+  ): void;
+  getTypePolicy(
+    args: GetTypePolicyCommandInput,
+    options: CloudFormationRequestOptions,
+    cb: (err: any, data?: GetTypePolicyCommandOutput) => void
+  ): void;
+
+  /**
    * @see {@link ImportStacksToStackSetCommand}
    */
   importStacksToStackSet(
@@ -1900,6 +1952,23 @@ export interface CloudFormation {
     args: PublishTypeCommandInput,
     options: CloudFormationRequestOptions,
     cb: (err: any, data?: PublishTypeCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link PutTypePolicyCommand}
+   */
+  putTypePolicy(
+    args: PutTypePolicyCommandInput,
+    options?: CloudFormationRequestOptions
+  ): Promise<PutTypePolicyCommandOutput>;
+  putTypePolicy(
+    args: PutTypePolicyCommandInput,
+    cb: (err: any, data?: PutTypePolicyCommandOutput) => void
+  ): void;
+  putTypePolicy(
+    args: PutTypePolicyCommandInput,
+    options: CloudFormationRequestOptions,
+    cb: (err: any, data?: PutTypePolicyCommandOutput) => void
   ): void;
 
   /**

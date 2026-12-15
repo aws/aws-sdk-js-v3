@@ -3,6 +3,173 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [3.1190.0](https://github.com/aws/aws-sdk-js-v3/compare/v3.1189.0...v3.1190.0) (2026-12-14)
+
+**Note:** Version bump only for package @aws-sdk/client-ec2
+
+
+
+
+
+# [3.1189.0](https://github.com/aws/aws-sdk-js-v3/compare/v3.1188.0...v3.1189.0) (2026-12-10)
+
+
+### Features
+
+* **client-ec2:** Adding new reserved volume parameters ([6d1de80](https://github.com/aws/aws-sdk-js-v3/commit/6d1de80df3bec8508518f8a274bda755a6329e83))
+
+
+
+
+
+# [3.1188.0](https://github.com/aws/aws-sdk-js-v3/compare/v3.1187.0...v3.1188.0) (2026-12-09)
+
+
+### Features
+
+* **client-ec2:** Adds support for applying your organization path as a stamp on your EC2 images (AMIs) and configuring organization paths as ImageProviders in Allowed AMIs ([23f45ec](https://github.com/aws/aws-sdk-js-v3/commit/23f45ecf212bde920672a62cb92dc0f977d8fe71))
+
+
+
+
+
+# [3.1187.0](https://github.com/aws/aws-sdk-js-v3/compare/v3.1186.0...v3.1187.0) (2026-12-08)
+
+**Note:** Version bump only for package @aws-sdk/client-ec2
+
+
+
+
+
+# [3.1186.0](https://github.com/aws/aws-sdk-js-v3/compare/v3.1185.0...v3.1186.0) (2026-12-07)
+
+**Note:** Version bump only for package @aws-sdk/client-ec2
+
+
+
+
+
+# [3.1185.0](https://github.com/aws/aws-sdk-js-v3/compare/v3.1184.0...v3.1185.0) (2026-12-04)
+
+**Note:** Version bump only for package @aws-sdk/client-ec2
+
+
+
+
+
+# [3.1184.0](https://github.com/aws/aws-sdk-js-v3/compare/v3.1183.0...v3.1184.0) (2026-12-02)
+
+**Note:** Version bump only for package @aws-sdk/client-ec2
+
+
+
+
+
+# [3.1183.0](https://github.com/aws/aws-sdk-js-v3/compare/v3.1182.0...v3.1183.0) (2026-12-01)
+
+**Note:** Version bump only for package @aws-sdk/client-ec2
+
+
+
+
+
+# [3.1182.0](https://github.com/aws/aws-sdk-js-v3/compare/v3.1181.0...v3.1182.0) (2026-12-01)
+
+
+### Features
+
+* **client-ec2:** Amazon EBS now supports multi-AZ volumes that synchronously replicate writes across two AZs, with RPO 0 and sub-10-second failover. New Adaptive Volumes (gp3a, io2a) charge only for data stored, not provisioned size, so you can size for growth. Adds TRIM support for all volume types. ([6ce4586](https://github.com/aws/aws-sdk-js-v3/commit/6ce458605bc8d22a2a8825c544ae138dc0cff1b8))
+
+
+
+
+
+# [3.1181.0](https://github.com/aws/aws-sdk-js-v3/compare/v3.1180.0...v3.1181.0) (2026-11-30)
+
+**Note:** Version bump only for package @aws-sdk/client-ec2
+
+
+
+
+
+# [3.1180.0](https://github.com/aws/aws-sdk-js-v3/compare/v3.1179.0...v3.1180.0) (2026-11-29)
+
+
+### Features
+
+* **client-ec2:** This release adds APIs to support Virtual Edge Network and Transit Gateway SSE connect attachment integration ([9cb8b6a](https://github.com/aws/aws-sdk-js-v3/commit/9cb8b6ad96a63a0b577f81c98a30d7bfc98bc3df))
+
+
+
+
+
+# [3.1179.0](https://github.com/aws/aws-sdk-js-v3/compare/v3.1178.0...v3.1179.0) (2026-11-27)
+
+**Note:** Version bump only for package @aws-sdk/client-ec2
+
+
+
+
+
+# [3.1178.0](https://github.com/aws/aws-sdk-js-v3/compare/v3.1177.0...v3.1178.0) (2026-11-25)
+
+**Note:** Version bump only for package @aws-sdk/client-ec2
+
+
+
+
+
+# [3.1177.0](https://github.com/aws/aws-sdk-js-v3/compare/v3.1176.0...v3.1177.0) (2026-11-24)
+
+**Note:** Version bump only for package @aws-sdk/client-ec2
+
+
+
+
+
+# [3.1176.0](https://github.com/aws/aws-sdk-js-v3/compare/v3.1175.0...v3.1176.0) (2026-11-23)
+
+**Note:** Version bump only for package @aws-sdk/client-ec2
+
+
+
+
+
+# [3.1175.0](https://github.com/aws/aws-sdk-js-v3/compare/v3.1174.0...v3.1175.0) (2026-11-21)
+
+**Note:** Version bump only for package @aws-sdk/client-ec2
+
+
+
+
+
+# [3.1174.0](https://github.com/aws/aws-sdk-js-v3/compare/v3.1173.0...v3.1174.0) (2026-11-20)
+
+
+### Features
+
+* **client-ec2:** This release adds documentation for the T9g instance family to the EC2 ModifyDefaultCreditSpecification and GetDefaultCreditSpecification APIs, adds the disable-complete state for IPAM routing policy registrations, and adds Network Firewall automated Internet firewall API changes. ([610facc](https://github.com/aws/aws-sdk-js-v3/commit/610facc8e62aae4a88b9ef4e78ef0b74e36a88c9))
+
+
+
+
+
+# [3.1173.0](https://github.com/aws/aws-sdk-js-v3/compare/v3.1172.0...v3.1173.0) (2026-11-19)
+
+**Note:** Version bump only for package @aws-sdk/client-ec2
+
+
+
+
+
+# [3.1172.0](https://github.com/aws/aws-sdk-js-v3/compare/v3.1171.0...v3.1172.0) (2026-11-18)
+
+**Note:** Version bump only for package @aws-sdk/client-ec2
+
+
+
+
+
 # [3.1171.0](https://github.com/aws/aws-sdk-js-v3/compare/v3.1170.0...v3.1171.0) (2026-11-17)
 
 

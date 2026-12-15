@@ -13,8 +13,8 @@ amz-sdk-request: attempt=1; max=3
 Action=AssumeRoleWithWebIdentity&
 Version=2011-06-15&
 RoleArn=__RoleArn__&
-RoleSessionName=__RoleSessionName__&
 WebIdentityToken=__WebIdentityToken__&
+RoleSessionName=__RoleSessionName__&
 ProviderId=__ProviderId__&
 PolicyArns.member.1.arn=__arn__&
 PolicyArns.member.2.arn=__arn__&

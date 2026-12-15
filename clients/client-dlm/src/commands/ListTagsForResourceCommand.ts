@@ -58,6 +58,9 @@ export interface ListTagsForResourceCommandOutput extends ListTagsForResourceRes
  *  <p>Bad request. The request is missing required parameters or has invalid
  * 			parameters.</p>
  *
+ * @throws {@link LimitExceededException} (client fault)
+ *  <p>The request failed because a limit was exceeded.</p>
+ *
  * @throws {@link ResourceNotFoundException} (client fault)
  *  <p>A requested resource was not found.</p>
  *

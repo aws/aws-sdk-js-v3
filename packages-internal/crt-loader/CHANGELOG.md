@@ -91,6 +91,41 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 
 
 
+
+
+
+
+
+# 3.972.93 (2026-12-14)
+### Chores
+* **crt-loader:** update dependencies.
+
+
+
+# 3.972.92 (2026-12-09)
+### Chores
+* **crt-loader:** update dependencies.
+
+
+
+# 3.972.91 (2026-12-04)
+### Chores
+* **crt-loader:** update dependencies.
+
+
+
+# 3.972.90 (2026-11-24)
+### Chores
+* **crt-loader:** update dependencies.
+
+
+
+# 3.972.89 (2026-11-21)
+### Chores
+* **crt-loader:** update dependencies.
+
+
+
 # 3.972.88 (2026-11-10)
 ### Chores
 * **crt-loader:** update dependencies.

@@ -83,6 +83,10 @@ export interface CreateSubscriptionRequestCommandOutput extends CreateSubscripti
  *       ],
  *     },
  *   ],
+ *   defaultSubscribedLocation: { // SubscribedLocation
+ *     accountId: "STRING_VALUE", // required
+ *     region: "STRING_VALUE", // required
+ *   },
  * };
  * const command = new CreateSubscriptionRequestCommand(input);
  * const response = await client.send(command);
@@ -194,6 +198,10 @@ export interface CreateSubscriptionRequestCommandOutput extends CreateSubscripti
  * //       content: "STRING_VALUE",
  * //     },
  * //   ],
+ * //   defaultSubscribedLocation: { // SubscribedLocation
+ * //     accountId: "STRING_VALUE", // required
+ * //     region: "STRING_VALUE", // required
+ * //   },
  * // };
  *
  * ```

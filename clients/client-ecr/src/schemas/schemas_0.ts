@@ -530,6 +530,7 @@ const _u = "uri";
 const _uA = "updatedAt";
 const _uI = "uploadId";
 const _uR = "upstreamRegistry";
+const _uRA = "upstreamRoleArn";
 const _uRP = "upstreamRepositoryPrefix";
 const _uRU = "upstreamRegistryUrl";
 const _ur = "url";
@@ -988,13 +989,13 @@ export var CompleteLayerUploadResponse$: StaticStructureSchema = [3, n0, _CLURo,
 ];
 export var CreatePullThroughCacheRuleRequest$: StaticStructureSchema = [3, n0, _CPTCRR,
   0,
-  [_eRP, _uRU, _rI, _uR, _cA, _cRA, _uRP],
-  [0, 0, 0, 0, 0, 0, 0], 2
+  [_eRP, _uRU, _rI, _uR, _cA, _cRA, _uRA, _uRP],
+  [0, 0, 0, 0, 0, 0, 0, 0], 2
 ];
 export var CreatePullThroughCacheRuleResponse$: StaticStructureSchema = [3, n0, _CPTCRRr,
   0,
-  [_eRP, _uRU, _cAr, _rI, _uR, _cA, _cRA, _uRP],
-  [0, 0, 4, 0, 0, 0, 0, 0]
+  [_eRP, _uRU, _cAr, _rI, _uR, _cA, _cRA, _uRA, _uRP],
+  [0, 0, 4, 0, 0, 0, 0, 0, 0]
 ];
 export var CreateRepositoryCreationTemplateRequest$: StaticStructureSchema = [3, n0, _CRCTR,
   0,
@@ -1048,8 +1049,8 @@ export var DeletePullThroughCacheRuleRequest$: StaticStructureSchema = [3, n0, _
 ];
 export var DeletePullThroughCacheRuleResponse$: StaticStructureSchema = [3, n0, _DPTCRRe,
   0,
-  [_eRP, _uRU, _cAr, _rI, _cA, _cRA, _uRP],
-  [0, 0, 4, 0, 0, 0, 0]
+  [_eRP, _uRU, _cAr, _rI, _cA, _cRA, _uRA, _uRP],
+  [0, 0, 4, 0, 0, 0, 0, 0]
 ];
 export var DeleteRegistryPolicyRequest$: StaticStructureSchema = [3, n0, _DRPR,
   0,
@@ -1488,8 +1489,8 @@ export var PackageVulnerabilityDetails$: StaticStructureSchema = [3, n0, _PVD,
 ];
 export var PullThroughCacheRule$: StaticStructureSchema = [3, n0, _PTCR,
   0,
-  [_eRP, _uRU, _cAr, _rI, _cA, _cRA, _uRP, _uR, _uA],
-  [0, 0, 4, 0, 0, 0, 0, 0, 4]
+  [_eRP, _uRU, _cAr, _rI, _cA, _cRA, _uRA, _uRP, _uR, _uA],
+  [0, 0, 4, 0, 0, 0, 0, 0, 0, 4]
 ];
 export var PutAccountSettingRequest$: StaticStructureSchema = [3, n0, _PASR,
   0,
@@ -1798,13 +1799,13 @@ export var UpdateImageStorageClassResponse$: StaticStructureSchema = [3, n0, _UI
 ];
 export var UpdatePullThroughCacheRuleRequest$: StaticStructureSchema = [3, n0, _UPTCRR,
   0,
-  [_eRP, _rI, _cA, _cRA],
-  [0, 0, 0, 0], 1
+  [_eRP, _rI, _cA, _cRA, _uRA],
+  [0, 0, 0, 0, 0], 1
 ];
 export var UpdatePullThroughCacheRuleResponse$: StaticStructureSchema = [3, n0, _UPTCRRp,
   0,
-  [_eRP, _rI, _uA, _cA, _cRA, _uRP],
-  [0, 0, 4, 0, 0, 0]
+  [_eRP, _rI, _uA, _cA, _cRA, _uRA, _uRP],
+  [0, 0, 4, 0, 0, 0, 0]
 ];
 export var UpdateRepositoryCreationTemplateRequest$: StaticStructureSchema = [3, n0, _URCTR,
   0,
@@ -1833,8 +1834,8 @@ export var ValidatePullThroughCacheRuleRequest$: StaticStructureSchema = [3, n0,
 ];
 export var ValidatePullThroughCacheRuleResponse$: StaticStructureSchema = [3, n0, _VPTCRRa,
   0,
-  [_eRP, _rI, _uRU, _cA, _cRA, _uRP, _iV, _fa],
-  [0, 0, 0, 0, 0, 0, 2, 0]
+  [_eRP, _rI, _uRU, _cA, _cRA, _uRA, _uRP, _iV, _fa],
+  [0, 0, 0, 0, 0, 0, 0, 2, 0]
 ];
 export var VulnerablePackage$: StaticStructureSchema = [3, n0, _VP,
   0,

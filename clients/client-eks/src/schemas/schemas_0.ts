@@ -415,6 +415,8 @@ const _URRn = "UntagResourceResponse";
 const _UTP = "UpdateTaintsPayload";
 const _VCR = "VpcConfigRequest";
 const _VCRp = "VpcConfigResponse";
+const _WICR = "WorkloadIdentityConfigRequest";
+const _WICRo = "WorkloadIdentityConfigResponse";
 const _WPC = "WarmPoolConfig";
 const _ZSCR = "ZonalShiftConfigRequest";
 const _ZSCRo = "ZonalShiftConfigResponse";
@@ -658,6 +660,7 @@ const _p = "publisher";
 const _pA = "principalArn";
 const _pAC = "publicAccessCidrs";
 const _pAo = "policyArn";
+const _pAr = "providerArn";
 const _pERA = "podExecutionRoleArn";
 const _pGCC = "podGcControllerConfig";
 const _pI = "productId";
@@ -731,6 +734,7 @@ const _su = "subscription";
 const _sub = "subnets";
 const _subs = "subscriptions";
 const _t = "tags";
+const _tA = "templateArn";
 const _tK = "tagKeys";
 const _tL = "taintsList";
 const _tM = "timeoutMinutes";
@@ -763,6 +767,7 @@ const _vZ = "validZones";
 const _va = "validity";
 const _val = "value";
 const _w = "weight";
+const _wIC = "workloadIdentityConfig";
 const _wPC = "warmPoolConfig";
 const _zSC = "zonalShiftConfig";
 const n0 = "com.amazonaws.eks";
@@ -1317,8 +1322,8 @@ export var CreateNodegroupResponse$: StaticStructureSchema = [3, n0, _CNRr,
 ];
 export var CreatePodIdentityAssociationRequest$: StaticStructureSchema = [3, n0, _CPIAR,
   0,
-  [_cN, _nam, _sA, _rA, _cRT, _t, _dST, _tRA, _po],
-  [[0, 1], 0, 0, 0, [0, 4], 128 | 0, 2, 0, 0], 4
+  [_cN, _nam, _sA, _rA, _cRT, _t, _dST, _tRA, _po, _wIC],
+  [[0, 1], 0, 0, 0, [0, 4], 128 | 0, 2, 0, 0, () => WorkloadIdentityConfigRequest$], 4
 ];
 export var CreatePodIdentityAssociationResponse$: StaticStructureSchema = [3, n0, _CPIARr,
   0,
@@ -2077,8 +2082,8 @@ export var PodGcControllerVersionConfig$: StaticStructureSchema = [3, n0, _PGCVC
 ];
 export var PodIdentityAssociation$: StaticStructureSchema = [3, n0, _PIA,
   0,
-  [_cN, _nam, _sA, _rA, _aAss, _aIs, _t, _cA, _mA, _oAw, _dST, _tRA, _eI, _po],
-  [0, 0, 0, 0, 0, 0, 128 | 0, 4, 4, 0, 2, 0, 0, 0]
+  [_cN, _nam, _sA, _rA, _aAss, _aIs, _t, _cA, _mA, _oAw, _dST, _tRA, _eI, _po, _wIC],
+  [0, 0, 0, 0, 0, 0, 128 | 0, 4, 4, 0, 2, 0, 0, 0, () => WorkloadIdentityConfigResponse$]
 ];
 export var PodIdentityAssociationSummary$: StaticStructureSchema = [3, n0, _PIAS,
   0,
@@ -2337,8 +2342,8 @@ export var UpdateParam$: StaticStructureSchema = [3, n0, _UP,
 ];
 export var UpdatePodIdentityAssociationRequest$: StaticStructureSchema = [3, n0, _UPIAR,
   0,
-  [_cN, _aIs, _rA, _cRT, _dST, _tRA, _po],
-  [[0, 1], [0, 1], 0, [0, 4], 2, 0, 0], 2
+  [_cN, _aIs, _rA, _cRT, _dST, _tRA, _po, _wIC],
+  [[0, 1], [0, 1], 0, [0, 4], 2, 0, 0, () => WorkloadIdentityConfigRequest$], 2
 ];
 export var UpdatePodIdentityAssociationResponse$: StaticStructureSchema = [3, n0, _UPIARp,
   0,
@@ -2379,6 +2384,16 @@ export var WarmPoolConfig$: StaticStructureSchema = [3, n0, _WPC,
   0,
   [_en, _mS, _mGPC, _pS, _rOSI],
   [2, 1, 1, 0, 2]
+];
+export var WorkloadIdentityConfigRequest$: StaticStructureSchema = [3, n0, _WICR,
+  0,
+  [_en, _tA, _pAr],
+  [2, 0, 0]
+];
+export var WorkloadIdentityConfigResponse$: StaticStructureSchema = [3, n0, _WICRo,
+  0,
+  [_en, _tA, _pAr],
+  [2, 0, 0]
 ];
 export var ZonalShiftConfigRequest$: StaticStructureSchema = [3, n0, _ZSCR,
   0,

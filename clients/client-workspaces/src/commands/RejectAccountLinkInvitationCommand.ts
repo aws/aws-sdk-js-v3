@@ -2,7 +2,7 @@
 import type { MetadataBearer as __MetadataBearer } from "@smithy/types";
 
 import { _ep0, _mw0, command } from "../commandBuilder";
-import type { RejectAccountLinkInvitationRequest, RejectAccountLinkInvitationResult } from "../models/models_0";
+import type { RejectAccountLinkInvitationRequest, RejectAccountLinkInvitationResult } from "../models/models_1";
 import { RejectAccountLinkInvitation$ } from "../schemas/schemas_0";
 
 /**
@@ -59,17 +59,16 @@ export interface RejectAccountLinkInvitationCommandOutput extends RejectAccountL
  *  <p>The user is not authorized to access a resource.</p>
  *
  * @throws {@link ConflictException} (client fault)
- *  <p>The <code>TargetAccountId</code> is already linked or invited.</p>
+ *  <p>The request conflicts with the current state of a resource, for example because a name is already in use or the resource is still in use. Resolve the conflict, and then retry your request.</p>
  *
  * @throws {@link InternalServerException} (client fault)
- *  <p>Unexpected server error occured.</p>
+ *  <p>An unexpected server error occurred. Retry your request.</p>
  *
  * @throws {@link ResourceNotFoundException} (client fault)
  *  <p>The resource could not be found.</p>
  *
  * @throws {@link ValidationException} (client fault)
- *  <p>You either haven't provided a <code>TargetAccountId</code> or
- *          are using the same value for <code>TargetAccountId</code> and <code>SourceAccountId</code>.</p>
+ *  <p>Your request failed validation. Check the error message for the parameter that isn't valid.</p>
  *
  * @throws {@link WorkSpacesServiceException}
  * <p>Base exception class for all service exceptions from WorkSpaces service.</p>

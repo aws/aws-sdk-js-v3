@@ -3,6 +3,170 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [3.1190.0](https://github.com/aws/aws-sdk-js-v3/compare/v3.1189.0...v3.1190.0) (2026-12-14)
+
+
+### Bug Fixes
+
+* **packages-internal:** add credential source timeouts ([#8469](https://github.com/aws/aws-sdk-js-v3/issues/8469)) ([cbda22c](https://github.com/aws/aws-sdk-js-v3/commit/cbda22ca51608d5e9f8d0e53691edbd167605551))
+
+
+
+
+
+# [3.1189.0](https://github.com/aws/aws-sdk-js-v3/compare/v3.1188.0...v3.1189.0) (2026-12-10)
+
+**Note:** Version bump only for package @aws-sdk/client-sts
+
+
+
+
+
+# [3.1188.0](https://github.com/aws/aws-sdk-js-v3/compare/v3.1187.0...v3.1188.0) (2026-12-09)
+
+**Note:** Version bump only for package @aws-sdk/client-sts
+
+
+
+
+
+# [3.1187.0](https://github.com/aws/aws-sdk-js-v3/compare/v3.1186.0...v3.1187.0) (2026-12-08)
+
+**Note:** Version bump only for package @aws-sdk/client-sts
+
+
+
+
+
+# [3.1186.0](https://github.com/aws/aws-sdk-js-v3/compare/v3.1185.0...v3.1186.0) (2026-12-07)
+
+
+### Features
+
+* **client-sts:** AssumeRoleWithWebIdentity no longer requires the RoleSessionName parameter, and now reads optional RoleSessionName and SessionDuration claims from the OpenID Connect identity token, letting an identity provider name and time-limit the session it issues. ([017e966](https://github.com/aws/aws-sdk-js-v3/commit/017e96600af3feaea2e4f38c7054a9ad6f68e635))
+
+
+
+
+
+# [3.1185.0](https://github.com/aws/aws-sdk-js-v3/compare/v3.1184.0...v3.1185.0) (2026-12-04)
+
+**Note:** Version bump only for package @aws-sdk/client-sts
+
+
+
+
+
+# [3.1184.0](https://github.com/aws/aws-sdk-js-v3/compare/v3.1183.0...v3.1184.0) (2026-12-02)
+
+**Note:** Version bump only for package @aws-sdk/client-sts
+
+
+
+
+
+# [3.1183.0](https://github.com/aws/aws-sdk-js-v3/compare/v3.1182.0...v3.1183.0) (2026-12-01)
+
+
+### Features
+
+* **client-sts:** Adds support for agent and workload identity (preview). AWS services can attest workloads and obtain verified identities for them from AWS STS. These identities are carried into role sessions, can be used to request JWT-SVIDs and X.509-SVIDs, and can be referenced in IAM policy conditions. ([07c7e30](https://github.com/aws/aws-sdk-js-v3/commit/07c7e30de046a7470b0dc9ccaf4c491d531d6722))
+
+
+
+
+
+# [3.1182.0](https://github.com/aws/aws-sdk-js-v3/compare/v3.1181.0...v3.1182.0) (2026-12-01)
+
+**Note:** Version bump only for package @aws-sdk/client-sts
+
+
+
+
+
+# [3.1181.0](https://github.com/aws/aws-sdk-js-v3/compare/v3.1180.0...v3.1181.0) (2026-11-30)
+
+**Note:** Version bump only for package @aws-sdk/client-sts
+
+
+
+
+
+# [3.1180.0](https://github.com/aws/aws-sdk-js-v3/compare/v3.1179.0...v3.1180.0) (2026-11-29)
+
+**Note:** Version bump only for package @aws-sdk/client-sts
+
+
+
+
+
+# [3.1179.0](https://github.com/aws/aws-sdk-js-v3/compare/v3.1178.0...v3.1179.0) (2026-11-27)
+
+**Note:** Version bump only for package @aws-sdk/client-sts
+
+
+
+
+
+# [3.1178.0](https://github.com/aws/aws-sdk-js-v3/compare/v3.1177.0...v3.1178.0) (2026-11-25)
+
+**Note:** Version bump only for package @aws-sdk/client-sts
+
+
+
+
+
+# [3.1177.0](https://github.com/aws/aws-sdk-js-v3/compare/v3.1176.0...v3.1177.0) (2026-11-24)
+
+**Note:** Version bump only for package @aws-sdk/client-sts
+
+
+
+
+
+# [3.1176.0](https://github.com/aws/aws-sdk-js-v3/compare/v3.1175.0...v3.1176.0) (2026-11-23)
+
+**Note:** Version bump only for package @aws-sdk/client-sts
+
+
+
+
+
+# [3.1175.0](https://github.com/aws/aws-sdk-js-v3/compare/v3.1174.0...v3.1175.0) (2026-11-21)
+
+**Note:** Version bump only for package @aws-sdk/client-sts
+
+
+
+
+
+# [3.1174.0](https://github.com/aws/aws-sdk-js-v3/compare/v3.1173.0...v3.1174.0) (2026-11-20)
+
+**Note:** Version bump only for package @aws-sdk/client-sts
+
+
+
+
+
+# [3.1173.0](https://github.com/aws/aws-sdk-js-v3/compare/v3.1172.0...v3.1173.0) (2026-11-19)
+
+
+### Features
+
+* **client-sts:** AWS STS adds GetScopedCredentials and expands Trusted Identity Propagation (TIP) to IAM federation and IAM Roles Anywhere. GetScopedCredentials reduces an existing session's permissions and duration. TIP carries verified user or workload identity for authorization and CloudTrail auditing. ([d6bc7d3](https://github.com/aws/aws-sdk-js-v3/commit/d6bc7d369df3f54ee079cbc21b515675cd114733))
+
+
+
+
+
+# [3.1172.0](https://github.com/aws/aws-sdk-js-v3/compare/v3.1171.0...v3.1172.0) (2026-11-18)
+
+**Note:** Version bump only for package @aws-sdk/client-sts
+
+
+
+
+
 # [3.1171.0](https://github.com/aws/aws-sdk-js-v3/compare/v3.1170.0...v3.1171.0) (2026-11-17)
 
 **Note:** Version bump only for package @aws-sdk/client-sts

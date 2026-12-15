@@ -70,6 +70,8 @@ import {
   BuyerAgreementApprovalPlanGroup$,
   BuyerAgreementApprovalPlanInput$,
   BuyerAgreementApprovalPlanLevel$,
+  BuyerAgreementApprovalPolicyRule$,
+  BuyerAgreementApprovalPolicySource$,
   BuyerAgreementApprovalRejectionInput$,
   ByolPricingTerm$,
   CallerIdentity$,
@@ -233,6 +235,7 @@ import {
   PurchaseOrder$,
   RateCardItem$,
   RecurringPaymentTerm$,
+  RegionalPrice$,
   RejectAgreementApproval$,
   RejectAgreementApprovalCommand,
   RejectAgreementApprovalInput$,
@@ -420,6 +423,8 @@ assert(typeof BuyerAgreementApprovalPlan$ === "object");
 assert(typeof BuyerAgreementApprovalPlanGroup$ === "object");
 assert(typeof BuyerAgreementApprovalPlanInput$ === "object");
 assert(typeof BuyerAgreementApprovalPlanLevel$ === "object");
+assert(typeof BuyerAgreementApprovalPolicyRule$ === "object");
+assert(typeof BuyerAgreementApprovalPolicySource$ === "object");
 assert(typeof BuyerAgreementApprovalRejectionInput$ === "object");
 assert(typeof ByolPricingTerm$ === "object");
 assert(typeof CallerIdentity$ === "object");
@@ -509,6 +514,7 @@ assert(typeof Proposer$ === "object");
 assert(typeof PurchaseOrder$ === "object");
 assert(typeof RateCardItem$ === "object");
 assert(typeof RecurringPaymentTerm$ === "object");
+assert(typeof RegionalPrice$ === "object");
 assert(typeof RejectAgreementApprovalInput$ === "object");
 assert(typeof RejectAgreementApprovalOutput$ === "object");
 assert(typeof RejectAgreementCancellationRequestInput$ === "object");

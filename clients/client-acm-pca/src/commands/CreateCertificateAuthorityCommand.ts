@@ -144,7 +144,10 @@ export interface CreateCertificateAuthorityCommandOutput extends CreateCertifica
  *       Value: "STRING_VALUE",
  *     },
  *   ],
- *   UsageMode: "GENERAL_PURPOSE" || "SHORT_LIVED_CERTIFICATE",
+ *   UsageMode: "GENERAL_PURPOSE" || "SHORT_LIVED_CERTIFICATE" || "SERVICE_AFFILIATED",
+ *   ServiceAffiliation: { // ServiceAffiliation
+ *     ServiceAffiliationCode: "STRING_VALUE", // required
+ *   },
  * };
  * const command = new CreateCertificateAuthorityCommand(input);
  * const response = await client.send(command);

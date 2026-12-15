@@ -23,7 +23,7 @@ export interface CreateAccessGrantCommandInput extends CreateAccessGrantRequest 
 export interface CreateAccessGrantCommandOutput extends CreateAccessGrantResult, __MetadataBearer {}
 
 /**
- * <p>Creates an access grant that gives a grantee access to your S3 data. The grantee can be an IAM user or role or a directory user, or group. Before you can create a grant, you must have an S3 Access Grants instance in the same Region as the S3 data. You can create an S3 Access Grants instance using the <a href="https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_CreateAccessGrantsInstance.html">CreateAccessGrantsInstance</a>. You must also have registered at least one S3 data location in your S3 Access Grants instance using <a href="https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_CreateAccessGrantsLocation.html">CreateAccessGrantsLocation</a>.  </p>
+ * <p>Creates an access grant that gives a grantee access to your S3 data. The grantee can be an IAM user or role, a directory user or group, or an attribute. Before you can create a grant, you must have an S3 Access Grants instance in the same Region as the S3 data. You can create an S3 Access Grants instance using the <a href="https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_CreateAccessGrantsInstance.html">CreateAccessGrantsInstance</a>. You must also have registered at least one S3 data location in your S3 Access Grants instance using <a href="https://docs.aws.amazon.com/AmazonS3/latest/API/API_control_CreateAccessGrantsLocation.html">CreateAccessGrantsLocation</a>.  </p>
  *          <dl>
  *             <dt>Permissions</dt>
  *             <dd>
@@ -31,12 +31,7 @@ export interface CreateAccessGrantCommandOutput extends CreateAccessGrantResult,
  *             </dd>
  *             <dt>Additional Permissions</dt>
  *             <dd>
- *                <p>For any directory identity - <code>sso:DescribeInstance</code> and <code>sso:DescribeApplication</code>
- *                </p>
- *                <p>For directory users - <code>identitystore:DescribeUser</code>
- *                </p>
- *                <p>For directory groups - <code>identitystore:DescribeGroup</code>
- *                </p>
+ *                <p>To create a grant with an <code>ApplicationArn</code>, you must also have the <code>sso:DescribeInstance</code> permission. Other grants don't require additional permissions.</p>
  *             </dd>
  *          </dl>
  * @example
@@ -54,7 +49,7 @@ export interface CreateAccessGrantCommandOutput extends CreateAccessGrantResult,
  *     S3SubPrefix: "STRING_VALUE",
  *   },
  *   Grantee: { // Grantee
- *     GranteeType: "DIRECTORY_USER" || "DIRECTORY_GROUP" || "IAM",
+ *     GranteeType: "DIRECTORY_USER" || "DIRECTORY_GROUP" || "IAM" || "ATTRIBUTE",
  *     GranteeIdentifier: "STRING_VALUE",
  *   },
  *   Permission: "READ" || "WRITE" || "READWRITE", // required
@@ -74,7 +69,7 @@ export interface CreateAccessGrantCommandOutput extends CreateAccessGrantResult,
  * //   AccessGrantId: "STRING_VALUE",
  * //   AccessGrantArn: "STRING_VALUE",
  * //   Grantee: { // Grantee
- * //     GranteeType: "DIRECTORY_USER" || "DIRECTORY_GROUP" || "IAM",
+ * //     GranteeType: "DIRECTORY_USER" || "DIRECTORY_GROUP" || "IAM" || "ATTRIBUTE",
  * //     GranteeIdentifier: "STRING_VALUE",
  * //   },
  * //   AccessGrantsLocationId: "STRING_VALUE",

@@ -42,6 +42,12 @@ const _CSr = "CreateSystem";
 const _CT = "CreateTest";
 const _CTR = "CreateTestRequest";
 const _CTRr = "CreateTestResponse";
+const _CTT = "CreateTestTemplate";
+const _CTTR = "CreateTestTemplateRequest";
+const _CTTRr = "CreateTestTemplateResponse";
+const _CTTV = "CreateTestTemplateVersion";
+const _CTTVR = "CreateTestTemplateVersionRequest";
+const _CTTVRr = "CreateTestTemplateVersionResponse";
 const _CUJ = "CreateUserJourney";
 const _CUJR = "CreateUserJourneyRequest";
 const _CUJRr = "CreateUserJourneyResponse";
@@ -82,6 +88,9 @@ const _DTRe = "DeleteTestResponse";
 const _DTS = "DeleteTestSources";
 const _DTSR = "DeleteTestSourcesRequest";
 const _DTSRe = "DeleteTestSourcesResponse";
+const _DTT = "DeleteTestTemplate";
+const _DTTR = "DeleteTestTemplateRequest";
+const _DTTRe = "DeleteTestTemplateResponse";
 const _DUJ = "DeleteUserJourney";
 const _DUJR = "DeleteUserJourneyRequest";
 const _DUJRe = "DeleteUserJourneyResponse";
@@ -98,6 +107,12 @@ const _EPV = "EffectivePolicyValues";
 const _ES = "EksSource";
 const _F = "Finding";
 const _FL = "FindingsList";
+const _FMARS = "FailureModeAssessmentRecencySignal";
+const _FMAS = "FailureModeAssessmentSignals";
+const _FMFRRD = "FailureModeFindingResolutionRateDetails";
+const _FMFRRS = "FailureModeFindingResolutionRateSignal";
+const _FMFSD = "FailureModeFindingSeverityDetails";
+const _FMFSS = "FailureModeFindingSeveritySignal";
 const _FRO = "FailedReportOutput";
 const _FS = "FindingSummary";
 const _GDI = "GetDependencyInsights";
@@ -109,7 +124,13 @@ const _GFMFRe = "GetFailureModeFindingResponse";
 const _GP = "GetPolicy";
 const _GPR = "GetPolicyRequest";
 const _GPRe = "GetPolicyResponse";
+const _GRS = "GetResilienceScore";
+const _GRSR = "GetResilienceScoreRequest";
+const _GRSRe = "GetResilienceScoreResponse";
 const _GS = "GetService";
+const _GSC = "GetScoringConfiguration";
+const _GSCR = "GetScoringConfigurationRequest";
+const _GSCRe = "GetScoringConfigurationResponse";
 const _GSR = "GetServiceRequest";
 const _GSRe = "GetServiceResponse";
 const _GSRet = "GetSystemRequest";
@@ -184,6 +205,9 @@ const _LSR = "ListServicesRequest";
 const _LSRi = "ListServicesResponse";
 const _LSRis = "ListSystemsRequest";
 const _LSRist = "ListSystemsResponse";
+const _LSSE = "ListServiceScoreEvents";
+const _LSSER = "ListServiceScoreEventsRequest";
+const _LSSERi = "ListServiceScoreEventsResponse";
 const _LSTE = "ListServiceTopologyEdges";
 const _LSTER = "ListServiceTopologyEdgesRequest";
 const _LSTERi = "ListServiceTopologyEdgesResponse";
@@ -215,6 +239,9 @@ const _LTSRi = "ListTestSourcesResponse";
 const _LTT = "ListTestTemplates";
 const _LTTR = "ListTestTemplatesRequest";
 const _LTTRi = "ListTestTemplatesResponse";
+const _LTTV = "ListTestTemplateVersions";
+const _LTTVR = "ListTestTemplateVersionsRequest";
+const _LTTVRi = "ListTestTemplateVersionsResponse";
 const _LUJ = "ListUserJourneys";
 const _LUJR = "ListUserJourneysRequest";
 const _LUJRi = "ListUserJourneysResponse";
@@ -225,6 +252,7 @@ const _OAS = "ObservabilityAlarmSummary";
 const _OR = "ObservabilityRecommendation";
 const _ORL = "ObservabilityRecommendationsList";
 const _P = "Policy";
+const _PAS = "PolicyAchievabilitySignal";
 const _PATSM = "PolicyAttachedToServiceMetadata";
 const _PDFSM = "PolicyDetachedFromServiceMetadata";
 const _PDM = "PolicyDeletedMetadata";
@@ -234,6 +262,9 @@ const _PEL = "PolicyEventList";
 const _PEM = "PolicyEventMetadata";
 const _PM = "PermissionModel";
 const _PS = "PolicySummary";
+const _PSC = "PutScoringConfiguration";
+const _PSCR = "PutScoringConfigurationRequest";
+const _PSCRu = "PutScoringConfigurationResponse";
 const _PSL = "PolicySummaryList";
 const _PSRM = "PolicySharingRevokedMetadata";
 const _PTS = "PutTestSources";
@@ -251,19 +282,23 @@ const _RNFE = "ResourceNotFoundException";
 const _RO = "ReportOutput";
 const _ROC = "ReportOutputConfiguration";
 const _ROCL = "ReportOutputConfigurationList";
+const _RS = "ResilienceScore";
+const _RSS = "ResilienceScoreSummary";
 const _RT = "ResourceTag";
 const _RTL = "ResourceTagList";
 const _RTR = "ResolvedTargetResource";
 const _RTRL = "ResolvedTargetResourceList";
+const _RTS = "ResilienceTestingSignals";
 const _S = "Service";
 const _SAUM = "ServiceAchievabilityUpdatedMetadata";
-const _SC = "StopCondition";
+const _SC = "ScoringConfiguration";
 const _SCAI = "SuccessCriteriaAlarmInput";
 const _SCAS = "SuccessCriteriaAlarmSummary";
 const _SCL = "StopConditionList";
 const _SCM = "ServiceCreatedMetadata";
 const _SCMy = "SystemCreatedMetadata";
-const _SCt = "StringChange";
+const _SCt = "StopCondition";
+const _SCtr = "StringChange";
 const _SDI = "StartDependencyInsights";
 const _SDIR = "StartDependencyInsightsRequest";
 const _SDIRt = "StartDependencyInsightsResponse";
@@ -303,15 +338,23 @@ const _SRLe = "ServiceResourceList";
 const _SRO = "S3ReportOutput";
 const _SROC = "S3ReportOutputConfiguration";
 const _SRe = "ServiceResource";
-const _SS = "ServiceSummary";
+const _SS = "ScoreSignal";
 const _SSAM = "ServiceSystemAssociatedMetadata";
 const _SSAMy = "SystemServiceAssociatedMetadata";
+const _SSD = "ScoreSignalDetails";
 const _SSDM = "ServiceSystemDisassociatedMetadata";
 const _SSDMy = "SystemServiceDisassociatedMetadata";
-const _SSL = "ServiceSummaryList";
+const _SSE = "ServiceScoreEvent";
+const _SSED = "ServiceScoreEventDetails";
+const _SSEL = "ServiceScoreEventList";
+const _SSL = "ScoreSignalList";
+const _SSLe = "ServiceSummaryList";
 const _SSLy = "SystemSummaryList";
+const _SSc = "ScoringSignals";
+const _SSe = "ServiceSummary";
 const _SSl = "SloSource";
 const _SSy = "SystemSummary";
+const _ST = "ScoreThresholds";
 const _STES = "ServiceTopologyEdgeSummary";
 const _STESL = "ServiceTopologyEdgeSummaryList";
 const _STR = "StartTestRun";
@@ -337,6 +380,7 @@ const _TRDS = "TestRunDependencySummary";
 const _TRDSL = "TestRunDependencySummaryList";
 const _TRE = "TestRunEvent";
 const _TREL = "TestRunEventList";
+const _TREPV = "TestRunEffectivePolicyValues";
 const _TRL = "TestingRecommendationsList";
 const _TROAS = "TestRunObservabilityAlarmSummary";
 const _TRPS = "TestRunPolicySnapshot";
@@ -350,6 +394,8 @@ const _TRSED = "TestRunSourceEventDetail";
 const _TRSEE = "TestRunSourceEventError";
 const _TRSEL = "TestRunSourceEventList";
 const _TRSL = "TestRunSummaryList";
+const _TRSRD = "TestRunSuccessRateDetails";
+const _TRSRS = "TestRunSuccessRateSignal";
 const _TRSS = "TestRunSourceSummary";
 const _TRSSL = "TestRunSourceSummaryList";
 const _TRa = "TagResource";
@@ -362,10 +408,14 @@ const _TSS = "TestSourceSummary";
 const _TSSL = "TestSourceSummaryList";
 const _TSe = "TestSummary";
 const _TT = "TestTemplate";
+const _TTAI = "TestTemplateActionInput";
+const _TTAIL = "TestTemplateActionInputsList";
 const _TTP = "TestTemplateParameter";
 const _TTPL = "TestTemplateParameterList";
 const _TTS = "TestTemplateSummary";
 const _TTSL = "TestTemplateSummaryList";
+const _TTVS = "TestTemplateVersionSummary";
+const _TTVSL = "TestTemplateVersionSummaryList";
 const _UA = "UpdateAssertion";
 const _UAR = "UpdateAssertionRequest";
 const _UARp = "UpdateAssertionResponse";
@@ -397,6 +447,9 @@ const _USp = "UpdateSystem";
 const _UT = "UpdateTest";
 const _UTR = "UpdateTestRequest";
 const _UTRp = "UpdateTestResponse";
+const _UTT = "UpdateTestTemplate";
+const _UTTR = "UpdateTestTemplateRequest";
+const _UTTRp = "UpdateTestTemplateResponse";
 const _UUJ = "UpdateUserJourney";
 const _UUJR = "UpdateUserJourneyRequest";
 const _UUJRp = "UpdateUserJourneyResponse";
@@ -414,6 +467,7 @@ const _aIc = "accountId";
 const _aIct = "actionId";
 const _aIs = "assessmentId";
 const _aN = "assertionName";
+const _aNc = "actionName";
 const _aNl = "alarmName";
 const _aR = "awsRegion";
 const _aS = "availabilitySlo";
@@ -434,8 +488,8 @@ const _aU = "assertionUpdated";
 const _aZI = "availabilityZoneId";
 const _aZN = "availabilityZoneName";
 const _ac = "achievability";
-const _act = "actor";
-const _acti = "actions";
+const _act = "actions";
+const _acto = "actor";
 const _ad = "added";
 const _as = "assertion";
 const _ass = "assertions";
@@ -444,6 +498,7 @@ const _b = "billable";
 const _bAUC = "billableAssessmentUnitCount";
 const _bO = "bucketOwner";
 const _bP = "bucketPath";
+const _ba = "band";
 const _c = "client";
 const _cA = "createdAt";
 const _cAR = "crossAccountRoles";
@@ -491,7 +546,8 @@ const _eAx = "experimentArn";
 const _eAxp = "experimentArns";
 const _eB = "endedBefore";
 const _eC = "errorCode";
-const _eCv = "eventCount";
+const _eCv = "evaluationCriteria";
+const _eCve = "eventCount";
 const _eD = "eventDetails";
 const _eI = "externalId";
 const _eIv = "eventId";
@@ -509,9 +565,15 @@ const _f = "finding";
 const _fC = "failureCategory";
 const _fI = "findingId";
 const _fL = "fieldList";
+const _fMA = "failureModeAssessment";
+const _fMAR = "failureModeAssessmentRecency";
+const _fMFRR = "failureModeFindingResolutionRate";
+const _fMFS = "failureModeFindingSeverity";
 const _fRO = "failedReportOutput";
 const _fS = "findingsSummary";
+const _fa = "fair";
 const _g = "granularity";
+const _go = "good";
 const _h = "http";
 const _hE = "httpError";
 const _hQ = "httpQuery";
@@ -533,6 +595,7 @@ const _lRA = "lastRunAt";
 const _lRGI = "logicalResourceGroupId";
 const _lS = "labelSelector";
 const _lSV = "logSchemaVersion";
+const _lV = "latestVersion";
 const _la = "label";
 const _m = "message";
 const _mA = "multiAz";
@@ -541,6 +604,7 @@ const _mADRA = "multiAzDisasterRecoveryApproach";
 const _mAR = "multiAzRto";
 const _mARR = "multiAzRtoRpo";
 const _mARu = "multiAzRpo";
+const _mDIM = "maxDurationInMinutes";
 const _mE = "matchExpressions";
 const _mL = "matchLabels";
 const _mR = "multiRegion";
@@ -552,23 +616,30 @@ const _mRRu = "multiRegionRpo";
 const _mRa = "maxResults";
 const _mV = "maxValues";
 const _n = "name";
+const _nS = "newScore";
 const _nT = "nextToken";
 const _nV = "newValue";
 const _na = "namespaces";
 const _o = "operator";
 const _oA = "observabilityAlarm";
 const _oAU = "operatorAppUrl";
-const _oFC = "openFindingsCount";
+const _oFC = "openFindingCount";
+const _oFCp = "openFindingsCount";
+const _oHFC = "openHighFindingCount";
 const _oI = "ouId";
 const _oIr = "organizationId";
+const _oLFC = "openLowFindingCount";
+const _oMFC = "openMediumFindingCount";
 const _oR = "observabilityRecommendations";
 const _oRu = "outcomeReason";
+const _oS = "oldScore";
 const _oV = "oldValue";
 const _ou = "outcome";
 const _ov = "overview";
 const _p = "policy";
 const _pA = "policyArn";
 const _pATS = "policyAttachedToService";
+const _pAo = "policyAchievability";
 const _pC = "policyComponent";
 const _pD = "policyDeleted";
 const _pDFS = "policyDetachedFromService";
@@ -580,6 +651,7 @@ const _pS = "previousState";
 const _pSR = "policySharingRevoked";
 const _pSo = "policySummaries";
 const _pSol = "policySource";
+const _pTRC = "passedTestRunCount";
 const _pa = "parameters";
 const _pr = "provider";
 const _pro = "properties";
@@ -595,9 +667,11 @@ const _rAe = "rerunAssessment";
 const _rAes = "resourcesAdded";
 const _rC = "resourceConfiguration";
 const _rCe = "reportConfiguration";
+const _rCea = "reasonCode";
 const _rCes = "resourceCount";
 const _rD = "resourceDiscovery";
-const _rFC = "resolvedFindingsCount";
+const _rFC = "resolvedFindingCount";
+const _rFCe = "resolvedFindingsCount";
 const _rGR = "reportGenerationResult";
 const _rGRe = "reportGenerationResults";
 const _rI = "resourceId";
@@ -608,12 +682,15 @@ const _rN = "roleName";
 const _rO = "reportOutput";
 const _rOe = "reportOutputs";
 const _rR = "resourcesRemoved";
+const _rS = "resilienceScore";
 const _rSEI = "regionSwitchExecutionId";
 const _rSPA = "regionSwitchPlanArn";
 const _rT = "resourceType";
+const _rTD = "resolutionTargetDays";
 const _rTR = "resolvedTargetResources";
 const _rTe = "reportType";
 const _rTes = "resourceTags";
+const _rTesi = "resilienceTesting";
 const _rTeso = "resourceTypes";
 const _re = "resources";
 const _rea = "reasoning";
@@ -629,11 +706,13 @@ const _sAo = "sourceArn";
 const _sAou = "sourceAccount";
 const _sAt = "startedAt";
 const _sAta = "startedAfter";
+const _sAtar = "startAfter";
 const _sAy = "systemArn";
 const _sB = "sortBy";
 const _sBN = "s3BucketName";
 const _sC = "stopConditions";
 const _sCA = "successCriteriaAlarm";
+const _sCc = "scoringConfiguration";
 const _sCe = "servicesCount";
 const _sCer = "serviceCreated";
 const _sCu = "suggestedChanges";
@@ -675,43 +754,56 @@ const _sSA = "serviceSystemAssociated";
 const _sSAy = "systemServiceAssociated";
 const _sSD = "serviceSystemDisassociated";
 const _sSDy = "systemServiceDisassociated";
+const _sSu = "subScore";
 const _sSy = "systemSummaries";
-const _sT = "startTime";
+const _sT = "scoreThresholds";
+const _sTD = "stalenessThresholdDays";
 const _sTES = "serviceTopologyEdgeSummaries";
 const _sTR = "successfulTestRuns";
+const _sTt = "startTime";
 const _sUJC = "systemUserJourneyCreated";
 const _sUJD = "systemUserJourneyDeleted";
 const _sUJU = "systemUserJourneyUpdated";
 const _sWU = "serviceWorkflowUpdated";
 const _s_ = "s3";
+const _sc = "scope";
+const _sco = "score";
 const _se = "server";
 const _ser = "service";
 const _sev = "severity";
+const _si = "signals";
 const _so = "source";
 const _st = "state";
 const _sta = "status";
 const _su = "summary";
 const _sy = "system";
 const _t = "text";
+const _tB = "testBoundary";
 const _tBBIM = "timeBetweenBackupsInMinutes";
 const _tF = "totalFindings";
 const _tI = "testId";
 const _tIa = "targetInformation";
 const _tK = "tagKeys";
 const _tN = "targetName";
+const _tOD = "totalOpenDays";
 const _tR = "testingRecommendations";
+const _tRD = "totalResolutionDays";
 const _tRI = "testRunId";
 const _tRS = "testRunSources";
 const _tRSE = "testRunSourceEvents";
+const _tRSR = "testRunSuccessRate";
 const _tRe = "testRun";
 const _tRes = "testRuns";
 const _tS = "testSources";
 const _tSFU = "tfStateFileUrl";
-const _tT = "topologyType";
+const _tT = "testTemplate";
 const _tTA = "testTemplateArn";
 const _tTR = "totalTestRuns";
-const _tTe = "testTemplate";
-const _tTes = "testTemplates";
+const _tTRC = "totalTestRunCount";
+const _tTV = "testTemplateVersion";
+const _tTVe = "testTemplateVersions";
+const _tTe = "testTemplates";
+const _tTo = "topologyType";
 const _ta = "target";
 const _tag = "tags";
 const _te = "test";
@@ -731,9 +823,13 @@ const _uJs = "userJourneys";
 const _uN = "userName";
 const _v = "verdict";
 const _vAA = "v1AppArn";
+const _vCA = "versionCreatedAt";
+const _vD = "versionDescription";
 const _vPA = "v1PolicyArn";
 const _va = "value";
 const _val = "values";
+const _ve = "version";
+const _w = "weight";
 const n0 = "com.amazonaws.resiliencehubv2";
 
 // smithy-typescript generated code
@@ -896,8 +992,8 @@ export var CreatePolicyResponse$: StaticStructureSchema = [3, n0, _CPRr,
 ];
 export var CreateReportRequest$: StaticStructureSchema = [3, n0, _CRR,
   0,
-  [_sA, _rTe, _cT],
-  [0, 0, [0, 4]], 2
+  [_sA, _rTe, _tRI, _cT],
+  [0, 0, 0, [0, 4]], 2
 ];
 export var CreateReportResponse$: StaticStructureSchema = [3, n0, _CRRr,
   0,
@@ -946,13 +1042,33 @@ export var CreateSystemResponse$: StaticStructureSchema = [3, n0, _CSRrea,
 ];
 export var CreateTestRequest$: StaticStructureSchema = [3, n0, _CTR,
   0,
-  [_sA, _tTA, _lC, _sC, _rN, _pa],
-  [0, 0, () => LoggingConfiguration$, () => StopConditionList, 0, [2, n0, _TP, 0, 0, 64 | 0]], 2
+  [_sA, _tTA, _lC, _sC, _rN, _pa, _tTV],
+  [0, 0, () => LoggingConfiguration$, () => StopConditionList, 0, [2, n0, _TP, 0, 0, 64 | 0], 0], 2
 ];
 export var CreateTestResponse$: StaticStructureSchema = [3, n0, _CTRr,
   0,
   [_te],
   [() => Test$], 1
+];
+export var CreateTestTemplateRequest$: StaticStructureSchema = [3, n0, _CTTR,
+  0,
+  [_n, _d, _tB, _eCv, _act, _tag, _sE, _cT],
+  [0, 0, 0, 0, () => TestTemplateActionInputsList, [() => TagMap, 0], 2, [0, 4]], 5
+];
+export var CreateTestTemplateResponse$: StaticStructureSchema = [3, n0, _CTTRr,
+  0,
+  [_tT],
+  [[() => TestTemplate$, 0]], 1
+];
+export var CreateTestTemplateVersionRequest$: StaticStructureSchema = [3, n0, _CTTVR,
+  0,
+  [_tTA, _eCv, _act, _vD, _cT],
+  [0, 0, () => TestTemplateActionInputsList, 0, [0, 4]], 1
+];
+export var CreateTestTemplateVersionResponse$: StaticStructureSchema = [3, n0, _CTTVRr,
+  0,
+  [_tT],
+  [[() => TestTemplate$, 0]], 1
 ];
 export var CreateUserJourneyRequest$: StaticStructureSchema = [3, n0, _CUJR,
   0,
@@ -1064,6 +1180,16 @@ export var DeleteTestSourcesResponse$: StaticStructureSchema = [3, n0, _DTSRe,
   [],
   []
 ];
+export var DeleteTestTemplateRequest$: StaticStructureSchema = [3, n0, _DTTR,
+  0,
+  [_tTA],
+  [0], 1
+];
+export var DeleteTestTemplateResponse$: StaticStructureSchema = [3, n0, _DTTRe,
+  0,
+  [_tTA],
+  [0], 1
+];
 export var DeleteUserJourneyRequest$: StaticStructureSchema = [3, n0, _DUJR,
   0,
   [_sAy, _uJIs],
@@ -1111,7 +1237,7 @@ export var DisasterRecoverySource$: StaticStructureSchema = [3, n0, _DRS,
 ];
 export var EdgePropertySummary$: StaticStructureSchema = [3, n0, _EPS,
   0,
-  [_tT, _la],
+  [_tTo, _la],
   [0, 0]
 ];
 export var EffectivePolicyValues$: StaticStructureSchema = [3, n0, _EPV,
@@ -1148,6 +1274,36 @@ export var FailedReportOutput$: StaticStructureSchema = [3, n0, _FRO,
   0,
   [_eC, _eM],
   [0, 0], 1
+];
+export var FailureModeAssessmentRecencySignal$: StaticStructureSchema = [3, n0, _FMARS,
+  0,
+  [_sta, _w, _sTD],
+  [0, 1, 1]
+];
+export var FailureModeAssessmentSignals$: StaticStructureSchema = [3, n0, _FMAS,
+  0,
+  [_fMFS, _fMFRR, _pAo, _fMAR],
+  [() => FailureModeFindingSeveritySignal$, () => FailureModeFindingResolutionRateSignal$, () => PolicyAchievabilitySignal$, () => FailureModeAssessmentRecencySignal$]
+];
+export var FailureModeFindingResolutionRateDetails$: StaticStructureSchema = [3, n0, _FMFRRD,
+  0,
+  [_rFC, _tRD, _oFC, _tOD],
+  [1, 1, 1, 1]
+];
+export var FailureModeFindingResolutionRateSignal$: StaticStructureSchema = [3, n0, _FMFRRS,
+  0,
+  [_sta, _w, _rTD],
+  [0, 1, 1]
+];
+export var FailureModeFindingSeverityDetails$: StaticStructureSchema = [3, n0, _FMFSD,
+  0,
+  [_oHFC, _oMFC, _oLFC],
+  [1, 1, 1]
+];
+export var FailureModeFindingSeveritySignal$: StaticStructureSchema = [3, n0, _FMFSS,
+  0,
+  [_sta, _w],
+  [0, 1]
 ];
 export var Finding$: StaticStructureSchema = [3, n0, _F,
   0,
@@ -1188,6 +1344,26 @@ export var GetPolicyResponse$: StaticStructureSchema = [3, n0, _GPRe,
   0,
   [_p],
   [[() => Policy$, 0]], 1
+];
+export var GetResilienceScoreRequest$: StaticStructureSchema = [3, n0, _GRSR,
+  0,
+  [_sA, _si, _sT],
+  [0, () => ScoringSignals$, () => ScoreThresholds$], 1
+];
+export var GetResilienceScoreResponse$: StaticStructureSchema = [3, n0, _GRSRe,
+  0,
+  [_sA, _rS],
+  [0, () => ResilienceScore$], 1
+];
+export var GetScoringConfigurationRequest$: StaticStructureSchema = [3, n0, _GSCR,
+  0,
+  [],
+  []
+];
+export var GetScoringConfigurationResponse$: StaticStructureSchema = [3, n0, _GSCRe,
+  0,
+  [_sCc],
+  [() => ScoringConfiguration$], 1
 ];
 export var GetServiceRequest$: StaticStructureSchema = [3, n0, _GSR,
   0,
@@ -1231,13 +1407,13 @@ export var GetTestRunResponse$: StaticStructureSchema = [3, n0, _GTRRe,
 ];
 export var GetTestTemplateRequest$: StaticStructureSchema = [3, n0, _GTTR,
   0,
-  [_tTA],
-  [[0, { [_hQ]: _tTA }]], 1
+  [_tTA, _tTV],
+  [[0, { [_hQ]: _tTA }], [0, { [_hQ]: _tTV }]], 1
 ];
 export var GetTestTemplateResponse$: StaticStructureSchema = [3, n0, _GTTRe,
   0,
-  [_tTe],
-  [() => TestTemplate$], 1
+  [_tT],
+  [[() => TestTemplate$, 0]], 1
 ];
 export var GetUserJourneyRequest$: StaticStructureSchema = [3, n0, _GUJR,
   0,
@@ -1346,8 +1522,8 @@ export var ListPoliciesResponse$: StaticStructureSchema = [3, n0, _LPRi,
 ];
 export var ListPolicyEventsRequest$: StaticStructureSchema = [3, n0, _LPER,
   0,
-  [_pA, _eT, _sT, _eTn, _mRa, _nT],
-  [[0, { [_hQ]: _pA }], [64 | 0, { [_hQ]: _eT }], [4, { [_hQ]: _sT }], [4, { [_hQ]: _eTn }], [1, { [_hQ]: _mRa }], [0, { [_hQ]: _nT }]], 1
+  [_pA, _eT, _sTt, _eTn, _mRa, _nT],
+  [[0, { [_hQ]: _pA }], [64 | 0, { [_hQ]: _eT }], [4, { [_hQ]: _sTt }], [4, { [_hQ]: _eTn }], [1, { [_hQ]: _mRa }], [0, { [_hQ]: _nT }]], 1
 ];
 export var ListPolicyEventsResponse$: StaticStructureSchema = [3, n0, _LPERi,
   0,
@@ -1386,8 +1562,8 @@ export var ListResourcesResponse$: StaticStructureSchema = [3, n0, _LRRist,
 ];
 export var ListServiceEventsRequest$: StaticStructureSchema = [3, n0, _LSER,
   0,
-  [_sA, _eT, _sT, _eTn, _mRa, _nT],
-  [[0, { [_hQ]: _sA }], [64 | 0, { [_hQ]: _eT }], [4, { [_hQ]: _sT }], [4, { [_hQ]: _eTn }], [1, { [_hQ]: _mRa }], [0, { [_hQ]: _nT }]], 1
+  [_sA, _eT, _sTt, _eTn, _mRa, _nT],
+  [[0, { [_hQ]: _sA }], [64 | 0, { [_hQ]: _eT }], [4, { [_hQ]: _sTt }], [4, { [_hQ]: _eTn }], [1, { [_hQ]: _mRa }], [0, { [_hQ]: _nT }]], 1
 ];
 export var ListServiceEventsResponse$: StaticStructureSchema = [3, n0, _LSERi,
   0,
@@ -1403,6 +1579,16 @@ export var ListServiceFunctionsResponse$: StaticStructureSchema = [3, n0, _LSFRi
   0,
   [_sFe, _nT],
   [() => ServiceFunctionList, 0], 1
+];
+export var ListServiceScoreEventsRequest$: StaticStructureSchema = [3, n0, _LSSER,
+  0,
+  [_sA, _sTt, _eTn, _mRa, _nT],
+  [[0, { [_hQ]: _sA }], [4, { [_hQ]: _sTt }], [4, { [_hQ]: _eTn }], [1, { [_hQ]: _mRa }], [0, { [_hQ]: _nT }]], 1
+];
+export var ListServiceScoreEventsResponse$: StaticStructureSchema = [3, n0, _LSSERi,
+  0,
+  [_ev, _nT],
+  [() => ServiceScoreEventList, 0], 1
 ];
 export var ListServicesRequest$: StaticStructureSchema = [3, n0, _LSR,
   0,
@@ -1426,8 +1612,8 @@ export var ListServiceTopologyEdgesResponse$: StaticStructureSchema = [3, n0, _L
 ];
 export var ListSystemEventsRequest$: StaticStructureSchema = [3, n0, _LSERis,
   0,
-  [_sAy, _eT, _sT, _eTn, _mRa, _nT],
-  [[0, { [_hQ]: _sAy }], [64 | 0, { [_hQ]: _eT }], [4, { [_hQ]: _sT }], [4, { [_hQ]: _eTn }], [1, { [_hQ]: _mRa }], [0, { [_hQ]: _nT }]], 1
+  [_sAy, _eT, _sTt, _eTn, _mRa, _nT],
+  [[0, { [_hQ]: _sAy }], [64 | 0, { [_hQ]: _eT }], [4, { [_hQ]: _sTt }], [4, { [_hQ]: _eTn }], [1, { [_hQ]: _mRa }], [0, { [_hQ]: _nT }]], 1
 ];
 export var ListSystemEventsResponse$: StaticStructureSchema = [3, n0, _LSERist,
   0,
@@ -1526,13 +1712,23 @@ export var ListTestsResponse$: StaticStructureSchema = [3, n0, _LTRi,
 ];
 export var ListTestTemplatesRequest$: StaticStructureSchema = [3, n0, _LTTR,
   0,
-  [],
-  []
+  [_so, _mRa, _nT],
+  [[0, { [_hQ]: _so }], [1, { [_hQ]: _mRa }], [0, { [_hQ]: _nT }]]
 ];
 export var ListTestTemplatesResponse$: StaticStructureSchema = [3, n0, _LTTRi,
   0,
-  [_tTes],
-  [() => TestTemplateSummaryList], 1
+  [_tTe, _nT],
+  [() => TestTemplateSummaryList, 0], 1
+];
+export var ListTestTemplateVersionsRequest$: StaticStructureSchema = [3, n0, _LTTVR,
+  0,
+  [_tTA, _mRa, _nT],
+  [[0, { [_hQ]: _tTA }], [1, { [_hQ]: _mRa }], [0, { [_hQ]: _nT }]], 1
+];
+export var ListTestTemplateVersionsResponse$: StaticStructureSchema = [3, n0, _LTTVRi,
+  0,
+  [_tTVe, _nT],
+  [() => TestTemplateVersionSummaryList, 0], 1
 ];
 export var ListUserJourneysRequest$: StaticStructureSchema = [3, n0, _LUJR,
   0,
@@ -1584,6 +1780,11 @@ export var Policy$: StaticStructureSchema = [3, n0, _P,
   [_pA, _n, _d, _aS, _mA, _mR, _dR, _sE, _oIr, _kKI, _tag, _aSC, _cA, _uA],
   [0, 0, 0, () => AvailabilitySlo$, () => MultiAzTargets$, () => MultiRegionTargets$, () => DataRecoveryTargets$, 2, 0, 0, [() => TagMap, 0], 1, 4, 4], 2
 ];
+export var PolicyAchievabilitySignal$: StaticStructureSchema = [3, n0, _PAS,
+  0,
+  [_sta, _w],
+  [0, 1]
+];
 export var PolicyAttachedToServiceMetadata$: StaticStructureSchema = [3, n0, _PATSM,
   0,
   [_sA, _aIc],
@@ -1601,7 +1802,7 @@ export var PolicyDetachedFromServiceMetadata$: StaticStructureSchema = [3, n0, _
 ];
 export var PolicyEvent$: StaticStructureSchema = [3, n0, _PE,
   0,
-  [_eIv, _ti, _eTv, _pA, _act, _eD],
+  [_eIv, _ti, _eTv, _pA, _acto, _eD],
   [0, 4, 0, 0, () => EventActor$, () => PolicyEventDetails$], 6
 ];
 export var PolicyEventDetails$: StaticStructureSchema = [3, n0, _PED,
@@ -1618,6 +1819,16 @@ export var PolicySummary$: StaticStructureSchema = [3, n0, _PS,
   0,
   [_pA, _n, _aS, _mA, _mR, _dR, _sE, _oIr, _aSC, _cA, _uA],
   [0, 0, () => AvailabilitySlo$, () => MultiAzTargets$, () => MultiRegionTargets$, () => DataRecoveryTargets$, 2, 0, 1, 4, 4], 2
+];
+export var PutScoringConfigurationRequest$: StaticStructureSchema = [3, n0, _PSCR,
+  0,
+  [_sta, _sc, _si, _sT],
+  [0, 0, () => ScoringSignals$, () => ScoreThresholds$], 2
+];
+export var PutScoringConfigurationResponse$: StaticStructureSchema = [3, n0, _PSCRu,
+  0,
+  [_sCc],
+  [() => ScoringConfiguration$], 1
 ];
 export var PutTestSourcesRequest$: StaticStructureSchema = [3, n0, _PTSR,
   0,
@@ -1636,13 +1847,28 @@ export var QueryDataPoint$: StaticStructureSchema = [3, n0, _QDP,
 ];
 export var QueryRange$: StaticStructureSchema = [3, n0, _QR,
   0,
-  [_sT, _eTn, _g, _dP],
+  [_sTt, _eTn, _g, _dP],
   [4, 4, 0, () => QueryDataPointList], 4
 ];
 export var ReportGenerationResult$: StaticStructureSchema = [3, n0, _RGR,
   0,
   [_rTe, _sta, _sA, _aIs, _tRI, _tTA, _cA, _rO],
   [0, 0, 0, 0, 0, 0, 4, () => ReportOutput$], 2
+];
+export var ResilienceScore$: StaticStructureSchema = [3, n0, _RS,
+  0,
+  [_sco, _ba, _si],
+  [1, 0, () => ScoreSignalList]
+];
+export var ResilienceScoreSummary$: StaticStructureSchema = [3, n0, _RSS,
+  0,
+  [_sco, _ba],
+  [1, 0]
+];
+export var ResilienceTestingSignals$: StaticStructureSchema = [3, n0, _RTS,
+  0,
+  [_tRSR],
+  [() => TestRunSuccessRateSignal$]
 ];
 export var ResolvedTargetResource$: StaticStructureSchema = [3, n0, _RTR,
   0,
@@ -1674,15 +1900,35 @@ export var S3ReportOutputConfiguration$: StaticStructureSchema = [3, n0, _SROC,
   [_bP, _bO],
   [0, 0], 2
 ];
+export var ScoreSignal$: StaticStructureSchema = [3, n0, _SS,
+  0,
+  [_n, _w, _sta, _sSu, _de],
+  [0, 1, 0, 1, () => ScoreSignalDetails$], 3
+];
+export var ScoreThresholds$: StaticStructureSchema = [3, n0, _ST,
+  0,
+  [_go, _fa],
+  [1, 1]
+];
+export var ScoringConfiguration$: StaticStructureSchema = [3, n0, _SC,
+  0,
+  [_sta, _sc, _so, _si, _sT, _uA],
+  [0, 0, 0, () => ScoringSignals$, () => ScoreThresholds$, 4], 1
+];
+export var ScoringSignals$: StaticStructureSchema = [3, n0, _SSc,
+  0,
+  [_fMA, _rTesi],
+  [() => FailureModeAssessmentSignals$, () => ResilienceTestingSignals$]
+];
 export var Service$: StaticStructureSchema = [3, n0, _S,
   0,
-  [_sA, _n, _d, _aSsso, _pA, _reg, _pM, _dD, _ePV, _ac, _rCe, _kKI, _tag, _eAC, _rD, _aSs, _rAe, _oFC, _rFC, _oIr, _oI, _aIc, _dOAC, _cA, _uA],
-  [0, 0, 0, () => AssociatedSystemList, 0, 64 | 0, () => PermissionModel$, () => DependencyDiscoveryConfig$, () => EffectivePolicyValues$, () => Achievability$, () => ServiceReportConfiguration$, 0, [() => TagMap, 0], () => AssessmentCost$, () => ResourceDiscoveryStatus$, 0, 2, 1, 1, 0, 0, 0, () => DevOpsAgentConfigurationView$, 4, 4], 2
+  [_sA, _n, _d, _aSsso, _pA, _reg, _pM, _dD, _ePV, _ac, _rCe, _kKI, _tag, _eAC, _rD, _aSs, _rAe, _oFCp, _rFCe, _oIr, _oI, _aIc, _dOAC, _rS, _cA, _uA],
+  [0, 0, 0, () => AssociatedSystemList, 0, 64 | 0, () => PermissionModel$, () => DependencyDiscoveryConfig$, () => EffectivePolicyValues$, () => Achievability$, () => ServiceReportConfiguration$, 0, [() => TagMap, 0], () => AssessmentCost$, () => ResourceDiscoveryStatus$, 0, 2, 1, 1, 0, 0, 0, () => DevOpsAgentConfigurationView$, () => ResilienceScore$, 4, 4], 2
 ];
 export var ServiceAchievabilityUpdatedMetadata$: StaticStructureSchema = [3, n0, _SAUM,
   0,
-  [_aIs, _aS, _mARR, _mRRR],
-  [0, 0, 0, 0]
+  [_aIs, _aS, _mARR, _mRRR, _dRTBB],
+  [0, 0, 0, 0, 0]
 ];
 export var ServiceCreatedMetadata$: StaticStructureSchema = [3, n0, _SCM,
   0,
@@ -1696,7 +1942,7 @@ export var ServiceDeletedMetadata$: StaticStructureSchema = [3, n0, _SDM,
 ];
 export var ServiceEvent$: StaticStructureSchema = [3, n0, _SE,
   0,
-  [_eIv, _ti, _eTv, _sA, _act, _eD],
+  [_eIv, _ti, _eTv, _sA, _acto, _eD],
   [0, 4, 0, 0, () => EventActor$, () => ServiceEventDetails$], 6
 ];
 export var ServiceEventDetails$: StaticStructureSchema = [3, n0, _SED,
@@ -1779,10 +2025,20 @@ export var ServiceResourcesDisassociatedMetadata$: StaticStructureSchema = [3, n
   [_rCes, _rTeso],
   [1, 64 | 0]
 ];
-export var ServiceSummary$: StaticStructureSchema = [3, n0, _SS,
+export var ServiceScoreEvent$: StaticStructureSchema = [3, n0, _SSE,
   0,
-  [_sA, _n, _aSsso, _reg, _pA, _aSs, _dOAS, _dOASA, _oFC, _rFC, _dD, _ac, _oIr, _oI, _aIc, _cA, _uA],
-  [0, 0, () => AssociatedSystemList, 64 | 0, 0, 0, 0, 0, 1, 1, () => DependencyDiscoveryConfig$, () => Achievability$, 0, 0, 0, 4, 4], 2
+  [_eIv, _ti, _sA, _eTv, _oS, _nS, _ba, _eD],
+  [0, 4, 0, 0, 1, 1, 0, () => ServiceScoreEventDetails$], 4
+];
+export var ServiceScoreEventDetails$: StaticStructureSchema = [3, n0, _SSED,
+  0,
+  [_tit, _d],
+  [0, 0], 1
+];
+export var ServiceSummary$: StaticStructureSchema = [3, n0, _SSe,
+  0,
+  [_sA, _n, _aSsso, _reg, _pA, _aSs, _dOAS, _dOASA, _oFCp, _rFCe, _dD, _ac, _oIr, _oI, _aIc, _rS, _cA, _uA],
+  [0, 0, () => AssociatedSystemList, 64 | 0, 0, 0, 0, 0, 1, 1, () => DependencyDiscoveryConfig$, () => Achievability$, 0, 0, 0, () => ResilienceScoreSummary$, 4, 4], 2
 ];
 export var ServiceSystemAssociatedMetadata$: StaticStructureSchema = [3, n0, _SSAM,
   0,
@@ -1839,7 +2095,7 @@ export var StartTestRunResponse$: StaticStructureSchema = [3, n0, _STRRt,
   [_tRI, _sta, _eAxp],
   [0, 0, 64 | 0], 3
 ];
-export var StopCondition$: StaticStructureSchema = [3, n0, _SC,
+export var StopCondition$: StaticStructureSchema = [3, n0, _SCt,
   0,
   [_so, _va],
   [0, 0], 2
@@ -1854,7 +2110,7 @@ export var StopTestRunResponse$: StaticStructureSchema = [3, n0, _STRRtop,
   [_tRI, _sta],
   [0, 0], 2
 ];
-export var StringChange$: StaticStructureSchema = [3, n0, _SCt,
+export var StringChange$: StaticStructureSchema = [3, n0, _SCtr,
   0,
   [_oV, _nV],
   [0, 0]
@@ -1886,7 +2142,7 @@ export var SystemDeletedMetadata$: StaticStructureSchema = [3, n0, _SDMy,
 ];
 export var SystemEvent$: StaticStructureSchema = [3, n0, _SEy,
   0,
-  [_eIv, _ti, _eTv, _sAy, _act, _eD],
+  [_eIv, _ti, _eTv, _sAy, _acto, _eD],
   [0, 4, 0, 0, () => EventActor$, () => SystemEventDetails$], 6
 ];
 export var SystemEventDetails$: StaticStructureSchema = [3, n0, _SEDy,
@@ -1951,13 +2207,13 @@ export var TargetSource$: StaticStructureSchema = [3, n0, _TS,
 ];
 export var Test$: StaticStructureSchema = [3, n0, _T,
   0,
-  [_tI, _tTA, _sA, _n, _tTR, _sTR, _cTr, _acti, _lC, _sC, _rN, _pa],
-  [0, 0, 0, 0, 1, 1, 4, () => TestActionList, () => LoggingConfiguration$, () => StopConditionList, 0, [2, n0, _TP, 0, 0, 64 | 0]], 7
+  [_tI, _tTA, _sA, _n, _tTR, _sTR, _cTr, _tTV, _act, _lC, _sC, _rN, _pa, _eCv, _tB, _mDIM],
+  [0, 0, 0, 0, 1, 1, 4, 0, () => TestActionList, () => LoggingConfiguration$, () => StopConditionList, 0, [2, n0, _TP, 0, 0, 64 | 0], 0, 0, 1], 7
 ];
 export var TestAction$: StaticStructureSchema = [3, n0, _TA,
   0,
-  [_aIct, _rT, _d],
-  [0, 0, 0], 2
+  [_aIct, _rT, _d, _aNc, _pa, _sAtar],
+  [0, 0, 0, 0, 128 | 0, 64 | 0], 2
 ];
 export var TestingRecommendation$: StaticStructureSchema = [3, n0, _TR,
   0,
@@ -1966,13 +2222,18 @@ export var TestingRecommendation$: StaticStructureSchema = [3, n0, _TR,
 ];
 export var TestRun$: StaticStructureSchema = [3, n0, _TRe,
   0,
-  [_tRI, _tI, _sta, _sAt, _tTA, _sA, _eA, _ex, _eCv, _pa, _eM, _sC, _lC, _rN, _rCe, _p, _rO, _rSPA, _rSEI, _pM, _reg, _aT, _dOAI],
-  [0, 0, 0, 4, 0, 0, 4, () => ExperimentDetailsList, 1, [2, n0, _TP, 0, 0, 64 | 0], 0, () => StopConditionList, () => LoggingConfiguration$, 0, () => TestRunReportConfiguration$, () => TestRunPolicySnapshot$, () => ReportGenerationResult$, 0, 0, () => PermissionModel$, 64 | 0, 0, () => DevOpsAgentInvestigation$], 5
+  [_tRI, _tI, _sta, _sAt, _tTA, _sA, _eA, _ex, _eCve, _pa, _mDIM, _eM, _rCea, _sC, _lC, _rN, _tTV, _rCe, _p, _ePV, _rO, _rSPA, _rSEI, _pM, _reg, _aT, _dOAI],
+  [0, 0, 0, 4, 0, 0, 4, () => ExperimentDetailsList, 1, [2, n0, _TP, 0, 0, 64 | 0], 1, 0, 0, () => StopConditionList, () => LoggingConfiguration$, 0, 0, () => TestRunReportConfiguration$, () => TestRunPolicySnapshot$, () => TestRunEffectivePolicyValues$, () => ReportGenerationResult$, 0, 0, () => PermissionModel$, 64 | 0, 0, () => DevOpsAgentInvestigation$], 5
 ];
 export var TestRunDependencySummary$: StaticStructureSchema = [3, n0, _TRDS,
   0,
   [_dN, _dNn, _cr, _so, _dI, _l, _sR, _pr],
   [0, 0, 0, 0, 0, 0, 64 | 0, 0], 4
+];
+export var TestRunEffectivePolicyValues$: StaticStructureSchema = [3, n0, _TREPV,
+  0,
+  [_aS, _mAR, _mARu, _mADA, _mRR, _mRRu, _mRDA, _dRTBB],
+  [() => SloSource$, () => TargetSource$, () => TargetSource$, () => DisasterRecoverySource$, () => TargetSource$, () => TargetSource$, () => DisasterRecoverySource$, () => TargetSource$]
 ];
 export var TestRunEvent$: StaticStructureSchema = [3, n0, _TRE,
   0,
@@ -2009,20 +2270,35 @@ export var TestRunSuccessCriteriaAlarmSummary$: StaticStructureSchema = [3, n0, 
   [_aA, _aNl, _regi, _aIc, _ou, _oRu],
   [0, 0, 0, 0, 0, 0], 4
 ];
+export var TestRunSuccessRateDetails$: StaticStructureSchema = [3, n0, _TRSRD,
+  0,
+  [_tTRC, _pTRC],
+  [1, 1]
+];
+export var TestRunSuccessRateSignal$: StaticStructureSchema = [3, n0, _TRSRS,
+  0,
+  [_sta, _w],
+  [0, 1]
+];
 export var TestRunSummary$: StaticStructureSchema = [3, n0, _TRS,
   0,
-  [_tRI, _sta, _sAt, _tTA, _eA, _sA, _eM, _aT],
-  [0, 0, 4, 0, 4, 0, 0, 0], 4
+  [_tRI, _sta, _sAt, _tTA, _eA, _tTV, _sA, _eM, _rCea, _aT],
+  [0, 0, 4, 0, 4, 0, 0, 0, 0, 0], 4
 ];
 export var TestSummary$: StaticStructureSchema = [3, n0, _TSe,
   0,
-  [_tI, _tTA, _sA, _tTR, _sTR, _cTr],
-  [0, 0, 0, 1, 1, 4], 6
+  [_tI, _tTA, _sA, _tTR, _sTR, _cTr, _tTV],
+  [0, 0, 0, 1, 1, 4, 0], 6
 ];
 export var TestTemplate$: StaticStructureSchema = [3, n0, _TT,
   0,
-  [_tTA, _n, _d, _pa, _acti],
-  [0, 0, 0, () => TestTemplateParameterList, () => TestActionList], 2
+  [_tTA, _n, _tB, _eCv, _d, _vD, _pa, _act, _mDIM, _ve, _cA, _uA, _vCA, _tag, _sE, _oIr],
+  [0, 0, 0, 0, 0, 0, () => TestTemplateParameterList, () => TestActionList, 1, 0, 4, 4, 4, [() => TagMap, 0], 2, 0], 2
+];
+export var TestTemplateActionInput$: StaticStructureSchema = [3, n0, _TTAI,
+  0,
+  [_aNc, _aIct, _pa, _sAtar],
+  [0, 0, 128 | 0, 64 | 0], 2
 ];
 export var TestTemplateParameter$: StaticStructureSchema = [3, n0, _TTP,
   0,
@@ -2031,8 +2307,13 @@ export var TestTemplateParameter$: StaticStructureSchema = [3, n0, _TTP,
 ];
 export var TestTemplateSummary$: StaticStructureSchema = [3, n0, _TTS,
   0,
-  [_tTA, _n, _d],
-  [0, 0, 0], 3
+  [_tTA, _n, _d, _tB, _lV, _so, _cA, _sE, _oIr],
+  [0, 0, 0, 0, 0, 0, 4, 2, 0], 3
+];
+export var TestTemplateVersionSummary$: StaticStructureSchema = [3, n0, _TTVS,
+  0,
+  [_tTA, _n, _d, _vD, _vCA, _ve],
+  [0, 0, 0, 0, 4, 0], 2
 ];
 export var UntagResourceRequest$: StaticStructureSchema = [3, n0, _URR,
   0,
@@ -2116,13 +2397,23 @@ export var UpdateSystemResponse$: StaticStructureSchema = [3, n0, _USRpda,
 ];
 export var UpdateTestRequest$: StaticStructureSchema = [3, n0, _UTR,
   0,
-  [_tI, _sA, _lC, _sC, _rN, _pa],
-  [0, 0, () => LoggingConfiguration$, () => StopConditionList, 0, [2, n0, _TP, 0, 0, 64 | 0]], 2
+  [_tI, _sA, _lC, _sC, _rN, _pa, _tTV],
+  [0, 0, () => LoggingConfiguration$, () => StopConditionList, 0, [2, n0, _TP, 0, 0, 64 | 0], 0], 2
 ];
 export var UpdateTestResponse$: StaticStructureSchema = [3, n0, _UTRp,
   0,
   [_te],
   [() => Test$], 1
+];
+export var UpdateTestTemplateRequest$: StaticStructureSchema = [3, n0, _UTTR,
+  0,
+  [_tTA, _d, _sE],
+  [0, 0, 2], 1
+];
+export var UpdateTestTemplateResponse$: StaticStructureSchema = [3, n0, _UTTRp,
+  0,
+  [_tT],
+  [[() => TestTemplate$, 0]], 1
 ];
 export var UpdateUserJourneyRequest$: StaticStructureSchema = [3, n0, _UUJR,
   0,
@@ -2226,6 +2517,9 @@ var ResourceTagList: StaticListSchema = [1, n0, _RTL,
 ];
 var ResourceTypeFilterList = 64 | 0;
 var ResourceTypeList = 64 | 0;
+var ScoreSignalList: StaticListSchema = [1, n0, _SSL,
+  0, () => ScoreSignal$
+];
 var ServiceEventList: StaticListSchema = [1, n0, _SEL,
   0, () => ServiceEvent$
 ];
@@ -2239,7 +2533,10 @@ var ServiceReferenceList: StaticListSchema = [1, n0, _SRL,
 var ServiceResourceList: StaticListSchema = [1, n0, _SRLe,
   0, () => ServiceResource$
 ];
-var ServiceSummaryList: StaticListSchema = [1, n0, _SSL,
+var ServiceScoreEventList: StaticListSchema = [1, n0, _SSEL,
+  0, () => ServiceScoreEvent$
+];
+var ServiceSummaryList: StaticListSchema = [1, n0, _SSLe,
   0, () => ServiceSummary$
 ];
 var ServiceTopologyEdgeSummaryList: StaticListSchema = [1, n0, _STESL,
@@ -2291,11 +2588,18 @@ var TestSourceSummaryList: StaticListSchema = [1, n0, _TSSL,
 var TestSummaryList: StaticListSchema = [1, n0, _TSL,
   0, () => TestSummary$
 ];
+var TestTemplateActionInputsList: StaticListSchema = [1, n0, _TTAIL,
+  0, () => TestTemplateActionInput$
+];
+var TestTemplateActionStartAfterList = 64 | 0;
 var TestTemplateParameterList: StaticListSchema = [1, n0, _TTPL,
   0, () => TestTemplateParameter$
 ];
 var TestTemplateSummaryList: StaticListSchema = [1, n0, _TTSL,
   0, () => TestTemplateSummary$
+];
+var TestTemplateVersionSummaryList: StaticListSchema = [1, n0, _TTVSL,
+  0, () => TestTemplateVersionSummary$
 ];
 var UserJourneyIdList = 64 | 0;
 var UserJourneyNameList = 64 | 0;
@@ -2316,6 +2620,7 @@ var TestParameters: StaticMapSchema = [2, n0, _TP,
   0, 0, 64 | 0
 ];
 var TestRunEventAttributes = 128 | 0;
+var TestTemplateActionParameters = 128 | 0;
 export var PolicyEventMetadata$: StaticUnionSchema = [4, n0, _PEM,
   0,
   [_pATS, _pDFS, _pSR, _pD],
@@ -2335,6 +2640,11 @@ export var ResourceConfiguration$: StaticUnionSchema = [4, n0, _RC,
   0,
   [_rTes, _cSA, _tSFU, _ek, _dFSU],
   [() => ResourceTagList, 0, 0, [() => EksSource$, 0], 0]
+];
+export var ScoreSignalDetails$: StaticUnionSchema = [4, n0, _SSD,
+  0,
+  [_fMFS, _fMFRR, _tRSR],
+  [() => FailureModeFindingSeverityDetails$, () => FailureModeFindingResolutionRateDetails$, () => TestRunSuccessRateDetails$]
 ];
 export var ServiceEventMetadata$: StaticUnionSchema = [4, n0, _SEM,
   0,
@@ -2393,6 +2703,12 @@ export var CreateSystem$: StaticOperationSchema = [9, n0, _CSr,
 export var CreateTest$: StaticOperationSchema = [9, n0, _CT,
   { [_h]: ["POST", "/v2/create-test", 200] }, () => CreateTestRequest$, () => CreateTestResponse$
 ];
+export var CreateTestTemplate$: StaticOperationSchema = [9, n0, _CTT,
+  { [_h]: ["POST", "/v2/create-test-template", 200] }, () => CreateTestTemplateRequest$, () => CreateTestTemplateResponse$
+];
+export var CreateTestTemplateVersion$: StaticOperationSchema = [9, n0, _CTTV,
+  { [_h]: ["POST", "/v2/create-test-template-version", 200] }, () => CreateTestTemplateVersionRequest$, () => CreateTestTemplateVersionResponse$
+];
 export var CreateUserJourney$: StaticOperationSchema = [9, n0, _CUJ,
   { [_h]: ["POST", "/v2/create-user-journey", 200] }, () => CreateUserJourneyRequest$, () => CreateUserJourneyResponse$
 ];
@@ -2423,6 +2739,9 @@ export var DeleteTest$: StaticOperationSchema = [9, n0, _DT,
 export var DeleteTestSources$: StaticOperationSchema = [9, n0, _DTS,
   { [_h]: ["POST", "/v2/delete-test-sources", 200] }, () => DeleteTestSourcesRequest$, () => DeleteTestSourcesResponse$
 ];
+export var DeleteTestTemplate$: StaticOperationSchema = [9, n0, _DTT,
+  { [_h]: ["POST", "/v2/delete-test-template", 200] }, () => DeleteTestTemplateRequest$, () => DeleteTestTemplateResponse$
+];
 export var DeleteUserJourney$: StaticOperationSchema = [9, n0, _DUJ,
   { [_h]: ["POST", "/v2/delete-user-journey", 200] }, () => DeleteUserJourneyRequest$, () => DeleteUserJourneyResponse$
 ];
@@ -2434,6 +2753,12 @@ export var GetFailureModeFinding$: StaticOperationSchema = [9, n0, _GFMF,
 ];
 export var GetPolicy$: StaticOperationSchema = [9, n0, _GP,
   { [_h]: ["GET", "/v2/get-policy", 200] }, () => GetPolicyRequest$, () => GetPolicyResponse$
+];
+export var GetResilienceScore$: StaticOperationSchema = [9, n0, _GRS,
+  { [_h]: ["POST", "/v2/get-resilience-score", 200] }, () => GetResilienceScoreRequest$, () => GetResilienceScoreResponse$
+];
+export var GetScoringConfiguration$: StaticOperationSchema = [9, n0, _GSC,
+  { [_h]: ["GET", "/v2/get-scoring-configuration", 200] }, () => GetScoringConfigurationRequest$, () => GetScoringConfigurationResponse$
 ];
 export var GetService$: StaticOperationSchema = [9, n0, _GS,
   { [_h]: ["GET", "/v2/get-service", 200] }, () => GetServiceRequest$, () => GetServiceResponse$
@@ -2498,6 +2823,9 @@ export var ListServiceFunctions$: StaticOperationSchema = [9, n0, _LSF,
 export var ListServices$: StaticOperationSchema = [9, n0, _LS,
   { [_h]: ["GET", "/v2/list-services", 200] }, () => ListServicesRequest$, () => ListServicesResponse$
 ];
+export var ListServiceScoreEvents$: StaticOperationSchema = [9, n0, _LSSE,
+  { [_h]: ["GET", "/v2/list-service-score-events", 200] }, () => ListServiceScoreEventsRequest$, () => ListServiceScoreEventsResponse$
+];
 export var ListServiceTopologyEdges$: StaticOperationSchema = [9, n0, _LSTE,
   { [_h]: ["GET", "/v2/list-service-topology-edges", 200] }, () => ListServiceTopologyEdgesRequest$, () => ListServiceTopologyEdgesResponse$
 ];
@@ -2534,8 +2862,14 @@ export var ListTestSources$: StaticOperationSchema = [9, n0, _LTS,
 export var ListTestTemplates$: StaticOperationSchema = [9, n0, _LTT,
   { [_h]: ["GET", "/v2/list-test-templates", 200] }, () => ListTestTemplatesRequest$, () => ListTestTemplatesResponse$
 ];
+export var ListTestTemplateVersions$: StaticOperationSchema = [9, n0, _LTTV,
+  { [_h]: ["GET", "/v2/list-test-template-versions", 200] }, () => ListTestTemplateVersionsRequest$, () => ListTestTemplateVersionsResponse$
+];
 export var ListUserJourneys$: StaticOperationSchema = [9, n0, _LUJ,
   { [_h]: ["GET", "/v2/list-user-journeys", 200] }, () => ListUserJourneysRequest$, () => ListUserJourneysResponse$
+];
+export var PutScoringConfiguration$: StaticOperationSchema = [9, n0, _PSC,
+  { [_h]: ["POST", "/v2/put-scoring-configuration", 200] }, () => PutScoringConfigurationRequest$, () => PutScoringConfigurationResponse$
 ];
 export var PutTestSources$: StaticOperationSchema = [9, n0, _PTS,
   { [_h]: ["POST", "/v2/put-test-sources", 200] }, () => PutTestSourcesRequest$, () => PutTestSourcesResponse$
@@ -2581,6 +2915,9 @@ export var UpdateSystem$: StaticOperationSchema = [9, n0, _USp,
 ];
 export var UpdateTest$: StaticOperationSchema = [9, n0, _UT,
   { [_h]: ["POST", "/v2/update-test", 200] }, () => UpdateTestRequest$, () => UpdateTestResponse$
+];
+export var UpdateTestTemplate$: StaticOperationSchema = [9, n0, _UTT,
+  { [_h]: ["POST", "/v2/update-test-template", 200] }, () => UpdateTestTemplateRequest$, () => UpdateTestTemplateResponse$
 ];
 export var UpdateUserJourney$: StaticOperationSchema = [9, n0, _UUJ,
   { [_h]: ["POST", "/v2/update-user-journey", 200] }, () => UpdateUserJourneyRequest$, () => UpdateUserJourneyResponse$

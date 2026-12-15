@@ -3,12 +3,15 @@ import {
   Action$,
   ArchiveRetainRule$,
   ArchiveRule$,
+  CopyInterval$,
+  CopyIntervalUnitValues,
   CreateLifecyclePolicy$,
   CreateLifecyclePolicyCommand,
   CreateLifecyclePolicyRequest$,
   CreateLifecyclePolicyResponse$,
   CreateRule$,
   CrossRegionCopyAction$,
+  CrossRegionCopyConfiguration$,
   CrossRegionCopyDeprecateRule$,
   CrossRegionCopyRetainRule$,
   CrossRegionCopyRule$,
@@ -54,6 +57,7 @@ import {
   ListTagsForResourceRequest$,
   ListTagsForResourceResponse$,
   LocationValues,
+  PolicyClassValues,
   PolicyDetails$,
   PolicyLanguageValues,
   PolicyTypeValues,
@@ -108,10 +112,12 @@ assert(typeof UpdateLifecyclePolicy$ === "object");
 assert(typeof Action$ === "object");
 assert(typeof ArchiveRetainRule$ === "object");
 assert(typeof ArchiveRule$ === "object");
+assert(typeof CopyInterval$ === "object");
 assert(typeof CreateLifecyclePolicyRequest$ === "object");
 assert(typeof CreateLifecyclePolicyResponse$ === "object");
 assert(typeof CreateRule$ === "object");
 assert(typeof CrossRegionCopyAction$ === "object");
+assert(typeof CrossRegionCopyConfiguration$ === "object");
 assert(typeof CrossRegionCopyDeprecateRule$ === "object");
 assert(typeof CrossRegionCopyRetainRule$ === "object");
 assert(typeof CrossRegionCopyRule$ === "object");
@@ -147,6 +153,7 @@ assert(typeof UntagResourceResponse$ === "object");
 assert(typeof UpdateLifecyclePolicyRequest$ === "object");
 assert(typeof UpdateLifecyclePolicyResponse$ === "object");
 // enums
+assert(typeof CopyIntervalUnitValues === "object");
 assert(typeof DefaultPoliciesTypeValues === "object");
 assert(typeof DefaultPolicyTypeValues === "object");
 assert(typeof EventSourceValues === "object");
@@ -155,6 +162,7 @@ assert(typeof ExecutionHandlerServiceValues === "object");
 assert(typeof GettablePolicyStateValues === "object");
 assert(typeof IntervalUnitValues === "object");
 assert(typeof LocationValues === "object");
+assert(typeof PolicyClassValues === "object");
 assert(typeof PolicyLanguageValues === "object");
 assert(typeof PolicyTypeValues === "object");
 assert(typeof ResourceLocationValues === "object");

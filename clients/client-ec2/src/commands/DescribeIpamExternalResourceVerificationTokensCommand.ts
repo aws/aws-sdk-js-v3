@@ -5,7 +5,7 @@ import { _ep0, _mw0, command } from "../commandBuilder";
 import type {
   DescribeIpamExternalResourceVerificationTokensRequest,
   DescribeIpamExternalResourceVerificationTokensResult,
-} from "../models/models_4";
+} from "../models/models_5";
 import { DescribeIpamExternalResourceVerificationTokens$ } from "../schemas/schemas_0";
 
 /**

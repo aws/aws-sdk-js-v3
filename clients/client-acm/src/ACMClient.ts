@@ -87,6 +87,14 @@ import type {
   DeleteCertificateCommandOutput,
 } from "./commands/DeleteCertificateCommand";
 import type {
+  DeleteMemberCertificateAuthorityCommandInput,
+  DeleteMemberCertificateAuthorityCommandOutput,
+} from "./commands/DeleteMemberCertificateAuthorityCommand";
+import type {
+  DeleteMemberCertificateCommandInput,
+  DeleteMemberCertificateCommandOutput,
+} from "./commands/DeleteMemberCertificateCommand";
+import type {
   DescribeAcmeAccountCommandInput,
   DescribeAcmeAccountCommandOutput,
 } from "./commands/DescribeAcmeAccountCommand";
@@ -120,6 +128,14 @@ import type {
 } from "./commands/GetAcmeExternalAccountBindingCredentialsCommand";
 import type { GetCertificateCommandInput, GetCertificateCommandOutput } from "./commands/GetCertificateCommand";
 import type {
+  GetInventoryConfigurationCommandInput,
+  GetInventoryConfigurationCommandOutput,
+} from "./commands/GetInventoryConfigurationCommand";
+import type {
+  GetInventoryInsightsCommandInput,
+  GetInventoryInsightsCommandOutput,
+} from "./commands/GetInventoryInsightsCommand";
+import type {
   ImportCertificateCommandInput,
   ImportCertificateCommandOutput,
 } from "./commands/ImportCertificateCommand";
@@ -142,6 +158,18 @@ import type {
 } from "./commands/ListCertificateDomainValidationsCommand";
 import type { ListCertificatesCommandInput, ListCertificatesCommandOutput } from "./commands/ListCertificatesCommand";
 import type {
+  ListInventoryFindingsCommandInput,
+  ListInventoryFindingsCommandOutput,
+} from "./commands/ListInventoryFindingsCommand";
+import type {
+  ListInventoryRelatedResourcesCommandInput,
+  ListInventoryRelatedResourcesCommandOutput,
+} from "./commands/ListInventoryRelatedResourcesCommand";
+import type {
+  ListInventoryUsagesCommandInput,
+  ListInventoryUsagesCommandOutput,
+} from "./commands/ListInventoryUsagesCommand";
+import type {
   ListTagsForCertificateCommandInput,
   ListTagsForCertificateCommandOutput,
 } from "./commands/ListTagsForCertificateCommand";
@@ -154,10 +182,18 @@ import type {
   PutAccountConfigurationCommandOutput,
 } from "./commands/PutAccountConfigurationCommand";
 import type {
+  PutInventoryConfigurationCommandInput,
+  PutInventoryConfigurationCommandOutput,
+} from "./commands/PutInventoryConfigurationCommand";
+import type {
   RemoveTagsFromCertificateCommandInput,
   RemoveTagsFromCertificateCommandOutput,
 } from "./commands/RemoveTagsFromCertificateCommand";
 import type { RenewCertificateCommandInput, RenewCertificateCommandOutput } from "./commands/RenewCertificateCommand";
+import type {
+  RenewMemberCertificateCommandInput,
+  RenewMemberCertificateCommandOutput,
+} from "./commands/RenewMemberCertificateCommand";
 import type {
   RequestCertificateCommandInput,
   RequestCertificateCommandOutput,
@@ -166,6 +202,10 @@ import type {
   ResendValidationEmailCommandInput,
   ResendValidationEmailCommandOutput,
 } from "./commands/ResendValidationEmailCommand";
+import type {
+  RestoreMemberCertificateAuthorityCommandInput,
+  RestoreMemberCertificateAuthorityCommandOutput,
+} from "./commands/RestoreMemberCertificateAuthorityCommand";
 import type {
   RevokeAcmeAccountCommandInput,
   RevokeAcmeAccountCommandOutput,
@@ -179,9 +219,18 @@ import type {
   RevokeCertificateCommandOutput,
 } from "./commands/RevokeCertificateCommand";
 import type {
+  RevokeMemberCertificateCommandInput,
+  RevokeMemberCertificateCommandOutput,
+} from "./commands/RevokeMemberCertificateCommand";
+import type {
+  RevokeMemberIssuedCertificateCommandInput,
+  RevokeMemberIssuedCertificateCommandOutput,
+} from "./commands/RevokeMemberIssuedCertificateCommand";
+import type {
   SearchCertificatesCommandInput,
   SearchCertificatesCommandOutput,
 } from "./commands/SearchCertificatesCommand";
+import type { SearchInventoryCommandInput, SearchInventoryCommandOutput } from "./commands/SearchInventoryCommand";
 import type { TagResourceCommandInput, TagResourceCommandOutput } from "./commands/TagResourceCommand";
 import type { UntagResourceCommandInput, UntagResourceCommandOutput } from "./commands/UntagResourceCommand";
 import type {
@@ -196,6 +245,14 @@ import type {
   UpdateCertificateOptionsCommandInput,
   UpdateCertificateOptionsCommandOutput,
 } from "./commands/UpdateCertificateOptionsCommand";
+import type {
+  UpdateMemberCertificateAuthorityCommandInput,
+  UpdateMemberCertificateAuthorityCommandOutput,
+} from "./commands/UpdateMemberCertificateAuthorityCommand";
+import type {
+  UpdateMemberCertificateOptionsCommandInput,
+  UpdateMemberCertificateOptionsCommandOutput,
+} from "./commands/UpdateMemberCertificateOptionsCommand";
 import {
   type ClientInputEndpointParameters,
   type ClientResolvedEndpointParameters,
@@ -219,6 +276,8 @@ export type ServiceInputTypes =
   | DeleteAcmeEndpointCommandInput
   | DeleteAcmeExternalAccountBindingCommandInput
   | DeleteCertificateCommandInput
+  | DeleteMemberCertificateAuthorityCommandInput
+  | DeleteMemberCertificateCommandInput
   | DescribeAcmeAccountCommandInput
   | DescribeAcmeDomainValidationCommandInput
   | DescribeAcmeEndpointCommandInput
@@ -228,6 +287,8 @@ export type ServiceInputTypes =
   | GetAccountConfigurationCommandInput
   | GetAcmeExternalAccountBindingCredentialsCommandInput
   | GetCertificateCommandInput
+  | GetInventoryConfigurationCommandInput
+  | GetInventoryInsightsCommandInput
   | ImportCertificateCommandInput
   | ListAcmeAccountsCommandInput
   | ListAcmeDomainValidationsCommandInput
@@ -235,22 +296,33 @@ export type ServiceInputTypes =
   | ListAcmeExternalAccountBindingsCommandInput
   | ListCertificateDomainValidationsCommandInput
   | ListCertificatesCommandInput
+  | ListInventoryFindingsCommandInput
+  | ListInventoryRelatedResourcesCommandInput
+  | ListInventoryUsagesCommandInput
   | ListTagsForCertificateCommandInput
   | ListTagsForResourceCommandInput
   | PutAccountConfigurationCommandInput
+  | PutInventoryConfigurationCommandInput
   | RemoveTagsFromCertificateCommandInput
   | RenewCertificateCommandInput
+  | RenewMemberCertificateCommandInput
   | RequestCertificateCommandInput
   | ResendValidationEmailCommandInput
+  | RestoreMemberCertificateAuthorityCommandInput
   | RevokeAcmeAccountCommandInput
   | RevokeAcmeExternalAccountBindingCommandInput
   | RevokeCertificateCommandInput
+  | RevokeMemberCertificateCommandInput
+  | RevokeMemberIssuedCertificateCommandInput
   | SearchCertificatesCommandInput
+  | SearchInventoryCommandInput
   | TagResourceCommandInput
   | UntagResourceCommandInput
   | UpdateAcmeDomainValidationCommandInput
   | UpdateAcmeEndpointCommandInput
-  | UpdateCertificateOptionsCommandInput;
+  | UpdateCertificateOptionsCommandInput
+  | UpdateMemberCertificateAuthorityCommandInput
+  | UpdateMemberCertificateOptionsCommandInput;
 
 /**
  * @public
@@ -264,6 +336,8 @@ export type ServiceOutputTypes =
   | DeleteAcmeEndpointCommandOutput
   | DeleteAcmeExternalAccountBindingCommandOutput
   | DeleteCertificateCommandOutput
+  | DeleteMemberCertificateAuthorityCommandOutput
+  | DeleteMemberCertificateCommandOutput
   | DescribeAcmeAccountCommandOutput
   | DescribeAcmeDomainValidationCommandOutput
   | DescribeAcmeEndpointCommandOutput
@@ -273,6 +347,8 @@ export type ServiceOutputTypes =
   | GetAccountConfigurationCommandOutput
   | GetAcmeExternalAccountBindingCredentialsCommandOutput
   | GetCertificateCommandOutput
+  | GetInventoryConfigurationCommandOutput
+  | GetInventoryInsightsCommandOutput
   | ImportCertificateCommandOutput
   | ListAcmeAccountsCommandOutput
   | ListAcmeDomainValidationsCommandOutput
@@ -280,22 +356,33 @@ export type ServiceOutputTypes =
   | ListAcmeExternalAccountBindingsCommandOutput
   | ListCertificateDomainValidationsCommandOutput
   | ListCertificatesCommandOutput
+  | ListInventoryFindingsCommandOutput
+  | ListInventoryRelatedResourcesCommandOutput
+  | ListInventoryUsagesCommandOutput
   | ListTagsForCertificateCommandOutput
   | ListTagsForResourceCommandOutput
   | PutAccountConfigurationCommandOutput
+  | PutInventoryConfigurationCommandOutput
   | RemoveTagsFromCertificateCommandOutput
   | RenewCertificateCommandOutput
+  | RenewMemberCertificateCommandOutput
   | RequestCertificateCommandOutput
   | ResendValidationEmailCommandOutput
+  | RestoreMemberCertificateAuthorityCommandOutput
   | RevokeAcmeAccountCommandOutput
   | RevokeAcmeExternalAccountBindingCommandOutput
   | RevokeCertificateCommandOutput
+  | RevokeMemberCertificateCommandOutput
+  | RevokeMemberIssuedCertificateCommandOutput
   | SearchCertificatesCommandOutput
+  | SearchInventoryCommandOutput
   | TagResourceCommandOutput
   | UntagResourceCommandOutput
   | UpdateAcmeDomainValidationCommandOutput
   | UpdateAcmeEndpointCommandOutput
-  | UpdateCertificateOptionsCommandOutput;
+  | UpdateCertificateOptionsCommandOutput
+  | UpdateMemberCertificateAuthorityCommandOutput
+  | UpdateMemberCertificateOptionsCommandOutput;
 
 /**
  * @public

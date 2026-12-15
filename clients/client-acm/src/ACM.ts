@@ -50,6 +50,16 @@ import {
   DeleteCertificateCommand,
 } from "./commands/DeleteCertificateCommand";
 import {
+  type DeleteMemberCertificateAuthorityCommandInput,
+  type DeleteMemberCertificateAuthorityCommandOutput,
+  DeleteMemberCertificateAuthorityCommand,
+} from "./commands/DeleteMemberCertificateAuthorityCommand";
+import {
+  type DeleteMemberCertificateCommandInput,
+  type DeleteMemberCertificateCommandOutput,
+  DeleteMemberCertificateCommand,
+} from "./commands/DeleteMemberCertificateCommand";
+import {
   type DescribeAcmeAccountCommandInput,
   type DescribeAcmeAccountCommandOutput,
   DescribeAcmeAccountCommand,
@@ -95,6 +105,16 @@ import {
   GetCertificateCommand,
 } from "./commands/GetCertificateCommand";
 import {
+  type GetInventoryConfigurationCommandInput,
+  type GetInventoryConfigurationCommandOutput,
+  GetInventoryConfigurationCommand,
+} from "./commands/GetInventoryConfigurationCommand";
+import {
+  type GetInventoryInsightsCommandInput,
+  type GetInventoryInsightsCommandOutput,
+  GetInventoryInsightsCommand,
+} from "./commands/GetInventoryInsightsCommand";
+import {
   type ImportCertificateCommandInput,
   type ImportCertificateCommandOutput,
   ImportCertificateCommand,
@@ -130,6 +150,21 @@ import {
   ListCertificatesCommand,
 } from "./commands/ListCertificatesCommand";
 import {
+  type ListInventoryFindingsCommandInput,
+  type ListInventoryFindingsCommandOutput,
+  ListInventoryFindingsCommand,
+} from "./commands/ListInventoryFindingsCommand";
+import {
+  type ListInventoryRelatedResourcesCommandInput,
+  type ListInventoryRelatedResourcesCommandOutput,
+  ListInventoryRelatedResourcesCommand,
+} from "./commands/ListInventoryRelatedResourcesCommand";
+import {
+  type ListInventoryUsagesCommandInput,
+  type ListInventoryUsagesCommandOutput,
+  ListInventoryUsagesCommand,
+} from "./commands/ListInventoryUsagesCommand";
+import {
   type ListTagsForCertificateCommandInput,
   type ListTagsForCertificateCommandOutput,
   ListTagsForCertificateCommand,
@@ -145,6 +180,11 @@ import {
   PutAccountConfigurationCommand,
 } from "./commands/PutAccountConfigurationCommand";
 import {
+  type PutInventoryConfigurationCommandInput,
+  type PutInventoryConfigurationCommandOutput,
+  PutInventoryConfigurationCommand,
+} from "./commands/PutInventoryConfigurationCommand";
+import {
   type RemoveTagsFromCertificateCommandInput,
   type RemoveTagsFromCertificateCommandOutput,
   RemoveTagsFromCertificateCommand,
@@ -155,6 +195,11 @@ import {
   RenewCertificateCommand,
 } from "./commands/RenewCertificateCommand";
 import {
+  type RenewMemberCertificateCommandInput,
+  type RenewMemberCertificateCommandOutput,
+  RenewMemberCertificateCommand,
+} from "./commands/RenewMemberCertificateCommand";
+import {
   type RequestCertificateCommandInput,
   type RequestCertificateCommandOutput,
   RequestCertificateCommand,
@@ -164,6 +209,11 @@ import {
   type ResendValidationEmailCommandOutput,
   ResendValidationEmailCommand,
 } from "./commands/ResendValidationEmailCommand";
+import {
+  type RestoreMemberCertificateAuthorityCommandInput,
+  type RestoreMemberCertificateAuthorityCommandOutput,
+  RestoreMemberCertificateAuthorityCommand,
+} from "./commands/RestoreMemberCertificateAuthorityCommand";
 import {
   type RevokeAcmeAccountCommandInput,
   type RevokeAcmeAccountCommandOutput,
@@ -180,10 +230,25 @@ import {
   RevokeCertificateCommand,
 } from "./commands/RevokeCertificateCommand";
 import {
+  type RevokeMemberCertificateCommandInput,
+  type RevokeMemberCertificateCommandOutput,
+  RevokeMemberCertificateCommand,
+} from "./commands/RevokeMemberCertificateCommand";
+import {
+  type RevokeMemberIssuedCertificateCommandInput,
+  type RevokeMemberIssuedCertificateCommandOutput,
+  RevokeMemberIssuedCertificateCommand,
+} from "./commands/RevokeMemberIssuedCertificateCommand";
+import {
   type SearchCertificatesCommandInput,
   type SearchCertificatesCommandOutput,
   SearchCertificatesCommand,
 } from "./commands/SearchCertificatesCommand";
+import {
+  type SearchInventoryCommandInput,
+  type SearchInventoryCommandOutput,
+  SearchInventoryCommand,
+} from "./commands/SearchInventoryCommand";
 import {
   type TagResourceCommandInput,
   type TagResourceCommandOutput,
@@ -209,6 +274,16 @@ import {
   type UpdateCertificateOptionsCommandOutput,
   UpdateCertificateOptionsCommand,
 } from "./commands/UpdateCertificateOptionsCommand";
+import {
+  type UpdateMemberCertificateAuthorityCommandInput,
+  type UpdateMemberCertificateAuthorityCommandOutput,
+  UpdateMemberCertificateAuthorityCommand,
+} from "./commands/UpdateMemberCertificateAuthorityCommand";
+import {
+  type UpdateMemberCertificateOptionsCommandInput,
+  type UpdateMemberCertificateOptionsCommandOutput,
+  UpdateMemberCertificateOptionsCommand,
+} from "./commands/UpdateMemberCertificateOptionsCommand";
 import type { ACMServiceException } from "./models/ACMServiceException";
 import type { ResourceNotFoundException } from "./models/errors";
 import { paginateListAcmeAccounts } from "./pagination/ListAcmeAccountsPaginator";
@@ -217,7 +292,11 @@ import { paginateListAcmeEndpoints } from "./pagination/ListAcmeEndpointsPaginat
 import { paginateListAcmeExternalAccountBindings } from "./pagination/ListAcmeExternalAccountBindingsPaginator";
 import { paginateListCertificateDomainValidations } from "./pagination/ListCertificateDomainValidationsPaginator";
 import { paginateListCertificates } from "./pagination/ListCertificatesPaginator";
+import { paginateListInventoryFindings } from "./pagination/ListInventoryFindingsPaginator";
+import { paginateListInventoryRelatedResources } from "./pagination/ListInventoryRelatedResourcesPaginator";
+import { paginateListInventoryUsages } from "./pagination/ListInventoryUsagesPaginator";
 import { paginateSearchCertificates } from "./pagination/SearchCertificatesPaginator";
+import { paginateSearchInventory } from "./pagination/SearchInventoryPaginator";
 import { waitUntilAcmeDomainValidationDeleted } from "./waiters/waitForAcmeDomainValidationDeleted";
 import { waitUntilAcmeDomainValidationValidated } from "./waiters/waitForAcmeDomainValidationValidated";
 import { waitUntilAcmeEndpointActive } from "./waiters/waitForAcmeEndpointActive";
@@ -233,6 +312,8 @@ const commands = {
   DeleteAcmeEndpointCommand,
   DeleteAcmeExternalAccountBindingCommand,
   DeleteCertificateCommand,
+  DeleteMemberCertificateCommand,
+  DeleteMemberCertificateAuthorityCommand,
   DescribeAcmeAccountCommand,
   DescribeAcmeDomainValidationCommand,
   DescribeAcmeEndpointCommand,
@@ -242,6 +323,8 @@ const commands = {
   GetAccountConfigurationCommand,
   GetAcmeExternalAccountBindingCredentialsCommand,
   GetCertificateCommand,
+  GetInventoryConfigurationCommand,
+  GetInventoryInsightsCommand,
   ImportCertificateCommand,
   ListAcmeAccountsCommand,
   ListAcmeDomainValidationsCommand,
@@ -249,22 +332,33 @@ const commands = {
   ListAcmeExternalAccountBindingsCommand,
   ListCertificateDomainValidationsCommand,
   ListCertificatesCommand,
+  ListInventoryFindingsCommand,
+  ListInventoryRelatedResourcesCommand,
+  ListInventoryUsagesCommand,
   ListTagsForCertificateCommand,
   ListTagsForResourceCommand,
   PutAccountConfigurationCommand,
+  PutInventoryConfigurationCommand,
   RemoveTagsFromCertificateCommand,
   RenewCertificateCommand,
+  RenewMemberCertificateCommand,
   RequestCertificateCommand,
   ResendValidationEmailCommand,
+  RestoreMemberCertificateAuthorityCommand,
   RevokeAcmeAccountCommand,
   RevokeAcmeExternalAccountBindingCommand,
   RevokeCertificateCommand,
+  RevokeMemberCertificateCommand,
+  RevokeMemberIssuedCertificateCommand,
   SearchCertificatesCommand,
+  SearchInventoryCommand,
   TagResourceCommand,
   UntagResourceCommand,
   UpdateAcmeDomainValidationCommand,
   UpdateAcmeEndpointCommand,
   UpdateCertificateOptionsCommand,
+  UpdateMemberCertificateAuthorityCommand,
+  UpdateMemberCertificateOptionsCommand,
 };
 const paginators = {
   paginateListAcmeAccounts,
@@ -273,7 +367,11 @@ const paginators = {
   paginateListAcmeExternalAccountBindings,
   paginateListCertificateDomainValidations,
   paginateListCertificates,
+  paginateListInventoryFindings,
+  paginateListInventoryRelatedResources,
+  paginateListInventoryUsages,
   paginateSearchCertificates,
+  paginateSearchInventory,
 };
 const waiters = {
   waitUntilAcmeDomainValidationValidated,
@@ -425,6 +523,40 @@ export interface ACM {
     args: DeleteCertificateCommandInput,
     options: ACMRequestOptions,
     cb: (err: any, data?: DeleteCertificateCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link DeleteMemberCertificateCommand}
+   */
+  deleteMemberCertificate(
+    args: DeleteMemberCertificateCommandInput,
+    options?: ACMRequestOptions
+  ): Promise<DeleteMemberCertificateCommandOutput>;
+  deleteMemberCertificate(
+    args: DeleteMemberCertificateCommandInput,
+    cb: (err: any, data?: DeleteMemberCertificateCommandOutput) => void
+  ): void;
+  deleteMemberCertificate(
+    args: DeleteMemberCertificateCommandInput,
+    options: ACMRequestOptions,
+    cb: (err: any, data?: DeleteMemberCertificateCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link DeleteMemberCertificateAuthorityCommand}
+   */
+  deleteMemberCertificateAuthority(
+    args: DeleteMemberCertificateAuthorityCommandInput,
+    options?: ACMRequestOptions
+  ): Promise<DeleteMemberCertificateAuthorityCommandOutput>;
+  deleteMemberCertificateAuthority(
+    args: DeleteMemberCertificateAuthorityCommandInput,
+    cb: (err: any, data?: DeleteMemberCertificateAuthorityCommandOutput) => void
+  ): void;
+  deleteMemberCertificateAuthority(
+    args: DeleteMemberCertificateAuthorityCommandInput,
+    options: ACMRequestOptions,
+    cb: (err: any, data?: DeleteMemberCertificateAuthorityCommandOutput) => void
   ): void;
 
   /**
@@ -582,6 +714,41 @@ export interface ACM {
   ): void;
 
   /**
+   * @see {@link GetInventoryConfigurationCommand}
+   */
+  getInventoryConfiguration(): Promise<GetInventoryConfigurationCommandOutput>;
+  getInventoryConfiguration(
+    args: GetInventoryConfigurationCommandInput,
+    options?: ACMRequestOptions
+  ): Promise<GetInventoryConfigurationCommandOutput>;
+  getInventoryConfiguration(
+    args: GetInventoryConfigurationCommandInput,
+    cb: (err: any, data?: GetInventoryConfigurationCommandOutput) => void
+  ): void;
+  getInventoryConfiguration(
+    args: GetInventoryConfigurationCommandInput,
+    options: ACMRequestOptions,
+    cb: (err: any, data?: GetInventoryConfigurationCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link GetInventoryInsightsCommand}
+   */
+  getInventoryInsights(
+    args: GetInventoryInsightsCommandInput,
+    options?: ACMRequestOptions
+  ): Promise<GetInventoryInsightsCommandOutput>;
+  getInventoryInsights(
+    args: GetInventoryInsightsCommandInput,
+    cb: (err: any, data?: GetInventoryInsightsCommandOutput) => void
+  ): void;
+  getInventoryInsights(
+    args: GetInventoryInsightsCommandInput,
+    options: ACMRequestOptions,
+    cb: (err: any, data?: GetInventoryInsightsCommandOutput) => void
+  ): void;
+
+  /**
    * @see {@link ImportCertificateCommand}
    */
   importCertificate(
@@ -703,6 +870,57 @@ export interface ACM {
   ): void;
 
   /**
+   * @see {@link ListInventoryFindingsCommand}
+   */
+  listInventoryFindings(
+    args: ListInventoryFindingsCommandInput,
+    options?: ACMRequestOptions
+  ): Promise<ListInventoryFindingsCommandOutput>;
+  listInventoryFindings(
+    args: ListInventoryFindingsCommandInput,
+    cb: (err: any, data?: ListInventoryFindingsCommandOutput) => void
+  ): void;
+  listInventoryFindings(
+    args: ListInventoryFindingsCommandInput,
+    options: ACMRequestOptions,
+    cb: (err: any, data?: ListInventoryFindingsCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link ListInventoryRelatedResourcesCommand}
+   */
+  listInventoryRelatedResources(
+    args: ListInventoryRelatedResourcesCommandInput,
+    options?: ACMRequestOptions
+  ): Promise<ListInventoryRelatedResourcesCommandOutput>;
+  listInventoryRelatedResources(
+    args: ListInventoryRelatedResourcesCommandInput,
+    cb: (err: any, data?: ListInventoryRelatedResourcesCommandOutput) => void
+  ): void;
+  listInventoryRelatedResources(
+    args: ListInventoryRelatedResourcesCommandInput,
+    options: ACMRequestOptions,
+    cb: (err: any, data?: ListInventoryRelatedResourcesCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link ListInventoryUsagesCommand}
+   */
+  listInventoryUsages(
+    args: ListInventoryUsagesCommandInput,
+    options?: ACMRequestOptions
+  ): Promise<ListInventoryUsagesCommandOutput>;
+  listInventoryUsages(
+    args: ListInventoryUsagesCommandInput,
+    cb: (err: any, data?: ListInventoryUsagesCommandOutput) => void
+  ): void;
+  listInventoryUsages(
+    args: ListInventoryUsagesCommandInput,
+    options: ACMRequestOptions,
+    cb: (err: any, data?: ListInventoryUsagesCommandOutput) => void
+  ): void;
+
+  /**
    * @see {@link ListTagsForCertificateCommand}
    */
   listTagsForCertificate(
@@ -754,6 +972,23 @@ export interface ACM {
   ): void;
 
   /**
+   * @see {@link PutInventoryConfigurationCommand}
+   */
+  putInventoryConfiguration(
+    args: PutInventoryConfigurationCommandInput,
+    options?: ACMRequestOptions
+  ): Promise<PutInventoryConfigurationCommandOutput>;
+  putInventoryConfiguration(
+    args: PutInventoryConfigurationCommandInput,
+    cb: (err: any, data?: PutInventoryConfigurationCommandOutput) => void
+  ): void;
+  putInventoryConfiguration(
+    args: PutInventoryConfigurationCommandInput,
+    options: ACMRequestOptions,
+    cb: (err: any, data?: PutInventoryConfigurationCommandOutput) => void
+  ): void;
+
+  /**
    * @see {@link RemoveTagsFromCertificateCommand}
    */
   removeTagsFromCertificate(
@@ -788,6 +1023,23 @@ export interface ACM {
   ): void;
 
   /**
+   * @see {@link RenewMemberCertificateCommand}
+   */
+  renewMemberCertificate(
+    args: RenewMemberCertificateCommandInput,
+    options?: ACMRequestOptions
+  ): Promise<RenewMemberCertificateCommandOutput>;
+  renewMemberCertificate(
+    args: RenewMemberCertificateCommandInput,
+    cb: (err: any, data?: RenewMemberCertificateCommandOutput) => void
+  ): void;
+  renewMemberCertificate(
+    args: RenewMemberCertificateCommandInput,
+    options: ACMRequestOptions,
+    cb: (err: any, data?: RenewMemberCertificateCommandOutput) => void
+  ): void;
+
+  /**
    * @see {@link RequestCertificateCommand}
    */
   requestCertificate(
@@ -819,6 +1071,23 @@ export interface ACM {
     args: ResendValidationEmailCommandInput,
     options: ACMRequestOptions,
     cb: (err: any, data?: ResendValidationEmailCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link RestoreMemberCertificateAuthorityCommand}
+   */
+  restoreMemberCertificateAuthority(
+    args: RestoreMemberCertificateAuthorityCommandInput,
+    options?: ACMRequestOptions
+  ): Promise<RestoreMemberCertificateAuthorityCommandOutput>;
+  restoreMemberCertificateAuthority(
+    args: RestoreMemberCertificateAuthorityCommandInput,
+    cb: (err: any, data?: RestoreMemberCertificateAuthorityCommandOutput) => void
+  ): void;
+  restoreMemberCertificateAuthority(
+    args: RestoreMemberCertificateAuthorityCommandInput,
+    options: ACMRequestOptions,
+    cb: (err: any, data?: RestoreMemberCertificateAuthorityCommandOutput) => void
   ): void;
 
   /**
@@ -873,6 +1142,40 @@ export interface ACM {
   ): void;
 
   /**
+   * @see {@link RevokeMemberCertificateCommand}
+   */
+  revokeMemberCertificate(
+    args: RevokeMemberCertificateCommandInput,
+    options?: ACMRequestOptions
+  ): Promise<RevokeMemberCertificateCommandOutput>;
+  revokeMemberCertificate(
+    args: RevokeMemberCertificateCommandInput,
+    cb: (err: any, data?: RevokeMemberCertificateCommandOutput) => void
+  ): void;
+  revokeMemberCertificate(
+    args: RevokeMemberCertificateCommandInput,
+    options: ACMRequestOptions,
+    cb: (err: any, data?: RevokeMemberCertificateCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link RevokeMemberIssuedCertificateCommand}
+   */
+  revokeMemberIssuedCertificate(
+    args: RevokeMemberIssuedCertificateCommandInput,
+    options?: ACMRequestOptions
+  ): Promise<RevokeMemberIssuedCertificateCommandOutput>;
+  revokeMemberIssuedCertificate(
+    args: RevokeMemberIssuedCertificateCommandInput,
+    cb: (err: any, data?: RevokeMemberIssuedCertificateCommandOutput) => void
+  ): void;
+  revokeMemberIssuedCertificate(
+    args: RevokeMemberIssuedCertificateCommandInput,
+    options: ACMRequestOptions,
+    cb: (err: any, data?: RevokeMemberIssuedCertificateCommandOutput) => void
+  ): void;
+
+  /**
    * @see {@link SearchCertificatesCommand}
    */
   searchCertificates(): Promise<SearchCertificatesCommandOutput>;
@@ -888,6 +1191,24 @@ export interface ACM {
     args: SearchCertificatesCommandInput,
     options: ACMRequestOptions,
     cb: (err: any, data?: SearchCertificatesCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link SearchInventoryCommand}
+   */
+  searchInventory(): Promise<SearchInventoryCommandOutput>;
+  searchInventory(
+    args: SearchInventoryCommandInput,
+    options?: ACMRequestOptions
+  ): Promise<SearchInventoryCommandOutput>;
+  searchInventory(
+    args: SearchInventoryCommandInput,
+    cb: (err: any, data?: SearchInventoryCommandOutput) => void
+  ): void;
+  searchInventory(
+    args: SearchInventoryCommandInput,
+    options: ACMRequestOptions,
+    cb: (err: any, data?: SearchInventoryCommandOutput) => void
   ): void;
 
   /**
@@ -976,6 +1297,40 @@ export interface ACM {
   ): void;
 
   /**
+   * @see {@link UpdateMemberCertificateAuthorityCommand}
+   */
+  updateMemberCertificateAuthority(
+    args: UpdateMemberCertificateAuthorityCommandInput,
+    options?: ACMRequestOptions
+  ): Promise<UpdateMemberCertificateAuthorityCommandOutput>;
+  updateMemberCertificateAuthority(
+    args: UpdateMemberCertificateAuthorityCommandInput,
+    cb: (err: any, data?: UpdateMemberCertificateAuthorityCommandOutput) => void
+  ): void;
+  updateMemberCertificateAuthority(
+    args: UpdateMemberCertificateAuthorityCommandInput,
+    options: ACMRequestOptions,
+    cb: (err: any, data?: UpdateMemberCertificateAuthorityCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link UpdateMemberCertificateOptionsCommand}
+   */
+  updateMemberCertificateOptions(
+    args: UpdateMemberCertificateOptionsCommandInput,
+    options?: ACMRequestOptions
+  ): Promise<UpdateMemberCertificateOptionsCommandOutput>;
+  updateMemberCertificateOptions(
+    args: UpdateMemberCertificateOptionsCommandInput,
+    cb: (err: any, data?: UpdateMemberCertificateOptionsCommandOutput) => void
+  ): void;
+  updateMemberCertificateOptions(
+    args: UpdateMemberCertificateOptionsCommandInput,
+    options: ACMRequestOptions,
+    cb: (err: any, data?: UpdateMemberCertificateOptionsCommandOutput) => void
+  ): void;
+
+  /**
    * @see {@link ListAcmeAccountsCommand}
    * @param args - command input.
    * @param paginationConfig - optional pagination config.
@@ -1042,6 +1397,39 @@ export interface ACM {
   ): Paginator<ListCertificatesCommandOutput>;
 
   /**
+   * @see {@link ListInventoryFindingsCommand}
+   * @param args - command input.
+   * @param paginationConfig - optional pagination config.
+   * @returns AsyncIterable of {@link ListInventoryFindingsCommandOutput}.
+   */
+  paginateListInventoryFindings(
+    args: ListInventoryFindingsCommandInput,
+    paginationConfig?: Omit<PaginationConfiguration, "client">
+  ): Paginator<ListInventoryFindingsCommandOutput>;
+
+  /**
+   * @see {@link ListInventoryRelatedResourcesCommand}
+   * @param args - command input.
+   * @param paginationConfig - optional pagination config.
+   * @returns AsyncIterable of {@link ListInventoryRelatedResourcesCommandOutput}.
+   */
+  paginateListInventoryRelatedResources(
+    args: ListInventoryRelatedResourcesCommandInput,
+    paginationConfig?: Omit<PaginationConfiguration, "client">
+  ): Paginator<ListInventoryRelatedResourcesCommandOutput>;
+
+  /**
+   * @see {@link ListInventoryUsagesCommand}
+   * @param args - command input.
+   * @param paginationConfig - optional pagination config.
+   * @returns AsyncIterable of {@link ListInventoryUsagesCommandOutput}.
+   */
+  paginateListInventoryUsages(
+    args: ListInventoryUsagesCommandInput,
+    paginationConfig?: Omit<PaginationConfiguration, "client">
+  ): Paginator<ListInventoryUsagesCommandOutput>;
+
+  /**
    * @see {@link SearchCertificatesCommand}
    * @param args - command input.
    * @param paginationConfig - optional pagination config.
@@ -1051,6 +1439,17 @@ export interface ACM {
     args?: SearchCertificatesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
   ): Paginator<SearchCertificatesCommandOutput>;
+
+  /**
+   * @see {@link SearchInventoryCommand}
+   * @param args - command input.
+   * @param paginationConfig - optional pagination config.
+   * @returns AsyncIterable of {@link SearchInventoryCommandOutput}.
+   */
+  paginateSearchInventory(
+    args?: SearchInventoryCommandInput,
+    paginationConfig?: Omit<PaginationConfiguration, "client">
+  ): Paginator<SearchInventoryCommandOutput>;
 
   /**
    * @see {@link DescribeAcmeDomainValidationCommand}

@@ -24,6 +24,10 @@ export interface DeleteResourcePolicyCommandOutput extends DeleteResourcePolicyR
 
 /**
  * <p>Deletes a specified policy.</p>
+ *          <p>To restrict who can delete the Data Catalog resource policy, use a <code>Deny</code>
+ *       statement for <code>glue:DeleteResourcePolicy</code> in an identity-based policy or a service
+ *       control policy (SCP), not in the Data Catalog resource policy. This prevents a resource policy
+ *       from blocking its own removal.</p>
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript

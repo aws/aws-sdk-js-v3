@@ -57,3 +57,33 @@ export const EnvironmentState = {
  * @public
  */
 export type EnvironmentState = (typeof EnvironmentState)[keyof typeof EnvironmentState];
+
+/**
+ * @public
+ * @enum
+ */
+export const EstimatedInstallationTimeUnit = {
+  BUSINESS_DAYS: "BUSINESS_DAYS",
+  CALENDAR_DAYS: "CALENDAR_DAYS",
+  WEEKS: "WEEKS",
+} as const;
+/**
+ * @public
+ */
+export type EstimatedInstallationTimeUnit =
+  (typeof EstimatedInstallationTimeUnit)[keyof typeof EstimatedInstallationTimeUnit];
+
+/**
+ * @public
+ * @enum
+ */
+export const SearchStatus = {
+  COMPLETE: "COMPLETE",
+  FAILED: "FAILED",
+  PARTIAL: "PARTIAL",
+  PENDING: "PENDING",
+} as const;
+/**
+ * @public
+ */
+export type SearchStatus = (typeof SearchStatus)[keyof typeof SearchStatus];

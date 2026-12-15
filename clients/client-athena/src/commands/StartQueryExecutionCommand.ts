@@ -84,6 +84,7 @@ export interface StartQueryExecutionCommandOutput extends StartQueryExecutionOut
  *       },
  *     ],
  *   },
+ *   EngineVersion: "STRING_VALUE",
  * };
  * const command = new StartQueryExecutionCommand(input);
  * const response = await client.send(command);

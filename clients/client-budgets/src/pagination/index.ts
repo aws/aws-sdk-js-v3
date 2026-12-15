@@ -6,5 +6,7 @@ export * from "./DescribeBudgetActionsForBudgetPaginator";
 export * from "./DescribeBudgetNotificationsForAccountPaginator";
 export * from "./DescribeBudgetPerformanceHistoryPaginator";
 export * from "./DescribeBudgetsPaginator";
+export * from "./DescribeBudgetSpendPaginator";
+export * from "./DescribeBudgetSpendForPrincipalPaginator";
 export * from "./DescribeNotificationsForBudgetPaginator";
 export * from "./DescribeSubscribersForNotificationPaginator";

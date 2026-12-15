@@ -1,5 +1,10 @@
+const _A = "Agreement";
+const _AA = "AgreementAcceptance";
+const _AAL = "AgreementAcceptanceList";
 const _AB = "AttachmentBody";
 const _ADE = "AccessDeniedException";
+const _AL = "AgreementList";
+const _AU = "AgreementUrl";
 const _BPAD = "BrandProfileAttributeDescription";
 const _BPAI = "BrandProfileAttributeInput";
 const _BPAIL = "BrandProfileAttributeInputList";
@@ -11,6 +16,9 @@ const _BPASL = "BrandProfileAttributeSummaryList";
 const _BPAV = "BrandProfileAttributeValue";
 const _BPI = "BrandProfileInfo";
 const _BPIL = "BrandProfileInfoList";
+const _CAA = "CreateAgreementAcceptance";
+const _CAAI = "CreateAgreementAcceptanceInput";
+const _CAAO = "CreateAgreementAcceptanceOutput";
 const _CBP = "CreateBrandProfile";
 const _CBPA = "CreateBrandProfileAttributes";
 const _CBPAI = "CreateBrandProfileAttributesInput";
@@ -33,6 +41,9 @@ const _CRFBPI = "CreateRegistrationsFromBrandProfileInput";
 const _CRFBPO = "CreateRegistrationsFromBrandProfileOutput";
 const _CT = "ClientToken";
 const _CV = "ContextValue";
+const _DAA = "DeleteAgreementAcceptance";
+const _DAAI = "DeleteAgreementAcceptanceInput";
+const _DAAO = "DeleteAgreementAcceptanceOutput";
 const _DBP = "DeleteBrandProfile";
 const _DBPA = "DeleteBrandProfileAttribute";
 const _DBPAI = "DeleteBrandProfileAttributeInput";
@@ -45,6 +56,14 @@ const _DI = "DestinationIdentity";
 const _DNCC = "DeleteNotifyCodeConfiguration";
 const _DNCCI = "DeleteNotifyCodeConfigurationInput";
 const _DNCCO = "DeleteNotifyCodeConfigurationOutput";
+const _F = "Filter";
+const _FL = "FilterList";
+const _GA = "GetAgreement";
+const _GAA = "GetAgreementAcceptance";
+const _GAAI = "GetAgreementAcceptanceInput";
+const _GAAO = "GetAgreementAcceptanceOutput";
+const _GAI = "GetAgreementInput";
+const _GAO = "GetAgreementOutput";
 const _GBP = "GetBrandProfile";
 const _GBPA = "GetBrandProfileAttribute";
 const _GBPAI = "GetBrandProfileAttributeInput";
@@ -65,6 +84,12 @@ const _JRo = "JobResult";
 const _JRob = "JobResults";
 const _JS = "JobSummary";
 const _JSL = "JobSummaryList";
+const _LA = "ListAgreements";
+const _LAA = "ListAgreementAcceptances";
+const _LAAI = "ListAgreementAcceptancesInput";
+const _LAAO = "ListAgreementAcceptancesOutput";
+const _LAI = "ListAgreementsInput";
+const _LAO = "ListAgreementsOutput";
 const _LBP = "ListBrandProfiles";
 const _LBPA = "ListBrandProfileAttributes";
 const _LBPAI = "ListBrandProfileAttributesInput";
@@ -101,6 +126,9 @@ const _TP = "TextParameters";
 const _TR = "TagResource";
 const _TRI = "TagResourceInput";
 const _TRO = "TagResourceOutput";
+const _UAA = "UpdateAgreementAcceptance";
+const _UAAI = "UpdateAgreementAcceptanceInput";
+const _UAAO = "UpdateAgreementAcceptanceOutput";
 const _UBP = "UpdateBrandProfile";
 const _UBPA = "UpdateBrandProfileAttribute";
 const _UBPAI = "UpdateBrandProfileAttributeInput";
@@ -136,12 +164,26 @@ const _VNCVI = "ValidateNotifyCodeVerificationInput";
 const _VNCVO = "ValidateNotifyCodeVerificationOutput";
 const _VP = "VoiceParameters";
 const _WAP = "WhatsAppParameters";
-const _a = "attributes";
+const _a = "agreement";
+const _aA = "archivedAt";
+const _aAV = "acceptedAgreementVersion";
+const _aAc = "acceptanceArn";
+const _aAg = "agreementAcceptance";
+const _aAgr = "agreementAcceptances";
 const _aB = "attachmentBody";
 const _aC = "attributesCreated";
-const _aN = "attributeName";
+const _aI = "acceptanceId";
+const _aIc = "accountId";
+const _aN = "agreementName";
+const _aNt = "attributeName";
+const _aS = "agreementStatus";
+const _aSc = "acceptanceStatus";
 const _aT = "attributeType";
-const _aV = "attributeValue";
+const _aU = "agreementUrl";
+const _aV = "agreementVersion";
+const _aVt = "attributeValue";
+const _ag = "agreements";
+const _at = "attributes";
 const _bP = "brandProfiles";
 const _bPA = "brandProfileArn";
 const _bPAr = "brandProfileAttributes";
@@ -164,12 +206,17 @@ const _dCP = "destinationCountryParameters";
 const _dI = "destinationIdentity";
 const _dPE = "deletionProtectionEnabled";
 const _e = "error";
+const _eA = "effectiveAt";
+const _eAx = "expiresAt";
 const _eC = "errorCode";
 const _eM = "errorMessage";
+const _f = "filters";
 const _fL = "fieldList";
 const _h = "http";
 const _hE = "httpError";
 const _hQ = "httpQuery";
+const _hR = "homeRegion";
+const _iA = "includeAgreement";
 const _iTB = "inlineTemplateBody";
 const _j = "jobs";
 const _jI = "jobId";
@@ -190,6 +237,7 @@ const _nCCN = "notifyCodeConfigurationName";
 const _nCCo = "notifyCodeConfigurations";
 const _nT = "nextToken";
 const _nTI = "notifyTemplateId";
+const _na = "name";
 const _oAC = "onAttributeConflict";
 const _oCCP = "overrideCodeConfigurationParameters";
 const _oCP = "overrideChannelParameters";
@@ -213,16 +261,17 @@ const _sM = "smartMatch";
 const _sMU = "smartMatchUsed";
 const _se = "server";
 const _st = "status";
-const _t = "text";
+const _t = "tags";
 const _tK = "tagKeys";
-const _ta = "tags";
+const _te = "text";
 const _uA = "updatedAt";
 const _v = "voice";
 const _vI = "voiceId";
 const _vIe = "verificationId";
 const _vMBTT = "voiceMessageBodyTextType";
 const _vPM = "validityPeriodMinutes";
-const _va = "value";
+const _va = "values";
+const _val = "value";
 const _wA = "whatsApp";
 const _wATN = "whatsAppTemplateName";
 const n0 = "com.amazonaws.endusermessaging";
@@ -305,6 +354,7 @@ export const errorTypeRegistries = [
   _s_registry,
   n0_registry,
 ]
+var AgreementUrl: StaticSimpleSchema = [0, n0, _AU, 8, 0];
 var AttachmentBody: StaticSimpleSchema = [0, n0, _AB, 8, 21];
 var BrandProfileAttributeDescription: StaticSimpleSchema = [0, n0, _BPAD, 8, 0];
 var BrandProfileAttributeName: StaticSimpleSchema = [0, n0, _BPAN, 8, 0];
@@ -318,19 +368,29 @@ var InlineTemplateBody: StaticSimpleSchema = [0, n0, _ITB, 8, 0];
 var MediaDownloadUrl: StaticSimpleSchema = [0, n0, _MDU, 8, 0];
 var UpdateInlineTemplateBody: StaticSimpleSchema = [0, n0, _UITB, 8, 0];
 var VerificationCode: StaticSimpleSchema = [0, n0, _VC, 8, 0];
+export var Agreement$: StaticStructureSchema = [3, n0, _A,
+  0,
+  [_aN, _aV, _aS, _aU, _aA, _eA, _eAx],
+  [0, 0, 0, [() => AgreementUrl, 0], 4, 4, 4], 3
+];
+export var AgreementAcceptance$: StaticStructureSchema = [3, n0, _AA,
+  0,
+  [_aI, _aAc, _aIc, _aSc, _aN, _aAV, _cA, _hR, _a, _uA, _t],
+  [0, 0, 0, 0, 0, 0, 4, 0, [() => Agreement$, 0], 4, () => TagList], 7
+];
 export var BrandProfileAttributeInput$: StaticStructureSchema = [3, n0, _BPAI,
   0,
-  [_aN, _aT, _aV, _aB, _d, _ca],
+  [_aNt, _aT, _aVt, _aB, _d, _ca],
   [[() => BrandProfileAttributeName, 0], 0, [() => BrandProfileAttributeValue, 0], [() => AttachmentBody, 0], [() => BrandProfileAttributeDescription, 0], 0], 2
 ];
 export var BrandProfileAttributeOutput$: StaticStructureSchema = [3, n0, _BPAO,
   0,
-  [_aN, _aT, _mDU],
+  [_aNt, _aT, _mDU],
   [[() => BrandProfileAttributeName, 0], 0, [() => MediaDownloadUrl, 0]], 2
 ];
 export var BrandProfileAttributeSummary$: StaticStructureSchema = [3, n0, _BPAS,
   0,
-  [_aN, _aT, _cA, _uA, _d, _ca],
+  [_aNt, _aT, _cA, _uA, _d, _ca],
   [[() => BrandProfileAttributeName, 0], 0, 4, 4, [() => BrandProfileAttributeDescription, 0], 0], 4
 ];
 export var BrandProfileInfo$: StaticStructureSchema = [3, n0, _BPI,
@@ -340,7 +400,7 @@ export var BrandProfileInfo$: StaticStructureSchema = [3, n0, _BPI,
 ];
 export var ChannelParameters$: StaticStructureSchema = [3, n0, _CP,
   0,
-  [_t, _v, _n, _wA],
+  [_te, _v, _n, _wA],
   [[() => TextParameters$, 0], [() => VoiceParameters$, 0], () => NotifyParameters$, () => WhatsAppParameters$]
 ];
 export var CodeConfigurationParameters$: StaticStructureSchema = [3, n0, _CCP,
@@ -348,19 +408,29 @@ export var CodeConfigurationParameters$: StaticStructureSchema = [3, n0, _CCP,
   [_cT, _cL, _vPM, _mA],
   [0, 1, 1, 1]
 ];
+export var CreateAgreementAcceptanceInput$: StaticStructureSchema = [3, n0, _CAAI,
+  0,
+  [_aN, _t],
+  [0, () => TagList], 1
+];
+export var CreateAgreementAcceptanceOutput$: StaticStructureSchema = [3, n0, _CAAO,
+  0,
+  [_aAg],
+  [[() => AgreementAcceptance$, 0]], 1
+];
 export var CreateBrandProfileAttributesInput$: StaticStructureSchema = [3, n0, _CBPAI,
   0,
-  [_bPI, _a, _cTl],
+  [_bPI, _at, _cTl],
   [[0, 1], [() => BrandProfileAttributeInputList, 0], [() => ClientToken, 4]], 2
 ];
 export var CreateBrandProfileAttributesOutput$: StaticStructureSchema = [3, n0, _CBPAO,
   0,
-  [_a],
+  [_at],
   [[() => BrandProfileAttributeOutputList, 0]], 1
 ];
 export var CreateBrandProfileFromRegistrationInput$: StaticStructureSchema = [3, n0, _CBPFRI,
   0,
-  [_rIe, _bPN, _sM, _ta, _cTl],
+  [_rIe, _bPN, _sM, _t, _cTl],
   [0, 0, 2, () => TagList, [() => ClientToken, 4]], 2
 ];
 export var CreateBrandProfileFromRegistrationOutput$: StaticStructureSchema = [3, n0, _CBPFRO,
@@ -370,7 +440,7 @@ export var CreateBrandProfileFromRegistrationOutput$: StaticStructureSchema = [3
 ];
 export var CreateBrandProfileInput$: StaticStructureSchema = [3, n0, _CBPI,
   0,
-  [_bPN, _cTl, _dPE, _ta],
+  [_bPN, _cTl, _dPE, _t],
   [0, [() => ClientToken, 4], 2, () => TagList], 1
 ];
 export var CreateBrandProfileOutput$: StaticStructureSchema = [3, n0, _CBPO,
@@ -380,7 +450,7 @@ export var CreateBrandProfileOutput$: StaticStructureSchema = [3, n0, _CBPO,
 ];
 export var CreateNotifyCodeConfigurationInput$: StaticStructureSchema = [3, n0, _CNCCI,
   0,
-  [_nCCN, _cCP, _cP, _dPE, _cTl, _ta],
+  [_nCCN, _cCP, _cP, _dPE, _cTl, _t],
   [0, () => CodeConfigurationParameters$, [() => ChannelParameters$, 0], 2, [() => ClientToken, 4], () => TagList], 1
 ];
 export var CreateNotifyCodeConfigurationOutput$: StaticStructureSchema = [3, n0, _CNCCO,
@@ -398,14 +468,24 @@ export var CreateRegistrationsFromBrandProfileOutput$: StaticStructureSchema = [
   [_r],
   [() => JobResults], 1
 ];
+export var DeleteAgreementAcceptanceInput$: StaticStructureSchema = [3, n0, _DAAI,
+  0,
+  [_aI],
+  [[0, 1]], 1
+];
+export var DeleteAgreementAcceptanceOutput$: StaticStructureSchema = [3, n0, _DAAO,
+  0,
+  [],
+  []
+];
 export var DeleteBrandProfileAttributeInput$: StaticStructureSchema = [3, n0, _DBPAI,
   0,
-  [_bPI, _aN],
+  [_bPI, _aNt],
   [[0, 1], [() => BrandProfileAttributeName, 1]], 2
 ];
 export var DeleteBrandProfileAttributeOutput$: StaticStructureSchema = [3, n0, _DBPAO,
   0,
-  [_bPI, _aN],
+  [_bPI, _aNt],
   [0, [() => BrandProfileAttributeName, 0]], 2
 ];
 export var DeleteBrandProfileInput$: StaticStructureSchema = [3, n0, _DBPI,
@@ -428,14 +508,39 @@ export var DeleteNotifyCodeConfigurationOutput$: StaticStructureSchema = [3, n0,
   [],
   []
 ];
+export var Filter$: StaticStructureSchema = [3, n0, _F,
+  0,
+  [_na, _va],
+  [0, 64 | 0], 2
+];
+export var GetAgreementAcceptanceInput$: StaticStructureSchema = [3, n0, _GAAI,
+  0,
+  [_aI, _iA],
+  [[0, 1], [2, { [_hQ]: _iA }]], 1
+];
+export var GetAgreementAcceptanceOutput$: StaticStructureSchema = [3, n0, _GAAO,
+  0,
+  [_aAg],
+  [[() => AgreementAcceptance$, 0]], 1
+];
+export var GetAgreementInput$: StaticStructureSchema = [3, n0, _GAI,
+  0,
+  [_aN, _aV],
+  [[0, 1], [0, { [_hQ]: _aV }]], 1
+];
+export var GetAgreementOutput$: StaticStructureSchema = [3, n0, _GAO,
+  0,
+  [_a],
+  [[() => Agreement$, 0]], 1
+];
 export var GetBrandProfileAttributeInput$: StaticStructureSchema = [3, n0, _GBPAI,
   0,
-  [_bPI, _aN],
+  [_bPI, _aNt],
   [[0, 1], [() => BrandProfileAttributeName, 1]], 2
 ];
 export var GetBrandProfileAttributeOutput$: StaticStructureSchema = [3, n0, _GBPAO,
   0,
-  [_aN, _aT, _cA, _uA, _aV, _d, _ca, _mCT, _mSB, _mDU],
+  [_aNt, _aT, _cA, _uA, _aVt, _d, _ca, _mCT, _mSB, _mDU],
   [[() => BrandProfileAttributeName, 0], 0, 4, 4, [() => BrandProfileAttributeValue, 0], [() => BrandProfileAttributeDescription, 0], 0, 0, 1, [() => MediaDownloadUrl, 0]], 4
 ];
 export var GetBrandProfileInput$: StaticStructureSchema = [3, n0, _GBPI,
@@ -482,6 +587,26 @@ export var JobSummary$: StaticStructureSchema = [3, n0, _JS,
   0,
   [_jI, _st, _oT, _cA, _uA, _bPI, _eC, _eM, _re],
   [0, 0, 0, 4, 4, 0, 0, 0, () => JobResourceList], 5
+];
+export var ListAgreementAcceptancesInput$: StaticStructureSchema = [3, n0, _LAAI,
+  0,
+  [_mR, _nT, _f],
+  [1, 0, () => FilterList]
+];
+export var ListAgreementAcceptancesOutput$: StaticStructureSchema = [3, n0, _LAAO,
+  0,
+  [_aAgr, _nT],
+  [[() => AgreementAcceptanceList, 0], 0], 1
+];
+export var ListAgreementsInput$: StaticStructureSchema = [3, n0, _LAI,
+  0,
+  [_mR, _nT, _f],
+  [1, 0, () => FilterList]
+];
+export var ListAgreementsOutput$: StaticStructureSchema = [3, n0, _LAO,
+  0,
+  [_ag, _nT],
+  [[() => AgreementList, 0], 0], 1
 ];
 export var ListBrandProfileAttributesInput$: StaticStructureSchema = [3, n0, _LBPAI,
   0,
@@ -540,7 +665,7 @@ export var ListTagsForResourceInput$: StaticStructureSchema = [3, n0, _LTFRI,
 ];
 export var ListTagsForResourceOutput$: StaticStructureSchema = [3, n0, _LTFRO,
   0,
-  [_ta],
+  [_t],
   [() => TagList]
 ];
 export var NotifyCodeConfiguration$: StaticStructureSchema = [3, n0, _NCC,
@@ -570,12 +695,12 @@ export var SendNotifyCodeVerificationOutput$: StaticStructureSchema = [3, n0, _S
 ];
 export var Tag$: StaticStructureSchema = [3, n0, _T,
   0,
-  [_k, _va],
+  [_k, _val],
   [0, 0], 2
 ];
 export var TagResourceInput$: StaticStructureSchema = [3, n0, _TRI,
   0,
-  [_rA, _ta],
+  [_rA, _t],
   [[0, 1], () => TagList], 2
 ];
 export var TagResourceOutput$: StaticStructureSchema = [3, n0, _TRO,
@@ -598,14 +723,24 @@ export var UntagResourceOutput$: StaticStructureSchema = [3, n0, _URO,
   [],
   []
 ];
+export var UpdateAgreementAcceptanceInput$: StaticStructureSchema = [3, n0, _UAAI,
+  0,
+  [_aI, _aSc, _aAV],
+  [[0, 1], 0, 0], 1
+];
+export var UpdateAgreementAcceptanceOutput$: StaticStructureSchema = [3, n0, _UAAO,
+  0,
+  [_aAg],
+  [[() => AgreementAcceptance$, 0]], 1
+];
 export var UpdateBrandProfileAttributeInput$: StaticStructureSchema = [3, n0, _UBPAI,
   0,
-  [_bPI, _aN, _aV, _aB, _d, _ca],
+  [_bPI, _aNt, _aVt, _aB, _d, _ca],
   [[0, 1], [() => BrandProfileAttributeName, 1], [() => BrandProfileAttributeValue, 0], 21, [() => BrandProfileAttributeDescription, 0], 0], 2
 ];
 export var UpdateBrandProfileAttributeOutput$: StaticStructureSchema = [3, n0, _UBPAO,
   0,
-  [_aN, _aT, _cA, _uA, _aV, _d, _ca, _mCT, _mSB],
+  [_aNt, _aT, _cA, _uA, _aVt, _d, _ca, _mCT, _mSB],
   [[() => BrandProfileAttributeName, 0], 0, 4, 4, [() => BrandProfileAttributeValue, 0], [() => BrandProfileAttributeDescription, 0], 0, 0, 1], 4
 ];
 export var UpdateBrandProfileFromRegistrationInput$: StaticStructureSchema = [3, n0, _UBPFRI,
@@ -630,7 +765,7 @@ export var UpdateBrandProfileOutput$: StaticStructureSchema = [3, n0, _UBPO,
 ];
 export var UpdateChannelParameters$: StaticStructureSchema = [3, n0, _UCP,
   0,
-  [_t, _v, _n, _wA],
+  [_te, _v, _n, _wA],
   [[() => UpdateTextParameters$, 0], [() => UpdateVoiceParameters$, 0], () => UpdateNotifyParameters$, () => UpdateWhatsAppParameters$]
 ];
 export var UpdateCodeConfigurationParameters$: StaticStructureSchema = [3, n0, _UCCP,
@@ -703,6 +838,14 @@ export var WhatsAppParameters$: StaticStructureSchema = [3, n0, _WAP,
   [_wATN, _lC],
   [0, 0]
 ];
+var AgreementAcceptanceList: StaticListSchema = [1, n0, _AAL,
+  0, [() => AgreementAcceptance$,
+    0]
+];
+var AgreementList: StaticListSchema = [1, n0, _AL,
+  0, [() => Agreement$,
+    0]
+];
 var BrandProfileAttributeInputList: StaticListSchema = [1, n0, _BPAIL,
   0, [() => BrandProfileAttributeInput$,
     0]
@@ -718,6 +861,10 @@ var BrandProfileAttributeSummaryList: StaticListSchema = [1, n0, _BPASL,
 var BrandProfileInfoList: StaticListSchema = [1, n0, _BPIL,
   0, () => BrandProfileInfo$
 ];
+var FilterList: StaticListSchema = [1, n0, _FL,
+  0, () => Filter$
+];
+var FilterValueList = 64 | 0;
 var JobResourceList: StaticListSchema = [1, n0, _JRL,
   0, () => JobResource$
 ];
@@ -761,6 +908,9 @@ var UpdateDestinationCountryParameters: StaticMapSchema = [2, n0, _UDCP,
   , [() => DestinationCountryParameterValue,
     0]
 ];
+export var CreateAgreementAcceptance$: StaticOperationSchema = [9, n0, _CAA,
+  { [_h]: ["POST", "/v1/agreement-acceptances", 200] }, () => CreateAgreementAcceptanceInput$, () => CreateAgreementAcceptanceOutput$
+];
 export var CreateBrandProfile$: StaticOperationSchema = [9, n0, _CBP,
   { [_h]: ["POST", "/v1/brand-profiles", 200] }, () => CreateBrandProfileInput$, () => CreateBrandProfileOutput$
 ];
@@ -776,6 +926,9 @@ export var CreateNotifyCodeConfiguration$: StaticOperationSchema = [9, n0, _CNCC
 export var CreateRegistrationsFromBrandProfile$: StaticOperationSchema = [9, n0, _CRFBP,
   { [_h]: ["POST", "/v1/brand-profiles/{brandProfileId}/create-registrations", 200] }, () => CreateRegistrationsFromBrandProfileInput$, () => CreateRegistrationsFromBrandProfileOutput$
 ];
+export var DeleteAgreementAcceptance$: StaticOperationSchema = [9, n0, _DAA,
+  { [_h]: ["DELETE", "/v1/agreement-acceptances/{acceptanceId+}", 200] }, () => DeleteAgreementAcceptanceInput$, () => DeleteAgreementAcceptanceOutput$
+];
 export var DeleteBrandProfile$: StaticOperationSchema = [9, n0, _DBP,
   { [_h]: ["DELETE", "/v1/brand-profiles/{brandProfileId+}", 200] }, () => DeleteBrandProfileInput$, () => DeleteBrandProfileOutput$
 ];
@@ -784,6 +937,12 @@ export var DeleteBrandProfileAttribute$: StaticOperationSchema = [9, n0, _DBPA,
 ];
 export var DeleteNotifyCodeConfiguration$: StaticOperationSchema = [9, n0, _DNCC,
   { [_h]: ["DELETE", "/v1/notify-code-configurations/{notifyCodeConfigurationId+}", 200] }, () => DeleteNotifyCodeConfigurationInput$, () => DeleteNotifyCodeConfigurationOutput$
+];
+export var GetAgreement$: StaticOperationSchema = [9, n0, _GA,
+  { [_h]: ["GET", "/v1/agreements/{agreementName}", 200] }, () => GetAgreementInput$, () => GetAgreementOutput$
+];
+export var GetAgreementAcceptance$: StaticOperationSchema = [9, n0, _GAA,
+  { [_h]: ["GET", "/v1/agreement-acceptances/{acceptanceId+}", 200] }, () => GetAgreementAcceptanceInput$, () => GetAgreementAcceptanceOutput$
 ];
 export var GetBrandProfile$: StaticOperationSchema = [9, n0, _GBP,
   { [_h]: ["GET", "/v1/brand-profiles/{brandProfileId+}", 200] }, () => GetBrandProfileInput$, () => GetBrandProfileOutput$
@@ -796,6 +955,12 @@ export var GetJob$: StaticOperationSchema = [9, n0, _GJ,
 ];
 export var GetNotifyCodeConfiguration$: StaticOperationSchema = [9, n0, _GNCC,
   { [_h]: ["GET", "/v1/notify-code-configurations/{notifyCodeConfigurationId+}", 200] }, () => GetNotifyCodeConfigurationInput$, () => GetNotifyCodeConfigurationOutput$
+];
+export var ListAgreementAcceptances$: StaticOperationSchema = [9, n0, _LAA,
+  { [_h]: ["POST", "/v1/agreement-acceptances/list", 200] }, () => ListAgreementAcceptancesInput$, () => ListAgreementAcceptancesOutput$
+];
+export var ListAgreements$: StaticOperationSchema = [9, n0, _LA,
+  { [_h]: ["POST", "/v1/agreements/list", 200] }, () => ListAgreementsInput$, () => ListAgreementsOutput$
 ];
 export var ListBrandProfileAttributes$: StaticOperationSchema = [9, n0, _LBPA,
   { [_h]: ["GET", "/v1/brand-profiles/{brandProfileId}/attributes", 200] }, () => ListBrandProfileAttributesInput$, () => ListBrandProfileAttributesOutput$
@@ -823,6 +988,9 @@ export var TagResource$: StaticOperationSchema = [9, n0, _TR,
 ];
 export var UntagResource$: StaticOperationSchema = [9, n0, _UR,
   { [_h]: ["DELETE", "/v1/tags/{resourceArn}", 200] }, () => UntagResourceInput$, () => UntagResourceOutput$
+];
+export var UpdateAgreementAcceptance$: StaticOperationSchema = [9, n0, _UAA,
+  { [_h]: ["PUT", "/v1/agreement-acceptances/{acceptanceId+}", 200] }, () => UpdateAgreementAcceptanceInput$, () => UpdateAgreementAcceptanceOutput$
 ];
 export var UpdateBrandProfile$: StaticOperationSchema = [9, n0, _UBP,
   { [_h]: ["PUT", "/v1/brand-profiles/{brandProfileId+}", 200] }, () => UpdateBrandProfileInput$, () => UpdateBrandProfileOutput$

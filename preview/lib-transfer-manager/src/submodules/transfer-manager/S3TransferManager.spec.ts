@@ -1998,6 +1998,190 @@ describe("S3TransferManager Unit Tests", () => {
         await rm(tmpDir, { recursive: true });
       }
     });
+
+    describe("symbolic link cycles", () => {
+      /**
+       * A mock client that aborts the transfer after maxSends calls, so a
+       * traversal that never ends fails fast instead of hanging the test.
+       */
+      function createGuardedClient(maxSends = 50) {
+        const controller = new AbortController();
+        const calls: any[] = [];
+        const client = {
+          send: vi.fn().mockImplementation((command: any) => {
+            calls.push(command);
+            if (calls.length >= maxSends) {
+              controller.abort();
+            }
+            return Promise.resolve({ ETag: '"mock-etag"', $metadata: {} });
+          }),
+          config: { maxAttempts: () => 3 },
+        } as any;
+        return { client, calls, signal: controller.signal };
+      }
+
+      it("should reject when a link points at the source root", async () => {
+        const tmpDir = await mkdtemp(join(tmpdir(), "tm-uploadDir-test-"));
+        await writeFile(join(tmpDir, "a.txt"), "a");
+        await mkdir(join(tmpDir, "sub"));
+        await symlink(tmpDir, join(tmpDir, "sub", "loop"));
+
+        try {
+          const { client, calls, signal } = createGuardedClient();
+          const tm = new S3TransferManager({ s3: client });
+
+          await expect(
+            tm.uploadDirectory(
+              { bucket: "test-bucket", source: tmpDir, recursive: true, followSymbolicLinks: true },
+              { abortSignal: signal }
+            )
+          ).rejects.toThrow(/Circular symbolic link detected/);
+          expect(calls.length).toBeLessThanOrEqual(1);
+        } finally {
+          await rm(tmpDir, { recursive: true });
+        }
+      });
+
+      it("should reject when a link points at an ancestor of the source", async () => {
+        const tmpDir = await mkdtemp(join(tmpdir(), "tm-uploadDir-test-"));
+        const src = join(tmpDir, "src");
+        await mkdir(join(src, "sub"), { recursive: true });
+        await writeFile(join(src, "a.txt"), "a");
+        await symlink(tmpDir, join(src, "sub", "up"));
+
+        try {
+          const { client, calls, signal } = createGuardedClient();
+          const tm = new S3TransferManager({ s3: client });
+
+          await expect(
+            tm.uploadDirectory(
+              { bucket: "test-bucket", source: src, recursive: true, followSymbolicLinks: true },
+              { abortSignal: signal }
+            )
+          ).rejects.toThrow(/Circular symbolic link detected/);
+          expect(calls.length).toBeLessThanOrEqual(1);
+        } finally {
+          await rm(tmpDir, { recursive: true });
+        }
+      });
+
+      it("should reject a cycle that runs through several followed links", async () => {
+        const tmpDir = await mkdtemp(join(tmpdir(), "tm-uploadDir-test-"));
+        const root = join(tmpDir, "root");
+        const o1 = join(tmpDir, "o1");
+        const o2 = join(tmpDir, "o2");
+        await mkdir(root);
+        await mkdir(o1);
+        await mkdir(o2);
+        await writeFile(join(o1, "f.txt"), "f");
+        await symlink(o1, join(root, "l"));
+        await symlink(o2, join(o1, "l"));
+        await symlink(o1, join(o2, "l"));
+
+        try {
+          const { client, calls, signal } = createGuardedClient();
+          const tm = new S3TransferManager({ s3: client });
+
+          await expect(
+            tm.uploadDirectory(
+              { bucket: "test-bucket", source: root, recursive: true, followSymbolicLinks: true },
+              { abortSignal: signal }
+            )
+          ).rejects.toThrow(/Circular symbolic link detected/);
+          expect(calls.length).toBeLessThanOrEqual(1);
+        } finally {
+          await rm(tmpDir, { recursive: true });
+        }
+      });
+
+      it("should follow a link to a directory outside the source once", async () => {
+        const tmpDir = await mkdtemp(join(tmpdir(), "tm-uploadDir-test-"));
+        const root = join(tmpDir, "root");
+        const outside = join(tmpDir, "outside");
+        await mkdir(root);
+        await mkdir(outside);
+        await writeFile(join(root, "c.txt"), "c");
+        await writeFile(join(outside, "o.txt"), "o");
+        await symlink(outside, join(root, "side"));
+
+        try {
+          const { client, calls, signal } = createGuardedClient();
+          const tm = new S3TransferManager({ s3: client });
+
+          const result = await tm.uploadDirectory(
+            { bucket: "test-bucket", source: root, recursive: true, followSymbolicLinks: true },
+            { abortSignal: signal }
+          );
+
+          expect(result.objectsUploaded).toBe(2);
+          const keys = calls.map((c: any) => c.input.Key).sort();
+          expect(keys).toEqual(["../outside/o.txt", "c.txt"]);
+        } finally {
+          await rm(tmpDir, { recursive: true });
+        }
+      });
+
+      it("should skip a looping link when followSymbolicLinks is false", async () => {
+        const tmpDir = await mkdtemp(join(tmpdir(), "tm-uploadDir-test-"));
+        await writeFile(join(tmpDir, "a.txt"), "a");
+        await mkdir(join(tmpDir, "sub"));
+        await writeFile(join(tmpDir, "sub", "b.txt"), "b");
+        await symlink(tmpDir, join(tmpDir, "sub", "loop"));
+
+        try {
+          const { client, calls, signal } = createGuardedClient();
+          const tm = new S3TransferManager({ s3: client });
+
+          const result = await tm.uploadDirectory(
+            { bucket: "test-bucket", source: tmpDir, recursive: true },
+            { abortSignal: signal }
+          );
+
+          expect(result.objectsUploaded).toBe(2);
+          const keys = calls.map((c: any) => c.input.Key).sort();
+          expect(keys).toEqual(["a.txt", "sub/b.txt"]);
+        } finally {
+          await rm(tmpDir, { recursive: true });
+        }
+      });
+
+      it("should keep keys relative to a source given through a symlink", async () => {
+        const tmpDir = await mkdtemp(join(tmpdir(), "tm-uploadDir-test-"));
+        const realRoot = join(tmpDir, "realRoot");
+        const alias = join(tmpDir, "alias");
+        await mkdir(join(realRoot, "sub"), { recursive: true });
+        await writeFile(join(realRoot, "a.txt"), "a");
+        await writeFile(join(realRoot, "sub", "b.txt"), "b");
+        await symlink(realRoot, alias);
+
+        try {
+          const { client, calls, signal } = createGuardedClient();
+          const tm = new S3TransferManager({ s3: client });
+
+          const result = await tm.uploadDirectory(
+            { bucket: "test-bucket", source: alias, recursive: true, followSymbolicLinks: true },
+            { abortSignal: signal }
+          );
+
+          expect(result.objectsUploaded).toBe(2);
+          const keys = calls.map((c: any) => c.input.Key).sort();
+          expect(keys).toEqual(["a.txt", "sub/b.txt"]);
+
+          await symlink(realRoot, join(realRoot, "sub", "loop"));
+          const guarded = createGuardedClient();
+          const tm2 = new S3TransferManager({ s3: guarded.client });
+          await expect(
+            tm2.uploadDirectory(
+              { bucket: "test-bucket", source: alias, recursive: true, followSymbolicLinks: true },
+              { abortSignal: guarded.signal }
+            )
+          ).rejects.toThrow(/Circular symbolic link detected/);
+          expect(guarded.calls.length).toBeLessThanOrEqual(2);
+        } finally {
+          await rm(tmpDir, { recursive: true });
+        }
+      });
+    });
   });
 
   /**
@@ -2720,5 +2904,190 @@ describe("S3TransferManager Unit Tests", () => {
       expect(sentFeatures).toContainEqual({ S3_TRANSFER: "G", S3_TRANSFER_DOWNLOAD_DIRECTORY: "+" });
       expect(sentFeatures.every((f) => f.S3_TRANSFER === "G" && f.S3_TRANSFER_DOWNLOAD_DIRECTORY === "+")).toBe(true);
     });
+  });
+});
+
+describe.each(["RANGE", "PART"] as const)("S3TransferManager maxInMemoryBytes (worker %s download)", (mode) => {
+  const partSize = 10;
+  const totalParts = 5;
+  const totalSize = partSize * totalParts;
+
+  /**
+   * Mocks the S3 client so each worker GetObject stays pending until the test
+   * calls `finish(rangeIndex)`. Each part's bytes are filled with its part index.
+   */
+  const setup = (maxInMemoryBytes: number) => {
+    const tm = new S3TransferManager({ maxInMemoryBytes, multipartDownloadType: mode }) as any;
+    tm.targetPartSizeBytes = partSize;
+
+    const started: number[] = [];
+    const finishers = new Map<number, () => void>();
+    const results = new Map<string, any>();
+    // In PART mode Part 1 comes from the initial request, so the queue starts at Part 2.
+    const firstQueuedPart = mode === "PART" ? 1 : 0;
+    const contentRange = (part: number) => `bytes ${part * partSize}-${(part + 1) * partSize - 1}/${totalSize}`;
+
+    tm.s3 = {
+      config: { requestHandler: { getStreamDownloadResult: (token: string) => results.get(token) } },
+      send: (command: { constructor: { name: string }; input: any }, options: any) => {
+        if (command.constructor.name === "HeadObjectCommand") {
+          return Promise.resolve({ ContentLength: totalSize, ETag: '"etag"', $metadata: {} });
+        }
+        if (!options?.downloadStream) {
+          return Promise.resolve({
+            Body: Readable.from([Buffer.alloc(partSize, 0)]),
+            ContentLength: partSize,
+            ContentRange: contentRange(0),
+            PartsCount: totalParts,
+            ETag: '"etag"',
+            $metadata: {},
+          });
+        }
+        const rangeIndex = options.downloadStream.rangeIndex as number;
+        const part = rangeIndex + firstQueuedPart;
+        started.push(rangeIndex);
+        return new Promise<void>((resolve) => {
+          finishers.set(rangeIndex, () => {
+            const buffer = new ArrayBuffer(partSize);
+            new Uint8Array(buffer).fill(part);
+            results.set(options.downloadStream.resultToken, {
+              buffer,
+              byteLength: partSize,
+              headers: { "content-range": contentRange(part) },
+            });
+            resolve();
+          });
+        });
+      },
+    };
+
+    const run = async (transferOptions: object = {}) => {
+      const promises: Promise<any>[] = [];
+      const request = { Bucket: "b", Key: "k" };
+      if (mode === "PART") {
+        await tm.downloadByPartWithWorkers(request, transferOptions, promises, [], {}, false);
+      } else {
+        await tm.downloadByRangeWithWorkers(request, transferOptions, promises, [], {}, false);
+      }
+      const streams = (await Promise.all(promises)) as Readable[];
+      // The last stream reads from the OrderedPartQueue.
+      return { body: streams[streams.length - 1], streams };
+    };
+    const tick = () => new Promise((resolve) => setTimeout(resolve, 10));
+    return { tm, run, started, finishers, finish: (i: number) => finishers.get(i)!(), tick };
+  };
+
+  it("sends only as many requests as fit in maxInMemoryBytes", async () => {
+    const { run, started, tick } = setup(2 * partSize);
+    const { body } = await run();
+    await tick();
+
+    expect(started).toEqual([0, 1]);
+    body.destroy();
+  });
+
+  it("sends the next request when the application reads a part", async () => {
+    const { run, started, finish, tick } = setup(2 * partSize);
+    const { body } = await run();
+    await tick();
+    finish(0);
+    finish(1);
+    await tick();
+    // Finished parts keep their reservation until they are read.
+    expect(started).toEqual([0, 1]);
+
+    const iterator = body[Symbol.asyncIterator]();
+    await iterator.next();
+    await tick();
+
+    // The output stream reads ahead one more part, so one or two requests are released.
+    expect(started.slice(0, 3)).toEqual([0, 1, 2]);
+    expect(started.length).toBeLessThanOrEqual(4);
+    body.destroy();
+  });
+
+  it("stops waiting requests when the body is destroyed before it is read", async () => {
+    const { run, started, tick } = setup(partSize);
+    const { body } = await run();
+    await tick();
+    expect(started).toEqual([0]);
+
+    body.destroy();
+    await tick();
+
+    expect(started).toEqual([0]);
+  });
+
+  it("stops the download when the download() Body is destroyed before it is read", async () => {
+    const { tm, started, tick } = setup(partSize);
+    tm.workerHttpHandler = {};
+    const controller = new AbortController();
+    const removeListener = vi.spyOn(controller.signal, "removeEventListener");
+    const { Body } = await tm.download({ Bucket: "b", Key: "k" }, { abortSignal: controller.signal });
+    await tick();
+    expect(started).toEqual([0]);
+
+    (Body as Readable).destroy();
+    await tick();
+
+    // The queue's stream was destroyed, so the dispatch loop stopped and removed its abort listener.
+    expect(removeListener).toHaveBeenCalledWith("abort", expect.any(Function));
+    expect(started).toEqual([0]);
+  });
+
+  it("fails the body and stops waiting requests when the user aborts", async () => {
+    const { run, started, tick } = setup(partSize);
+    const controller = new AbortController();
+    const { body } = await run({ abortSignal: controller.signal });
+    await tick();
+    expect(started).toEqual([0]);
+
+    controller.abort();
+    await tick();
+
+    await expect(body[Symbol.asyncIterator]().next()).rejects.toMatchObject({ name: "AbortError" });
+    expect(started).toEqual([0]);
+  });
+
+  it("delivers every part in order when parts finish out of order and the first one is slow", async () => {
+    const { run, started, finishers, finish, tick } = setup(3 * partSize);
+    const { streams } = await run();
+    await tick();
+    expect(started).toEqual([0, 1, 2]);
+
+    // The first queued part is slow. Later parts finish but keep their reservation.
+    finish(2);
+    finish(1);
+    await tick();
+    expect(started).toEqual([0, 1, 2]);
+
+    const chunks: Buffer[] = [];
+    let done = false;
+    const read = (async () => {
+      for (const stream of streams) {
+        for await (const chunk of stream) {
+          chunks.push(chunk);
+        }
+      }
+      done = true;
+    })();
+
+    finish(0);
+    const finished = new Set([0, 1, 2]);
+    for (let i = 0; i < 50 && !done; i++) {
+      await tick();
+      // Finish newly started parts in reverse order.
+      for (const rangeIndex of [...started].reverse()) {
+        if (!finished.has(rangeIndex)) {
+          finished.add(rangeIndex);
+          finishers.get(rangeIndex)!();
+        }
+      }
+    }
+    await read;
+
+    const expected = Buffer.concat(Array.from({ length: totalParts }, (_, part) => Buffer.alloc(partSize, part)));
+    expect(Buffer.concat(chunks)).toEqual(expected);
+    expect([...started].sort()).toEqual([...finished].sort());
   });
 });

@@ -1507,6 +1507,12 @@ export interface CreateServiceRequest {
    * @public
    */
   idleTimeoutSeconds?: number | undefined;
+
+  /**
+   * <p>The maximum amount of time, in seconds, that a request to the service can take, including a streamed response, before VPC Lattice ends it. The valid range is 60 to 1800 seconds (1 to 30 minutes). If you don't specify a value, the default is 900 seconds (15 minutes). This setting applies to HTTP and HTTPS listeners and has no effect on TLS passthrough listeners.</p>
+   * @public
+   */
+  maxRequestDurationSeconds?: number | undefined;
 }
 
 /**
@@ -1578,6 +1584,12 @@ export interface CreateServiceResponse {
    * @public
    */
   idleTimeoutSeconds?: number | undefined;
+
+  /**
+   * <p>The maximum amount of time, in seconds, that a request to the service can take before VPC Lattice ends it.</p>
+   * @public
+   */
+  maxRequestDurationSeconds?: number | undefined;
 
   /**
    * <p>The public DNS name of the service.</p>
@@ -3393,6 +3405,12 @@ export interface GetServiceResponse {
    * @public
    */
   idleTimeoutSeconds?: number | undefined;
+
+  /**
+   * <p>The maximum amount of time, in seconds, that a request to the service can take before VPC Lattice ends it.</p>
+   * @public
+   */
+  maxRequestDurationSeconds?: number | undefined;
 
   /**
    * <p>The failure code.</p>
@@ -5802,6 +5820,12 @@ export interface UpdateServiceRequest {
    * @public
    */
   idleTimeoutSeconds?: number | undefined;
+
+  /**
+   * <p>The maximum amount of time, in seconds, that a request to the service can take, including a streamed response, before VPC Lattice ends it. The valid range is 60 to 1800 seconds (1 to 30 minutes). If you don't specify a value, the default is 900 seconds (15 minutes). This setting applies to HTTP and HTTPS listeners and has no effect on TLS passthrough listeners.</p>
+   * @public
+   */
+  maxRequestDurationSeconds?: number | undefined;
 }
 
 /**
@@ -5849,6 +5873,12 @@ export interface UpdateServiceResponse {
    * @public
    */
   idleTimeoutSeconds?: number | undefined;
+
+  /**
+   * <p>The maximum amount of time, in seconds, that a request to the service can take before VPC Lattice ends it.</p>
+   * @public
+   */
+  maxRequestDurationSeconds?: number | undefined;
 }
 
 /**

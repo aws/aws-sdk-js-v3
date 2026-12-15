@@ -1,4 +1,4 @@
-import { setCredentialFeature } from "@aws-sdk/core/client";
+import { markUnrecoverableStsError, setCredentialFeature } from "@aws-sdk/core/client";
 import type { AttributedAwsCredentialIdentity, AwsIdentityProperties } from "@aws-sdk/types";
 import { CredentialsProviderError, getProfileName } from "@smithy/core/config";
 import type { AwsCredentialIdentity, IniSection, Logger, ParsedIniData, Profile } from "@smithy/types";
@@ -189,13 +189,19 @@ export const resolveAssumeRoleCredentials = async (
     }
 
     const sourceCreds: AttributedAwsCredentialIdentity = await sourceCredsProvider;
-    return options.roleAssumer!(sourceCreds, params).then((creds) => {
-      // Requests signed with the assumed role still report that the credentials came from a credential daemon.
-      if (sourceCreds.$source?.CREDENTIAL_DAEMON) {
-        setCredentialFeature(creds, "CREDENTIAL_DAEMON", "Aq");
-      }
-      return setCredentialFeature(creds, "CREDENTIALS_PROFILE_SOURCE_PROFILE", "o");
-    });
+    return options.roleAssumer!(sourceCreds, params)
+      .then((creds) => {
+        // Requests signed with the assumed role still report that the credentials came from a credential daemon.
+        if (sourceCreds.$source?.CREDENTIAL_DAEMON) {
+          setCredentialFeature(creds, "CREDENTIAL_DAEMON", "Aq");
+        }
+        return setCredentialFeature(creds, "CREDENTIALS_PROFILE_SOURCE_PROFILE", "o");
+      })
+      .catch((error) => {
+        // Some STS failures need external action, e.g. a denied role or a disabled region.
+        // Marking them stops the refresh lifecycle from hiding them behind its backoff.
+        throw markUnrecoverableStsError(error);
+      });
   }
 };
 

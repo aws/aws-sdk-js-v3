@@ -96,9 +96,6 @@ const { DynamoDB } = require("@aws-sdk/client-dynamodb");
 
 If you use tree shaking to reduce bundle size, using non-modular interface will increase the bundle size as compared to using modular interface.
 
-<!-- Uncomment when numbers are available for gamma clients
-In our workshop code, a lambda with DynamoDBClient and a command takes ~18kB while DynamoDB takes ~26 kB ([details](https://github.com/aws-samples/aws-sdk-js-v3-workshop/blob/dc3ad778b04dfe3f8f277dca67162da79c937eca/Exercise1/backend/README.md#reduce-bundle-size-by-just-importing-dynamodb)) -->
-
 If you are consuming modular AWS SDK for JavaScript on react-native environments, you will need
 to add and import following polyfills in your react-native application:
 
@@ -118,6 +115,12 @@ Specifically Metro bundler used by react-native, enable Package Exports Support:
 
 - https://metrobundler.dev/docs/package-exports/
 - https://reactnative.dev/blog/2023/06/21/package-exports-support
+
+When bundling with a browser platform target, [DOMParser](https://developer.mozilla.org/en-US/docs/Web/API/DOMParser)
+is used to parse XML returned by AWS services. If you want to use the browser target but your execution
+environment does not have `DOMParser`, add it as a polyfill or use a bundler directive to replace the linking
+of `@aws-sdk/xml-builder/dist-es/xml-parser.browser.js` with `@aws-sdk/xml-builder/dist-es/xml-parser.js`, the
+JavaScript implementation used in Node.js (no Node.js dependencies).
 
 ## New features
 

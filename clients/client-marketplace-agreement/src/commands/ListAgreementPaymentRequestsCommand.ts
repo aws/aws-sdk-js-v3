@@ -54,6 +54,7 @@ export interface ListAgreementPaymentRequestsCommandOutput extends ListAgreement
  * //       chargeId: "STRING_VALUE",
  * //       chargeAmount: "STRING_VALUE",
  * //       currencyCode: "STRING_VALUE",
+ * //       invoiceId: "STRING_VALUE",
  * //       createdAt: new Date("TIMESTAMP"),
  * //       updatedAt: new Date("TIMESTAMP"),
  * //     },

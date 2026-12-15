@@ -54,7 +54,7 @@ export interface BatchExecuteStatementInput {
   DbUser?: string | undefined;
 
   /**
-   * <p>The name of the database. This parameter is required when authenticating using either Secrets Manager or temporary credentials. </p>
+   * <p>The name of the database. This parameter is required when authenticating using either Secrets Manager or temporary credentials. When connecting to Amazon Redshift Serverless with express configuration, this parameter is optional and defaults to <code>dev</code>; you can also specify <code>dev</code> or an external database in the format <code>database@catalog</code>.</p>
    * @public
    */
   Database?: string | undefined;
@@ -570,7 +570,7 @@ export interface DescribeTableRequest {
   Database: string | undefined;
 
   /**
-   * <p>A database name. The connected database is specified when you connect with your authentication credentials. </p>
+   * <p>A database name. The connected database is specified when you connect with your authentication credentials. This parameter isn't supported when connecting to Amazon Redshift Serverless with express configuration.</p>
    * @public
    */
   ConnectedDatabase?: string | undefined;
@@ -658,7 +658,7 @@ export interface ExecuteStatementInput {
   DbUser?: string | undefined;
 
   /**
-   * <p>The name of the database. This parameter is required when authenticating using either Secrets Manager or temporary credentials. </p>
+   * <p>The name of the database. This parameter is required when authenticating using either Secrets Manager or temporary credentials. When connecting to Amazon Redshift Serverless with express configuration, this parameter is optional and defaults to <code>dev</code>; you can also specify <code>dev</code> or an external database in the format <code>database@catalog</code>.</p>
    * @public
    */
   Database?: string | undefined;
@@ -1084,7 +1084,7 @@ export interface ListDatabasesRequest {
   ClusterIdentifier?: string | undefined;
 
   /**
-   * <p>The name of the database. This parameter is required when authenticating using either Secrets Manager or temporary credentials. </p>
+   * <p>The name of the database. This parameter is required when authenticating using either Secrets Manager or temporary credentials. This parameter isn't supported when connecting to Amazon Redshift Serverless with express configuration.</p>
    * @public
    */
   Database?: string | undefined;
@@ -1166,7 +1166,7 @@ export interface ListSchemasRequest {
   Database: string | undefined;
 
   /**
-   * <p>A database name. The connected database is specified when you connect with your authentication credentials. </p>
+   * <p>A database name. The connected database is specified when you connect with your authentication credentials. This parameter isn't supported when connecting to Amazon Redshift Serverless with express configuration.</p>
    * @public
    */
   ConnectedDatabase?: string | undefined;
@@ -1390,7 +1390,7 @@ export interface ListStatementsRequest {
   RoleLevel?: boolean | undefined;
 
   /**
-   * <p>The name of the database when listing statements run against a <code>ClusterIdentifier</code> or <code>WorkgroupName</code>. </p>
+   * <p>The name of the database when listing statements run against a <code>ClusterIdentifier</code> or <code>WorkgroupName</code>. When listing statements run against the <code>express-default</code> workgroup, omit this parameter to list statements for all databases, or specify <code>dev</code> or an external database in the format <code>database@catalog</code>. </p>
    * @public
    */
   Database?: string | undefined;
@@ -1532,7 +1532,7 @@ export interface ListTablesRequest {
   Database: string | undefined;
 
   /**
-   * <p>A database name. The connected database is specified when you connect with your authentication credentials. </p>
+   * <p>A database name. The connected database is specified when you connect with your authentication credentials. This parameter isn't supported when connecting to Amazon Redshift Serverless with express configuration.</p>
    * @public
    */
   ConnectedDatabase?: string | undefined;

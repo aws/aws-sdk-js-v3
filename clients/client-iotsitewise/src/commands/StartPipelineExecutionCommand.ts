@@ -68,6 +68,9 @@ export interface StartPipelineExecutionCommandOutput extends StartPipelineExecut
  *     },
  *   },
  *   executionPriority: Number("int"),
+ *   executionArtifactsPersistenceConfigurationOverrides: { // ArtifactsPersistenceConfiguration
+ *     failedExecutionRetentionInHours: Number("int"), // required
+ *   },
  *   clientToken: "STRING_VALUE",
  * };
  * const command = new StartPipelineExecutionCommand(input);

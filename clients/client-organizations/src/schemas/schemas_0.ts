@@ -242,10 +242,13 @@ const _MCLOE = "MasterCannotLeaveOrganizationException";
 const _MPDE = "MalformedPolicyDocumentException";
 const _MR = "MaxResults";
 const _N = "Name";
+const _NPAA = "NextPasscodeAvailableAt";
 const _NT = "NextToken";
 const _No = "Notes";
 const _O = "Organization";
 const _ONEE = "OrganizationNotEmptyException";
+const _OTP = "OneTimePasscode";
+const _OTPRCE = "OneTimePasscodeResendCooldownException";
 const _OU = "OrganizationalUnit";
 const _OUI = "OrganizationalUnitId";
 const _OUNEE = "OrganizationalUnitNotEmptyException";
@@ -261,6 +264,7 @@ const _PIa = "ParentId";
 const _PNAE = "PolicyNotAttachedException";
 const _PNFE = "ParentNotFoundException";
 const _PNFEo = "PolicyNotFoundException";
+const _PR = "PasscodesRemaining";
 const _PRP = "PutResourcePolicy";
 const _PRPR = "PutResourcePolicyRequest";
 const _PRPRu = "PutResourcePolicyResponse";
@@ -289,6 +293,9 @@ const _RI = "RootId";
 const _RIe = "ResourceId";
 const _RN = "RoleName";
 const _RNFE = "RootNotFoundException";
+const _ROTP = "ResendOneTimePasscode";
+const _ROTPR = "ResendOneTimePasscodeRequest";
+const _ROTPRe = "ResendOneTimePasscodeResponse";
 const _RP = "ResourcePolicy";
 const _RPNFE = "ResourcePolicyNotFoundException";
 const _RPS = "ResourcePolicySummary";
@@ -387,6 +394,7 @@ import {
   InvalidResponsibilityTransferTransitionException,
   MalformedPolicyDocumentException,
   MasterCannotLeaveOrganizationException,
+  OneTimePasscodeResendCooldownException,
   OrganizationalUnitNotEmptyException,
   OrganizationalUnitNotFoundException,
   OrganizationNotEmptyException,
@@ -595,6 +603,12 @@ export var MasterCannotLeaveOrganizationException$: StaticErrorSchema = [-3, n0,
   [0]
 ];
 n0_registry.registerError(MasterCannotLeaveOrganizationException$, MasterCannotLeaveOrganizationException);
+export var OneTimePasscodeResendCooldownException$: StaticErrorSchema = [-3, n0, _OTPRCE,
+  { [_e]: _c, [_hE]: 409 },
+  [_M, _NPAA],
+  [0, 4]
+];
+n0_registry.registerError(OneTimePasscodeResendCooldownException$, OneTimePasscodeResendCooldownException);
 export var OrganizationalUnitNotEmptyException$: StaticErrorSchema = [-3, n0, _OUNEE,
   { [_e]: _c, [_hE]: 409 },
   [_M],
@@ -730,11 +744,12 @@ var Email: StaticSimpleSchema = [0, n0, _E, 8, 0];
 var HandshakeNotes: StaticSimpleSchema = [0, n0, _HN, 8, 0];
 var HandshakePartyId: StaticSimpleSchema = [0, n0, _HPI, 8, 0];
 var HandshakeResourceValue: StaticSimpleSchema = [0, n0, _HRV, 8, 0];
+var OneTimePasscode: StaticSimpleSchema = [0, n0, _OTP, 8, 0];
 var ResponsibilityTransferName: StaticSimpleSchema = [0, n0, _RTN, 8, 0];
 export var AcceptHandshakeRequest$: StaticStructureSchema = [3, n0, _AHR,
   0,
-  [_HI],
-  [0], 1
+  [_HI, _OTP],
+  [0, [() => OneTimePasscode, 0]], 1
 ];
 export var AcceptHandshakeResponse$: StaticStructureSchema = [3, n0, _AHRc,
   0,
@@ -1301,6 +1316,16 @@ export var RemoveAccountFromOrganizationRequest$: StaticStructureSchema = [3, n0
   [_AI],
   [0], 1
 ];
+export var ResendOneTimePasscodeRequest$: StaticStructureSchema = [3, n0, _ROTPR,
+  0,
+  [_RIe],
+  [0], 1
+];
+export var ResendOneTimePasscodeResponse$: StaticStructureSchema = [3, n0, _ROTPRe,
+  0,
+  [_PR],
+  [1]
+];
 export var ResourcePolicy$: StaticStructureSchema = [3, n0, _RP,
   0,
   [_RPS, _Co],
@@ -1617,6 +1642,9 @@ export var RegisterDelegatedAdministrator$: StaticOperationSchema = [9, n0, _RDA
 ];
 export var RemoveAccountFromOrganization$: StaticOperationSchema = [9, n0, _RAFO,
   0, () => RemoveAccountFromOrganizationRequest$, () => __Unit
+];
+export var ResendOneTimePasscode$: StaticOperationSchema = [9, n0, _ROTP,
+  0, () => ResendOneTimePasscodeRequest$, () => ResendOneTimePasscodeResponse$
 ];
 export var TagResource$: StaticOperationSchema = [9, n0, _TR,
   0, () => TagResourceRequest$, () => __Unit

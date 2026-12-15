@@ -20,6 +20,20 @@ export type SnapshotStatus = (typeof SnapshotStatus)[keyof typeof SnapshotStatus
  * @public
  * @enum
  */
+export const IdentityFederationMode = {
+  DEFAULT: "DEFAULT",
+  FEDERATED: "FEDERATED",
+  FEDERATED_WITH_GROUPS: "FEDERATED_WITH_GROUPS",
+} as const;
+/**
+ * @public
+ */
+export type IdentityFederationMode = (typeof IdentityFederationMode)[keyof typeof IdentityFederationMode];
+
+/**
+ * @public
+ * @enum
+ */
 export const LogExport = {
   CONNECTION_LOG: "connectionlog",
   USER_ACTIVITY_LOG: "useractivitylog",
@@ -156,6 +170,45 @@ export type WorkgroupStatus = (typeof WorkgroupStatus)[keyof typeof WorkgroupSta
  * @public
  * @enum
  */
+export const ExpressS3TableGranularity = {
+  ACCOUNT: "account",
+  WORKGROUP: "workgroup",
+} as const;
+/**
+ * @public
+ */
+export type ExpressS3TableGranularity = (typeof ExpressS3TableGranularity)[keyof typeof ExpressS3TableGranularity];
+
+/**
+ * @public
+ * @enum
+ */
+export const LogDestinationType = {
+  CLOUDWATCH: "cloudwatch",
+  S3TABLE: "s3table",
+} as const;
+/**
+ * @public
+ */
+export type LogDestinationType = (typeof LogDestinationType)[keyof typeof LogDestinationType];
+
+/**
+ * @public
+ * @enum
+ */
+export const S3TableAction = {
+  DISABLE: "Disable",
+  ENABLE: "Enable",
+} as const;
+/**
+ * @public
+ */
+export type S3TableAction = (typeof S3TableAction)[keyof typeof S3TableAction];
+
+/**
+ * @public
+ * @enum
+ */
 export const LakehouseIdcRegistration = {
   ASSOCIATE: "Associate",
   DISASSOCIATE: "Disassociate",
@@ -193,29 +246,3 @@ export const ManagedWorkgroupStatus = {
  * @public
  */
 export type ManagedWorkgroupStatus = (typeof ManagedWorkgroupStatus)[keyof typeof ManagedWorkgroupStatus];
-
-/**
- * @public
- * @enum
- */
-export const LogDestinationType = {
-  CLOUDWATCH: "cloudwatch",
-  S3TABLE: "s3table",
-} as const;
-/**
- * @public
- */
-export type LogDestinationType = (typeof LogDestinationType)[keyof typeof LogDestinationType];
-
-/**
- * @public
- * @enum
- */
-export const S3TableAction = {
-  DISABLE: "Disable",
-  ENABLE: "Enable",
-} as const;
-/**
- * @public
- */
-export type S3TableAction = (typeof S3TableAction)[keyof typeof S3TableAction];

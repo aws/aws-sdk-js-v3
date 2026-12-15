@@ -29,7 +29,7 @@ export interface DescribeImagesCommandOutput extends DescribeImagesResponse, __M
  *             <p>Beginning with Docker version 1.9, the Docker client compresses image layers before
  *             pushing them to a V2 Docker registry. The output of the <code>docker images</code>
  *             command shows the uncompressed image size. Therefore, it might return a larger image
- *             size than the image sizes that are returned by <a>DescribeImages</a>.</p>
+ *             size than the image sizes that are returned by <code>DescribeImages</code>.</p>
  *          </note>
  * @example
  * Use a bare-bones client and the command you need to make an API call.
@@ -42,6 +42,7 @@ export interface DescribeImagesCommandOutput extends DescribeImagesResponse, __M
  * const input = { // DescribeImagesRequest
  *   registryId: "STRING_VALUE",
  *   repositoryName: "STRING_VALUE", // required
+ *   repositoryType: "FREE" || "PREMIUM",
  *   imageIds: [ // ImageIdentifierList
  *     { // ImageIdentifier
  *       imageDigest: "STRING_VALUE",
@@ -58,6 +59,7 @@ export interface DescribeImagesCommandOutput extends DescribeImagesResponse, __M
  * //     { // ImageDetail
  * //       registryId: "STRING_VALUE",
  * //       repositoryName: "STRING_VALUE",
+ * //       repositoryType: "FREE" || "PREMIUM",
  * //       imageDigest: "STRING_VALUE",
  * //       imageTags: [ // ImageTagList
  * //         "STRING_VALUE",
@@ -66,6 +68,9 @@ export interface DescribeImagesCommandOutput extends DescribeImagesResponse, __M
  * //       imagePushedAt: new Date("TIMESTAMP"),
  * //       imageManifestMediaType: "STRING_VALUE",
  * //       artifactMediaType: "STRING_VALUE",
+ * //       subjectManifestDigest: "STRING_VALUE",
+ * //       imageStatus: "ACTIVE" || "DEPRECATED",
+ * //       scheduledDeletionAt: new Date("TIMESTAMP"),
  * //     },
  * //   ],
  * //   nextToken: "STRING_VALUE",
@@ -80,7 +85,10 @@ export interface DescribeImagesCommandOutput extends DescribeImagesResponse, __M
  * @see {@link ECRPUBLICClientResolvedConfig | config} for ECRPUBLICClient's `config` shape.
  *
  * @throws {@link ImageNotFoundException} (client fault)
- *  <p>The image requested doesn't exist in the specified repository.</p>
+ *  <p>The image requested doesn't exist in the specified repository. Check the image tag or
+ *          digest. To list the images in a repository, use <code>DescribeImages</code> or
+ *          <code>DescribeImageTags</code>, or for a premium repository that you're entitled to,
+ *          <code>DescribeEntitledImages</code> or <code>DescribeEntitledImageTags</code>.</p>
  *
  * @throws {@link InvalidParameterException} (client fault)
  *  <p>The specified parameter is invalid. Review the available parameters for the API
@@ -91,10 +99,12 @@ export interface DescribeImagesCommandOutput extends DescribeImagesResponse, __M
  *          and ensure that you're performing operations on the correct registry.</p>
  *
  * @throws {@link ServerException} (server fault)
- *  <p>These errors are usually caused by a server-side issue.</p>
+ *  <p>These errors are usually caused by a server-side issue. Retry the request. If it
+ *          continues to fail, contact Amazon Web Services Support.</p>
  *
  * @throws {@link UnsupportedCommandException} (client fault)
- *  <p>The action isn't supported in this Region.</p>
+ *  <p>The action isn't supported in this Region. Check that the action is available in the
+ *          Amazon Web Services Region that you're using, and try again in a supported Region.</p>
  *
  * @throws {@link ECRPUBLICServiceException}
  * <p>Base exception class for all service exceptions from ECRPUBLIC service.</p>

@@ -630,6 +630,19 @@ export type PaymentHttpMethodType = (typeof PaymentHttpMethodType)[keyof typeof 
  * @public
  * @enum
  */
+export const PayPalEnvironmentType = {
+  LIVE: "LIVE",
+  SANDBOX: "SANDBOX",
+} as const;
+/**
+ * @public
+ */
+export type PayPalEnvironmentType = (typeof PayPalEnvironmentType)[keyof typeof PayPalEnvironmentType];
+
+/**
+ * @public
+ * @enum
+ */
 export const ProgrammingLanguage = {
   JAVASCRIPT: "javascript",
   PYTHON: "python",
@@ -1083,6 +1096,150 @@ export type InstrumentBalanceToken = (typeof InstrumentBalanceToken)[keyof typeo
  * @public
  * @enum
  */
+export const PaymentIntentCurrency = {
+  EUR: "EUR",
+  USD: "USD",
+} as const;
+/**
+ * @public
+ */
+export type PaymentIntentCurrency = (typeof PaymentIntentCurrency)[keyof typeof PaymentIntentCurrency];
+
+/**
+ * @public
+ * @enum
+ */
+export const CaptureStatus = {
+  /**
+   * Funds captured.
+   */
+  CAPTURED: "CAPTURED",
+  /**
+   * Capture acknowledged by the provider but not yet confirmed (PayPal "PENDING", Amazon Pay "Pending"). Not counted in the intent's capturedAmount until it settles.
+   */
+  CAPTURE_PENDING: "CAPTURE_PENDING",
+  /**
+   * Capture failed.
+   */
+  FAILED: "FAILED",
+} as const;
+/**
+ * @public
+ */
+export type CaptureStatus = (typeof CaptureStatus)[keyof typeof CaptureStatus];
+
+/**
+ * @public
+ * @enum
+ */
+export const BuyerApprovalStatus = {
+  BUYER_APPROVAL_CONFIRMED: "BUYER_APPROVAL_CONFIRMED",
+  BUYER_APPROVAL_EXPIRED: "BUYER_APPROVAL_EXPIRED",
+  BUYER_APPROVAL_IN_PROGRESS: "BUYER_APPROVAL_IN_PROGRESS",
+  BUYER_APPROVAL_REJECTED: "BUYER_APPROVAL_REJECTED",
+  BUYER_APPROVAL_REQUIRED: "BUYER_APPROVAL_REQUIRED",
+} as const;
+/**
+ * @public
+ */
+export type BuyerApprovalStatus = (typeof BuyerApprovalStatus)[keyof typeof BuyerApprovalStatus];
+
+/**
+ * @public
+ * @enum
+ */
+export const CaptureStrategy = {
+  FUTURE: "FUTURE",
+  INSTANT: "INSTANT",
+  SETUP: "SETUP",
+} as const;
+/**
+ * @public
+ */
+export type CaptureStrategy = (typeof CaptureStrategy)[keyof typeof CaptureStrategy];
+
+/**
+ * @public
+ * @enum
+ */
+export const AmountMode = {
+  EXACT: "EXACT",
+  UPTO: "UPTO",
+} as const;
+/**
+ * @public
+ */
+export type AmountMode = (typeof AmountMode)[keyof typeof AmountMode];
+
+/**
+ * @public
+ * @enum
+ */
+export const PaymentIntentStatus = {
+  /**
+   * Funds have been authorized (held) but not yet captured (FUTURE capture strategy).
+   */
+  AUTHORIZED: "AUTHORIZED",
+  /**
+   * Payment intent has been cancelled (abandoned before authorization, or authorization voided).
+   */
+  CANCELLED: "CANCELLED",
+  /**
+   * Funds have been captured.
+   */
+  CAPTURED: "CAPTURED",
+  /**
+   * Payment intent has been created.
+   */
+  CREATED: "CREATED",
+  /**
+   * The payment failed (decline, authorization expiry, or terminal error).
+   */
+  FAILED: "FAILED",
+  /**
+   * Payment intent has been initiated with a partner.
+   */
+  INITIATED: "INITIATED",
+  /**
+   * Part of the authorized funds has been captured; further captures may follow. For SETUP
+   * (save-and-reuse), part of the UPTO ceiling has been charged off-session; further charges may
+   * follow until the ceiling is reached.
+   */
+  PARTIALLY_CAPTURED: "PARTIALLY_CAPTURED",
+  /**
+   * SETUP (save-and-reuse): the first off-session charge against the saved method was declined.
+   * Terminal. A later declined charge fails without changing a PARTIALLY_CAPTURED intent.
+   */
+  PAYMENT_DECLINED: "PAYMENT_DECLINED",
+  /**
+   * SETUP (save-and-reuse): the first off-session charge needs the buyer to authenticate again.
+   * Terminal. A later charge that needs authentication fails without changing a PARTIALLY_CAPTURED
+   * intent.
+   */
+  REAUTH_REQUIRED: "REAUTH_REQUIRED",
+  /**
+   * SETUP (save-and-reuse): a payment method was saved and can be charged off-session later.
+   */
+  SAVED: "SAVED",
+  /**
+   * SETUP (save-and-reuse): the buyer abandoned or failed the hosted save. Terminal.
+   */
+  SAVE_FAILED: "SAVE_FAILED",
+  /**
+   * SETUP (save-and-reuse): the Stripe-hosted setup Checkout Session was created at
+   * InitiatePaymentIntent and is waiting for the buyer to save a payment method.
+   */
+  SAVE_PENDING: "SAVE_PENDING",
+} as const;
+/**
+ * @public
+ */
+export type PaymentIntentStatus = (typeof PaymentIntentStatus)[keyof typeof PaymentIntentStatus];
+
+/**
+ * @public
+ * @enum
+ */
 export const Currency = {
   USD: "USD",
 } as const;
@@ -1109,7 +1266,34 @@ export type PaymentSessionStatus = (typeof PaymentSessionStatus)[keyof typeof Pa
  * @public
  * @enum
  */
+export const JwkEllipticCurve = {
+  P256: "P-256",
+  P384: "P-384",
+  P521: "P-521",
+} as const;
+/**
+ * @public
+ */
+export type JwkEllipticCurve = (typeof JwkEllipticCurve)[keyof typeof JwkEllipticCurve];
+
+/**
+ * @public
+ * @enum
+ */
+export const JwkKeyType = {
+  EC: "EC",
+} as const;
+/**
+ * @public
+ */
+export type JwkKeyType = (typeof JwkKeyType)[keyof typeof JwkKeyType];
+
+/**
+ * @public
+ * @enum
+ */
 export const PaymentType = {
+  AWS_BILLING_X402: "AWS_BILLING_X402",
   CRYPTO_X402: "CRYPTO_X402",
   MPP: "MPP",
 } as const;

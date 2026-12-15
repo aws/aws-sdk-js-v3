@@ -23,7 +23,7 @@ export interface CreateCollectorCommandInput extends CreateCollectorInput {}
 export interface CreateCollectorCommandOutput extends CreateCollectorOutput, __MetadataBearer {}
 
 /**
- * Creates the Collector for the caller's account. Provisions an AWS Config service-linked recorder using the caller's federated access session and begins recording infrastructure changes.
+ * <p>Creates the Collector for the caller's account. Provisions an AWS Config service-linked recorder using the caller's federated access session and begins recording infrastructure changes.</p>
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -39,6 +39,9 @@ export interface CreateCollectorCommandOutput extends CreateCollectorOutput, __M
  *     externalId: "STRING_VALUE",
  *   },
  *   clientToken: "STRING_VALUE",
+ *   tags: { // TagMap
+ *     "<keys>": "STRING_VALUE",
+ *   },
  * };
  * const command = new CreateCollectorCommand(input);
  * const response = await client.send(command);
@@ -48,6 +51,9 @@ export interface CreateCollectorCommandOutput extends CreateCollectorOutput, __M
  * //   type: "AWS_COLLECTOR", // required
  * //   status: "ACTIVE" || "PENDING_DELETION", // required
  * //   createdAt: new Date("TIMESTAMP"), // required
+ * //   tags: { // TagMap
+ * //     "<keys>": "STRING_VALUE",
+ * //   },
  * // };
  *
  * ```
@@ -59,21 +65,22 @@ export interface CreateCollectorCommandOutput extends CreateCollectorOutput, __M
  * @see {@link ContinuumClientResolvedConfig | config} for ContinuumClient's `config` shape.
  *
  * @throws {@link AccessDeniedException} (client fault)
- *  The request is not authorized. Verify that your credentials and request signature are valid and that you have permission to perform this action.
+ *  <p>You don't have permission to perform this action. Verify that your IAM policy includes the required permissions.</p>
  *
  * @throws {@link ConflictException} (client fault)
- *  The request could not be completed due to a conflict with the current state of the resource.
+ *  <p>The request conflicts with the current state of the resource. Check the state of the resource and try again.</p>
  *
  * @throws {@link InternalServerException} (server fault)
- *  The request couldn't be processed because of an internal server issue. Try again later. If the problem persists, contact AWS Support.
+ *  <p>An unexpected error occurred on the server. Try the request again.</p>
  *
  * @throws {@link ServiceQuotaExceededException} (client fault)
- *  The request would exceed a service quota. Review your quota and request an increase if needed.
+ *  <p>The request would exceed a service quota. Request a quota increase or reduce your usage, then try again.</p>
  *
  * @throws {@link ThrottlingException} (client fault)
- *  The request was denied due to request throttling.
+ *  <p>The request was denied due to request throttling.</p>
  *
  * @throws {@link ValidationException} (client fault)
+ *  <p>The request isn't valid. Check the request parameters and try again.</p>
  *
  * @throws {@link ContinuumServiceException}
  * <p>Base exception class for all service exceptions from Continuum service.</p>

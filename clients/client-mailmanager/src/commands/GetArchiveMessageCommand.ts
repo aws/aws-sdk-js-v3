@@ -61,6 +61,17 @@ export interface GetArchiveMessageCommandOutput extends GetArchiveMessageRespons
  * //       "STRING_VALUE",
  * //     ],
  * //   },
+ * //   Thread: { // ArchiveMessageThread
+ * //     Status: "COMPLETE" || "TRUNCATED", // required
+ * //     Messages: [ // ArchiveThreadMessageList // required
+ * //       { // ArchiveThreadMessage
+ * //         ArchivedMessageId: "STRING_VALUE", // required
+ * //         ParentArchivedMessageId: "STRING_VALUE",
+ * //         ReceivedTimestamp: new Date("TIMESTAMP"), // required
+ * //         LinkState: "ROOT" || "LINKED" || "UNLINKED" || "CONFLICT", // required
+ * //       },
+ * //     ],
+ * //   },
  * // };
  *
  * ```

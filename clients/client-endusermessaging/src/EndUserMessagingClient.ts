@@ -55,6 +55,10 @@ import {
   resolveHttpAuthSchemeConfig,
 } from "./auth/httpAuthSchemeProvider";
 import type {
+  CreateAgreementAcceptanceCommandInput,
+  CreateAgreementAcceptanceCommandOutput,
+} from "./commands/CreateAgreementAcceptanceCommand";
+import type {
   CreateBrandProfileAttributesCommandInput,
   CreateBrandProfileAttributesCommandOutput,
 } from "./commands/CreateBrandProfileAttributesCommand";
@@ -75,6 +79,10 @@ import type {
   CreateRegistrationsFromBrandProfileCommandOutput,
 } from "./commands/CreateRegistrationsFromBrandProfileCommand";
 import type {
+  DeleteAgreementAcceptanceCommandInput,
+  DeleteAgreementAcceptanceCommandOutput,
+} from "./commands/DeleteAgreementAcceptanceCommand";
+import type {
   DeleteBrandProfileAttributeCommandInput,
   DeleteBrandProfileAttributeCommandOutput,
 } from "./commands/DeleteBrandProfileAttributeCommand";
@@ -87,6 +95,11 @@ import type {
   DeleteNotifyCodeConfigurationCommandOutput,
 } from "./commands/DeleteNotifyCodeConfigurationCommand";
 import type {
+  GetAgreementAcceptanceCommandInput,
+  GetAgreementAcceptanceCommandOutput,
+} from "./commands/GetAgreementAcceptanceCommand";
+import type { GetAgreementCommandInput, GetAgreementCommandOutput } from "./commands/GetAgreementCommand";
+import type {
   GetBrandProfileAttributeCommandInput,
   GetBrandProfileAttributeCommandOutput,
 } from "./commands/GetBrandProfileAttributeCommand";
@@ -96,6 +109,11 @@ import type {
   GetNotifyCodeConfigurationCommandInput,
   GetNotifyCodeConfigurationCommandOutput,
 } from "./commands/GetNotifyCodeConfigurationCommand";
+import type {
+  ListAgreementAcceptancesCommandInput,
+  ListAgreementAcceptancesCommandOutput,
+} from "./commands/ListAgreementAcceptancesCommand";
+import type { ListAgreementsCommandInput, ListAgreementsCommandOutput } from "./commands/ListAgreementsCommand";
 import type {
   ListBrandProfileAttributesCommandInput,
   ListBrandProfileAttributesCommandOutput,
@@ -123,6 +141,10 @@ import type {
 } from "./commands/SendNotifyCodeVerificationCommand";
 import type { TagResourceCommandInput, TagResourceCommandOutput } from "./commands/TagResourceCommand";
 import type { UntagResourceCommandInput, UntagResourceCommandOutput } from "./commands/UntagResourceCommand";
+import type {
+  UpdateAgreementAcceptanceCommandInput,
+  UpdateAgreementAcceptanceCommandOutput,
+} from "./commands/UpdateAgreementAcceptanceCommand";
 import type {
   UpdateBrandProfileAttributeCommandInput,
   UpdateBrandProfileAttributeCommandOutput,
@@ -162,18 +184,24 @@ export { __Client };
  * @public
  */
 export type ServiceInputTypes =
+  | CreateAgreementAcceptanceCommandInput
   | CreateBrandProfileAttributesCommandInput
   | CreateBrandProfileCommandInput
   | CreateBrandProfileFromRegistrationCommandInput
   | CreateNotifyCodeConfigurationCommandInput
   | CreateRegistrationsFromBrandProfileCommandInput
+  | DeleteAgreementAcceptanceCommandInput
   | DeleteBrandProfileAttributeCommandInput
   | DeleteBrandProfileCommandInput
   | DeleteNotifyCodeConfigurationCommandInput
+  | GetAgreementAcceptanceCommandInput
+  | GetAgreementCommandInput
   | GetBrandProfileAttributeCommandInput
   | GetBrandProfileCommandInput
   | GetJobCommandInput
   | GetNotifyCodeConfigurationCommandInput
+  | ListAgreementAcceptancesCommandInput
+  | ListAgreementsCommandInput
   | ListBrandProfileAttributesCommandInput
   | ListBrandProfilesCommandInput
   | ListJobsCommandInput
@@ -183,6 +211,7 @@ export type ServiceInputTypes =
   | SendNotifyCodeVerificationCommandInput
   | TagResourceCommandInput
   | UntagResourceCommandInput
+  | UpdateAgreementAcceptanceCommandInput
   | UpdateBrandProfileAttributeCommandInput
   | UpdateBrandProfileCommandInput
   | UpdateBrandProfileFromRegistrationCommandInput
@@ -194,18 +223,24 @@ export type ServiceInputTypes =
  * @public
  */
 export type ServiceOutputTypes =
+  | CreateAgreementAcceptanceCommandOutput
   | CreateBrandProfileAttributesCommandOutput
   | CreateBrandProfileCommandOutput
   | CreateBrandProfileFromRegistrationCommandOutput
   | CreateNotifyCodeConfigurationCommandOutput
   | CreateRegistrationsFromBrandProfileCommandOutput
+  | DeleteAgreementAcceptanceCommandOutput
   | DeleteBrandProfileAttributeCommandOutput
   | DeleteBrandProfileCommandOutput
   | DeleteNotifyCodeConfigurationCommandOutput
+  | GetAgreementAcceptanceCommandOutput
+  | GetAgreementCommandOutput
   | GetBrandProfileAttributeCommandOutput
   | GetBrandProfileCommandOutput
   | GetJobCommandOutput
   | GetNotifyCodeConfigurationCommandOutput
+  | ListAgreementAcceptancesCommandOutput
+  | ListAgreementsCommandOutput
   | ListBrandProfileAttributesCommandOutput
   | ListBrandProfilesCommandOutput
   | ListJobsCommandOutput
@@ -215,6 +250,7 @@ export type ServiceOutputTypes =
   | SendNotifyCodeVerificationCommandOutput
   | TagResourceCommandOutput
   | UntagResourceCommandOutput
+  | UpdateAgreementAcceptanceCommandOutput
   | UpdateBrandProfileAttributeCommandOutput
   | UpdateBrandProfileCommandOutput
   | UpdateBrandProfileFromRegistrationCommandOutput

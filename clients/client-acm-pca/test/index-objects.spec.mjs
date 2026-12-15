@@ -8,8 +8,14 @@ import {
   ActionType,
   ApiPassthrough$,
   ASN1Subject$,
+  Association$,
   AuditReportResponseFormat,
   AuditReportStatus,
+  BatchCreateCertificateAuthorityReplica$,
+  BatchCreateCertificateAuthorityReplicaCommand,
+  BatchCreateCertificateAuthorityReplicaRequest$,
+  BatchCreateCertificateAuthorityReplicaRequestEntry$,
+  BatchCreateCertificateAuthorityReplicaResponse$,
   CertificateAuthority$,
   CertificateAuthorityConfiguration$,
   CertificateAuthorityStatus,
@@ -19,12 +25,21 @@ import {
   CertificateMismatchException$,
   ConcurrentModificationException,
   ConcurrentModificationException$,
+  ConflictException,
+  ConflictException$,
   CreateCertificateAuthority$,
+  CreateCertificateAuthorityAssociation$,
+  CreateCertificateAuthorityAssociationCommand,
+  CreateCertificateAuthorityAssociationRequest$,
   CreateCertificateAuthorityAuditReport$,
   CreateCertificateAuthorityAuditReportCommand,
   CreateCertificateAuthorityAuditReportRequest$,
   CreateCertificateAuthorityAuditReportResponse$,
   CreateCertificateAuthorityCommand,
+  CreateCertificateAuthorityReplica$,
+  CreateCertificateAuthorityReplicaCommand,
+  CreateCertificateAuthorityReplicaRequest$,
+  CreateCertificateAuthorityReplicaResponse$,
   CreateCertificateAuthorityRequest$,
   CreateCertificateAuthorityResponse$,
   CreatePermission$,
@@ -37,6 +52,9 @@ import {
   CustomAttribute$,
   CustomExtension$,
   DeleteCertificateAuthority$,
+  DeleteCertificateAuthorityAssociation$,
+  DeleteCertificateAuthorityAssociationCommand,
+  DeleteCertificateAuthorityAssociationRequest$,
   DeleteCertificateAuthorityCommand,
   DeleteCertificateAuthorityRequest$,
   DeletePermission$,
@@ -57,6 +75,7 @@ import {
   ExtendedKeyUsage$,
   ExtendedKeyUsageType,
   Extensions$,
+  FailedReplica$,
   FailureReason,
   GeneralName$,
   GetCertificate$,
@@ -96,6 +115,7 @@ import {
   IssueCertificateCommand,
   IssueCertificateRequest$,
   IssueCertificateResponse$,
+  IssueCertificateReturnValue,
   KeyAlgorithm,
   KeyStorageSecurityStandard,
   KeyUsage$,
@@ -105,6 +125,14 @@ import {
   ListCertificateAuthoritiesCommand,
   ListCertificateAuthoritiesRequest$,
   ListCertificateAuthoritiesResponse$,
+  ListCertificateAuthorityAssociations$,
+  ListCertificateAuthorityAssociationsCommand,
+  ListCertificateAuthorityAssociationsRequest$,
+  ListCertificateAuthorityAssociationsResponse$,
+  ListCertificateAuthorityReplicas$,
+  ListCertificateAuthorityReplicasCommand,
+  ListCertificateAuthorityReplicasRequest$,
+  ListCertificateAuthorityReplicasResponse$,
   ListPermissions$,
   ListPermissionsCommand,
   ListPermissionsRequest$,
@@ -119,9 +147,13 @@ import {
   MalformedCertificateException$,
   MalformedCSRException,
   MalformedCSRException$,
+  MultiRegionConfiguration$,
+  MultiRegionType,
   OcspConfiguration$,
   OtherName$,
   paginateListCertificateAuthorities,
+  paginateListCertificateAuthorityAssociations,
+  paginateListCertificateAuthorityReplicas,
   paginateListPermissions,
   paginateListTags,
   Permission$,
@@ -134,12 +166,16 @@ import {
   PutPolicyCommand,
   PutPolicyRequest$,
   Qualifier$,
+  Replica$,
+  ReplicaFailureReason,
   RequestAlreadyProcessedException,
   RequestAlreadyProcessedException$,
   RequestFailedException,
   RequestFailedException$,
   RequestInProgressException,
   RequestInProgressException$,
+  ResourceInUseException,
+  ResourceInUseException$,
   ResourceNotFoundException,
   ResourceNotFoundException$,
   ResourceOwner,
@@ -152,6 +188,7 @@ import {
   RevokeCertificateCommand,
   RevokeCertificateRequest$,
   S3ObjectAcl,
+  ServiceAffiliation$,
   SigningAlgorithm,
   Tag$,
   TagCertificateAuthority$,
@@ -179,14 +216,22 @@ import assert from "node:assert";
 assert(typeof ACMPCAClient === "function");
 assert(typeof ACMPCA === "function");
 // commands
+assert(typeof BatchCreateCertificateAuthorityReplicaCommand === "function");
+assert(typeof BatchCreateCertificateAuthorityReplica$ === "object");
 assert(typeof CreateCertificateAuthorityCommand === "function");
 assert(typeof CreateCertificateAuthority$ === "object");
+assert(typeof CreateCertificateAuthorityAssociationCommand === "function");
+assert(typeof CreateCertificateAuthorityAssociation$ === "object");
 assert(typeof CreateCertificateAuthorityAuditReportCommand === "function");
 assert(typeof CreateCertificateAuthorityAuditReport$ === "object");
+assert(typeof CreateCertificateAuthorityReplicaCommand === "function");
+assert(typeof CreateCertificateAuthorityReplica$ === "object");
 assert(typeof CreatePermissionCommand === "function");
 assert(typeof CreatePermission$ === "object");
 assert(typeof DeleteCertificateAuthorityCommand === "function");
 assert(typeof DeleteCertificateAuthority$ === "object");
+assert(typeof DeleteCertificateAuthorityAssociationCommand === "function");
+assert(typeof DeleteCertificateAuthorityAssociation$ === "object");
 assert(typeof DeletePermissionCommand === "function");
 assert(typeof DeletePermission$ === "object");
 assert(typeof DeletePolicyCommand === "function");
@@ -209,6 +254,10 @@ assert(typeof IssueCertificateCommand === "function");
 assert(typeof IssueCertificate$ === "object");
 assert(typeof ListCertificateAuthoritiesCommand === "function");
 assert(typeof ListCertificateAuthorities$ === "object");
+assert(typeof ListCertificateAuthorityAssociationsCommand === "function");
+assert(typeof ListCertificateAuthorityAssociations$ === "object");
+assert(typeof ListCertificateAuthorityReplicasCommand === "function");
+assert(typeof ListCertificateAuthorityReplicas$ === "object");
 assert(typeof ListPermissionsCommand === "function");
 assert(typeof ListPermissions$ === "object");
 assert(typeof ListTagsCommand === "function");
@@ -230,10 +279,17 @@ assert(typeof AccessDescription$ === "object");
 assert(typeof AccessMethod$ === "object");
 assert(typeof ApiPassthrough$ === "object");
 assert(typeof ASN1Subject$ === "object");
+assert(typeof Association$ === "object");
+assert(typeof BatchCreateCertificateAuthorityReplicaRequest$ === "object");
+assert(typeof BatchCreateCertificateAuthorityReplicaRequestEntry$ === "object");
+assert(typeof BatchCreateCertificateAuthorityReplicaResponse$ === "object");
 assert(typeof CertificateAuthority$ === "object");
 assert(typeof CertificateAuthorityConfiguration$ === "object");
+assert(typeof CreateCertificateAuthorityAssociationRequest$ === "object");
 assert(typeof CreateCertificateAuthorityAuditReportRequest$ === "object");
 assert(typeof CreateCertificateAuthorityAuditReportResponse$ === "object");
+assert(typeof CreateCertificateAuthorityReplicaRequest$ === "object");
+assert(typeof CreateCertificateAuthorityReplicaResponse$ === "object");
 assert(typeof CreateCertificateAuthorityRequest$ === "object");
 assert(typeof CreateCertificateAuthorityResponse$ === "object");
 assert(typeof CreatePermissionRequest$ === "object");
@@ -242,6 +298,7 @@ assert(typeof CrlDistributionPointExtensionConfiguration$ === "object");
 assert(typeof CsrExtensions$ === "object");
 assert(typeof CustomAttribute$ === "object");
 assert(typeof CustomExtension$ === "object");
+assert(typeof DeleteCertificateAuthorityAssociationRequest$ === "object");
 assert(typeof DeleteCertificateAuthorityRequest$ === "object");
 assert(typeof DeletePermissionRequest$ === "object");
 assert(typeof DeletePolicyRequest$ === "object");
@@ -252,6 +309,7 @@ assert(typeof DescribeCertificateAuthorityResponse$ === "object");
 assert(typeof EdiPartyName$ === "object");
 assert(typeof ExtendedKeyUsage$ === "object");
 assert(typeof Extensions$ === "object");
+assert(typeof FailedReplica$ === "object");
 assert(typeof GeneralName$ === "object");
 assert(typeof GetCertificateAuthorityCertificateRequest$ === "object");
 assert(typeof GetCertificateAuthorityCertificateResponse$ === "object");
@@ -267,10 +325,15 @@ assert(typeof IssueCertificateResponse$ === "object");
 assert(typeof KeyUsage$ === "object");
 assert(typeof ListCertificateAuthoritiesRequest$ === "object");
 assert(typeof ListCertificateAuthoritiesResponse$ === "object");
+assert(typeof ListCertificateAuthorityAssociationsRequest$ === "object");
+assert(typeof ListCertificateAuthorityAssociationsResponse$ === "object");
+assert(typeof ListCertificateAuthorityReplicasRequest$ === "object");
+assert(typeof ListCertificateAuthorityReplicasResponse$ === "object");
 assert(typeof ListPermissionsRequest$ === "object");
 assert(typeof ListPermissionsResponse$ === "object");
 assert(typeof ListTagsRequest$ === "object");
 assert(typeof ListTagsResponse$ === "object");
+assert(typeof MultiRegionConfiguration$ === "object");
 assert(typeof OcspConfiguration$ === "object");
 assert(typeof OtherName$ === "object");
 assert(typeof Permission$ === "object");
@@ -278,9 +341,11 @@ assert(typeof PolicyInformation$ === "object");
 assert(typeof PolicyQualifierInfo$ === "object");
 assert(typeof PutPolicyRequest$ === "object");
 assert(typeof Qualifier$ === "object");
+assert(typeof Replica$ === "object");
 assert(typeof RestoreCertificateAuthorityRequest$ === "object");
 assert(typeof RevocationConfiguration$ === "object");
 assert(typeof RevokeCertificateRequest$ === "object");
+assert(typeof ServiceAffiliation$ === "object");
 assert(typeof Tag$ === "object");
 assert(typeof TagCertificateAuthorityRequest$ === "object");
 assert(typeof UntagCertificateAuthorityRequest$ === "object");
@@ -297,9 +362,12 @@ assert(typeof CertificateAuthorityUsageMode === "object");
 assert(typeof CrlType === "object");
 assert(typeof ExtendedKeyUsageType === "object");
 assert(typeof FailureReason === "object");
+assert(typeof IssueCertificateReturnValue === "object");
 assert(typeof KeyAlgorithm === "object");
 assert(typeof KeyStorageSecurityStandard === "object");
+assert(typeof MultiRegionType === "object");
 assert(typeof PolicyQualifierId === "object");
+assert(typeof ReplicaFailureReason === "object");
 assert(typeof ResourceOwner === "object");
 assert(typeof RevocationReason === "object");
 assert(typeof S3ObjectAcl === "object");
@@ -310,6 +378,8 @@ assert(CertificateMismatchException.prototype instanceof ACMPCAServiceException)
 assert(typeof CertificateMismatchException$ === "object");
 assert(ConcurrentModificationException.prototype instanceof ACMPCAServiceException);
 assert(typeof ConcurrentModificationException$ === "object");
+assert(ConflictException.prototype instanceof ACMPCAServiceException);
+assert(typeof ConflictException$ === "object");
 assert(InvalidArgsException.prototype instanceof ACMPCAServiceException);
 assert(typeof InvalidArgsException$ === "object");
 assert(InvalidArnException.prototype instanceof ACMPCAServiceException);
@@ -340,6 +410,8 @@ assert(RequestFailedException.prototype instanceof ACMPCAServiceException);
 assert(typeof RequestFailedException$ === "object");
 assert(RequestInProgressException.prototype instanceof ACMPCAServiceException);
 assert(typeof RequestInProgressException$ === "object");
+assert(ResourceInUseException.prototype instanceof ACMPCAServiceException);
+assert(typeof ResourceInUseException$ === "object");
 assert(ResourceNotFoundException.prototype instanceof ACMPCAServiceException);
 assert(typeof ResourceNotFoundException$ === "object");
 assert(TooManyTagsException.prototype instanceof ACMPCAServiceException);
@@ -354,6 +426,8 @@ assert(typeof waitUntilCertificateAuthorityCSRCreated === "function");
 assert(typeof waitUntilCertificateIssued === "function");
 // paginators
 assert(typeof paginateListCertificateAuthorities === "function");
+assert(typeof paginateListCertificateAuthorityAssociations === "function");
+assert(typeof paginateListCertificateAuthorityReplicas === "function");
 assert(typeof paginateListPermissions === "function");
 assert(typeof paginateListTags === "function");
 console.log(`ACMPCA index test passed.`);

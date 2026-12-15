@@ -42,7 +42,7 @@ export interface GetTestRunCommandOutput extends GetTestRunResponse, __MetadataB
  * //   testRun: { // TestRun
  * //     testRunId: "STRING_VALUE", // required
  * //     testId: "STRING_VALUE", // required
- * //     status: "INITIALIZING" || "RUNNING" || "STOPPING" || "PASSED" || "FAILED" || "STOPPED" || "ERROR", // required
+ * //     status: "INITIALIZING" || "RUNNING" || "STOPPING" || "PASSED" || "FAILED" || "STOPPED" || "ERROR" || "FAILED_TO_COMPLETE", // required
  * //     serviceArn: "STRING_VALUE",
  * //     startedAt: new Date("TIMESTAMP"), // required
  * //     endedAt: new Date("TIMESTAMP"),
@@ -58,7 +58,9 @@ export interface GetTestRunCommandOutput extends GetTestRunResponse, __MetadataB
  * //         "STRING_VALUE",
  * //       ],
  * //     },
+ * //     maxDurationInMinutes: Number("int"),
  * //     errorMessage: "STRING_VALUE",
+ * //     reasonCode: "SUCCESS_CRITERIA_NOT_MET" || "PERMISSION_DENIED" || "INVALID_CONFIGURATION" || "STOP_CONDITION_NOT_OK" || "TARGET_NOT_FOUND" || "QUOTA_EXCEEDED" || "POLICY_NOT_CONFIGURED" || "POLICY_RTO_MISMATCH" || "TIMEOUT" || "INTERNAL_ERROR",
  * //     stopConditions: [ // StopConditionList
  * //       { // StopCondition
  * //         source: "aws:cloudwatch:alarm" || "none", // required
@@ -72,6 +74,7 @@ export interface GetTestRunCommandOutput extends GetTestRunResponse, __MetadataB
  * //     },
  * //     roleName: "STRING_VALUE",
  * //     testTemplateArn: "STRING_VALUE", // required
+ * //     testTemplateVersion: "STRING_VALUE",
  * //     reportConfiguration: { // TestRunReportConfiguration
  * //       reportOutput: [ // ReportOutputConfigurationList // required
  * //         { // ReportOutputConfiguration Union: only one key present
@@ -100,6 +103,48 @@ export interface GetTestRunCommandOutput extends GetTestRunResponse, __MetadataB
  * //       },
  * //       dataRecovery: { // DataRecoveryTargets
  * //         timeBetweenBackupsInMinutes: Number("int"),
+ * //       },
+ * //     },
+ * //     effectivePolicyValues: { // TestRunEffectivePolicyValues
+ * //       availabilitySlo: { // SloSource
+ * //         value: Number("double"),
+ * //         policyName: "STRING_VALUE",
+ * //         source: "SELF" || "CROSS_ACCOUNT",
+ * //       },
+ * //       multiAzRto: { // TargetSource
+ * //         value: Number("int"),
+ * //         policyName: "STRING_VALUE",
+ * //         source: "SELF" || "CROSS_ACCOUNT",
+ * //       },
+ * //       multiAzRpo: {
+ * //         value: Number("int"),
+ * //         policyName: "STRING_VALUE",
+ * //         source: "SELF" || "CROSS_ACCOUNT",
+ * //       },
+ * //       multiAzDrApproach: { // DisasterRecoverySource
+ * //         value: "STRING_VALUE",
+ * //         policyName: "STRING_VALUE",
+ * //         source: "SELF" || "CROSS_ACCOUNT",
+ * //       },
+ * //       multiRegionRto: {
+ * //         value: Number("int"),
+ * //         policyName: "STRING_VALUE",
+ * //         source: "SELF" || "CROSS_ACCOUNT",
+ * //       },
+ * //       multiRegionRpo: {
+ * //         value: Number("int"),
+ * //         policyName: "STRING_VALUE",
+ * //         source: "SELF" || "CROSS_ACCOUNT",
+ * //       },
+ * //       multiRegionDrApproach: {
+ * //         value: "STRING_VALUE",
+ * //         policyName: "STRING_VALUE",
+ * //         source: "SELF" || "CROSS_ACCOUNT",
+ * //       },
+ * //       dataRecoveryTimeBetweenBackups: {
+ * //         value: Number("int"),
+ * //         policyName: "STRING_VALUE",
+ * //         source: "SELF" || "CROSS_ACCOUNT",
  * //       },
  * //     },
  * //     reportOutput: { // ReportGenerationResult

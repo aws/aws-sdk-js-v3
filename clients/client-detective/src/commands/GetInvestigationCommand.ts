@@ -23,7 +23,8 @@ export interface GetInvestigationCommandInput extends GetInvestigationRequest {}
 export interface GetInvestigationCommandOutput extends GetInvestigationResponse, __MetadataBearer {}
 
 /**
- * <p>Detective investigations lets you investigate IAM users and IAM roles using indicators of compromise. An indicator of compromise (IOC) is an artifact observed in or on a network, system, or environment that can (with a high level of confidence) identify malicious activity or a security incident.  <code>GetInvestigation</code> returns the investigation results of an investigation for a behavior graph. </p>
+ * <p>
+ *             Detective investigations lets you investigate IAM users and IAM roles using indicators of compromise. An indicator of compromise (IOC) is an artifact observed in or on a network, system, or environment that can (with a high level of confidence) identify malicious activity or a security incident.  <code>GetInvestigation</code> returns the investigation results of an investigation for a behavior graph. </p>
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript

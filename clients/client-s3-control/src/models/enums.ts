@@ -16,6 +16,7 @@ export type OwnerOverride = (typeof OwnerOverride)[keyof typeof OwnerOverride];
  * @enum
  */
 export const GranteeType = {
+  ATTRIBUTE: "ATTRIBUTE",
   DIRECTORY_GROUP: "DIRECTORY_GROUP",
   DIRECTORY_USER: "DIRECTORY_USER",
   IAM: "IAM",

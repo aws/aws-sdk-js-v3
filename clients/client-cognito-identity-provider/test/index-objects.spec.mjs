@@ -153,6 +153,12 @@ import {
   AuthEventType$,
   AuthFactorType,
   AuthFlowType,
+  CachedCIMDURLDoesNotExistException,
+  CachedCIMDURLDoesNotExistException$,
+  CancelPointInTimeRecovery$,
+  CancelPointInTimeRecoveryCommand,
+  CancelPointInTimeRecoveryRequest$,
+  CancelPointInTimeRecoveryResponse$,
   ChallengeName,
   ChallengeNameType,
   ChallengeResponse,
@@ -161,7 +167,11 @@ import {
   ChangePasswordCommand,
   ChangePasswordRequest$,
   ChangePasswordResponse$,
+  CIMDCacheActionType,
+  CIMDPolicySummaryType$,
+  CIMDPolicyType$,
   ClientAuthenticationResultType$,
+  ClientMetadataURLType$,
   ClientSecretDescriptorType$,
   ClientSSOSessionConfigType$,
   ClientTypeType,
@@ -197,6 +207,10 @@ import {
   ConfirmSignUpRequest$,
   ConfirmSignUpResponse$,
   ContextDataType$,
+  CreateCIMDPolicy$,
+  CreateCIMDPolicyCommand,
+  CreateCIMDPolicyRequest$,
+  CreateCIMDPolicyResponse$,
   CreateGroup$,
   CreateGroupCommand,
   CreateGroupRequest$,
@@ -244,6 +258,10 @@ import {
   CustomSMSSenderLambdaVersionType,
   DcrConfigurationType$,
   DefaultEmailOptionType,
+  DeleteCIMDPolicy$,
+  DeleteCIMDPolicyCommand,
+  DeleteCIMDPolicyRequest$,
+  DeleteCIMDPolicyResponse$,
   DeleteGroup$,
   DeleteGroupCommand,
   DeleteGroupRequest$,
@@ -290,6 +308,10 @@ import {
   DeleteWebAuthnCredentialResponse$,
   DeletionProtectionType,
   DeliveryMediumType,
+  DescribeCIMDPolicy$,
+  DescribeCIMDPolicyCommand,
+  DescribeCIMDPolicyRequest$,
+  DescribeCIMDPolicyResponse$,
   DescribeIdentityProvider$,
   DescribeIdentityProviderCommand,
   DescribeIdentityProviderRequest$,
@@ -302,6 +324,10 @@ import {
   DescribeManagedLoginBrandingCommand,
   DescribeManagedLoginBrandingRequest$,
   DescribeManagedLoginBrandingResponse$,
+  DescribePointInTimeRecovery$,
+  DescribePointInTimeRecoveryCommand,
+  DescribePointInTimeRecoveryRequest$,
+  DescribePointInTimeRecoveryResponse$,
   DescribeResourceServer$,
   DescribeResourceServerCommand,
   DescribeResourceServerRequest$,
@@ -461,6 +487,10 @@ import {
   InitiateAuthCommand,
   InitiateAuthRequest$,
   InitiateAuthResponse$,
+  InitiatePointInTimeRecovery$,
+  InitiatePointInTimeRecoveryCommand,
+  InitiatePointInTimeRecoveryRequest$,
+  InitiatePointInTimeRecoveryResponse$,
   InternalErrorException,
   InternalErrorException$,
   InternalServerException,
@@ -491,6 +521,14 @@ import {
   LimitExceededException,
   LimitExceededException$,
   LimitType$,
+  ListCIMDPolicies$,
+  ListCIMDPoliciesCommand,
+  ListCIMDPoliciesRequest$,
+  ListCIMDPoliciesResponse$,
+  ListClientMetadataURLs$,
+  ListClientMetadataURLsCommand,
+  ListClientMetadataURLsRequest$,
+  ListClientMetadataURLsResponse$,
   ListDevices$,
   ListDevicesCommand,
   ListDevicesRequest$,
@@ -503,6 +541,10 @@ import {
   ListIdentityProvidersCommand,
   ListIdentityProvidersRequest$,
   ListIdentityProvidersResponse$,
+  ListPointInTimeRecoveries$,
+  ListPointInTimeRecoveriesCommand,
+  ListPointInTimeRecoveriesRequest$,
+  ListPointInTimeRecoveriesResponse$,
   ListResourceServers$,
   ListResourceServersCommand,
   ListResourceServersRequest$,
@@ -574,6 +616,8 @@ import {
   OperationNotEnabledException$,
   paginateAdminListGroupsForUser,
   paginateAdminListUserAuthEvents,
+  paginateListCIMDPolicies,
+  paginateListClientMetadataURLs,
   paginateListGroups,
   paginateListIdentityProviders,
   paginateListResourceServers,
@@ -614,6 +658,10 @@ import {
   RespondToAuthChallengeCommand,
   RespondToAuthChallengeRequest$,
   RespondToAuthChallengeResponse$,
+  RestorationDescriptionType$,
+  RestorationType$,
+  RestorePreviewType$,
+  RestoreStatusType,
   RevokeAssociatedSessionsType,
   RevokeToken$,
   RevokeTokenCommand,
@@ -682,6 +730,10 @@ import {
   SoftwareTokenMFANotFoundException,
   SoftwareTokenMFANotFoundException$,
   SoftwareTokenMfaSettingsType$,
+  StartPointInTimeRecovery$,
+  StartPointInTimeRecoveryCommand,
+  StartPointInTimeRecoveryRequest$,
+  StartPointInTimeRecoveryResponse$,
   StartUserImportJob$,
   StartUserImportJobCommand,
   StartUserImportJobRequest$,
@@ -736,6 +788,14 @@ import {
   UpdateAuthEventFeedbackCommand,
   UpdateAuthEventFeedbackRequest$,
   UpdateAuthEventFeedbackResponse$,
+  UpdateCIMDPolicy$,
+  UpdateCIMDPolicyCommand,
+  UpdateCIMDPolicyRequest$,
+  UpdateCIMDPolicyResponse$,
+  UpdateClientMetadataURLState$,
+  UpdateClientMetadataURLStateCommand,
+  UpdateClientMetadataURLStateRequest$,
+  UpdateClientMetadataURLStateResponse$,
   UpdateDeviceStatus$,
   UpdateDeviceStatusCommand,
   UpdateDeviceStatusRequest$,
@@ -920,6 +980,8 @@ assert(typeof AdminUserGlobalSignOutCommand === "function");
 assert(typeof AdminUserGlobalSignOut$ === "object");
 assert(typeof AssociateSoftwareTokenCommand === "function");
 assert(typeof AssociateSoftwareToken$ === "object");
+assert(typeof CancelPointInTimeRecoveryCommand === "function");
+assert(typeof CancelPointInTimeRecovery$ === "object");
 assert(typeof ChangePasswordCommand === "function");
 assert(typeof ChangePassword$ === "object");
 assert(typeof CompleteWebAuthnRegistrationCommand === "function");
@@ -930,6 +992,8 @@ assert(typeof ConfirmForgotPasswordCommand === "function");
 assert(typeof ConfirmForgotPassword$ === "object");
 assert(typeof ConfirmSignUpCommand === "function");
 assert(typeof ConfirmSignUp$ === "object");
+assert(typeof CreateCIMDPolicyCommand === "function");
+assert(typeof CreateCIMDPolicy$ === "object");
 assert(typeof CreateGroupCommand === "function");
 assert(typeof CreateGroup$ === "object");
 assert(typeof CreateIdentityProviderCommand === "function");
@@ -950,6 +1014,8 @@ assert(typeof CreateUserPoolDomainCommand === "function");
 assert(typeof CreateUserPoolDomain$ === "object");
 assert(typeof CreateUserPoolReplicaCommand === "function");
 assert(typeof CreateUserPoolReplica$ === "object");
+assert(typeof DeleteCIMDPolicyCommand === "function");
+assert(typeof DeleteCIMDPolicy$ === "object");
 assert(typeof DeleteGroupCommand === "function");
 assert(typeof DeleteGroup$ === "object");
 assert(typeof DeleteIdentityProviderCommand === "function");
@@ -976,12 +1042,16 @@ assert(typeof DeleteUserPoolReplicaCommand === "function");
 assert(typeof DeleteUserPoolReplica$ === "object");
 assert(typeof DeleteWebAuthnCredentialCommand === "function");
 assert(typeof DeleteWebAuthnCredential$ === "object");
+assert(typeof DescribeCIMDPolicyCommand === "function");
+assert(typeof DescribeCIMDPolicy$ === "object");
 assert(typeof DescribeIdentityProviderCommand === "function");
 assert(typeof DescribeIdentityProvider$ === "object");
 assert(typeof DescribeManagedLoginBrandingCommand === "function");
 assert(typeof DescribeManagedLoginBranding$ === "object");
 assert(typeof DescribeManagedLoginBrandingByClientCommand === "function");
 assert(typeof DescribeManagedLoginBrandingByClient$ === "object");
+assert(typeof DescribePointInTimeRecoveryCommand === "function");
+assert(typeof DescribePointInTimeRecovery$ === "object");
 assert(typeof DescribeResourceServerCommand === "function");
 assert(typeof DescribeResourceServer$ === "object");
 assert(typeof DescribeRiskConfigurationCommand === "function");
@@ -1040,12 +1110,20 @@ assert(typeof GlobalSignOutCommand === "function");
 assert(typeof GlobalSignOut$ === "object");
 assert(typeof InitiateAuthCommand === "function");
 assert(typeof InitiateAuth$ === "object");
+assert(typeof InitiatePointInTimeRecoveryCommand === "function");
+assert(typeof InitiatePointInTimeRecovery$ === "object");
+assert(typeof ListCIMDPoliciesCommand === "function");
+assert(typeof ListCIMDPolicies$ === "object");
+assert(typeof ListClientMetadataURLsCommand === "function");
+assert(typeof ListClientMetadataURLs$ === "object");
 assert(typeof ListDevicesCommand === "function");
 assert(typeof ListDevices$ === "object");
 assert(typeof ListGroupsCommand === "function");
 assert(typeof ListGroups$ === "object");
 assert(typeof ListIdentityProvidersCommand === "function");
 assert(typeof ListIdentityProviders$ === "object");
+assert(typeof ListPointInTimeRecoveriesCommand === "function");
+assert(typeof ListPointInTimeRecoveries$ === "object");
 assert(typeof ListResourceServersCommand === "function");
 assert(typeof ListResourceServers$ === "object");
 assert(typeof ListTagsForResourceCommand === "function");
@@ -1096,6 +1174,8 @@ assert(typeof SetUserSettingsCommand === "function");
 assert(typeof SetUserSettings$ === "object");
 assert(typeof SignUpCommand === "function");
 assert(typeof SignUp$ === "object");
+assert(typeof StartPointInTimeRecoveryCommand === "function");
+assert(typeof StartPointInTimeRecovery$ === "object");
 assert(typeof StartUserImportJobCommand === "function");
 assert(typeof StartUserImportJob$ === "object");
 assert(typeof StartWebAuthnRegistrationCommand === "function");
@@ -1108,6 +1188,10 @@ assert(typeof UntagResourceCommand === "function");
 assert(typeof UntagResource$ === "object");
 assert(typeof UpdateAuthEventFeedbackCommand === "function");
 assert(typeof UpdateAuthEventFeedback$ === "object");
+assert(typeof UpdateCIMDPolicyCommand === "function");
+assert(typeof UpdateCIMDPolicy$ === "object");
+assert(typeof UpdateClientMetadataURLStateCommand === "function");
+assert(typeof UpdateClientMetadataURLState$ === "object");
 assert(typeof UpdateDeviceStatusCommand === "function");
 assert(typeof UpdateDeviceStatus$ === "object");
 assert(typeof UpdateGroupCommand === "function");
@@ -1212,10 +1296,15 @@ assert(typeof AssociateSoftwareTokenResponse$ === "object");
 assert(typeof AttributeType$ === "object");
 assert(typeof AuthenticationResultType$ === "object");
 assert(typeof AuthEventType$ === "object");
+assert(typeof CancelPointInTimeRecoveryRequest$ === "object");
+assert(typeof CancelPointInTimeRecoveryResponse$ === "object");
 assert(typeof ChallengeResponseType$ === "object");
 assert(typeof ChangePasswordRequest$ === "object");
 assert(typeof ChangePasswordResponse$ === "object");
+assert(typeof CIMDPolicySummaryType$ === "object");
+assert(typeof CIMDPolicyType$ === "object");
 assert(typeof ClientAuthenticationResultType$ === "object");
+assert(typeof ClientMetadataURLType$ === "object");
 assert(typeof ClientSecretDescriptorType$ === "object");
 assert(typeof ClientSSOSessionConfigType$ === "object");
 assert(typeof CloudWatchLogsConfigurationType$ === "object");
@@ -1231,6 +1320,8 @@ assert(typeof ConfirmForgotPasswordResponse$ === "object");
 assert(typeof ConfirmSignUpRequest$ === "object");
 assert(typeof ConfirmSignUpResponse$ === "object");
 assert(typeof ContextDataType$ === "object");
+assert(typeof CreateCIMDPolicyRequest$ === "object");
+assert(typeof CreateCIMDPolicyResponse$ === "object");
 assert(typeof CreateGroupRequest$ === "object");
 assert(typeof CreateGroupResponse$ === "object");
 assert(typeof CreateIdentityProviderRequest$ === "object");
@@ -1255,6 +1346,8 @@ assert(typeof CustomDomainConfigType$ === "object");
 assert(typeof CustomEmailLambdaVersionConfigType$ === "object");
 assert(typeof CustomSMSLambdaVersionConfigType$ === "object");
 assert(typeof DcrConfigurationType$ === "object");
+assert(typeof DeleteCIMDPolicyRequest$ === "object");
+assert(typeof DeleteCIMDPolicyResponse$ === "object");
 assert(typeof DeleteGroupRequest$ === "object");
 assert(typeof DeleteIdentityProviderRequest$ === "object");
 assert(typeof DeleteManagedLoginBrandingRequest$ === "object");
@@ -1273,12 +1366,16 @@ assert(typeof DeleteUserPoolRequest$ === "object");
 assert(typeof DeleteUserRequest$ === "object");
 assert(typeof DeleteWebAuthnCredentialRequest$ === "object");
 assert(typeof DeleteWebAuthnCredentialResponse$ === "object");
+assert(typeof DescribeCIMDPolicyRequest$ === "object");
+assert(typeof DescribeCIMDPolicyResponse$ === "object");
 assert(typeof DescribeIdentityProviderRequest$ === "object");
 assert(typeof DescribeIdentityProviderResponse$ === "object");
 assert(typeof DescribeManagedLoginBrandingByClientRequest$ === "object");
 assert(typeof DescribeManagedLoginBrandingByClientResponse$ === "object");
 assert(typeof DescribeManagedLoginBrandingRequest$ === "object");
 assert(typeof DescribeManagedLoginBrandingResponse$ === "object");
+assert(typeof DescribePointInTimeRecoveryRequest$ === "object");
+assert(typeof DescribePointInTimeRecoveryResponse$ === "object");
 assert(typeof DescribeResourceServerRequest$ === "object");
 assert(typeof DescribeResourceServerResponse$ === "object");
 assert(typeof DescribeRiskConfigurationRequest$ === "object");
@@ -1353,17 +1450,25 @@ assert(typeof IdentityProviderType$ === "object");
 assert(typeof InboundFederationLambdaType$ === "object");
 assert(typeof InitiateAuthRequest$ === "object");
 assert(typeof InitiateAuthResponse$ === "object");
+assert(typeof InitiatePointInTimeRecoveryRequest$ === "object");
+assert(typeof InitiatePointInTimeRecoveryResponse$ === "object");
 assert(typeof IssuerConfigurationType$ === "object");
 assert(typeof KeyConfigurationType$ === "object");
 assert(typeof LambdaConfigType$ === "object");
 assert(typeof LimitDefinitionType$ === "object");
 assert(typeof LimitType$ === "object");
+assert(typeof ListCIMDPoliciesRequest$ === "object");
+assert(typeof ListCIMDPoliciesResponse$ === "object");
+assert(typeof ListClientMetadataURLsRequest$ === "object");
+assert(typeof ListClientMetadataURLsResponse$ === "object");
 assert(typeof ListDevicesRequest$ === "object");
 assert(typeof ListDevicesResponse$ === "object");
 assert(typeof ListGroupsRequest$ === "object");
 assert(typeof ListGroupsResponse$ === "object");
 assert(typeof ListIdentityProvidersRequest$ === "object");
 assert(typeof ListIdentityProvidersResponse$ === "object");
+assert(typeof ListPointInTimeRecoveriesRequest$ === "object");
+assert(typeof ListPointInTimeRecoveriesResponse$ === "object");
 assert(typeof ListResourceServersRequest$ === "object");
 assert(typeof ListResourceServersResponse$ === "object");
 assert(typeof ListTagsForResourceRequest$ === "object");
@@ -1409,6 +1514,9 @@ assert(typeof ResourceServerScopeType$ === "object");
 assert(typeof ResourceServerType$ === "object");
 assert(typeof RespondToAuthChallengeRequest$ === "object");
 assert(typeof RespondToAuthChallengeResponse$ === "object");
+assert(typeof RestorationDescriptionType$ === "object");
+assert(typeof RestorationType$ === "object");
+assert(typeof RestorePreviewType$ === "object");
 assert(typeof RevokeTokenRequest$ === "object");
 assert(typeof RevokeTokenResponse$ === "object");
 assert(typeof RevokeUserSessionRequest$ === "object");
@@ -1444,6 +1552,8 @@ assert(typeof SmsMfaConfigType$ === "object");
 assert(typeof SMSMfaSettingsType$ === "object");
 assert(typeof SoftwareTokenMfaConfigType$ === "object");
 assert(typeof SoftwareTokenMfaSettingsType$ === "object");
+assert(typeof StartPointInTimeRecoveryRequest$ === "object");
+assert(typeof StartPointInTimeRecoveryResponse$ === "object");
 assert(typeof StartUserImportJobRequest$ === "object");
 assert(typeof StartUserImportJobResponse$ === "object");
 assert(typeof StartWebAuthnRegistrationRequest$ === "object");
@@ -1461,6 +1571,10 @@ assert(typeof UntagResourceRequest$ === "object");
 assert(typeof UntagResourceResponse$ === "object");
 assert(typeof UpdateAuthEventFeedbackRequest$ === "object");
 assert(typeof UpdateAuthEventFeedbackResponse$ === "object");
+assert(typeof UpdateCIMDPolicyRequest$ === "object");
+assert(typeof UpdateCIMDPolicyResponse$ === "object");
+assert(typeof UpdateClientMetadataURLStateRequest$ === "object");
+assert(typeof UpdateClientMetadataURLStateResponse$ === "object");
 assert(typeof UpdateDeviceStatusRequest$ === "object");
 assert(typeof UpdateDeviceStatusResponse$ === "object");
 assert(typeof UpdateGroupRequest$ === "object");
@@ -1519,6 +1633,7 @@ assert(typeof AuthFlowType === "object");
 assert(typeof ChallengeName === "object");
 assert(typeof ChallengeNameType === "object");
 assert(typeof ChallengeResponse === "object");
+assert(typeof CIMDCacheActionType === "object");
 assert(typeof ClientTypeType === "object");
 assert(typeof ColorSchemeModeType === "object");
 assert(typeof CompromisedCredentialsEventActionType === "object");
@@ -1554,6 +1669,7 @@ assert(typeof RecoveryOptionNameType === "object");
 assert(typeof ReplicaRoleType === "object");
 assert(typeof ReplicaStatusType === "object");
 assert(typeof ResourceServerManagedByType === "object");
+assert(typeof RestoreStatusType === "object");
 assert(typeof RevokeAssociatedSessionsType === "object");
 assert(typeof RiskDecisionType === "object");
 assert(typeof RiskLevelType === "object");
@@ -1580,6 +1696,8 @@ assert(AccessDeniedException.prototype instanceof CognitoIdentityProviderService
 assert(typeof AccessDeniedException$ === "object");
 assert(AliasExistsException.prototype instanceof CognitoIdentityProviderServiceException);
 assert(typeof AliasExistsException$ === "object");
+assert(CachedCIMDURLDoesNotExistException.prototype instanceof CognitoIdentityProviderServiceException);
+assert(typeof CachedCIMDURLDoesNotExistException$ === "object");
 assert(CodeDeliveryFailureException.prototype instanceof CognitoIdentityProviderServiceException);
 assert(typeof CodeDeliveryFailureException$ === "object");
 assert(CodeMismatchException.prototype instanceof CognitoIdentityProviderServiceException);
@@ -1698,6 +1816,8 @@ assert(CognitoIdentityProviderServiceException.prototype instanceof Error);
 // paginators
 assert(typeof paginateAdminListGroupsForUser === "function");
 assert(typeof paginateAdminListUserAuthEvents === "function");
+assert(typeof paginateListCIMDPolicies === "function");
+assert(typeof paginateListClientMetadataURLs === "function");
 assert(typeof paginateListGroups === "function");
 assert(typeof paginateListIdentityProviders === "function");
 assert(typeof paginateListResourceServers === "function");

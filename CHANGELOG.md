@@ -3,6 +3,502 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [3.1190.0](https://github.com/aws/aws-sdk-js-v3/compare/v3.1189.0...v3.1190.0) (2026-12-14)
+
+
+### Bug Fixes
+
+* **client-glacier:** enable Glacier body hashing for Uint8Array payloads ([#8470](https://github.com/aws/aws-sdk-js-v3/issues/8470)) ([f59c97d](https://github.com/aws/aws-sdk-js-v3/commit/f59c97d168277cb39be5714b3e5225e2b5627725))
+* **middleware-sdk-s3:** for background refresh error handling ([#8476](https://github.com/aws/aws-sdk-js-v3/issues/8476)) ([ee2a305](https://github.com/aws/aws-sdk-js-v3/commit/ee2a3054ae6b45d7a2540abfbbf618c138aa7006))
+* **packages-internal:** add credential source timeouts ([#8469](https://github.com/aws/aws-sdk-js-v3/issues/8469)) ([cbda22c](https://github.com/aws/aws-sdk-js-v3/commit/cbda22ca51608d5e9f8d0e53691edbd167605551))
+
+
+### Features
+
+* **client-continuum:** Adds support for Continuum for penetration testing in the Continuum SDK ([f062729](https://github.com/aws/aws-sdk-js-v3/commit/f062729519ee686fa4b4a3be15c2440d6e27a308))
+* **client-deadline:** Adds support for multi-Region fleets. Service-managed fleets can launch workers in additional AWS Regions when Amazon EC2 capacity is unavailable, queues can store job attachments in those Regions, and usage statistics can be grouped by Region. ([9142c18](https://github.com/aws/aws-sdk-js-v3/commit/9142c18f7d042bfea7627acb2532050eb0a40b27))
+* **client-detective:** Documentation update release for AWS service ([f4ef2d5](https://github.com/aws/aws-sdk-js-v3/commit/f4ef2d5914b504c51fcdb92eda195ee23fa7fa9f))
+* **client-eks:** Adds the PlatformVersionUpdate update type and the PreviousPlatformVersion update parameter to the Amazon EKS ListUpdates and DescribeUpdate APIs. ([2403fa0](https://github.com/aws/aws-sdk-js-v3/commit/2403fa0e80c9e80277322f66d1a3b5dc83123dba))
+* **client-inspector-scan:** Adds optional scanDuplicates, truncated, and useVendorAdvisories parameters to the ScanSbom request. ([1a9d974](https://github.com/aws/aws-sdk-js-v3/commit/1a9d974675ea4997bd415408b31e3a795d0b1be3))
+* **client-ivschat:** Documentation update release for AWS service ([58344a3](https://github.com/aws/aws-sdk-js-v3/commit/58344a3b7cbce967f02a6a05463c041a15a24779))
+* **client-kinesis-analytics-v2:** Documentation update release for AWS service ([999430e](https://github.com/aws/aws-sdk-js-v3/commit/999430ee9ac75a257f583933db47c379a774d823))
+* **client-license-manager-linux-subscriptions:** Documentation update release for AWS service ([566ff0d](https://github.com/aws/aws-sdk-js-v3/commit/566ff0d80f09692acf1857d4b52fe985e511046b))
+* **client-license-manager:** Documentation update release for AWS service ([ab4fa87](https://github.com/aws/aws-sdk-js-v3/commit/ab4fa877f471f94e67d975945b333116aa1520dd))
+* **client-network-firewall:** Adds support for Logical Operators in Container Associations. Customer can now combine conditions with AND, OR and NOT to build more precise filters and rules. ([d2fc6b1](https://github.com/aws/aws-sdk-js-v3/commit/d2fc6b1076d92ccfa5d6c179c02ca50db3ef0fd3))
+* **client-observabilityadmin:** Added new TagFieldSpecifications field support in VPCFlowLogParameters for Observability Admin Telemetry Rule for account and organization level ([2992c7b](https://github.com/aws/aws-sdk-js-v3/commit/2992c7be6dce97d49901b3e91194bcb23765b1a1))
+* **client-omics:** Amazon HealthOmics adds support for task level VPC Configurations ([51e3177](https://github.com/aws/aws-sdk-js-v3/commit/51e31774c2fb8a154b2221246d60d692da32cf7b))
+* **client-payment-cryptography-data:** Adds support for DK (ZKA) session key derivation to the GenerateMac, VerifyMac, EncryptData and DecryptData APIs, and DK (ZKA) PAC session key derivation to the TranslatePinData API. ([7972e4b](https://github.com/aws/aws-sdk-js-v3/commit/7972e4bf9a85f41f7932a3f542ec154a546ed267))
+* **client-payment-cryptography:** Adds new TR-31 key usage 11 to CreateKey and ImportKey, for keys used to derive DK (ZKA) PIN, MAC and data session keys. ([ac9f988](https://github.com/aws/aws-sdk-js-v3/commit/ac9f9883f48158a3a5f3e4e2240f00413bbfa3a4))
+* **client-resiliencehubv2:** Adding support for custom test templates and on-demand test reports in AWS Resilience Hub. ([a5a9ad0](https://github.com/aws/aws-sdk-js-v3/commit/a5a9ad001a46d6a016c729e541cb0042d1865b29))
+* **client-route-53:** Add paginator for ListHostedZonesByVPC API ([c2097b1](https://github.com/aws/aws-sdk-js-v3/commit/c2097b15a221ff4d663a47a84ab473220241a8f6))
+* **client-sagemaker:** Add support for DetailedObservabilityConfig in SageMaker AI Training Jobs to publish detailed GPU (DCGM), host, network, and NCCL OpenTelemetry metrics from training instances to Amazon CloudWatch ([c48393a](https://github.com/aws/aws-sdk-js-v3/commit/c48393a633da9a2c3f29cbb0007172f870c25b7b))
+* **client-vpc-lattice:** Amazon VPC Lattice now supports mutable max request duration on VPC Lattice Services ([3bed2ef](https://github.com/aws/aws-sdk-js-v3/commit/3bed2ef4581654103cf5cb54096380f905c9cb30))
+* **clients:** update client endpoints as of 2026-12-14 ([6c6da40](https://github.com/aws/aws-sdk-js-v3/commit/6c6da40535601585c785a053b26e61ebfd89c491))
+* **core:** add resilient credential refresh behavior  ([#8417](https://github.com/aws/aws-sdk-js-v3/issues/8417)) ([3802931](https://github.com/aws/aws-sdk-js-v3/commit/380293151478328654744b72e8441ff592645848))
+
+
+
+
+
+# [3.1189.0](https://github.com/aws/aws-sdk-js-v3/compare/v3.1188.0...v3.1189.0) (2026-12-10)
+
+
+### Bug Fixes
+
+* **lib-transfer-manager:** detect symlink cycles across upload walk ([#8465](https://github.com/aws/aws-sdk-js-v3/issues/8465)) ([2a31f8f](https://github.com/aws/aws-sdk-js-v3/commit/2a31f8f3241be0e7cf40ce8b35f9ee13746b3db9))
+* **middleware-sdk-s3:** validate Outposts ARN region in S3 Control ([#8464](https://github.com/aws/aws-sdk-js-v3/issues/8464)) ([2c54332](https://github.com/aws/aws-sdk-js-v3/commit/2c54332e26a655d314b140276db0c80a35c6bc39))
+
+
+### Features
+
+* **client-athena:** Marks the AuthToken fields returned by GetSessionEndpoint and CreatePresignedNotebookUrl as sensitive, so SDKs and the AWS CLI no longer print the session token in logs or default output. ([4268b32](https://github.com/aws/aws-sdk-js-v3/commit/4268b3282a65485227638b503a168752e1c1e256))
+* **client-dsql:** Adds support for point-in-time recovery (PITR) in Amazon Aurora DSQL. Create a new cluster from an existing or deleted cluster at a chosen point in time within the configured retention window of 1-35 days. ([71ff3fa](https://github.com/aws/aws-sdk-js-v3/commit/71ff3fa7db447eb066aa957c70c285c06148086b))
+* **client-ec2:** Adding new reserved volume parameters ([6d1de80](https://github.com/aws/aws-sdk-js-v3/commit/6d1de80df3bec8508518f8a274bda755a6329e83))
+* **client-elastic-load-balancing-v2:** This release adds support for QUIC connection ID encryption on Network Load Balancer target groups. When you create a QUIC target group, you can have your targets encrypt the server ID in QUIC connection IDs using keys that Elastic Load Balancing manages in AWS Secrets Manager. ([4a552e7](https://github.com/aws/aws-sdk-js-v3/commit/4a552e7a65ee0effee26d64b8a86d9c3e44a4612))
+* **client-endusermessaging:** AWS End User Messaging now supports agreements. Use ListAgreements and GetAgreement to view terms, and CreateAgreementAcceptance, GetAgreementAcceptance, ListAgreementAcceptances, UpdateAgreementAcceptance, and DeleteAgreementAcceptance to manage your acceptance. ([09b289e](https://github.com/aws/aws-sdk-js-v3/commit/09b289e196c2829c0c4e2a4cfa8102a2dab18e53))
+* **client-inspector2:** Amazon Inspector adds support for AWS Lambda package and code scanning for Node.js 26.x, and code scanning for Node.js 24.x. ([21ed383](https://github.com/aws/aws-sdk-js-v3/commit/21ed383f1a93efad04c286db3604c9a26bcd69fc))
+* **client-interconnect:** Adds the StartPartnerAvailabilitySearch, GetPartnerAvailabilitySearch, and ListPartnerAvailabilitySearches APIs, which let you find Last Mile partners that offer connectivity at a given address. ([90b97ab](https://github.com/aws/aws-sdk-js-v3/commit/90b97ab08eef7eb6565f75dcaa496054cadb5550))
+* **client-marketplace-agreement:** This release adds invoiceDescription and invoiceId to the AWS Marketplace payment request APIs. Variable payment terms now return paymentRequestApprovalStrategies. GetAgreementRequestApprovalPlans returns the policySource of each buyer approval plan, and organization admins can now call it. ([b84e1a2](https://github.com/aws/aws-sdk-js-v3/commit/b84e1a22124302efb2a756467fa86df131bf1404))
+* **client-marketplace-discovery:** GetOffer API now returns seller compliance documents by country, GetOfferTerms API adds payment request approval strategies to variable payment terms, and ListFulfillmentOptions API adds RTB Fabric Module, ECR Public, Data as a Service, and VPC SSE Connect fulfillment options. ([dd4c9e9](https://github.com/aws/aws-sdk-js-v3/commit/dd4c9e98d853b3d5cf80e25750ea87486fe3e246))
+* **client-omics:** Adds the manifestLogStream field to the logLocation returned by GetRun. It names the CloudWatch Logs log stream that holds the run manifest. ([de50d7b](https://github.com/aws/aws-sdk-js-v3/commit/de50d7b945d7939c8609498e26ca3b273e888ac1))
+* **client-opensearch:** Adds APIs to create, get, list, and cancel ingestion jobs, and to create, get, list, and delete ingestion streams, for ingesting data from Amazon S3 into Amazon OpenSearch Service. ([82493fa](https://github.com/aws/aws-sdk-js-v3/commit/82493fa0f9ae83d39c21f549f37416f8221a5d38))
+* **client-pca-connector-ad:** AWS Private CA Connector for Active Directory now supports FIPS endpoints in the AWS GovCloud (US-East) and AWS GovCloud (US-West) Regions. ([baba303](https://github.com/aws/aws-sdk-js-v3/commit/baba3032b546b039e905945d760e46eb6ecf2f76))
+* **client-s3vectors:** Amazon S3 Vectors now supports server access logging, providing you detailed records of the requests made to your vector buckets. ([df1bf5b](https://github.com/aws/aws-sdk-js-v3/commit/df1bf5ba68c108f31be28bd68cb3fcb8c9e38e59))
+* **client-socialmessaging:** AWS End User Messaging Social now supports WhatsApp business usernames. Use UpdateWhatsAppUsername, ListWhatsAppUsernameSuggestions, and DeleteWhatsAppUsername to set, suggest, and remove a username. GetLinkedWhatsAppBusinessAccountPhoneNumber now returns the phone number's username. ([fe209ee](https://github.com/aws/aws-sdk-js-v3/commit/fe209ee6c818b8674376b8846f21ec1bb832bcce))
+* **clients:** update client endpoints as of 2026-12-10 ([f603e0a](https://github.com/aws/aws-sdk-js-v3/commit/f603e0ae8968965278f66e4e7747a7faed198027))
+
+
+
+
+
+# [3.1188.0](https://github.com/aws/aws-sdk-js-v3/compare/v3.1187.0...v3.1188.0) (2026-12-09)
+
+
+### Features
+
+* **client-agent-registry-control:** Minor formatting changes, no functional difference ([fbb8a59](https://github.com/aws/aws-sdk-js-v3/commit/fbb8a59cb6757298504006912c5e9d507f7788c7))
+* **client-agent-registry:** Minor formatting changes, no functional change ([3f64363](https://github.com/aws/aws-sdk-js-v3/commit/3f64363d58e8a6d247ee7cda87dd94cfc9972759))
+* **client-cloudformation:** Adds the PutTypePolicy, GetTypePolicy, and DeleteTypePolicy APIs. An AWS Organizations management account can use them to share a private CloudFormation resource type with accounts and organizational units in its organization. ([cb6035d](https://github.com/aws/aws-sdk-js-v3/commit/cb6035d5770ec7617185a51e07796017457daa57))
+* **client-connect:** This release updates the UpdateInstanceAttribute, DescribeInstanceAttribute, and ListInstanceAttributes APIs. You can use them to programmatically enable or disable recording of live screen monitoring sessions on the specified Amazon Connect Customer instance. ([5cee182](https://github.com/aws/aws-sdk-js-v3/commit/5cee182af858b49d203ff5f6fbe011fd6bdcd139))
+* **client-datazone:** Adds subscribedLocation (account ID and Region) support for identity-based subscriptions. Adds defaultSubscribedLocation to CreateSubscriptionRequest and subscribedLocation to CreateSubscriptionGrant, and returns them in the subscription, subscription request, and subscription grant APIs. ([77ddea8](https://github.com/aws/aws-sdk-js-v3/commit/77ddea8d9f23c621ad6e6d244493c8f2adc957c3))
+* **client-ec2:** Adds support for applying your organization path as a stamp on your EC2 images (AMIs) and configuring organization paths as ImageProviders in Allowed AMIs ([23f45ec](https://github.com/aws/aws-sdk-js-v3/commit/23f45ecf212bde920672a62cb92dc0f977d8fe71))
+* **client-eks:** Adds support for worker node Certificate Authorities (CA) cluster insights. ([528cad9](https://github.com/aws/aws-sdk-js-v3/commit/528cad99047fecd66f9fbbcedebfaea346c2f1ea))
+* **client-elementalinference:** Adds soccer and ice hockey as supported sports for play-by-play event clipping and fixture search. DeleteFeedPolicy can now return ConflictException. ([c391289](https://github.com/aws/aws-sdk-js-v3/commit/c3912894cb6a88427c605132d3149fe6fc6815fe))
+* **client-healthlake:** Updates documentation for AWS HealthLake backup and restore operations, adds a length constraint to the ProfileName parameter, and adds warnings to the TransformData documentation ([5b5f5bc](https://github.com/aws/aws-sdk-js-v3/commit/5b5f5bc227ad74fbfffb227c902ea900e67bfe39))
+* **client-iotsitewise:** Adds RedrivePipelineExecution to resume a failed Scenario Discovery pipeline execution by re-running only failed compute nodes, DeletePipelineExecutionArtifacts to delete retained artifacts, and artifact retention configuration on pipelines and executions. ([ede5891](https://github.com/aws/aws-sdk-js-v3/commit/ede5891d7059cf5921325a95e87e287e0eee093c))
+* **client-lambda:** Adds the CreateLayer, GetLayer, UpdateLayer, and DeleteLayer APIs to manage Lambda layers as resources. You can tag layers and use tags for attribute-based access control (ABAC) on layers and layer versions. ListLayers now supports filtering by layer state. ([93f4ddc](https://github.com/aws/aws-sdk-js-v3/commit/93f4ddc77d92c61d3c82addfaec3f7c8ca81c22f))
+* **client-mailmanager:** Amazon SES Mail Manager now supports the Reply rule action. Use it in a rule set to send replies that an AWS Lambda function or an Amazon Bedrock AgentCore Harness generates. GetArchiveMessage now also returns the conversation thread of an archived message. ([6abb3da](https://github.com/aws/aws-sdk-js-v3/commit/6abb3daa3d89a33585c3459e2c1630541cb42f5e))
+* **client-mediatailor:** AWS Elemental MediaTailor - Channel assembly programs can now optionally emit SCTE-35 program start (0x10) and program end (0x11) markers in HLS and DASH output. Set Scte35Markers with ProgramStartEndMarkers on CreateProgram, UpdateProgram, or an AlternateMedia item to turn the markers on. ([ba8ac31](https://github.com/aws/aws-sdk-js-v3/commit/ba8ac312e7a5d9aa4eff2fbb433bfe3ba249a3b1))
+* **client-security-ir:** Adds additional response fields to GetFindingMetrics API to support more accurate lifecycle metrics. ([aa81ddd](https://github.com/aws/aws-sdk-js-v3/commit/aa81ddd9d7b15ff9f79961cec41129285e95b6c3))
+* **client-sesv2:** Amazon SES now supports message threading for conversational email. Use the new MessageThreading option in TrackingOptions of CreateConfigurationSet and UpdateConfigurationSet to add a unique Reply-To address to your emails and route replies to a Mail Manager rule set. ([d1aa04e](https://github.com/aws/aws-sdk-js-v3/commit/d1aa04e87740d7ee09dbc0e8f2791176eeba410f))
+* **clients:** update client endpoints as of 2026-12-09 ([0be74d7](https://github.com/aws/aws-sdk-js-v3/commit/0be74d716c3fda1d8ca143ad62e05653c0960746))
+
+
+
+
+
+# [3.1187.0](https://github.com/aws/aws-sdk-js-v3/compare/v3.1186.0...v3.1187.0) (2026-12-08)
+
+
+### Features
+
+* **client-connect-contact-lens:** Amazon Connect Contact Lens real-time analysis now returns automated interaction summaries, interaction stage, and DTMF or voice input type for self-service IVR segments. ([fac75c9](https://github.com/aws/aws-sdk-js-v3/commit/fac75c95e38483bdcd345c2bbf30a183198fda06))
+* **client-evs:** Amazon EVS adds support for the i7ie.metal-24xl EC2 bare metal instance type for self-deployed VMware Cloud Foundation environments. This instance type uses local NVMe instance storage with vSAN, like i7i.metal-24xl. ([5d8ea71](https://github.com/aws/aws-sdk-js-v3/commit/5d8ea71bed5dcd68a2e3c4703d531548ec881ac0))
+* **client-invoicing:** Adds the GetEinvoiceDocument operation, which returns one of your e-invoices as a document in a standard e-invoicing format, and adds the CUSTOM procurement portal option with optional contacts for procurement portal preferences. ([69856ac](https://github.com/aws/aws-sdk-js-v3/commit/69856acb26a96272772a7afab9aa21178d03d5e7))
+* **client-lambda:** Added ResourceConflictException to the RemovePermission API error list, returned when concurrent policy updates conflict. Added InvalidParameterValueException to the GetAccountSettings API error list, returned when a request is malformed. ([ed920f0](https://github.com/aws/aws-sdk-js-v3/commit/ed920f0c5b6adbcee43a55489daeedfc81b00ff0))
+* **client-medialive:** AWS Elemental MediaLive adds motion graphics overlays for Smart crop outputs, letting you render separate HTML graphics on smart-cropped video descriptions. ([16fa6a2](https://github.com/aws/aws-sdk-js-v3/commit/16fa6a2696a39483529b514027abd98263bb46a5))
+* **client-resiliencehubv2:** AWS Resilience Hub adds resilience scores for services, with configurable weights and thresholds, score history, and the score on each service. It also adds the "Failed to complete" test run status and a reasonCode field explaining why a test run did not pass. ([b11df86](https://github.com/aws/aws-sdk-js-v3/commit/b11df86bb2b1770e419ad35b1711036842ecfe83))
+* **client-s3tables:** Adds support for Amazon CloudWatch metrics for S3 Tables replication. PutTableBucketReplication and PutTableReplication now support a metrics configuration for each replication destination, and GetTableBucketReplication and GetTableReplication return it. ([c9f7cb7](https://github.com/aws/aws-sdk-js-v3/commit/c9f7cb74fc67040021d8bd1b0b75ecdc9c330b3d))
+* **client-sagemaker:** Adds HiddenSpaceFeatures to StudioWebPortalSettings, letting administrators hide the remote access, space templates, and share-with-domain options in SageMaker Studio. ([7a73bb0](https://github.com/aws/aws-sdk-js-v3/commit/7a73bb0c514e693a020fdcedfd529bf42ca0d268))
+* **client-startups:** Initial release of the AWS Startups service ([97ba3a0](https://github.com/aws/aws-sdk-js-v3/commit/97ba3a03f1cc163fd3326be63689127cefcd7b94))
+* **clients:** update client endpoints as of 2026-12-08 ([76f6fcb](https://github.com/aws/aws-sdk-js-v3/commit/76f6fcb1cac7624a88208eaa6a35200fdacdcb11))
+
+
+
+
+
+# [3.1186.0](https://github.com/aws/aws-sdk-js-v3/compare/v3.1185.0...v3.1186.0) (2026-12-07)
+
+
+### Bug Fixes
+
+* **util-dynamodb:** preserve __proto__ attributes during conversion ([#8395](https://github.com/aws/aws-sdk-js-v3/issues/8395)) ([976fd2a](https://github.com/aws/aws-sdk-js-v3/commit/976fd2ac5366f1b7eb0ebffce7da5f1f767f703b))
+
+
+### Features
+
+* **client-assurance:** Minor formatting updates - no functional change ([036d016](https://github.com/aws/aws-sdk-js-v3/commit/036d016c4c5994eae1c6b4844e5ab73d52b40c15))
+* **client-chime-sdk-voice:** Amazon Chime SDK Voice Connector write operations now list ConflictException as a possible error when concurrent updates to the same Voice Connector conflict. ([32435de](https://github.com/aws/aws-sdk-js-v3/commit/32435deafa8cac546e1eeeb49d7874ebf177ab34))
+* **client-cloudhsm-v2:** Add PENDING ROLLBACK as a possible CloudHSM Cluster state ([0d52607](https://github.com/aws/aws-sdk-js-v3/commit/0d526075cfcea49fdaa93ee5a3130e2d82a96d1e))
+* **client-connect:** Adds RegionalAccessUrl to DescribeInstance replication status summaries for Amazon Connect Global Resiliency instances. ([2bc77d1](https://github.com/aws/aws-sdk-js-v3/commit/2bc77d125ee58de6907a37acd7c3d9102e75e584))
+* **client-groundstation:** Provides ability for customers to specify signal bandwidth in their UplinkSpectrumConfig for their AntennaUplinkConfig. Added dataflowId to DescribeContact, and DescribeContactVersion API calls. ([28f1adf](https://github.com/aws/aws-sdk-js-v3/commit/28f1adfe6430866d99ad74eead0ec05be361349f))
+* **client-iam:** Updates length limits for IdentityCenterInstanceArn and IdentityStoreArn, and AWS service reference information for identity provider deletion, delegation requests, and agent and workload identity. ([9e7691e](https://github.com/aws/aws-sdk-js-v3/commit/9e7691e38e87a3a24860eefe4aed1e463db2a90a))
+* **client-organizations:** This release adds one-time passcode verification for organization invitations. It introduces the ResendOneTimePasscode API and an optional OneTimePasscode parameter for AcceptHandshake. ([aeb9219](https://github.com/aws/aws-sdk-js-v3/commit/aeb9219bcd3978dfdd203422852a386b018add3c))
+* **client-partnercentral-account:** Adds business plan APIs to AWS Partner Central. Partners can create and manage business plans with plan items and attachments, link plan items to opportunities and Demand Generator campaigns, submit plans for AWS review, and choose whether AWS can make changes to their plans. ([7557d85](https://github.com/aws/aws-sdk-js-v3/commit/7557d8526d9f2cf326a321c8430f6e75dd25a9dc))
+* **client-pcs:** Change API Reference Documentation for JobSubmitPlugin name ([784b803](https://github.com/aws/aws-sdk-js-v3/commit/784b803bb1a7306aac069c9f3a20bd2b64866863))
+* **client-sagemaker:** SageMaker Training Plans can now be used with multiple SageMaker resource types ([0ac1bec](https://github.com/aws/aws-sdk-js-v3/commit/0ac1bec3cc83749e20a914f969e3233813f26cc5))
+* **client-storage-gateway:** Adds LDAPS support for S3 File Gateway connections to Active Directory. Use the new UpdateSMBLdapsSettings API to switch directory traffic to LDAPS and upload your CA certificate bundle. DescribeSMBSettings now returns the LDAP transport and each stored certificate's common name, issuer and expiry. ([994d8e9](https://github.com/aws/aws-sdk-js-v3/commit/994d8e98b816f97d380e1d161d6e7c2304b1f964))
+* **client-sts:** AssumeRoleWithWebIdentity no longer requires the RoleSessionName parameter, and now reads optional RoleSessionName and SessionDuration claims from the OpenID Connect identity token, letting an identity provider name and time-limit the session it issues. ([017e966](https://github.com/aws/aws-sdk-js-v3/commit/017e96600af3feaea2e4f38c7054a9ad6f68e635))
+* **client-workspaces:** Adds an optional AgenticManagementMode to agentic persona configurations, so customers can choose whether Amazon or the customer manages the agent on WorkSpaces created from them. If omitted, the persona configuration is Amazon managed. ([5415999](https://github.com/aws/aws-sdk-js-v3/commit/541599927416610bd72eb44379c616b3002bd435))
+* **clients:** update client endpoints as of 2026-12-07 ([48f8f2d](https://github.com/aws/aws-sdk-js-v3/commit/48f8f2d64d6959c2d98be643de5b1ab85a0dce32))
+
+
+
+
+
+# [3.1185.0](https://github.com/aws/aws-sdk-js-v3/compare/v3.1184.0...v3.1185.0) (2026-12-04)
+
+
+### Features
+
+* **client-appfabric:** Documentation update release for AWS service ([2567e2b](https://github.com/aws/aws-sdk-js-v3/commit/2567e2b2b473712ce20edbf79f6bb698d7b32cbc))
+* **client-controlcatalog:** Documentation update release for AWS service ([0b04a55](https://github.com/aws/aws-sdk-js-v3/commit/0b04a550a018f19f61f4a2c3fea77b9d70a4e328))
+* **client-customer-profiles:** Amazon Connect Customer Profiles now supports domain replication for Amazon Connect Global Resiliency. Use CreateDomainReplicaDefinition, GetDomainReplicaDefinition, UpdateDomainReplicaDefinition, and ListDomainReplicaDefinitions to replicate a domain's configuration to the paired Region. ([8509afb](https://github.com/aws/aws-sdk-js-v3/commit/8509afbee65d935a1c00e38ebf2021453586c606))
+* **client-efs:** We are changing the encryption controls for new file systems to always create encrypted file systems. Starting in December 2026, all new file systems created will be encrypted. ([28b50ce](https://github.com/aws/aws-sdk-js-v3/commit/28b50ce75739b6e7e931f039e005f13f0c7c4756))
+* **client-groundstation:** Documentation update release for AWS service ([950b23a](https://github.com/aws/aws-sdk-js-v3/commit/950b23a40e21052b76d6b181e677352264e79ba6))
+* **client-invoicing:** Add Zip as an AWS-supported 3rd party procurement portal. ([9eb010e](https://github.com/aws/aws-sdk-js-v3/commit/9eb010ef8901603ca02c7f1356fdd09179374ffe))
+* **client-marketplace-catalog:** This release enhances the ListEntities API to support new filter value of Amend for TargetAgreementIntent for the Offer entity type. ([4d40d67](https://github.com/aws/aws-sdk-js-v3/commit/4d40d6740a639b15904314b7e48380f490d6e4fc))
+* **client-marketplace-reporting:** This release adds data subscription APIs to Marketplace Reporting. Sellers can create and manage subscriptions that deliver their marketplace reporting datasets to an Amazon S3 bucket they own. ([be44cf5](https://github.com/aws/aws-sdk-js-v3/commit/be44cf5c2fe84339d70c42bbc5213f5035ca6e8e))
+* **client-medialive:** AWS Elemental MediaLive adds a visibility mask (Vmask) profile with presets for Irdeto AB watermarking on CMAF Ingest and MediaPackage v2 outputs, adds frequency mode and initial offset controls to the Custom profile, and adds support for Dolby Vision profile 8.4 (HLG) in H.265 outputs. ([e2cd793](https://github.com/aws/aws-sdk-js-v3/commit/e2cd7933c20b79a33cc435bde7437d1ee0c50ff1))
+* **client-medical-imaging:** Documentation update release for AWS service ([932a85a](https://github.com/aws/aws-sdk-js-v3/commit/932a85a00393dcc119d1c38c5505dbc118b86b67))
+* **client-partnercentral-analytics:** This release adds the Partner Central Analytics API. AWS Partners can create and manage data subscriptions that deliver Partner Central analytics datasets to an Amazon S3 bucket they own. ([1dec12d](https://github.com/aws/aws-sdk-js-v3/commit/1dec12d71dd1b3c0ee84d33d3325cf05564445cf))
+* **client-quicksight:** Adds support for new capability configurations. ([67bf3cb](https://github.com/aws/aws-sdk-js-v3/commit/67bf3cb261fc07aeaaec6447c55c23ce01f8eb4f))
+* **client-wickr:** Adds support for tagging AWS Wickr networks through the Wickr Admin SDK, including tag-on-create and operations to add, remove, and list resource tags. ([dedf311](https://github.com/aws/aws-sdk-js-v3/commit/dedf311fa1f620f63e9b7a37ceef2ce6c4fc7610))
+* **clients:** update client endpoints as of 2026-12-04 ([fefa6e8](https://github.com/aws/aws-sdk-js-v3/commit/fefa6e8e1b0318690d9eb00a1312898ee44eed19))
+
+
+
+
+
+# [3.1184.0](https://github.com/aws/aws-sdk-js-v3/compare/v3.1183.0...v3.1184.0) (2026-12-02)
+
+
+### Bug Fixes
+
+* **lib-transfer-manager:** limit memory held by streamed downloads ([#8447](https://github.com/aws/aws-sdk-js-v3/issues/8447)) ([0a307ab](https://github.com/aws/aws-sdk-js-v3/commit/0a307ab26e92d582e737c1c35949bfae4710df94))
+
+
+### Features
+
+* **client-devops-agent:** AWS DevOps Agent adds Agent Space constellations, letting you link Agent Spaces as lead, member, dependency, or consumer so their agents can coordinate investigations across teams. ([c9fc70c](https://github.com/aws/aws-sdk-js-v3/commit/c9fc70c4631c41154fb34797de743f6cfd634177))
+* **client-networkmanager:** Add new API operations for AWS Ops Agent for Networking, a networking specialist that runs inside AWS DevOps Agent to help you investigate and troubleshoot AWS networking issues. The new operations surface network security findings, look into network resources, manage network scope, and more. ([4b4d2c8](https://github.com/aws/aws-sdk-js-v3/commit/4b4d2c811eabf88ed2b24597b3b059f97970c768))
+* **client-rds:** Adding support for AuroraPostgreSQL Integrations with S3Tables, Aurora Branching, Aurora DB Cluster Groups, and Aurora Data groups. ([bde3fcb](https://github.com/aws/aws-sdk-js-v3/commit/bde3fcbb24b96f9fdbe71275019512396ae98cba))
+
+
+
+
+
+# [3.1183.0](https://github.com/aws/aws-sdk-js-v3/compare/v3.1182.0...v3.1183.0) (2026-12-01)
+
+
+### Features
+
+* **client-acm-pca:** AWS Private CA adds a service-affiliated usage mode for CAs that only issues certificates to an affiliated AWS service. Today, we support AWS IAM for agents and workloads (in preview), which includes APIs to replicate a CA to multiple Regions and list CA replicas. ([855aee1](https://github.com/aws/aws-sdk-js-v3/commit/855aee169e9165c23598f14b9a2a01d0558d1693))
+* **client-agent-registry-control:** Adds QuarantineRegisteredWorkload and UnquarantineRegisteredWorkload, registry record visibility, account-scoped auto-detection, auto-detection of Amazon Quick agents, AWS DevOps Agent agent spaces and Amazon EKS deployments with workload identity template ARN, and publisher associations on records. ([ec91ce8](https://github.com/aws/aws-sdk-js-v3/commit/ec91ce87e61b781a86039193da7f027f32f85a27))
+* **client-assurance:** Released on December 1, 2026, this SDK introduces AWS Assurance, a new continuous compliance and audit readiness service ([52e58ed](https://github.com/aws/aws-sdk-js-v3/commit/52e58edc562ffe72e98f737dc3299c8bff389fc7))
+* **client-athena:** Amazon Athena, powered by DuckDB, is now in preview. Applications can submit DuckDB queries to new or existing workgroups and get results in Apache Arrow format with the new GetQueryResultStream API. The AWS SDKs for Athena now use the REST-JSON format. ([eded4c9](https://github.com/aws/aws-sdk-js-v3/commit/eded4c986e70608df8759506c1d7c1976bc1f9d2))
+* **client-bedrock-agentcore-control:** Amazon Bedrock AgentCore adds IAM for agents support in Gateway and Runtime, third-party guardrail providers in Policy, and a quarantineStatus field in Runtime. ([4a1d4e8](https://github.com/aws/aws-sdk-js-v3/commit/4a1d4e87f4668b82dbfe5a761ba343222eec82ee))
+* **client-budgets:** AI Cost Governance - Account-level and user-based cost budgets ([8b69a02](https://github.com/aws/aws-sdk-js-v3/commit/8b69a02bd54a5cc174db390cecb093252fe1256c))
+* **client-context:** Initial release of AWS Context. AWS Context helps agents understand how your business works. It connects to your data where it lives, maps what it means, and gets smarter every time agents and experts use it. ([09d1e20](https://github.com/aws/aws-sdk-js-v3/commit/09d1e203c2f19f995d25385a0202fa98172172d9))
+* **client-continuum:** Adds Continuum for Software Supply Chain APIs to check open source packages against known malicious packages and your own policies, and to manage those policies and their exceptions. ([ffd0f5a](https://github.com/aws/aws-sdk-js-v3/commit/ffd0f5a9b80bfdffbdb9a7844e1a794105c4fa5e))
+* **client-cost-explorer:** Cost Explorer adds dimensions for, IAM center user, IAM principal and IAM Identity Center group, and an estimated contracted cost metric. ([37caeea](https://github.com/aws/aws-sdk-js-v3/commit/37caeea77de07847e111fb82b630bb11c810c043))
+* **client-eks:** Adds workload identity support for EKS Pod Identity associations. Use the new workloadIdentityConfig field to give each workload a SPIFFE ID in addition to its IAM role permissions. The SPIFFE ID is delivered in the workload's AWS credentials, or as an X.509 certificate or JWT. ([8b881bd](https://github.com/aws/aws-sdk-js-v3/commit/8b881bdb669c40fd2bc333221786183c3f2c9db2))
+* **client-iam:** Adds support for agent and workload identity (preview). New APIs let you create and manage workload identity providers, workload identity templates and their attestation policies, outbound signers, and tags, and turn on organization-level resources. ([dff721c](https://github.com/aws/aws-sdk-js-v3/commit/dff721c2455ad226349c5d81280ad9e5eb5dfa55))
+* **client-redshift-serverless:** Added support for Amazon Redshift Serverless with express configuration. Use GetExpressConfiguration and UpdateExpressConfiguration to manage its settings, and CreateRoleAssociation, DeleteRoleAssociation, and ListRoleAssociations to grant system-defined roles. ([aeb0488](https://github.com/aws/aws-sdk-js-v3/commit/aeb048823c3fb3360e768479d5ade61e8d3b076f))
+* **client-sts:** Adds support for agent and workload identity (preview). AWS services can attest workloads and obtain verified identities for them from AWS STS. These identities are carried into role sessions, can be used to request JWT-SVIDs and X.509-SVIDs, and can be referenced in IAM policy conditions. ([07c7e30](https://github.com/aws/aws-sdk-js-v3/commit/07c7e30de046a7470b0dc9ccaf4c491d531d6722))
+* **clients:** update client endpoints as of 2026-12-01 ([3d0b801](https://github.com/aws/aws-sdk-js-v3/commit/3d0b8017e384cfa4615b63ea5e39e7c760693d66))
+
+
+
+
+
+# [3.1182.0](https://github.com/aws/aws-sdk-js-v3/compare/v3.1181.0...v3.1182.0) (2026-12-01)
+
+
+### Bug Fixes
+
+* **credential-provider-http:** throw when the request timeout is exceeded ([#8431](https://github.com/aws/aws-sdk-js-v3/issues/8431)) ([794703e](https://github.com/aws/aws-sdk-js-v3/commit/794703ea66987e735376ead253fed4c2cb10775a))
+
+
+### Features
+
+* **client-amplifygen3:** Release of AWS Amplify - reimagined service provides webapp hosting, database, and user sign-in. ([5f69905](https://github.com/aws/aws-sdk-js-v3/commit/5f69905fcc5a650be1e263447a1b0aec533e3652))
+* **client-bedrock-agent:** Adds support for identity-enhanced retrieval in Amazon Bedrock Knowledge Bases. CreateKnowledgeBase and UpdateKnowledgeBase now accept userContextModeForRetrieval and trustedIdentitySources to control which end-user identity is used for document access filtering. ([cd99bf6](https://github.com/aws/aws-sdk-js-v3/commit/cd99bf61ed591b52d8c4b0825f3138eb457e3b10))
+* **client-compute-optimizer:** This release adds Amazon EBS gp3a and io2a volume types to Compute Optimizer EBS volume and idle recommendations, and adds the VolumeConsumedBytes utilization metric to EBS recommendation and export APIs. ([2d8b08d](https://github.com/aws/aws-sdk-js-v3/commit/2d8b08d50c725767e87f1aaddb6903d19c7c1e4f))
+* **client-dlm:** Amazon Data Lifecycle Manager now supports MultiAvailabilityZone policies for Amazon EBS Multi-AZ volumes. One policy per Region automatically snapshots every Multi-AZ volume every 15 minutes and keeps the latest snapshot, with optional cross-Region copy for disaster recovery. ([e513252](https://github.com/aws/aws-sdk-js-v3/commit/e5132524a1891dd22779192c580543404d034a45))
+* **client-drs:** AWS Elastic Disaster Recovery now supports Amazon EC2 source servers with Amazon EBS Multi-AZ volumes. After the volumes fail over to a standby instance in another Availability Zone, the same source server keeps replicating. DescribeSourceServers returns the new multiAzEnabledType field. ([e9fa2b4](https://github.com/aws/aws-sdk-js-v3/commit/e9fa2b4cafe84580424488807bad3c21056b388d))
+* **client-ec2:** Amazon EBS now supports multi-AZ volumes that synchronously replicate writes across two AZs, with RPO 0 and sub-10-second failover. New Adaptive Volumes (gp3a, io2a) charge only for data stored, not provisioned size, so you can size for growth. Adds TRIM support for all volume types. ([6ce4586](https://github.com/aws/aws-sdk-js-v3/commit/6ce458605bc8d22a2a8825c544ae138dc0cff1b8))
+* **client-lakeformation:** AWS Lake Formation introduces AnalyzeAccess to inspect effective permissions, contributing grants, and restrictions on rows, columns, and cells. PutDataLakeSettings now support identity provider settings to configure trusted external accounts, organizations, and organizational units. ([c5edb43](https://github.com/aws/aws-sdk-js-v3/commit/c5edb43d3b60cb58c44bda6c2f83c3a0ff04fbe9))
+* **client-mgn:** Adds support for the gp3a and io2a EBS volume types in launch configuration templates and launch configuration defaults. ([3b13911](https://github.com/aws/aws-sdk-js-v3/commit/3b139111ac611abd7ffe0cf9c762de91bb159d21))
+* **client-wafv2:** AWS WAFv2 added support for associating AWS WAFv2 web ACLs with AWS Amplify Gen 3 apps. You can now use AssociateWebACL, DisassociateWebACL, GetWebACLForResource, and ListResourcesForWebACL to protect your Amplify Gen 3 apps with AWS WAFv2. ([ebd575c](https://github.com/aws/aws-sdk-js-v3/commit/ebd575c277ab977754759e55efab48b1d68d6e6e))
+* **clients:** update client endpoints as of 2026-12-01 ([5d59676](https://github.com/aws/aws-sdk-js-v3/commit/5d59676cf9785efdd5853535bf5a54bd2508b5c7))
+
+
+
+
+
+# [3.1181.0](https://github.com/aws/aws-sdk-js-v3/compare/v3.1180.0...v3.1181.0) (2026-11-30)
+
+
+### Features
+
+* **client-bedrock-agentcore-control:** Amazon Bedrock AgentCore payments now supports traditional commerce. Your shopping agent or app can take buyer-approved payments through your own Payment Service Provider, with AgentCore handling credentials, buyer approval, and the audit trail. The CPU configurations for Runtime now have x86 ([2db986d](https://github.com/aws/aws-sdk-js-v3/commit/2db986de123f90bf318ba36fd039b2378ca1b904))
+* **client-bedrock-agentcore:** Amazon Bedrock AgentCore payments now supports traditional commerce. Your shopping agent or app can take buyer-approved payments through your own Payment Service Provider, with AgentCore handling credentials, buyer approval, and the audit trail. ([49c0a67](https://github.com/aws/aws-sdk-js-v3/commit/49c0a6760bd23d4ed994b592ba0ed2e2ad74cd39))
+* **client-cloudformation:** AWS CloudFormation ListHookResults adds a HookCategory filter. MANAGED for results from Hooks managed by AWS, CUSTOM for all other Hooks. ListTypes adds the AWS MANAGED category to list Hooks managed by Amazon (Type HOOK, Visibility PUBLIC). ([0863394](https://github.com/aws/aws-sdk-js-v3/commit/08633941b4bb9a280445a3542a5e3f02a48b71aa))
+* **client-connect:** This is the combined reInvent release for Amazon Connect. ([7cfd435](https://github.com/aws/aws-sdk-js-v3/commit/7cfd435275555856e21b9f7d60726c516794c648))
+* **client-customer-profiles:** Amazon Connect Customer Profiles now supports PredictiveIntent, AI-powered model delivering four real-time customer intent Web Session Summary, Price Sensitivity, Upgrade,Upsell Propensity, and Last Search Intent enabling personalized customer interactions. ([168a9e9](https://github.com/aws/aws-sdk-js-v3/commit/168a9e91aed9b45f990adf8137220999531db064))
+* **client-ecr-public:** ECR Public now supports premium content. ([055db8f](https://github.com/aws/aws-sdk-js-v3/commit/055db8fa4188170198b316f84761ac6072926898))
+* **client-ecr:** ECR Pull Through Cache Support for ECR Public release ([23d4b6a](https://github.com/aws/aws-sdk-js-v3/commit/23d4b6a6ea6503dedfacd20b9787ccd65984c64f))
+* **client-qconnect:** Adding support for Context reuse ([fdbc8a7](https://github.com/aws/aws-sdk-js-v3/commit/fdbc8a743263468b634eeb90c5c062269ae3aa8f))
+* **client-quicksight:** This release adds Kiro identity propagation support for AWS Quick customers using IAM Identity Center ([2942006](https://github.com/aws/aws-sdk-js-v3/commit/29420069073415a3a51e06f85bacd177d65364aa))
+* **client-sagemaker:** Amazon SageMaker Studio - UI-based, evaluation-driven model optimization platform ([97a3f3f](https://github.com/aws/aws-sdk-js-v3/commit/97a3f3f68ec5ecb932cd79e69f4a3031ed0da832))
+
+
+
+
+
+# [3.1180.0](https://github.com/aws/aws-sdk-js-v3/compare/v3.1179.0...v3.1180.0) (2026-11-29)
+
+
+### Features
+
+* **client-acm:** AWS Certificate Manager (ACM) now offers ACM plans, Essentials and Pro. With Certificate inventory for organizations and Certificate actions for organizations, you can view and manage certificates across your AWS organization. ([6fc482f](https://github.com/aws/aws-sdk-js-v3/commit/6fc482f5ea670491b184306513e123f3f7a827fb))
+* **client-appconfigcloudextension:** Initial release of SDK for Cloud Extension support ([74e51f2](https://github.com/aws/aws-sdk-js-v3/commit/74e51f2d0528c6a36227a15b70aedbd4b5ce857d))
+* **client-appmonetization:** Initial release of AWS AppMonetization, a service that helps developers charge for applications built on AWS. Define pricing plans and usage metrics, record usage, check entitlements, manage subscriptions and checkout, and view revenue, usage, and infrastructure cost analytics. ([7f0fe72](https://github.com/aws/aws-sdk-js-v3/commit/7f0fe72e7383324da06603a1a5c3a79762080460))
+* **client-backup-external:** AWS Backup adds support for on-premises and self-managed workloads. ([684ffe1](https://github.com/aws/aws-sdk-js-v3/commit/684ffe151ce08af08aff75fa0b79ab6ca46c8bbb))
+* **client-backup:** AWS Backup adds support for on-premises and self-managed workloads. ([09bba5e](https://github.com/aws/aws-sdk-js-v3/commit/09bba5e875abe4c013e0b5e817e1ce68b045b695))
+* **client-cloudextensions:** Initial release of Cloud Extensions. Cloud Extensions extends AWS service capabilities by running logic that AWS builds and maintains directly in your compute environments. See documentation for more information. ([ad44bec](https://github.com/aws/aws-sdk-js-v3/commit/ad44bec3ece04e208bc671c3dd987fc6b99394f9))
+* **client-cloudwatchomni:** Amazon CloudWatch Omni adds SLOs, agent and application evaluation experiments, and lookup tables. It also introduces a preview of Observations for anomaly monitoring, in-service feedback, and an operation to create the IAM roles required before setting up a space in an organization member account. ([c166d11](https://github.com/aws/aws-sdk-js-v3/commit/c166d1157c99564801e6dcffc0192a775e30e1e3))
+* **client-credentialbroker-control:** Initial release of AWS IAM CredentialBroker API reference, which enables you to create and configure credential broker resources that enable your applications and agents on AWS to securely access external systems through OAuth access tokens and API keys, without storing long-lived secrets in code. ([42a90ab](https://github.com/aws/aws-sdk-js-v3/commit/42a90abd214022df796f0743b5e288596897297e))
+* **client-credentialbroker:** Initial release of AWS IAM CredentialBroker Data Plane API reference, which enables your applications and agents on AWS to securely access external systems through OAuth access tokens and API keys, including on behalf of users, without storing long-lived secrets in code. ([734ea37](https://github.com/aws/aws-sdk-js-v3/commit/734ea3723524565bd012e9f75c312bc6f3aaf3a4))
+* **client-ec2:** This release adds APIs to support Virtual Edge Network and Transit Gateway SSE connect attachment integration ([9cb8b6a](https://github.com/aws/aws-sdk-js-v3/commit/9cb8b6ad96a63a0b577f81c98a30d7bfc98bc3df))
+* **client-efs:** Amazon EFS file systems supports mounting from outside your virtual private cloud (VPC). ([795274b](https://github.com/aws/aws-sdk-js-v3/commit/795274b984acc8dfd4a3e489560e25363a017d70))
+* **client-emr-containers:** This feature adds more states to the virtual cluster as well as stateDetails and failureReason fields to communicate errors ([8c6f9d5](https://github.com/aws/aws-sdk-js-v3/commit/8c6f9d51c3b28eb5eda4d1df56461f2125178502))
+* **client-emr:** Added support for EMR system tables, which automatically capture your usage data in Amazon S3 Tables, making it available for observability, usage analysis, and audit use cases. ([a7d3e04](https://github.com/aws/aws-sdk-js-v3/commit/a7d3e04c3bd72cf3e52af925c0560312ab44fc62))
+* **client-glue:** This release adds support for data lineage in AWS Glue, support for managing operational system tables for Glue ETL, support for synchronizing federated catalog metadata with AWS Glue Data Catalog using the configured connection and support for the new auto-discovery APIs for the Glue Data Catalog. ([09be18f](https://github.com/aws/aws-sdk-js-v3/commit/09be18f391fa679e449b5e230f35a10fe837d2ac))
+* **client-mwaa-serverless:** Add support of Onbehalf of scheduling ([58411dc](https://github.com/aws/aws-sdk-js-v3/commit/58411dcc4e7cef09129f1f749bee7cef629a0fbb))
+* **client-networkmanager:** This release adds Amazon VPC SSE connect, which connects your AWS Transit Gateway or AWS Cloud WAN network to a Security Service Edge (SSE) provider. Use the new SSE connect operations to create and manage SSE connects and their attachments. ([5a88235](https://github.com/aws/aws-sdk-js-v3/commit/5a88235939a358243b9486a1723e5fe70a2af17f))
+* **client-redshift-serverless:** Added support for trusted identity propagation for IAM federation and AWS IAM Identity Center federation access path. ([95d2cca](https://github.com/aws/aws-sdk-js-v3/commit/95d2ccaf460724b7e71f53eb8830aac3a328aeb1))
+* **client-redshift:** Added support for trusted identity propagation for IAM federation and AWS IAM Identity Center federation access path. ([7908b72](https://github.com/aws/aws-sdk-js-v3/commit/7908b72f8e7c7f8f9f411c6e448789f3b8a22f09))
+* **client-s3-control:** DIRECTORY USER and DIRECTORY GROUP grantees in S3 Access Grants now accept usernames and group names in addition to the user and group IDs provided by AWS IAM Identity Center. This release also adds the ATTRIBUTE grantee type, so you can grant access based on identity provider runtime claims. ([4859114](https://github.com/aws/aws-sdk-js-v3/commit/485911490d16da2a9f581ff4b0832897586c06c9))
+* **client-s3:** Added S3 API GetPart allowing users to retrieve individual parts of in-progress and complete multipart uploads. Also introduced bucket default storage classes for users to change bucket default to intelligent tiering, and apply to all new objects stored in the bucket. ([77e2e22](https://github.com/aws/aws-sdk-js-v3/commit/77e2e22a2ee5bd775e26f9b9034ea8d4bc393201))
+* **client-s3files:** Amazon S3 file systems supports mounting from outside your virtual private cloud (VPC). ([7804746](https://github.com/aws/aws-sdk-js-v3/commit/7804746d919c33aafc9f2de21334533c4e5fdf84))
+* **client-s3tables:** Adds support for S3 Tables metrics in S3 Storage Lens and adds support for direct streaming ingestion with PutRows ([b3806cf](https://github.com/aws/aws-sdk-js-v3/commit/b3806cff706699f137d6c1ec33e0963f5fa1aa51))
+* **client-workspaces:** Amazon WorkSpaces adds agentic WorkSpaces - WorkSpaces with a built-in AI agent that you configure with models, MCP connectors, contexts, and enforced policies ([8d2d7a5](https://github.com/aws/aws-sdk-js-v3/commit/8d2d7a57ead56ef24ddc8c38b650db5bcba6f67f))
+* **clients:** update client endpoints as of 2026-11-29 ([a3401bf](https://github.com/aws/aws-sdk-js-v3/commit/a3401bf4a3582cf0b7b5e3cf76cbb46c27c239bb))
+
+
+
+
+
+# [3.1179.0](https://github.com/aws/aws-sdk-js-v3/compare/v3.1178.0...v3.1179.0) (2026-11-27)
+
+
+### Bug Fixes
+
+* **dynamodb-codec:** escape AttributeValue member names ([#8452](https://github.com/aws/aws-sdk-js-v3/issues/8452)) ([52cc2b5](https://github.com/aws/aws-sdk-js-v3/commit/52cc2b5879170fc8478f603804df5608a25e40c0))
+
+
+### Features
+
+* **client-cloudwatch:** CloudWatch OTel enrichment supports a free basic option and a paid tag enrichment option, using the EnableTagEnrichment flag. Set it to true (default) to enrich vended metrics with resource ARN and tag labels for PromQL queries. Set it to false to get the free basic option without resource tags. ([285094c](https://github.com/aws/aws-sdk-js-v3/commit/285094c947b0a269fac150eb935b8e752e0c5503))
+* **client-elasticsearch-service:** Catalog APIs for Optimized engine domains ([0138a34](https://github.com/aws/aws-sdk-js-v3/commit/0138a34cca2986473c5b33c162191e7ae4d62d6c))
+* **client-marketplace-agreement:** This release adds per-Region pricing to AWS Marketplace usage-based pricing terms. Rate card items can now include Region-specific price overrides. When a Regional price is present for an AWS Region, it replaces the default price for that dimension. ([3a8c56f](https://github.com/aws/aws-sdk-js-v3/commit/3a8c56ff402b9f00dda02c7d5008dbdd73698906))
+* **client-neptune-graph:** Adds support for Graph Sessions, a new offering backed by on-demand ephemeral compute. ([2617c5b](https://github.com/aws/aws-sdk-js-v3/commit/2617c5b0fc78a9084e00b12a786b30676c4fe6d2))
+* **client-opensearch:** Catalog APIs for Optimized engine domains ([859fa69](https://github.com/aws/aws-sdk-js-v3/commit/859fa699d6b8248249c032aec0fa54ea6e3caf3d))
+* **client-rds:** Aurora PostgreSQL and Aurora MySQL now let you delete a DB cluster and all its instances in a single API call or console action, without deleting each instance first. Cluster deletion also completes faster. ([9faefe4](https://github.com/aws/aws-sdk-js-v3/commit/9faefe4e793e940241601218d029ef78a078f835))
+
+
+
+
+
+# [3.1178.0](https://github.com/aws/aws-sdk-js-v3/compare/v3.1177.0...v3.1178.0) (2026-11-25)
+
+
+### Features
+
+* **client-elb-proxy:** Introducing Elastic Load Balancing for Envoy. Run your existing Envoy configurations with AWS integrations, managed scaling, and automatic patching. ([7136593](https://github.com/aws/aws-sdk-js-v3/commit/7136593dccb5d72d3dfbc0a0f899366f2babd36a))
+* **client-wafv2:** AWS WAF added support for associating AWS WAF web ACLs with Elastic Load Balancing proxies. You can now use AssociateWebACL, DisassociateWebACL, GetWebACLForResource, and ListResourcesForWebACL with the ELB PROXY resource type to protect your proxies with AWS WAF ([84a72d0](https://github.com/aws/aws-sdk-js-v3/commit/84a72d0152f9ddf03263e8c345fff30a4c29eafb))
+* **clients:** update client endpoints as of 2026-11-25 ([ef3f797](https://github.com/aws/aws-sdk-js-v3/commit/ef3f797af2c2b933a3251421682af4c46140e301))
+
+
+
+
+
+# [3.1177.0](https://github.com/aws/aws-sdk-js-v3/compare/v3.1176.0...v3.1177.0) (2026-11-24)
+
+
+### Features
+
+* **client-bedrock-agentcore:** Adds the optional userLocation parameter to InvokeWebSearch. Specify a two-letter ISO 3166-1 alpha-2 country code to refine web search results for that country. InvokeWebSearch also accepts search queries in languages other than English. ([185b32f](https://github.com/aws/aws-sdk-js-v3/commit/185b32f0748c6506ba5e1f351b4e126f97c4d18c))
+
+
+
+
+
+# [3.1176.0](https://github.com/aws/aws-sdk-js-v3/compare/v3.1175.0...v3.1176.0) (2026-11-23)
+
+
+### Features
+
+* **client-cloudfront-keyvaluestore:** This release adds support for KVSHQ API in the AWS European Sovereign Cloud. Requests for key value stores in the aws-eusc partition are now routed to account-based endpoints under cloudfront-kvs.global.api.amazonwebservices.eu. ([1453927](https://github.com/aws/aws-sdk-js-v3/commit/14539271385ef12c4c8ffa26be14039922cfd870))
+* **client-cloudfront:** Launch CloudFront in AWS European Sovereign Cloud. ([c15b554](https://github.com/aws/aws-sdk-js-v3/commit/c15b5541890a304c5112ea3af958419b799b7626))
+* **client-cloudwatchomni:** Release of the new integration type in CreateIntegration API - Used to add Microsoft Azure resources to the Amazon CloudWatch Omni context graph through an AWS Config connector for your Azure tenant. ([4e3609f](https://github.com/aws/aws-sdk-js-v3/commit/4e3609fe690573fe46ca30e960ded06d12af8f52))
+* **client-fsx:** Adds support for new FSx for NetApp ONTAP resources ([8901af8](https://github.com/aws/aws-sdk-js-v3/commit/8901af81a5ca9eb696a863098b25e7d17b249e4d))
+* **clients:** update client endpoints as of 2026-11-23 ([77fb009](https://github.com/aws/aws-sdk-js-v3/commit/77fb0091d5aa056d4bce08d1daf73f7c47aaf165))
+* **lib-sns:** add modernized sns-validator ([#8397](https://github.com/aws/aws-sdk-js-v3/issues/8397)) ([9dcf792](https://github.com/aws/aws-sdk-js-v3/commit/9dcf7927a3b929dec505dcf0c82ff0a0619323a3))
+
+
+
+
+
+# [3.1175.0](https://github.com/aws/aws-sdk-js-v3/compare/v3.1174.0...v3.1175.0) (2026-11-21)
+
+
+### Bug Fixes
+
+* **core/client:** skip object traversal when NoOpLogger is present ([#8433](https://github.com/aws/aws-sdk-js-v3/issues/8433)) ([6588aa0](https://github.com/aws/aws-sdk-js-v3/commit/6588aa0b025ad04c83de984799271a25d34c438e))
+
+
+### Features
+
+* **client-quicksight:** Quicksight public SDK release for November 20 ([2d90f50](https://github.com/aws/aws-sdk-js-v3/commit/2d90f5028fd99703ced8b709c7c9b6aa5896ebf7))
+* **client-sagemaker:** Amazon SageMaker AI adds APIs to view capacity reservations and their usage. ([eddc9ef](https://github.com/aws/aws-sdk-js-v3/commit/eddc9ef74175b1d04df59d8a503b262400d761df))
+
+
+
+
+
+# [3.1174.0](https://github.com/aws/aws-sdk-js-v3/compare/v3.1173.0...v3.1174.0) (2026-11-20)
+
+
+### Features
+
+* **client-agent-discovery:** Adds the SearchPublicRecords API, which searches public registry records for AI agents, tools, and skills that their publishers have made discoverable. ([04b3531](https://github.com/aws/aws-sdk-js-v3/commit/04b3531ace2cf7709c9446b3d9805e5da22b7c29))
+* **client-agent-registry-control:** Adds APIs to create publishers, verify that a publisher owns a domain, and associate registry records with a publisher. Publishers can approve or reject each association. ([1bae0a0](https://github.com/aws/aws-sdk-js-v3/commit/1bae0a06479ee71f9ad412940f02b0bb2337c685))
+* **client-agent-registry:** Adds support for the WEBBOT registry record type ([4b4a6b3](https://github.com/aws/aws-sdk-js-v3/commit/4b4a6b309bd719b8f2f937c240bc052582d518e1))
+* **client-apiportal:** Adds support for API Portal, a new Amazon API Gateway feature that discovers the APIs running behind API Gateway, Application Load Balancer, and CloudFront across an AWS Organization, evaluates their security posture, and publishes documentation portals for them. ([acb30b9](https://github.com/aws/aws-sdk-js-v3/commit/acb30b966207146cf103bfdfb41a595915d05875))
+* **client-backup:** This release adds ResourceTypeOptInIncremental to the UpdateRegionSettings request and the DescribeRegionSettings response, so customers can opt in to or out of incremental backups. It currently applies only to Amazon DynamoDB table backups. ([a801e30](https://github.com/aws/aws-sdk-js-v3/commit/a801e301f865d7894b54345fd23beb312bbc7166))
+* **client-bedrock-agentcore-control:** Adds responseInterceptionMode and responseStreamingConfiguration to gateway interceptor configurations. Set responseInterceptionMode to STREAM to have the response interceptor process streaming responses from HTTP and inference targets in batches of events. ([de009d4](https://github.com/aws/aws-sdk-js-v3/commit/de009d49fef1c6a2a74f18e7c4d8e1335f2a3512))
+* **client-bedrock-runtime:** Amazon Bedrock Runtime adds an optional projectIdentifier parameter to InvokeModel, InvokeModelWithResponseStream, Converse, and ConverseStream, allowing requests to specify a project by ID or ARN. ([aaab9c4](https://github.com/aws/aws-sdk-js-v3/commit/aaab9c44b91029376ea7363ce7f7589fcd4a065c))
+* **client-bedrock:** Amazon Bedrock adds APIs to manage projects, discover and apply to Trusted Access Programs, manage enrollments, and configure data retention storage for accounts, organizations, and projects. Model and inference profile discovery now supports project context. ([dbdf6e3](https://github.com/aws/aws-sdk-js-v3/commit/dbdf6e3ae24a32c09394cd447e7e94aac73ff38c))
+* **client-cloudfront:** Amazon CloudFront now supports HTTP2 connections to custom and VPC origins, so you can multiplex many requests over fewer origin connections, including WebSocket connections to HTTP2 origins that support extended CONNECT. ([8cb8ac3](https://github.com/aws/aws-sdk-js-v3/commit/8cb8ac37620327961db8e50bdf09f278a1651c04))
+* **client-compute-optimizer-automation:** Adds organization enrollment configurations, which enable Automation and set the organization rule mode for the organization root, organizational units (OUs), and accounts. Organization rules can include and exclude OUs, and recommended actions and automation events can be filtered by OU. ([ca665b5](https://github.com/aws/aws-sdk-js-v3/commit/ca665b57957558054ffe7de3e7438d3d67dde55d))
+* **client-datazone:** Amazon DataZone now supports detaching a project from its project profile via UpdateProject, specifying the environment blueprint ID in environment configuration user parameters, and transferring asset ownership from a source project to a target project via UpdateAssetOwner. ([4691826](https://github.com/aws/aws-sdk-js-v3/commit/4691826d06b3c1d493a0519cc64eec1517e17107))
+* **client-device-farm:** Add support for the use of virtual devices on Device Farm. ([f065614](https://github.com/aws/aws-sdk-js-v3/commit/f065614dc928b2e11949061c8bac316f3705b821))
+* **client-ec2:** This release adds documentation for the T9g instance family to the EC2 ModifyDefaultCreditSpecification and GetDefaultCreditSpecification APIs, adds the disable-complete state for IPAM routing policy registrations, and adds Network Firewall automated Internet firewall API changes. ([610facc](https://github.com/aws/aws-sdk-js-v3/commit/610facc8e62aae4a88b9ef4e78ef0b74e36a88c9))
+* **client-elementalinference:** Adds Arabic (ara) as a supported language for subtitling transcription and custom vocabulary dictionaries. ([8c41fd7](https://github.com/aws/aws-sdk-js-v3/commit/8c41fd77de012f052dc7bd0707c5017a3cdb4efd))
+* **client-fsx:** Adds support for FSx for NetApp ONTAP 3rd Generation file systems and API operations for new FSx for NetApp ONTAP resources ([d93ac7e](https://github.com/aws/aws-sdk-js-v3/commit/d93ac7e8931f7b271f8cc6ca0cda471f829395a9))
+* **client-glue:** Minor updates to the Glue Business Context APIs ([9d97cc9](https://github.com/aws/aws-sdk-js-v3/commit/9d97cc93ff73d7b319e4618e594394551676c5bb))
+* **client-inspector2:** This release adds runtimeReachability, runtimeReachabilityReason, and purl fields to vulnerable packages in the finding model. It also adds runtimeReachability, runtimeReachabilityReason and purlQualifier package filters for listing findings, suppression rules, and findings reports. ([7c0cd8d](https://github.com/aws/aws-sdk-js-v3/commit/7c0cd8dc659358fb214b6dea1d264e96f9bb603a))
+* **client-lambda-microvms:** AWS Lambda MicroVMs now supports customer managed keys (CMK) in AWS Key Management Service (AWS KMS), enabling you to encrypt Lambda MicroVM data at rest using keys you control. ([838f2fe](https://github.com/aws/aws-sdk-js-v3/commit/838f2fecbf8382e7241e16fd07bde88d343912d2))
+* **client-marketplace-discovery:** AWS Marketplace Discovery adds ListListingAttributes, an API for trust center, case study, and specialization details. SearchListings adds summaries, seller engagements and filters. GetListing and GetProduct return purchase indicators when products cannot be subscribed to or require no subscription. ([255b63f](https://github.com/aws/aws-sdk-js-v3/commit/255b63fa8376feef13c2a65e01fd54452e948acb))
+* **client-mediaconvert:** This release adds support for the DTS-X and DTS audio codecs, AV1 encoding improvements including Fast decode, GOP size in seconds, and temporal adaptive quantization, and Dynamic Multiview for H.264 and H.265 outputs. ([557947c](https://github.com/aws/aws-sdk-js-v3/commit/557947c47405df3a470dfb965635cd5b484e8ac6))
+* **client-medialive:** AWS Elemental MediaLive now supports converting captions from non-embedded sources, such as Teletext and Smart Subtitles, into CEA-608 and CEA-708 embedded captions, and supports WebVTT subtitle renditions from HLS inputs as a caption source. ([e9984b2](https://github.com/aws/aws-sdk-js-v3/commit/e9984b244eadb176d957f1eaa791821a1c148b6e))
+* **client-network-firewall:** Adds read-only support for internet gateway firewalls, which are created and managed by AWS Network Security Manager. Adds FirewallType to firewall operations and IgwFirewallConfiguration to Firewall. ([5bd30ba](https://github.com/aws/aws-sdk-js-v3/commit/5bd30badffb3157db15371515cb3abd28a7c402f))
+* **client-network-security-manager:** Adds support for Network Firewall automated internet firewall to Network Security Manager ([514d028](https://github.com/aws/aws-sdk-js-v3/commit/514d028a258132f6c065406f3edda049c95cdc44))
+* **client-observabilityadmin:** Enablement for Network Firewall and Omni Events via Observability Admin Telemetry Rule for account and organization level ([31417d0](https://github.com/aws/aws-sdk-js-v3/commit/31417d0dedcc4c4d93d722d357fa90fa1c7b3aac))
+* **client-odb:** Adds the ListAutonomousDatabaseRefreshableClones and StartAutonomousDatabaseRefresh APIs for listing and refreshing refreshable clones of Autonomous Database Serverless. ([53e4ba5](https://github.com/aws/aws-sdk-js-v3/commit/53e4ba50425679740c16ad219fce8a93922c39e1))
+* **client-omics:** Adds the parametersUri field to StartRun, which lets you provide run parameters in a JSON file in Amazon S3 instead of inline. GetRun returns parametersUri for runs started this way. ([0979e70](https://github.com/aws/aws-sdk-js-v3/commit/0979e7028412b4db3ed5648c87235d9f48abec9f))
+* **client-partnercentral-channel:** Adds MSP program relationships support in AWS Partner Central. Partners can now create, update, list, and delete MSP relationships using the new MSP program type on the CreateProgramManagementAccount, CreateRelationship, UpdateRelationship, and ListRelationships operations. ([87dfb7d](https://github.com/aws/aws-sdk-js-v3/commit/87dfb7d46ce4d0a86443a1fafb590272d54adfaf))
+* **client-payments:** Initial release of AWS Payments API, which lets you view your account balance, invoices, credit memos, and payment instruments. ([737c044](https://github.com/aws/aws-sdk-js-v3/commit/737c0448445f43c63700eaef9ace8e897460f561))
+* **client-pcs:** Added support for Instance Health Checks in AWS PCS. ([eccc57e](https://github.com/aws/aws-sdk-js-v3/commit/eccc57e3cf1376047fc96728c7623d34443f29cc))
+* **client-route-53:** Amazon Route 53 support for advanced hosted zones. Including change guardrails, public dns fallback, change history. Also support for AZAffinityRouting. ([8f7af35](https://github.com/aws/aws-sdk-js-v3/commit/8f7af35fa614cbd022ac517182fd0f6dcdf5e974))
+* **client-sagemaker-gateway-runtime:** Adds the InvokeGlobalInferenceGateway and InvokeGlobalInferenceGatewayWithResponseStream APIs for sending inference requests to a SageMaker HyperPod Global Inference Gateway. ([ca9e4f4](https://github.com/aws/aws-sdk-js-v3/commit/ca9e4f44a63e393b79407c33d1794755d0c7af91))
+* **client-sagemaker:** Adds HyperPod Global Inference Gateway APIs to route inference across HyperPod clusters in multiple Regions. Adds the MoveClusterNodes API, which moves running nodes between instance groups, within a cluster or between clusters in the same region, account and subnet, without releasing the instances. ([f48220b](https://github.com/aws/aws-sdk-js-v3/commit/f48220b17932525fbe26b7a0fe283f42f2f01206))
+* **client-ssm:** This release adds a CloudProviders field to SSM documents. Specify the cloud providers (AWS, Azure, GCP) a document can run on in CreateDocument and UpdateDocument, view it in DescribeDocument, ListDocuments and ListDocumentVersions, and filter ListDocuments by cloud provider. ([909b413](https://github.com/aws/aws-sdk-js-v3/commit/909b413af65ade83d123a09cd015c4123ba1712a))
+* **client-taxsettings:** Adds support for Norway, New Zealand and United Arab Emirates additional tax information, and the Vietnam VAT credit method and 20-digit payment voucher number. ([5789ebd](https://github.com/aws/aws-sdk-js-v3/commit/5789ebdd45938b1af709c4428d6f97a21db85694))
+* **client-textract:** Amazon Textract Insights uses generative AI to split, classify, and extract data from documents with one asynchronous API. Get text, layout, and tables as Markdown, HTML, or CSV, plus summaries and figure captions, and extract the fields you define in a blueprint with confidence scores and locations ([8efe75c](https://github.com/aws/aws-sdk-js-v3/commit/8efe75cfbb111f5e0b16f48cf6f3ea4e1fa094fe))
+* **client-transcribe:** This release adds the TranscribeAudio API for synchronous transcription. Send a media file inline or from Amazon S3 and receive the transcript in the same response, with support for speaker, channel identification, language identification, custom vocabularies, vocabulary filters, and PII redaction. ([2c04449](https://github.com/aws/aws-sdk-js-v3/commit/2c04449a87844423874074adb8c0b8344d49e7f9))
+* **client-wafv2:** This release adds AI Security AMR configuration and five read-only APIs for AWS WAF API Security events. Use ListEvents and ListEventsByWebACL to list events, GetEvent to get event details including the timeline, and ListEventActors and GetEventActor to view the clients attributed to events ([e182aa3](https://github.com/aws/aws-sdk-js-v3/commit/e182aa32918101738a5c8280d1f0bdad360bfd7b))
+* **clients:** update client endpoints as of 2026-11-20 ([dd0521b](https://github.com/aws/aws-sdk-js-v3/commit/dd0521b07821de574a9bdd91feb66eddafd296b9))
+
+
+
+
+
+# [3.1173.0](https://github.com/aws/aws-sdk-js-v3/compare/v3.1172.0...v3.1173.0) (2026-11-19)
+
+
+### Features
+
+* **client-acm:** AWS Certificate Manager now supports the ability to issue certificates from the Amazon N2 certificate authorities (CAs), an Amazon-operated CA hierarchy. ([529202a](https://github.com/aws/aws-sdk-js-v3/commit/529202a258f9f2df14eace0bbc78e78dd562071c))
+* **client-agent-registry-control:** Adds skill packages and skill source sync for agent skill records. Upload a skill package (ZIP) or sync SKILL.md or the full package from Amazon S3 or GitHub. GetRegistryRecord returns a short-lived download URL and SHA-256 checksum. GitHub sources use OAuth 2.0 user authorization. ([4551769](https://github.com/aws/aws-sdk-js-v3/commit/45517690184a58b5ca0068bc4adf362efe416fac))
+* **client-agent-registry:** BatchGetDiscoverableRegistryRecord returns a short-lived download URL and SHA-256 checksum for approved skill packages. SearchDiscoverableRegistryRecords adds searchType (KEYWORD, SEMANTIC, HYBRID) and pagination. Adds bearer token authentication for registries that use JWT authorization. ([9438525](https://github.com/aws/aws-sdk-js-v3/commit/9438525d92e72306b35cc39863ffbbff4e881b86))
+* **client-appstream:** Enable stack-level WebAuthn redirection to relay passkey and security-key authentication from a WorkSpaces Applications streaming session to the user's local device. ([9076cca](https://github.com/aws/aws-sdk-js-v3/commit/9076cca7a54ff23d225466ace71f4dc0aee43996))
+* **client-bcm-pricing-calculator:** Adding new API, GetUsageLinesEstimatedCost which can be used to estimate the cost of usage lines. ([7dee1ca](https://github.com/aws/aws-sdk-js-v3/commit/7dee1ca135b1d9b621ca9159858e797481c2a0bc))
+* **client-bedrock-agentcore-control:** Adds AWS Billing payments to ProcessPayment. Agents can pay x402 sellers that accept AWS Marketplace billing, and the charge goes on the buyer's AWS bill. Adds support for nested virtualization in Runtime Instances. When you turn on nested virtualization, Runtime launches instances with KVM enabled. ([8b28255](https://github.com/aws/aws-sdk-js-v3/commit/8b2825576fa734d93130076c5afa372d397109cc))
+* **client-bedrock-agentcore:** Adds the AWS Billing x402 payment type to ProcessPayment. Agents can purchase x402-enabled AWS Marketplace products and have the charges billed to the AWS account, without a wallet. Requests use the service-managed payment instrument ID aws.agentcorepayments.awsbilling.v1. ([831b7b0](https://github.com/aws/aws-sdk-js-v3/commit/831b7b0eaa760013db2e70fb492c841d79bd1a0d))
+* **client-cloudformation:** Adds parameters to support custom execution roles for service-managed stack sets to CreateStackSet, UpdateStackSet, and DescribeStackSet, enabling the use of Macros, Transforms, and Nested Stacks. ([c802b99](https://github.com/aws/aws-sdk-js-v3/commit/c802b998bd5be93117492a012911321d898e818f))
+* **client-cloudfront:** Amazon CloudFront adds configuration for SNI-less clients on Anycast static IPs, introduces Anycast IP based domain routing for Distribution Tenants, provides automatic domain ownership validation when creating or updating Distribution Tenants, and enables HTTP traffic via DNS validation. ([e81f681](https://github.com/aws/aws-sdk-js-v3/commit/e81f681e648f634eef4350fc11a9cc0c2ee7c055))
+* **client-codeconnections:** AWS CodeConnections now supports GitHub Enterprise Cloud with data residency (GHEC-DR) via the new GitHubEnterpriseCloudDataResidency provider type and ProviderEndpoint parameter in CreateConnection. This release also tightens connection ARN validation to enforce the expected ARN format. ([5ea1e06](https://github.com/aws/aws-sdk-js-v3/commit/5ea1e06bcabd6addc1e93bbdcb9a38d9d6bc6cac))
+* **client-cognito-identity-provider:** Adds support for storing user pool app client secrets in AWS Secrets Manager and adds support OAuth Client ID Metadata Document (CIMD) which lets a client use an HTTPS URL as its client ID instead of registering in advance. ([abde5fb](https://github.com/aws/aws-sdk-js-v3/commit/abde5fb2212e6ee39ab875b91a6687e4a11be0d5))
+* **client-connect:** Amazon Connect adds voicemail support, with new reference types, file use case types, contact details, and a voicemail task contact subtype for managing voicemail recordings and transcripts. ([c5d44ab](https://github.com/aws/aws-sdk-js-v3/commit/c5d44ab3bc1ba084e9e70f3a4ebbc722b548cfb2))
+* **client-connectcases:** This release adds support for SLAs that track any single-select field, including custom fields, and for updating the target duration of an SLA with the UpdateRelatedItem API. ([94fa136](https://github.com/aws/aws-sdk-js-v3/commit/94fa136faa94af417fc4b64eca9828a15cc5b936))
+* **client-cost-explorer:** This release adds five standardized cost metrics to the Cost Explorer API BilledCost, ListCost, ContractedCost, PublicEquivalentBilledCost and PublicOnDemandCost. Use these metrics with GetCostAndUsage and GetCostAndUsageWithResources. The metrics return values for usage from November 2026 onwards. ([b924ff4](https://github.com/aws/aws-sdk-js-v3/commit/b924ff45d383b4b38b6028d75940a98f81699095))
+* **client-devops-agent:** AWS DevOps Agent adds AWS Organizations support so that agent spaces can monitor member accounts across an organizational unit. ([b2e6777](https://github.com/aws/aws-sdk-js-v3/commit/b2e6777fa1a1bf55a34909d0ac10fdb8008f5374))
+* **client-elastic-load-balancing-v2:** Network Load Balancer now supports mutual TLS (mTLS), letting you authenticate client certificates before granting access. You can configure a trust store of certificate authorities on your Network Load Balancer, which will then verify the client certificate on each inbound connection. ([a860575](https://github.com/aws/aws-sdk-js-v3/commit/a860575b13a0c27e944c2b8bb1a166aa8c225eb6))
+* **client-eventbridgev2:** This release adds Webhook event sources, which receive events from third-party providers over HTTPS and authenticate them with a static token, HTTP Basic authentication, or an HMAC signature, and Amazon MSK subscribers, which deliver events to a topic in an Amazon MSK and MSK Serverless cluster. ([bbfaad2](https://github.com/aws/aws-sdk-js-v3/commit/bbfaad2d11ae94a84d432b453e54c3b9229ba057))
+* **client-iam:** This release adds API support for configuring trusted identity propagation for IAM SAML and OpenIDConnect providers. ([500e548](https://github.com/aws/aws-sdk-js-v3/commit/500e5489102dace808d4b821b987ca5a7b55bc0d))
+* **client-inspector2:** Amazon Inspector Code Security now supports GitHub Enterprise Server integrations. For GitHub Enterprise Server and GitLab Self-Managed, you can connect over a private network by adding a VPC configuration when you create an integration. ([b11e96b](https://github.com/aws/aws-sdk-js-v3/commit/b11e96bcf9d17c59f83c7a43643f2f646dedd902))
+* **client-kafka:** Amazon MSK now supports in-place migration of provisioned clusters from Standard to Express brokers. This release adds APIs to assess a cluster before migration and to reassign topics, and returns broker type upgrade details in cluster operations. ([9e43418](https://github.com/aws/aws-sdk-js-v3/commit/9e43418dc3ad25df39f12702a597309d399740b6))
+* **client-kinesis:** mark ReceiveQueueRecords and ReceiveDeadLetterQueueRecords as long-poll ([#8426](https://github.com/aws/aws-sdk-js-v3/issues/8426)) ([7493a8d](https://github.com/aws/aws-sdk-js-v3/commit/7493a8d208f634f9e933fd385421c2005919526c))
+* **client-lakeformation:** Adds Status and StatusReason to RLSPolicy in GetRLSPolicy and ListRLSPolicies, indicating whether a row-level security policy is valid or references a deleted lookup table or user-defined function ([76c9e9e](https://github.com/aws/aws-sdk-js-v3/commit/76c9e9ecb5b0f7364f6ce14798096ba284ac09ef))
+* **client-lambda:** Increase function timeout limit to 30 minutes for Lambda Event Functions. ([bab0eff](https://github.com/aws/aws-sdk-js-v3/commit/bab0eff4665239f7bf60049f41cffebfb2a5a15a))
+* **client-marketplace-catalog:** AI Listing Experience that provides listing quality, content and feature recommendations through ListAssessments and DescribeAssessment APIs. Adds a new API StartAssessment to trigger Seller testing for Metering and Entitlement integration for products. ([9648ff2](https://github.com/aws/aws-sdk-js-v3/commit/9648ff2c46915790d0153511a79213a8ffcace21))
+* **client-marketplace-deployment:** Add support for deployment configurations for Data as a Service products in AWS Marketplace ([1055dfc](https://github.com/aws/aws-sdk-js-v3/commit/1055dfc3df224264ed4da5dedc5fd61a42af4403))
+* **client-medialive:** This feature adds a new codec "JPEGXS" to the Input Specification Codec field. It adds a new "MAX 500 MBPS" maximum bitrate to the maximum bitrate Input Specification field. These input spec changes are used to enable TR-07 inputs and are also tied to metering of JPEGXS inputs. ([0f17383](https://github.com/aws/aws-sdk-js-v3/commit/0f1738399656e313b1baba43fc657819ac7bc41b))
+* **client-partnercentral-marketing:** Initial release of AWS Partner Central Marketing, which AWS Partners use to create co-branded marketing campaigns from AWS-authored templates, tailor and activate their emails, landing pages, documents and social posts, and export campaign assets. ([73fd567](https://github.com/aws/aws-sdk-js-v3/commit/73fd5679ce306cd22954ed9e8e0a8b2e6daa8c29))
+* **client-partnercentral-revenue-measurement:** Marketplace revenue shares are now identified by a marketplace revenue share ID. Adds the UpdateMarketplaceRevenueShare API, optional grouping of AWS Marketplace products that run on the same backend AWS infrastructure, and context attributes for revenue attributions. ([ab8dd84](https://github.com/aws/aws-sdk-js-v3/commit/ab8dd84734237292a9a52fc4d1118f784b4eb7aa))
+* **client-partnercentral-selling:** Adds the Leads APIs (SearchEngagements, ListEngagementGroups), customer account APIs with statistics and bulk jobs, SearchOpportunities, opportunity bulk jobs, account planning invitations, co-sell motion reason on AWS opportunity summaries, and channel recommendations on lead insights. ([d3885a3](https://github.com/aws/aws-sdk-js-v3/commit/d3885a330a6ad84214394e5ac1b9ef20c508fcb6))
+* **client-pcs:** Added support for Job Submit Plugins in AWS PCS. ([188ba8d](https://github.com/aws/aws-sdk-js-v3/commit/188ba8d450875558a69eca02a05ef33acbc8586e))
+* **client-polly:** Adds voice cloning to Amazon Polly. The new CreateVoice, GetVoice and DeleteVoice operations create and manage a custom voice from a speaker's recording, usable with the generative engine in all synthesis operations. ([e755968](https://github.com/aws/aws-sdk-js-v3/commit/e755968b239ee4dd8e5dc97d26353e7dade00f85))
+* **client-rds:** Adds the PrimaryEndpoint structure to DBInstance. It returns the connection endpoint for the current primary instance, so no need to reconnect to a different DNS name after the switchover. Create Aurora clusters with express configuration in a VPC, and move clusters into, out of, or between VPCs. ([f7d15ef](https://github.com/aws/aws-sdk-js-v3/commit/f7d15efee168aafbfecc45a8ad3c5455d390e476))
+* **client-rolesanywhere:** Adds the tipConfiguration field to profiles to turn on trusted identity propagation, which adds the identity from an X.509 certificate to sessions as origin identity condition keys. ([93c0922](https://github.com/aws/aws-sdk-js-v3/commit/93c0922a1044f023a6dd879bdee67ffb9012ad1b))
+* **client-route-53:** Route 53 Private Endpoint Health Checks support ([a5bcb4c](https://github.com/aws/aws-sdk-js-v3/commit/a5bcb4c8c3bf95d086ef3017f56e21c225e8e8d4))
+* **client-route53resolver:** Route 53 Resolver DNS Firewall adds the AutoAllowlist firewall rule type, which observes the domains your VPCs resolve and allows the ones you approve, and the ListFirewallRuleDomains API. ([c52e7a8](https://github.com/aws/aws-sdk-js-v3/commit/c52e7a89a6cdcda9aafe4f152bf7c685d3eeb286))
+* **client-rtbfabric:** AWS RTB Fabric now lets you discover modules and attach them to your links. Find modules and their versions with ListAvailableModules, GetAvailableModule, ListAvailableModuleVersions and GetAvailableModuleVersion, attach them with PutLinkFlows and track each change with GetUpdate and ListUpdates. ([d0c2c34](https://github.com/aws/aws-sdk-js-v3/commit/d0c2c3439a02ab09fa64a06b2ea98d0e962cbc13))
+* **client-s3tables:** Adds support for disassociating replica tables in S3 Tables replication with the new DisassociateTableReplication API, which promotes a read-only replica table to a standalone table. ([4dbc67a](https://github.com/aws/aws-sdk-js-v3/commit/4dbc67ac8bf0c2d50097fd115c42f4ae8644c65e))
+* **client-securityagent:** This release exposes additional per-job metadata within code remediation tasks. ([6d3dcab](https://github.com/aws/aws-sdk-js-v3/commit/6d3dcab8faa9da48b6b01a38b8ee96d12c338c7e))
+* **client-sts:** AWS STS adds GetScopedCredentials and expands Trusted Identity Propagation (TIP) to IAM federation and IAM Roles Anywhere. GetScopedCredentials reduces an existing session's permissions and duration. TIP carries verified user or workload identity for authorization and CloudTrail auditing. ([d6bc7d3](https://github.com/aws/aws-sdk-js-v3/commit/d6bc7d369df3f54ee079cbc21b515675cd114733))
+* **clients:** update client endpoints as of 2026-11-19 ([695c988](https://github.com/aws/aws-sdk-js-v3/commit/695c988dfc5cdc9cecec0e83d6c07ea0c8b5e6e7))
+
+
+
+
+
+# [3.1172.0](https://github.com/aws/aws-sdk-js-v3/compare/v3.1171.0...v3.1172.0) (2026-11-18)
+
+
+### Bug Fixes
+
+* **cloudfront-signer:** preserve percent-encoded sequences in URL path ([#8425](https://github.com/aws/aws-sdk-js-v3/issues/8425)) ([9437339](https://github.com/aws/aws-sdk-js-v3/commit/9437339cc5cb92bd4f1556b247ba13a0c328f32d))
+
+
+### Features
+
+* **client-abuse-signal:** This release introduces the AWS Abuse Signal API, enabling customers to programmatically submit and track AWS abuse reports. ([a4db758](https://github.com/aws/aws-sdk-js-v3/commit/a4db758e3fc918cdd716ed1b52b07785453f49c3))
+* **client-bedrock-agentcore-control:** Adds s3BucketMount to mount an Amazon S3 bucket as a file system in AgentCore Runtime, with an optional per-session key prefix and adds operatingSystemConfiguration with a Linux privilegeMode (STANDARD or PRIVILEGED) to the capacity provider configuration ([7089de7](https://github.com/aws/aws-sdk-js-v3/commit/7089de7dd201221255ec37b34216e46b23edf0b7))
+* **client-braket:** Supporting a new PAUSED device status and a DeviceStatusReason. ([296a1bf](https://github.com/aws/aws-sdk-js-v3/commit/296a1bffb5a2a49562a6b4556cd586a1183775a5))
+* **client-cleanrooms:** Adds support for populating intermediate tables with results from PySpark analysis templates. ([6ae7861](https://github.com/aws/aws-sdk-js-v3/commit/6ae7861385e07332d6550beb2591d93c7c055e8f))
+* **client-cloudformation:** AWS CloudFormation StackSets now provides stage-by-stage progress for deployments that span thousands of accounts and AWS Regions, which enables you to see where each deployment stands while it runs ([93ebe4f](https://github.com/aws/aws-sdk-js-v3/commit/93ebe4f185211a8d3e102642ce7f7bd4457ad168))
+* **client-cognito-identity-provider:** Add support for restoring user pool's user data to point in time. ([6cb5166](https://github.com/aws/aws-sdk-js-v3/commit/6cb516626b6dd831e223db7e0632929aed3c32c4))
+* **client-health:** Adds resource tags functionality to the AWS Health service ([c5f9fef](https://github.com/aws/aws-sdk-js-v3/commit/c5f9fef3ae53aa6ed0acbdcd138726a3d36d9505))
+* **client-iam:** Adds MaxSignInSessionDuration to IAM Roles and Login Profiles, allowing customers to configure the maximum Console sign-in session duration per principal. Affects CreateRole, UpdateRole, GetRole and LoginProfile APIs. ([fcaf4d9](https://github.com/aws/aws-sdk-js-v3/commit/fcaf4d92b5d18783bfd3a6a2533f41a6df1957fd))
+* **client-neptune:** Neptune Database Serverless support for graviton3 based r8g instances. ([8f9faa6](https://github.com/aws/aws-sdk-js-v3/commit/8f9faa691574c09844a4525489cd74ef99d2fdc2))
+* **client-resiliencehubv2:** This release includes support for adding new field for the effective policy used in test runs and documentation updates. ([b937d2c](https://github.com/aws/aws-sdk-js-v3/commit/b937d2cbb135c861d902a175048f390cf92bb787))
+* **client-s3:** Adds exclusions and Multi-Region key resolution to S3 Replication. Rule filters support a Not element to exclude prefixes and object tags. Destination EncryptionConfiguration supports UseSourceMultiRegionKey to encrypt replicas with the related replica KMS multi-Region key in the destination Region. ([cfe52d8](https://github.com/aws/aws-sdk-js-v3/commit/cfe52d81cc41006c9ead90a043b5fe2f7937d5af))
+* **client-securityagent:** This release adds support for resuming a paused penetration test job from its last saved checkpoint. ([d9ef9ac](https://github.com/aws/aws-sdk-js-v3/commit/d9ef9ac881ae23ac539ed019c635624ef2d2ea4a))
+* **client-sesv2:** This release adds support for Spillover Routing in Amazon SES. ([f3c70a6](https://github.com/aws/aws-sdk-js-v3/commit/f3c70a6962453fb1c374b1ca95c34dd2c9de061a))
+* **client-signin:** These APIs enable customers and administrators to list, view, and revoke AWS Sign-In Sessions programmatically using the AWS CLI and SDKs, providing greater visibility and control over authenticated access. ([cd05103](https://github.com/aws/aws-sdk-js-v3/commit/cd051030bec7e74024aac6b9edf33ebfbf0ff78f))
+* **client-support:** Updated endpoint resolution for AWS Support, including FIPS and dual-stack endpoints. ([9a0de09](https://github.com/aws/aws-sdk-js-v3/commit/9a0de09c2ae0253e65849ffe4694e0da650beced))
+* **client-wafv2:** Adds the AnalyticsConfig parameter to CreateWebACL and UpdateWebACL to enable or disable cross-Region security analytics for a WebACL. When you enable security analytics, you authorize AWS to transfer and store full request logs outside the AWS Region where the WebACL is hosted. ([7cc4d98](https://github.com/aws/aws-sdk-js-v3/commit/7cc4d980b7a4538398879c242ef7fdd5fd2c9474))
+* **clients:** update client endpoints as of 2026-11-18 ([a96a94a](https://github.com/aws/aws-sdk-js-v3/commit/a96a94a24da850a9c0a47bd4dbaaecb8a333a8c8))
+
+
+
+
+
 # [3.1171.0](https://github.com/aws/aws-sdk-js-v3/compare/v3.1170.0...v3.1171.0) (2026-11-17)
 
 

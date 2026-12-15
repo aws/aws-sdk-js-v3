@@ -20,5 +20,20 @@ export const _ep0: EndpointParameterInstructions = {};
 /**
  * @internal
  */
+export const _ep1: EndpointParameterInstructions = {
+  NetworkAgentRegional: { type: "staticContextParams", value: true },
+};
+
+/**
+ * @internal
+ */
+export const _ep2: EndpointParameterInstructions = {
+  OperationType: { type: "staticContextParams", value: `TAGGING` },
+  ResourceARN: { type: "contextParams", name: "ResourceArn" },
+};
+
+/**
+ * @internal
+ */
 export const _mw0 = (Command: any, cs: any, config: any, o: any) => [
 ];

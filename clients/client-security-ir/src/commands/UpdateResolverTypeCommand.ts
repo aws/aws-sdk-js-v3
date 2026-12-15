@@ -23,7 +23,7 @@ export interface UpdateResolverTypeCommandInput extends UpdateResolverTypeReques
 export interface UpdateResolverTypeCommandOutput extends UpdateResolverTypeResponse, __MetadataBearer {}
 
 /**
- * <p>Updates the resolver type for a case.</p> <important> <p>This is a one-way action and cannot be reversed.</p> </important>
+ * <p>Updates the resolver type for a case.</p> <important> <p>This operation only supports changing a case from Self-managed to AWS-supported resolution. Once a case is changed to AWS-supported, it cannot be changed back to Self-managed.</p> </important>
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -56,7 +56,7 @@ export interface UpdateResolverTypeCommandOutput extends UpdateResolverTypeRespo
  *  <p/>
  *
  * @throws {@link ConflictException} (client fault)
- *  <p/>
+ *  <p>Returned when there is a conflict with the current state of the resource.</p> <p>For UpdateResolverType, this error may occur when attempting to change an AWS-supported case to Self-managed, which is not supported.</p>
  *
  * @throws {@link InternalServerException} (server fault)
  *  <p/>
@@ -77,7 +77,7 @@ export interface UpdateResolverTypeCommandOutput extends UpdateResolverTypeRespo
  *  <p/>
  *
  * @throws {@link ValidationException} (client fault)
- *  <p/>
+ *  <p>Returned when the request contains invalid parameters.</p> <p>For UpdateResolverType, this error may occur when attempting an unsupported resolver type transition.</p>
  *
  * @throws {@link SecurityIRServiceException}
  * <p>Base exception class for all service exceptions from SecurityIR service.</p>

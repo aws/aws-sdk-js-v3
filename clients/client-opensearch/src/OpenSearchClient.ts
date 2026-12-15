@@ -83,6 +83,10 @@ import type {
   CancelDomainConfigChangeCommandOutput,
 } from "./commands/CancelDomainConfigChangeCommand";
 import type {
+  CancelIngestionJobCommandInput,
+  CancelIngestionJobCommandOutput,
+} from "./commands/CancelIngestionJobCommand";
+import type {
   CancelServiceSoftwareUpdateCommandInput,
   CancelServiceSoftwareUpdateCommandOutput,
 } from "./commands/CancelServiceSoftwareUpdateCommand";
@@ -96,6 +100,14 @@ import type {
 } from "./commands/CreateApplicationCommand";
 import type { CreateDomainCommandInput, CreateDomainCommandOutput } from "./commands/CreateDomainCommand";
 import type { CreateIndexCommandInput, CreateIndexCommandOutput } from "./commands/CreateIndexCommand";
+import type {
+  CreateIngestionJobCommandInput,
+  CreateIngestionJobCommandOutput,
+} from "./commands/CreateIngestionJobCommand";
+import type {
+  CreateIngestionStreamCommandInput,
+  CreateIngestionStreamCommandOutput,
+} from "./commands/CreateIngestionStreamCommand";
 import type {
   CreateOutboundConnectionCommandInput,
   CreateOutboundConnectionCommandOutput,
@@ -120,6 +132,10 @@ import type {
   DeleteInboundConnectionCommandOutput,
 } from "./commands/DeleteInboundConnectionCommand";
 import type { DeleteIndexCommandInput, DeleteIndexCommandOutput } from "./commands/DeleteIndexCommand";
+import type {
+  DeleteIngestionStreamCommandInput,
+  DeleteIngestionStreamCommandOutput,
+} from "./commands/DeleteIngestionStreamCommand";
 import type {
   DeleteOutboundConnectionCommandInput,
   DeleteOutboundConnectionCommandOutput,
@@ -229,6 +245,11 @@ import type {
   GetDomainMaintenanceStatusCommandOutput,
 } from "./commands/GetDomainMaintenanceStatusCommand";
 import type { GetIndexCommandInput, GetIndexCommandOutput } from "./commands/GetIndexCommand";
+import type { GetIngestionJobCommandInput, GetIngestionJobCommandOutput } from "./commands/GetIngestionJobCommand";
+import type {
+  GetIngestionStreamCommandInput,
+  GetIngestionStreamCommandOutput,
+} from "./commands/GetIngestionStreamCommand";
 import type { GetMigrationCommandInput, GetMigrationCommandOutput } from "./commands/GetMigrationCommand";
 import type {
   GetPackageVersionHistoryCommandInput,
@@ -259,6 +280,14 @@ import type {
   ListDomainsForPackageCommandInput,
   ListDomainsForPackageCommandOutput,
 } from "./commands/ListDomainsForPackageCommand";
+import type {
+  ListIngestionJobsCommandInput,
+  ListIngestionJobsCommandOutput,
+} from "./commands/ListIngestionJobsCommand";
+import type {
+  ListIngestionStreamsCommandInput,
+  ListIngestionStreamsCommandOutput,
+} from "./commands/ListIngestionStreamsCommand";
 import type { ListInsightsCommandInput, ListInsightsCommandOutput } from "./commands/ListInsightsCommand";
 import type {
   ListInstanceTypeDetailsCommandInput,
@@ -380,11 +409,14 @@ export type ServiceInputTypes =
   | AttachDataSourceCommandInput
   | AuthorizeVpcEndpointAccessCommandInput
   | CancelDomainConfigChangeCommandInput
+  | CancelIngestionJobCommandInput
   | CancelServiceSoftwareUpdateCommandInput
   | CompareDomainConfigurationCommandInput
   | CreateApplicationCommandInput
   | CreateDomainCommandInput
   | CreateIndexCommandInput
+  | CreateIngestionJobCommandInput
+  | CreateIngestionStreamCommandInput
   | CreateOutboundConnectionCommandInput
   | CreatePackageCommandInput
   | CreateVpcEndpointCommandInput
@@ -394,6 +426,7 @@ export type ServiceInputTypes =
   | DeleteDomainCommandInput
   | DeleteInboundConnectionCommandInput
   | DeleteIndexCommandInput
+  | DeleteIngestionStreamCommandInput
   | DeleteOutboundConnectionCommandInput
   | DeletePackageCommandInput
   | DeleteVpcEndpointCommandInput
@@ -428,6 +461,8 @@ export type ServiceInputTypes =
   | GetDirectQueryDataSourceCommandInput
   | GetDomainMaintenanceStatusCommandInput
   | GetIndexCommandInput
+  | GetIngestionJobCommandInput
+  | GetIngestionStreamCommandInput
   | GetMigrationCommandInput
   | GetPackageVersionHistoryCommandInput
   | GetUpgradeHistoryCommandInput
@@ -440,6 +475,8 @@ export type ServiceInputTypes =
   | ListDomainMaintenancesCommandInput
   | ListDomainNamesCommandInput
   | ListDomainsForPackageCommandInput
+  | ListIngestionJobsCommandInput
+  | ListIngestionStreamsCommandInput
   | ListInsightsCommandInput
   | ListInstanceTypeDetailsCommandInput
   | ListMigrationsCommandInput
@@ -488,11 +525,14 @@ export type ServiceOutputTypes =
   | AttachDataSourceCommandOutput
   | AuthorizeVpcEndpointAccessCommandOutput
   | CancelDomainConfigChangeCommandOutput
+  | CancelIngestionJobCommandOutput
   | CancelServiceSoftwareUpdateCommandOutput
   | CompareDomainConfigurationCommandOutput
   | CreateApplicationCommandOutput
   | CreateDomainCommandOutput
   | CreateIndexCommandOutput
+  | CreateIngestionJobCommandOutput
+  | CreateIngestionStreamCommandOutput
   | CreateOutboundConnectionCommandOutput
   | CreatePackageCommandOutput
   | CreateVpcEndpointCommandOutput
@@ -502,6 +542,7 @@ export type ServiceOutputTypes =
   | DeleteDomainCommandOutput
   | DeleteInboundConnectionCommandOutput
   | DeleteIndexCommandOutput
+  | DeleteIngestionStreamCommandOutput
   | DeleteOutboundConnectionCommandOutput
   | DeletePackageCommandOutput
   | DeleteVpcEndpointCommandOutput
@@ -536,6 +577,8 @@ export type ServiceOutputTypes =
   | GetDirectQueryDataSourceCommandOutput
   | GetDomainMaintenanceStatusCommandOutput
   | GetIndexCommandOutput
+  | GetIngestionJobCommandOutput
+  | GetIngestionStreamCommandOutput
   | GetMigrationCommandOutput
   | GetPackageVersionHistoryCommandOutput
   | GetUpgradeHistoryCommandOutput
@@ -548,6 +591,8 @@ export type ServiceOutputTypes =
   | ListDomainMaintenancesCommandOutput
   | ListDomainNamesCommandOutput
   | ListDomainsForPackageCommandOutput
+  | ListIngestionJobsCommandOutput
+  | ListIngestionStreamsCommandOutput
   | ListInsightsCommandOutput
   | ListInstanceTypeDetailsCommandOutput
   | ListMigrationsCommandOutput

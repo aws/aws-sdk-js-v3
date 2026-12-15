@@ -45,9 +45,11 @@ export interface GetAgreementPaymentRequestCommandOutput extends GetAgreementPay
  * //   statusMessage: "STRING_VALUE",
  * //   name: "STRING_VALUE",
  * //   description: "STRING_VALUE",
+ * //   invoiceDescription: "STRING_VALUE",
  * //   chargeId: "STRING_VALUE",
  * //   chargeAmount: "STRING_VALUE",
  * //   currencyCode: "STRING_VALUE",
+ * //   invoiceId: "STRING_VALUE",
  * //   createdAt: new Date("TIMESTAMP"),
  * //   updatedAt: new Date("TIMESTAMP"),
  * // };

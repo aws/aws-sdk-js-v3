@@ -209,14 +209,16 @@ export interface Instance {
   /**
    * <p>The usage operation of the instance. For more information, see For more information, see
    *         <a href="https://docs.aws.amazon.com/license-manager/latest/userguide/linux-subscriptions-usage-operation.html">Usage
-   *         operation values</a> in the <i>License Manager User Guide</i>.</p>
+   *         operation values</a> in the <i>
+   *                License Manager User Guide</i>.</p>
    * @public
    */
   UsageOperation?: string | undefined;
 
   /**
    * <p>The product code for the instance. For more information, see <a href="https://docs.aws.amazon.com/license-manager/latest/userguide/linux-subscriptions-usage-operation.html">Usage
-   *         operation values</a> in the <i>License Manager User Guide</i> .</p>
+   *         operation values</a> in the <i>
+   *                License Manager User Guide</i> .</p>
    * @public
    */
   ProductCode?: string[] | undefined;

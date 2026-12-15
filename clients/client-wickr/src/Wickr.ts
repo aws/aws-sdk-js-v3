@@ -115,6 +115,11 @@ import {
   type GetSecurityGroupCommandOutput,
   GetSecurityGroupCommand,
 } from "./commands/GetSecurityGroupCommand";
+import {
+  type GetServerlessDataRetentionResourcesCommandInput,
+  type GetServerlessDataRetentionResourcesCommandOutput,
+  GetServerlessDataRetentionResourcesCommand,
+} from "./commands/GetServerlessDataRetentionResourcesCommand";
 import { type GetUserCommandInput, type GetUserCommandOutput, GetUserCommand } from "./commands/GetUserCommand";
 import {
   type GetUsersCountCommandInput,
@@ -152,7 +157,17 @@ import {
   type ListSecurityGroupUsersCommandOutput,
   ListSecurityGroupUsersCommand,
 } from "./commands/ListSecurityGroupUsersCommand";
+import {
+  type ListTagsForResourceCommandInput,
+  type ListTagsForResourceCommandOutput,
+  ListTagsForResourceCommand,
+} from "./commands/ListTagsForResourceCommand";
 import { type ListUsersCommandInput, type ListUsersCommandOutput, ListUsersCommand } from "./commands/ListUsersCommand";
+import {
+  type PutServerlessDataRetentionResourcesCommandInput,
+  type PutServerlessDataRetentionResourcesCommandOutput,
+  PutServerlessDataRetentionResourcesCommand,
+} from "./commands/PutServerlessDataRetentionResourcesCommand";
 import {
   type RegisterOidcConfigCommandInput,
   type RegisterOidcConfigCommandOutput,
@@ -168,6 +183,31 @@ import {
   type RegisterOpentdfConfigCommandOutput,
   RegisterOpentdfConfigCommand,
 } from "./commands/RegisterOpentdfConfigCommand";
+import {
+  type RegisterServerlessDataRetentionPortfolioCommandInput,
+  type RegisterServerlessDataRetentionPortfolioCommandOutput,
+  RegisterServerlessDataRetentionPortfolioCommand,
+} from "./commands/RegisterServerlessDataRetentionPortfolioCommand";
+import {
+  type StartServerlessDataRetentionBotDeviceCommandInput,
+  type StartServerlessDataRetentionBotDeviceCommandOutput,
+  StartServerlessDataRetentionBotDeviceCommand,
+} from "./commands/StartServerlessDataRetentionBotDeviceCommand";
+import {
+  type StopDataRetentionBotDeviceCommandInput,
+  type StopDataRetentionBotDeviceCommandOutput,
+  StopDataRetentionBotDeviceCommand,
+} from "./commands/StopDataRetentionBotDeviceCommand";
+import {
+  type TagResourceCommandInput,
+  type TagResourceCommandOutput,
+  TagResourceCommand,
+} from "./commands/TagResourceCommand";
+import {
+  type UntagResourceCommandInput,
+  type UntagResourceCommandOutput,
+  UntagResourceCommand,
+} from "./commands/UntagResourceCommand";
 import { type UpdateBotCommandInput, type UpdateBotCommandOutput, UpdateBotCommand } from "./commands/UpdateBotCommand";
 import {
   type UpdateDataRetentionCommandInput,
@@ -234,6 +274,7 @@ const commands = {
   GetOidcInfoCommand,
   GetOpentdfConfigCommand,
   GetSecurityGroupCommand,
+  GetServerlessDataRetentionResourcesCommand,
   GetUserCommand,
   GetUsersCountCommand,
   ListBlockedGuestUsersCommand,
@@ -243,10 +284,17 @@ const commands = {
   ListNetworksCommand,
   ListSecurityGroupsCommand,
   ListSecurityGroupUsersCommand,
+  ListTagsForResourceCommand,
   ListUsersCommand,
+  PutServerlessDataRetentionResourcesCommand,
   RegisterOidcConfigCommand,
   RegisterOidcConfigTestCommand,
   RegisterOpentdfConfigCommand,
+  RegisterServerlessDataRetentionPortfolioCommand,
+  StartServerlessDataRetentionBotDeviceCommand,
+  StopDataRetentionBotDeviceCommand,
+  TagResourceCommand,
+  UntagResourceCommand,
   UpdateBotCommand,
   UpdateDataRetentionCommand,
   UpdateGuestUserCommand,
@@ -683,6 +731,23 @@ export interface Wickr {
   ): void;
 
   /**
+   * @see {@link GetServerlessDataRetentionResourcesCommand}
+   */
+  getServerlessDataRetentionResources(
+    args: GetServerlessDataRetentionResourcesCommandInput,
+    options?: WickrRequestOptions
+  ): Promise<GetServerlessDataRetentionResourcesCommandOutput>;
+  getServerlessDataRetentionResources(
+    args: GetServerlessDataRetentionResourcesCommandInput,
+    cb: (err: any, data?: GetServerlessDataRetentionResourcesCommandOutput) => void
+  ): void;
+  getServerlessDataRetentionResources(
+    args: GetServerlessDataRetentionResourcesCommandInput,
+    options: WickrRequestOptions,
+    cb: (err: any, data?: GetServerlessDataRetentionResourcesCommandOutput) => void
+  ): void;
+
+  /**
    * @see {@link GetUserCommand}
    */
   getUser(
@@ -837,6 +902,23 @@ export interface Wickr {
   ): void;
 
   /**
+   * @see {@link ListTagsForResourceCommand}
+   */
+  listTagsForResource(
+    args: ListTagsForResourceCommandInput,
+    options?: WickrRequestOptions
+  ): Promise<ListTagsForResourceCommandOutput>;
+  listTagsForResource(
+    args: ListTagsForResourceCommandInput,
+    cb: (err: any, data?: ListTagsForResourceCommandOutput) => void
+  ): void;
+  listTagsForResource(
+    args: ListTagsForResourceCommandInput,
+    options: WickrRequestOptions,
+    cb: (err: any, data?: ListTagsForResourceCommandOutput) => void
+  ): void;
+
+  /**
    * @see {@link ListUsersCommand}
    */
   listUsers(
@@ -851,6 +933,23 @@ export interface Wickr {
     args: ListUsersCommandInput,
     options: WickrRequestOptions,
     cb: (err: any, data?: ListUsersCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link PutServerlessDataRetentionResourcesCommand}
+   */
+  putServerlessDataRetentionResources(
+    args: PutServerlessDataRetentionResourcesCommandInput,
+    options?: WickrRequestOptions
+  ): Promise<PutServerlessDataRetentionResourcesCommandOutput>;
+  putServerlessDataRetentionResources(
+    args: PutServerlessDataRetentionResourcesCommandInput,
+    cb: (err: any, data?: PutServerlessDataRetentionResourcesCommandOutput) => void
+  ): void;
+  putServerlessDataRetentionResources(
+    args: PutServerlessDataRetentionResourcesCommandInput,
+    options: WickrRequestOptions,
+    cb: (err: any, data?: PutServerlessDataRetentionResourcesCommandOutput) => void
   ): void;
 
   /**
@@ -902,6 +1001,91 @@ export interface Wickr {
     args: RegisterOpentdfConfigCommandInput,
     options: WickrRequestOptions,
     cb: (err: any, data?: RegisterOpentdfConfigCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link RegisterServerlessDataRetentionPortfolioCommand}
+   */
+  registerServerlessDataRetentionPortfolio(
+    args: RegisterServerlessDataRetentionPortfolioCommandInput,
+    options?: WickrRequestOptions
+  ): Promise<RegisterServerlessDataRetentionPortfolioCommandOutput>;
+  registerServerlessDataRetentionPortfolio(
+    args: RegisterServerlessDataRetentionPortfolioCommandInput,
+    cb: (err: any, data?: RegisterServerlessDataRetentionPortfolioCommandOutput) => void
+  ): void;
+  registerServerlessDataRetentionPortfolio(
+    args: RegisterServerlessDataRetentionPortfolioCommandInput,
+    options: WickrRequestOptions,
+    cb: (err: any, data?: RegisterServerlessDataRetentionPortfolioCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link StartServerlessDataRetentionBotDeviceCommand}
+   */
+  startServerlessDataRetentionBotDevice(
+    args: StartServerlessDataRetentionBotDeviceCommandInput,
+    options?: WickrRequestOptions
+  ): Promise<StartServerlessDataRetentionBotDeviceCommandOutput>;
+  startServerlessDataRetentionBotDevice(
+    args: StartServerlessDataRetentionBotDeviceCommandInput,
+    cb: (err: any, data?: StartServerlessDataRetentionBotDeviceCommandOutput) => void
+  ): void;
+  startServerlessDataRetentionBotDevice(
+    args: StartServerlessDataRetentionBotDeviceCommandInput,
+    options: WickrRequestOptions,
+    cb: (err: any, data?: StartServerlessDataRetentionBotDeviceCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link StopDataRetentionBotDeviceCommand}
+   */
+  stopDataRetentionBotDevice(
+    args: StopDataRetentionBotDeviceCommandInput,
+    options?: WickrRequestOptions
+  ): Promise<StopDataRetentionBotDeviceCommandOutput>;
+  stopDataRetentionBotDevice(
+    args: StopDataRetentionBotDeviceCommandInput,
+    cb: (err: any, data?: StopDataRetentionBotDeviceCommandOutput) => void
+  ): void;
+  stopDataRetentionBotDevice(
+    args: StopDataRetentionBotDeviceCommandInput,
+    options: WickrRequestOptions,
+    cb: (err: any, data?: StopDataRetentionBotDeviceCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link TagResourceCommand}
+   */
+  tagResource(
+    args: TagResourceCommandInput,
+    options?: WickrRequestOptions
+  ): Promise<TagResourceCommandOutput>;
+  tagResource(
+    args: TagResourceCommandInput,
+    cb: (err: any, data?: TagResourceCommandOutput) => void
+  ): void;
+  tagResource(
+    args: TagResourceCommandInput,
+    options: WickrRequestOptions,
+    cb: (err: any, data?: TagResourceCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link UntagResourceCommand}
+   */
+  untagResource(
+    args: UntagResourceCommandInput,
+    options?: WickrRequestOptions
+  ): Promise<UntagResourceCommandOutput>;
+  untagResource(
+    args: UntagResourceCommandInput,
+    cb: (err: any, data?: UntagResourceCommandOutput) => void
+  ): void;
+  untagResource(
+    args: UntagResourceCommandInput,
+    options: WickrRequestOptions,
+    cb: (err: any, data?: UntagResourceCommandOutput) => void
   ): void;
 
   /**

@@ -97,12 +97,36 @@ export interface ModifyClusterCommandOutput extends ModifyClusterResult, __Metad
  *   IpAddressType: "STRING_VALUE",
  *   MultiAZ: true || false,
  *   ExtraComputeForAutomaticOptimization: true || false,
+ *   IdentityConfiguration: { // IdentityConfiguration
+ *     IdentityFederation: { // IdentityFederationSetting
+ *       Mode: "DEFAULT" || "FEDERATED" || "FEDERATED_WITH_GROUPS",
+ *       Inherited: true || false,
+ *     },
+ *     SystemRolesFederation: { // SystemRolesFederationSetting
+ *       Roles: [ // SystemRoleNameList
+ *         "STRING_VALUE",
+ *       ],
+ *       Inherited: true || false,
+ *     },
+ *   },
  * };
  * const command = new ModifyClusterCommand(input);
  * const response = await client.send(command);
  * // { // ModifyClusterResult
  * //   Cluster: { // Cluster
  * //     ClusterIdentifier: "STRING_VALUE",
+ * //     IdentityConfiguration: { // IdentityConfiguration
+ * //       IdentityFederation: { // IdentityFederationSetting
+ * //         Mode: "DEFAULT" || "FEDERATED" || "FEDERATED_WITH_GROUPS",
+ * //         Inherited: true || false,
+ * //       },
+ * //       SystemRolesFederation: { // SystemRolesFederationSetting
+ * //         Roles: [ // SystemRoleNameList
+ * //           "STRING_VALUE",
+ * //         ],
+ * //         Inherited: true || false,
+ * //       },
+ * //     },
  * //     NodeType: "STRING_VALUE",
  * //     ClusterStatus: "STRING_VALUE",
  * //     ClusterAvailabilityStatus: "STRING_VALUE",

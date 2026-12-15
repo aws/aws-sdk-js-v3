@@ -66,6 +66,40 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
                 <ebsCardIndex>
                     0
                 </ebsCardIndex>
+                <multiAvailabilityZoneConfiguration>
+                    <configurationType>
+                        __ConfigurationType__
+                    </configurationType>
+                    <standbyAvailabilityZoneSet>
+                        <item>
+                            <availabilityZone>
+                                __AvailabilityZone__
+                            </availabilityZone>
+                            <availabilityZoneId>
+                                __AvailabilityZoneId__
+                            </availabilityZoneId>
+                        </item>
+                        <item>
+                            <availabilityZone>
+                                __AvailabilityZone__
+                            </availabilityZone>
+                            <availabilityZoneId>
+                                __AvailabilityZoneId__
+                            </availabilityZoneId>
+                        </item>
+                        <item>
+                            <availabilityZone>
+                                __AvailabilityZone__
+                            </availabilityZone>
+                            <availabilityZoneId>
+                                __AvailabilityZoneId__
+                            </availabilityZoneId>
+                        </item>
+                    </standbyAvailabilityZoneSet>
+                </multiAvailabilityZoneConfiguration>
+                <trimState>
+                    __TrimState__
+                </trimState>
             </ebs>
         </item>
         <item>
@@ -105,6 +139,40 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
                 <ebsCardIndex>
                     0
                 </ebsCardIndex>
+                <multiAvailabilityZoneConfiguration>
+                    <configurationType>
+                        __ConfigurationType__
+                    </configurationType>
+                    <standbyAvailabilityZoneSet>
+                        <item>
+                            <availabilityZone>
+                                __AvailabilityZone__
+                            </availabilityZone>
+                            <availabilityZoneId>
+                                __AvailabilityZoneId__
+                            </availabilityZoneId>
+                        </item>
+                        <item>
+                            <availabilityZone>
+                                __AvailabilityZone__
+                            </availabilityZone>
+                            <availabilityZoneId>
+                                __AvailabilityZoneId__
+                            </availabilityZoneId>
+                        </item>
+                        <item>
+                            <availabilityZone>
+                                __AvailabilityZone__
+                            </availabilityZone>
+                            <availabilityZoneId>
+                                __AvailabilityZoneId__
+                            </availabilityZoneId>
+                        </item>
+                    </standbyAvailabilityZoneSet>
+                </multiAvailabilityZoneConfiguration>
+                <trimState>
+                    __TrimState__
+                </trimState>
             </ebs>
         </item>
         <item>
@@ -144,6 +212,40 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
                 <ebsCardIndex>
                     0
                 </ebsCardIndex>
+                <multiAvailabilityZoneConfiguration>
+                    <configurationType>
+                        __ConfigurationType__
+                    </configurationType>
+                    <standbyAvailabilityZoneSet>
+                        <item>
+                            <availabilityZone>
+                                __AvailabilityZone__
+                            </availabilityZone>
+                            <availabilityZoneId>
+                                __AvailabilityZoneId__
+                            </availabilityZoneId>
+                        </item>
+                        <item>
+                            <availabilityZone>
+                                __AvailabilityZone__
+                            </availabilityZone>
+                            <availabilityZoneId>
+                                __AvailabilityZoneId__
+                            </availabilityZoneId>
+                        </item>
+                        <item>
+                            <availabilityZone>
+                                __AvailabilityZone__
+                            </availabilityZone>
+                            <availabilityZoneId>
+                                __AvailabilityZoneId__
+                            </availabilityZoneId>
+                        </item>
+                    </standbyAvailabilityZoneSet>
+                </multiAvailabilityZoneConfiguration>
+                <trimState>
+                    __TrimState__
+                </trimState>
             </ebs>
         </item>
     </blockDeviceMapping>
@@ -287,7 +389,25 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
           Principal: "__Principal__",
           HiddenByDefault: (boolean) false
         },
-        EbsCardIndex: (number) 0
+        EbsCardIndex: (number) 0,
+        MultiAvailabilityZoneConfiguration: {
+          ConfigurationType: "__ConfigurationType__",
+          StandbyAvailabilityZones: [
+            {
+              AvailabilityZone: "__AvailabilityZone__",
+              AvailabilityZoneId: "__AvailabilityZoneId__"
+            },
+            {
+              AvailabilityZone: "__AvailabilityZone__",
+              AvailabilityZoneId: "__AvailabilityZoneId__"
+            },
+            {
+              AvailabilityZone: "__AvailabilityZone__",
+              AvailabilityZoneId: "__AvailabilityZoneId__"
+            }
+          ]
+        },
+        TrimState: "__TrimState__"
       }
     },
     {
@@ -304,7 +424,25 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
           Principal: "__Principal__",
           HiddenByDefault: (boolean) false
         },
-        EbsCardIndex: (number) 0
+        EbsCardIndex: (number) 0,
+        MultiAvailabilityZoneConfiguration: {
+          ConfigurationType: "__ConfigurationType__",
+          StandbyAvailabilityZones: [
+            {
+              AvailabilityZone: "__AvailabilityZone__",
+              AvailabilityZoneId: "__AvailabilityZoneId__"
+            },
+            {
+              AvailabilityZone: "__AvailabilityZone__",
+              AvailabilityZoneId: "__AvailabilityZoneId__"
+            },
+            {
+              AvailabilityZone: "__AvailabilityZone__",
+              AvailabilityZoneId: "__AvailabilityZoneId__"
+            }
+          ]
+        },
+        TrimState: "__TrimState__"
       }
     },
     {
@@ -321,7 +459,25 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
           Principal: "__Principal__",
           HiddenByDefault: (boolean) false
         },
-        EbsCardIndex: (number) 0
+        EbsCardIndex: (number) 0,
+        MultiAvailabilityZoneConfiguration: {
+          ConfigurationType: "__ConfigurationType__",
+          StandbyAvailabilityZones: [
+            {
+              AvailabilityZone: "__AvailabilityZone__",
+              AvailabilityZoneId: "__AvailabilityZoneId__"
+            },
+            {
+              AvailabilityZone: "__AvailabilityZone__",
+              AvailabilityZoneId: "__AvailabilityZoneId__"
+            },
+            {
+              AvailabilityZone: "__AvailabilityZone__",
+              AvailabilityZoneId: "__AvailabilityZoneId__"
+            }
+          ]
+        },
+        TrimState: "__TrimState__"
       }
     }
   ],

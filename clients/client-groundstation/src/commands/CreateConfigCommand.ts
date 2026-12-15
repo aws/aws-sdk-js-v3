@@ -23,7 +23,7 @@ export interface CreateConfigCommandInput extends CreateConfigRequest {}
 export interface CreateConfigCommandOutput extends ConfigIdResponse, __MetadataBearer {}
 
 /**
- * <p>Creates a <code>Config</code> with the specified <code>configData</code> parameters.</p> <p>Only one type of <code>configData</code> can be specified.</p>
+ * <p>Creates a <code>Config</code> with the specified <code>configData</code> parameters.</p> <p>If you omit <code>bandwidth</code> from an <code>antennaUplinkConfig</code>, AWS Ground Station uses an effective bandwidth of 15 MHz for provisioning.</p> <p>Only one type of <code>configData</code> can be specified.</p>
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -82,6 +82,10 @@ export interface CreateConfigCommandOutput extends ConfigIdResponse, __MetadataB
  *           units: "GHz" || "MHz" || "kHz", // required
  *         },
  *         polarization: "RIGHT_HAND" || "LEFT_HAND" || "NONE",
+ *         bandwidth: {
+ *           value: Number("double"), // required
+ *           units: "GHz" || "MHz" || "kHz", // required
+ *         },
  *       },
  *       targetEirp: { // Eirp
  *         value: Number("double"), // required

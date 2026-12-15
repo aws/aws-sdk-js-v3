@@ -2,14 +2,14 @@ POST https://rds.us-east-1.amazonaws.com
 /
 
 content-type: application/x-www-form-urlencoded
-content-length: 181
+content-length: 205
 x-amz-user-agent: aws-sdk-js/3.___._
 user-agent: aws-sdk-js/3.___._ ua/2.1 lang/js md/nodejs#_.__ api/rds#_.__ m/E,e
 host: rds.us-east-1.amazonaws.com
 amz-sdk-invocation-id: 1111abcd-uuid-uuid-uuid-000000001111
 amz-sdk-request: attempt=1; max=3
 x-amz-date: 19991231T235959Z
-x-amz-content-sha256: 6b0814c30bf427174f40b47052a657698a27012e40297ad7bd46c6531fc426bc
+x-amz-content-sha256: 21c966c32b4c0b74909fa6ed3d07ae13cf05a4b81622d4a0b13ab9f2f2452319
 authorization: AWS4-HMAC-SHA256 Credential=***/19991231/us-east-1/rds/aws4_request, SignedHeaders=amz-sdk-invocation-id;amz-sdk-request;content-length;content-type;host;x-amz-content-sha256;x-amz-date;x-amz-user-agent, Signature=***
 
 [string (query)]
@@ -18,4 +18,5 @@ Version=2014-10-31&
 IntegrationIdentifier=__IntegrationIdentifier__&
 IntegrationName=__IntegrationName__&
 DataFilter=__DataFilter__&
-Description=__Description__
+Description=__Description__&
+DataRules=__DataRules__

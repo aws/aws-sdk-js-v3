@@ -155,6 +155,7 @@ export interface DescribeSourceServersCommandOutput extends DescribeSourceServer
  * //       reversedDirectionSourceServerArn: "STRING_VALUE",
  * //       sourceNetworkID: "STRING_VALUE",
  * //       agentVersion: "STRING_VALUE",
+ * //       multiAzEnabledType: "STRING_VALUE",
  * //     },
  * //   ],
  * //   nextToken: "STRING_VALUE",

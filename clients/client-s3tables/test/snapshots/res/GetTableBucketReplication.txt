@@ -13,39 +13,66 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
       {
         "destinations": [
           {
-            "destinationTableBucketARN": "__destinationTableBucketARN__"
+            "destinationTableBucketARN": "__destinationTableBucketARN__",
+            "metrics": {
+              "status": "__status__"
+            }
           },
           {
-            "destinationTableBucketARN": "__destinationTableBucketARN__"
+            "destinationTableBucketARN": "__destinationTableBucketARN__",
+            "metrics": {
+              "status": "__status__"
+            }
           },
           {
-            "destinationTableBucketARN": "__destinationTableBucketARN__"
+            "destinationTableBucketARN": "__destinationTableBucketARN__",
+            "metrics": {
+              "status": "__status__"
+            }
           }
         ]
       },
       {
         "destinations": [
           {
-            "destinationTableBucketARN": "__destinationTableBucketARN__"
+            "destinationTableBucketARN": "__destinationTableBucketARN__",
+            "metrics": {
+              "status": "__status__"
+            }
           },
           {
-            "destinationTableBucketARN": "__destinationTableBucketARN__"
+            "destinationTableBucketARN": "__destinationTableBucketARN__",
+            "metrics": {
+              "status": "__status__"
+            }
           },
           {
-            "destinationTableBucketARN": "__destinationTableBucketARN__"
+            "destinationTableBucketARN": "__destinationTableBucketARN__",
+            "metrics": {
+              "status": "__status__"
+            }
           }
         ]
       },
       {
         "destinations": [
           {
-            "destinationTableBucketARN": "__destinationTableBucketARN__"
+            "destinationTableBucketARN": "__destinationTableBucketARN__",
+            "metrics": {
+              "status": "__status__"
+            }
           },
           {
-            "destinationTableBucketARN": "__destinationTableBucketARN__"
+            "destinationTableBucketARN": "__destinationTableBucketARN__",
+            "metrics": {
+              "status": "__status__"
+            }
           },
           {
-            "destinationTableBucketARN": "__destinationTableBucketARN__"
+            "destinationTableBucketARN": "__destinationTableBucketARN__",
+            "metrics": {
+              "status": "__status__"
+            }
           }
         ]
       }
@@ -63,39 +90,66 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
       {
         destinations: [
           {
-            destinationTableBucketARN: "__destinationTableBucketARN__"
+            destinationTableBucketARN: "__destinationTableBucketARN__",
+            metrics: {
+              status: "__status__"
+            }
           },
           {
-            destinationTableBucketARN: "__destinationTableBucketARN__"
+            destinationTableBucketARN: "__destinationTableBucketARN__",
+            metrics: {
+              status: "__status__"
+            }
           },
           {
-            destinationTableBucketARN: "__destinationTableBucketARN__"
+            destinationTableBucketARN: "__destinationTableBucketARN__",
+            metrics: {
+              status: "__status__"
+            }
           }
         ]
       },
       {
         destinations: [
           {
-            destinationTableBucketARN: "__destinationTableBucketARN__"
+            destinationTableBucketARN: "__destinationTableBucketARN__",
+            metrics: {
+              status: "__status__"
+            }
           },
           {
-            destinationTableBucketARN: "__destinationTableBucketARN__"
+            destinationTableBucketARN: "__destinationTableBucketARN__",
+            metrics: {
+              status: "__status__"
+            }
           },
           {
-            destinationTableBucketARN: "__destinationTableBucketARN__"
+            destinationTableBucketARN: "__destinationTableBucketARN__",
+            metrics: {
+              status: "__status__"
+            }
           }
         ]
       },
       {
         destinations: [
           {
-            destinationTableBucketARN: "__destinationTableBucketARN__"
+            destinationTableBucketARN: "__destinationTableBucketARN__",
+            metrics: {
+              status: "__status__"
+            }
           },
           {
-            destinationTableBucketARN: "__destinationTableBucketARN__"
+            destinationTableBucketARN: "__destinationTableBucketARN__",
+            metrics: {
+              status: "__status__"
+            }
           },
           {
-            destinationTableBucketARN: "__destinationTableBucketARN__"
+            destinationTableBucketARN: "__destinationTableBucketARN__",
+            metrics: {
+              status: "__status__"
+            }
           }
         ]
       }
@@ -126,39 +180,66 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
       {
         "destinations": [
           {
-            "destinationTableBucketARN": "__destinationTableBucketARN__"
+            "destinationTableBucketARN": "__destinationTableBucketARN__",
+            "metrics": {
+              "status": "__status__"
+            }
           },
           {
-            "destinationTableBucketARN": "__destinationTableBucketARN__"
+            "destinationTableBucketARN": "__destinationTableBucketARN__",
+            "metrics": {
+              "status": "__status__"
+            }
           },
           {
-            "destinationTableBucketARN": "__destinationTableBucketARN__"
+            "destinationTableBucketARN": "__destinationTableBucketARN__",
+            "metrics": {
+              "status": "__status__"
+            }
           }
         ]
       },
       {
         "destinations": [
           {
-            "destinationTableBucketARN": "__destinationTableBucketARN__"
+            "destinationTableBucketARN": "__destinationTableBucketARN__",
+            "metrics": {
+              "status": "__status__"
+            }
           },
           {
-            "destinationTableBucketARN": "__destinationTableBucketARN__"
+            "destinationTableBucketARN": "__destinationTableBucketARN__",
+            "metrics": {
+              "status": "__status__"
+            }
           },
           {
-            "destinationTableBucketARN": "__destinationTableBucketARN__"
+            "destinationTableBucketARN": "__destinationTableBucketARN__",
+            "metrics": {
+              "status": "__status__"
+            }
           }
         ]
       },
       {
         "destinations": [
           {
-            "destinationTableBucketARN": "__destinationTableBucketARN__"
+            "destinationTableBucketARN": "__destinationTableBucketARN__",
+            "metrics": {
+              "status": "__status__"
+            }
           },
           {
-            "destinationTableBucketARN": "__destinationTableBucketARN__"
+            "destinationTableBucketARN": "__destinationTableBucketARN__",
+            "metrics": {
+              "status": "__status__"
+            }
           },
           {
-            "destinationTableBucketARN": "__destinationTableBucketARN__"
+            "destinationTableBucketARN": "__destinationTableBucketARN__",
+            "metrics": {
+              "status": "__status__"
+            }
           }
         ]
       }
@@ -176,39 +257,66 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
       {
         destinations: [
           {
-            destinationTableBucketARN: "__destinationTableBucketARN__"
+            destinationTableBucketARN: "__destinationTableBucketARN__",
+            metrics: {
+              status: "__status__"
+            }
           },
           {
-            destinationTableBucketARN: "__destinationTableBucketARN__"
+            destinationTableBucketARN: "__destinationTableBucketARN__",
+            metrics: {
+              status: "__status__"
+            }
           },
           {
-            destinationTableBucketARN: "__destinationTableBucketARN__"
+            destinationTableBucketARN: "__destinationTableBucketARN__",
+            metrics: {
+              status: "__status__"
+            }
           }
         ]
       },
       {
         destinations: [
           {
-            destinationTableBucketARN: "__destinationTableBucketARN__"
+            destinationTableBucketARN: "__destinationTableBucketARN__",
+            metrics: {
+              status: "__status__"
+            }
           },
           {
-            destinationTableBucketARN: "__destinationTableBucketARN__"
+            destinationTableBucketARN: "__destinationTableBucketARN__",
+            metrics: {
+              status: "__status__"
+            }
           },
           {
-            destinationTableBucketARN: "__destinationTableBucketARN__"
+            destinationTableBucketARN: "__destinationTableBucketARN__",
+            metrics: {
+              status: "__status__"
+            }
           }
         ]
       },
       {
         destinations: [
           {
-            destinationTableBucketARN: "__destinationTableBucketARN__"
+            destinationTableBucketARN: "__destinationTableBucketARN__",
+            metrics: {
+              status: "__status__"
+            }
           },
           {
-            destinationTableBucketARN: "__destinationTableBucketARN__"
+            destinationTableBucketARN: "__destinationTableBucketARN__",
+            metrics: {
+              status: "__status__"
+            }
           },
           {
-            destinationTableBucketARN: "__destinationTableBucketARN__"
+            destinationTableBucketARN: "__destinationTableBucketARN__",
+            metrics: {
+              status: "__status__"
+            }
           }
         ]
       }

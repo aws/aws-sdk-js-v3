@@ -101,6 +101,14 @@ import type {
 } from "./commands/DescribeBudgetPerformanceHistoryCommand";
 import type { DescribeBudgetsCommandInput, DescribeBudgetsCommandOutput } from "./commands/DescribeBudgetsCommand";
 import type {
+  DescribeBudgetSpendCommandInput,
+  DescribeBudgetSpendCommandOutput,
+} from "./commands/DescribeBudgetSpendCommand";
+import type {
+  DescribeBudgetSpendForPrincipalCommandInput,
+  DescribeBudgetSpendForPrincipalCommandOutput,
+} from "./commands/DescribeBudgetSpendForPrincipalCommand";
+import type {
   DescribeNotificationsForBudgetCommandInput,
   DescribeNotificationsForBudgetCommandOutput,
 } from "./commands/DescribeNotificationsForBudgetCommand";
@@ -158,6 +166,8 @@ export type ServiceInputTypes =
   | DescribeBudgetCommandInput
   | DescribeBudgetNotificationsForAccountCommandInput
   | DescribeBudgetPerformanceHistoryCommandInput
+  | DescribeBudgetSpendCommandInput
+  | DescribeBudgetSpendForPrincipalCommandInput
   | DescribeBudgetsCommandInput
   | DescribeNotificationsForBudgetCommandInput
   | DescribeSubscribersForNotificationCommandInput
@@ -189,6 +199,8 @@ export type ServiceOutputTypes =
   | DescribeBudgetCommandOutput
   | DescribeBudgetNotificationsForAccountCommandOutput
   | DescribeBudgetPerformanceHistoryCommandOutput
+  | DescribeBudgetSpendCommandOutput
+  | DescribeBudgetSpendForPrincipalCommandOutput
   | DescribeBudgetsCommandOutput
   | DescribeNotificationsForBudgetCommandOutput
   | DescribeSubscribersForNotificationCommandOutput

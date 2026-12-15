@@ -46,6 +46,17 @@ export interface CreateContainerAssociationCommandOutput extends CreateContainer
  *           Value: "STRING_VALUE", // required
  *         },
  *       ],
+ *       AttributeFilterGroups: [ // ContainerAttributeFilterGroups
+ *         { // ContainerAttributeFilterGroup
+ *           AttributeFilters: [ // ContainerAttributePredicates
+ *             { // ContainerAttributePredicate
+ *               Key: "STRING_VALUE", // required
+ *               Value: "STRING_VALUE", // required
+ *               Negated: true || false,
+ *             },
+ *           ],
+ *         },
+ *       ],
  *     },
  *   ],
  *   Tags: [ // TagList
@@ -69,6 +80,17 @@ export interface CreateContainerAssociationCommandOutput extends CreateContainer
  * //         { // ContainerAttribute
  * //           Key: "STRING_VALUE", // required
  * //           Value: "STRING_VALUE", // required
+ * //         },
+ * //       ],
+ * //       AttributeFilterGroups: [ // ContainerAttributeFilterGroups
+ * //         { // ContainerAttributeFilterGroup
+ * //           AttributeFilters: [ // ContainerAttributePredicates
+ * //             { // ContainerAttributePredicate
+ * //               Key: "STRING_VALUE", // required
+ * //               Value: "STRING_VALUE", // required
+ * //               Negated: true || false,
+ * //             },
+ * //           ],
  * //         },
  * //       ],
  * //     },

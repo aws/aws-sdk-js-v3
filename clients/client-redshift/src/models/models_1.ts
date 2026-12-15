@@ -13,6 +13,7 @@ import type {
   ClusterSecurityGroup,
   ClusterSubnetGroup,
   EventSubscription,
+  IdentityConfiguration,
   NamespaceIdentifierUnion,
   Parameter,
   Qev2IdcApplication,
@@ -24,6 +25,191 @@ import type {
   Snapshot,
   TableRestoreStatus,
 } from "./models_0";
+
+/**
+ * <p></p>
+ * @public
+ */
+export interface ModifyClusterIamRolesMessage {
+  /**
+   * <p>The unique identifier of the cluster for which you want to associate or
+   *             disassociate IAM roles.</p>
+   * @public
+   */
+  ClusterIdentifier: string | undefined;
+
+  /**
+   * <p>Zero or more IAM roles to associate with the cluster. The roles must be in their
+   *             Amazon Resource Name (ARN) format. </p>
+   * @public
+   */
+  AddIamRoles?: string[] | undefined;
+
+  /**
+   * <p>Zero or more IAM roles in ARN format to disassociate from the cluster. </p>
+   * @public
+   */
+  RemoveIamRoles?: string[] | undefined;
+
+  /**
+   * <p>The Amazon Resource Name (ARN) for the IAM role that was set as default for the cluster when the cluster was last modified.</p>
+   * @public
+   */
+  DefaultIamRoleArn?: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface ModifyClusterIamRolesResult {
+  /**
+   * <p>Describes a cluster.</p>
+   * @public
+   */
+  Cluster?: Cluster | undefined;
+}
+
+/**
+ * @public
+ */
+export interface ModifyClusterMaintenanceMessage {
+  /**
+   * <p>A unique identifier for the cluster.</p>
+   * @public
+   */
+  ClusterIdentifier: string | undefined;
+
+  /**
+   * <p>A boolean indicating whether to enable the deferred maintenance window. </p>
+   * @public
+   */
+  DeferMaintenance?: boolean | undefined;
+
+  /**
+   * <p>A unique identifier for the deferred maintenance window.</p>
+   * @public
+   */
+  DeferMaintenanceIdentifier?: string | undefined;
+
+  /**
+   * <p>A timestamp indicating the start time for the deferred maintenance window.</p>
+   * @public
+   */
+  DeferMaintenanceStartTime?: Date | undefined;
+
+  /**
+   * <p>A timestamp indicating end time for the deferred maintenance window. If you specify an
+   *             end time, you can't specify a duration.</p>
+   * @public
+   */
+  DeferMaintenanceEndTime?: Date | undefined;
+
+  /**
+   * <p>An integer indicating the duration of the maintenance window in days. If you specify a
+   *             duration, you can't specify an end time. The duration must be 60 days or less.</p>
+   * @public
+   */
+  DeferMaintenanceDuration?: number | undefined;
+}
+
+/**
+ * @public
+ */
+export interface ModifyClusterMaintenanceResult {
+  /**
+   * <p>Describes a cluster.</p>
+   * @public
+   */
+  Cluster?: Cluster | undefined;
+}
+
+/**
+ * <p>Describes a modify cluster parameter group operation. </p>
+ * @public
+ */
+export interface ModifyClusterParameterGroupMessage {
+  /**
+   * <p>The name of the parameter group to be modified.</p>
+   * @public
+   */
+  ParameterGroupName: string | undefined;
+
+  /**
+   * <p>An array of parameters to be modified. A maximum of 20 parameters can be modified
+   *             in a single request.</p>
+   *          <p>For each parameter to be modified, you must supply at least the parameter name and
+   *             parameter value; other name-value pairs of the parameter are optional.</p>
+   *          <p>For the workload management (WLM) configuration, you must supply all the name-value
+   *             pairs in the wlm_json_configuration parameter.</p>
+   * @public
+   */
+  Parameters: Parameter[] | undefined;
+}
+
+/**
+ * @public
+ */
+export interface ModifyClusterSnapshotMessage {
+  /**
+   * <p>The identifier of the snapshot whose setting you want to modify.</p>
+   * @public
+   */
+  SnapshotIdentifier: string | undefined;
+
+  /**
+   * <p>The number of days that a manual snapshot is retained. If the value is -1, the manual
+   *             snapshot is retained indefinitely.</p>
+   *          <p>If the manual snapshot falls outside of the new retention period, you can specify the
+   *             force option to immediately delete the snapshot.</p>
+   *          <p>The value must be either -1 or an integer between 1 and 3,653.</p>
+   * @public
+   */
+  ManualSnapshotRetentionPeriod?: number | undefined;
+
+  /**
+   * <p>A Boolean option to override an exception if the retention period has already
+   *             passed.</p>
+   * @public
+   */
+  Force?: boolean | undefined;
+}
+
+/**
+ * @public
+ */
+export interface ModifyClusterSnapshotResult {
+  /**
+   * <p>Describes a snapshot.</p>
+   * @public
+   */
+  Snapshot?: Snapshot | undefined;
+}
+
+/**
+ * @public
+ */
+export interface ModifyClusterSnapshotScheduleMessage {
+  /**
+   * <p>A unique identifier for the cluster whose snapshot schedule you want to modify.
+   *         </p>
+   * @public
+   */
+  ClusterIdentifier: string | undefined;
+
+  /**
+   * <p>A unique alphanumeric identifier for the schedule that you want to associate with the
+   *             cluster.</p>
+   * @public
+   */
+  ScheduleIdentifier?: string | undefined;
+
+  /**
+   * <p>A boolean to indicate whether to remove the assoiciation between the cluster and the
+   *             schedule.</p>
+   * @public
+   */
+  DisassociateSchedule?: boolean | undefined;
+}
 
 /**
  * <p></p>
@@ -1051,6 +1237,12 @@ export interface RestoreFromClusterSnapshotMessage {
    * @public
    */
   RedshiftIdcApplicationArn?: string | undefined;
+
+  /**
+   * <p>The identity configuration for the restored cluster.</p>
+   * @public
+   */
+  IdentityConfiguration?: IdentityConfiguration | undefined;
 }
 
 /**

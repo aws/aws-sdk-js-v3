@@ -92,6 +92,74 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
                     false
                 </hiddenByDefault>
             </operator>
+            <originalMultiAvailabilityZoneConfiguration>
+                <configurationType>
+                    __ConfigurationType__
+                </configurationType>
+                <standbyAvailabilityZoneSet>
+                    <item>
+                        <availabilityZone>
+                            __AvailabilityZone__
+                        </availabilityZone>
+                        <availabilityZoneId>
+                            __AvailabilityZoneId__
+                        </availabilityZoneId>
+                    </item>
+                    <item>
+                        <availabilityZone>
+                            __AvailabilityZone__
+                        </availabilityZone>
+                        <availabilityZoneId>
+                            __AvailabilityZoneId__
+                        </availabilityZoneId>
+                    </item>
+                    <item>
+                        <availabilityZone>
+                            __AvailabilityZone__
+                        </availabilityZone>
+                        <availabilityZoneId>
+                            __AvailabilityZoneId__
+                        </availabilityZoneId>
+                    </item>
+                </standbyAvailabilityZoneSet>
+            </originalMultiAvailabilityZoneConfiguration>
+            <targetMultiAvailabilityZoneConfiguration>
+                <configurationType>
+                    __ConfigurationType__
+                </configurationType>
+                <standbyAvailabilityZoneSet>
+                    <item>
+                        <availabilityZone>
+                            __AvailabilityZone__
+                        </availabilityZone>
+                        <availabilityZoneId>
+                            __AvailabilityZoneId__
+                        </availabilityZoneId>
+                    </item>
+                    <item>
+                        <availabilityZone>
+                            __AvailabilityZone__
+                        </availabilityZone>
+                        <availabilityZoneId>
+                            __AvailabilityZoneId__
+                        </availabilityZoneId>
+                    </item>
+                    <item>
+                        <availabilityZone>
+                            __AvailabilityZone__
+                        </availabilityZone>
+                        <availabilityZoneId>
+                            __AvailabilityZoneId__
+                        </availabilityZoneId>
+                    </item>
+                </standbyAvailabilityZoneSet>
+            </targetMultiAvailabilityZoneConfiguration>
+            <targetTrimOnAttach>
+                __TargetTrimOnAttach__
+            </targetTrimOnAttach>
+            <originalTrimOnAttach>
+                __OriginalTrimOnAttach__
+            </originalTrimOnAttach>
         </item>
         <item>
             <volumeId>
@@ -153,6 +221,74 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
                     false
                 </hiddenByDefault>
             </operator>
+            <originalMultiAvailabilityZoneConfiguration>
+                <configurationType>
+                    __ConfigurationType__
+                </configurationType>
+                <standbyAvailabilityZoneSet>
+                    <item>
+                        <availabilityZone>
+                            __AvailabilityZone__
+                        </availabilityZone>
+                        <availabilityZoneId>
+                            __AvailabilityZoneId__
+                        </availabilityZoneId>
+                    </item>
+                    <item>
+                        <availabilityZone>
+                            __AvailabilityZone__
+                        </availabilityZone>
+                        <availabilityZoneId>
+                            __AvailabilityZoneId__
+                        </availabilityZoneId>
+                    </item>
+                    <item>
+                        <availabilityZone>
+                            __AvailabilityZone__
+                        </availabilityZone>
+                        <availabilityZoneId>
+                            __AvailabilityZoneId__
+                        </availabilityZoneId>
+                    </item>
+                </standbyAvailabilityZoneSet>
+            </originalMultiAvailabilityZoneConfiguration>
+            <targetMultiAvailabilityZoneConfiguration>
+                <configurationType>
+                    __ConfigurationType__
+                </configurationType>
+                <standbyAvailabilityZoneSet>
+                    <item>
+                        <availabilityZone>
+                            __AvailabilityZone__
+                        </availabilityZone>
+                        <availabilityZoneId>
+                            __AvailabilityZoneId__
+                        </availabilityZoneId>
+                    </item>
+                    <item>
+                        <availabilityZone>
+                            __AvailabilityZone__
+                        </availabilityZone>
+                        <availabilityZoneId>
+                            __AvailabilityZoneId__
+                        </availabilityZoneId>
+                    </item>
+                    <item>
+                        <availabilityZone>
+                            __AvailabilityZone__
+                        </availabilityZone>
+                        <availabilityZoneId>
+                            __AvailabilityZoneId__
+                        </availabilityZoneId>
+                    </item>
+                </standbyAvailabilityZoneSet>
+            </targetMultiAvailabilityZoneConfiguration>
+            <targetTrimOnAttach>
+                __TargetTrimOnAttach__
+            </targetTrimOnAttach>
+            <originalTrimOnAttach>
+                __OriginalTrimOnAttach__
+            </originalTrimOnAttach>
         </item>
         <item>
             <volumeId>
@@ -214,6 +350,74 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
                     false
                 </hiddenByDefault>
             </operator>
+            <originalMultiAvailabilityZoneConfiguration>
+                <configurationType>
+                    __ConfigurationType__
+                </configurationType>
+                <standbyAvailabilityZoneSet>
+                    <item>
+                        <availabilityZone>
+                            __AvailabilityZone__
+                        </availabilityZone>
+                        <availabilityZoneId>
+                            __AvailabilityZoneId__
+                        </availabilityZoneId>
+                    </item>
+                    <item>
+                        <availabilityZone>
+                            __AvailabilityZone__
+                        </availabilityZone>
+                        <availabilityZoneId>
+                            __AvailabilityZoneId__
+                        </availabilityZoneId>
+                    </item>
+                    <item>
+                        <availabilityZone>
+                            __AvailabilityZone__
+                        </availabilityZone>
+                        <availabilityZoneId>
+                            __AvailabilityZoneId__
+                        </availabilityZoneId>
+                    </item>
+                </standbyAvailabilityZoneSet>
+            </originalMultiAvailabilityZoneConfiguration>
+            <targetMultiAvailabilityZoneConfiguration>
+                <configurationType>
+                    __ConfigurationType__
+                </configurationType>
+                <standbyAvailabilityZoneSet>
+                    <item>
+                        <availabilityZone>
+                            __AvailabilityZone__
+                        </availabilityZone>
+                        <availabilityZoneId>
+                            __AvailabilityZoneId__
+                        </availabilityZoneId>
+                    </item>
+                    <item>
+                        <availabilityZone>
+                            __AvailabilityZone__
+                        </availabilityZone>
+                        <availabilityZoneId>
+                            __AvailabilityZoneId__
+                        </availabilityZoneId>
+                    </item>
+                    <item>
+                        <availabilityZone>
+                            __AvailabilityZone__
+                        </availabilityZone>
+                        <availabilityZoneId>
+                            __AvailabilityZoneId__
+                        </availabilityZoneId>
+                    </item>
+                </standbyAvailabilityZoneSet>
+            </targetMultiAvailabilityZoneConfiguration>
+            <targetTrimOnAttach>
+                __TargetTrimOnAttach__
+            </targetTrimOnAttach>
+            <originalTrimOnAttach>
+                __OriginalTrimOnAttach__
+            </originalTrimOnAttach>
         </item>
     </volumeModificationSet>
 </DescribeVolumesModificationsResult>
@@ -244,7 +448,43 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
         Managed: (boolean) false,
         Principal: "__Principal__",
         HiddenByDefault: (boolean) false
-      }
+      },
+      OriginalMultiAvailabilityZoneConfiguration: {
+        ConfigurationType: "__ConfigurationType__",
+        StandbyAvailabilityZones: [
+          {
+            AvailabilityZone: "__AvailabilityZone__",
+            AvailabilityZoneId: "__AvailabilityZoneId__"
+          },
+          {
+            AvailabilityZone: "__AvailabilityZone__",
+            AvailabilityZoneId: "__AvailabilityZoneId__"
+          },
+          {
+            AvailabilityZone: "__AvailabilityZone__",
+            AvailabilityZoneId: "__AvailabilityZoneId__"
+          }
+        ]
+      },
+      TargetMultiAvailabilityZoneConfiguration: {
+        ConfigurationType: "__ConfigurationType__",
+        StandbyAvailabilityZones: [
+          {
+            AvailabilityZone: "__AvailabilityZone__",
+            AvailabilityZoneId: "__AvailabilityZoneId__"
+          },
+          {
+            AvailabilityZone: "__AvailabilityZone__",
+            AvailabilityZoneId: "__AvailabilityZoneId__"
+          },
+          {
+            AvailabilityZone: "__AvailabilityZone__",
+            AvailabilityZoneId: "__AvailabilityZoneId__"
+          }
+        ]
+      },
+      TargetTrimOnAttach: "__TargetTrimOnAttach__",
+      OriginalTrimOnAttach: "__OriginalTrimOnAttach__"
     },
     {
       VolumeId: "__VolumeId__",
@@ -267,7 +507,43 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
         Managed: (boolean) false,
         Principal: "__Principal__",
         HiddenByDefault: (boolean) false
-      }
+      },
+      OriginalMultiAvailabilityZoneConfiguration: {
+        ConfigurationType: "__ConfigurationType__",
+        StandbyAvailabilityZones: [
+          {
+            AvailabilityZone: "__AvailabilityZone__",
+            AvailabilityZoneId: "__AvailabilityZoneId__"
+          },
+          {
+            AvailabilityZone: "__AvailabilityZone__",
+            AvailabilityZoneId: "__AvailabilityZoneId__"
+          },
+          {
+            AvailabilityZone: "__AvailabilityZone__",
+            AvailabilityZoneId: "__AvailabilityZoneId__"
+          }
+        ]
+      },
+      TargetMultiAvailabilityZoneConfiguration: {
+        ConfigurationType: "__ConfigurationType__",
+        StandbyAvailabilityZones: [
+          {
+            AvailabilityZone: "__AvailabilityZone__",
+            AvailabilityZoneId: "__AvailabilityZoneId__"
+          },
+          {
+            AvailabilityZone: "__AvailabilityZone__",
+            AvailabilityZoneId: "__AvailabilityZoneId__"
+          },
+          {
+            AvailabilityZone: "__AvailabilityZone__",
+            AvailabilityZoneId: "__AvailabilityZoneId__"
+          }
+        ]
+      },
+      TargetTrimOnAttach: "__TargetTrimOnAttach__",
+      OriginalTrimOnAttach: "__OriginalTrimOnAttach__"
     },
     {
       VolumeId: "__VolumeId__",
@@ -290,7 +566,43 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
         Managed: (boolean) false,
         Principal: "__Principal__",
         HiddenByDefault: (boolean) false
-      }
+      },
+      OriginalMultiAvailabilityZoneConfiguration: {
+        ConfigurationType: "__ConfigurationType__",
+        StandbyAvailabilityZones: [
+          {
+            AvailabilityZone: "__AvailabilityZone__",
+            AvailabilityZoneId: "__AvailabilityZoneId__"
+          },
+          {
+            AvailabilityZone: "__AvailabilityZone__",
+            AvailabilityZoneId: "__AvailabilityZoneId__"
+          },
+          {
+            AvailabilityZone: "__AvailabilityZone__",
+            AvailabilityZoneId: "__AvailabilityZoneId__"
+          }
+        ]
+      },
+      TargetMultiAvailabilityZoneConfiguration: {
+        ConfigurationType: "__ConfigurationType__",
+        StandbyAvailabilityZones: [
+          {
+            AvailabilityZone: "__AvailabilityZone__",
+            AvailabilityZoneId: "__AvailabilityZoneId__"
+          },
+          {
+            AvailabilityZone: "__AvailabilityZone__",
+            AvailabilityZoneId: "__AvailabilityZoneId__"
+          },
+          {
+            AvailabilityZone: "__AvailabilityZone__",
+            AvailabilityZoneId: "__AvailabilityZoneId__"
+          }
+        ]
+      },
+      TargetTrimOnAttach: "__TargetTrimOnAttach__",
+      OriginalTrimOnAttach: "__OriginalTrimOnAttach__"
     }
   ],
   $metadata: {

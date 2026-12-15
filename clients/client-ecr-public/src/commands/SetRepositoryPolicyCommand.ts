@@ -24,8 +24,8 @@ export interface SetRepositoryPolicyCommandOutput extends SetRepositoryPolicyRes
 
 /**
  * <p>Applies a repository policy to the specified public repository to control access
- *          permissions. For more information, see <a href="https://docs.aws.amazon.com/AmazonECR/latest/userguide/repository-policies.html">Amazon ECR Repository
- *             Policies</a> in the <i>Amazon Elastic Container Registry User Guide</i>.</p>
+ *          permissions. For more information, see <a href="https://docs.aws.amazon.com/AmazonECR/latest/public/public-repository-policies.html">Amazon ECR repository
+ *             policies</a> in the <i>Amazon Elastic Container Registry Public User Guide</i>.</p>
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -65,10 +65,12 @@ export interface SetRepositoryPolicyCommandOutput extends SetRepositoryPolicyRes
  *          and ensure that you're performing operations on the correct registry.</p>
  *
  * @throws {@link ServerException} (server fault)
- *  <p>These errors are usually caused by a server-side issue.</p>
+ *  <p>These errors are usually caused by a server-side issue. Retry the request. If it
+ *          continues to fail, contact Amazon Web Services Support.</p>
  *
  * @throws {@link UnsupportedCommandException} (client fault)
- *  <p>The action isn't supported in this Region.</p>
+ *  <p>The action isn't supported in this Region. Check that the action is available in the
+ *          Amazon Web Services Region that you're using, and try again in a supported Region.</p>
  *
  * @throws {@link ECRPUBLICServiceException}
  * <p>Base exception class for all service exceptions from ECRPUBLIC service.</p>

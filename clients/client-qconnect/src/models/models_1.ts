@@ -26,24 +26,24 @@ import type {
   ReturnReason,
   SpanStatus,
   SpanType,
+  WhatsAppSourceConfigurationStatus,
 } from "./enums";
 import type {
+  AgentAttributes,
   CaseSummarizationChunkDataDetails,
   Configuration,
   ContentDataDetails,
   ContentSummary,
+  CustomerProfileAttributes,
   DataReference,
   Document,
   EmailOverviewChunkDataDetails,
   EmailResponseChunkDataDetails,
   FilterAttribute,
-  GroupingConfiguration,
   IntentDetectedDataDetails,
   KnowledgeBaseData,
   KnowledgeSource,
-  MessageTemplateAttributes,
   MessageTemplateContentProvider,
-  MessageTemplateSourceConfiguration,
   NotesChunkDataDetails,
   NotesDataDetails,
   ProactiveRecommendationDataDetails,
@@ -61,8 +61,279 @@ import type {
   SpanToolUseValue,
   SuggestedMessageDataDetails,
   VectorIngestionConfiguration,
-  WhatsAppMessageTemplateSourceConfigurationSummary,
 } from "./models_0";
+
+/**
+ * <p>The system endpoint attributes that are used with the message template.</p>
+ * @public
+ */
+export interface SystemEndpointAttributes {
+  /**
+   * <p>The customer's phone number if used with <code>customerEndpoint</code>, or the number the customer dialed to call your contact center if used with <code>systemEndpoint</code>.</p>
+   * @public
+   */
+  address?: string | undefined;
+}
+
+/**
+ * <p>The system attributes that are used with the message template.</p>
+ * @public
+ */
+export interface SystemAttributes {
+  /**
+   * <p>The name of the task.</p>
+   * @public
+   */
+  name?: string | undefined;
+
+  /**
+   * <p>The CustomerEndpoint attribute.</p>
+   * @public
+   */
+  customerEndpoint?: SystemEndpointAttributes | undefined;
+
+  /**
+   * <p>The SystemEndpoint attribute.</p>
+   * @public
+   */
+  systemEndpoint?: SystemEndpointAttributes | undefined;
+}
+
+/**
+ * <p>The attributes that are used with the message template.</p>
+ * @public
+ */
+export interface MessageTemplateAttributes {
+  /**
+   * <p>The system attributes that are used with the message template.</p>
+   * @public
+   */
+  systemAttributes?: SystemAttributes | undefined;
+
+  /**
+   * <p>The agent attributes that are used with the message template.</p>
+   * @public
+   */
+  agentAttributes?: AgentAttributes | undefined;
+
+  /**
+   * <p>The customer profile attributes that are used with the message template.</p>
+   * @public
+   */
+  customerProfileAttributes?: CustomerProfileAttributes | undefined;
+
+  /**
+   * <p>The custom attributes that are used with the message template.</p>
+   * @public
+   */
+  customAttributes?: Record<string, string> | undefined;
+
+  /**
+   * <p>The case attributes that are used with the message template.</p>
+   * @public
+   */
+  caseAttributes?: Record<string, string> | undefined;
+}
+
+/**
+ * <p>The configuration information of the grouping of Amazon Q in Connect users.</p>
+ * @public
+ */
+export interface GroupingConfiguration {
+  /**
+   * <p>The criteria used for grouping Amazon Q in Connect users.</p> <p>The following is the list of supported criteria values.</p> <ul> <li> <p> <code>RoutingProfileArn</code>: Grouping the users by their <a href="https://docs.aws.amazon.com/connect/latest/APIReference/API_RoutingProfile.html">Amazon Connect routing profile ARN</a>. User should have <a href="https://docs.aws.amazon.com/connect/latest/APIReference/API_SearchRoutingProfiles.html">SearchRoutingProfile</a> and <a href="https://docs.aws.amazon.com/connect/latest/APIReference/API_DescribeRoutingProfile.html">DescribeRoutingProfile</a> permissions when setting criteria to this value.</p> </li> </ul>
+   * @public
+   */
+  criteria?: string | undefined;
+
+  /**
+   * <p>The list of values that define different groups of Amazon Q in Connect users.</p> <ul> <li> <p>When setting <code>criteria</code> to <code>RoutingProfileArn</code>, you need to provide a list of ARNs of <a href="https://docs.aws.amazon.com/connect/latest/APIReference/API_RoutingProfile.html">Connect Customer routing profiles</a> as values of this parameter.</p> </li> </ul>
+   * @public
+   */
+  values?: string[] | undefined;
+}
+
+/**
+ * <p>Configuration information about the external data source.</p>
+ * @public
+ */
+export interface WhatsAppMessageTemplateSourceConfiguration {
+  /**
+   * <p>The ID of the End User Messaging WhatsApp Business Account to associate with this template.</p>
+   * @public
+   */
+  businessAccountId: string | undefined;
+
+  /**
+   * <p>The WhatsApp template ID.</p>
+   * @public
+   */
+  templateId: string | undefined;
+
+  /**
+   * <p>The list of component mapping from WhatsApp template parameters to Message Template attributes.</p>
+   * @public
+   */
+  components?: string[] | undefined;
+}
+
+/**
+ * <p>The container of message template source configuration.</p>
+ * @public
+ */
+export type MessageTemplateSourceConfiguration =
+  | MessageTemplateSourceConfiguration.WhatsAppMember
+  | MessageTemplateSourceConfiguration.$UnknownMember;
+
+/**
+ * @public
+ */
+export namespace MessageTemplateSourceConfiguration {
+  /**
+   * <p>The sourceConfiguration of the message template that applies to the WHATSAPP channel subtype.</p>
+   * @public
+   */
+  export interface WhatsAppMember {
+    whatsApp: WhatsAppMessageTemplateSourceConfiguration;
+    $unknown?: never;
+  }
+
+  /**
+   * @public
+   */
+  export interface $UnknownMember {
+    whatsApp?: never;
+    $unknown: [string, any];
+  }
+
+  /**
+   * @deprecated unused in schema-serde mode.
+   *
+   */
+  export interface Visitor<T> {
+    whatsApp: (value: WhatsAppMessageTemplateSourceConfiguration) => T;
+    _: (name: string, value: any) => T;
+  }
+}
+
+/**
+ * @public
+ */
+export interface CreateMessageTemplateRequest {
+  /**
+   * <p>The identifier of the knowledge base. Can be either the ID or the ARN. URLs cannot contain the ARN.</p>
+   * @public
+   */
+  knowledgeBaseId: string | undefined;
+
+  /**
+   * <p>The name of the message template.</p>
+   * @public
+   */
+  name?: string | undefined;
+
+  /**
+   * <p>The content of the message template.</p>
+   * @public
+   */
+  content?: MessageTemplateContentProvider | undefined;
+
+  /**
+   * <p>The description of the message template.</p>
+   * @public
+   */
+  description?: string | undefined;
+
+  /**
+   * <p>The channel subtype this message template applies to.</p>
+   * @public
+   */
+  channelSubtype: ChannelSubtype | undefined;
+
+  /**
+   * <p>The language code value for the language in which the quick response is written. The supported language codes include <code>de_DE</code>, <code>en_US</code>, <code>es_ES</code>, <code>fr_FR</code>, <code>id_ID</code>, <code>it_IT</code>, <code>ja_JP</code>, <code>ko_KR</code>, <code>pt_BR</code>, <code>zh_CN</code>, <code>zh_TW</code> </p>
+   * @public
+   */
+  language?: string | undefined;
+
+  /**
+   * <p>The source configuration of the message template. Only set this argument for WHATSAPP channel subtype.</p>
+   * @public
+   */
+  sourceConfiguration?: MessageTemplateSourceConfiguration | undefined;
+
+  /**
+   * <p>An object that specifies the default values to use for variables in the message template. This object contains different categories of key-value pairs. Each key defines a variable or placeholder in the message template. The corresponding value defines the default value for that variable.</p>
+   * @public
+   */
+  defaultAttributes?: MessageTemplateAttributes | undefined;
+
+  /**
+   * <p>The configuration information of the grouping of Amazon Q in Connect users.</p>
+   * @public
+   */
+  groupingConfiguration?: GroupingConfiguration | undefined;
+
+  /**
+   * <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If not provided, the Amazon Web Services SDK populates this field. For more information about idempotency, see <a href="http://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/">Making retries safe with idempotent APIs</a>.</p>
+   * @public
+   */
+  clientToken?: string | undefined;
+
+  /**
+   * <p>The tags used to organize, track, or control access for this resource.</p>
+   * @public
+   */
+  tags?: Record<string, string> | undefined;
+}
+
+/**
+ * <p>Configuration information about the external data source.</p>
+ * @public
+ */
+export interface WhatsAppMessageTemplateSourceConfigurationSummary {
+  /**
+   * <p>The ID of the End User Messaging WhatsApp Business Account to associate with this template.</p>
+   * @public
+   */
+  businessAccountId: string | undefined;
+
+  /**
+   * <p>The ID of WhatsApp template.</p>
+   * @public
+   */
+  templateId: string | undefined;
+
+  /**
+   * <p>The name of the WhatsApp template.</p>
+   * @public
+   */
+  name?: string | undefined;
+
+  /**
+   * <p>The language of the WhatsApp template.</p>
+   * @public
+   */
+  language?: string | undefined;
+
+  /**
+   * <p>The list of component mapping from WhatsApp template parameters to Message Template attributes.</p>
+   * @public
+   */
+  components?: string[] | undefined;
+
+  /**
+   * <p>The status of the message template.</p>
+   * @public
+   */
+  status?: WhatsAppSourceConfigurationStatus | undefined;
+
+  /**
+   * <p>The status reason of the message template.</p>
+   * @public
+   */
+  statusReason?: string | undefined;
+}
 
 /**
  * <p>The container of message template source configuration summary.</p>

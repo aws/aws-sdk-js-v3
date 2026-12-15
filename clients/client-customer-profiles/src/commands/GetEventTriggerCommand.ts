@@ -62,6 +62,26 @@ export interface GetEventTriggerCommandOutput extends GetEventTriggerResponse, _
  * //     },
  * //   ],
  * //   SegmentFilter: "STRING_VALUE",
+ * //   IntentFilterDefinition: { // IntentFilterDefinition
+ * //     Groups: [ // IntentFilterGroups // required
+ * //       { // IntentFilterGroup
+ * //         Conditions: [ // IntentFilterConditions // required
+ * //           { // IntentFilterCondition
+ * //             Intent: { // Intent
+ * //               IntentDomain: "DEFAULT", // required
+ * //               Type: "PRICE_SENSITIVITY" || "WEB_SESSION_SUMMARY" || "UPGRADE_UPSELL_PROPENSITY" || "LAST_SEARCH_INTENT", // required
+ * //             },
+ * //             ComparisonOperator: "INCLUSIVE" || "EXCLUSIVE" || "CONTAINS" || "GREATER_THAN" || "LESS_THAN" || "GREATER_THAN_OR_EQUAL" || "LESS_THAN_OR_EQUAL" || "EQUAL", // required
+ * //             Values: [ // IntentFilterValues // required
+ * //               "STRING_VALUE",
+ * //             ],
+ * //           },
+ * //         ],
+ * //         LogicalOperator: "ANY" || "ALL" || "NONE", // required
+ * //       },
+ * //     ],
+ * //     LogicalOperator: "ANY" || "ALL" || "NONE", // required
+ * //   },
  * //   EventTriggerLimits: { // EventTriggerLimits
  * //     EventExpiration: Number("long"),
  * //     Periods: [ // Periods

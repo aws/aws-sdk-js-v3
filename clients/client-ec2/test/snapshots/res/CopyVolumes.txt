@@ -97,12 +97,54 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
             <volumeInitializationRate>
                 0
             </volumeInitializationRate>
+            <volumePlacement>
+                <groupId>
+                    __GroupId__
+                </groupId>
+                <partitionNumber>
+                    0
+                </partitionNumber>
+            </volumePlacement>
             <volumeArn>
                 __VolumeArn__
             </volumeArn>
             <ownerId>
                 __OwnerId__
             </ownerId>
+            <multiAvailabilityZoneConfiguration>
+                <configurationType>
+                    __ConfigurationType__
+                </configurationType>
+                <standbyAvailabilityZoneSet>
+                    <item>
+                        <availabilityZone>
+                            __AvailabilityZone__
+                        </availabilityZone>
+                        <availabilityZoneId>
+                            __AvailabilityZoneId__
+                        </availabilityZoneId>
+                    </item>
+                    <item>
+                        <availabilityZone>
+                            __AvailabilityZone__
+                        </availabilityZone>
+                        <availabilityZoneId>
+                            __AvailabilityZoneId__
+                        </availabilityZoneId>
+                    </item>
+                    <item>
+                        <availabilityZone>
+                            __AvailabilityZone__
+                        </availabilityZone>
+                        <availabilityZoneId>
+                            __AvailabilityZoneId__
+                        </availabilityZoneId>
+                    </item>
+                </standbyAvailabilityZoneSet>
+            </multiAvailabilityZoneConfiguration>
+            <trimOnAttach>
+                __TrimOnAttach__
+            </trimOnAttach>
             <volumeId>
                 __VolumeId__
             </volumeId>
@@ -135,6 +177,15 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
                     <ebsCardIndex>
                         0
                     </ebsCardIndex>
+                    <availabilityZone>
+                        __AvailabilityZone__
+                    </availabilityZone>
+                    <availabilityZoneId>
+                        __AvailabilityZoneId__
+                    </availabilityZoneId>
+                    <trimState>
+                        __TrimState__
+                    </trimState>
                     <volumeId>
                         __VolumeId__
                     </volumeId>
@@ -164,6 +215,15 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
                     <ebsCardIndex>
                         0
                     </ebsCardIndex>
+                    <availabilityZone>
+                        __AvailabilityZone__
+                    </availabilityZone>
+                    <availabilityZoneId>
+                        __AvailabilityZoneId__
+                    </availabilityZoneId>
+                    <trimState>
+                        __TrimState__
+                    </trimState>
                     <volumeId>
                         __VolumeId__
                     </volumeId>
@@ -193,6 +253,15 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
                     <ebsCardIndex>
                         0
                     </ebsCardIndex>
+                    <availabilityZone>
+                        __AvailabilityZone__
+                    </availabilityZone>
+                    <availabilityZoneId>
+                        __AvailabilityZoneId__
+                    </availabilityZoneId>
+                    <trimState>
+                        __TrimState__
+                    </trimState>
                     <volumeId>
                         __VolumeId__
                     </volumeId>
@@ -285,12 +354,54 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
             <volumeInitializationRate>
                 0
             </volumeInitializationRate>
+            <volumePlacement>
+                <groupId>
+                    __GroupId__
+                </groupId>
+                <partitionNumber>
+                    0
+                </partitionNumber>
+            </volumePlacement>
             <volumeArn>
                 __VolumeArn__
             </volumeArn>
             <ownerId>
                 __OwnerId__
             </ownerId>
+            <multiAvailabilityZoneConfiguration>
+                <configurationType>
+                    __ConfigurationType__
+                </configurationType>
+                <standbyAvailabilityZoneSet>
+                    <item>
+                        <availabilityZone>
+                            __AvailabilityZone__
+                        </availabilityZone>
+                        <availabilityZoneId>
+                            __AvailabilityZoneId__
+                        </availabilityZoneId>
+                    </item>
+                    <item>
+                        <availabilityZone>
+                            __AvailabilityZone__
+                        </availabilityZone>
+                        <availabilityZoneId>
+                            __AvailabilityZoneId__
+                        </availabilityZoneId>
+                    </item>
+                    <item>
+                        <availabilityZone>
+                            __AvailabilityZone__
+                        </availabilityZone>
+                        <availabilityZoneId>
+                            __AvailabilityZoneId__
+                        </availabilityZoneId>
+                    </item>
+                </standbyAvailabilityZoneSet>
+            </multiAvailabilityZoneConfiguration>
+            <trimOnAttach>
+                __TrimOnAttach__
+            </trimOnAttach>
             <volumeId>
                 __VolumeId__
             </volumeId>
@@ -323,6 +434,15 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
                     <ebsCardIndex>
                         0
                     </ebsCardIndex>
+                    <availabilityZone>
+                        __AvailabilityZone__
+                    </availabilityZone>
+                    <availabilityZoneId>
+                        __AvailabilityZoneId__
+                    </availabilityZoneId>
+                    <trimState>
+                        __TrimState__
+                    </trimState>
                     <volumeId>
                         __VolumeId__
                     </volumeId>
@@ -352,6 +472,15 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
                     <ebsCardIndex>
                         0
                     </ebsCardIndex>
+                    <availabilityZone>
+                        __AvailabilityZone__
+                    </availabilityZone>
+                    <availabilityZoneId>
+                        __AvailabilityZoneId__
+                    </availabilityZoneId>
+                    <trimState>
+                        __TrimState__
+                    </trimState>
                     <volumeId>
                         __VolumeId__
                     </volumeId>
@@ -381,6 +510,15 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
                     <ebsCardIndex>
                         0
                     </ebsCardIndex>
+                    <availabilityZone>
+                        __AvailabilityZone__
+                    </availabilityZone>
+                    <availabilityZoneId>
+                        __AvailabilityZoneId__
+                    </availabilityZoneId>
+                    <trimState>
+                        __TrimState__
+                    </trimState>
                     <volumeId>
                         __VolumeId__
                     </volumeId>
@@ -473,12 +611,54 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
             <volumeInitializationRate>
                 0
             </volumeInitializationRate>
+            <volumePlacement>
+                <groupId>
+                    __GroupId__
+                </groupId>
+                <partitionNumber>
+                    0
+                </partitionNumber>
+            </volumePlacement>
             <volumeArn>
                 __VolumeArn__
             </volumeArn>
             <ownerId>
                 __OwnerId__
             </ownerId>
+            <multiAvailabilityZoneConfiguration>
+                <configurationType>
+                    __ConfigurationType__
+                </configurationType>
+                <standbyAvailabilityZoneSet>
+                    <item>
+                        <availabilityZone>
+                            __AvailabilityZone__
+                        </availabilityZone>
+                        <availabilityZoneId>
+                            __AvailabilityZoneId__
+                        </availabilityZoneId>
+                    </item>
+                    <item>
+                        <availabilityZone>
+                            __AvailabilityZone__
+                        </availabilityZone>
+                        <availabilityZoneId>
+                            __AvailabilityZoneId__
+                        </availabilityZoneId>
+                    </item>
+                    <item>
+                        <availabilityZone>
+                            __AvailabilityZone__
+                        </availabilityZone>
+                        <availabilityZoneId>
+                            __AvailabilityZoneId__
+                        </availabilityZoneId>
+                    </item>
+                </standbyAvailabilityZoneSet>
+            </multiAvailabilityZoneConfiguration>
+            <trimOnAttach>
+                __TrimOnAttach__
+            </trimOnAttach>
             <volumeId>
                 __VolumeId__
             </volumeId>
@@ -511,6 +691,15 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
                     <ebsCardIndex>
                         0
                     </ebsCardIndex>
+                    <availabilityZone>
+                        __AvailabilityZone__
+                    </availabilityZone>
+                    <availabilityZoneId>
+                        __AvailabilityZoneId__
+                    </availabilityZoneId>
+                    <trimState>
+                        __TrimState__
+                    </trimState>
                     <volumeId>
                         __VolumeId__
                     </volumeId>
@@ -540,6 +729,15 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
                     <ebsCardIndex>
                         0
                     </ebsCardIndex>
+                    <availabilityZone>
+                        __AvailabilityZone__
+                    </availabilityZone>
+                    <availabilityZoneId>
+                        __AvailabilityZoneId__
+                    </availabilityZoneId>
+                    <trimState>
+                        __TrimState__
+                    </trimState>
                     <volumeId>
                         __VolumeId__
                     </volumeId>
@@ -569,6 +767,15 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
                     <ebsCardIndex>
                         0
                     </ebsCardIndex>
+                    <availabilityZone>
+                        __AvailabilityZone__
+                    </availabilityZone>
+                    <availabilityZoneId>
+                        __AvailabilityZoneId__
+                    </availabilityZoneId>
+                    <trimState>
+                        __TrimState__
+                    </trimState>
                     <volumeId>
                         __VolumeId__
                     </volumeId>
@@ -630,8 +837,30 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
         HiddenByDefault: (boolean) false
       },
       VolumeInitializationRate: (number) 0,
+      VolumePlacement: {
+        GroupId: "__GroupId__",
+        PartitionNumber: (number) 0
+      },
       VolumeArn: "__VolumeArn__",
       OwnerId: "__OwnerId__",
+      MultiAvailabilityZoneConfiguration: {
+        ConfigurationType: "__ConfigurationType__",
+        StandbyAvailabilityZones: [
+          {
+            AvailabilityZone: "__AvailabilityZone__",
+            AvailabilityZoneId: "__AvailabilityZoneId__"
+          },
+          {
+            AvailabilityZone: "__AvailabilityZone__",
+            AvailabilityZoneId: "__AvailabilityZoneId__"
+          },
+          {
+            AvailabilityZone: "__AvailabilityZone__",
+            AvailabilityZoneId: "__AvailabilityZoneId__"
+          }
+        ]
+      },
+      TrimOnAttach: "__TrimOnAttach__",
       VolumeId: "__VolumeId__",
       Size: (number) 0,
       SnapshotId: "__SnapshotId__",
@@ -644,6 +873,9 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
           AssociatedResource: "__AssociatedResource__",
           InstanceOwningService: "__InstanceOwningService__",
           EbsCardIndex: (number) 0,
+          AvailabilityZone: "__AvailabilityZone__",
+          AvailabilityZoneId: "__AvailabilityZoneId__",
+          TrimState: "__TrimState__",
           VolumeId: "__VolumeId__",
           InstanceId: "__InstanceId__",
           Device: "__Device__",
@@ -655,6 +887,9 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
           AssociatedResource: "__AssociatedResource__",
           InstanceOwningService: "__InstanceOwningService__",
           EbsCardIndex: (number) 0,
+          AvailabilityZone: "__AvailabilityZone__",
+          AvailabilityZoneId: "__AvailabilityZoneId__",
+          TrimState: "__TrimState__",
           VolumeId: "__VolumeId__",
           InstanceId: "__InstanceId__",
           Device: "__Device__",
@@ -666,6 +901,9 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
           AssociatedResource: "__AssociatedResource__",
           InstanceOwningService: "__InstanceOwningService__",
           EbsCardIndex: (number) 0,
+          AvailabilityZone: "__AvailabilityZone__",
+          AvailabilityZoneId: "__AvailabilityZoneId__",
+          TrimState: "__TrimState__",
           VolumeId: "__VolumeId__",
           InstanceId: "__InstanceId__",
           Device: "__Device__",
@@ -706,8 +944,30 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
         HiddenByDefault: (boolean) false
       },
       VolumeInitializationRate: (number) 0,
+      VolumePlacement: {
+        GroupId: "__GroupId__",
+        PartitionNumber: (number) 0
+      },
       VolumeArn: "__VolumeArn__",
       OwnerId: "__OwnerId__",
+      MultiAvailabilityZoneConfiguration: {
+        ConfigurationType: "__ConfigurationType__",
+        StandbyAvailabilityZones: [
+          {
+            AvailabilityZone: "__AvailabilityZone__",
+            AvailabilityZoneId: "__AvailabilityZoneId__"
+          },
+          {
+            AvailabilityZone: "__AvailabilityZone__",
+            AvailabilityZoneId: "__AvailabilityZoneId__"
+          },
+          {
+            AvailabilityZone: "__AvailabilityZone__",
+            AvailabilityZoneId: "__AvailabilityZoneId__"
+          }
+        ]
+      },
+      TrimOnAttach: "__TrimOnAttach__",
       VolumeId: "__VolumeId__",
       Size: (number) 0,
       SnapshotId: "__SnapshotId__",
@@ -720,6 +980,9 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
           AssociatedResource: "__AssociatedResource__",
           InstanceOwningService: "__InstanceOwningService__",
           EbsCardIndex: (number) 0,
+          AvailabilityZone: "__AvailabilityZone__",
+          AvailabilityZoneId: "__AvailabilityZoneId__",
+          TrimState: "__TrimState__",
           VolumeId: "__VolumeId__",
           InstanceId: "__InstanceId__",
           Device: "__Device__",
@@ -731,6 +994,9 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
           AssociatedResource: "__AssociatedResource__",
           InstanceOwningService: "__InstanceOwningService__",
           EbsCardIndex: (number) 0,
+          AvailabilityZone: "__AvailabilityZone__",
+          AvailabilityZoneId: "__AvailabilityZoneId__",
+          TrimState: "__TrimState__",
           VolumeId: "__VolumeId__",
           InstanceId: "__InstanceId__",
           Device: "__Device__",
@@ -742,6 +1008,9 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
           AssociatedResource: "__AssociatedResource__",
           InstanceOwningService: "__InstanceOwningService__",
           EbsCardIndex: (number) 0,
+          AvailabilityZone: "__AvailabilityZone__",
+          AvailabilityZoneId: "__AvailabilityZoneId__",
+          TrimState: "__TrimState__",
           VolumeId: "__VolumeId__",
           InstanceId: "__InstanceId__",
           Device: "__Device__",
@@ -782,8 +1051,30 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
         HiddenByDefault: (boolean) false
       },
       VolumeInitializationRate: (number) 0,
+      VolumePlacement: {
+        GroupId: "__GroupId__",
+        PartitionNumber: (number) 0
+      },
       VolumeArn: "__VolumeArn__",
       OwnerId: "__OwnerId__",
+      MultiAvailabilityZoneConfiguration: {
+        ConfigurationType: "__ConfigurationType__",
+        StandbyAvailabilityZones: [
+          {
+            AvailabilityZone: "__AvailabilityZone__",
+            AvailabilityZoneId: "__AvailabilityZoneId__"
+          },
+          {
+            AvailabilityZone: "__AvailabilityZone__",
+            AvailabilityZoneId: "__AvailabilityZoneId__"
+          },
+          {
+            AvailabilityZone: "__AvailabilityZone__",
+            AvailabilityZoneId: "__AvailabilityZoneId__"
+          }
+        ]
+      },
+      TrimOnAttach: "__TrimOnAttach__",
       VolumeId: "__VolumeId__",
       Size: (number) 0,
       SnapshotId: "__SnapshotId__",
@@ -796,6 +1087,9 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
           AssociatedResource: "__AssociatedResource__",
           InstanceOwningService: "__InstanceOwningService__",
           EbsCardIndex: (number) 0,
+          AvailabilityZone: "__AvailabilityZone__",
+          AvailabilityZoneId: "__AvailabilityZoneId__",
+          TrimState: "__TrimState__",
           VolumeId: "__VolumeId__",
           InstanceId: "__InstanceId__",
           Device: "__Device__",
@@ -807,6 +1101,9 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
           AssociatedResource: "__AssociatedResource__",
           InstanceOwningService: "__InstanceOwningService__",
           EbsCardIndex: (number) 0,
+          AvailabilityZone: "__AvailabilityZone__",
+          AvailabilityZoneId: "__AvailabilityZoneId__",
+          TrimState: "__TrimState__",
           VolumeId: "__VolumeId__",
           InstanceId: "__InstanceId__",
           Device: "__Device__",
@@ -818,6 +1115,9 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
           AssociatedResource: "__AssociatedResource__",
           InstanceOwningService: "__InstanceOwningService__",
           EbsCardIndex: (number) 0,
+          AvailabilityZone: "__AvailabilityZone__",
+          AvailabilityZoneId: "__AvailabilityZoneId__",
+          TrimState: "__TrimState__",
           VolumeId: "__VolumeId__",
           InstanceId: "__InstanceId__",
           Device: "__Device__",

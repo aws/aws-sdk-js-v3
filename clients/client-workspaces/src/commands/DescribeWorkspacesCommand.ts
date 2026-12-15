@@ -106,6 +106,7 @@ export interface DescribeWorkspacesCommandOutput extends DescribeWorkspacesResul
  * //           RecoverySnapshotTime: new Date("TIMESTAMP"),
  * //         },
  * //       ],
+ * //       WorkspaceCategory: "PERSONAL" || "AGENTIC",
  * //     },
  * //   ],
  * //   NextToken: "STRING_VALUE",

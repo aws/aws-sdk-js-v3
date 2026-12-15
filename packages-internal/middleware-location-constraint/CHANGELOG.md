@@ -58,6 +58,55 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 
 
 
+
+
+
+
+
+
+
+# 3.972.62 (2026-12-14)
+### Chores
+* **middleware-location-constraint:** update dependencies.
+
+
+
+# 3.972.61 (2026-12-10)
+### Chores
+* **middleware-location-constraint:** update dependencies.
+
+
+
+# 3.972.60 (2026-12-09)
+### Chores
+* **middleware-location-constraint:** update dependencies.
+
+
+
+# 3.972.59 (2026-12-04)
+### Chores
+* **middleware-location-constraint:** update dependencies.
+
+
+
+# 3.972.58 (2026-11-24)
+### Chores
+* **middleware-location-constraint:** update dependencies.
+
+
+
+# 3.972.57 (2026-11-21)
+### Chores
+* **middleware-location-constraint:** update dependencies.
+
+
+
+# 3.972.56 (2026-11-18)
+### Chores
+* **middleware-location-constraint:** update dependencies.
+
+
+
 # 3.972.55 (2026-11-10)
 ### Chores
 * **middleware-location-constraint:** update dependencies.

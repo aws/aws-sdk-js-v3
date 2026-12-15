@@ -24,7 +24,9 @@ export interface CreateGrantVersionCommandOutput extends CreateGrantVersionRespo
 
 /**
  * <p>Creates a new version of the specified grant. For more information, see
- *          <a href="https://docs.aws.amazon.com/license-manager/latest/userguide/granted-licenses.html">Granted licenses in License Manager</a> in the <i>License Manager User Guide</i>.</p>
+ *          <a href="https://docs.aws.amazon.com/license-manager/latest/userguide/granted-licenses.html">Granted licenses in License Manager
+ *             </a> in the <i>
+ *                License Manager User Guide</i>.</p>
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript

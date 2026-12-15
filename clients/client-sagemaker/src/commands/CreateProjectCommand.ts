@@ -23,7 +23,7 @@ export interface CreateProjectCommandInput extends CreateProjectInput {}
 export interface CreateProjectCommandOutput extends CreateProjectOutput, __MetadataBearer {}
 
 /**
- * <p>Creates a machine learning (ML) project that can contain one or more templates that set up an ML pipeline from training to deploying an approved model.</p>
+ * <p>Creates a machine learning (ML) project. You can create the following types of projects:</p> <ul> <li> <p> <code>CLASSIC</code> - A project that contains one or more templates that set up an ML pipeline from training to deploying an approved model. To create a <code>CLASSIC</code> project, specify <code>ServiceCatalogProvisioningDetails</code> or <code>TemplateProviders</code>.</p> </li> <li> <p> <code>STANDARD</code> - A project that SageMaker sets up with an Amazon Web Services CodeCommit repository and a leaderboard. To create a <code>STANDARD</code> project, specify <code>ProjectConfig</code>.</p> </li> </ul> <p> <code>STANDARD</code> projects are available only in the US East (N. Virginia) and US West (Oregon) Regions.</p>
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -67,6 +67,14 @@ export interface CreateProjectCommandOutput extends CreateProjectOutput, __Metad
  *       },
  *     },
  *   ],
+ *   ProjectConfig: { // ProjectConfig
+ *     RepositoryConfig: { // RepositoryConfig
+ *       CodeCommitConfig: { // CodeCommitConfig
+ *         RepositoryName: "STRING_VALUE", // required
+ *       },
+ *     },
+ *     LeaderboardArn: "STRING_VALUE",
+ *   },
  * };
  * const command = new CreateProjectCommand(input);
  * const response = await client.send(command);

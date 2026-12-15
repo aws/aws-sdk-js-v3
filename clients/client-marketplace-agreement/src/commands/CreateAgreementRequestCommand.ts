@@ -52,7 +52,7 @@ export interface CreateAgreementRequestCommandOutput extends CreateAgreementRequ
  *           enableAutoRenew: true || false, // required
  *         },
  *         variablePaymentTermConfiguration: { // VariablePaymentTermConfiguration
- *           paymentRequestApprovalStrategy: "AUTO_APPROVE_ON_EXPIRATION" || "WAIT_FOR_APPROVAL", // required
+ *           paymentRequestApprovalStrategy: "AUTO_APPROVE_ON_EXPIRATION" || "WAIT_FOR_APPROVAL" || "AUTO_APPROVE_ON_CREATION", // required
  *           expirationDuration: "STRING_VALUE",
  *         },
  *       },

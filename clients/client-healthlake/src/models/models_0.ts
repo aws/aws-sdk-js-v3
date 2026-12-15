@@ -1042,7 +1042,7 @@ export interface AnalyticsConfiguration {
 }
 
 /**
- * The backup configuration for the data store.
+ * The backup configuration for the data store. Backup is in preview and is available only to allowlisted accounts.
  * @public
  */
 export interface BackupConfiguration {
@@ -1072,7 +1072,7 @@ export interface BackupConfiguration {
 }
 
 /**
- * Configuration for continuous backup (point-in-time) restore.
+ * Configuration for continuous backup (point-in-time) restore. Restore is in preview and is available only to allowlisted accounts.
  * @public
  */
 export interface ContinuousBackupRestoreConfiguration {
@@ -1262,7 +1262,7 @@ export interface CreateFHIRDatastoreRequest {
   ProfileConfiguration?: ProfileConfiguration | undefined;
 
   /**
-   * The backup configuration for the data store.
+   * The backup configuration for the data store. Backup is in preview and is available only to allowlisted accounts.
    * @public
    */
   BackupConfiguration?: BackupConfiguration | undefined;
@@ -1298,7 +1298,7 @@ export interface CreateFHIRDatastoreResponse {
 }
 
 /**
- * The backup status information for the data store.
+ * The backup status information for the data store. Backup is in preview and is available only to allowlisted accounts.
  * @public
  */
 export interface DatastoreBackupStatus {
@@ -1471,7 +1471,7 @@ export interface DatastoreProperties {
   ProfileConfiguration?: ProfileConfiguration | undefined;
 
   /**
-   * The backup status information for the data store.
+   * The backup status information for the data store. Backup is in preview and is available only to allowlisted accounts.
    * @public
    */
   BackupStatusInfo?: DatastoreBackupStatus | undefined;
@@ -2380,7 +2380,7 @@ export interface ListTagsForResourceResponse {
 }
 
 /**
- * Specifies the type and parameters for the restore operation.
+ * Specifies the type and parameters for the restore operation. Restore is in preview and is available only to allowlisted accounts.
  * @public
  */
 export type RestoreConfiguration =
@@ -2749,7 +2749,7 @@ export interface UpdateFHIRDatastoreRequest {
   IdentityProviderConfiguration?: IdentityProviderConfiguration | undefined;
 
   /**
-   * The backup configuration for the data store.
+   * The backup configuration for the data store. Backup is in preview and is available only to allowlisted accounts.
    * @public
    */
   BackupConfiguration?: BackupConfiguration | undefined;

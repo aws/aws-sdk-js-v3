@@ -286,6 +286,8 @@ import {
   MoveAccount$,
   MoveAccountCommand,
   MoveAccountRequest$,
+  OneTimePasscodeResendCooldownException,
+  OneTimePasscodeResendCooldownException$,
   Organization$,
   OrganizationalUnit$,
   OrganizationalUnitNotEmptyException,
@@ -350,6 +352,10 @@ import {
   RemoveAccountFromOrganization$,
   RemoveAccountFromOrganizationCommand,
   RemoveAccountFromOrganizationRequest$,
+  ResendOneTimePasscode$,
+  ResendOneTimePasscodeCommand,
+  ResendOneTimePasscodeRequest$,
+  ResendOneTimePasscodeResponse$,
   ResourcePolicy$,
   ResourcePolicyNotFoundException,
   ResourcePolicyNotFoundException$,
@@ -519,6 +525,8 @@ assert(typeof RegisterDelegatedAdministratorCommand === "function");
 assert(typeof RegisterDelegatedAdministrator$ === "object");
 assert(typeof RemoveAccountFromOrganizationCommand === "function");
 assert(typeof RemoveAccountFromOrganization$ === "object");
+assert(typeof ResendOneTimePasscodeCommand === "function");
+assert(typeof ResendOneTimePasscode$ === "object");
 assert(typeof TagResourceCommand === "function");
 assert(typeof TagResource$ === "object");
 assert(typeof TerminateResponsibilityTransferCommand === "function");
@@ -646,6 +654,8 @@ assert(typeof PutResourcePolicyRequest$ === "object");
 assert(typeof PutResourcePolicyResponse$ === "object");
 assert(typeof RegisterDelegatedAdministratorRequest$ === "object");
 assert(typeof RemoveAccountFromOrganizationRequest$ === "object");
+assert(typeof ResendOneTimePasscodeRequest$ === "object");
+assert(typeof ResendOneTimePasscodeResponse$ === "object");
 assert(typeof ResourcePolicy$ === "object");
 assert(typeof ResourcePolicySummary$ === "object");
 assert(typeof ResponsibilityTransfer$ === "object");
@@ -747,6 +757,8 @@ assert(MalformedPolicyDocumentException.prototype instanceof OrganizationsServic
 assert(typeof MalformedPolicyDocumentException$ === "object");
 assert(MasterCannotLeaveOrganizationException.prototype instanceof OrganizationsServiceException);
 assert(typeof MasterCannotLeaveOrganizationException$ === "object");
+assert(OneTimePasscodeResendCooldownException.prototype instanceof OrganizationsServiceException);
+assert(typeof OneTimePasscodeResendCooldownException$ === "object");
 assert(OrganizationalUnitNotEmptyException.prototype instanceof OrganizationsServiceException);
 assert(typeof OrganizationalUnitNotEmptyException$ === "object");
 assert(OrganizationalUnitNotFoundException.prototype instanceof OrganizationsServiceException);

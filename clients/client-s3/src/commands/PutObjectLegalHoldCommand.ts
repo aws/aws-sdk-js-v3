@@ -2,7 +2,7 @@
 import type { MetadataBearer as __MetadataBearer } from "@smithy/types";
 
 import { _ep5, _mw5, command } from "../commandBuilder";
-import type { PutObjectLegalHoldOutput, PutObjectLegalHoldRequest } from "../models/models_0";
+import type { PutObjectLegalHoldOutput, PutObjectLegalHoldRequest } from "../models/models_1";
 import { PutObjectLegalHold$ } from "../schemas/schemas_0";
 
 /**

@@ -27,6 +27,20 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
     "__member__",
     "__member__"
   ],
+  "ResourceAssociations": [
+    {
+      "TargetResource": "__TargetResource__",
+      "Status": "__Status__"
+    },
+    {
+      "TargetResource": "__TargetResource__",
+      "Status": "__Status__"
+    },
+    {
+      "TargetResource": "__TargetResource__",
+      "Status": "__Status__"
+    }
+  ],
   "ReservedCapacitySummaries": [
     {
       "ReservedCapacityArn": "__ReservedCapacityArn__",
@@ -99,6 +113,20 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
     "__member__",
     "__member__",
     "__member__"
+  ],
+  ResourceAssociations: [
+    {
+      TargetResource: "__TargetResource__",
+      Status: "__Status__"
+    },
+    {
+      TargetResource: "__TargetResource__",
+      Status: "__Status__"
+    },
+    {
+      TargetResource: "__TargetResource__",
+      Status: "__Status__"
+    }
   ],
   ReservedCapacitySummaries: [
     {
@@ -186,6 +214,20 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
     "__member__",
     "__member__"
   ],
+  "ResourceAssociations": [
+    {
+      "TargetResource": "__TargetResource__",
+      "Status": "__Status__"
+    },
+    {
+      "TargetResource": "__TargetResource__",
+      "Status": "__Status__"
+    },
+    {
+      "TargetResource": "__TargetResource__",
+      "Status": "__Status__"
+    }
+  ],
   "ReservedCapacitySummaries": [
     {
       "ReservedCapacityArn": "__ReservedCapacityArn__",
@@ -258,6 +300,20 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
     "__member__",
     "__member__",
     "__member__"
+  ],
+  ResourceAssociations: [
+    {
+      TargetResource: "__TargetResource__",
+      Status: "__Status__"
+    },
+    {
+      TargetResource: "__TargetResource__",
+      Status: "__Status__"
+    },
+    {
+      TargetResource: "__TargetResource__",
+      Status: "__Status__"
+    }
   ],
   ReservedCapacitySummaries: [
     {

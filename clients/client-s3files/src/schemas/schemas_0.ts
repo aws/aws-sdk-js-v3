@@ -6,6 +6,9 @@ const _CE = "ConflictException";
 const _CFS = "CreateFileSystem";
 const _CFSR = "CreateFileSystemRequest";
 const _CFSRr = "CreateFileSystemResponse";
+const _CMS = "CreateMountSession";
+const _CMSR = "CreateMountSessionRequest";
+const _CMSRr = "CreateMountSessionResponse";
 const _CMT = "CreateMountTarget";
 const _CMTR = "CreateMountTargetRequest";
 const _CMTRr = "CreateMountTargetResponse";
@@ -55,7 +58,10 @@ const _LTFR = "ListTagsForResource";
 const _LTFRR = "ListTagsForResourceRequest";
 const _LTFRRi = "ListTagsForResourceResponse";
 const _MR = "MaxResults";
-const _MT = "MountTargets";
+const _MSE = "MountSessionEndpoint";
+const _MSEo = "MountSessionEndpoints";
+const _MT = "MountToken";
+const _MTo = "MountTargets";
 const _NT = "NextToken";
 const _PFSP = "PutFileSystemPolicy";
 const _PFSPR = "PutFileSystemPolicyRequest";
@@ -92,6 +98,7 @@ const _dALA = "daysAfterLastAccess";
 const _e = "error";
 const _eC = "errorCode";
 const _eDR = "expirationDataRules";
+const _en = "endpoints";
 const _fD = "forceDelete";
 const _fS = "fileSystems";
 const _fSA = "fileSystemArn";
@@ -103,6 +110,7 @@ const _hQ = "httpQuery";
 const _iA = "ipv4Address";
 const _iAT = "ipAddressType";
 const _iAp = "ipv6Address";
+const _iAs = "issuedAt";
 const _iDR = "importDataRules";
 const _jN = "jsonName";
 const _k = "key";
@@ -112,17 +120,21 @@ const _m = "message";
 const _mR = "maxResults";
 const _mT = "mountTargets";
 const _mTI = "mountTargetId";
+const _mTo = "mountToken";
 const _n = "name";
 const _nII = "networkInterfaceId";
+const _nO = "networkOrigin";
 const _nT = "nextToken";
 const _oG = "ownerGid";
 const _oI = "ownerId";
 const _oU = "ownerUid";
 const _p = "prefix";
+const _pAZI = "preferredAvailabilityZoneId";
 const _pU = "posixUser";
 const _pa = "path";
 const _pe = "permissions";
 const _po = "policy";
+const _por = "port";
 const _rA = "roleArn";
 const _rD = "rootDirectory";
 const _rI = "resourceId";
@@ -145,7 +157,13 @@ const n0 = "com.amazonaws.s3files";
 
 // smithy-typescript generated code
 import { TypeRegistry } from "@smithy/core/schema";
-import type { StaticErrorSchema, StaticListSchema, StaticOperationSchema, StaticStructureSchema } from "@smithy/types";
+import type {
+  StaticErrorSchema,
+  StaticListSchema,
+  StaticOperationSchema,
+  StaticSimpleSchema,
+  StaticStructureSchema,
+} from "@smithy/types";
 
 import {
   ConflictException,
@@ -207,6 +225,7 @@ export const errorTypeRegistries = [
   _s_registry,
   n0_registry,
 ]
+var MountToken: StaticSimpleSchema = [0, n0, _MT, 8, 0];
 export var CreateAccessPointRequest$: StaticStructureSchema = [3, n0, _CAPR,
   0,
   [_fSI, _cT, _t, _pU, _rD],
@@ -226,6 +245,16 @@ export var CreateFileSystemResponse$: StaticStructureSchema = [3, n0, _CFSRr,
   0,
   [_cTr, _fSA, _fSI, _b, _p, _cT, _kKI, _st, _sM, _rA, _oI, _t, _n],
   [4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, () => TagList, 0]
+];
+export var CreateMountSessionRequest$: StaticStructureSchema = [3, n0, _CMSR,
+  0,
+  [_fSI, _pAZI, _nO],
+  [[0, 1], 0, 0], 1
+];
+export var CreateMountSessionResponse$: StaticStructureSchema = [3, n0, _CMSRr,
+  0,
+  [_fSI, _pAZI, _en],
+  [0, 0, [() => MountSessionEndpoints, 0]]
 ];
 export var CreateMountTargetRequest$: StaticStructureSchema = [3, n0, _CMTR,
   0,
@@ -377,6 +406,11 @@ export var ListTagsForResourceResponse$: StaticStructureSchema = [3, n0, _LTFRRi
   [_t, _nT],
   [() => TagList, 0]
 ];
+export var MountSessionEndpoint$: StaticStructureSchema = [3, n0, _MSE,
+  0,
+  [_aZI, _iA, _iAp, _por, _mTo, _iAs],
+  [0, 0, 0, 1, [() => MountToken, 0], 4]
+];
 export var PosixUser$: StaticStructureSchema = [3, n0, _PU,
   0,
   [_u, _g, _sGe],
@@ -447,7 +481,11 @@ var ImportDataRuleList: StaticListSchema = [1, n0, _IDRL,
   0, [() => ImportDataRule$,
     0]
 ];
-var MountTargets: StaticListSchema = [1, n0, _MT,
+var MountSessionEndpoints: StaticListSchema = [1, n0, _MSEo,
+  0, [() => MountSessionEndpoint$,
+    0]
+];
+var MountTargets: StaticListSchema = [1, n0, _MTo,
   0, () => ListMountTargetsDescription$
 ];
 var SecondaryGids = 64 | 1;
@@ -461,6 +499,9 @@ export var CreateAccessPoint$: StaticOperationSchema = [9, n0, _CAP,
 ];
 export var CreateFileSystem$: StaticOperationSchema = [9, n0, _CFS,
   { [_h]: ["PUT", "/file-systems", 201] }, () => CreateFileSystemRequest$, () => CreateFileSystemResponse$
+];
+export var CreateMountSession$: StaticOperationSchema = [9, n0, _CMS,
+  { [_h]: ["POST", "/file-systems/{fileSystemId}/mount-sessions", 200] }, () => CreateMountSessionRequest$, () => CreateMountSessionResponse$
 ];
 export var CreateMountTarget$: StaticOperationSchema = [9, n0, _CMT,
   { [_h]: ["PUT", "/mount-targets", 200] }, () => CreateMountTargetRequest$, () => CreateMountTargetResponse$

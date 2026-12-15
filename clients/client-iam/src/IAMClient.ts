@@ -125,6 +125,18 @@ import type {
   CreateVirtualMFADeviceCommandOutput,
 } from "./commands/CreateVirtualMFADeviceCommand";
 import type {
+  CreateWorkloadIdentityProviderCommandInput,
+  CreateWorkloadIdentityProviderCommandOutput,
+} from "./commands/CreateWorkloadIdentityProviderCommand";
+import type {
+  CreateWorkloadIdentityProviderOutboundSignerCommandInput,
+  CreateWorkloadIdentityProviderOutboundSignerCommandOutput,
+} from "./commands/CreateWorkloadIdentityProviderOutboundSignerCommand";
+import type {
+  CreateWorkloadIdentityTemplateCommandInput,
+  CreateWorkloadIdentityTemplateCommandOutput,
+} from "./commands/CreateWorkloadIdentityTemplateCommand";
+import type {
   DeactivateMFADeviceCommandInput,
   DeactivateMFADeviceCommandOutput,
 } from "./commands/DeactivateMFADeviceCommand";
@@ -200,11 +212,35 @@ import type {
   DeleteVirtualMFADeviceCommandOutput,
 } from "./commands/DeleteVirtualMFADeviceCommand";
 import type {
+  DeleteWorkloadIdentityProviderCommandInput,
+  DeleteWorkloadIdentityProviderCommandOutput,
+} from "./commands/DeleteWorkloadIdentityProviderCommand";
+import type {
+  DeleteWorkloadIdentityProviderOutboundSignerCommandInput,
+  DeleteWorkloadIdentityProviderOutboundSignerCommandOutput,
+} from "./commands/DeleteWorkloadIdentityProviderOutboundSignerCommand";
+import type {
+  DeleteWorkloadIdentityProviderResourcePolicyCommandInput,
+  DeleteWorkloadIdentityProviderResourcePolicyCommandOutput,
+} from "./commands/DeleteWorkloadIdentityProviderResourcePolicyCommand";
+import type {
+  DeleteWorkloadIdentityTemplateAttestationPolicyCommandInput,
+  DeleteWorkloadIdentityTemplateAttestationPolicyCommandOutput,
+} from "./commands/DeleteWorkloadIdentityTemplateAttestationPolicyCommand";
+import type {
+  DeleteWorkloadIdentityTemplateCommandInput,
+  DeleteWorkloadIdentityTemplateCommandOutput,
+} from "./commands/DeleteWorkloadIdentityTemplateCommand";
+import type {
   DetachGroupPolicyCommandInput,
   DetachGroupPolicyCommandOutput,
 } from "./commands/DetachGroupPolicyCommand";
 import type { DetachRolePolicyCommandInput, DetachRolePolicyCommandOutput } from "./commands/DetachRolePolicyCommand";
 import type { DetachUserPolicyCommandInput, DetachUserPolicyCommandOutput } from "./commands/DetachUserPolicyCommand";
+import type {
+  DisableOrganizationLevelResourcesCommandInput,
+  DisableOrganizationLevelResourcesCommandOutput,
+} from "./commands/DisableOrganizationLevelResourcesCommand";
 import type {
   DisableOrganizationsRootCredentialsManagementCommandInput,
   DisableOrganizationsRootCredentialsManagementCommandOutput,
@@ -217,7 +253,15 @@ import type {
   DisableOutboundWebIdentityFederationCommandInput,
   DisableOutboundWebIdentityFederationCommandOutput,
 } from "./commands/DisableOutboundWebIdentityFederationCommand";
+import type {
+  DisableWorkloadIdentityProviderOutboundSignerCommandInput,
+  DisableWorkloadIdentityProviderOutboundSignerCommandOutput,
+} from "./commands/DisableWorkloadIdentityProviderOutboundSignerCommand";
 import type { EnableMFADeviceCommandInput, EnableMFADeviceCommandOutput } from "./commands/EnableMFADeviceCommand";
+import type {
+  EnableOrganizationLevelResourcesCommandInput,
+  EnableOrganizationLevelResourcesCommandOutput,
+} from "./commands/EnableOrganizationLevelResourcesCommand";
 import type {
   EnableOrganizationsRootCredentialsManagementCommandInput,
   EnableOrganizationsRootCredentialsManagementCommandOutput,
@@ -230,6 +274,10 @@ import type {
   EnableOutboundWebIdentityFederationCommandInput,
   EnableOutboundWebIdentityFederationCommandOutput,
 } from "./commands/EnableOutboundWebIdentityFederationCommand";
+import type {
+  EnableWorkloadIdentityProviderOutboundSignerCommandInput,
+  EnableWorkloadIdentityProviderOutboundSignerCommandOutput,
+} from "./commands/EnableWorkloadIdentityProviderOutboundSignerCommand";
 import type {
   GenerateCredentialReportCommandInput,
   GenerateCredentialReportCommandOutput,
@@ -330,6 +378,26 @@ import type {
 import type { GetSSHPublicKeyCommandInput, GetSSHPublicKeyCommandOutput } from "./commands/GetSSHPublicKeyCommand";
 import type { GetUserCommandInput, GetUserCommandOutput } from "./commands/GetUserCommand";
 import type { GetUserPolicyCommandInput, GetUserPolicyCommandOutput } from "./commands/GetUserPolicyCommand";
+import type {
+  GetWorkloadIdentityProviderCommandInput,
+  GetWorkloadIdentityProviderCommandOutput,
+} from "./commands/GetWorkloadIdentityProviderCommand";
+import type {
+  GetWorkloadIdentityProviderDeletionStatusCommandInput,
+  GetWorkloadIdentityProviderDeletionStatusCommandOutput,
+} from "./commands/GetWorkloadIdentityProviderDeletionStatusCommand";
+import type {
+  GetWorkloadIdentityProviderResourcePolicyCommandInput,
+  GetWorkloadIdentityProviderResourcePolicyCommandOutput,
+} from "./commands/GetWorkloadIdentityProviderResourcePolicyCommand";
+import type {
+  GetWorkloadIdentityTemplateAttestationPolicyCommandInput,
+  GetWorkloadIdentityTemplateAttestationPolicyCommandOutput,
+} from "./commands/GetWorkloadIdentityTemplateAttestationPolicyCommand";
+import type {
+  GetWorkloadIdentityTemplateCommandInput,
+  GetWorkloadIdentityTemplateCommandOutput,
+} from "./commands/GetWorkloadIdentityTemplateCommand";
 import type { ListAccessKeysCommandInput, ListAccessKeysCommandOutput } from "./commands/ListAccessKeysCommand";
 import type {
   ListAccountAliasesCommandInput,
@@ -442,6 +510,26 @@ import type {
   ListVirtualMFADevicesCommandOutput,
 } from "./commands/ListVirtualMFADevicesCommand";
 import type {
+  ListWorkloadIdentityProviderOutboundSignersCommandInput,
+  ListWorkloadIdentityProviderOutboundSignersCommandOutput,
+} from "./commands/ListWorkloadIdentityProviderOutboundSignersCommand";
+import type {
+  ListWorkloadIdentityProvidersCommandInput,
+  ListWorkloadIdentityProvidersCommandOutput,
+} from "./commands/ListWorkloadIdentityProvidersCommand";
+import type {
+  ListWorkloadIdentityProviderTagsCommandInput,
+  ListWorkloadIdentityProviderTagsCommandOutput,
+} from "./commands/ListWorkloadIdentityProviderTagsCommand";
+import type {
+  ListWorkloadIdentityTemplatesCommandInput,
+  ListWorkloadIdentityTemplatesCommandOutput,
+} from "./commands/ListWorkloadIdentityTemplatesCommand";
+import type {
+  ListWorkloadIdentityTemplateTagsCommandInput,
+  ListWorkloadIdentityTemplateTagsCommandOutput,
+} from "./commands/ListWorkloadIdentityTemplateTagsCommand";
+import type {
   PutAccountPropertiesCommandInput,
   PutAccountPropertiesCommandOutput,
 } from "./commands/PutAccountPropertiesCommand";
@@ -456,6 +544,14 @@ import type {
   PutUserPermissionsBoundaryCommandOutput,
 } from "./commands/PutUserPermissionsBoundaryCommand";
 import type { PutUserPolicyCommandInput, PutUserPolicyCommandOutput } from "./commands/PutUserPolicyCommand";
+import type {
+  PutWorkloadIdentityProviderResourcePolicyCommandInput,
+  PutWorkloadIdentityProviderResourcePolicyCommandOutput,
+} from "./commands/PutWorkloadIdentityProviderResourcePolicyCommand";
+import type {
+  PutWorkloadIdentityTemplateAttestationPolicyCommandInput,
+  PutWorkloadIdentityTemplateAttestationPolicyCommandOutput,
+} from "./commands/PutWorkloadIdentityTemplateAttestationPolicyCommand";
 import type {
   RejectDelegationRequestCommandInput,
   RejectDelegationRequestCommandOutput,
@@ -515,6 +611,14 @@ import type {
 } from "./commands/TagServerCertificateCommand";
 import type { TagUserCommandInput, TagUserCommandOutput } from "./commands/TagUserCommand";
 import type {
+  TagWorkloadIdentityProviderCommandInput,
+  TagWorkloadIdentityProviderCommandOutput,
+} from "./commands/TagWorkloadIdentityProviderCommand";
+import type {
+  TagWorkloadIdentityTemplateCommandInput,
+  TagWorkloadIdentityTemplateCommandOutput,
+} from "./commands/TagWorkloadIdentityTemplateCommand";
+import type {
   UntagInstanceProfileCommandInput,
   UntagInstanceProfileCommandOutput,
 } from "./commands/UntagInstanceProfileCommand";
@@ -534,6 +638,14 @@ import type {
   UntagServerCertificateCommandOutput,
 } from "./commands/UntagServerCertificateCommand";
 import type { UntagUserCommandInput, UntagUserCommandOutput } from "./commands/UntagUserCommand";
+import type {
+  UntagWorkloadIdentityProviderCommandInput,
+  UntagWorkloadIdentityProviderCommandOutput,
+} from "./commands/UntagWorkloadIdentityProviderCommand";
+import type {
+  UntagWorkloadIdentityTemplateCommandInput,
+  UntagWorkloadIdentityTemplateCommandOutput,
+} from "./commands/UntagWorkloadIdentityTemplateCommand";
 import type { UpdateAccessKeyCommandInput, UpdateAccessKeyCommandOutput } from "./commands/UpdateAccessKeyCommand";
 import type {
   UpdateAccountPasswordPolicyCommandInput,
@@ -552,6 +664,10 @@ import type {
   UpdateLoginProfileCommandInput,
   UpdateLoginProfileCommandOutput,
 } from "./commands/UpdateLoginProfileCommand";
+import type {
+  UpdateOpenIDConnectProviderCommandInput,
+  UpdateOpenIDConnectProviderCommandOutput,
+} from "./commands/UpdateOpenIDConnectProviderCommand";
 import type {
   UpdateOpenIDConnectProviderThumbprintCommandInput,
   UpdateOpenIDConnectProviderThumbprintCommandOutput,
@@ -582,6 +698,10 @@ import type {
   UpdateSSHPublicKeyCommandOutput,
 } from "./commands/UpdateSSHPublicKeyCommand";
 import type { UpdateUserCommandInput, UpdateUserCommandOutput } from "./commands/UpdateUserCommand";
+import type {
+  UpdateWorkloadIdentityProviderOutboundSignerCommandInput,
+  UpdateWorkloadIdentityProviderOutboundSignerCommandOutput,
+} from "./commands/UpdateWorkloadIdentityProviderOutboundSignerCommand";
 import type {
   UploadServerCertificateCommandInput,
   UploadServerCertificateCommandOutput,
@@ -634,6 +754,9 @@ export type ServiceInputTypes =
   | CreateServiceSpecificCredentialCommandInput
   | CreateUserCommandInput
   | CreateVirtualMFADeviceCommandInput
+  | CreateWorkloadIdentityProviderCommandInput
+  | CreateWorkloadIdentityProviderOutboundSignerCommandInput
+  | CreateWorkloadIdentityTemplateCommandInput
   | DeactivateMFADeviceCommandInput
   | DeleteAccessKeyCommandInput
   | DeleteAccountAliasCommandInput
@@ -658,16 +781,25 @@ export type ServiceInputTypes =
   | DeleteUserPermissionsBoundaryCommandInput
   | DeleteUserPolicyCommandInput
   | DeleteVirtualMFADeviceCommandInput
+  | DeleteWorkloadIdentityProviderCommandInput
+  | DeleteWorkloadIdentityProviderOutboundSignerCommandInput
+  | DeleteWorkloadIdentityProviderResourcePolicyCommandInput
+  | DeleteWorkloadIdentityTemplateAttestationPolicyCommandInput
+  | DeleteWorkloadIdentityTemplateCommandInput
   | DetachGroupPolicyCommandInput
   | DetachRolePolicyCommandInput
   | DetachUserPolicyCommandInput
+  | DisableOrganizationLevelResourcesCommandInput
   | DisableOrganizationsRootCredentialsManagementCommandInput
   | DisableOrganizationsRootSessionsCommandInput
   | DisableOutboundWebIdentityFederationCommandInput
+  | DisableWorkloadIdentityProviderOutboundSignerCommandInput
   | EnableMFADeviceCommandInput
+  | EnableOrganizationLevelResourcesCommandInput
   | EnableOrganizationsRootCredentialsManagementCommandInput
   | EnableOrganizationsRootSessionsCommandInput
   | EnableOutboundWebIdentityFederationCommandInput
+  | EnableWorkloadIdentityProviderOutboundSignerCommandInput
   | GenerateCredentialReportCommandInput
   | GenerateOrganizationsAccessReportCommandInput
   | GenerateServiceLastAccessedDetailsCommandInput
@@ -702,6 +834,11 @@ export type ServiceInputTypes =
   | GetServiceLinkedRoleDeletionStatusCommandInput
   | GetUserCommandInput
   | GetUserPolicyCommandInput
+  | GetWorkloadIdentityProviderCommandInput
+  | GetWorkloadIdentityProviderDeletionStatusCommandInput
+  | GetWorkloadIdentityProviderResourcePolicyCommandInput
+  | GetWorkloadIdentityTemplateAttestationPolicyCommandInput
+  | GetWorkloadIdentityTemplateCommandInput
   | ListAccessKeysCommandInput
   | ListAccountAliasesCommandInput
   | ListAttachedGroupPoliciesCommandInput
@@ -738,12 +875,19 @@ export type ServiceInputTypes =
   | ListUserTagsCommandInput
   | ListUsersCommandInput
   | ListVirtualMFADevicesCommandInput
+  | ListWorkloadIdentityProviderOutboundSignersCommandInput
+  | ListWorkloadIdentityProviderTagsCommandInput
+  | ListWorkloadIdentityProvidersCommandInput
+  | ListWorkloadIdentityTemplateTagsCommandInput
+  | ListWorkloadIdentityTemplatesCommandInput
   | PutAccountPropertiesCommandInput
   | PutGroupPolicyCommandInput
   | PutRolePermissionsBoundaryCommandInput
   | PutRolePolicyCommandInput
   | PutUserPermissionsBoundaryCommandInput
   | PutUserPolicyCommandInput
+  | PutWorkloadIdentityProviderResourcePolicyCommandInput
+  | PutWorkloadIdentityTemplateAttestationPolicyCommandInput
   | RejectDelegationRequestCommandInput
   | RemoveClientIDFromOpenIDConnectProviderCommandInput
   | RemoveRoleFromInstanceProfileCommandInput
@@ -763,6 +907,8 @@ export type ServiceInputTypes =
   | TagSAMLProviderCommandInput
   | TagServerCertificateCommandInput
   | TagUserCommandInput
+  | TagWorkloadIdentityProviderCommandInput
+  | TagWorkloadIdentityTemplateCommandInput
   | UntagInstanceProfileCommandInput
   | UntagMFADeviceCommandInput
   | UntagOpenIDConnectProviderCommandInput
@@ -771,12 +917,15 @@ export type ServiceInputTypes =
   | UntagSAMLProviderCommandInput
   | UntagServerCertificateCommandInput
   | UntagUserCommandInput
+  | UntagWorkloadIdentityProviderCommandInput
+  | UntagWorkloadIdentityTemplateCommandInput
   | UpdateAccessKeyCommandInput
   | UpdateAccountPasswordPolicyCommandInput
   | UpdateAssumeRolePolicyCommandInput
   | UpdateDelegationRequestCommandInput
   | UpdateGroupCommandInput
   | UpdateLoginProfileCommandInput
+  | UpdateOpenIDConnectProviderCommandInput
   | UpdateOpenIDConnectProviderThumbprintCommandInput
   | UpdateRoleCommandInput
   | UpdateRoleDescriptionCommandInput
@@ -786,6 +935,7 @@ export type ServiceInputTypes =
   | UpdateServiceSpecificCredentialCommandInput
   | UpdateSigningCertificateCommandInput
   | UpdateUserCommandInput
+  | UpdateWorkloadIdentityProviderOutboundSignerCommandInput
   | UploadSSHPublicKeyCommandInput
   | UploadServerCertificateCommandInput
   | UploadSigningCertificateCommandInput;
@@ -819,6 +969,9 @@ export type ServiceOutputTypes =
   | CreateServiceSpecificCredentialCommandOutput
   | CreateUserCommandOutput
   | CreateVirtualMFADeviceCommandOutput
+  | CreateWorkloadIdentityProviderCommandOutput
+  | CreateWorkloadIdentityProviderOutboundSignerCommandOutput
+  | CreateWorkloadIdentityTemplateCommandOutput
   | DeactivateMFADeviceCommandOutput
   | DeleteAccessKeyCommandOutput
   | DeleteAccountAliasCommandOutput
@@ -843,16 +996,25 @@ export type ServiceOutputTypes =
   | DeleteUserPermissionsBoundaryCommandOutput
   | DeleteUserPolicyCommandOutput
   | DeleteVirtualMFADeviceCommandOutput
+  | DeleteWorkloadIdentityProviderCommandOutput
+  | DeleteWorkloadIdentityProviderOutboundSignerCommandOutput
+  | DeleteWorkloadIdentityProviderResourcePolicyCommandOutput
+  | DeleteWorkloadIdentityTemplateAttestationPolicyCommandOutput
+  | DeleteWorkloadIdentityTemplateCommandOutput
   | DetachGroupPolicyCommandOutput
   | DetachRolePolicyCommandOutput
   | DetachUserPolicyCommandOutput
+  | DisableOrganizationLevelResourcesCommandOutput
   | DisableOrganizationsRootCredentialsManagementCommandOutput
   | DisableOrganizationsRootSessionsCommandOutput
   | DisableOutboundWebIdentityFederationCommandOutput
+  | DisableWorkloadIdentityProviderOutboundSignerCommandOutput
   | EnableMFADeviceCommandOutput
+  | EnableOrganizationLevelResourcesCommandOutput
   | EnableOrganizationsRootCredentialsManagementCommandOutput
   | EnableOrganizationsRootSessionsCommandOutput
   | EnableOutboundWebIdentityFederationCommandOutput
+  | EnableWorkloadIdentityProviderOutboundSignerCommandOutput
   | GenerateCredentialReportCommandOutput
   | GenerateOrganizationsAccessReportCommandOutput
   | GenerateServiceLastAccessedDetailsCommandOutput
@@ -887,6 +1049,11 @@ export type ServiceOutputTypes =
   | GetServiceLinkedRoleDeletionStatusCommandOutput
   | GetUserCommandOutput
   | GetUserPolicyCommandOutput
+  | GetWorkloadIdentityProviderCommandOutput
+  | GetWorkloadIdentityProviderDeletionStatusCommandOutput
+  | GetWorkloadIdentityProviderResourcePolicyCommandOutput
+  | GetWorkloadIdentityTemplateAttestationPolicyCommandOutput
+  | GetWorkloadIdentityTemplateCommandOutput
   | ListAccessKeysCommandOutput
   | ListAccountAliasesCommandOutput
   | ListAttachedGroupPoliciesCommandOutput
@@ -923,12 +1090,19 @@ export type ServiceOutputTypes =
   | ListUserTagsCommandOutput
   | ListUsersCommandOutput
   | ListVirtualMFADevicesCommandOutput
+  | ListWorkloadIdentityProviderOutboundSignersCommandOutput
+  | ListWorkloadIdentityProviderTagsCommandOutput
+  | ListWorkloadIdentityProvidersCommandOutput
+  | ListWorkloadIdentityTemplateTagsCommandOutput
+  | ListWorkloadIdentityTemplatesCommandOutput
   | PutAccountPropertiesCommandOutput
   | PutGroupPolicyCommandOutput
   | PutRolePermissionsBoundaryCommandOutput
   | PutRolePolicyCommandOutput
   | PutUserPermissionsBoundaryCommandOutput
   | PutUserPolicyCommandOutput
+  | PutWorkloadIdentityProviderResourcePolicyCommandOutput
+  | PutWorkloadIdentityTemplateAttestationPolicyCommandOutput
   | RejectDelegationRequestCommandOutput
   | RemoveClientIDFromOpenIDConnectProviderCommandOutput
   | RemoveRoleFromInstanceProfileCommandOutput
@@ -948,6 +1122,8 @@ export type ServiceOutputTypes =
   | TagSAMLProviderCommandOutput
   | TagServerCertificateCommandOutput
   | TagUserCommandOutput
+  | TagWorkloadIdentityProviderCommandOutput
+  | TagWorkloadIdentityTemplateCommandOutput
   | UntagInstanceProfileCommandOutput
   | UntagMFADeviceCommandOutput
   | UntagOpenIDConnectProviderCommandOutput
@@ -956,12 +1132,15 @@ export type ServiceOutputTypes =
   | UntagSAMLProviderCommandOutput
   | UntagServerCertificateCommandOutput
   | UntagUserCommandOutput
+  | UntagWorkloadIdentityProviderCommandOutput
+  | UntagWorkloadIdentityTemplateCommandOutput
   | UpdateAccessKeyCommandOutput
   | UpdateAccountPasswordPolicyCommandOutput
   | UpdateAssumeRolePolicyCommandOutput
   | UpdateDelegationRequestCommandOutput
   | UpdateGroupCommandOutput
   | UpdateLoginProfileCommandOutput
+  | UpdateOpenIDConnectProviderCommandOutput
   | UpdateOpenIDConnectProviderThumbprintCommandOutput
   | UpdateRoleCommandOutput
   | UpdateRoleDescriptionCommandOutput
@@ -971,6 +1150,7 @@ export type ServiceOutputTypes =
   | UpdateServiceSpecificCredentialCommandOutput
   | UpdateSigningCertificateCommandOutput
   | UpdateUserCommandOutput
+  | UpdateWorkloadIdentityProviderOutboundSignerCommandOutput
   | UploadSSHPublicKeyCommandOutput
   | UploadServerCertificateCommandOutput
   | UploadSigningCertificateCommandOutput;

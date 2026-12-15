@@ -44,7 +44,7 @@ export interface StartBackupJobCommandOutput extends StartBackupJobOutput, __Met
  *     MoveToColdStorageAfterDays: Number("long"),
  *     DeleteAfterDays: Number("long"),
  *     OptInToArchiveForSupportedResources: true || false,
- *     DeleteAfterEvent: "DELETE_AFTER_COPY",
+ *     DeleteAfterEvent: "DELETE_AFTER_COPY" || "DELETE_AFTER_NEXT_BACKUP",
  *   },
  *   RecoveryPointTags: { // Tags
  *     "<keys>": "STRING_VALUE",

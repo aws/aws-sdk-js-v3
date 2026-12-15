@@ -219,7 +219,7 @@ export interface CreateGatewayTargetCommandOutput extends CreateGatewayTargetRes
  *   },
  *   credentialProviderConfigurations: [ // CredentialProviderConfigurations
  *     { // CredentialProviderConfiguration
- *       credentialProviderType: "GATEWAY_IAM_ROLE" || "OAUTH" || "API_KEY" || "CALLER_IAM_CREDENTIALS" || "JWT_PASSTHROUGH", // required
+ *       credentialProviderType: "GATEWAY_IAM_ROLE" || "OAUTH" || "API_KEY" || "CALLER_IAM_CREDENTIALS" || "JWT_PASSTHROUGH" || "JWT_SVID", // required
  *       credentialProvider: { // CredentialProvider Union: only one key present
  *         oauthCredentialProvider: { // OAuthCredentialProvider
  *           providerArn: "STRING_VALUE", // required
@@ -241,6 +241,12 @@ export interface CreateGatewayTargetCommandOutput extends CreateGatewayTargetRes
  *         iamCredentialProvider: { // IamCredentialProvider
  *           service: "STRING_VALUE", // required
  *           region: "STRING_VALUE",
+ *         },
+ *         svidCredentialProvider: { // SvidCredentialProvider
+ *           audiences: [ // JWTSvidAudienceList
+ *             "STRING_VALUE",
+ *           ],
+ *           signingAlgorithm: "RS256" || "ES384",
  *         },
  *       },
  *     },
@@ -482,7 +488,7 @@ export interface CreateGatewayTargetCommandOutput extends CreateGatewayTargetRes
  * //   },
  * //   credentialProviderConfigurations: [ // CredentialProviderConfigurations // required
  * //     { // CredentialProviderConfiguration
- * //       credentialProviderType: "GATEWAY_IAM_ROLE" || "OAUTH" || "API_KEY" || "CALLER_IAM_CREDENTIALS" || "JWT_PASSTHROUGH", // required
+ * //       credentialProviderType: "GATEWAY_IAM_ROLE" || "OAUTH" || "API_KEY" || "CALLER_IAM_CREDENTIALS" || "JWT_PASSTHROUGH" || "JWT_SVID", // required
  * //       credentialProvider: { // CredentialProvider Union: only one key present
  * //         oauthCredentialProvider: { // OAuthCredentialProvider
  * //           providerArn: "STRING_VALUE", // required
@@ -504,6 +510,12 @@ export interface CreateGatewayTargetCommandOutput extends CreateGatewayTargetRes
  * //         iamCredentialProvider: { // IamCredentialProvider
  * //           service: "STRING_VALUE", // required
  * //           region: "STRING_VALUE",
+ * //         },
+ * //         svidCredentialProvider: { // SvidCredentialProvider
+ * //           audiences: [ // JWTSvidAudienceList
+ * //             "STRING_VALUE",
+ * //           ],
+ * //           signingAlgorithm: "RS256" || "ES384",
  * //         },
  * //       },
  * //     },

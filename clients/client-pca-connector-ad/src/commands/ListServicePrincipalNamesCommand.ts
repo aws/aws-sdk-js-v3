@@ -23,8 +23,7 @@ export interface ListServicePrincipalNamesCommandInput extends ListServicePrinci
 export interface ListServicePrincipalNamesCommandOutput extends ListServicePrincipalNamesResponse, __MetadataBearer {}
 
 /**
- * <p>Lists the service principal names that the connector uses to authenticate with
- *          Active Directory.</p>
+ * <p>Lists the service principal names that the connector uses to authenticate with Active Directory.</p>
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -46,7 +45,7 @@ export interface ListServicePrincipalNamesCommandOutput extends ListServicePrinc
  * //       DirectoryRegistrationArn: "STRING_VALUE",
  * //       ConnectorArn: "STRING_VALUE",
  * //       Status: "CREATING" || "ACTIVE" || "DELETING" || "FAILED",
- * //       StatusReason: "DIRECTORY_ACCESS_DENIED" || "DIRECTORY_NOT_REACHABLE" || "DIRECTORY_RESOURCE_NOT_FOUND" || "SPN_EXISTS_ON_DIFFERENT_AD_OBJECT" || "SPN_LIMIT_EXCEEDED" || "INTERNAL_FAILURE",
+ * //       StatusReason: "DIRECTORY_ACCESS_DENIED" || "DIRECTORY_NOT_REACHABLE" || "DIRECTORY_RESOURCE_NOT_FOUND" || "SPN_EXISTS_ON_DIFFERENT_AD_OBJECT" || "SPN_LIMIT_EXCEEDED" || "INTERNAL_FAILURE" || "DIRECTORY_NOT_ACTIVE",
  * //       CreatedAt: new Date("TIMESTAMP"),
  * //       UpdatedAt: new Date("TIMESTAMP"),
  * //     },
@@ -63,26 +62,19 @@ export interface ListServicePrincipalNamesCommandOutput extends ListServicePrinc
  * @see {@link PcaConnectorAdClientResolvedConfig | config} for PcaConnectorAdClient's `config` shape.
  *
  * @throws {@link AccessDeniedException} (client fault)
- *  <p>You can receive this error if you attempt to create a resource share when you don't have
- *          the required permissions. This can be caused by insufficient permissions in policies
- *          attached to your Amazon Web Services Identity and Access Management (IAM) principal. It can also happen
- *          because of restrictions in place from an Amazon Web Services Organizations service control policy (SCP)
- *          that affects your Amazon Web Services account. </p>
+ *  <p>You can receive this error if you attempt to create a resource share when you don't have the required permissions. This can be caused by insufficient permissions in policies attached to your Amazon Web Services Identity and Access Management (IAM) principal. It can also happen because of restrictions in place from an Amazon Web Services Organizations service control policy (SCP) that affects your Amazon Web Services account. </p>
  *
  * @throws {@link InternalServerException} (server fault)
- *  <p>The request processing has failed because of an unknown error, exception or failure with
- *          an internal server. </p>
+ *  <p>The request processing has failed because of an unknown error, exception or failure with an internal server. </p>
  *
  * @throws {@link ResourceNotFoundException} (client fault)
- *  <p>The operation tried to access a nonexistent resource. The resource might not be
- *          specified correctly, or its status might not be ACTIVE.</p>
+ *  <p>The operation tried to access a nonexistent resource. The resource might not be specified correctly, or its status might not be ACTIVE.</p>
  *
  * @throws {@link ThrottlingException} (client fault)
  *  <p>The limit on the number of requests per second was exceeded. </p>
  *
  * @throws {@link ValidationException} (client fault)
- *  <p>An input validation error occurred. For example, invalid characters in a template name,
- *          or if a pagination token is invalid. </p>
+ *  <p>An input validation error occurred. For example, invalid characters in a template name, or if a pagination token is invalid. </p>
  *
  * @throws {@link PcaConnectorAdServiceException}
  * <p>Base exception class for all service exceptions from PcaConnectorAd service.</p>

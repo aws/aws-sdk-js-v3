@@ -23,6 +23,11 @@ import {
   BatchGetCalculatedAttributeForProfileCommand,
 } from "./commands/BatchGetCalculatedAttributeForProfileCommand";
 import {
+  type BatchGetIntentForProfileCommandInput,
+  type BatchGetIntentForProfileCommandOutput,
+  BatchGetIntentForProfileCommand,
+} from "./commands/BatchGetIntentForProfileCommand";
+import {
   type BatchGetProfileCommandInput,
   type BatchGetProfileCommandOutput,
   BatchGetProfileCommand,
@@ -47,6 +52,11 @@ import {
   type CreateDomainLayoutCommandOutput,
   CreateDomainLayoutCommand,
 } from "./commands/CreateDomainLayoutCommand";
+import {
+  type CreateDomainReplicaDefinitionCommandInput,
+  type CreateDomainReplicaDefinitionCommandOutput,
+  CreateDomainReplicaDefinitionCommand,
+} from "./commands/CreateDomainReplicaDefinitionCommand";
 import {
   type CreateEventStreamCommandInput,
   type CreateEventStreamCommandOutput,
@@ -138,6 +148,11 @@ import {
   DeleteIntegrationCommand,
 } from "./commands/DeleteIntegrationCommand";
 import {
+  type DeleteIntentDefinitionCommandInput,
+  type DeleteIntentDefinitionCommandOutput,
+  DeleteIntentDefinitionCommand,
+} from "./commands/DeleteIntentDefinitionCommand";
+import {
   type DeleteProfileCommandInput,
   type DeleteProfileCommandOutput,
   DeleteProfileCommand,
@@ -224,6 +239,11 @@ import {
   GetDomainObjectTypeCommand,
 } from "./commands/GetDomainObjectTypeCommand";
 import {
+  type GetDomainReplicaDefinitionCommandInput,
+  type GetDomainReplicaDefinitionCommandOutput,
+  GetDomainReplicaDefinitionCommand,
+} from "./commands/GetDomainReplicaDefinitionCommand";
+import {
   type GetEventStreamCommandInput,
   type GetEventStreamCommandOutput,
   GetEventStreamCommand,
@@ -243,6 +263,11 @@ import {
   type GetIntegrationCommandOutput,
   GetIntegrationCommand,
 } from "./commands/GetIntegrationCommand";
+import {
+  type GetIntentDefinitionCommandInput,
+  type GetIntentDefinitionCommandOutput,
+  GetIntentDefinitionCommand,
+} from "./commands/GetIntentDefinitionCommand";
 import {
   type GetMatchesCommandInput,
   type GetMatchesCommandOutput,
@@ -369,6 +394,11 @@ import {
   ListDomainObjectTypesCommand,
 } from "./commands/ListDomainObjectTypesCommand";
 import {
+  type ListDomainReplicaDefinitionsCommandInput,
+  type ListDomainReplicaDefinitionsCommandOutput,
+  ListDomainReplicaDefinitionsCommand,
+} from "./commands/ListDomainReplicaDefinitionsCommand";
+import {
   type ListDomainsCommandInput,
   type ListDomainsCommandOutput,
   ListDomainsCommand,
@@ -393,6 +423,11 @@ import {
   type ListIntegrationsCommandOutput,
   ListIntegrationsCommand,
 } from "./commands/ListIntegrationsCommand";
+import {
+  type ListIntentTypesCommandInput,
+  type ListIntentTypesCommandOutput,
+  ListIntentTypesCommand,
+} from "./commands/ListIntentTypesCommand";
 import {
   type ListObjectTypeAttributesCommandInput,
   type ListObjectTypeAttributesCommandOutput,
@@ -494,6 +529,11 @@ import {
   PutIntegrationCommand,
 } from "./commands/PutIntegrationCommand";
 import {
+  type PutIntentDefinitionCommandInput,
+  type PutIntentDefinitionCommandOutput,
+  PutIntentDefinitionCommand,
+} from "./commands/PutIntentDefinitionCommand";
+import {
   type PutProfileObjectCommandInput,
   type PutProfileObjectCommandOutput,
   PutProfileObjectCommand,
@@ -564,6 +604,11 @@ import {
   UpdateDomainLayoutCommand,
 } from "./commands/UpdateDomainLayoutCommand";
 import {
+  type UpdateDomainReplicaDefinitionCommandInput,
+  type UpdateDomainReplicaDefinitionCommandOutput,
+  UpdateDomainReplicaDefinitionCommand,
+} from "./commands/UpdateDomainReplicaDefinitionCommand";
+import {
   type UpdateEventTriggerCommandInput,
   type UpdateEventTriggerCommandOutput,
   UpdateEventTriggerCommand,
@@ -582,8 +627,10 @@ import { CustomerProfilesClient } from "./CustomerProfilesClient";
 import { paginateGetSimilarProfiles } from "./pagination/GetSimilarProfilesPaginator";
 import { paginateListDomainLayouts } from "./pagination/ListDomainLayoutsPaginator";
 import { paginateListDomainObjectTypes } from "./pagination/ListDomainObjectTypesPaginator";
+import { paginateListDomainReplicaDefinitions } from "./pagination/ListDomainReplicaDefinitionsPaginator";
 import { paginateListEventStreams } from "./pagination/ListEventStreamsPaginator";
 import { paginateListEventTriggers } from "./pagination/ListEventTriggersPaginator";
+import { paginateListIntentTypes } from "./pagination/ListIntentTypesPaginator";
 import { paginateListObjectTypeAttributes } from "./pagination/ListObjectTypeAttributesPaginator";
 import { paginateListRecommenderFilters } from "./pagination/ListRecommenderFiltersPaginator";
 import { paginateListRecommenderRecipes } from "./pagination/ListRecommenderRecipesPaginator";
@@ -598,11 +645,13 @@ const commands = {
   AddProfileKeyCommand,
   AssociateStreamForSegmentsCommand,
   BatchGetCalculatedAttributeForProfileCommand,
+  BatchGetIntentForProfileCommand,
   BatchGetProfileCommand,
   BatchPutProfileObjectCommand,
   CreateCalculatedAttributeDefinitionCommand,
   CreateDomainCommand,
   CreateDomainLayoutCommand,
+  CreateDomainReplicaDefinitionCommand,
   CreateEventStreamCommand,
   CreateEventTriggerCommand,
   CreateIntegrationWorkflowCommand,
@@ -621,6 +670,7 @@ const commands = {
   DeleteEventStreamCommand,
   DeleteEventTriggerCommand,
   DeleteIntegrationCommand,
+  DeleteIntentDefinitionCommand,
   DeleteProfileCommand,
   DeleteProfileKeyCommand,
   DeleteProfileObjectCommand,
@@ -639,10 +689,12 @@ const commands = {
   GetDomainCommand,
   GetDomainLayoutCommand,
   GetDomainObjectTypeCommand,
+  GetDomainReplicaDefinitionCommand,
   GetEventStreamCommand,
   GetEventTriggerCommand,
   GetIdentityResolutionJobCommand,
   GetIntegrationCommand,
+  GetIntentDefinitionCommand,
   GetMatchesCommand,
   GetObjectTypeAttributeStatisticsCommand,
   GetProfileHistoryRecordCommand,
@@ -668,11 +720,13 @@ const commands = {
   ListCalculatedAttributesForProfileCommand,
   ListDomainLayoutsCommand,
   ListDomainObjectTypesCommand,
+  ListDomainReplicaDefinitionsCommand,
   ListDomainsCommand,
   ListEventStreamsCommand,
   ListEventTriggersCommand,
   ListIdentityResolutionJobsCommand,
   ListIntegrationsCommand,
+  ListIntentTypesCommand,
   ListObjectTypeAttributesCommand,
   ListObjectTypeAttributeValuesCommand,
   ListProfileAttributeValuesCommand,
@@ -693,6 +747,7 @@ const commands = {
   MergeProfilesCommand,
   PutDomainObjectTypeCommand,
   PutIntegrationCommand,
+  PutIntentDefinitionCommand,
   PutProfileObjectCommand,
   PutProfileObjectTypeCommand,
   PutSegmentSubscriptionCommand,
@@ -707,6 +762,7 @@ const commands = {
   UpdateCalculatedAttributeDefinitionCommand,
   UpdateDomainCommand,
   UpdateDomainLayoutCommand,
+  UpdateDomainReplicaDefinitionCommand,
   UpdateEventTriggerCommand,
   UpdateProfileCommand,
   UpdateRecommenderCommand,
@@ -715,8 +771,10 @@ const paginators = {
   paginateGetSimilarProfiles,
   paginateListDomainLayouts,
   paginateListDomainObjectTypes,
+  paginateListDomainReplicaDefinitions,
   paginateListEventStreams,
   paginateListEventTriggers,
+  paginateListIntentTypes,
   paginateListObjectTypeAttributes,
   paginateListRecommenderFilters,
   paginateListRecommenderRecipes,
@@ -785,6 +843,23 @@ export interface CustomerProfiles {
     args: BatchGetCalculatedAttributeForProfileCommandInput,
     options: CustomerProfilesRequestOptions,
     cb: (err: any, data?: BatchGetCalculatedAttributeForProfileCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link BatchGetIntentForProfileCommand}
+   */
+  batchGetIntentForProfile(
+    args: BatchGetIntentForProfileCommandInput,
+    options?: CustomerProfilesRequestOptions
+  ): Promise<BatchGetIntentForProfileCommandOutput>;
+  batchGetIntentForProfile(
+    args: BatchGetIntentForProfileCommandInput,
+    cb: (err: any, data?: BatchGetIntentForProfileCommandOutput) => void
+  ): void;
+  batchGetIntentForProfile(
+    args: BatchGetIntentForProfileCommandInput,
+    options: CustomerProfilesRequestOptions,
+    cb: (err: any, data?: BatchGetIntentForProfileCommandOutput) => void
   ): void;
 
   /**
@@ -870,6 +945,23 @@ export interface CustomerProfiles {
     args: CreateDomainLayoutCommandInput,
     options: CustomerProfilesRequestOptions,
     cb: (err: any, data?: CreateDomainLayoutCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link CreateDomainReplicaDefinitionCommand}
+   */
+  createDomainReplicaDefinition(
+    args: CreateDomainReplicaDefinitionCommandInput,
+    options?: CustomerProfilesRequestOptions
+  ): Promise<CreateDomainReplicaDefinitionCommandOutput>;
+  createDomainReplicaDefinition(
+    args: CreateDomainReplicaDefinitionCommandInput,
+    cb: (err: any, data?: CreateDomainReplicaDefinitionCommandOutput) => void
+  ): void;
+  createDomainReplicaDefinition(
+    args: CreateDomainReplicaDefinitionCommandInput,
+    options: CustomerProfilesRequestOptions,
+    cb: (err: any, data?: CreateDomainReplicaDefinitionCommandOutput) => void
   ): void;
 
   /**
@@ -1179,6 +1271,23 @@ export interface CustomerProfiles {
   ): void;
 
   /**
+   * @see {@link DeleteIntentDefinitionCommand}
+   */
+  deleteIntentDefinition(
+    args: DeleteIntentDefinitionCommandInput,
+    options?: CustomerProfilesRequestOptions
+  ): Promise<DeleteIntentDefinitionCommandOutput>;
+  deleteIntentDefinition(
+    args: DeleteIntentDefinitionCommandInput,
+    cb: (err: any, data?: DeleteIntentDefinitionCommandOutput) => void
+  ): void;
+  deleteIntentDefinition(
+    args: DeleteIntentDefinitionCommandInput,
+    options: CustomerProfilesRequestOptions,
+    cb: (err: any, data?: DeleteIntentDefinitionCommandOutput) => void
+  ): void;
+
+  /**
    * @see {@link DeleteProfileCommand}
    */
   deleteProfile(
@@ -1485,6 +1594,23 @@ export interface CustomerProfiles {
   ): void;
 
   /**
+   * @see {@link GetDomainReplicaDefinitionCommand}
+   */
+  getDomainReplicaDefinition(
+    args: GetDomainReplicaDefinitionCommandInput,
+    options?: CustomerProfilesRequestOptions
+  ): Promise<GetDomainReplicaDefinitionCommandOutput>;
+  getDomainReplicaDefinition(
+    args: GetDomainReplicaDefinitionCommandInput,
+    cb: (err: any, data?: GetDomainReplicaDefinitionCommandOutput) => void
+  ): void;
+  getDomainReplicaDefinition(
+    args: GetDomainReplicaDefinitionCommandInput,
+    options: CustomerProfilesRequestOptions,
+    cb: (err: any, data?: GetDomainReplicaDefinitionCommandOutput) => void
+  ): void;
+
+  /**
    * @see {@link GetEventStreamCommand}
    */
   getEventStream(
@@ -1550,6 +1676,23 @@ export interface CustomerProfiles {
     args: GetIntegrationCommandInput,
     options: CustomerProfilesRequestOptions,
     cb: (err: any, data?: GetIntegrationCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link GetIntentDefinitionCommand}
+   */
+  getIntentDefinition(
+    args: GetIntentDefinitionCommandInput,
+    options?: CustomerProfilesRequestOptions
+  ): Promise<GetIntentDefinitionCommandOutput>;
+  getIntentDefinition(
+    args: GetIntentDefinitionCommandInput,
+    cb: (err: any, data?: GetIntentDefinitionCommandOutput) => void
+  ): void;
+  getIntentDefinition(
+    args: GetIntentDefinitionCommandInput,
+    options: CustomerProfilesRequestOptions,
+    cb: (err: any, data?: GetIntentDefinitionCommandOutput) => void
   ): void;
 
   /**
@@ -1978,6 +2121,23 @@ export interface CustomerProfiles {
   ): void;
 
   /**
+   * @see {@link ListDomainReplicaDefinitionsCommand}
+   */
+  listDomainReplicaDefinitions(
+    args: ListDomainReplicaDefinitionsCommandInput,
+    options?: CustomerProfilesRequestOptions
+  ): Promise<ListDomainReplicaDefinitionsCommandOutput>;
+  listDomainReplicaDefinitions(
+    args: ListDomainReplicaDefinitionsCommandInput,
+    cb: (err: any, data?: ListDomainReplicaDefinitionsCommandOutput) => void
+  ): void;
+  listDomainReplicaDefinitions(
+    args: ListDomainReplicaDefinitionsCommandInput,
+    options: CustomerProfilesRequestOptions,
+    cb: (err: any, data?: ListDomainReplicaDefinitionsCommandOutput) => void
+  ): void;
+
+  /**
    * @see {@link ListDomainsCommand}
    */
   listDomains(): Promise<ListDomainsCommandOutput>;
@@ -2061,6 +2221,24 @@ export interface CustomerProfiles {
     args: ListIntegrationsCommandInput,
     options: CustomerProfilesRequestOptions,
     cb: (err: any, data?: ListIntegrationsCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link ListIntentTypesCommand}
+   */
+  listIntentTypes(): Promise<ListIntentTypesCommandOutput>;
+  listIntentTypes(
+    args: ListIntentTypesCommandInput,
+    options?: CustomerProfilesRequestOptions
+  ): Promise<ListIntentTypesCommandOutput>;
+  listIntentTypes(
+    args: ListIntentTypesCommandInput,
+    cb: (err: any, data?: ListIntentTypesCommandOutput) => void
+  ): void;
+  listIntentTypes(
+    args: ListIntentTypesCommandInput,
+    options: CustomerProfilesRequestOptions,
+    cb: (err: any, data?: ListIntentTypesCommandOutput) => void
   ): void;
 
   /**
@@ -2406,6 +2584,23 @@ export interface CustomerProfiles {
   ): void;
 
   /**
+   * @see {@link PutIntentDefinitionCommand}
+   */
+  putIntentDefinition(
+    args: PutIntentDefinitionCommandInput,
+    options?: CustomerProfilesRequestOptions
+  ): Promise<PutIntentDefinitionCommandOutput>;
+  putIntentDefinition(
+    args: PutIntentDefinitionCommandInput,
+    cb: (err: any, data?: PutIntentDefinitionCommandOutput) => void
+  ): void;
+  putIntentDefinition(
+    args: PutIntentDefinitionCommandInput,
+    options: CustomerProfilesRequestOptions,
+    cb: (err: any, data?: PutIntentDefinitionCommandOutput) => void
+  ): void;
+
+  /**
    * @see {@link PutProfileObjectCommand}
    */
   putProfileObject(
@@ -2644,6 +2839,23 @@ export interface CustomerProfiles {
   ): void;
 
   /**
+   * @see {@link UpdateDomainReplicaDefinitionCommand}
+   */
+  updateDomainReplicaDefinition(
+    args: UpdateDomainReplicaDefinitionCommandInput,
+    options?: CustomerProfilesRequestOptions
+  ): Promise<UpdateDomainReplicaDefinitionCommandOutput>;
+  updateDomainReplicaDefinition(
+    args: UpdateDomainReplicaDefinitionCommandInput,
+    cb: (err: any, data?: UpdateDomainReplicaDefinitionCommandOutput) => void
+  ): void;
+  updateDomainReplicaDefinition(
+    args: UpdateDomainReplicaDefinitionCommandInput,
+    options: CustomerProfilesRequestOptions,
+    cb: (err: any, data?: UpdateDomainReplicaDefinitionCommandOutput) => void
+  ): void;
+
+  /**
    * @see {@link UpdateEventTriggerCommand}
    */
   updateEventTrigger(
@@ -2728,6 +2940,17 @@ export interface CustomerProfiles {
   ): Paginator<ListDomainObjectTypesCommandOutput>;
 
   /**
+   * @see {@link ListDomainReplicaDefinitionsCommand}
+   * @param args - command input.
+   * @param paginationConfig - optional pagination config.
+   * @returns AsyncIterable of {@link ListDomainReplicaDefinitionsCommandOutput}.
+   */
+  paginateListDomainReplicaDefinitions(
+    args: ListDomainReplicaDefinitionsCommandInput,
+    paginationConfig?: Omit<PaginationConfiguration, "client">
+  ): Paginator<ListDomainReplicaDefinitionsCommandOutput>;
+
+  /**
    * @see {@link ListEventStreamsCommand}
    * @param args - command input.
    * @param paginationConfig - optional pagination config.
@@ -2748,6 +2971,17 @@ export interface CustomerProfiles {
     args: ListEventTriggersCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
   ): Paginator<ListEventTriggersCommandOutput>;
+
+  /**
+   * @see {@link ListIntentTypesCommand}
+   * @param args - command input.
+   * @param paginationConfig - optional pagination config.
+   * @returns AsyncIterable of {@link ListIntentTypesCommandOutput}.
+   */
+  paginateListIntentTypes(
+    args?: ListIntentTypesCommandInput,
+    paginationConfig?: Omit<PaginationConfiguration, "client">
+  ): Paginator<ListIntentTypesCommandOutput>;
 
   /**
    * @see {@link ListObjectTypeAttributesCommand}

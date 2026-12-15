@@ -2,7 +2,7 @@
 import type { MetadataBearer as __MetadataBearer } from "@smithy/types";
 
 import { _ep0, _mw0, command } from "../commandBuilder";
-import type { PutEndpointPolicyRequest, PutEndpointPolicyResponse } from "../models/models_4";
+import type { PutEndpointPolicyRequest, PutEndpointPolicyResponse } from "../models/models_5";
 import { PutEndpointPolicy$ } from "../schemas/schemas_0";
 
 /**

@@ -34,7 +34,7 @@ export interface GetCertificateSigningRequestCommandOutput extends GetCertificat
  * const client = new PaymentCryptographyClient(config);
  * const input = { // GetCertificateSigningRequestInput
  *   KeyIdentifier: "STRING_VALUE", // required
- *   SigningAlgorithm: "STRING_VALUE", // required
+ *   SigningAlgorithm: "SHA224" || "SHA256" || "SHA384" || "SHA512", // required
  *   CertificateSubject: { // CertificateSubjectType
  *     CommonName: "STRING_VALUE", // required
  *     OrganizationUnit: "STRING_VALUE",

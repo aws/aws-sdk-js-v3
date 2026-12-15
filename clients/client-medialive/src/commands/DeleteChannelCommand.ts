@@ -329,6 +329,8 @@ export interface DeleteChannelCommandOutput extends DeleteChannelResponse, __Met
  * //               YPositionLine: Number("int"),
  * //             },
  * //             StyleControl: "MANUAL" || "PASSTHROUGH",
+ * //             CaptionServiceChannel: Number("int"),
+ * //             EmbeddedMode: "EMBEDDED_608_AND_708" || "EMBEDDED_608_ONLY" || "EMBEDDED_708_ONLY",
  * //           },
  * //           EmbeddedPlusScte20DestinationSettings: {},
  * //           RtmpCaptionInfoDestinationSettings: {},
@@ -394,6 +396,14 @@ export interface DeleteChannelCommandOutput extends DeleteChannelResponse, __Met
  * //       MotionGraphicsSettings: { // MotionGraphicsSettings
  * //         HtmlMotionGraphicsSettings: {},
  * //       },
+ * //       MotionGraphicsOverlays: [ // __listOfMotionGraphicsOverlay
+ * //         { // MotionGraphicsOverlay
+ * //           Name: "STRING_VALUE", // required
+ * //           VideoDescriptionNames: [ // required
+ * //             "STRING_VALUE",
+ * //           ],
+ * //         },
+ * //       ],
  * //     },
  * //     NielsenConfiguration: { // NielsenConfiguration
  * //       DistributorId: "STRING_VALUE",
@@ -555,12 +565,24 @@ export interface DeleteChannelCommandOutput extends DeleteChannelResponse, __Met
  * //                     EmbeddingFrequency: Number("double"), // required
  * //                     SceneCut: Number("double"), // required
  * //                     TargetPsnr: Number("double"), // required
+ * //                     FrequencyMode: "FRAMES" || "MILLISECONDS" || "NONE" || "PERIODICAL",
+ * //                     InitialOffset: Number("int"),
  * //                   },
  * //                   License: "STRING_VALUE",
  * //                   OperatorId: Number("int"), // required
  * //                   PolyPeriod: Number("int"),
- * //                   Profile: "CAMCORDING" || "CUSTOM" || "DEFAULT" || "HQ" || "MEZZANINE" || "ROBUST", // required
+ * //                   Profile: "CAMCORDING" || "CUSTOM" || "DEFAULT" || "HQ" || "MEZZANINE" || "ROBUST" || "VMASK", // required
  * //                   WatermarkIdLength: "ID_2048" || "ID_512",
+ * //                   VmaskProfile: { // AbWatermarkingVmaskProfile
+ * //                     EmbeddingFrequency: Number("double"), // required
+ * //                     FrequencyMode: "FRAMES" || "MILLISECONDS" || "NONE" || "PERIODICAL",
+ * //                     InitialOffset: Number("int"),
+ * //                     Preset: "CUSTOM" || "LIGHT" || "MEDIUM" || "STRONG", // required
+ * //                     PsnrHf: Number("double"),
+ * //                     PsnrLf: Number("double"),
+ * //                     SceneCut: Number("double"), // required
+ * //                     Strength: Number("double"),
+ * //                   },
  * //                 },
  * //               },
  * //               CaptionLanguageSetting: "AUTO" || "NONE",
@@ -642,12 +664,24 @@ export interface DeleteChannelCommandOutput extends DeleteChannelResponse, __Met
  * //                   EmbeddingFrequency: Number("double"), // required
  * //                   SceneCut: Number("double"), // required
  * //                   TargetPsnr: Number("double"), // required
+ * //                   FrequencyMode: "FRAMES" || "MILLISECONDS" || "NONE" || "PERIODICAL",
+ * //                   InitialOffset: Number("int"),
  * //                 },
  * //                 License: "STRING_VALUE",
  * //                 OperatorId: Number("int"), // required
  * //                 PolyPeriod: Number("int"),
- * //                 Profile: "CAMCORDING" || "CUSTOM" || "DEFAULT" || "HQ" || "MEZZANINE" || "ROBUST", // required
+ * //                 Profile: "CAMCORDING" || "CUSTOM" || "DEFAULT" || "HQ" || "MEZZANINE" || "ROBUST" || "VMASK", // required
  * //                 WatermarkIdLength: "ID_2048" || "ID_512",
+ * //                 VmaskProfile: {
+ * //                   EmbeddingFrequency: Number("double"), // required
+ * //                   FrequencyMode: "FRAMES" || "MILLISECONDS" || "NONE" || "PERIODICAL",
+ * //                   InitialOffset: Number("int"),
+ * //                   Preset: "CUSTOM" || "LIGHT" || "MEDIUM" || "STRONG", // required
+ * //                   PsnrHf: Number("double"),
+ * //                   PsnrLf: Number("double"),
+ * //                   SceneCut: Number("double"), // required
+ * //                   Strength: Number("double"),
+ * //                 },
  * //               },
  * //             },
  * //           },
@@ -655,19 +689,13 @@ export interface DeleteChannelCommandOutput extends DeleteChannelResponse, __Met
  * //             InputLossAction: "DROP_PROGRAM" || "DROP_TS" || "EMIT_PROGRAM",
  * //           },
  * //           MediaConnectRouterGroupSettings: { // MediaConnectRouterGroupSettings
- * //             AvailabilityZones: [
- * //               "STRING_VALUE",
- * //             ],
+ * //             AvailabilityZones: "<__listOf__string>",
  * //           },
  * //         },
  * //         Outputs: [ // __listOfOutput // required
  * //           { // Output
- * //             AudioDescriptionNames: [
- * //               "STRING_VALUE",
- * //             ],
- * //             CaptionDescriptionNames: [
- * //               "STRING_VALUE",
- * //             ],
+ * //             AudioDescriptionNames: "<__listOf__string>",
+ * //             CaptionDescriptionNames: "<__listOf__string>",
  * //             OutputName: "STRING_VALUE",
  * //             OutputSettings: { // OutputSettings
  * //               ArchiveOutputSettings: { // ArchiveOutputSettings
@@ -1148,6 +1176,7 @@ export interface DeleteChannelCommandOutput extends DeleteChannelResponse, __Met
  * //               Rec601Settings: {},
  * //               Rec709Settings: {},
  * //               Hlg2020Settings: {},
+ * //               DolbyVision84Settings: {},
  * //             },
  * //             FilterSettings: { // H265FilterSettings
  * //               TemporalFilterSettings: {
@@ -1468,6 +1497,10 @@ export interface DeleteChannelCommandOutput extends DeleteChannelResponse, __Met
  * //                 CaptionSynchronizationMode: "NO_VIDEO_DELAY" || "VIDEO_ALIGNED_CAPTIONS",
  * //                 InferenceFeedOutput: "STRING_VALUE",
  * //               },
+ * //               WebvttSourceSettings: { // WebvttSourceSettings
+ * //                 GroupId: "STRING_VALUE",
+ * //                 Name: "STRING_VALUE",
+ * //               },
  * //             },
  * //           },
  * //         ],
@@ -1510,13 +1543,11 @@ export interface DeleteChannelCommandOutput extends DeleteChannelResponse, __Met
  * //           },
  * //         },
  * //       },
- * //       LogicalInterfaceNames: [
- * //         "STRING_VALUE",
- * //       ],
+ * //       LogicalInterfaceNames: "<__listOf__string>",
  * //     },
  * //   ],
  * //   InputSpecification: { // InputSpecification
- * //     Codec: "MPEG2" || "AVC" || "HEVC",
+ * //     Codec: "MPEG2" || "AVC" || "HEVC" || "JPEGXS",
  * //     MaximumBitrate: "MAX_10_MBPS" || "MAX_20_MBPS" || "MAX_50_MBPS",
  * //     Resolution: "SD" || "HD" || "UHD",
  * //   },
@@ -1588,6 +1619,11 @@ export interface DeleteChannelCommandOutput extends DeleteChannelResponse, __Met
  * //     EnrichmentMethods: [ // __listOfEnrichmentMethod
  * //       "SCTE35_ELEMENTAL_INFERENCE_QUERY_PARAMS",
  * //     ],
+ * //   },
+ * //   JpegXsInputSpecification: { // JpegXsInputSpecification
+ * //     Codec: "MPEG2" || "AVC" || "HEVC" || "JPEGXS",
+ * //     MaximumBitrate: "MAX_500_MBPS",
+ * //     Resolution: "HD",
  * //   },
  * // };
  *

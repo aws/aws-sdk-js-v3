@@ -139,6 +139,7 @@ export interface ListServiceEventsCommandOutput extends ListServiceEventsRespons
  * //             availabilitySlo: "STRING_VALUE",
  * //             multiAzRtoRpo: "STRING_VALUE",
  * //             multiRegionRtoRpo: "STRING_VALUE",
+ * //             dataRecoveryTimeBetweenBackups: "STRING_VALUE",
  * //           },
  * //           assertionCreated: { // AssertionCreatedMetadata
  * //             assertionId: "STRING_VALUE",

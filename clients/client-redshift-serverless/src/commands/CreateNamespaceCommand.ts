@@ -54,6 +54,18 @@ export interface CreateNamespaceCommandOutput extends CreateNamespaceResponse, _
  *   manageAdminPassword: true || false,
  *   adminPasswordSecretKmsKeyId: "STRING_VALUE",
  *   redshiftIdcApplicationArn: "STRING_VALUE",
+ *   identityConfiguration: { // IdentityConfiguration
+ *     identityFederation: { // IdentityFederationSetting
+ *       mode: "STRING_VALUE",
+ *       inherited: true || false,
+ *     },
+ *     systemRolesFederation: { // SystemRolesFederationSetting
+ *       roles: [ // SystemRoleNameList
+ *         "STRING_VALUE",
+ *       ],
+ *       inherited: true || false,
+ *     },
+ *   },
  * };
  * const command = new CreateNamespaceCommand(input);
  * const response = await client.send(command);
@@ -87,6 +99,18 @@ export interface CreateNamespaceCommandOutput extends CreateNamespaceResponse, _
  * //       enabledAll: true || false,
  * //       lastIngestionTimes: { // S3TableLastIngestionTimeMap
  * //         "<keys>": "STRING_VALUE",
+ * //       },
+ * //     },
+ * //     identityConfiguration: { // IdentityConfiguration
+ * //       identityFederation: { // IdentityFederationSetting
+ * //         mode: "STRING_VALUE",
+ * //         inherited: true || false,
+ * //       },
+ * //       systemRolesFederation: { // SystemRolesFederationSetting
+ * //         roles: [ // SystemRoleNameList
+ * //           "STRING_VALUE",
+ * //         ],
+ * //         inherited: true || false,
  * //       },
  * //     },
  * //   },

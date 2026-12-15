@@ -5,6 +5,7 @@ const _ACw = "AwsCredentials";
 const _ADE = "AccessDeniedException";
 const _AEESAD = "AssignedEnvironmentEnterSessionActionDefinition";
 const _AEESADs = "AssignedEnvironmentExitSessionActionDefinition";
+const _AFR = "AdditionalFleetRegions";
 const _AFRFR = "AssumeFleetRoleForRead";
 const _AFRFRR = "AssumeFleetRoleForReadRequest";
 const _AFRFRRs = "AssumeFleetRoleForReadResponse";
@@ -460,6 +461,8 @@ const _MP = "ManifestProperties";
 const _MPL = "ManifestPropertiesList";
 const _MPS = "MeteredProductSummary";
 const _MPSL = "MeteredProductSummaryList";
+const _MRC = "MultiRegionConfiguration";
+const _MRJAS = "MultiRegionJobAttachmentSettings";
 const _MS = "MonitorSummary";
 const _MSe = "MembershipSummaries";
 const _MSem = "MembershipSummary";
@@ -489,7 +492,11 @@ const _QSu = "QueueSummaries";
 const _RA = "Retry-After";
 const _RBA = "ResponseBudgetAction";
 const _RBAL = "ResponseBudgetActionList";
+const _RC = "RegionConfiguration";
+const _RJAS = "RegionalJobAttachmentSetting";
+const _RJASe = "RegionalJobAttachmentSettings";
 const _RNFE = "ResourceNotFoundException";
+const _RSC = "RegionSelectionConfiguration";
 const _S = "Statistics";
 const _SAC = "StepAmountCapability";
 const _SACt = "StepAttributeCapability";
@@ -839,7 +846,9 @@ const _mPO = "maxPriorityOverride";
 const _mPOi = "minPriorityOverride";
 const _mPo = "mountPath";
 const _mR = "maxResults";
+const _mRC = "multiRegionConfiguration";
 const _mRPT = "maxRetriesPerTask";
+const _mRS = "multiRegionSettings";
 const _mT = "matchType";
 const _mWC = "maxWorkerCount";
 const _mWCi = "minWorkerCount";
@@ -915,10 +924,13 @@ const _rPF = "rootPathFormat";
 const _rPo = "rootPath";
 const _rS = "runStatus";
 const _rST = "resolvedSymbolTable";
+const _rSe = "regionSelection";
 const _rT = "resourceType";
 const _rTB = "renderingTaskBuffer";
 const _rTW = "renderingTaskWeight";
 const _rTe = "resourceTypes";
+const _re = "region";
+const _reg = "regions";
 const _ru = "runtime";
 const _s = "smithy.ts.sdk.synthetic.com.amazonaws.deadline";
 const _sA = "sessionActions";
@@ -2152,8 +2164,8 @@ export var HostPropertiesRequest$: StaticStructureSchema = [3, n0, _HPR,
 ];
 export var HostPropertiesResponse$: StaticStructureSchema = [3, n0, _HPRo,
   0,
-  [_iA, _hN, _eIA, _eIT],
-  [() => IpAddresses$, 0, 0, 0]
+  [_iA, _hN, _eIA, _eIT, _re],
+  [() => IpAddresses$, 0, 0, 0, 0]
 ];
 export var IpAddresses$: StaticStructureSchema = [3, n0, _IA,
   0,
@@ -2177,8 +2189,8 @@ export var JobAttachmentDetailsIdentifiers$: StaticStructureSchema = [3, n0, _JA
 ];
 export var JobAttachmentSettings$: StaticStructureSchema = [3, n0, _JAS,
   0,
-  [_sBN, _rP],
-  [0, 0], 2
+  [_sBN, _rP, _mRS],
+  [0, 0, () => MultiRegionJobAttachmentSettings$], 2
 ];
 export var JobDetailsEntity$: StaticStructureSchema = [3, n0, _JDE,
   0,
@@ -2565,6 +2577,11 @@ export var MonitorSummary$: StaticStructureSchema = [3, n0, _MS,
   [_mI, _dN, _su, _ur, _rA, _iCIA, _iCAA, _cA, _cB, _iCR, _uA, _uB],
   [0, 0, 0, 0, 0, 0, 0, 5, 0, 0, 5, 0], 9
 ];
+export var MultiRegionJobAttachmentSettings$: StaticStructureSchema = [3, n0, _MRJAS,
+  0,
+  [_reg],
+  [() => RegionalJobAttachmentSettings], 1
+];
 export var ParameterFilterExpression$: StaticStructureSchema = [3, n0, _PFE,
   0,
   [_n, _o, _va],
@@ -2639,6 +2656,21 @@ export var QueueSummary$: StaticStructureSchema = [3, n0, _QS,
   0,
   [_fI, _qI, _dN, _st, _dBA, _cA, _cB, _bR, _uA, _uB],
   [0, 0, 0, 0, 0, 5, 0, 0, 5, 0], 7
+];
+export var RegionalJobAttachmentSetting$: StaticStructureSchema = [3, n0, _RJAS,
+  0,
+  [_re, _sBN, _rP],
+  [0, 0, 0], 3
+];
+export var RegionConfiguration$: StaticStructureSchema = [3, n0, _RC,
+  0,
+  [_re],
+  [0], 1
+];
+export var RegionSelectionConfiguration$: StaticStructureSchema = [3, n0, _RSC,
+  0,
+  [_reg],
+  [() => AdditionalFleetRegions], 1
 ];
 export var ResponseBudgetAction$: StaticStructureSchema = [3, n0, _RBA,
   0,
@@ -2717,8 +2749,8 @@ export var ServiceManagedEc2AutoScalingConfiguration$: StaticStructureSchema = [
 ];
 export var ServiceManagedEc2FleetConfiguration$: StaticStructureSchema = [3, n0, _SMEFC,
   0,
-  [_iC, _iMO, _vC, _sPI, _pVC, _aSC],
-  [() => ServiceManagedEc2InstanceCapabilities$, () => ServiceManagedEc2InstanceMarketOptions$, () => VpcConfiguration$, 0, () => PersistentVolumeConfiguration$, () => ServiceManagedEc2AutoScalingConfiguration$], 2
+  [_iC, _iMO, _vC, _sPI, _pVC, _aSC, _mRC],
+  [() => ServiceManagedEc2InstanceCapabilities$, () => ServiceManagedEc2InstanceMarketOptions$, () => VpcConfiguration$, 0, () => PersistentVolumeConfiguration$, () => ServiceManagedEc2AutoScalingConfiguration$, () => MultiRegionConfiguration$], 2
 ];
 export var ServiceManagedEc2InstanceCapabilities$: StaticStructureSchema = [3, n0, _SMEIC,
   0,
@@ -2752,8 +2784,8 @@ export var StartSessionsStatisticsAggregationResponse$: StaticStructureSchema = 
 ];
 export var Statistics$: StaticStructureSchema = [3, n0, _S,
   0,
-  [_cou, _cIU, _rIS, _qI, _fIl, _jI, _jN, _uI, _uT, _lP, _iTn, _aST, _aET],
-  [1, () => Stats$, () => Stats$, 0, 0, 0, 0, 0, 0, 0, 0, 5, 5], 3
+  [_cou, _cIU, _rIS, _qI, _fIl, _jI, _jN, _uI, _uT, _lP, _iTn, _aST, _aET, _re],
+  [1, () => Stats$, () => Stats$, 0, 0, 0, 0, 0, 0, 0, 0, 5, 5, 0], 3
 ];
 export var Stats$: StaticStructureSchema = [3, n0, _St,
   0,
@@ -3142,6 +3174,9 @@ var AcceleratorTypes = 64 | 0;
 var AcquiredLimits: StaticListSchema = [1, n0, _ALc,
   0, () => AcquiredLimit$
 ];
+var AdditionalFleetRegions: StaticListSchema = [1, n0, _AFR,
+  0, () => RegionConfiguration$
+];
 var AllowedStorageProfileIds = 64 | 0;
 var AssignedSessionActions: StaticListSchema = [1, n0, _ASAs,
   0, [() => AssignedSessionAction$,
@@ -3342,6 +3377,9 @@ var QueueMemberList: StaticListSchema = [1, n0, _QML,
 var QueueSummaries: StaticListSchema = [1, n0, _QSu,
   0, () => QueueSummary$
 ];
+var RegionalJobAttachmentSettings: StaticListSchema = [1, n0, _RJASe,
+  0, () => RegionalJobAttachmentSetting$
+];
 var RequiredFileSystemLocationNames = 64 | 0;
 var ResponseBudgetActionList: StaticListSchema = [1, n0, _RBAL,
   0, [() => ResponseBudgetAction$,
@@ -3497,6 +3535,11 @@ export var MembershipSummary$: StaticUnionSchema = [4, n0, _MSem,
   0,
   [_far, _qu, _fle, _jo],
   [() => FarmMember$, () => QueueMember$, () => FleetMember$, () => JobMember$]
+];
+export var MultiRegionConfiguration$: StaticUnionSchema = [4, n0, _MRC,
+  0,
+  [_rSe],
+  [() => RegionSelectionConfiguration$]
 ];
 export var SchedulingConfiguration$: StaticUnionSchema = [4, n0, _SCc,
   0,

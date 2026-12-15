@@ -49,6 +49,7 @@ const _AMSss = "AssetModelSummaries";
 const _AP = "ActionPayload";
 const _APBV = "AssetPropertyBindingValue";
 const _APBVF = "AssetPropertyBindingValueFilter";
+const _APC = "ArtifactsPersistenceConfiguration";
 const _APP = "AssetPropertyPath";
 const _APPS = "AssetPropertyPathSegment";
 const _APS = "AccessPolicySummary";
@@ -347,6 +348,9 @@ const _DLOR = "DescribeLoggingOptionsRequest";
 const _DLORe = "DescribeLoggingOptionsResponse";
 const _DP = "DeletePipeline";
 const _DPE = "DetailedPipelineError";
+const _DPEA = "DeletePipelineExecutionArtifacts";
+const _DPEAR = "DeletePipelineExecutionArtifactsRequest";
+const _DPEARe = "DeletePipelineExecutionArtifactsResponse";
 const _DPER = "DescribePipelineExecutionRequest";
 const _DPERe = "DescribePipelineExecutionResponse";
 const _DPEe = "DescribePipelineExecution";
@@ -679,6 +683,9 @@ const _RE = "ResourceError";
 const _RL = "RowList";
 const _RNFE = "ResourceNotFoundException";
 const _RP = "RetentionPeriod";
+const _RPE = "RedrivePipelineExecution";
+const _RPER = "RedrivePipelineExecutionRequest";
+const _RPERe = "RedrivePipelineExecutionResponse";
 const _RS = "ResourceStatus";
 const _RSe = "ResponseStream";
 const _RT = "ResolveTo";
@@ -842,16 +849,20 @@ const _aMTs = "assetModelTypes";
 const _aMV = "assetModelVersion";
 const _aN = "actionName";
 const _aNs = "assetName";
+const _aNt = "attemptNumber";
 const _aP = "assetProperty";
 const _aPA = "accessPolicyArn";
 const _aPAc = "accessPointArn";
+const _aPC = "artifactsPersistenceConfiguration";
 const _aPCD = "accessPolicyCreationDate";
+const _aPEA = "artifactsPersistenceExpiresAt";
 const _aPI = "accessPolicyIdentity";
 const _aPIc = "accessPolicyId";
 const _aPLUD = "accessPolicyLastUpdateDate";
 const _aPP = "accessPolicyPermission";
 const _aPR = "accessPolicyResource";
-const _aPS = "accessPolicySummaries";
+const _aPS = "artifactsPersistenceStatus";
+const _aPSc = "accessPolicySummaries";
 const _aPSs = "assetPropertySummaries";
 const _aPV = "assetPropertyValue";
 const _aPVH = "assetPropertyValueHistory";
@@ -914,6 +925,7 @@ const _cMV = "computationModelVersion";
 const _cN = "columnNames";
 const _cNED = "computeNodeExecutionDetails";
 const _cNN = "computeNodeName";
+const _cNNo = "computeNodeNames";
 const _cNa = "capabilityNamespace";
 const _cNo = "computeNodes";
 const _cOE = "conflictingOperationException";
@@ -974,6 +986,7 @@ const _da = "data";
 const _dat = "dataset";
 const _de = "details";
 const _e = "error";
+const _eAPCO = "executionArtifactsPersistenceConfigurationOverrides";
 const _eC = "errorCode";
 const _eCn = "encryptionConfiguration";
 const _eD = "endDate";
@@ -1025,6 +1038,7 @@ const _f = "files";
 const _fA = "failedAssociations";
 const _fC = "forwardingConfig";
 const _fD = "failedDisassociations";
+const _fERIH = "failedExecutionRetentionInHours";
 const _fF = "fileFormat";
 const _fM = "failureMessage";
 const _fPS = "framesPerSecond";
@@ -1501,6 +1515,11 @@ export var ApplicationSummary$: StaticStructureSchema = [3, n0, _ASp,
   [_ar, _i, _n, _st, _cA, _wN],
   [0, 0, 0, 0, 4, 0], 6
 ];
+export var ArtifactsPersistenceConfiguration$: StaticStructureSchema = [3, n0, _APC,
+  0,
+  [_fERIH],
+  [1], 1
+];
 export var AssetBindingValueFilter$: StaticStructureSchema = [3, n0, _ABVF,
   0,
   [_aIs],
@@ -1968,8 +1987,8 @@ export var ComputeNode$: StaticStructureSchema = [3, n0, _CN,
 ];
 export var ComputeNodeExecutionDetails$: StaticStructureSchema = [3, n0, _CNED,
   0,
-  [_cNN, _tN, _tA, _tV, _dO, _st, _sTt, _eTn, _eEV, _eMx],
-  [0, 0, 0, 0, 64 | 0, () => ComputeNodeExecutionStatus$, 4, 4, [() => ExecutionEnvironmentVariablesMap, 0], () => MountList], 6
+  [_cNN, _tN, _tA, _tV, _dO, _st, _aNt, _sTt, _eTn, _eEV, _eMx],
+  [0, 0, 0, 0, 64 | 0, () => ComputeNodeExecutionStatus$, 1, 4, 4, [() => ExecutionEnvironmentVariablesMap, 0], () => MountList], 6
 ];
 export var ComputeNodeExecutionStateDetails$: StaticStructureSchema = [3, n0, _CNESD,
   0,
@@ -2123,8 +2142,8 @@ export var CreateGatewayResponse$: StaticStructureSchema = [3, n0, _CGRr,
 ];
 export var CreatePipelineRequest$: StaticStructureSchema = [3, n0, _CPR,
   0,
-  [_wN, _pN, _comp, _d, _eV, _ta, _cT],
-  [[0, 1], 0, [() => ComputeNodeList, 0], 0, [() => EnvironmentVariablesMap, 0], 128 | 0, [0, 4]], 3
+  [_wN, _pN, _comp, _d, _eV, _aPC, _ta, _cT],
+  [[0, 1], 0, [() => ComputeNodeList, 0], 0, [() => EnvironmentVariablesMap, 0], () => ArtifactsPersistenceConfiguration$, 128 | 0, [0, 4]], 3
 ];
 export var CreatePipelineResponse$: StaticStructureSchema = [3, n0, _CPRr,
   0,
@@ -2355,6 +2374,16 @@ export var DeleteGatewayRequest$: StaticStructureSchema = [3, n0, _DGR,
   0,
   [_gI],
   [[0, 1]], 1
+];
+export var DeletePipelineExecutionArtifactsRequest$: StaticStructureSchema = [3, n0, _DPEAR,
+  0,
+  [_wN, _pN, _pEI],
+  [[0, 1], [0, 1], [0, 1]], 3
+];
+export var DeletePipelineExecutionArtifactsResponse$: StaticStructureSchema = [3, n0, _DPEARe,
+  0,
+  [_aPS],
+  [0], 1
 ];
 export var DeletePipelineRequest$: StaticStructureSchema = [3, n0, _DPR,
   0,
@@ -2628,8 +2657,8 @@ export var DescribePipelineExecutionRequest$: StaticStructureSchema = [3, n0, _D
 ];
 export var DescribePipelineExecutionResponse$: StaticStructureSchema = [3, n0, _DPERe,
   0,
-  [_pEI, _pN, _wN, _pV, _st, _rEV, _cNED, _sTt, _eTn, _rMO, _ePx, _nT],
-  [0, 0, 0, 0, () => PipelineExecutionStatus$, [() => ExecutionEnvironmentVariables$, 0], [() => ComputeNodeExecutionDetailsList, 0], 4, 4, () => MountOverrides$, 1, 0], 7
+  [_pEI, _pN, _wN, _pV, _st, _rEV, _cNED, _sTt, _eTn, _rMO, _ePx, _aPC, _aPS, _aPEA, _nT],
+  [0, 0, 0, 0, () => PipelineExecutionStatus$, [() => ExecutionEnvironmentVariables$, 0], [() => ComputeNodeExecutionDetailsList, 0], 4, 4, () => MountOverrides$, 1, () => ArtifactsPersistenceConfiguration$, 0, 4, 0], 7
 ];
 export var DescribePipelineRequest$: StaticStructureSchema = [3, n0, _DPRes,
   0,
@@ -2638,8 +2667,8 @@ export var DescribePipelineRequest$: StaticStructureSchema = [3, n0, _DPRes,
 ];
 export var DescribePipelineResponse$: StaticStructureSchema = [3, n0, _DPResc,
   0,
-  [_pN, _wN, _pAi, _ve, _comp, _st, _cA, _uA, _d, _eV],
-  [0, 0, 0, 0, [() => ComputeNodeList, 0], () => ResourceStatus$, 4, 4, 0, [() => EnvironmentVariablesMap, 0]], 8
+  [_pN, _wN, _pAi, _ve, _comp, _st, _cA, _uA, _d, _eV, _aPC],
+  [0, 0, 0, 0, [() => ComputeNodeList, 0], () => ResourceStatus$, 4, 4, 0, [() => EnvironmentVariablesMap, 0], () => ArtifactsPersistenceConfiguration$], 8
 ];
 export var DescribePortalRequest$: StaticStructureSchema = [3, n0, _DPRescr,
   0,
@@ -3053,7 +3082,7 @@ export var ListAccessPoliciesRequest$: StaticStructureSchema = [3, n0, _LAPR,
 ];
 export var ListAccessPoliciesResponse$: StaticStructureSchema = [3, n0, _LAPRi,
   0,
-  [_aPS, _nT],
+  [_aPSc, _nT],
   [() => AccessPolicySummaries, 0], 1
 ];
 export var ListActionsRequest$: StaticStructureSchema = [3, n0, _LAR,
@@ -3606,6 +3635,16 @@ export var QuerySummary$: StaticStructureSchema = [3, n0, _QSuer,
   [_qI, _st, _sAu, _cAo],
   [0, 0, 4, 4], 3
 ];
+export var RedrivePipelineExecutionRequest$: StaticStructureSchema = [3, n0, _RPER,
+  0,
+  [_wN, _pN, _pEI, _cNNo, _cT],
+  [[0, 1], [0, 1], [0, 1], 64 | 0, [0, 4]], 3
+];
+export var RedrivePipelineExecutionResponse$: StaticStructureSchema = [3, n0, _RPERe,
+  0,
+  [_pEI, _cNNo],
+  [0, 64 | 0], 2
+];
 export var Reference$: StaticStructureSchema = [3, n0, _R,
   0,
   [_dat],
@@ -3683,8 +3722,8 @@ export var SourceDetail$: StaticStructureSchema = [3, n0, _SD,
 ];
 export var StartPipelineExecutionRequest$: StaticStructureSchema = [3, n0, _SPER,
   0,
-  [_wN, _pN, _eEVO, _eMO, _ePx, _cT],
-  [[0, 1], [0, 1], [() => ExecutionEnvironmentVariables$, 0], () => MountOverrides$, 1, [0, 4]], 2
+  [_wN, _pN, _eEVO, _eMO, _ePx, _eAPCO, _cT],
+  [[0, 1], [0, 1], [() => ExecutionEnvironmentVariables$, 0], () => MountOverrides$, 1, () => ArtifactsPersistenceConfiguration$, [0, 4]], 2
 ];
 export var StartPipelineExecutionResponse$: StaticStructureSchema = [3, n0, _SPERt,
   0,
@@ -3878,8 +3917,8 @@ export var UpdateGatewayRequest$: StaticStructureSchema = [3, n0, _UGR,
 ];
 export var UpdatePipelineRequest$: StaticStructureSchema = [3, n0, _UPR,
   0,
-  [_wN, _pN, _d, _eV, _comp],
-  [[0, 1], [0, 1], 0, [() => EnvironmentVariablesMap, 0], [() => ComputeNodeList, 0]], 2
+  [_wN, _pN, _d, _eV, _aPC, _comp],
+  [[0, 1], [0, 1], 0, [() => EnvironmentVariablesMap, 0], () => ArtifactsPersistenceConfiguration$, [() => ComputeNodeList, 0]], 2
 ];
 export var UpdatePipelineResponse$: StaticStructureSchema = [3, n0, _UPRp,
   0,
@@ -4256,6 +4295,7 @@ var Qualities = 64 | 0;
 var QuerySummaryList: StaticListSchema = [1, n0, _QSL,
   0, () => QuerySummary$
 ];
+var RedriveComputeNodeNameList = 64 | 0;
 var Result: StaticListSchema = [1, n0, _Res,
   { [_sp]: 1 }, 0
 ];
@@ -4471,6 +4511,9 @@ export var DeleteGateway$: StaticOperationSchema = [9, n0, _DG,
 ];
 export var DeletePipeline$: StaticOperationSchema = [9, n0, _DP,
   { [_end]: ["api."], [_ht]: ["DELETE", "/workspaces/{workspaceName}/pipelines/{pipelineName}", 200] }, () => DeletePipelineRequest$, () => DeletePipelineResponse$
+];
+export var DeletePipelineExecutionArtifacts$: StaticOperationSchema = [9, n0, _DPEA,
+  { [_end]: ["data."], [_ht]: ["DELETE", "/workspaces/{workspaceName}/pipelines/{pipelineName}/executions/{pipelineExecutionId}/artifacts", 202] }, () => DeletePipelineExecutionArtifactsRequest$, () => DeletePipelineExecutionArtifactsResponse$
 ];
 export var DeletePortal$: StaticOperationSchema = [9, n0, _DPe,
   { [_end]: ["monitor."], [_ht]: ["DELETE", "/portals/{portalId}", 202] }, () => DeletePortalRequest$, () => DeletePortalResponse$
@@ -4732,6 +4775,9 @@ export var PutLoggingOptions$: StaticOperationSchema = [9, n0, _PLO,
 ];
 export var PutStorageConfiguration$: StaticOperationSchema = [9, n0, _PSC,
   { [_end]: ["api."], [_ht]: ["POST", "/configuration/account/storage", 200] }, () => PutStorageConfigurationRequest$, () => PutStorageConfigurationResponse$
+];
+export var RedrivePipelineExecution$: StaticOperationSchema = [9, n0, _RPE,
+  { [_end]: ["data."], [_ht]: ["POST", "/workspaces/{workspaceName}/pipelines/{pipelineName}/executions/{pipelineExecutionId}/redrive", 202] }, () => RedrivePipelineExecutionRequest$, () => RedrivePipelineExecutionResponse$
 ];
 export var StartPipelineExecution$: StaticOperationSchema = [9, n0, _SPE,
   { [_end]: ["data."], [_ht]: ["POST", "/workspaces/{workspaceName}/pipelines/{pipelineName}/executions", 202] }, () => StartPipelineExecutionRequest$, () => StartPipelineExecutionResponse$

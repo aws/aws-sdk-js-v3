@@ -44,6 +44,10 @@ export interface DescribeMlflowAppCommandOutput extends DescribeMlflowAppRespons
  * //   MlflowVersion: "STRING_VALUE",
  * //   RoleArn: "STRING_VALUE",
  * //   KmsKeyId: "STRING_VALUE",
+ * //   AccessControlConfiguration: { // AccessControlConfiguration
+ * //     Status: "ENABLED" || "DISABLED",
+ * //     AdminPrincipalArn: "STRING_VALUE",
+ * //   },
  * //   Status: "Creating" || "Created" || "CreateFailed" || "Updating" || "Updated" || "UpdateFailed" || "Deleting" || "DeleteFailed" || "Deleted",
  * //   ModelRegistrationMode: "AutoModelRegistrationEnabled" || "AutoModelRegistrationDisabled",
  * //   AccountDefaultStatus: "ENABLED" || "DISABLED",

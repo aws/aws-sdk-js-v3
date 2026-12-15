@@ -1,4 +1,6 @@
 import {
+  AccessContribution$,
+  AccessDecision$,
   AccessDeniedException,
   AccessDeniedException$,
   AddLFTagsToResource$,
@@ -9,6 +11,10 @@ import {
   AllRowsWildcard$,
   AlreadyExistsException,
   AlreadyExistsException$,
+  AnalyzeAccess$,
+  AnalyzeAccessCommand,
+  AnalyzeAccessRequest$,
+  AnalyzeAccessResponse$,
   AnyResource$,
   AnyResourceSupportedTypes,
   ApplicationStatus,
@@ -36,6 +42,7 @@ import {
   CancelTransactionRequest$,
   CancelTransactionResponse$,
   CatalogResource$,
+  CellFilter$,
   Column$,
   ColumnLFTag$,
   ColumnWildcard$,
@@ -49,6 +56,8 @@ import {
   Condition$,
   ConflictException,
   ConflictException$,
+  ContextAttribute$,
+  ContextAttributeProviderType,
   CreateDataCellsFilter$,
   CreateDataCellsFilterCommand,
   CreateDataCellsFilterRequest$,
@@ -143,6 +152,11 @@ import {
   ExtendTransactionRequest$,
   ExtendTransactionResponse$,
   ExternalFilteringConfiguration$,
+  FederationSourceErrorCode,
+  FederationSourceException,
+  FederationSourceException$,
+  FederationSourceRetryableException,
+  FederationSourceRetryableException$,
   FieldNameString,
   FilterCondition$,
   GetDataCellsFilter$,
@@ -223,6 +237,7 @@ import {
   GrantPermissionsCommand,
   GrantPermissionsRequest$,
   GrantPermissionsResponse$,
+  IdpSettings$,
   InternalServiceException,
   InternalServiceException$,
   InvalidInputException,
@@ -334,9 +349,12 @@ import {
   RevokePermissionsCommand,
   RevokePermissionsRequest$,
   RevokePermissionsResponse$,
+  RLSContribution$,
   RLSPolicy$,
   RLSPolicyAttachment$,
   RLSPolicyResource$,
+  RLSPolicyStatus,
+  RLSPolicyStatusReason,
   RowFilter$,
   SearchDatabasesByLFTags$,
   SearchDatabasesByLFTagsCommand,
@@ -346,6 +364,7 @@ import {
   SearchTablesByLFTagsCommand,
   SearchTablesByLFTagsRequest$,
   SearchTablesByLFTagsResponse$,
+  SelectActionDetails$,
   ServiceAuthorization,
   ServiceIntegrationUnion$,
   StartQueryPlanning$,
@@ -426,6 +445,8 @@ assert(typeof LakeFormation === "function");
 // commands
 assert(typeof AddLFTagsToResourceCommand === "function");
 assert(typeof AddLFTagsToResource$ === "object");
+assert(typeof AnalyzeAccessCommand === "function");
+assert(typeof AnalyzeAccess$ === "object");
 assert(typeof AssumeDecoratedRoleWithSAMLCommand === "function");
 assert(typeof AssumeDecoratedRoleWithSAML$ === "object");
 assert(typeof AttachRLSPolicyCommand === "function");
@@ -567,10 +588,14 @@ assert(typeof UpdateTableObjects$ === "object");
 assert(typeof UpdateTableStorageOptimizerCommand === "function");
 assert(typeof UpdateTableStorageOptimizer$ === "object");
 // structural schemas
+assert(typeof AccessContribution$ === "object");
+assert(typeof AccessDecision$ === "object");
 assert(typeof AddLFTagsToResourceRequest$ === "object");
 assert(typeof AddLFTagsToResourceResponse$ === "object");
 assert(typeof AddObjectInput$ === "object");
 assert(typeof AllRowsWildcard$ === "object");
+assert(typeof AnalyzeAccessRequest$ === "object");
+assert(typeof AnalyzeAccessResponse$ === "object");
 assert(typeof AnyResource$ === "object");
 assert(typeof AssumeDecoratedRoleWithSAMLRequest$ === "object");
 assert(typeof AssumeDecoratedRoleWithSAMLResponse$ === "object");
@@ -586,12 +611,14 @@ assert(typeof BatchRevokePermissionsResponse$ === "object");
 assert(typeof CancelTransactionRequest$ === "object");
 assert(typeof CancelTransactionResponse$ === "object");
 assert(typeof CatalogResource$ === "object");
+assert(typeof CellFilter$ === "object");
 assert(typeof Column$ === "object");
 assert(typeof ColumnLFTag$ === "object");
 assert(typeof ColumnWildcard$ === "object");
 assert(typeof CommitTransactionRequest$ === "object");
 assert(typeof CommitTransactionResponse$ === "object");
 assert(typeof Condition$ === "object");
+assert(typeof ContextAttribute$ === "object");
 assert(typeof CreateDataCellsFilterRequest$ === "object");
 assert(typeof CreateDataCellsFilterResponse$ === "object");
 assert(typeof CreateLakeFormationIdentityCenterConfigurationRequest$ === "object");
@@ -680,6 +707,7 @@ assert(typeof GetWorkUnitsRequest$ === "object");
 assert(typeof GetWorkUnitsResponse$ === "object");
 assert(typeof GrantPermissionsRequest$ === "object");
 assert(typeof GrantPermissionsResponse$ === "object");
+assert(typeof IdpSettings$ === "object");
 assert(typeof LakeFormationOptInsInfo$ === "object");
 assert(typeof LFTag$ === "object");
 assert(typeof LFTagError$ === "object");
@@ -727,6 +755,7 @@ assert(typeof Resource$ === "object");
 assert(typeof ResourceInfo$ === "object");
 assert(typeof RevokePermissionsRequest$ === "object");
 assert(typeof RevokePermissionsResponse$ === "object");
+assert(typeof RLSContribution$ === "object");
 assert(typeof RLSPolicy$ === "object");
 assert(typeof RLSPolicyAttachment$ === "object");
 assert(typeof RLSPolicyResource$ === "object");
@@ -735,6 +764,7 @@ assert(typeof SearchDatabasesByLFTagsRequest$ === "object");
 assert(typeof SearchDatabasesByLFTagsResponse$ === "object");
 assert(typeof SearchTablesByLFTagsRequest$ === "object");
 assert(typeof SearchTablesByLFTagsResponse$ === "object");
+assert(typeof SelectActionDetails$ === "object");
 assert(typeof ServiceIntegrationUnion$ === "object");
 assert(typeof StartQueryPlanningRequest$ === "object");
 assert(typeof StartQueryPlanningResponse$ === "object");
@@ -774,9 +804,11 @@ assert(typeof WriteOperation$ === "object");
 assert(typeof AnyResourceSupportedTypes === "object");
 assert(typeof ApplicationStatus === "object");
 assert(typeof ComparisonOperator === "object");
+assert(typeof ContextAttributeProviderType === "object");
 assert(typeof CredentialsScope === "object");
 assert(typeof DataLakeResourceType === "object");
 assert(typeof EnableStatus === "object");
+assert(typeof FederationSourceErrorCode === "object");
 assert(typeof FieldNameString === "object");
 assert(typeof OptimizerType === "object");
 assert(typeof Permission === "object");
@@ -784,6 +816,8 @@ assert(typeof PermissionType === "object");
 assert(typeof QueryStateString === "object");
 assert(typeof ResourceShareType === "object");
 assert(typeof ResourceType === "object");
+assert(typeof RLSPolicyStatus === "object");
+assert(typeof RLSPolicyStatusReason === "object");
 assert(typeof ServiceAuthorization === "object");
 assert(typeof TransactionStatus === "object");
 assert(typeof TransactionStatusFilter === "object");
@@ -802,6 +836,10 @@ assert(EntityNotFoundException.prototype instanceof LakeFormationServiceExceptio
 assert(typeof EntityNotFoundException$ === "object");
 assert(ExpiredException.prototype instanceof LakeFormationServiceException);
 assert(typeof ExpiredException$ === "object");
+assert(FederationSourceException.prototype instanceof LakeFormationServiceException);
+assert(typeof FederationSourceException$ === "object");
+assert(FederationSourceRetryableException.prototype instanceof LakeFormationServiceException);
+assert(typeof FederationSourceRetryableException$ === "object");
 assert(GlueEncryptionException.prototype instanceof LakeFormationServiceException);
 assert(typeof GlueEncryptionException$ === "object");
 assert(InternalServiceException.prototype instanceof LakeFormationServiceException);

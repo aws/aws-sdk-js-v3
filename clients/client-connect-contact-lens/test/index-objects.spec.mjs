@@ -1,6 +1,9 @@
 import {
   AccessDeniedException,
   AccessDeniedException$,
+  AutomatedInteractionSummary$,
+  AutomatedInteractionSummaryFailureCode,
+  AutomatedInteractionSummaryStatus,
   Categories$,
   CategoriesAttributeAndCondition$,
   CategoriesAttributeFilter$,
@@ -12,6 +15,8 @@ import {
   ExtractedInformation$,
   ExtractedInformationFailureCode,
   ExtractedInformationValue$,
+  InputType,
+  InteractionStage,
   InternalServiceException,
   InternalServiceException$,
   InvalidRequestException,
@@ -45,6 +50,7 @@ assert(typeof ConnectContactLens === "function");
 assert(typeof ListRealtimeContactAnalysisSegmentsCommand === "function");
 assert(typeof ListRealtimeContactAnalysisSegments$ === "object");
 // structural schemas
+assert(typeof AutomatedInteractionSummary$ === "object");
 assert(typeof Categories$ === "object");
 assert(typeof CategoriesAttributeAndCondition$ === "object");
 assert(typeof CategoriesAttributeFilter$ === "object");
@@ -62,7 +68,11 @@ assert(typeof RealTimeContactAnalysisSegmentsFilter$ === "object");
 assert(typeof TagCondition$ === "object");
 assert(typeof Transcript$ === "object");
 // enums
+assert(typeof AutomatedInteractionSummaryFailureCode === "object");
+assert(typeof AutomatedInteractionSummaryStatus === "object");
 assert(typeof ExtractedInformationFailureCode === "object");
+assert(typeof InputType === "object");
+assert(typeof InteractionStage === "object");
 assert(typeof PostContactSummaryFailureCode === "object");
 assert(typeof PostContactSummaryStatus === "object");
 assert(typeof SentimentValue === "object");

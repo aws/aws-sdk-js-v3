@@ -276,6 +276,13 @@ export interface GetKnowledgeBaseCommandOutput extends GetKnowledgeBaseResponse,
  * //         searchability: "ENABLED" || "DISABLED", // required
  * //       },
  * //     ],
+ * //     userContextModeForRetrieval: "API_INPUT_ONLY" || "IDENTITY_ENHANCED_SESSION_ELSE_API_INPUT" || "IDENTITY_ENHANCED_SESSION",
+ * //     trustedIdentitySources: [ // TrustedIdentitySources
+ * //       { // TrustedIdentitySource Union: only one key present
+ * //         identityStoreArn: "STRING_VALUE",
+ * //         identityProviderArn: "STRING_VALUE",
+ * //       },
+ * //     ],
  * //   },
  * // };
  *

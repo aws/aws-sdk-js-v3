@@ -124,7 +124,7 @@ export interface ValidationExceptionField {
  */
 export interface CancelMembershipRequest {
   /**
-   * <p>Required element used in combination with CancelMembershipRequest to identify the membership ID to cancel. </p>
+   * <p>The unique identifier of the membership to cancel.</p>
    * @public
    */
   membershipId: string | undefined;
@@ -135,7 +135,7 @@ export interface CancelMembershipRequest {
  */
 export interface CancelMembershipResponse {
   /**
-   * <p>The response element providing responses for requests to CancelMembershipRequest.</p>
+   * <p>The unique identifier of the membership that was canceled.</p>
    * @public
    */
   membershipId: string | undefined;
@@ -878,91 +878,91 @@ export interface ListCommentsResponse {
  */
 export interface ListInvestigationsRequest {
   /**
-   * <p>Investigation performed by an agent for a security incident request</p>
+   * <p>An optional string that, if supplied, must be copied from the output of a previous call to ListInvestigations. When provided in this manner, the API fetches the next page of results.</p>
    * @public
    */
   nextToken?: string | undefined;
 
   /**
-   * <p>Investigation performed by an agent for a security incident request, returning max results</p>
+   * <p>Optional element for ListInvestigations to limit the number of responses.</p>
    * @public
    */
   maxResults?: number | undefined;
 
   /**
-   * <p>Investigation performed by an agent for a security incident per caseID</p>
+   * <p>Required element that specifies the unique identifier of the case for which to list investigations.</p>
    * @public
    */
   caseId: string | undefined;
 }
 
 /**
- * <p>Represents user feedback for an investigation result. This structure captures the user's evaluation of the investigation's quality, usefulness, and any additional comments.</p>
+ * <p>Contains user feedback about an investigation action, including ratings and comments to help improve investigation quality.</p>
  * @public
  */
 export interface InvestigationFeedback {
   /**
-   * <p>User assessment of the investigation result's quality and helpfulness. This rating indicates how valuable the investigation findings were in addressing the case.</p>
+   * <p>A rating indicating how useful the investigation action was to the user.</p>
    * @public
    */
   usefulness?: UsefulnessRating | undefined;
 
   /**
-   * <p>Optional user comments providing additional context about the investigation feedback. This allows users to explain their rating or provide suggestions for improvement.</p>
+   * <p>Optional text feedback providing additional details about the usefulness rating or suggestions for improvement.</p>
    * @public
    */
   comment?: string | undefined;
 
   /**
-   * <p>ISO 8601 timestamp when the feedback was submitted. This records when the user provided their assessment of the investigation results.</p>
+   * <p>The timestamp when the feedback was submitted.</p>
    * @public
    */
   submittedAt?: Date | undefined;
 }
 
 /**
- * <p>Represents an investigation action performed within a case. This structure captures the details of an automated or manual investigation, including its status, results, and user feedback.</p>
+ * <p>Represents a specific action or recommendation generated during a security investigation. Investigation actions provide guidance on steps to take in response to security incidents.</p>
  * @public
  */
 export interface InvestigationAction {
   /**
-   * <p>The unique identifier for this investigation action. This ID is used to track and reference the specific investigation throughout its lifecycle.</p>
+   * <p>The unique identifier of the investigation to which this action belongs.</p>
    * @public
    */
   investigationId: string | undefined;
 
   /**
-   * <p>The type of investigation action being performed. This categorizes the investigation method or approach used in the case.</p>
+   * <p>The type or category of the investigation action, indicating the nature of the recommended step (e.g., containment, remediation, analysis).</p>
    * @public
    */
   actionType: ActionType | undefined;
 
   /**
-   * <p>Human-readable summary of the investigation focus. This provides a brief description of what the investigation is examining or analyzing.</p>
+   * <p>A brief, descriptive title summarizing the investigation action.</p>
    * @public
    */
   title: string | undefined;
 
   /**
-   * <p>Detailed investigation results in rich markdown format. This field contains the comprehensive findings, analysis, and conclusions from the investigation.</p>
+   * <p>Detailed information about the investigation action, including specific steps, context, and guidance for implementation.</p>
    * @public
    */
   content: string | undefined;
 
   /**
-   * <p>The current execution status of the investigation. This indicates whether the investigation is pending, in progress, completed, or failed.</p>
+   * <p>The current status of the investigation action (e.g., pending, in progress, completed, dismissed).</p>
    * @public
    */
   status: ExecutionStatus | undefined;
 
   /**
-   * <p>ISO 8601 timestamp of the most recent status update. This indicates when the investigation was last modified or when its status last changed.</p>
+   * <p>The timestamp when the investigation action was last modified or updated.</p>
    * @public
    */
   lastUpdated: Date | undefined;
 
   /**
-   * <p>User feedback for this investigation result. This contains the user's assessment and comments about the quality and usefulness of the investigation findings.</p>
+   * <p>User feedback associated with this investigation action, including usefulness ratings and comments.</p>
    * @public
    */
   feedback?: InvestigationFeedback | undefined;
@@ -973,13 +973,13 @@ export interface InvestigationAction {
  */
 export interface ListInvestigationsResponse {
   /**
-   * <p>Investigation performed by an agent for a security incident for next Token</p>
+   * <p>An optional string that, if supplied on subsequent calls to ListInvestigations, allows the API to fetch the next page of results.</p>
    * @public
    */
   nextToken?: string | undefined;
 
   /**
-   * <p>Investigation performed by an agent for a security incid…Unique identifier for the specific investigation&gt;</p>
+   * <p>A list of investigation actions associated with the returned investigations. Each action represents a specific step or activity performed during the investigation process.</p>
    * @public
    */
   investigationActions: InvestigationAction[] | undefined;
@@ -990,31 +990,32 @@ export interface ListInvestigationsResponse {
  */
 export interface SendFeedbackRequest {
   /**
-   * <p>Send feedback based on request caseID</p>
+   * <p>Required element that specifies the unique identifier of the case for which to submit feedback.</p>
    * @public
    */
   caseId: string | undefined;
 
   /**
-   * <p>Send feedback based on request result ID</p>
+   * <p>The unique identifier of the investigation result or action for which feedback is being provided.</p>
    * @public
    */
   resultId: string | undefined;
 
   /**
-   * <p>Required enum value indicating user assessment of result q.....</p>
+   * <p>A rating indicating how useful the investigation result or action was. This helps improve future recommendations and investigation quality.</p>
    * @public
    */
   usefulness: UsefulnessRating | undefined;
 
   /**
-   * <p>Send feedback based on request comments</p>
+   * <p>Optional text feedback providing additional context or details about the usefulness rating. This can include specific suggestions for improvement or explanations of the rating.</p>
    * @public
    */
   comment?: string | undefined;
 }
 
 /**
+ * <p>The response from the SendFeedback operation.</p>
  * @public
  */
 export interface SendFeedbackResponse {}
@@ -1120,7 +1121,7 @@ export interface UpdateCaseRequest {
   impactedAccountsToDelete?: string[] | undefined;
 
   /**
-   * <p>Update the case request with case metadata</p>
+   * <p>Metadata entries to update for the case. This allows you to modify custom key-value pairs associated with the case for organizational and tracking purposes.</p>
    * @public
    */
   caseMetadata?: CaseMetadataEntry[] | undefined;
@@ -1210,7 +1211,7 @@ export interface UpdateResolverTypeRequest {
   caseId: string | undefined;
 
   /**
-   * <p>Required element for UpdateResolverType to identify the new resolver.</p>
+   * <p>Required element for UpdateResolverType to identify the new resolver.</p> <p>Valid values are <code>AWS</code> (for AWS-supported) or <code>Self</code> (for Self-managed). Note that you can only transition from Self-managed to AWS-supported. Attempting to change an AWS-supported case to Self-managed will result in an error.</p>
    * @public
    */
   resolverType: ResolverType | undefined;
@@ -1233,7 +1234,7 @@ export interface UpdateResolverTypeResponse {
   caseStatus?: CaseStatus | undefined;
 
   /**
-   * <p>Response element for UpdateResolver identifying the current resolver of the case.</p>
+   * <p>Response element for UpdateResolver identifying the current resolver of the case.</p> <p>This value will be <code>AWS</code> after a successful transition from Self-managed to AWS-supported.</p>
    * @public
    */
   resolverType?: ResolverType | undefined;
@@ -1310,7 +1311,7 @@ export interface CreateMembershipRequest {
   incidentResponseTeam: IncidentResponder[] | undefined;
 
   /**
-   * <p>Optional element to enable the monitoring and investigation opt-in features for the service.</p>
+   * <p>A list of optional features to enable for the membership. These features provide additional capabilities beyond the standard membership functionality.</p>
    * @public
    */
   optInFeatures?: OptInFeature[] | undefined;
@@ -1344,19 +1345,19 @@ export interface CreateMembershipResponse {
  */
 export interface GetFindingMetricsRequest {
   /**
-   * The membership ID to retrieve metrics for.
+   * <p>The unique identifier of the membership to retrieve finding-lifecycle metrics for.</p>
    * @public
    */
   membershipId: string | undefined;
 
   /**
-   * The start of the day-aligned UTC window, inclusive.
+   * <p>The start of the date range to retrieve metrics for. This value is the beginning of a day-aligned UTC window and is inclusive.</p>
    * @public
    */
   startDate: Date | undefined;
 
   /**
-   * The end of the day-aligned UTC window, inclusive.
+   * <p>The end of the date range to retrieve metrics for. This value is the end of a day-aligned UTC window and is inclusive.</p>
    * @public
    */
   endDate: Date | undefined;
@@ -1368,70 +1369,97 @@ export interface GetFindingMetricsRequest {
  */
 export interface GetFindingMetricsResponse {
   /**
-   * The number of findings ingested from AWS Security Hub during the requested date range.
+   * <p>The number of findings ingested from AWS Security Hub during the requested date range.</p>
    * @public
    */
   findingsIngestedSecurityHub: number | undefined;
 
   /**
-   * The number of findings ingested from Amazon GuardDuty during the requested date range.
+   * <p>The number of findings ingested from Amazon GuardDuty during the requested date range.</p>
    * @public
    */
   findingsIngestedGuardDuty: number | undefined;
 
   /**
-   * The number of findings triaged during the requested date range.
+   * <p>The number of findings triaged during the requested date range.</p>
    * @public
    */
   findingsTriaged: number | undefined;
 
   /**
-   * The number of triaged findings that were closed as false positives during the requested date range.
+   * <p>The number of triaged findings that were closed as false positives during the requested date range.</p>
    * @public
    */
   findingsTriagedFalsePositive: number | undefined;
 
   /**
-   * The number of findings investigated during the requested date range.
+   * The total number of findings attached to an investigation during the requested date range,
+   * before deduplicating to origin findings. This is the wide end of the investigation flow;
+   * `findingsInvestigated` is the deduplicated (origin-finding) subset.
+   * Optional (additive): older producers deployed before the Clio service change will omit it.
+   * @public
+   */
+  totalFindingsInvestigated?: number | undefined;
+
+  /**
+   * <p>The number of findings investigated during the requested date range.</p>
    * @public
    */
   findingsInvestigated: number | undefined;
 
   /**
-   * The number of investigated findings that were closed as false positives during the requested date range.
+   * <p>The number of investigated findings that were closed as false positives during the requested date range.</p>
    * @public
    */
   findingsInvestigatedFalsePositive: number | undefined;
 
   /**
-   * The number of findings escalated during the requested date range.
+   * <p>The number of findings escalated during the requested date range.</p>
    * @public
    */
   findingsEscalated: number | undefined;
 
   /**
-   * The number of escalated findings that were closed as false positives during the requested date range.
+   * <p>The number of escalated findings that were closed as false positives during the requested date range.</p>
    * @public
    */
   findingsEscalatedFalsePositive: number | undefined;
 
   /**
-   * The number of findings confirmed as true positives during the requested date range.
+   * <p>The number of findings confirmed as true positives during the requested date range.</p>
    * @public
    */
   findingsTruePositive: number | undefined;
 
   /**
-   * The number of findings whose investigation was in progress during the requested date range.
+   * The number of findings whose triage was in progress during the requested date range.
+   * These are findings that have been triaged but do not yet have a triage outcome: they have
+   * not been sent to investigation, classified as posture, or closed as a triage false positive.
+   * Optional (additive): older producers deployed before the Clio service change will omit it.
+   * @public
+   */
+  findingsTriagedInProgress?: number | undefined;
+
+  /**
+   * <p>The number of findings whose investigation was in progress during the requested date range.</p>
    * @public
    */
   findingsInvestigatedInProgress: number | undefined;
 
   /**
-   * The number of findings whose escalation was in progress during the requested date range.
+   * <p>The number of findings whose escalation was in progress during the requested date range.</p>
    * @public
    */
   findingsEscalatedInProgress: number | undefined;
+
+  /**
+   * The number of findings triaged as posture or low-fidelity during the requested date range.
+   * These are findings that were triaged out as posture/low-fidelity (triage result "Other")
+   * rather than progressing to an investigation.
+   * Optional (additive): older producers deployed before the Clio service change will omit it.
+   * @public
+   */
+  postureFindings?: number | undefined;
 }
 
 /**
@@ -1697,7 +1725,7 @@ export interface UpdateMembershipRequest {
   membershipAccountsConfigurationsUpdate?: MembershipAccountsConfigurationsUpdate | undefined;
 
   /**
-   * <p>The <code>undoMembershipCancellation</code> parameter is a boolean flag that indicates whether to reverse a previously requested membership cancellation. When set to true, this will revoke the cancellation request and maintain the membership status. </p> <p>This parameter is optional and can be used in scenarios where you need to restore a membership that was marked for cancellation but hasn't been fully terminated yet. </p> <ul> <li> <p>If set to <code>true</code>, the cancellation request will be revoked </p> </li> <li> <p>If set to <code>false</code> the service will throw a ValidationException. </p> </li> </ul>
+   * <p>When set to true, reverses a previous membership cancellation and restores the membership to active status.</p>
    * @public
    */
   undoMembershipCancellation?: boolean | undefined;

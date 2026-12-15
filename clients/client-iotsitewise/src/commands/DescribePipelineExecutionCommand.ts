@@ -26,7 +26,7 @@ export interface DescribePipelineExecutionCommandOutput extends DescribePipeline
  * <p>Retrieves detailed information about a specific pipeline execution, including the
  * overall execution status and the status of each individual compute node. Use this
  * operation to monitor execution progress and inspect per-node results, environment
- * variables, and error details.</p>
+ * variables, error details, and the lifecycle of retained execution artifacts.</p>
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -92,12 +92,18 @@ export interface DescribePipelineExecutionCommandOutput extends DescribePipeline
  * //     },
  * //   },
  * //   executionPriority: Number("int"),
+ * //   artifactsPersistenceConfiguration: { // ArtifactsPersistenceConfiguration
+ * //     failedExecutionRetentionInHours: Number("int"), // required
+ * //   },
+ * //   artifactsPersistenceStatus: "AVAILABLE" || "DELETING" || "DELETED",
+ * //   artifactsPersistenceExpiresAt: new Date("TIMESTAMP"),
  * //   computeNodeExecutionDetails: [ // ComputeNodeExecutionDetailsList // required
  * //     { // ComputeNodeExecutionDetails
  * //       computeNodeName: "STRING_VALUE", // required
  * //       taskName: "STRING_VALUE", // required
  * //       taskArn: "STRING_VALUE", // required
  * //       taskVersion: "STRING_VALUE", // required
+ * //       attemptNumber: Number("int"),
  * //       dependsOn: [ // ComputeNodeNameList // required
  * //         "STRING_VALUE",
  * //       ],

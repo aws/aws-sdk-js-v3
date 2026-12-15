@@ -85,7 +85,7 @@ export interface CreateCaseCommandOutput extends CreateCaseResponse, __MetadataB
  *  <p/>
  *
  * @throws {@link ConflictException} (client fault)
- *  <p/>
+ *  <p>Returned when there is a conflict with the current state of the resource.</p> <p>For UpdateResolverType, this error may occur when attempting to change an AWS-supported case to Self-managed, which is not supported.</p>
  *
  * @throws {@link InternalServerException} (server fault)
  *  <p/>
@@ -106,7 +106,7 @@ export interface CreateCaseCommandOutput extends CreateCaseResponse, __MetadataB
  *  <p/>
  *
  * @throws {@link ValidationException} (client fault)
- *  <p/>
+ *  <p>Returned when the request contains invalid parameters.</p> <p>For UpdateResolverType, this error may occur when attempting an unsupported resolver type transition.</p>
  *
  * @throws {@link SecurityIRServiceException}
  * <p>Base exception class for all service exceptions from SecurityIR service.</p>

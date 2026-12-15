@@ -132,6 +132,10 @@ export interface CancelSubscriptionCommandOutput extends CancelSubscriptionOutpu
  * //   },
  * //   subscriptionRequestId: "STRING_VALUE",
  * //   retainPermissions: true || false,
+ * //   defaultSubscribedLocation: { // SubscribedLocation
+ * //     accountId: "STRING_VALUE", // required
+ * //     region: "STRING_VALUE", // required
+ * //   },
  * // };
  *
  * ```

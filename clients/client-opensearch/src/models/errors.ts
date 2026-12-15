@@ -214,27 +214,6 @@ export class ConflictException extends __BaseException {
 }
 
 /**
- * <p>An exception for trying to create or access a sub-resource that's either invalid or not supported.</p>
- * @public
- */
-export class InvalidTypeException extends __BaseException {
-  public static readonly shapeId: string = "com.amazonaws.opensearch#InvalidTypeException";
-  readonly name = "InvalidTypeException" as const;
-  readonly $fault = "client" as const;
-  /**
-   * @internal
-   */
-  constructor(opts: __ExceptionOptionType<InvalidTypeException, __BaseException>) {
-    super({
-      name: "InvalidTypeException",
-      $fault: "client",
-      ...opts,
-    });
-    Object.setPrototypeOf(this, InvalidTypeException.prototype);
-  }
-}
-
-/**
  * <p>The request was denied due to request throttling. Reduce the frequency of your requests and try again.</p>
  * @public
  */
@@ -256,23 +235,23 @@ export class ThrottlingException extends __BaseException {
 }
 
 /**
- * <p>Request processing failed because you provided an invalid pagination token.</p>
+ * <p>An exception for trying to create or access a sub-resource that's either invalid or not supported.</p>
  * @public
  */
-export class InvalidPaginationTokenException extends __BaseException {
-  public static readonly shapeId: string = "com.amazonaws.opensearch#InvalidPaginationTokenException";
-  readonly name = "InvalidPaginationTokenException" as const;
+export class InvalidTypeException extends __BaseException {
+  public static readonly shapeId: string = "com.amazonaws.opensearch#InvalidTypeException";
+  readonly name = "InvalidTypeException" as const;
   readonly $fault = "client" as const;
   /**
    * @internal
    */
-  constructor(opts: __ExceptionOptionType<InvalidPaginationTokenException, __BaseException>) {
+  constructor(opts: __ExceptionOptionType<InvalidTypeException, __BaseException>) {
     super({
-      name: "InvalidPaginationTokenException",
+      name: "InvalidTypeException",
       $fault: "client",
       ...opts,
     });
-    Object.setPrototypeOf(this, InvalidPaginationTokenException.prototype);
+    Object.setPrototypeOf(this, InvalidTypeException.prototype);
   }
 }
 
@@ -294,6 +273,27 @@ export class ServiceQuotaExceededException extends __BaseException {
       ...opts,
     });
     Object.setPrototypeOf(this, ServiceQuotaExceededException.prototype);
+  }
+}
+
+/**
+ * <p>Request processing failed because you provided an invalid pagination token.</p>
+ * @public
+ */
+export class InvalidPaginationTokenException extends __BaseException {
+  public static readonly shapeId: string = "com.amazonaws.opensearch#InvalidPaginationTokenException";
+  readonly name = "InvalidPaginationTokenException" as const;
+  readonly $fault = "client" as const;
+  /**
+   * @internal
+   */
+  constructor(opts: __ExceptionOptionType<InvalidPaginationTokenException, __BaseException>) {
+    super({
+      name: "InvalidPaginationTokenException",
+      $fault: "client",
+      ...opts,
+    });
+    Object.setPrototypeOf(this, InvalidPaginationTokenException.prototype);
   }
 }
 

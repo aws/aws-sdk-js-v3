@@ -238,6 +238,7 @@ import {
   ListTagsForResourceCommand,
   ListTagsForResourceRequest$,
   ListTagsForResourceResponse$,
+  MultiAzEnabledType,
   NetworkInterface$,
   OriginEnvironment,
   OS$,
@@ -799,6 +800,7 @@ assert(typeof LaunchActionRunStatus === "object");
 assert(typeof LaunchActionType === "object");
 assert(typeof LaunchDisposition === "object");
 assert(typeof LaunchStatus === "object");
+assert(typeof MultiAzEnabledType === "object");
 assert(typeof OriginEnvironment === "object");
 assert(typeof PITPolicyRuleUnits === "object");
 assert(typeof ProductCodeMode === "object");

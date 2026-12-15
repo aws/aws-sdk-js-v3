@@ -29,5 +29,12 @@ export const _ep1: EndpointParameterInstructions = {
 /**
  * @internal
  */
+export const _ep2: EndpointParameterInstructions = {
+  ServiceType: { type: "staticContextParams", value: `ACM-INVENTORY` },
+};
+
+/**
+ * @internal
+ */
 export const _mw0 = (Command: any, cs: any, config: any, o: any) => [
 ];

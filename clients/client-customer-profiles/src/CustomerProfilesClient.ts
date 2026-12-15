@@ -63,6 +63,10 @@ import type {
   BatchGetCalculatedAttributeForProfileCommandInput,
   BatchGetCalculatedAttributeForProfileCommandOutput,
 } from "./commands/BatchGetCalculatedAttributeForProfileCommand";
+import type {
+  BatchGetIntentForProfileCommandInput,
+  BatchGetIntentForProfileCommandOutput,
+} from "./commands/BatchGetIntentForProfileCommand";
 import type { BatchGetProfileCommandInput, BatchGetProfileCommandOutput } from "./commands/BatchGetProfileCommand";
 import type {
   BatchPutProfileObjectCommandInput,
@@ -77,6 +81,10 @@ import type {
   CreateDomainLayoutCommandInput,
   CreateDomainLayoutCommandOutput,
 } from "./commands/CreateDomainLayoutCommand";
+import type {
+  CreateDomainReplicaDefinitionCommandInput,
+  CreateDomainReplicaDefinitionCommandOutput,
+} from "./commands/CreateDomainReplicaDefinitionCommand";
 import type {
   CreateEventStreamCommandInput,
   CreateEventStreamCommandOutput,
@@ -140,6 +148,10 @@ import type {
   DeleteIntegrationCommandInput,
   DeleteIntegrationCommandOutput,
 } from "./commands/DeleteIntegrationCommand";
+import type {
+  DeleteIntentDefinitionCommandInput,
+  DeleteIntentDefinitionCommandOutput,
+} from "./commands/DeleteIntentDefinitionCommand";
 import type { DeleteProfileCommandInput, DeleteProfileCommandOutput } from "./commands/DeleteProfileCommand";
 import type { DeleteProfileKeyCommandInput, DeleteProfileKeyCommandOutput } from "./commands/DeleteProfileKeyCommand";
 import type {
@@ -197,6 +209,10 @@ import type {
   GetDomainObjectTypeCommandInput,
   GetDomainObjectTypeCommandOutput,
 } from "./commands/GetDomainObjectTypeCommand";
+import type {
+  GetDomainReplicaDefinitionCommandInput,
+  GetDomainReplicaDefinitionCommandOutput,
+} from "./commands/GetDomainReplicaDefinitionCommand";
 import type { GetEventStreamCommandInput, GetEventStreamCommandOutput } from "./commands/GetEventStreamCommand";
 import type { GetEventTriggerCommandInput, GetEventTriggerCommandOutput } from "./commands/GetEventTriggerCommand";
 import type {
@@ -204,6 +220,10 @@ import type {
   GetIdentityResolutionJobCommandOutput,
 } from "./commands/GetIdentityResolutionJobCommand";
 import type { GetIntegrationCommandInput, GetIntegrationCommandOutput } from "./commands/GetIntegrationCommand";
+import type {
+  GetIntentDefinitionCommandInput,
+  GetIntentDefinitionCommandOutput,
+} from "./commands/GetIntentDefinitionCommand";
 import type { GetMatchesCommandInput, GetMatchesCommandOutput } from "./commands/GetMatchesCommand";
 import type {
   GetObjectTypeAttributeStatisticsCommandInput,
@@ -286,6 +306,10 @@ import type {
   ListDomainObjectTypesCommandInput,
   ListDomainObjectTypesCommandOutput,
 } from "./commands/ListDomainObjectTypesCommand";
+import type {
+  ListDomainReplicaDefinitionsCommandInput,
+  ListDomainReplicaDefinitionsCommandOutput,
+} from "./commands/ListDomainReplicaDefinitionsCommand";
 import type { ListDomainsCommandInput, ListDomainsCommandOutput } from "./commands/ListDomainsCommand";
 import type { ListEventStreamsCommandInput, ListEventStreamsCommandOutput } from "./commands/ListEventStreamsCommand";
 import type {
@@ -297,6 +321,7 @@ import type {
   ListIdentityResolutionJobsCommandOutput,
 } from "./commands/ListIdentityResolutionJobsCommand";
 import type { ListIntegrationsCommandInput, ListIntegrationsCommandOutput } from "./commands/ListIntegrationsCommand";
+import type { ListIntentTypesCommandInput, ListIntentTypesCommandOutput } from "./commands/ListIntentTypesCommand";
 import type {
   ListObjectTypeAttributesCommandInput,
   ListObjectTypeAttributesCommandOutput,
@@ -362,6 +387,10 @@ import type {
   PutDomainObjectTypeCommandOutput,
 } from "./commands/PutDomainObjectTypeCommand";
 import type { PutIntegrationCommandInput, PutIntegrationCommandOutput } from "./commands/PutIntegrationCommand";
+import type {
+  PutIntentDefinitionCommandInput,
+  PutIntentDefinitionCommandOutput,
+} from "./commands/PutIntentDefinitionCommand";
 import type { PutProfileObjectCommandInput, PutProfileObjectCommandOutput } from "./commands/PutProfileObjectCommand";
 import type {
   PutProfileObjectTypeCommandInput,
@@ -392,6 +421,10 @@ import type {
   UpdateDomainLayoutCommandOutput,
 } from "./commands/UpdateDomainLayoutCommand";
 import type {
+  UpdateDomainReplicaDefinitionCommandInput,
+  UpdateDomainReplicaDefinitionCommandOutput,
+} from "./commands/UpdateDomainReplicaDefinitionCommand";
+import type {
   UpdateEventTriggerCommandInput,
   UpdateEventTriggerCommandOutput,
 } from "./commands/UpdateEventTriggerCommand";
@@ -418,11 +451,13 @@ export type ServiceInputTypes =
   | AddProfileKeyCommandInput
   | AssociateStreamForSegmentsCommandInput
   | BatchGetCalculatedAttributeForProfileCommandInput
+  | BatchGetIntentForProfileCommandInput
   | BatchGetProfileCommandInput
   | BatchPutProfileObjectCommandInput
   | CreateCalculatedAttributeDefinitionCommandInput
   | CreateDomainCommandInput
   | CreateDomainLayoutCommandInput
+  | CreateDomainReplicaDefinitionCommandInput
   | CreateEventStreamCommandInput
   | CreateEventTriggerCommandInput
   | CreateIntegrationWorkflowCommandInput
@@ -441,6 +476,7 @@ export type ServiceInputTypes =
   | DeleteEventStreamCommandInput
   | DeleteEventTriggerCommandInput
   | DeleteIntegrationCommandInput
+  | DeleteIntentDefinitionCommandInput
   | DeleteProfileCommandInput
   | DeleteProfileKeyCommandInput
   | DeleteProfileObjectCommandInput
@@ -459,10 +495,12 @@ export type ServiceInputTypes =
   | GetDomainCommandInput
   | GetDomainLayoutCommandInput
   | GetDomainObjectTypeCommandInput
+  | GetDomainReplicaDefinitionCommandInput
   | GetEventStreamCommandInput
   | GetEventTriggerCommandInput
   | GetIdentityResolutionJobCommandInput
   | GetIntegrationCommandInput
+  | GetIntentDefinitionCommandInput
   | GetMatchesCommandInput
   | GetObjectTypeAttributeStatisticsCommandInput
   | GetProfileHistoryRecordCommandInput
@@ -488,11 +526,13 @@ export type ServiceInputTypes =
   | ListCalculatedAttributesForProfileCommandInput
   | ListDomainLayoutsCommandInput
   | ListDomainObjectTypesCommandInput
+  | ListDomainReplicaDefinitionsCommandInput
   | ListDomainsCommandInput
   | ListEventStreamsCommandInput
   | ListEventTriggersCommandInput
   | ListIdentityResolutionJobsCommandInput
   | ListIntegrationsCommandInput
+  | ListIntentTypesCommandInput
   | ListObjectTypeAttributeValuesCommandInput
   | ListObjectTypeAttributesCommandInput
   | ListProfileAttributeValuesCommandInput
@@ -513,6 +553,7 @@ export type ServiceInputTypes =
   | MergeProfilesCommandInput
   | PutDomainObjectTypeCommandInput
   | PutIntegrationCommandInput
+  | PutIntentDefinitionCommandInput
   | PutProfileObjectCommandInput
   | PutProfileObjectTypeCommandInput
   | PutSegmentSubscriptionCommandInput
@@ -527,6 +568,7 @@ export type ServiceInputTypes =
   | UpdateCalculatedAttributeDefinitionCommandInput
   | UpdateDomainCommandInput
   | UpdateDomainLayoutCommandInput
+  | UpdateDomainReplicaDefinitionCommandInput
   | UpdateEventTriggerCommandInput
   | UpdateProfileCommandInput
   | UpdateRecommenderCommandInput;
@@ -538,11 +580,13 @@ export type ServiceOutputTypes =
   | AddProfileKeyCommandOutput
   | AssociateStreamForSegmentsCommandOutput
   | BatchGetCalculatedAttributeForProfileCommandOutput
+  | BatchGetIntentForProfileCommandOutput
   | BatchGetProfileCommandOutput
   | BatchPutProfileObjectCommandOutput
   | CreateCalculatedAttributeDefinitionCommandOutput
   | CreateDomainCommandOutput
   | CreateDomainLayoutCommandOutput
+  | CreateDomainReplicaDefinitionCommandOutput
   | CreateEventStreamCommandOutput
   | CreateEventTriggerCommandOutput
   | CreateIntegrationWorkflowCommandOutput
@@ -561,6 +605,7 @@ export type ServiceOutputTypes =
   | DeleteEventStreamCommandOutput
   | DeleteEventTriggerCommandOutput
   | DeleteIntegrationCommandOutput
+  | DeleteIntentDefinitionCommandOutput
   | DeleteProfileCommandOutput
   | DeleteProfileKeyCommandOutput
   | DeleteProfileObjectCommandOutput
@@ -579,10 +624,12 @@ export type ServiceOutputTypes =
   | GetDomainCommandOutput
   | GetDomainLayoutCommandOutput
   | GetDomainObjectTypeCommandOutput
+  | GetDomainReplicaDefinitionCommandOutput
   | GetEventStreamCommandOutput
   | GetEventTriggerCommandOutput
   | GetIdentityResolutionJobCommandOutput
   | GetIntegrationCommandOutput
+  | GetIntentDefinitionCommandOutput
   | GetMatchesCommandOutput
   | GetObjectTypeAttributeStatisticsCommandOutput
   | GetProfileHistoryRecordCommandOutput
@@ -608,11 +655,13 @@ export type ServiceOutputTypes =
   | ListCalculatedAttributesForProfileCommandOutput
   | ListDomainLayoutsCommandOutput
   | ListDomainObjectTypesCommandOutput
+  | ListDomainReplicaDefinitionsCommandOutput
   | ListDomainsCommandOutput
   | ListEventStreamsCommandOutput
   | ListEventTriggersCommandOutput
   | ListIdentityResolutionJobsCommandOutput
   | ListIntegrationsCommandOutput
+  | ListIntentTypesCommandOutput
   | ListObjectTypeAttributeValuesCommandOutput
   | ListObjectTypeAttributesCommandOutput
   | ListProfileAttributeValuesCommandOutput
@@ -633,6 +682,7 @@ export type ServiceOutputTypes =
   | MergeProfilesCommandOutput
   | PutDomainObjectTypeCommandOutput
   | PutIntegrationCommandOutput
+  | PutIntentDefinitionCommandOutput
   | PutProfileObjectCommandOutput
   | PutProfileObjectTypeCommandOutput
   | PutSegmentSubscriptionCommandOutput
@@ -647,6 +697,7 @@ export type ServiceOutputTypes =
   | UpdateCalculatedAttributeDefinitionCommandOutput
   | UpdateDomainCommandOutput
   | UpdateDomainLayoutCommandOutput
+  | UpdateDomainReplicaDefinitionCommandOutput
   | UpdateEventTriggerCommandOutput
   | UpdateProfileCommandOutput
   | UpdateRecommenderCommandOutput;

@@ -20,6 +20,9 @@ const _CE = "ConflictException";
 const _CFS = "CreateFileSystem";
 const _CFSR = "CreateFileSystemRequest";
 const _CI = "CreationInfo";
+const _CMS = "CreateMountSession";
+const _CMSR = "CreateMountSessionRequest";
+const _CMSRr = "CreateMountSessionResponse";
 const _CMT = "CreateMountTarget";
 const _CMTR = "CreateMountTargetRequest";
 const _CRC = "CreateReplicationConfiguration";
@@ -76,6 +79,7 @@ const _DTes = "DescribeTags";
 const _De = "Destination";
 const _E = "Encrypted";
 const _EC = "ErrorCode";
+const _En = "Endpoints";
 const _FS = "FileSystems";
 const _FSA = "FileSystemArn";
 const _FSAE = "FileSystemAlreadyExists";
@@ -94,6 +98,8 @@ const _IA = "IpAddress";
 const _IAIU = "IpAddressInUse";
 const _IAT = "IpAddressType";
 const _IAp = "Ipv6Address";
+const _IApv = "Ipv4Address";
+const _IAs = "IssuedAt";
 const _IFSLCS = "IncorrectFileSystemLifeCycleState";
 const _IMTS = "IncorrectMountTargetState";
 const _IPE = "InvalidPolicyException";
@@ -114,18 +120,22 @@ const _MI = "MaxItems";
 const _MMTSG = "ModifyMountTargetSecurityGroups";
 const _MMTSGR = "ModifyMountTargetSecurityGroupsRequest";
 const _MR = "MaxResults";
-const _MT = "MountTargets";
+const _MSE = "MountSessionEndpoint";
+const _MSEo = "MountSessionEndpoints";
+const _MT = "MountToken";
 const _MTC = "MountTargetConflict";
 const _MTD = "MountTargetDescription";
 const _MTDo = "MountTargetDescriptions";
 const _MTI = "MountTargetId";
 const _MTNF = "MountTargetNotFound";
+const _MTo = "MountTargets";
 const _Ma = "Marker";
 const _N = "Name";
 const _NFAIS = "NoFreeAddressesInSubnet";
 const _NII = "NetworkInterfaceId";
 const _NILE = "NetworkInterfaceLimitExceeded";
 const _NM = "NextMarker";
+const _NO = "NetworkOrigin";
 const _NOMT = "NumberOfMountTargets";
 const _NT = "NextToken";
 const _OG = "OwnerGid";
@@ -136,6 +146,7 @@ const _P = "Permissions";
 const _PAP = "PutAccountPreferences";
 const _PAPR = "PutAccountPreferencesRequest";
 const _PAPRu = "PutAccountPreferencesResponse";
+const _PAZI = "PreferredAvailabilityZoneId";
 const _PBP = "PutBackupPolicy";
 const _PBPR = "PutBackupPolicyRequest";
 const _PFSP = "PutFileSystemPolicy";
@@ -148,6 +159,7 @@ const _PTIM = "ProvisionedThroughputInMibps";
 const _PU = "PosixUser";
 const _Pa = "Path";
 const _Po = "Policy";
+const _Por = "Port";
 const _R = "Replications";
 const _RA = "RoleArn";
 const _RAE = "ReplicationAlreadyExists";
@@ -214,7 +226,13 @@ const n0 = "com.amazonaws.efs";
 
 // smithy-typescript generated code
 import { TypeRegistry } from "@smithy/core/schema";
-import type { StaticErrorSchema, StaticListSchema, StaticOperationSchema, StaticStructureSchema } from "@smithy/types";
+import type {
+  StaticErrorSchema,
+  StaticListSchema,
+  StaticOperationSchema,
+  StaticSimpleSchema,
+  StaticStructureSchema,
+} from "@smithy/types";
 
 import { EFSServiceException } from "../models/EFSServiceException";
 import {
@@ -458,6 +476,7 @@ export const errorTypeRegistries = [
   _s_registry,
   n0_registry,
 ]
+var MountToken: StaticSimpleSchema = [0, n0, _MT, 8, 0];
 export var AccessPointDescription$: StaticStructureSchema = [3, n0, _APD,
   0,
   [_CT, _N, _T, _API, _APA, _FSI, _PU, _RD, _OI, _LCS],
@@ -482,6 +501,16 @@ export var CreateFileSystemRequest$: StaticStructureSchema = [3, n0, _CFSR,
   0,
   [_CTr, _PM, _E, _KKI, _TM, _PTIM, _AZN, _B, _T],
   [[0, 4], 0, 2, 0, 0, 1, 0, 2, () => Tags]
+];
+export var CreateMountSessionRequest$: StaticStructureSchema = [3, n0, _CMSR,
+  0,
+  [_FSI, _PAZI, _NO],
+  [[0, 1], 0, 0], 1
+];
+export var CreateMountSessionResponse$: StaticStructureSchema = [3, n0, _CMSRr,
+  0,
+  [_FSI, _PAZI, _En],
+  [0, 0, [() => MountSessionEndpoints, 0]]
 ];
 export var CreateMountTargetRequest$: StaticStructureSchema = [3, n0, _CMTR,
   0,
@@ -546,7 +575,7 @@ export var DescribeAccessPointsResponse$: StaticStructureSchema = [3, n0, _DAPRe
 export var DescribeAccountPreferencesRequest$: StaticStructureSchema = [3, n0, _DAPResc,
   0,
   [_NT, _MR],
-  [0, 1]
+  [[0, { [_hQ]: _NT }], [1, { [_hQ]: _MR }]]
 ];
 export var DescribeAccountPreferencesResponse$: StaticStructureSchema = [3, n0, _DAPRescr,
   0,
@@ -595,7 +624,7 @@ export var DescribeMountTargetsRequest$: StaticStructureSchema = [3, n0, _DMTRe,
 ];
 export var DescribeMountTargetsResponse$: StaticStructureSchema = [3, n0, _DMTRes,
   0,
-  [_Ma, _MT, _NM],
+  [_Ma, _MTo, _NM],
   [0, () => MountTargetDescriptions, 0]
 ];
 export var DescribeReplicationConfigurationsRequest$: StaticStructureSchema = [3, n0, _DRCRe,
@@ -673,10 +702,15 @@ export var ModifyMountTargetSecurityGroupsRequest$: StaticStructureSchema = [3, 
   [_MTI, _SG],
   [[0, 1], 64 | 0], 1
 ];
+export var MountSessionEndpoint$: StaticStructureSchema = [3, n0, _MSE,
+  0,
+  [_AZI, _IApv, _IAp, _Por, _MT, _IAs],
+  [0, 0, 0, 1, [() => MountToken, 0], 4]
+];
 export var MountTargetDescription$: StaticStructureSchema = [3, n0, _MTD,
   0,
-  [_MTI, _FSI, _SI, _LCS, _OI, _IA, _IAp, _NII, _AZI, _AZN, _VI],
-  [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], 4
+  [_MTI, _FSI, _SI, _LCS, _OI, _IA, _IAp, _NII, _AZI, _AZN, _VI, _SM],
+  [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], 4
 ];
 export var PosixUser$: StaticStructureSchema = [3, n0, _PU,
   0,
@@ -764,6 +798,10 @@ var FileSystemDescriptions: StaticListSchema = [1, n0, _FSDi,
 var LifecyclePolicies: StaticListSchema = [1, n0, _LP,
   0, () => LifecyclePolicy$
 ];
+var MountSessionEndpoints: StaticListSchema = [1, n0, _MSEo,
+  0, [() => MountSessionEndpoint$,
+    0]
+];
 var MountTargetDescriptions: StaticListSchema = [1, n0, _MTDo,
   0, () => MountTargetDescription$
 ];
@@ -782,6 +820,9 @@ export var CreateAccessPoint$: StaticOperationSchema = [9, n0, _CAP,
 ];
 export var CreateFileSystem$: StaticOperationSchema = [9, n0, _CFS,
   { [_h]: ["POST", "/2015-02-01/file-systems", 201] }, () => CreateFileSystemRequest$, () => FileSystemDescription$
+];
+export var CreateMountSession$: StaticOperationSchema = [9, n0, _CMS,
+  { [_h]: ["POST", "/2015-02-01/file-systems/{FileSystemId}/mount-sessions", 200] }, () => CreateMountSessionRequest$, () => CreateMountSessionResponse$
 ];
 export var CreateMountTarget$: StaticOperationSchema = [9, n0, _CMT,
   { [_h]: ["POST", "/2015-02-01/mount-targets", 200] }, () => CreateMountTargetRequest$, () => MountTargetDescription$

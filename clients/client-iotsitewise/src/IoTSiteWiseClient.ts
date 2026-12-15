@@ -174,6 +174,10 @@ import type { DeleteDashboardCommandInput, DeleteDashboardCommandOutput } from "
 import type { DeleteDatasetCommandInput, DeleteDatasetCommandOutput } from "./commands/DeleteDatasetCommand";
 import type { DeleteGatewayCommandInput, DeleteGatewayCommandOutput } from "./commands/DeleteGatewayCommand";
 import type { DeletePipelineCommandInput, DeletePipelineCommandOutput } from "./commands/DeletePipelineCommand";
+import type {
+  DeletePipelineExecutionArtifactsCommandInput,
+  DeletePipelineExecutionArtifactsCommandOutput,
+} from "./commands/DeletePipelineExecutionArtifactsCommand";
 import type { DeletePortalCommandInput, DeletePortalCommandOutput } from "./commands/DeletePortalCommand";
 import type { DeleteProjectCommandInput, DeleteProjectCommandOutput } from "./commands/DeleteProjectCommand";
 import type { DeleteTaskCommandInput, DeleteTaskCommandOutput } from "./commands/DeleteTaskCommand";
@@ -412,6 +416,10 @@ import type {
   PutStorageConfigurationCommandOutput,
 } from "./commands/PutStorageConfigurationCommand";
 import type {
+  RedrivePipelineExecutionCommandInput,
+  RedrivePipelineExecutionCommandOutput,
+} from "./commands/RedrivePipelineExecutionCommand";
+import type {
   StartPipelineExecutionCommandInput,
   StartPipelineExecutionCommandOutput,
 } from "./commands/StartPipelineExecutionCommand";
@@ -506,6 +514,7 @@ export type ServiceInputTypes =
   | DeleteDatasetCommandInput
   | DeleteGatewayCommandInput
   | DeletePipelineCommandInput
+  | DeletePipelineExecutionArtifactsCommandInput
   | DeletePortalCommandInput
   | DeleteProjectCommandInput
   | DeleteTaskCommandInput
@@ -593,6 +602,7 @@ export type ServiceInputTypes =
   | PutDefaultEncryptionConfigurationCommandInput
   | PutLoggingOptionsCommandInput
   | PutStorageConfigurationCommandInput
+  | RedrivePipelineExecutionCommandInput
   | StartPipelineExecutionCommandInput
   | StartQueryCommandInput
   | StartSearchCommandInput
@@ -660,6 +670,7 @@ export type ServiceOutputTypes =
   | DeleteDatasetCommandOutput
   | DeleteGatewayCommandOutput
   | DeletePipelineCommandOutput
+  | DeletePipelineExecutionArtifactsCommandOutput
   | DeletePortalCommandOutput
   | DeleteProjectCommandOutput
   | DeleteTaskCommandOutput
@@ -747,6 +758,7 @@ export type ServiceOutputTypes =
   | PutDefaultEncryptionConfigurationCommandOutput
   | PutLoggingOptionsCommandOutput
   | PutStorageConfigurationCommandOutput
+  | RedrivePipelineExecutionCommandOutput
   | StartPipelineExecutionCommandOutput
   | StartQueryCommandOutput
   | StartSearchCommandOutput

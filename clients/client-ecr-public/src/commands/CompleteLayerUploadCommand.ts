@@ -42,6 +42,7 @@ export interface CompleteLayerUploadCommandOutput extends CompleteLayerUploadRes
  * const input = { // CompleteLayerUploadRequest
  *   registryId: "STRING_VALUE",
  *   repositoryName: "STRING_VALUE", // required
+ *   repositoryType: "FREE" || "PREMIUM",
  *   uploadId: "STRING_VALUE", // required
  *   layerDigests: [ // LayerDigestList // required
  *     "STRING_VALUE",
@@ -52,6 +53,7 @@ export interface CompleteLayerUploadCommandOutput extends CompleteLayerUploadRes
  * // { // CompleteLayerUploadResponse
  * //   registryId: "STRING_VALUE",
  * //   repositoryName: "STRING_VALUE",
+ * //   repositoryType: "FREE" || "PREMIUM",
  * //   uploadId: "STRING_VALUE",
  * //   layerDigest: "STRING_VALUE",
  * // };
@@ -89,10 +91,12 @@ export interface CompleteLayerUploadCommandOutput extends CompleteLayerUploadRes
  *          and ensure that you're performing operations on the correct registry.</p>
  *
  * @throws {@link ServerException} (server fault)
- *  <p>These errors are usually caused by a server-side issue.</p>
+ *  <p>These errors are usually caused by a server-side issue. Retry the request. If it
+ *          continues to fail, contact Amazon Web Services Support.</p>
  *
  * @throws {@link UnsupportedCommandException} (client fault)
- *  <p>The action isn't supported in this Region.</p>
+ *  <p>The action isn't supported in this Region. Check that the action is available in the
+ *          Amazon Web Services Region that you're using, and try again in a supported Region.</p>
  *
  * @throws {@link UploadNotFoundException} (client fault)
  *  <p>The upload can't be found, or the specified upload ID isn't valid for this

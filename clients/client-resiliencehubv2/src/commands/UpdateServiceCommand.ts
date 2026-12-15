@@ -2,7 +2,7 @@
 import type { MetadataBearer as __MetadataBearer } from "@smithy/types";
 
 import { _ep0, _mw0, command } from "../commandBuilder";
-import type { UpdateServiceRequest, UpdateServiceResponse } from "../models/models_0";
+import type { UpdateServiceRequest, UpdateServiceResponse } from "../models/models_1";
 import { UpdateService$ } from "../schemas/schemas_0";
 
 /**
@@ -194,6 +194,35 @@ export interface UpdateServiceCommandOutput extends UpdateServiceResponse, __Met
  * //       operatorAppUrl: "STRING_VALUE",
  * //       connectedAt: new Date("TIMESTAMP"),
  * //       statusReason: "STRING_VALUE",
+ * //     },
+ * //     resilienceScore: { // ResilienceScore
+ * //       score: Number("double"),
+ * //       band: "GOOD" || "FAIR" || "NEEDS_ATTENTION",
+ * //       signals: [ // ScoreSignalList
+ * //         { // ScoreSignal
+ * //           name: "FAILURE_MODE_FINDING_SEVERITY" || "FAILURE_MODE_FINDING_RESOLUTION_RATE" || "POLICY_ACHIEVABILITY" || "FAILURE_MODE_ASSESSMENT_RECENCY" || "TEST_RUN_SUCCESS_RATE", // required
+ * //           weight: Number("int"), // required
+ * //           status: "SCORED" || "INSUFFICIENT_DATA", // required
+ * //           subScore: Number("double"),
+ * //           details: { // ScoreSignalDetails Union: only one key present
+ * //             failureModeFindingSeverity: { // FailureModeFindingSeverityDetails
+ * //               openHighFindingCount: Number("int"),
+ * //               openMediumFindingCount: Number("int"),
+ * //               openLowFindingCount: Number("int"),
+ * //             },
+ * //             failureModeFindingResolutionRate: { // FailureModeFindingResolutionRateDetails
+ * //               resolvedFindingCount: Number("int"),
+ * //               totalResolutionDays: Number("int"),
+ * //               openFindingCount: Number("int"),
+ * //               totalOpenDays: Number("int"),
+ * //             },
+ * //             testRunSuccessRate: { // TestRunSuccessRateDetails
+ * //               totalTestRunCount: Number("int"),
+ * //               passedTestRunCount: Number("int"),
+ * //             },
+ * //           },
+ * //         },
+ * //       ],
  * //     },
  * //     createdAt: new Date("TIMESTAMP"),
  * //     updatedAt: new Date("TIMESTAMP"),

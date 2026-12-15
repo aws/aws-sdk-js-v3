@@ -44,6 +44,9 @@ export interface GetSpaceCommandOutput extends GetSpaceOutput, __MetadataBearer 
  * //     spaceArn: "STRING_VALUE", // required
  * //     domainArn: "STRING_VALUE",
  * //     region: "STRING_VALUE", // required
+ * //     identityCenterConfiguration: { // SpaceIdentityCenterConfiguration
+ * //       region: "STRING_VALUE", // required
+ * //     },
  * //     ownerAccountId: "STRING_VALUE", // required
  * //     dataAccessRoleArn: "STRING_VALUE", // required
  * //     createdAt: new Date("TIMESTAMP"), // required

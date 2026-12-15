@@ -1,0 +1,166 @@
+======================== minimal response ========================
+[status] 200
+  
+content-type: application/x-amz-json-1.1
+x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
+
+[Uint8Array (json)]
+{
+  "ModelMonitorConfigArn": "__ModelMonitorConfigArn__",
+  "ModelMonitorConfigName": "__ModelMonitorConfigName__",
+  "ScheduledAt": 946702799.999,
+  "Status": "__Status__",
+  "ConfigVersion": 0,
+  "StartedAt": 946702799.999,
+  "EndedAt": 946702799.999,
+  "FailureReason": "__FailureReason__",
+  "ReasonCode": "__ReasonCode__",
+  "TracesRead": 0,
+  "TracesSampled": 0,
+  "ScorerCount": 0,
+  "ScorerInvocationsRun": 0,
+  "ScorerInvocationsSucceeded": 0,
+  "ScorerInvocationsFailed": 0,
+  "PerScorer": [
+    {},
+    {},
+    {}
+  ],
+  "EvalCriteriaVersion": "__EvalCriteriaVersion__"
+}
+
+
+--- [output object] ---
+{
+  ModelMonitorConfigArn: "__ModelMonitorConfigArn__",
+  ModelMonitorConfigName: "__ModelMonitorConfigName__",
+  ScheduledAt: (Date) Fri, Dec 31, 1999, 20:59:59 Pacific Standard Time,
+  Status: "__Status__",
+  ConfigVersion: (number) 0,
+  StartedAt: (Date) Fri, Dec 31, 1999, 20:59:59 Pacific Standard Time,
+  EndedAt: (Date) Fri, Dec 31, 1999, 20:59:59 Pacific Standard Time,
+  FailureReason: "__FailureReason__",
+  ReasonCode: "__ReasonCode__",
+  TracesRead: (number) 0,
+  TracesSampled: (number) 0,
+  ScorerCount: (number) 0,
+  ScorerInvocationsRun: (number) 0,
+  ScorerInvocationsSucceeded: (number) 0,
+  ScorerInvocationsFailed: (number) 0,
+  PerScorer: [
+    {},
+    {},
+    {}
+  ],
+  EvalCriteriaVersion: "__EvalCriteriaVersion__",
+  $metadata: {
+    httpStatusCode: (number) 200,
+    requestId: "1111amzn-requ-stid-uuid-000000001111",
+    extendedRequestId: (undefined),
+    cfId: (undefined),
+    attempts: (number) 1,
+    totalRetryDelay: (number) 0
+  }
+}
+
+======================== w/ optional fields ========================
+[status] 200
+  
+content-type: application/x-amz-json-1.1
+x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
+
+[Uint8Array (json)]
+{
+  "ModelMonitorConfigArn": "__ModelMonitorConfigArn__",
+  "ModelMonitorConfigName": "__ModelMonitorConfigName__",
+  "ScheduledAt": 946702799.999,
+  "Status": "__Status__",
+  "ConfigVersion": 0,
+  "StartedAt": 946702799.999,
+  "EndedAt": 946702799.999,
+  "FailureReason": "__FailureReason__",
+  "ReasonCode": "__ReasonCode__",
+  "TracesRead": 0,
+  "TracesSampled": 0,
+  "ScorerCount": 0,
+  "ScorerInvocationsRun": 0,
+  "ScorerInvocationsSucceeded": 0,
+  "ScorerInvocationsFailed": 0,
+  "PerScorer": [
+    {
+      "EvaluatorArn": "__EvaluatorArn__",
+      "ScorerInvocationsRun": 0,
+      "ScorerInvocationsSucceeded": 0,
+      "ScorerInvocationsFailed": 0,
+      "FailureKind": "__FailureKind__"
+    },
+    {
+      "EvaluatorArn": "__EvaluatorArn__",
+      "ScorerInvocationsRun": 0,
+      "ScorerInvocationsSucceeded": 0,
+      "ScorerInvocationsFailed": 0,
+      "FailureKind": "__FailureKind__"
+    },
+    {
+      "EvaluatorArn": "__EvaluatorArn__",
+      "ScorerInvocationsRun": 0,
+      "ScorerInvocationsSucceeded": 0,
+      "ScorerInvocationsFailed": 0,
+      "FailureKind": "__FailureKind__"
+    }
+  ],
+  "EvalCriteriaVersion": "__EvalCriteriaVersion__"
+}
+
+
+--- [output object] ---
+{
+  ModelMonitorConfigArn: "__ModelMonitorConfigArn__",
+  ModelMonitorConfigName: "__ModelMonitorConfigName__",
+  ScheduledAt: (Date) Fri, Dec 31, 1999, 20:59:59 Pacific Standard Time,
+  Status: "__Status__",
+  ConfigVersion: (number) 0,
+  StartedAt: (Date) Fri, Dec 31, 1999, 20:59:59 Pacific Standard Time,
+  EndedAt: (Date) Fri, Dec 31, 1999, 20:59:59 Pacific Standard Time,
+  FailureReason: "__FailureReason__",
+  ReasonCode: "__ReasonCode__",
+  TracesRead: (number) 0,
+  TracesSampled: (number) 0,
+  ScorerCount: (number) 0,
+  ScorerInvocationsRun: (number) 0,
+  ScorerInvocationsSucceeded: (number) 0,
+  ScorerInvocationsFailed: (number) 0,
+  PerScorer: [
+    {
+      EvaluatorArn: "__EvaluatorArn__",
+      ScorerInvocationsRun: (number) 0,
+      ScorerInvocationsSucceeded: (number) 0,
+      ScorerInvocationsFailed: (number) 0,
+      FailureKind: "__FailureKind__"
+    },
+    {
+      EvaluatorArn: "__EvaluatorArn__",
+      ScorerInvocationsRun: (number) 0,
+      ScorerInvocationsSucceeded: (number) 0,
+      ScorerInvocationsFailed: (number) 0,
+      FailureKind: "__FailureKind__"
+    },
+    {
+      EvaluatorArn: "__EvaluatorArn__",
+      ScorerInvocationsRun: (number) 0,
+      ScorerInvocationsSucceeded: (number) 0,
+      ScorerInvocationsFailed: (number) 0,
+      FailureKind: "__FailureKind__"
+    }
+  ],
+  EvalCriteriaVersion: "__EvalCriteriaVersion__",
+  $metadata: {
+    httpStatusCode: (number) 200,
+    requestId: "1111amzn-requ-stid-uuid-000000001111",
+    extendedRequestId: (undefined),
+    cfId: (undefined),
+    attempts: (number) 1,
+    totalRetryDelay: (number) 0
+  }
+}
+

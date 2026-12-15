@@ -55,6 +55,7 @@ export interface GetWorkerCommandOutput extends GetWorkerResponse, __MetadataBea
  * //     hostName: "STRING_VALUE",
  * //     ec2InstanceArn: "STRING_VALUE",
  * //     ec2InstanceType: "STRING_VALUE",
+ * //     region: "STRING_VALUE",
  * //   },
  * //   status: "CREATED" || "STARTED" || "STOPPING" || "STOPPED" || "NOT_RESPONDING" || "NOT_COMPATIBLE" || "RUNNING" || "IDLE", // required
  * //   log: { // LogConfiguration

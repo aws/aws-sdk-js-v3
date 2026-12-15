@@ -11,13 +11,15 @@ const _ACR = "AllColumnsRequested";
 const _ACS = "AthenaConnectorSource";
 const _ACT = "AccuracyCostTradeoff";
 const _ACU = "AuthorizationCodeUrl";
-const _ACd = "AdditionalContext";
+const _ACd = "AdditionalConfiguration";
+const _ACdd = "AdditionalContext";
 const _ACl = "AllocatedCapacity";
+const _ACs = "AssetsCreated";
 const _ACu = "AuditContext";
 const _ACut = "AuthConfiguration";
 const _ACuth = "AuthenticationConfiguration";
 const _ACutho = "AuthorizedColumns";
-const _AD = "AssetDescription";
+const _AD = "AssetsDeleted";
 const _ADE = "AccessDeniedException";
 const _ADO = "AdditionalDeltaOptions";
 const _ADQ = "AutoDataQuality";
@@ -27,8 +29,12 @@ const _AEB = "AvoidEmptyBatches";
 const _AEC = "AdditionalEncryptionContext";
 const _AEE = "AlreadyExistsException";
 const _AEL = "AnnotationErrorList";
+const _AER = "AssetsExportResult";
+const _AEs = "AssetsExport";
 const _AF = "AggFunc";
 const _AFE = "AssetFormEntry";
+const _AFI = "AssetFormInput";
+const _AFIM = "AssetFormInputMap";
 const _AFM = "AssetFormMap";
 const _AFTEDA = "AllowFullTableExternalDataAccess";
 const _AFt = "AttributeFilter";
@@ -42,6 +48,7 @@ const _AIO = "AdditionalIcebergOptions";
 const _AITBR = "AddIdleTimeBetweenReads";
 const _AIc = "AccountId";
 const _AIn = "AnalysisId";
+const _AIs = "AssetId";
 const _AKKI = "AwsKmsKeyId";
 const _AL = "AverageLength";
 const _ALc = "ActionList";
@@ -51,7 +58,6 @@ const _ALr = "ArtifactLocation";
 const _AM = "ApplyMapping";
 const _AMg = "AggregatedMetrics";
 const _AN = "AttachmentName";
-const _ANs = "AssetName";
 const _AO = "AggregateOperation";
 const _AOFCE = "ApplyOverrideForComputeEnvironment";
 const _AOd = "AdvancedOptions";
@@ -72,20 +78,23 @@ const _ARS = "AmazonRedshiftSource";
 const _ART = "AmazonRedshiftTarget";
 const _ARTd = "AddRecordTimestamp";
 const _AS = "AuthStrategy";
-const _ASC = "AllowSingleColumn";
+const _ASC = "AssetsSyncConfiguration";
+const _ASCl = "AllowSingleColumn";
 const _AT = "AccessToken";
 const _ATET = "AuthTokenExpirationTime";
-const _ATFM = "AssetTypeFormsMap";
-const _ATFR = "AssetTypeFormReference";
+const _ATFO = "AssetTypeFormOutput";
+const _ATFOM = "AssetTypeFormOutputMap";
 const _ATG = "AttributesToGet";
 const _ATI = "AssetTypeItem";
 const _ATIL = "AssetTypeItemList";
 const _ATIs = "AssetTypeId";
+const _ATIss = "AssetTypeIdentifier";
 const _ATc = "AccessType";
 const _ATn = "AnalyzedTime";
 const _ATu = "AuthenticationType";
 const _ATut = "AuthenticationTypes";
 const _ATuth = "AuthToken";
+const _AU = "AssetsUpdated";
 const _AUM = "AutoUpgradeMetadata";
 const _AUPRC = "AreaUnderPRCurve";
 const _AV = "AllowedValue";
@@ -100,7 +109,8 @@ const _Al = "Alias";
 const _An = "Annotations";
 const _Ar = "Arguments";
 const _Arg = "Args";
-const _As = "Assign";
+const _As = "Assets";
+const _Ass = "Assign";
 const _At = "Attachments";
 const _Att = "Attempt";
 const _Attr = "Attribute";
@@ -217,7 +227,9 @@ const _CACo = "ConnectorAuthenticationConfiguration";
 const _CAP = "CustomAuthenticationProperties";
 const _CAa = "CatalogArn";
 const _CAr = "CreatedAt";
+const _CAra = "CrawlerArn";
 const _CB = "CreatedBefore";
+const _CBP = "CredentialBrokerProperties";
 const _CBR = "CreateBlueprintRequest";
 const _CBRr = "CreateBlueprintResponse";
 const _CBr = "CreatedBy";
@@ -253,9 +265,11 @@ const _CCur = "CursorConfiguration";
 const _CD = "CatalogDatabase";
 const _CDC = "CustomDatatypeConfigured";
 const _CDDP = "CreateDatabaseDefaultPermissions";
-const _CDE = "CreateDevEndpoint";
+const _CDE = "CatalogDiscoveryError";
 const _CDER = "CreateDevEndpointRequest";
 const _CDERr = "CreateDevEndpointResponse";
+const _CDEa = "CatalogDiscoveryErrors";
+const _CDEr = "CreateDevEndpoint";
 const _CDQEC = "CreateDataQualityEvaluationConfig";
 const _CDQECR = "CreateDataQualityEvaluationConfigRequest";
 const _CDQECRr = "CreateDataQualityEvaluationConfigResponse";
@@ -392,6 +406,7 @@ const _COo = "CompletedOn";
 const _COon = "ConnectionOptions";
 const _COonf = "ConfigurationObject";
 const _CP = "CatalogProperties";
+const _CPA = "CredentialProviderArn";
 const _CPC = "ConnectionPropertiesConfiguration";
 const _CPE = "ConnectionPasswordEncryption";
 const _CPI = "CreatePartitionIndex";
@@ -549,9 +564,6 @@ const _DAR = "DeleteAssetRequest";
 const _DARe = "DeleteAssetResponse";
 const _DARel = "DeleteAttachmentRequest";
 const _DARele = "DeleteAttachmentResponse";
-const _DAT = "DeleteAssetType";
-const _DATR = "DeleteAssetTypeRequest";
-const _DATRe = "DeleteAssetTypeResponse";
 const _DAe = "DeleteArguments";
 const _DAel = "DeleteAsset";
 const _DAele = "DeleteAttachment";
@@ -686,6 +698,7 @@ const _DNF = "DropNullFields";
 const _DNa = "DagNodes";
 const _DNe = "DecimalNumber";
 const _DNi = "DisplayName";
+const _DNo = "DownstreamNodes";
 const _DOS = "DataOperationScopes";
 const _DP = "DetectionParameters";
 const _DPI = "DeletePartitionIndex";
@@ -698,6 +711,7 @@ const _DPRe = "DeletePartitionResponse";
 const _DPUH = "DPUHour";
 const _DPUS = "DPUSeconds";
 const _DPe = "DeletePartition";
+const _DQ = "DataQuality";
 const _DQAM = "DataQualityAggregatedMetrics";
 const _DQAR = "DataQualityAnalyzerResult";
 const _DQARa = "DataQualityAnalyzerResults";
@@ -713,7 +727,9 @@ const _DQECLDS = "DataQualityEvaluationConfigListDataSource";
 const _DQECLGT = "DataQualityEvaluationConfigListGlueTables";
 const _DQECa = "DataQualityEvaluationConfigs";
 const _DQEM = "DataQualityEncryptionMode";
+const _DQER = "DataQualityExportResult";
 const _DQERARO = "DataQualityEvaluationRunAdditionalRunOptions";
+const _DQEa = "DataQualityExport";
 const _DQGT = "DataQualityGlueTable";
 const _DQMV = "DataQualityMetricValues";
 const _DQO = "DataQualityObservation";
@@ -894,9 +910,10 @@ const _ERSP = "ExecutionRoleSessionPolicy";
 const _ES = "ErrorString";
 const _ESO = "ExecutionStartedOn";
 const _ESP = "EnableSamplePath";
-const _ESx = "ExportSetting";
 const _ET = "EndTime";
 const _ETTD = "EntityTypesToDetect";
+const _ETn = "EncryptionType";
+const _ETv = "EventTimestamp";
 const _ETx = "ExecutionTime";
 const _ETxe = "ExecutionTimestamp";
 const _EU = "EndpointUrl";
@@ -911,6 +928,7 @@ const _Ent = "Entity";
 const _Enti = "Entities";
 const _Er = "Error";
 const _Es = "Escaper";
+const _Ev = "Event";
 const _Ex = "Expression";
 const _Exc = "Exclusions";
 const _F = "Failures";
@@ -941,6 +959,7 @@ const _FN = "FieldName";
 const _FNu = "FunctionName";
 const _FO = "FilterOperator";
 const _FOi = "FilterOverrides";
+const _FOo = "FormsOutput";
 const _FP = "FilledPath";
 const _FPi = "FilterPredicate";
 const _FPr = "FromPath";
@@ -992,6 +1011,9 @@ const _GBRe = "GetBlueprintResponse";
 const _GBRet = "GetBlueprintRun";
 const _GBRetl = "GetBlueprintRuns";
 const _GC = "GrokClassifier";
+const _GCD = "GetCatalogDiscovery";
+const _GCDI = "GetCatalogDiscoveryInput";
+const _GCDO = "GetCatalogDiscoveryOutput";
 const _GCET = "GetCustomEntityType";
 const _GCETR = "GetCustomEntityTypeRequest";
 const _GCETRe = "GetCustomEntityTypeResponse";
@@ -1138,6 +1160,9 @@ const _GJUA = "GetJobUpgradeAnalysis";
 const _GJUAR = "GetJobUpgradeAnalysisRequest";
 const _GJUARe = "GetJobUpgradeAnalysisResponse";
 const _GJe = "GetJobs";
+const _GLN = "GetLineageNode";
+const _GLNR = "GetLineageNodeRequest";
+const _GLNRe = "GetLineageNodeResponse";
 const _GM = "GovernanceMode";
 const _GMLT = "GetMLTransform";
 const _GMLTR = "GetMLTransformRequest";
@@ -1212,6 +1237,9 @@ const _GSRetta = "GetStatementResponse";
 const _GSSC = "GlueStudioSchemaColumn";
 const _GSSCL = "GlueStudioSchemaColumnList";
 const _GST = "GlueStudioType";
+const _GSTR = "GetSystemTableRequest";
+const _GSTRe = "GetSystemTableResponse";
+const _GSTe = "GetSystemTable";
 const _GSV = "GetSchemaVersion";
 const _GSVD = "GetSchemaVersionsDiff";
 const _GSVDI = "GetSchemaVersionsDiffInput";
@@ -1346,8 +1374,8 @@ const _IIc = "IcebergInput";
 const _IIn = "IntegrationIdentifier";
 const _IInb = "InboundIntegrations";
 const _IInbo = "InboundIntegration";
-const _IIt = "ItemIdentifiers";
-const _IIte = "ItemId";
+const _IIt = "ItemId";
+const _IIte = "ItemIdentifiers";
 const _IL = "IntegrationsList";
 const _ILTRP = "ImportLabelsTaskRunProperties";
 const _IM = "IcebergMetrics";
@@ -1554,11 +1582,16 @@ const _LDQSAR = "ListDataQualityStatisticAnnotationsRequest";
 const _LDQSARi = "ListDataQualityStatisticAnnotationsResponse";
 const _LDQSR = "ListDataQualityStatisticsRequest";
 const _LDQSRi = "ListDataQualityStatisticsResponse";
-const _LE = "ListEntities";
+const _LE = "LineageEvent";
 const _LEA = "LastExecutionAttempt";
-const _LER = "ListEntitiesRequest";
-const _LERi = "ListEntitiesResponse";
+const _LER = "LineageExportResult";
+const _LERi = "ListEntitiesRequest";
+const _LERis = "ListEntitiesResponse";
+const _LEi = "LineageExport";
+const _LEis = "ListEntities";
+const _LF = "LineageForm";
 const _LFC = "LakeFormationConfiguration";
+const _LFL = "LineageFormList";
 const _LFT = "ListFormTypes";
 const _LFTR = "ListFormTypesRequest";
 const _LFTRi = "ListFormTypesResponse";
@@ -1595,6 +1628,8 @@ const _LMVRTR = "ListMaterializedViewRefreshTaskRuns";
 const _LMVRTRR = "ListMaterializedViewRefreshTaskRunsRequest";
 const _LMVRTRRi = "ListMaterializedViewRefreshTaskRunsResponse";
 const _LN = "LineNumber";
+const _LNR = "LineageNodeReference";
+const _LNRL = "LineageNodeReferenceList";
 const _LO = "LogicalOperator";
 const _LP = "LimitParameter";
 const _LPI = "LastPartitionId";
@@ -1606,6 +1641,7 @@ const _LRS = "LastRuntimeSeconds";
 const _LRT = "LastRefreshType";
 const _LRi = "ListRegistries";
 const _LS = "LogStream";
+const _LSC = "LineageSyncConfiguration";
 const _LSGTRP = "LabelingSetGenerationTaskRunProperties";
 const _LSI = "ListSchemasInput";
 const _LSR = "ListSchemasResponse";
@@ -1620,13 +1656,16 @@ const _LSVi = "ListSchemaVersions";
 const _LSi = "ListSchemas";
 const _LSis = "ListSessions";
 const _LSist = "ListStatements";
-const _LT = "ListType";
+const _LT = "LineageTargets";
+const _LTL = "LineageTargetList";
 const _LTOR = "ListTableOptimizerRuns";
 const _LTORR = "ListTableOptimizerRunsRequest";
 const _LTORRi = "ListTableOptimizerRunsResponse";
 const _LTR = "ListTriggersRequest";
 const _LTRi = "ListTriggersResponse";
-const _LTi = "ListTriggers";
+const _LTi = "LineageTarget";
+const _LTis = "ListType";
+const _LTist = "ListTriggers";
 const _LU = "LastUpdated";
 const _LUB = "LastUpdatedBy";
 const _LUP = "ListUsageProfiles";
@@ -1646,7 +1685,8 @@ const _LWRi = "ListWorkflowsResponse";
 const _La = "Language";
 const _Lab = "Labels";
 const _Labe = "Label";
-const _Li = "Limit";
+const _Li = "Lineage";
+const _Lim = "Limit";
 const _Lo = "Location";
 const _Log = "Logical";
 const _M = "Message";
@@ -1655,6 +1695,7 @@ const _MB = "MissingBlueprints";
 const _MBO = "MetricBasedObservation";
 const _MBa = "MaxBand";
 const _MC = "MergeClause";
+const _MCD = "ManagedCrawlerDetails";
 const _MCR = "MaxConcurrentRuns";
 const _MCa = "MatchCriteria";
 const _MCax = "MaxCapacity";
@@ -1725,7 +1766,8 @@ const _Ma = "Mapping";
 const _Map = "Mappings";
 const _Mar = "Marker";
 const _Me = "Merge";
-const _Mo = "Model";
+const _Mo = "Mode";
+const _Mod = "Model";
 const _Mu = "Multiline";
 const _N = "Name";
 const _NCBL = "NullCheckBoxList";
@@ -1811,7 +1853,6 @@ const _OT = "OwnerType";
 const _OTE = "OperationTimeoutException";
 const _OTFI = "OpenTableFormatInput";
 const _Op = "Operation";
-const _Ope = "Operator";
 const _Opt = "Option";
 const _Or = "Order";
 const _Ou = "Output";
@@ -1822,9 +1863,6 @@ const _PAR = "PutAssetRequest";
 const _PARu = "PutAssetResponse";
 const _PARut = "PutAttachmentRequest";
 const _PARutt = "PutAttachmentResponse";
-const _PAT = "PutAssetType";
-const _PATR = "PutAssetTypeRequest";
-const _PATRu = "PutAssetTypeResponse";
 const _PAo = "PostAction";
 const _PAr = "PrivateAddress";
 const _PAu = "PublishedAfter";
@@ -1834,6 +1872,9 @@ const _PAutt = "PutAttachment";
 const _PB = "PublishedBefore";
 const _PBr = "ProcessedBytes";
 const _PC = "PartitionColumn";
+const _PCD = "PutCatalogDiscovery";
+const _PCDI = "PutCatalogDiscoveryInput";
+const _PCDO = "PutCatalogDiscoveryOutput";
 const _PCI = "ParentCatalogId";
 const _PCP = "PythonConnectionProperties";
 const _PCPR = "PhysicalConnectionPropertiesRequired";
@@ -1882,6 +1923,9 @@ const _PKri = "PrimaryKey";
 const _PKu = "PublicKey";
 const _PKub = "PublicKeys";
 const _PL = "PropertyLocation";
+const _PLE = "PostLineageEvent";
+const _PLER = "PostLineageEventRequest";
+const _PLERo = "PostLineageEventResponse";
 const _PLa = "PartitionList";
 const _PLr = "PredecessorList";
 const _PM = "PropertiesMap";
@@ -1995,7 +2039,8 @@ const _RF = "RenameField";
 const _RFE = "RowFilterExpression";
 const _RFo = "RowFilter";
 const _RI = "ResultIds";
-const _RIM = "RetryIntervalMs";
+const _RIM = "RefreshIntervalMinutes";
+const _RIMe = "RetryIntervalMs";
 const _RIe = "RegistryId";
 const _RIef = "RefreshInterval";
 const _RIes = "ResultId";
@@ -2181,6 +2226,7 @@ const _SCorto = "SortColumns";
 const _SCp = "SparkConnect";
 const _SCt = "StartCrawler";
 const _SCto = "StopCrawler";
+const _SCy = "SyncConfiguration";
 const _SD = "SchemaDefinition";
 const _SDCT = "S3DeltaCatalogTarget";
 const _SDDT = "S3DeltaDirectTarget";
@@ -2200,8 +2246,8 @@ const _SDTc = "SchemaDiffType";
 const _SDh = "ShortDescription";
 const _SDo = "SortDirection";
 const _SDt = "StatisticsData";
-const _SDta = "StateDetail";
-const _SDtat = "StatusDetails";
+const _SDta = "StatusDetails";
+const _SDtat = "StateDetail";
 const _SDto = "StorageDescriptor";
 const _SDu = "SupportedDialect";
 const _SE = "StillEstimating";
@@ -2244,6 +2290,7 @@ const _SIe = "SessionId";
 const _SIer = "SerdeInfo";
 const _SIk = "SkewedInfo";
 const _SIo = "SourceId";
+const _SIou = "SourceIdentifier";
 const _SIp = "SpecId";
 const _SIu = "SubnetId";
 const _SJOFO = "StopJobOnFailureOptions";
@@ -2341,9 +2388,13 @@ const _SSt = "StatisticSummary";
 const _SSto = "StopSession";
 const _SSu = "SuccessfulSubmissions";
 const _ST = "SourceType";
-const _STBA = "S3TableBucketArn";
 const _STC = "SourceTableConfig";
+const _STCR = "S3TablesConfigurationResult";
+const _STCa = "S3TablesConfiguration";
 const _STE = "SchedulerTransitioningException";
+const _STEC = "SystemTableEncryptionConfiguration";
+const _STES = "S3TablesExportState";
+const _STEa = "S3TablesExport";
 const _STL = "S3TargetList";
 const _STR = "SearchTablesRequest";
 const _STRe = "SearchTablesResponse";
@@ -2351,6 +2402,7 @@ const _STRt = "StartTriggerRequest";
 const _STRta = "StartTriggerResponse";
 const _STRto = "StopTriggerRequest";
 const _STRtop = "StopTriggerResponse";
+const _STT = "SystemTableType";
 const _STa = "S3Targets";
 const _STar = "S3Target";
 const _STc = "ScheduleType";
@@ -2408,8 +2460,10 @@ const _Su = "Succeeded";
 const _Sum = "Summary";
 const _T = "Timeout";
 const _TA = "TargetArn";
+const _TAa = "TableArn";
 const _TAi = "TimeoutActions";
 const _TAo = "TotalActions";
+const _TBA = "TableBucketArn";
 const _TC = "TargetColumn";
 const _TCI = "TestConnectionInput";
 const _TCP = "TransformConfigParameter";
@@ -2452,6 +2506,7 @@ const _TNo = "TopicName";
 const _TNr = "TriggerNames";
 const _TNra = "TransformName";
 const _TNri = "TriggerName";
+const _TNy = "TypeName";
 const _TO = "TableOptimizers";
 const _TOC = "TableOptimizerConfiguration";
 const _TOR = "TableOptimizerRuns";
@@ -2616,6 +2671,7 @@ const _UMCACS = "UserManagedClientApplicationClientSecret";
 const _UMLT = "UpdateMLTransform";
 const _UMLTR = "UpdateMLTransformRequest";
 const _UMLTRp = "UpdateMLTransformResponse";
+const _UN = "UpstreamNodes";
 const _UOTFI = "UpdateOpenTableFormatInput";
 const _UP = "UnfilteredPartitions";
 const _UPD = "UsageProfileDefinition";
@@ -2639,6 +2695,9 @@ const _USCFJR = "UpdateSourceControlFromJobRequest";
 const _USCFJRp = "UpdateSourceControlFromJobResponse";
 const _USI = "UpdateSchemaInput";
 const _USR = "UpdateSchemaResponse";
+const _UST = "UpdateSystemTable";
+const _USTR = "UpdateSystemTableRequest";
+const _USTRp = "UpdateSystemTableResponse";
 const _USp = "UpdateSchema";
 const _UT = "UpdateTime";
 const _UTO = "UpdateTableOptimizer";
@@ -3166,6 +3225,7 @@ var AuthorizationCode: StaticSimpleSchema = [0, n0, _AC, 8, 0];
 var DataQualityObservationDescription: StaticSimpleSchema = [0, n0, _DQOD, 8, 0];
 var DataQualityRuleResultDescription: StaticSimpleSchema = [0, n0, _DQRRD, 8, 0];
 var JwtToken: StaticSimpleSchema = [0, n0, _JT, 8, 0];
+var LineageEvent: StaticSimpleSchema = [0, n0, _LE, 8, 0];
 var Password: StaticSimpleSchema = [0, n0, _P, 8, 0];
 var _Record: StaticSimpleSchema = [0, n0, _R, 8, 15];
 var RefreshToken: StaticSimpleSchema = [0, n0, _RT, 8, 0];
@@ -3227,10 +3287,30 @@ export var AssetFormEntry$: StaticStructureSchema = [3, n0, _AFE,
   [_FTI, _Con],
   [0, 0]
 ];
-export var AssetTypeFormReference$: StaticStructureSchema = [3, n0, _ATFR,
+export var AssetFormInput$: StaticStructureSchema = [3, n0, _AFI,
   0,
-  [_FTIo],
-  [0], 1
+  [_FTIo, _Con],
+  [0, 0]
+];
+export var AssetsExport$: StaticStructureSchema = [3, n0, _AEs,
+  0,
+  [_STEa],
+  [0]
+];
+export var AssetsExportResult$: StaticStructureSchema = [3, n0, _AER,
+  0,
+  [_STEa, _STES],
+  [0, () => S3TablesExportState$]
+];
+export var AssetsSyncConfiguration$: StaticStructureSchema = [3, n0, _ASC,
+  0,
+  [_St, _RIM, _MCD],
+  [0, 1, () => ManagedCrawlerDetails$], 1
+];
+export var AssetTypeFormOutput$: StaticStructureSchema = [3, n0, _ATFO,
+  0,
+  [_FTI],
+  [0]
 ];
 export var AssetTypeItem$: StaticStructureSchema = [3, n0, _ATI,
   0,
@@ -3244,7 +3324,7 @@ export var AssociateGlossaryTermsRequest$: StaticStructureSchema = [3, n0, _AGTR
 ];
 export var AssociateGlossaryTermsResponse$: StaticStructureSchema = [3, n0, _AGTRs,
   0,
-  [_AI, _IFN, _II, _GT],
+  [_AIs, _IFN, _IIt, _GT],
   [0, 0, 0, 64 | 0]
 ];
 export var AthenaConnectorSource$: StaticStructureSchema = [3, n0, _ACS,
@@ -3264,13 +3344,13 @@ export var AuthConfiguration$: StaticStructureSchema = [3, n0, _ACut,
 ];
 export var AuthenticationConfiguration$: StaticStructureSchema = [3, n0, _ACuth,
   0,
-  [_ATu, _SA, _KKA, _OAP],
-  [0, 0, 0, () => OAuth2Properties$]
+  [_ATu, _SA, _KKA, _CBP, _OAP],
+  [0, 0, 0, () => CredentialBrokerProperties$, () => OAuth2Properties$]
 ];
 export var AuthenticationConfigurationInput$: StaticStructureSchema = [3, n0, _ACI,
   0,
-  [_ATu, _OAP, _SA, _KKA, _BAC, _CAC],
-  [0, [() => OAuth2PropertiesInput$, 0], 0, 0, [() => BasicAuthenticationCredentials$, 0], [() => CredentialMap, 0]]
+  [_ATu, _OAP, _SA, _KKA, _CBP, _BAC, _CAC],
+  [0, [() => OAuth2PropertiesInput$, 0], 0, 0, () => CredentialBrokerProperties$, [() => BasicAuthenticationCredentials$, 0], [() => CredentialMap, 0]]
 ];
 export var AuthorizationCodeProperties$: StaticStructureSchema = [3, n0, _ACP,
   0,
@@ -3429,7 +3509,7 @@ export var BatchGetDevEndpointsResponse$: StaticStructureSchema = [3, n0, _BGDER
 ];
 export var BatchGetIterableFormsRequest$: StaticStructureSchema = [3, n0, _BGIFR,
   0,
-  [_AI, _IFN, _IIt],
+  [_AI, _IFN, _IIte],
   [[0, 1], [0, 1], 64 | 0], 3
 ];
 export var BatchGetIterableFormsResponse$: StaticStructureSchema = [3, n0, _BGIFRa,
@@ -3636,6 +3716,11 @@ export var CatalogDeltaSource$: StaticStructureSchema = [3, n0, _CDS,
   0,
   [_N, _Dat, _Ta, _ADO, _OS],
   [0, 0, 0, 128 | 0, () => GlueSchemas], 3
+];
+export var CatalogDiscoveryError$: StaticStructureSchema = [3, n0, _CDE,
+  0,
+  [_ECr, _EM],
+  [0, 0]
 ];
 export var CatalogEntry$: StaticStructureSchema = [3, n0, _CEa,
   0,
@@ -3909,8 +3994,8 @@ export var CrawlerHistory$: StaticStructureSchema = [3, n0, _CH,
 ];
 export var CrawlerMetrics$: StaticStructureSchema = [3, n0, _CMr,
   0,
-  [_CN, _TLS, _SE, _LRS, _MRS, _TCa, _TUa, _TDa],
-  [0, 1, 2, 1, 1, 1, 1, 1]
+  [_CN, _TLS, _SE, _LRS, _MRS, _TCa, _TUa, _TDa, _ACs, _AU, _AD],
+  [0, 1, 2, 1, 1, 1, 1, 1, 1, 1, 1]
 ];
 export var CrawlerNodeDetails$: StaticStructureSchema = [3, n0, _CND,
   0,
@@ -3919,8 +4004,8 @@ export var CrawlerNodeDetails$: StaticStructureSchema = [3, n0, _CND,
 ];
 export var CrawlerTargets$: StaticStructureSchema = [3, n0, _CTra,
   0,
-  [_STa, _JTd, _MDBT, _DDBT, _CTat, _DTe, _ITc, _HT],
-  [() => S3TargetList, () => JdbcTargetList, () => MongoDBTargetList, () => DynamoDBTargetList, () => CatalogTargetList, () => DeltaTargetList, () => IcebergTargetList, () => HudiTargetList]
+  [_STa, _JTd, _MDBT, _DDBT, _CTat, _DTe, _ITc, _HT, _LT],
+  [() => S3TargetList, () => JdbcTargetList, () => MongoDBTargetList, () => DynamoDBTargetList, () => CatalogTargetList, () => DeltaTargetList, () => IcebergTargetList, () => HudiTargetList, () => LineageTargetList]
 ];
 export var CrawlsFilter$: StaticStructureSchema = [3, n0, _CF,
   0,
@@ -3989,7 +4074,7 @@ export var CreateCrawlerResponse$: StaticStructureSchema = [3, n0, _CCRreatera,
 ];
 export var CreateCsvClassifierRequest$: StaticStructureSchema = [3, n0, _CCCR,
   0,
-  [_N, _De, _QS, _CHo, _H, _DVT, _ASC, _CDC, _CDu, _Se],
+  [_N, _De, _QS, _CHo, _H, _DVT, _ASCl, _CDC, _CDu, _Se],
   [0, 0, 0, 0, 64 | 0, 2, 2, 2, 64 | 0, 0], 1
 ];
 export var CreateCustomEntityTypeRequest$: StaticStructureSchema = [3, n0, _CCETR,
@@ -4272,9 +4357,14 @@ export var CreateXMLClassifierRequest$: StaticStructureSchema = [3, n0, _CXMLCR,
   [_Clas, _N, _RTo],
   [0, 0, 0], 2
 ];
+export var CredentialBrokerProperties$: StaticStructureSchema = [3, n0, _CBP,
+  0,
+  [_CPA, _OAGT, _Sco],
+  [0, 0, 64 | 0]
+];
 export var CsvClassifier$: StaticStructureSchema = [3, n0, _CCs,
   0,
-  [_N, _CTre, _LU, _Ver, _De, _QS, _CHo, _H, _DVT, _ASC, _CDC, _CDu, _Se],
+  [_N, _CTre, _LU, _Ver, _De, _QS, _CHo, _H, _DVT, _ASCl, _CDC, _CDu, _Se],
   [0, 4, 4, 1, 0, 0, 0, 64 | 0, 2, 2, 2, 64 | 0, 0], 1
 ];
 export var CursorConfiguration$: StaticStructureSchema = [3, n0, _CCur,
@@ -4391,6 +4481,16 @@ export var DataQualityEvaluationRunAdditionalRunOptions$: StaticStructureSchema 
   0,
   [_CWME, _RSP, _CREM, _CLGP, _RLR, _PR, _OSb, _OM, _DQRR, _OR],
   [2, 0, 0, 0, () => RowLevelResultsOptions$, () => ProfilingResultsOptions$, 0, 0, () => DataQualityRuleResultsOptions$, () => ObservationResultsOptions$]
+];
+export var DataQualityExport$: StaticStructureSchema = [3, n0, _DQEa,
+  0,
+  [_STEa],
+  [0]
+];
+export var DataQualityExportResult$: StaticStructureSchema = [3, n0, _DQER,
+  0,
+  [_STEa, _STES],
+  [0, () => S3TablesExportState$]
 ];
 export var DataQualityGlueTable$: StaticStructureSchema = [3, n0, _DQGT,
   0,
@@ -4542,16 +4642,6 @@ export var DeleteAssetResponse$: StaticStructureSchema = [3, n0, _DARe,
   [],
   []
 ];
-export var DeleteAssetTypeRequest$: StaticStructureSchema = [3, n0, _DATR,
-  0,
-  [_Ide],
-  [[0, 1]], 1
-];
-export var DeleteAssetTypeResponse$: StaticStructureSchema = [3, n0, _DATRe,
-  0,
-  [],
-  []
-];
 export var DeleteAttachmentRequest$: StaticStructureSchema = [3, n0, _DARel,
   0,
   [_AI, _AN, _IFN, _II],
@@ -4559,8 +4649,8 @@ export var DeleteAttachmentRequest$: StaticStructureSchema = [3, n0, _DARel,
 ];
 export var DeleteAttachmentResponse$: StaticStructureSchema = [3, n0, _DARele,
   0,
-  [_AI, _IFN, _II],
-  [0, 0, 0]
+  [_AIs, _IFN, _IIt, _AN],
+  [0, 0, 0, 0]
 ];
 export var DeleteBlueprintRequest$: StaticStructureSchema = [3, n0, _DBR,
   0,
@@ -5024,7 +5114,7 @@ export var DisassociateGlossaryTermsRequest$: StaticStructureSchema = [3, n0, _D
 ];
 export var DisassociateGlossaryTermsResponse$: StaticStructureSchema = [3, n0, _DGTRis,
   0,
-  [_AI, _IFN, _II, _GT],
+  [_AIs, _IFN, _IIt, _GT],
   [0, 0, 0, 64 | 0]
 ];
 export var DistributionData$: StaticStructureSchema = [3, n0, _DDi,
@@ -5169,8 +5259,8 @@ export var ExtractedParameter$: StaticStructureSchema = [3, n0, _EPx,
 ];
 export var FederatedCatalog$: StaticStructureSchema = [3, n0, _FC,
   0,
-  [_Ide, _CNo, _CTo],
-  [0, 0, 0]
+  [_Ide, _CNo, _CTo, _SCy],
+  [0, 0, 0, () => SyncConfiguration$]
 ];
 export var FederatedDatabase$: StaticStructureSchema = [3, n0, _FD,
   0,
@@ -5244,8 +5334,8 @@ export var FindMatchesTaskRunProperties$: StaticStructureSchema = [3, n0, _FMTRP
 ];
 export var FormTypeItem$: StaticStructureSchema = [3, n0, _FTIor,
   0,
-  [_Id, _N],
-  [0, 0]
+  [_Id, _N, _UA],
+  [0, 0, 4]
 ];
 export var GetAssetInput$: StaticStructureSchema = [3, n0, _GAI,
   0,
@@ -5265,7 +5355,7 @@ export var GetAssetTypeRequest$: StaticStructureSchema = [3, n0, _GATR,
 export var GetAssetTypeResponse$: StaticStructureSchema = [3, n0, _GATRe,
   0,
   [_Id, _N, _For],
-  [0, 0, () => AssetTypeFormsMap]
+  [0, 0, () => AssetTypeFormOutputMap]
 ];
 export var GetBlueprintRequest$: StaticStructureSchema = [3, n0, _GBR,
   0,
@@ -5296,6 +5386,16 @@ export var GetBlueprintRunsResponse$: StaticStructureSchema = [3, n0, _GBRRetl,
   0,
   [_BRl, _NTe],
   [() => BlueprintRuns, 0]
+];
+export var GetCatalogDiscoveryInput$: StaticStructureSchema = [3, n0, _GCDI,
+  0,
+  [],
+  []
+];
+export var GetCatalogDiscoveryOutput$: StaticStructureSchema = [3, n0, _GCDO,
+  0,
+  [_Mo, _E],
+  [0, () => CatalogDiscoveryErrors]
 ];
 export var GetCatalogImportStatusRequest$: StaticStructureSchema = [3, n0, _GCISR,
   0,
@@ -5509,8 +5609,8 @@ export var GetDataCatalogExportConfigurationInput$: StaticStructureSchema = [3, 
 ];
 export var GetDataCatalogExportConfigurationOutput$: StaticStructureSchema = [3, n0, _GDCECO,
   0,
-  [_ESx, _St, _ECn, _STBA, _CAr, _UA],
-  [0, 0, () => ExportEncryptionConfiguration$, 0, 4, 4]
+  [_CAr, _UA, _STCa, _As, _Li, _DQ],
+  [4, 4, () => S3TablesConfigurationResult$, () => AssetsExportResult$, () => LineageExportResult$, () => DataQualityExportResult$]
 ];
 export var GetDataflowGraphRequest$: StaticStructureSchema = [3, n0, _GDGR,
   0,
@@ -5549,7 +5649,7 @@ export var GetDataQualityModelResultRequest$: StaticStructureSchema = [3, n0, _G
 ];
 export var GetDataQualityModelResultResponse$: StaticStructureSchema = [3, n0, _GDQMRRe,
   0,
-  [_COo, _Mo],
+  [_COo, _Mod],
   [4, () => StatisticModelResults]
 ];
 export var GetDataQualityResultRequest$: StaticStructureSchema = [3, n0, _GDQRR,
@@ -5624,7 +5724,7 @@ export var GetDevEndpointsResponse$: StaticStructureSchema = [3, n0, _GDERete,
 ];
 export var GetEntityRecordsRequest$: StaticStructureSchema = [3, n0, _GERR,
   0,
-  [_ENn, _Li, _CNo, _CI, _NTe, _DSAV, _COon, _FPi, _OB, _SFe],
+  [_ENn, _Lim, _CNo, _CI, _NTe, _DSAV, _COon, _FPi, _OB, _SFe],
   [0, 1, 0, 0, 0, 0, 128 | 0, 0, 0, 64 | 0], 2
 ];
 export var GetEntityRecordsResponse$: StaticStructureSchema = [3, n0, _GERRe,
@@ -5639,8 +5739,8 @@ export var GetFormTypeRequest$: StaticStructureSchema = [3, n0, _GFTR,
 ];
 export var GetFormTypeResponse$: StaticStructureSchema = [3, n0, _GFTRe,
   0,
-  [_Id, _N, _S],
-  [0, 0, 0]
+  [_Id, _N, _S, _UA],
+  [0, 0, 0, 4]
 ];
 export var GetGlossaryRequest$: StaticStructureSchema = [3, n0, _GGR,
   0,
@@ -5649,8 +5749,8 @@ export var GetGlossaryRequest$: StaticStructureSchema = [3, n0, _GGR,
 ];
 export var GetGlossaryResponse$: StaticStructureSchema = [3, n0, _GGRe,
   0,
-  [_Id, _N, _D],
-  [0, 0, 0]
+  [_Id, _N, _D, _CAr, _UA],
+  [0, 0, 0, 4, 4]
 ];
 export var GetGlossaryTermRequest$: StaticStructureSchema = [3, n0, _GGTR,
   0,
@@ -5659,8 +5759,8 @@ export var GetGlossaryTermRequest$: StaticStructureSchema = [3, n0, _GGTR,
 ];
 export var GetGlossaryTermResponse$: StaticStructureSchema = [3, n0, _GGTRe,
   0,
-  [_Id, _GIl, _N, _SDh, _LD],
-  [0, 0, 0, 0, 0]
+  [_Id, _GIl, _N, _SDh, _LD, _CAr, _UA],
+  [0, 0, 0, 0, 0, 4, 4]
 ];
 export var GetGlueIdentityCenterConfigurationRequest$: StaticStructureSchema = [3, n0, _GGICCR,
   0,
@@ -5751,6 +5851,16 @@ export var GetJobUpgradeAnalysisResponse$: StaticStructureSchema = [3, n0, _GJUA
   0,
   [_jN, _aI, _st, _tV, _sV, _aT, _aUES, _eM, _aUESu],
   [0, 0, 0, 0, 0, 0, 0, 0, 0], 4
+];
+export var GetLineageNodeRequest$: StaticStructureSchema = [3, n0, _GLNR,
+  0,
+  [_Ide],
+  [[0, 1]], 1
+];
+export var GetLineageNodeResponse$: StaticStructureSchema = [3, n0, _GLNRe,
+  0,
+  [_Id, _TNy, _SIou, _ETv, _N, _D, _UN, _DNo, _FOo],
+  [0, 0, 0, 4, 0, 0, () => LineageNodeReferenceList, () => LineageNodeReferenceList, () => LineageFormList], 2
 ];
 export var GetMappingRequest$: StaticStructureSchema = [3, n0, _GMR,
   0,
@@ -5992,6 +6102,16 @@ export var GetSystemLogsForSessionResponse$: StaticStructureSchema = [3, n0, _GS
   [_SLU],
   [0]
 ];
+export var GetSystemTableRequest$: StaticStructureSchema = [3, n0, _GSTR,
+  0,
+  [_STT],
+  [0], 1
+];
+export var GetSystemTableResponse$: StaticStructureSchema = [3, n0, _GSTRe,
+  0,
+  [_STT, _St, _TAa, _SDta, _ECn, _ACd],
+  [0, 0, 0, 0, () => SystemTableEncryptionConfiguration$, 128 | 0]
+];
 export var GetTableOptimizerRequest$: StaticStructureSchema = [3, n0, _GTOR,
   0,
   [_CI, _DN, _TN, _Ty],
@@ -6174,13 +6294,13 @@ export var GetWorkflowRunsResponse$: StaticStructureSchema = [3, n0, _GWRReto,
 ];
 export var GlossaryItem$: StaticStructureSchema = [3, n0, _GIlo,
   0,
-  [_Id, _N, _D],
-  [0, 0, 0]
+  [_Id, _N, _D, _CAr, _UA],
+  [0, 0, 0, 4, 4]
 ];
 export var GlossaryTermItem$: StaticStructureSchema = [3, n0, _GTIl,
   0,
-  [_Id, _N, _SDh],
-  [0, 0, 0]
+  [_Id, _N, _SDh, _CAr, _UA],
+  [0, 0, 0, 4, 4]
 ];
 export var GluePolicy$: StaticStructureSchema = [3, n0, _GPl,
   0,
@@ -6399,12 +6519,12 @@ export var IterableFormEntry$: StaticStructureSchema = [3, n0, _IFE,
 ];
 export var IterableFormItem$: StaticStructureSchema = [3, n0, _IFIt,
   0,
-  [_IIte, _INt, _GT, _For, _At],
+  [_IIt, _INt, _GT, _For, _At],
   [0, 0, 64 | 0, () => AssetFormMap, () => AssetFormMap]
 ];
 export var IterableFormListItem$: StaticStructureSchema = [3, n0, _IFLI,
   0,
-  [_IIte, _INt, _D, _GT],
+  [_IIt, _INt, _D, _GT],
   [0, 0, 0, 64 | 0]
 ];
 export var JDBCConnectorOptions$: StaticStructureSchema = [3, n0, _JDBCCO,
@@ -6454,7 +6574,7 @@ export var JobNodeDetails$: StaticStructureSchema = [3, n0, _JND,
 ];
 export var JobRun$: StaticStructureSchema = [3, n0, _JR,
   0,
-  [_Id, _Att, _PRI, _TNri, _JN, _JM, _JRQE, _SO, _LMO, _COo, _JRS, _Ar, _EM, _PRr, _ACl, _ETx, _T, _MCax, _WT, _NOW, _SC, _LGN, _NP, _GV, _DPUS, _ECx, _MWa, _PN, _SDta, _ERSP],
+  [_Id, _Att, _PRI, _TNri, _JN, _JM, _JRQE, _SO, _LMO, _COo, _JRS, _Ar, _EM, _PRr, _ACl, _ETx, _T, _MCax, _WT, _NOW, _SC, _LGN, _NP, _GV, _DPUS, _ECx, _MWa, _PN, _SDtat, _ERSP],
   [0, 1, 0, 0, 0, 0, 2, 4, 4, 4, 0, 128 | 0, 0, () => PredecessorList, 1, 1, 1, 1, 0, 1, 0, 0, () => NotificationProperty$, 0, 1, 0, 0, 0, 0, 0]
 ];
 export var JobUpdate$: StaticStructureSchema = [3, n0, _JU,
@@ -6484,7 +6604,7 @@ export var JWTBearerProperties$: StaticStructureSchema = [3, n0, _JWTBP,
 ];
 export var KafkaStreamingSourceOptions$: StaticStructureSchema = [3, n0, _KSSO,
   0,
-  [_BSo, _SPe, _CNo, _TNo, _As, _SPu, _Clas, _De, _SOta, _EO, _PTM, _NR, _RIM, _MOPT, _MPi, _IH, _ARTd, _ECLM, _STtar],
+  [_BSo, _SPe, _CNo, _TNo, _Ass, _SPu, _Clas, _De, _SOta, _EO, _PTM, _NR, _RIMe, _MOPT, _MPi, _IH, _ARTd, _ECLM, _STtar],
   [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 2, 0, 0, 5]
 ];
 export var KeySchemaElement$: StaticStructureSchema = [3, n0, _KSE,
@@ -6494,7 +6614,7 @@ export var KeySchemaElement$: StaticStructureSchema = [3, n0, _KSE,
 ];
 export var KinesisStreamingSourceOptions$: StaticStructureSchema = [3, n0, _KSSOi,
   0,
-  [_EU, _SNt, _Clas, _De, _SPt, _MFTIM, _MFRPS, _MRPR, _AITBR, _ITBRIM, _DSIes, _NR, _RIM, _MRIM, _AEB, _SAtr, _RA, _RSN, _ARTd, _ECLM, _STtar, _FCARN],
+  [_EU, _SNt, _Clas, _De, _SPt, _MFTIM, _MFRPS, _MRPR, _AITBR, _ITBRIM, _DSIes, _NR, _RIMe, _MRIM, _AEB, _SAtr, _RA, _RSN, _ARTd, _ECLM, _STtar, _FCARN],
   [0, 0, 0, 0, 0, 1, 1, 1, 2, 1, 1, 1, 1, 1, 2, 0, 0, 0, 0, 0, 5, 0]
 ];
 export var LabelingSetGenerationTaskRunProperties$: StaticStructureSchema = [3, n0, _LSGTRP,
@@ -6521,6 +6641,36 @@ export var LineageConfiguration$: StaticStructureSchema = [3, n0, _LC,
   0,
   [_CLS],
   [0]
+];
+export var LineageExport$: StaticStructureSchema = [3, n0, _LEi,
+  0,
+  [_STEa],
+  [0]
+];
+export var LineageExportResult$: StaticStructureSchema = [3, n0, _LER,
+  0,
+  [_STEa, _STES],
+  [0, () => S3TablesExportState$]
+];
+export var LineageForm$: StaticStructureSchema = [3, n0, _LF,
+  0,
+  [_TNy, _Con],
+  [0, 0]
+];
+export var LineageNodeReference$: StaticStructureSchema = [3, n0, _LNR,
+  0,
+  [_Id],
+  [0]
+];
+export var LineageSyncConfiguration$: StaticStructureSchema = [3, n0, _LSC,
+  0,
+  [_St, _RIM, _MCD],
+  [0, 1, () => ManagedCrawlerDetails$], 1
+];
+export var LineageTarget$: StaticStructureSchema = [3, n0, _LTi,
+  0,
+  [_CNo],
+  [0], 1
 ];
 export var ListAssetTypesRequest$: StaticStructureSchema = [3, n0, _LATR,
   0,
@@ -6682,12 +6832,12 @@ export var ListDevEndpointsResponse$: StaticStructureSchema = [3, n0, _LDERi,
   [_DEN, _NTe],
   [64 | 0, 0]
 ];
-export var ListEntitiesRequest$: StaticStructureSchema = [3, n0, _LER,
+export var ListEntitiesRequest$: StaticStructureSchema = [3, n0, _LERi,
   0,
   [_CNo, _CI, _PEN, _NTe, _DSAV],
   [0, 0, 0, 0, 0]
 ];
-export var ListEntitiesResponse$: StaticStructureSchema = [3, n0, _LERi,
+export var ListEntitiesResponse$: StaticStructureSchema = [3, n0, _LERis,
   0,
   [_Enti, _NTe],
   [() => EntityList, 0]
@@ -6881,6 +7031,11 @@ export var LongColumnStatisticsData$: StaticStructureSchema = [3, n0, _LCSD,
   0,
   [_NON, _NODV, _MVi, _MVax],
   [1, 1, 1, 1], 2
+];
+export var ManagedCrawlerDetails$: StaticStructureSchema = [3, n0, _MCD,
+  0,
+  [_St, _CAra, _Er],
+  [0, 0, () => ErrorDetail$], 1
 ];
 export var Mapping$: StaticStructureSchema = [3, n0, _Ma,
   0,
@@ -7107,6 +7262,16 @@ export var PostgreSQLCatalogTarget$: StaticStructureSchema = [3, n0, _PSQLCT,
   [_N, _I, _Dat, _Ta],
   [0, 64 | 0, 0, 0], 4
 ];
+export var PostLineageEventRequest$: StaticStructureSchema = [3, n0, _PLER,
+  0,
+  [_Ev],
+  [[() => LineageEvent, 0]], 1
+];
+export var PostLineageEventResponse$: StaticStructureSchema = [3, n0, _PLERo,
+  0,
+  [],
+  []
+];
 export var Predecessor$: StaticStructureSchema = [3, n0, _Pred,
   0,
   [_JN, _RIun],
@@ -7154,33 +7319,33 @@ export var PublishDataQualityResultV2Response$: StaticStructureSchema = [3, n0, 
 ];
 export var PutAssetRequest$: StaticStructureSchema = [3, n0, _PAR,
   0,
-  [_ATIs, _Ide, _N, _For, _D, _CTl],
-  [0, 0, 0, () => AssetFormMap, 0, [0, 4]], 4
+  [_Ide, _N, _For, _ATIss, _D, _CTl],
+  [0, 0, () => AssetFormInputMap, 0, 0, [0, 4]], 3
 ];
 export var PutAssetResponse$: StaticStructureSchema = [3, n0, _PARu,
   0,
-  [_Id, _N, _D, _CAr, _For],
-  [0, 0, 0, 4, () => AssetFormMap], 2
-];
-export var PutAssetTypeRequest$: StaticStructureSchema = [3, n0, _PATR,
-  0,
-  [_N, _For, _CTl],
-  [0, () => AssetTypeFormsMap, [0, 4]], 2
-];
-export var PutAssetTypeResponse$: StaticStructureSchema = [3, n0, _PATRu,
-  0,
-  [_Id, _N, _For],
-  [0, 0, () => AssetTypeFormsMap]
+  [_Id, _N, _ATIs, _D, _CAr, _For],
+  [0, 0, 0, 0, 4, () => AssetFormMap], 3
 ];
 export var PutAttachmentRequest$: StaticStructureSchema = [3, n0, _PARut,
   0,
-  [_AI, _AN, _Con, _FTI, _IFN, _II, _CTl],
-  [[0, 1], 0, 0, 0, 0, 0, [0, 4]], 4
+  [_AI, _AN, _Con, _IFN, _II, _FTIo, _CTl],
+  [[0, 1], 0, 0, 0, 0, 0, [0, 4]], 3
 ];
 export var PutAttachmentResponse$: StaticStructureSchema = [3, n0, _PARutt,
   0,
-  [_AI, _IFN, _II, _AN, _FTI],
-  [0, 0, 0, 0, 0]
+  [_AIs, _IFN, _IIt, _AN, _Con, _FTI],
+  [0, 0, 0, 0, 0, 0]
+];
+export var PutCatalogDiscoveryInput$: StaticStructureSchema = [3, n0, _PCDI,
+  0,
+  [_Mo],
+  [0]
+];
+export var PutCatalogDiscoveryOutput$: StaticStructureSchema = [3, n0, _PCDO,
+  0,
+  [_Mo, _E],
+  [0, () => CatalogDiscoveryErrors]
 ];
 export var PutDataCatalogEncryptionSettingsRequest$: StaticStructureSchema = [3, n0, _PDCESR,
   0,
@@ -7194,13 +7359,13 @@ export var PutDataCatalogEncryptionSettingsResponse$: StaticStructureSchema = [3
 ];
 export var PutDataCatalogExportConfigurationInput$: StaticStructureSchema = [3, n0, _PDCECI,
   0,
-  [_ESx, _ECn, _CTl],
-  [0, () => ExportEncryptionConfiguration$, [0, 4]], 1
+  [_CTl, _STCa, _As, _Li, _DQ],
+  [[0, 4], () => S3TablesConfiguration$, () => AssetsExport$, () => LineageExport$, () => DataQualityExport$]
 ];
 export var PutDataCatalogExportConfigurationOutput$: StaticStructureSchema = [3, n0, _PDCECO,
   0,
-  [_ESx, _ECn],
-  [0, () => ExportEncryptionConfiguration$]
+  [_STCa, _As, _Li, _DQ],
+  [() => S3TablesConfiguration$, () => AssetsExport$, () => LineageExport$, () => DataQualityExport$]
 ];
 export var PutDataQualityProfileAnnotationRequest$: StaticStructureSchema = [3, n0, _PDQPAR,
   0,
@@ -7264,7 +7429,7 @@ export var QuerySchemaVersionMetadataResponse$: StaticStructureSchema = [3, n0, 
 ];
 export var QuerySessionContext$: StaticStructureSchema = [3, n0, _QSC,
   0,
-  [_QI, _QST, _CIlu, _QAI, _ACd],
+  [_QI, _QST, _CIlu, _QAI, _ACdd],
   [0, 4, 0, 0, 128 | 0]
 ];
 export var Recipe$: StaticStructureSchema = [3, n0, _Rec,
@@ -7552,6 +7717,21 @@ export var S3SourceAdditionalOptions$: StaticStructureSchema = [3, n0, _SSAO,
   [_BSou, _BF],
   [1, 1]
 ];
+export var S3TablesConfiguration$: StaticStructureSchema = [3, n0, _STCa,
+  0,
+  [_ECn],
+  [() => ExportEncryptionConfiguration$]
+];
+export var S3TablesConfigurationResult$: StaticStructureSchema = [3, n0, _STCR,
+  0,
+  [_TBA, _ECn],
+  [0, () => ExportEncryptionConfiguration$]
+];
+export var S3TablesExportState$: StaticStructureSchema = [3, n0, _STES,
+  0,
+  [_St],
+  [0]
+];
 export var S3Target$: StaticStructureSchema = [3, n0, _STar,
   0,
   [_Path, _Exc, _CNo, _SSa, _EQA, _DEQA],
@@ -7614,8 +7794,8 @@ export var SearchAssetsOutput$: StaticStructureSchema = [3, n0, _SAO,
 ];
 export var SearchAttributeFilter$: StaticStructureSchema = [3, n0, _SAF,
   0,
-  [_Attr, _Ope, _V],
-  [0, 0, () => SearchFilterValue$], 2
+  [_Attr, _Compar, _V],
+  [0, 0, () => SearchFilterValue$], 1
 ];
 export var SearchMapFilter$: StaticStructureSchema = [3, n0, _SMF,
   0,
@@ -7624,8 +7804,8 @@ export var SearchMapFilter$: StaticStructureSchema = [3, n0, _SMF,
 ];
 export var SearchResultItem$: StaticStructureSchema = [3, n0, _SRI,
   0,
-  [_Id, _ANs, _AD, _UA, _ATIs],
-  [0, 0, 0, 4, 0]
+  [_Id, _N, _D, _CAr, _UA, _ATIs],
+  [0, 0, 0, 4, 4, 0]
 ];
 export var SearchSort$: StaticStructureSchema = [3, n0, _SSea,
   0,
@@ -7952,7 +8132,7 @@ export var StatisticSummary$: StaticStructureSchema = [3, n0, _SSt,
   [_SI, _PI, _RIund, _SNta, _DVo, _DVi, _EL, _CR, _RD, _SPta, _ROe, _IAnc],
   [0, 0, () => RunIdentifier$, 0, 1, () => DistributionData$, 0, 64 | 0, 64 | 0, [() => StatisticPropertiesMap, 0], 4, () => TimestampedInclusionAnnotation$]
 ];
-export var StatusDetails$: StaticStructureSchema = [3, n0, _SDtat,
+export var StatusDetails$: StaticStructureSchema = [3, n0, _SDta,
   0,
   [_RCeq, _VV],
   [() => Table$, () => ViewValidationList]
@@ -8071,6 +8251,16 @@ export var SupportedDialect$: StaticStructureSchema = [3, n0, _SDu,
   0,
   [_Dia, _DVia],
   [0, 0]
+];
+export var SyncConfiguration$: StaticStructureSchema = [3, n0, _SCy,
+  0,
+  [_RA, _ASC, _LSC],
+  [0, () => AssetsSyncConfiguration$, () => LineageSyncConfiguration$], 1
+];
+export var SystemTableEncryptionConfiguration$: StaticStructureSchema = [3, n0, _STEC,
+  0,
+  [_ETn, _KKA],
+  [0, 0], 1
 ];
 export var Table$: StaticStructureSchema = [3, n0, _Ta,
   0,
@@ -8199,7 +8389,7 @@ export var TimestampFilter$: StaticStructureSchema = [3, n0, _TF,
 ];
 export var TransformConfigParameter$: StaticStructureSchema = [3, n0, _TCP,
   0,
-  [_N, _Ty, _VR, _VM, _V, _LT, _IOs],
+  [_N, _Ty, _VR, _VM, _V, _LTis, _IOs],
   [0, 0, 0, 0, 64 | 0, 0, 2], 2
 ];
 export var TransformEncryption$: StaticStructureSchema = [3, n0, _TEr,
@@ -8359,7 +8549,7 @@ export var UpdateCrawlerScheduleResponse$: StaticStructureSchema = [3, n0, _UCSR
 ];
 export var UpdateCsvClassifierRequest$: StaticStructureSchema = [3, n0, _UCCR,
   0,
-  [_N, _De, _QS, _CHo, _H, _DVT, _ASC, _CDC, _CDu, _Se],
+  [_N, _De, _QS, _CHo, _H, _DVT, _ASCl, _CDC, _CDu, _Se],
   [0, 0, 0, 0, 64 | 0, 2, 2, 2, 64 | 0, 0], 1
 ];
 export var UpdateDatabaseRequest$: StaticStructureSchema = [3, n0, _UDR,
@@ -8546,6 +8736,16 @@ export var UpdateSourceControlFromJobResponse$: StaticStructureSchema = [3, n0, 
   0,
   [_JN],
   [0]
+];
+export var UpdateSystemTableRequest$: StaticStructureSchema = [3, n0, _USTR,
+  0,
+  [_STT, _A, _ECn, _ACd],
+  [0, 0, () => SystemTableEncryptionConfiguration$, 128 | 0], 2
+];
+export var UpdateSystemTableResponse$: StaticStructureSchema = [3, n0, _USTRp,
+  0,
+  [],
+  []
 ];
 export var UpdateTableOptimizerRequest$: StaticStructureSchema = [3, n0, _UTOR,
   0,
@@ -8752,6 +8952,9 @@ var Blueprints: StaticListSchema = [1, n0, _B,
   0, () => Blueprint$
 ];
 var BoundedPartitionValueList = 64 | 0;
+var CatalogDiscoveryErrors: StaticListSchema = [1, n0, _CDEa,
+  0, () => CatalogDiscoveryError$
+];
 var CatalogEntries: StaticListSchema = [1, n0, _CEat,
   0, () => CatalogEntry$
 ];
@@ -8940,6 +9143,7 @@ var GlossaryItemList: StaticListSchema = [1, n0, _GIL,
   0, () => GlossaryItem$
 ];
 var GlossaryTermIdList = 64 | 0;
+var GlossaryTermIdOutputList = 64 | 0;
 var GlossaryTermItemList: StaticListSchema = [1, n0, _GTIL,
   0, () => GlossaryTermItem$
 ];
@@ -9055,6 +9259,15 @@ var LimitedPathList: StaticListSchema = [1, n0, _LPL,
   0, 64 | 0
 ];
 var LimitedStringList = 64 | 0;
+var LineageFormList: StaticListSchema = [1, n0, _LFL,
+  0, () => LineageForm$
+];
+var LineageNodeReferenceList: StaticListSchema = [1, n0, _LNRL,
+  0, () => LineageNodeReference$
+];
+var LineageTargetList: StaticListSchema = [1, n0, _LTL,
+  0, () => LineageTarget$
+];
 var ListOfString = 64 | 0;
 var LocationStringList = 64 | 0;
 var ManyInputs = 64 | 0;
@@ -9151,6 +9364,7 @@ var SchemaVersionErrorList: StaticListSchema = [1, n0, _SVEL,
 var SchemaVersionList: StaticListSchema = [1, n0, _SVL,
   0, () => SchemaVersionListItem$
 ];
+var Scopes = 64 | 0;
 var SearchFilterClauseList: StaticListSchema = [1, n0, _SFCL,
   0, () => SearchFilterClause$
 ];
@@ -9256,11 +9470,14 @@ var Workflows: StaticListSchema = [1, n0, _W,
 var AdditionalContextMap = 128 | 0;
 var AdditionalOptions = 128 | 0;
 var AdditionalPlanOptionsMap = 128 | 0;
+var AssetFormInputMap: StaticMapSchema = [2, n0, _AFIM,
+  0, 0, () => AssetFormInput$
+];
 var AssetFormMap: StaticMapSchema = [2, n0, _AFM,
   0, 0, () => AssetFormEntry$
 ];
-var AssetTypeFormsMap: StaticMapSchema = [2, n0, _ATFM,
-  0, 0, () => AssetTypeFormReference$
+var AssetTypeFormOutputMap: StaticMapSchema = [2, n0, _ATFOM,
+  0, 0, () => AssetTypeFormOutput$
 ];
 var CodeGenConfigurationNodes: StaticMapSchema = [2, n0, _CGCNo,
   8, 0, () => CodeGenConfigurationNode$
@@ -9333,6 +9550,7 @@ var StatisticPropertiesMap: StaticMapSchema = [2, n0, _SPM,
   8, 0, 0
 ];
 var StringToStringMap = 128 | 0;
+var SystemTablesConfigurationMap = 128 | 0;
 var TagsMap = 128 | 0;
 var TokenUrlParametersMap = 128 | 0;
 var WorkflowRunProperties = 128 | 0;
@@ -9467,7 +9685,7 @@ export var CreateDataQualityEvaluationConfig$: StaticOperationSchema = [9, n0, _
 export var CreateDataQualityRuleset$: StaticOperationSchema = [9, n0, _CDQR,
   2, () => CreateDataQualityRulesetRequest$, () => CreateDataQualityRulesetResponse$
 ];
-export var CreateDevEndpoint$: StaticOperationSchema = [9, n0, _CDE,
+export var CreateDevEndpoint$: StaticOperationSchema = [9, n0, _CDEr,
   0, () => CreateDevEndpointRequest$, () => CreateDevEndpointResponse$
 ];
 export var CreateGlossary$: StaticOperationSchema = [9, n0, _CG,
@@ -9535,9 +9753,6 @@ export var CreateWorkflow$: StaticOperationSchema = [9, n0, _CWr,
 ];
 export var DeleteAsset$: StaticOperationSchema = [9, n0, _DAel,
   { [_h]: ["DELETE", "/assets/{Identifier}", 200] }, () => DeleteAssetRequest$, () => DeleteAssetResponse$
-];
-export var DeleteAssetType$: StaticOperationSchema = [9, n0, _DAT,
-  { [_h]: ["DELETE", "/asset-types/{Identifier}", 200] }, () => DeleteAssetTypeRequest$, () => DeleteAssetTypeResponse$
 ];
 export var DeleteAttachment$: StaticOperationSchema = [9, n0, _DAele,
   { [_h]: ["DELETE", "/assets/{AssetIdentifier}/attachments/{AttachmentName}", 200] }, () => DeleteAttachmentRequest$, () => DeleteAttachmentResponse$
@@ -9689,6 +9904,9 @@ export var GetBlueprintRuns$: StaticOperationSchema = [9, n0, _GBRetl,
 export var GetCatalog$: StaticOperationSchema = [9, n0, _GCe,
   0, () => GetCatalogRequest$, () => GetCatalogResponse$
 ];
+export var GetCatalogDiscovery$: StaticOperationSchema = [9, n0, _GCD,
+  { [_h]: ["GET", "/catalog-discovery", 200] }, () => GetCatalogDiscoveryInput$, () => GetCatalogDiscoveryOutput$
+];
 export var GetCatalogImportStatus$: StaticOperationSchema = [9, n0, _GCIS,
   0, () => GetCatalogImportStatusRequest$, () => GetCatalogImportStatusResponse$
 ];
@@ -9821,6 +10039,9 @@ export var GetJobs$: StaticOperationSchema = [9, n0, _GJe,
 export var GetJobUpgradeAnalysis$: StaticOperationSchema = [9, n0, _GJUA,
   0, () => GetJobUpgradeAnalysisRequest$, () => GetJobUpgradeAnalysisResponse$
 ];
+export var GetLineageNode$: StaticOperationSchema = [9, n0, _GLN,
+  { [_h]: ["GET", "/lineage/nodes/{Identifier}", 200] }, () => GetLineageNodeRequest$, () => GetLineageNodeResponse$
+];
 export var GetMapping$: StaticOperationSchema = [9, n0, _GMe,
   0, () => GetMappingRequest$, () => GetMappingResponse$
 ];
@@ -9892,6 +10113,9 @@ export var GetSystemLogsForJobRun$: StaticOperationSchema = [9, n0, _GSLFJR,
 ];
 export var GetSystemLogsForSession$: StaticOperationSchema = [9, n0, _GSLFS,
   0, () => GetSystemLogsForSessionRequest$, () => GetSystemLogsForSessionResponse$
+];
+export var GetSystemTable$: StaticOperationSchema = [9, n0, _GSTe,
+  0, () => GetSystemTableRequest$, () => GetSystemTableResponse$
 ];
 export var GetTable$: StaticOperationSchema = [9, n0, _GTe,
   0, () => GetTableRequest$, () => GetTableResponse$
@@ -9998,7 +10222,7 @@ export var ListDataQualityStatistics$: StaticOperationSchema = [9, n0, _LDQS,
 export var ListDevEndpoints$: StaticOperationSchema = [9, n0, _LDE,
   0, () => ListDevEndpointsRequest$, () => ListDevEndpointsResponse$
 ];
-export var ListEntities$: StaticOperationSchema = [9, n0, _LE,
+export var ListEntities$: StaticOperationSchema = [9, n0, _LEis,
   0, () => ListEntitiesRequest$, () => ListEntitiesResponse$
 ];
 export var ListFormTypes$: StaticOperationSchema = [9, n0, _LFT,
@@ -10046,7 +10270,7 @@ export var ListStatements$: StaticOperationSchema = [9, n0, _LSist,
 export var ListTableOptimizerRuns$: StaticOperationSchema = [9, n0, _LTOR,
   0, () => ListTableOptimizerRunsRequest$, () => ListTableOptimizerRunsResponse$
 ];
-export var ListTriggers$: StaticOperationSchema = [9, n0, _LTi,
+export var ListTriggers$: StaticOperationSchema = [9, n0, _LTist,
   0, () => ListTriggersRequest$, () => ListTriggersResponse$
 ];
 export var ListUsageProfiles$: StaticOperationSchema = [9, n0, _LUP,
@@ -10058,17 +10282,20 @@ export var ListWorkflows$: StaticOperationSchema = [9, n0, _LW,
 export var ModifyIntegration$: StaticOperationSchema = [9, n0, _MIo,
   0, () => ModifyIntegrationRequest$, () => ModifyIntegrationResponse$
 ];
+export var PostLineageEvent$: StaticOperationSchema = [9, n0, _PLE,
+  { [_h]: ["POST", "/lineage/events", 200] }, () => PostLineageEventRequest$, () => PostLineageEventResponse$
+];
 export var PublishDataQualityResultV2$: StaticOperationSchema = [9, n0, _PDQRV,
   2, () => PublishDataQualityResultV2Request$, () => PublishDataQualityResultV2Response$
 ];
 export var PutAsset$: StaticOperationSchema = [9, n0, _PAut,
   { [_h]: ["PUT", "/assets", 200] }, () => PutAssetRequest$, () => PutAssetResponse$
 ];
-export var PutAssetType$: StaticOperationSchema = [9, n0, _PAT,
-  { [_h]: ["PUT", "/asset-types", 200] }, () => PutAssetTypeRequest$, () => PutAssetTypeResponse$
-];
 export var PutAttachment$: StaticOperationSchema = [9, n0, _PAutt,
   { [_h]: ["POST", "/assets/{AssetIdentifier}/attachment", 200] }, () => PutAttachmentRequest$, () => PutAttachmentResponse$
+];
+export var PutCatalogDiscovery$: StaticOperationSchema = [9, n0, _PCD,
+  { [_h]: ["PUT", "/catalog-discovery", 200] }, () => PutCatalogDiscoveryInput$, () => PutCatalogDiscoveryOutput$
 ];
 export var PutDataCatalogEncryptionSettings$: StaticOperationSchema = [9, n0, _PDCES,
   0, () => PutDataCatalogEncryptionSettingsRequest$, () => PutDataCatalogEncryptionSettingsResponse$
@@ -10279,6 +10506,9 @@ export var UpdateSchema$: StaticOperationSchema = [9, n0, _USp,
 ];
 export var UpdateSourceControlFromJob$: StaticOperationSchema = [9, n0, _USCFJ,
   0, () => UpdateSourceControlFromJobRequest$, () => UpdateSourceControlFromJobResponse$
+];
+export var UpdateSystemTable$: StaticOperationSchema = [9, n0, _UST,
+  0, () => UpdateSystemTableRequest$, () => UpdateSystemTableResponse$
 ];
 export var UpdateTable$: StaticOperationSchema = [9, n0, _UTpd,
   0, () => UpdateTableRequest$, () => UpdateTableResponse$

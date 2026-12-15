@@ -144,6 +144,7 @@ const _Cont = "Contacts";
 const _D = "Dimensions";
 const _DA = "DkimAttributes";
 const _DAa = "DashboardAttributes";
+const _DAe = "DeliveryAttributes";
 const _DC = "DiagnosticCode";
 const _DCL = "DeleteContactList";
 const _DCLR = "DeleteContactListRequest";
@@ -524,6 +525,7 @@ const _MSR = "MaxSendRate";
 const _MT = "MailType";
 const _MTL = "MessageTagList";
 const _MTe = "MessageTag";
+const _MTes = "MessageThreading";
 const _MV = "MailboxValidation";
 const _Me = "Message";
 const _Met = "Metrics";
@@ -541,6 +543,9 @@ const _OV = "OverallVolume";
 const _P = "Policy";
 const _PA = "PricingAttributes";
 const _PAD = "PutAccountDetails";
+const _PADA = "PutAccountDeliveryAttributes";
+const _PADAR = "PutAccountDeliveryAttributesRequest";
+const _PADARu = "PutAccountDeliveryAttributesResponse";
 const _PADIWA = "PutAccountDedicatedIpWarmupAttributes";
 const _PADIWAR = "PutAccountDedicatedIpWarmupAttributesRequest";
 const _PADIWARu = "PutAccountDedicatedIpWarmupAttributesResponse";
@@ -654,9 +659,12 @@ const _RNe = "ReportName";
 const _RO = "ReputationOptions";
 const _RR = "ReadRate";
 const _RRP = "ReadRatePercent";
+const _RRSA = "ReplyRuleSetArn";
 const _RT = "ReplacementTags";
 const _RTA = "ReplyToAddresses";
 const _RTD = "ReplacementTemplateData";
+const _RTDN = "ReplyToDisplayName";
+const _RTLPP = "ReplyToLocalPartPrefix";
 const _RTM = "ResourceTenantMetadata";
 const _RTML = "ResourceTenantMetadataList";
 const _RTe = "ResourceTenants";
@@ -711,6 +719,7 @@ const _SO = "SendingOptions";
 const _SOAR = "SOARecord";
 const _SOu = "SuppressionOptions";
 const _SP = "SpamPercentage";
+const _SPDM = "SharedPoolDeliveryMode";
 const _SPE = "SendingPausedException";
 const _SPN = "SendingPoolName";
 const _SPp = "SpfPercentage";
@@ -1406,10 +1415,15 @@ export var DeliverabilityTestReport$: StaticStructureSchema = [3, n0, _DTRel,
   [_RI, _RNe, _Su, _FEA, _CDr, _DTS],
   [0, 0, 0, 0, 4, 0]
 ];
+export var DeliveryAttributes$: StaticStructureSchema = [3, n0, _DAe,
+  0,
+  [_SPDM],
+  [0]
+];
 export var DeliveryOptions$: StaticStructureSchema = [3, n0, _DO,
   0,
-  [_TPl, _SPN, _MDS],
-  [0, 0, 1]
+  [_TPl, _SPN, _MDS, _SPDM],
+  [0, 0, 1, 0]
 ];
 export var Destination$: StaticStructureSchema = [3, n0, _Des,
   0,
@@ -1543,8 +1557,8 @@ export var GetAccountRequest$: StaticStructureSchema = [3, n0, _GAR,
 ];
 export var GetAccountResponse$: StaticStructureSchema = [3, n0, _GARe,
   0,
-  [_DIAWE, _ESn, _PAE, _SQ, _SEe, _SA, _Det, _VA, _PA],
-  [2, 0, 2, () => SendQuota$, 2, () => SuppressionAttributes$, [() => AccountDetails$, 0], () => VdmAttributes$, () => PricingAttributes$]
+  [_DIAWE, _ESn, _PAE, _SQ, _SEe, _SA, _Det, _VA, _PA, _DAe],
+  [2, 0, 2, () => SendQuota$, 2, () => SuppressionAttributes$, [() => AccountDetails$, 0], () => VdmAttributes$, () => PricingAttributes$, () => DeliveryAttributes$]
 ];
 export var GetBlacklistReportsRequest$: StaticStructureSchema = [3, n0, _GBRR,
   0,
@@ -2091,6 +2105,11 @@ export var MessageTag$: StaticStructureSchema = [3, n0, _MTe,
   [_Na, _V],
   [0, 0], 2
 ];
+export var MessageThreading$: StaticStructureSchema = [3, n0, _MTes,
+  0,
+  [_S, _RTLPP, _RTDN, _RRSA],
+  [0, 0, 0, 0]
+];
 export var MetricDataError$: StaticStructureSchema = [3, n0, _MDE,
   0,
   [_I, _Cod, _Me],
@@ -2137,6 +2156,16 @@ export var PutAccountDedicatedIpWarmupAttributesRequest$: StaticStructureSchema 
   [2]
 ];
 export var PutAccountDedicatedIpWarmupAttributesResponse$: StaticStructureSchema = [3, n0, _PADIWARu,
+  0,
+  [],
+  []
+];
+export var PutAccountDeliveryAttributesRequest$: StaticStructureSchema = [3, n0, _PADAR,
+  0,
+  [_SPDM],
+  [0], 1
+];
+export var PutAccountDeliveryAttributesResponse$: StaticStructureSchema = [3, n0, _PADARu,
   0,
   [],
   []
@@ -2203,8 +2232,8 @@ export var PutConfigurationSetArchivingOptionsResponse$: StaticStructureSchema =
 ];
 export var PutConfigurationSetDeliveryOptionsRequest$: StaticStructureSchema = [3, n0, _PCSDOR,
   0,
-  [_CSN, _TPl, _SPN, _MDS],
-  [[0, 1], 0, 0, 1], 1
+  [_CSN, _TPl, _SPN, _MDS, _SPDM],
+  [[0, 1], 0, 0, 1, 0], 1
 ];
 export var PutConfigurationSetDeliveryOptionsResponse$: StaticStructureSchema = [3, n0, _PCSDORu,
   0,
@@ -2603,8 +2632,8 @@ export var TrackingConfigurationOverrides$: StaticStructureSchema = [3, n0, _TCO
 ];
 export var TrackingOptions$: StaticStructureSchema = [3, n0, _TO,
   0,
-  [_CRD, _HP],
-  [0, 0], 1
+  [_CRD, _HP, _MTes],
+  [0, 0, () => MessageThreading$]
 ];
 export var UntagResourceRequest$: StaticStructureSchema = [3, n0, _URR,
   0,
@@ -2628,8 +2657,8 @@ export var UpdateConfigurationSetEventDestinationResponse$: StaticStructureSchem
 ];
 export var UpdateConfigurationSetRequest$: StaticStructureSchema = [3, n0, _UCSR,
   0,
-  [_CSN, _MSO],
-  [0, () => MessageSecurityOptions$], 1
+  [_CSN, _MSO, _TO],
+  [0, () => MessageSecurityOptions$, () => TrackingOptions$], 1
 ];
 export var UpdateConfigurationSetResponse$: StaticStructureSchema = [3, n0, _UCSRp,
   0,
@@ -3133,6 +3162,9 @@ export var ListTenants$: StaticOperationSchema = [9, n0, _LTi,
 ];
 export var PutAccountDedicatedIpWarmupAttributes$: StaticOperationSchema = [9, n0, _PADIWA,
   { [_h]: ["PUT", "/v2/email/account/dedicated-ips/warmup", 200] }, () => PutAccountDedicatedIpWarmupAttributesRequest$, () => PutAccountDedicatedIpWarmupAttributesResponse$
+];
+export var PutAccountDeliveryAttributes$: StaticOperationSchema = [9, n0, _PADA,
+  { [_h]: ["POST", "/v2/email/account/delivery", 200] }, () => PutAccountDeliveryAttributesRequest$, () => PutAccountDeliveryAttributesResponse$
 ];
 export var PutAccountDetails$: StaticOperationSchema = [9, n0, _PAD,
   { [_h]: ["POST", "/v2/email/account/details", 200] }, () => PutAccountDetailsRequest$, () => PutAccountDetailsResponse$

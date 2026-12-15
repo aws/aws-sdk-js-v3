@@ -41,6 +41,9 @@ export interface DescribeBudgetActionsForAccountCommandOutput extends DescribeBu
  *   AccountId: "STRING_VALUE", // required
  *   MaxResults: Number("int"),
  *   NextToken: "STRING_VALUE",
+ *   Metrics: [ // MetricsFilter
+ *     "BlendedCost" || "UnblendedCost" || "AmortizedCost" || "NetUnblendedCost" || "NetAmortizedCost" || "UsageQuantity" || "NormalizedUsageAmount" || "Hours" || "PublicOnDemandCost" || "EstimatedContractedCost",
+ *   ],
  * };
  * const command = new DescribeBudgetActionsForAccountCommand(input);
  * const response = await client.send(command);
@@ -50,7 +53,7 @@ export interface DescribeBudgetActionsForAccountCommandOutput extends DescribeBu
  * //       ActionId: "STRING_VALUE", // required
  * //       BudgetName: "STRING_VALUE", // required
  * //       NotificationType: "ACTUAL" || "FORECASTED", // required
- * //       ActionType: "APPLY_IAM_POLICY" || "APPLY_SCP_POLICY" || "RUN_SSM_DOCUMENTS", // required
+ * //       ActionType: "APPLY_IAM_POLICY" || "APPLY_SCP_POLICY" || "RUN_SSM_DOCUMENTS" || "BLOCK_SERVICE", // required
  * //       ActionThreshold: { // ActionThreshold
  * //         ActionThresholdValue: Number("double"), // required
  * //         ActionThresholdType: "PERCENTAGE" || "ABSOLUTE_VALUE", // required
@@ -80,6 +83,9 @@ export interface DescribeBudgetActionsForAccountCommandOutput extends DescribeBu
  * //           InstanceIds: [ // InstanceIds // required
  * //             "STRING_VALUE",
  * //           ],
+ * //         },
+ * //         BlockServiceActionDefinition: { // BlockServiceActionDefinition
+ * //           Service: "BEDROCK", // required
  * //         },
  * //       },
  * //       ExecutionRoleArn: "STRING_VALUE", // required

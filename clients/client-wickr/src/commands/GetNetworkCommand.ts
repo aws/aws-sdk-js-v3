@@ -47,6 +47,9 @@ export interface GetNetworkCommandOutput extends GetNetworkResponse, __MetadataB
  * //   freeTrialExpiration: "STRING_VALUE",
  * //   migrationState: Number("int"),
  * //   encryptionKeyArn: "STRING_VALUE",
+ * //   tags: { // NetworkTags
+ * //     "<keys>": "STRING_VALUE",
+ * //   },
  * // };
  *
  * ```

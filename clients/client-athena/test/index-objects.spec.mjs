@@ -39,6 +39,10 @@ import {
   Column$,
   ColumnInfo$,
   ColumnNullable,
+  CompatibilityConfidence,
+  CompatibilityContext$,
+  CompatibilityResult$,
+  CompatibilityStatus,
   ConnectionType,
   CreateCapacityReservation$,
   CreateCapacityReservationCommand,
@@ -168,6 +172,10 @@ import {
   GetQueryResultsCommand,
   GetQueryResultsInput$,
   GetQueryResultsOutput$,
+  GetQueryResultStream$,
+  GetQueryResultStreamCommand,
+  GetQueryResultStreamInput$,
+  GetQueryResultStreamOutput$,
   GetQueryRuntimeStatistics$,
   GetQueryRuntimeStatisticsCommand,
   GetQueryRuntimeStatisticsInput$,
@@ -285,6 +293,7 @@ import {
   MetadataException$,
   MonitoringConfiguration$,
   NamedQuery$,
+  NamedQueryCompatibilityResult$,
   NotebookMetadata$,
   NotebookSessionSummary$,
   NotebookType,
@@ -322,6 +331,8 @@ import {
   QueryRuntimeStatisticsTimeline$,
   QueryStage$,
   QueryStagePlanNode$,
+  RangeNotSatisfiableException,
+  RangeNotSatisfiableException$,
   ResourceNotFoundException,
   ResourceNotFoundException$,
   ResultConfiguration$,
@@ -493,6 +504,8 @@ assert(typeof GetQueryExecutionCommand === "function");
 assert(typeof GetQueryExecution$ === "object");
 assert(typeof GetQueryResultsCommand === "function");
 assert(typeof GetQueryResults$ === "object");
+assert(typeof GetQueryResultStreamCommand === "function");
+assert(typeof GetQueryResultStream$ === "object");
 assert(typeof GetQueryRuntimeStatisticsCommand === "function");
 assert(typeof GetQueryRuntimeStatistics$ === "object");
 assert(typeof GetResourceDashboardCommand === "function");
@@ -604,6 +617,8 @@ assert(typeof Classification$ === "object");
 assert(typeof CloudWatchLoggingConfiguration$ === "object");
 assert(typeof Column$ === "object");
 assert(typeof ColumnInfo$ === "object");
+assert(typeof CompatibilityContext$ === "object");
+assert(typeof CompatibilityResult$ === "object");
 assert(typeof CreateCapacityReservationInput$ === "object");
 assert(typeof CreateCapacityReservationOutput$ === "object");
 assert(typeof CreateDataCatalogInput$ === "object");
@@ -670,6 +685,8 @@ assert(typeof GetQueryExecutionInput$ === "object");
 assert(typeof GetQueryExecutionOutput$ === "object");
 assert(typeof GetQueryResultsInput$ === "object");
 assert(typeof GetQueryResultsOutput$ === "object");
+assert(typeof GetQueryResultStreamInput$ === "object");
+assert(typeof GetQueryResultStreamOutput$ === "object");
 assert(typeof GetQueryRuntimeStatisticsInput$ === "object");
 assert(typeof GetQueryRuntimeStatisticsOutput$ === "object");
 assert(typeof GetResourceDashboardRequest$ === "object");
@@ -729,6 +746,7 @@ assert(typeof ManagedQueryResultsConfigurationUpdates$ === "object");
 assert(typeof ManagedQueryResultsEncryptionConfiguration$ === "object");
 assert(typeof MonitoringConfiguration$ === "object");
 assert(typeof NamedQuery$ === "object");
+assert(typeof NamedQueryCompatibilityResult$ === "object");
 assert(typeof NotebookMetadata$ === "object");
 assert(typeof NotebookSessionSummary$ === "object");
 assert(typeof PreparedStatement$ === "object");
@@ -806,6 +824,8 @@ assert(typeof CalculationExecutionState === "object");
 assert(typeof CapacityAllocationStatus === "object");
 assert(typeof CapacityReservationStatus === "object");
 assert(typeof ColumnNullable === "object");
+assert(typeof CompatibilityConfidence === "object");
+assert(typeof CompatibilityStatus === "object");
 assert(typeof ConnectionType === "object");
 assert(typeof DatabaseAttributes === "object");
 assert(typeof DataCatalogStatus === "object");
@@ -831,6 +851,8 @@ assert(InvalidRequestException.prototype instanceof AthenaServiceException);
 assert(typeof InvalidRequestException$ === "object");
 assert(MetadataException.prototype instanceof AthenaServiceException);
 assert(typeof MetadataException$ === "object");
+assert(RangeNotSatisfiableException.prototype instanceof AthenaServiceException);
+assert(typeof RangeNotSatisfiableException$ === "object");
 assert(ResourceNotFoundException.prototype instanceof AthenaServiceException);
 assert(typeof ResourceNotFoundException$ === "object");
 assert(SessionAlreadyExistsException.prototype instanceof AthenaServiceException);

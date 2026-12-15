@@ -38,7 +38,7 @@ export interface CreateRuleCommandOutput extends CreateRuleResponse, __MetadataB
  *   InstanceId: "STRING_VALUE", // required
  *   Name: "STRING_VALUE", // required
  *   TriggerEventSource: { // RuleTriggerEventSource
- *     EventSourceName: "OnPostCallAnalysisAvailable" || "OnRealTimeCallAnalysisAvailable" || "OnRealTimeChatAnalysisAvailable" || "OnPostChatAnalysisAvailable" || "OnAfterCallWorkAvailable" || "OnAfterChatWorkAvailable" || "OnEmailAnalysisAvailable" || "OnZendeskTicketCreate" || "OnZendeskTicketStatusUpdate" || "OnSalesforceCaseCreate" || "OnContactEvaluationSubmit" || "OnMetricDataUpdate" || "OnCaseCreate" || "OnCaseUpdate" || "OnSlaBreach" || "OnAlertUpdate" || "OnSchedulePublish" || "OnScheduleUpdate" || "OnScheduleTimeOffRequestActivity", // required
+ *     EventSourceName: "OnPostCallAnalysisAvailable" || "OnRealTimeCallAnalysisAvailable" || "OnRealTimeChatAnalysisAvailable" || "OnPostChatAnalysisAvailable" || "OnAfterCallWorkAvailable" || "OnAfterChatWorkAvailable" || "OnEmailAnalysisAvailable" || "OnZendeskTicketCreate" || "OnZendeskTicketStatusUpdate" || "OnSalesforceCaseCreate" || "OnContactEvaluationSubmit" || "OnMetricDataUpdate" || "OnCaseCreate" || "OnCaseUpdate" || "OnSlaBreach" || "OnAlertUpdate" || "OnSchedulePublish" || "OnScheduleUpdate" || "OnScheduleTimeOffRequestActivity" || "OnAIAgentLogAvailable", // required
  *     IntegrationAssociationId: "STRING_VALUE",
  *   },
  *   Function: "STRING_VALUE", // required
@@ -52,7 +52,7 @@ export interface CreateRuleCommandOutput extends CreateRuleResponse, __MetadataB
  *         References: { // ContactReferences
  *           "<keys>": { // Reference
  *             Value: "STRING_VALUE",
- *             Type: "URL" || "ATTACHMENT" || "CONTACT_ANALYSIS" || "NUMBER" || "STRING" || "DATE" || "EMAIL" || "EMAIL_MESSAGE" || "EMAIL_MESSAGE_PLAIN_TEXT" || "EMAIL_MESSAGE_PLAIN_TEXT_REDACTED" || "EMAIL_MESSAGE_REDACTED", // required
+ *             Type: "URL" || "ATTACHMENT" || "CONTACT_ANALYSIS" || "NUMBER" || "STRING" || "DATE" || "EMAIL" || "EMAIL_MESSAGE" || "EMAIL_MESSAGE_PLAIN_TEXT" || "EMAIL_MESSAGE_PLAIN_TEXT_REDACTED" || "EMAIL_MESSAGE_REDACTED" || "VOICEMAIL_RECORDING" || "VOICEMAIL_RECORDING_REDACTED" || "VOICEMAIL_ANALYSIS" || "VOICEMAIL_ANALYSIS_REDACTED", // required
  *             Status: "AVAILABLE" || "DELETED" || "APPROVED" || "REJECTED" || "PROCESSING" || "FAILED" || "DRAFTING",
  *             Arn: "STRING_VALUE",
  *             StatusReason: "STRING_VALUE",
@@ -133,6 +133,13 @@ export interface CreateRuleCommandOutput extends CreateRuleResponse, __MetadataB
  *       EndAssociatedEmailsAction: {},
  *       SubmitAutoEvaluationAction: { // SubmitAutoEvaluationActionDefinition
  *         EvaluationFormId: "STRING_VALUE", // required
+ *         ParticipantSelection: { // AutoEvaluationParticipantSelection
+ *           ParticipantType: "AI_AGENT" || "LEX_BOT", // required
+ *           SelectionMode: "ALL" || "SPECIFIC", // required
+ *           ParticipantIdentifiers: [ // AutoEvaluationParticipantIdentifierList
+ *             "STRING_VALUE",
+ *           ],
+ *         },
  *       },
  *       ExtractInformationAction: { // ExtractInformationActionDefinition
  *         RulesExtractionDefinitions: [ // RulesExtractionDefinitionIdentifierList // required

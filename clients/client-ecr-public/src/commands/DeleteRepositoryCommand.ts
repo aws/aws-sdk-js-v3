@@ -48,6 +48,12 @@ export interface DeleteRepositoryCommandOutput extends DeleteRepositoryResponse,
  * //     repositoryName: "STRING_VALUE",
  * //     repositoryUri: "STRING_VALUE",
  * //     createdAt: new Date("TIMESTAMP"),
+ * //     associatedRepositories: [ // AssociatedRepositoryList
+ * //       { // AssociatedRepository
+ * //         repositoryName: "STRING_VALUE",
+ * //         repositoryType: "FREE" || "PREMIUM",
+ * //       },
+ * //     ],
  * //   },
  * // };
  *
@@ -64,18 +70,22 @@ export interface DeleteRepositoryCommandOutput extends DeleteRepositoryResponse,
  *          request.</p>
  *
  * @throws {@link RepositoryNotEmptyException} (client fault)
- *  <p>The specified repository contains images. To delete a repository that contains images,
- *          you must force the deletion with the <code>force</code> parameter.</p>
+ *  <p>The specified repository contains images. Remove the images from the repository, then
+ *          try again. For a free repository, you can also delete the repository and its images with
+ *          the <code>force</code> parameter of <code>DeleteRepository</code>.
+ *          <code>DeletePremiumRepository</code> doesn't support <code>force</code>.</p>
  *
  * @throws {@link RepositoryNotFoundException} (client fault)
  *  <p>The specified repository can't be found. Check the spelling of the specified repository
  *          and ensure that you're performing operations on the correct registry.</p>
  *
  * @throws {@link ServerException} (server fault)
- *  <p>These errors are usually caused by a server-side issue.</p>
+ *  <p>These errors are usually caused by a server-side issue. Retry the request. If it
+ *          continues to fail, contact Amazon Web Services Support.</p>
  *
  * @throws {@link UnsupportedCommandException} (client fault)
- *  <p>The action isn't supported in this Region.</p>
+ *  <p>The action isn't supported in this Region. Check that the action is available in the
+ *          Amazon Web Services Region that you're using, and try again in a supported Region.</p>
  *
  * @throws {@link ECRPUBLICServiceException}
  * <p>Base exception class for all service exceptions from ECRPUBLIC service.</p>

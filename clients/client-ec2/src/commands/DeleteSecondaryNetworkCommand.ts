@@ -23,7 +23,7 @@ export interface DeleteSecondaryNetworkCommandInput extends DeleteSecondaryNetwo
 export interface DeleteSecondaryNetworkCommandOutput extends DeleteSecondaryNetworkResult, __MetadataBearer {}
 
 /**
- * <p>Deletes a secondary network. You must delete all secondary subnets in the secondary network before you can delete the secondary network.</p>
+ * <p>Deletes a secondary network. You must delete all secondary subnets, virtual edge network gateways, and secondary network ACLs in the secondary network before you can delete the secondary network.</p>
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -44,7 +44,8 @@ export interface DeleteSecondaryNetworkCommandOutput extends DeleteSecondaryNetw
  * //     SecondaryNetworkId: "STRING_VALUE",
  * //     SecondaryNetworkArn: "STRING_VALUE",
  * //     OwnerId: "STRING_VALUE",
- * //     Type: "rdma",
+ * //     Type: "rdma" || "virtual-edge",
+ * //     VlanMode: "access",
  * //     State: "create-in-progress" || "create-complete" || "create-failed" || "delete-in-progress" || "delete-complete" || "delete-failed",
  * //     StateReason: "STRING_VALUE",
  * //     Ipv4CidrBlockAssociations: [ // SecondaryNetworkIpv4CidrBlockAssociationList
@@ -61,6 +62,9 @@ export interface DeleteSecondaryNetworkCommandOutput extends DeleteSecondaryNetw
  * //         Value: "STRING_VALUE",
  * //       },
  * //     ],
+ * //     AvailabilityZone: "STRING_VALUE",
+ * //     AvailabilityZoneId: "STRING_VALUE",
+ * //     DefaultNativeVlan: Number("int"),
  * //   },
  * //   ClientToken: "STRING_VALUE",
  * // };

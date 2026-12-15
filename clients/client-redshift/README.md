@@ -957,6 +957,13 @@ ListRecommendations
 </details>
 <details>
 <summary>
+ModifyAccountAttributes
+</summary>
+
+[Command API Reference](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/client/redshift/command/ModifyAccountAttributesCommand/) / [Input](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-redshift/Interface/ModifyAccountAttributesCommandInput/) / [Output](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-redshift/Interface/ModifyAccountAttributesCommandOutput/)
+</details>
+<details>
+<summary>
 ModifyAquaConfiguration
 </summary>
 

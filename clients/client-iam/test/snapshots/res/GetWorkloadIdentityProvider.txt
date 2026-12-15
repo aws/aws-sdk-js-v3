@@ -1,0 +1,264 @@
+======================== minimal response ========================
+[status] 200
+  
+content-type: application/xml
+x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
+
+[Uint8Array (xml)]
+<GetWorkloadIdentityProviderResponse xmlns="https://placeholder.amazonaws.com">
+    <Arn>
+        __Arn__
+    </Arn>
+    <ResourceScope>
+        __ResourceScope__
+    </ResourceScope>
+    <ProviderName>
+        __ProviderName__
+    </ProviderName>
+    <ProviderId>
+        __ProviderId__
+    </ProviderId>
+    <Scheme>
+        __Scheme__
+    </Scheme>
+    <CreateDate>
+        2000-01-01T04:59:59.999Z
+    </CreateDate>
+    <Description>
+        __Description__
+    </Description>
+    <WorkloadIdentityDomain>
+        __WorkloadIdentityDomain__
+    </WorkloadIdentityDomain>
+    <OutboundSigners/>
+<Tags>
+        <member>
+            <Key>
+                __Key__
+            </Key>
+            <Value>
+                __Value__
+            </Value>
+        </member>
+        <member>
+            <Key>
+                __Key__
+            </Key>
+            <Value>
+                __Value__
+            </Value>
+        </member>
+        <member>
+            <Key>
+                __Key__
+            </Key>
+            <Value>
+                __Value__
+            </Value>
+        </member>
+    </Tags>
+</GetWorkloadIdentityProviderResponse>
+
+
+--- [output object] ---
+{
+  $metadata: {
+    httpStatusCode: (number) 200,
+    requestId: "1111amzn-requ-stid-uuid-000000001111",
+    extendedRequestId: (undefined),
+    cfId: (undefined),
+    attempts: (number) 1,
+    totalRetryDelay: (number) 0
+  }
+}
+
+======================== w/ optional fields ========================
+[status] 200
+  
+content-type: application/xml
+x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
+
+[Uint8Array (xml)]
+<GetWorkloadIdentityProviderResponse xmlns="https://placeholder.amazonaws.com">
+    <Arn>
+        __Arn__
+    </Arn>
+    <ResourceScope>
+        __ResourceScope__
+    </ResourceScope>
+    <ProviderName>
+        __ProviderName__
+    </ProviderName>
+    <ProviderId>
+        __ProviderId__
+    </ProviderId>
+    <Scheme>
+        __Scheme__
+    </Scheme>
+    <CreateDate>
+        2000-01-01T04:59:59.999Z
+    </CreateDate>
+    <Description>
+        __Description__
+    </Description>
+    <WorkloadIdentityDomain>
+        __WorkloadIdentityDomain__
+    </WorkloadIdentityDomain>
+    <OutboundSigners>
+        <X509>
+            <member>
+                <Configuration>
+                    <CertificateAuthorityId>
+                        __CertificateAuthorityId__
+                    </CertificateAuthorityId>
+                    <AccountId>
+                        123456789012
+                    </AccountId>
+                </Configuration>
+                <Status>
+                    __Status__
+                </Status>
+                <StartSigningTime>
+                    2000-01-01T04:59:59.999Z
+                </StartSigningTime>
+                <EndSigningTime>
+                    2000-01-01T04:59:59.999Z
+                </EndSigningTime>
+                <DiscoveryExpirationTime>
+                    2000-01-01T04:59:59.999Z
+                </DiscoveryExpirationTime>
+            </member>
+            <member>
+                <Configuration>
+                    <CertificateAuthorityId>
+                        __CertificateAuthorityId__
+                    </CertificateAuthorityId>
+                    <AccountId>
+                        123456789012
+                    </AccountId>
+                </Configuration>
+                <Status>
+                    __Status__
+                </Status>
+                <StartSigningTime>
+                    2000-01-01T04:59:59.999Z
+                </StartSigningTime>
+                <EndSigningTime>
+                    2000-01-01T04:59:59.999Z
+                </EndSigningTime>
+                <DiscoveryExpirationTime>
+                    2000-01-01T04:59:59.999Z
+                </DiscoveryExpirationTime>
+            </member>
+            <member>
+                <Configuration>
+                    <CertificateAuthorityId>
+                        __CertificateAuthorityId__
+                    </CertificateAuthorityId>
+                    <AccountId>
+                        123456789012
+                    </AccountId>
+                </Configuration>
+                <Status>
+                    __Status__
+                </Status>
+                <StartSigningTime>
+                    2000-01-01T04:59:59.999Z
+                </StartSigningTime>
+                <EndSigningTime>
+                    2000-01-01T04:59:59.999Z
+                </EndSigningTime>
+                <DiscoveryExpirationTime>
+                    2000-01-01T04:59:59.999Z
+                </DiscoveryExpirationTime>
+            </member>
+        </X509>
+        <Jwt>
+            <member>
+                <SigningAlgorithm>
+                    __SigningAlgorithm__
+                </SigningAlgorithm>
+                <Configuration>
+                    <KeyAlgorithm>
+                        __KeyAlgorithm__
+                    </KeyAlgorithm>
+                </Configuration>
+                <StartSigningTime>
+                    2000-01-01T04:59:59.999Z
+                </StartSigningTime>
+            </member>
+            <member>
+                <SigningAlgorithm>
+                    __SigningAlgorithm__
+                </SigningAlgorithm>
+                <Configuration>
+                    <KeyAlgorithm>
+                        __KeyAlgorithm__
+                    </KeyAlgorithm>
+                </Configuration>
+                <StartSigningTime>
+                    2000-01-01T04:59:59.999Z
+                </StartSigningTime>
+            </member>
+            <member>
+                <SigningAlgorithm>
+                    __SigningAlgorithm__
+                </SigningAlgorithm>
+                <Configuration>
+                    <KeyAlgorithm>
+                        __KeyAlgorithm__
+                    </KeyAlgorithm>
+                </Configuration>
+                <StartSigningTime>
+                    2000-01-01T04:59:59.999Z
+                </StartSigningTime>
+            </member>
+        </Jwt>
+        <OidcIssuerUri>
+            __OidcIssuerUri__
+        </OidcIssuerUri>
+        <BundleEndpointUrl>
+            __BundleEndpointUrl__
+        </BundleEndpointUrl>
+    </OutboundSigners>
+    <Tags>
+        <member>
+            <Key>
+                __Key__
+            </Key>
+            <Value>
+                __Value__
+            </Value>
+        </member>
+        <member>
+            <Key>
+                __Key__
+            </Key>
+            <Value>
+                __Value__
+            </Value>
+        </member>
+        <member>
+            <Key>
+                __Key__
+            </Key>
+            <Value>
+                __Value__
+            </Value>
+        </member>
+    </Tags>
+</GetWorkloadIdentityProviderResponse>
+
+
+--- [output object] ---
+{
+  $metadata: {
+    httpStatusCode: (number) 200,
+    requestId: "1111amzn-requ-stid-uuid-000000001111",
+    extendedRequestId: (undefined),
+    cfId: (undefined),
+    attempts: (number) 1,
+    totalRetryDelay: (number) 0
+  }
+}
+

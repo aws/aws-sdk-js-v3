@@ -55,6 +55,10 @@ import {
   resolveHttpAuthSchemeConfig,
 } from "./auth/httpAuthSchemeProvider";
 import type {
+  AddDBClusterToDBClusterGroupCommandInput,
+  AddDBClusterToDBClusterGroupCommandOutput,
+} from "./commands/AddDBClusterToDBClusterGroupCommand";
+import type {
   AddRoleToDBClusterCommandInput,
   AddRoleToDBClusterCommandOutput,
 } from "./commands/AddRoleToDBClusterCommand";
@@ -105,10 +109,12 @@ import type {
   CreateBlueGreenDeploymentCommandInput,
   CreateBlueGreenDeploymentCommandOutput,
 } from "./commands/CreateBlueGreenDeploymentCommand";
+import type { CreateBranchCommandInput, CreateBranchCommandOutput } from "./commands/CreateBranchCommand";
 import type {
   CreateCustomDBEngineVersionCommandInput,
   CreateCustomDBEngineVersionCommandOutput,
 } from "./commands/CreateCustomDBEngineVersionCommand";
+import type { CreateDataGroupCommandInput, CreateDataGroupCommandOutput } from "./commands/CreateDataGroupCommand";
 import type {
   CreateDBCapacityReservationCommandInput,
   CreateDBCapacityReservationCommandOutput,
@@ -118,6 +124,14 @@ import type {
   CreateDBClusterEndpointCommandInput,
   CreateDBClusterEndpointCommandOutput,
 } from "./commands/CreateDBClusterEndpointCommand";
+import type {
+  CreateDBClusterGroupCommandInput,
+  CreateDBClusterGroupCommandOutput,
+} from "./commands/CreateDBClusterGroupCommand";
+import type {
+  CreateDBClusterGroupSnapshotCommandInput,
+  CreateDBClusterGroupSnapshotCommandOutput,
+} from "./commands/CreateDBClusterGroupSnapshotCommand";
 import type {
   CreateDBClusterParameterGroupCommandInput,
   CreateDBClusterParameterGroupCommandOutput,
@@ -177,10 +191,12 @@ import type {
   DeleteBlueGreenDeploymentCommandInput,
   DeleteBlueGreenDeploymentCommandOutput,
 } from "./commands/DeleteBlueGreenDeploymentCommand";
+import type { DeleteBranchCommandInput, DeleteBranchCommandOutput } from "./commands/DeleteBranchCommand";
 import type {
   DeleteCustomDBEngineVersionCommandInput,
   DeleteCustomDBEngineVersionCommandOutput,
 } from "./commands/DeleteCustomDBEngineVersionCommand";
+import type { DeleteDataGroupCommandInput, DeleteDataGroupCommandOutput } from "./commands/DeleteDataGroupCommand";
 import type {
   DeleteDBClusterAutomatedBackupCommandInput,
   DeleteDBClusterAutomatedBackupCommandOutput,
@@ -190,6 +206,18 @@ import type {
   DeleteDBClusterEndpointCommandInput,
   DeleteDBClusterEndpointCommandOutput,
 } from "./commands/DeleteDBClusterEndpointCommand";
+import type {
+  DeleteDBClusterGroupAutomatedBackupCommandInput,
+  DeleteDBClusterGroupAutomatedBackupCommandOutput,
+} from "./commands/DeleteDBClusterGroupAutomatedBackupCommand";
+import type {
+  DeleteDBClusterGroupCommandInput,
+  DeleteDBClusterGroupCommandOutput,
+} from "./commands/DeleteDBClusterGroupCommand";
+import type {
+  DeleteDBClusterGroupSnapshotCommandInput,
+  DeleteDBClusterGroupSnapshotCommandOutput,
+} from "./commands/DeleteDBClusterGroupSnapshotCommand";
 import type {
   DeleteDBClusterParameterGroupCommandInput,
   DeleteDBClusterParameterGroupCommandOutput,
@@ -257,10 +285,19 @@ import type {
   DescribeBlueGreenDeploymentsCommandInput,
   DescribeBlueGreenDeploymentsCommandOutput,
 } from "./commands/DescribeBlueGreenDeploymentsCommand";
+import type { DescribeBranchesCommandInput, DescribeBranchesCommandOutput } from "./commands/DescribeBranchesCommand";
 import type {
   DescribeCertificatesCommandInput,
   DescribeCertificatesCommandOutput,
 } from "./commands/DescribeCertificatesCommand";
+import type {
+  DescribeDataGroupRestoreWindowsCommandInput,
+  DescribeDataGroupRestoreWindowsCommandOutput,
+} from "./commands/DescribeDataGroupRestoreWindowsCommand";
+import type {
+  DescribeDataGroupsCommandInput,
+  DescribeDataGroupsCommandOutput,
+} from "./commands/DescribeDataGroupsCommand";
 import type {
   DescribeDBCapacityReservationsCommandInput,
   DescribeDBCapacityReservationsCommandOutput,
@@ -278,6 +315,22 @@ import type {
   DescribeDBClusterEndpointsCommandOutput,
 } from "./commands/DescribeDBClusterEndpointsCommand";
 import type {
+  DescribeDBClusterGroupAutomatedBackupMembersCommandInput,
+  DescribeDBClusterGroupAutomatedBackupMembersCommandOutput,
+} from "./commands/DescribeDBClusterGroupAutomatedBackupMembersCommand";
+import type {
+  DescribeDBClusterGroupAutomatedBackupsCommandInput,
+  DescribeDBClusterGroupAutomatedBackupsCommandOutput,
+} from "./commands/DescribeDBClusterGroupAutomatedBackupsCommand";
+import type {
+  DescribeDBClusterGroupsCommandInput,
+  DescribeDBClusterGroupsCommandOutput,
+} from "./commands/DescribeDBClusterGroupsCommand";
+import type {
+  DescribeDBClusterGroupSnapshotsCommandInput,
+  DescribeDBClusterGroupSnapshotsCommandOutput,
+} from "./commands/DescribeDBClusterGroupSnapshotsCommand";
+import type {
   DescribeDBClusterParameterGroupsCommandInput,
   DescribeDBClusterParameterGroupsCommandOutput,
 } from "./commands/DescribeDBClusterParameterGroupsCommand";
@@ -293,6 +346,10 @@ import type {
   DescribeDBClusterSnapshotAttributesCommandInput,
   DescribeDBClusterSnapshotAttributesCommandOutput,
 } from "./commands/DescribeDBClusterSnapshotAttributesCommand";
+import type {
+  DescribeDBClusterSnapshotDataGroupsCommandInput,
+  DescribeDBClusterSnapshotDataGroupsCommandOutput,
+} from "./commands/DescribeDBClusterSnapshotDataGroupsCommand";
 import type {
   DescribeDBClusterSnapshotsCommandInput,
   DescribeDBClusterSnapshotsCommandOutput,
@@ -478,6 +535,7 @@ import type {
   ModifyCustomDBEngineVersionCommandInput,
   ModifyCustomDBEngineVersionCommandOutput,
 } from "./commands/ModifyCustomDBEngineVersionCommand";
+import type { ModifyDataGroupCommandInput, ModifyDataGroupCommandOutput } from "./commands/ModifyDataGroupCommand";
 import type {
   ModifyDBCapacityReservationCommandInput,
   ModifyDBCapacityReservationCommandOutput,
@@ -487,6 +545,10 @@ import type {
   ModifyDBClusterEndpointCommandInput,
   ModifyDBClusterEndpointCommandOutput,
 } from "./commands/ModifyDBClusterEndpointCommand";
+import type {
+  ModifyDBClusterGroupCommandInput,
+  ModifyDBClusterGroupCommandOutput,
+} from "./commands/ModifyDBClusterGroupCommand";
 import type {
   ModifyDBClusterParameterGroupCommandInput,
   ModifyDBClusterParameterGroupCommandOutput,
@@ -546,6 +608,7 @@ import type {
   ModifyTenantDatabaseCommandInput,
   ModifyTenantDatabaseCommandOutput,
 } from "./commands/ModifyTenantDatabaseCommand";
+import type { MoveDataGroupCommandInput, MoveDataGroupCommandOutput } from "./commands/MoveDataGroupCommand";
 import type {
   PromoteReadReplicaCommandInput,
   PromoteReadReplicaCommandOutput,
@@ -568,6 +631,10 @@ import type {
   RegisterDBProxyTargetsCommandInput,
   RegisterDBProxyTargetsCommandOutput,
 } from "./commands/RegisterDBProxyTargetsCommand";
+import type {
+  RemoveDBClusterFromDBClusterGroupCommandInput,
+  RemoveDBClusterFromDBClusterGroupCommandOutput,
+} from "./commands/RemoveDBClusterFromDBClusterGroupCommand";
 import type {
   RemoveFromGlobalClusterCommandInput,
   RemoveFromGlobalClusterCommandOutput,
@@ -605,6 +672,14 @@ import type {
   RestoreDBClusterFromSnapshotCommandOutput,
 } from "./commands/RestoreDBClusterFromSnapshotCommand";
 import type {
+  RestoreDBClusterGroupFromSnapshotCommandInput,
+  RestoreDBClusterGroupFromSnapshotCommandOutput,
+} from "./commands/RestoreDBClusterGroupFromSnapshotCommand";
+import type {
+  RestoreDBClusterGroupToPointInTimeCommandInput,
+  RestoreDBClusterGroupToPointInTimeCommandOutput,
+} from "./commands/RestoreDBClusterGroupToPointInTimeCommand";
+import type {
   RestoreDBClusterToPointInTimeCommandInput,
   RestoreDBClusterToPointInTimeCommandOutput,
 } from "./commands/RestoreDBClusterToPointInTimeCommand";
@@ -620,6 +695,10 @@ import type {
   RestoreDBInstanceToPointInTimeCommandInput,
   RestoreDBInstanceToPointInTimeCommandOutput,
 } from "./commands/RestoreDBInstanceToPointInTimeCommand";
+import type {
+  ResyncIntegrationCommandInput,
+  ResyncIntegrationCommandOutput,
+} from "./commands/ResyncIntegrationCommand";
 import type {
   RevokeDBSecurityGroupIngressCommandInput,
   RevokeDBSecurityGroupIngressCommandOutput,
@@ -672,6 +751,7 @@ export { __Client };
  * @public
  */
 export type ServiceInputTypes =
+  | AddDBClusterToDBClusterGroupCommandInput
   | AddRoleToDBClusterCommandInput
   | AddRoleToDBInstanceCommandInput
   | AddSourceIdentifierToSubscriptionCommandInput
@@ -687,10 +767,13 @@ export type ServiceInputTypes =
   | CopyDBSnapshotCommandInput
   | CopyOptionGroupCommandInput
   | CreateBlueGreenDeploymentCommandInput
+  | CreateBranchCommandInput
   | CreateCustomDBEngineVersionCommandInput
   | CreateDBCapacityReservationCommandInput
   | CreateDBClusterCommandInput
   | CreateDBClusterEndpointCommandInput
+  | CreateDBClusterGroupCommandInput
+  | CreateDBClusterGroupSnapshotCommandInput
   | CreateDBClusterParameterGroupCommandInput
   | CreateDBClusterSnapshotCommandInput
   | CreateDBInstanceCommandInput
@@ -702,16 +785,21 @@ export type ServiceInputTypes =
   | CreateDBShardGroupCommandInput
   | CreateDBSnapshotCommandInput
   | CreateDBSubnetGroupCommandInput
+  | CreateDataGroupCommandInput
   | CreateEventSubscriptionCommandInput
   | CreateGlobalClusterCommandInput
   | CreateIntegrationCommandInput
   | CreateOptionGroupCommandInput
   | CreateTenantDatabaseCommandInput
   | DeleteBlueGreenDeploymentCommandInput
+  | DeleteBranchCommandInput
   | DeleteCustomDBEngineVersionCommandInput
   | DeleteDBClusterAutomatedBackupCommandInput
   | DeleteDBClusterCommandInput
   | DeleteDBClusterEndpointCommandInput
+  | DeleteDBClusterGroupAutomatedBackupCommandInput
+  | DeleteDBClusterGroupCommandInput
+  | DeleteDBClusterGroupSnapshotCommandInput
   | DeleteDBClusterParameterGroupCommandInput
   | DeleteDBClusterSnapshotCommandInput
   | DeleteDBInstanceAutomatedBackupCommandInput
@@ -723,6 +811,7 @@ export type ServiceInputTypes =
   | DeleteDBShardGroupCommandInput
   | DeleteDBSnapshotCommandInput
   | DeleteDBSubnetGroupCommandInput
+  | DeleteDataGroupCommandInput
   | DeleteEventSubscriptionCommandInput
   | DeleteGlobalClusterCommandInput
   | DeleteIntegrationCommandInput
@@ -731,14 +820,20 @@ export type ServiceInputTypes =
   | DeregisterDBProxyTargetsCommandInput
   | DescribeAccountAttributesCommandInput
   | DescribeBlueGreenDeploymentsCommandInput
+  | DescribeBranchesCommandInput
   | DescribeCertificatesCommandInput
   | DescribeDBCapacityReservationsCommandInput
   | DescribeDBClusterAutomatedBackupsCommandInput
   | DescribeDBClusterBacktracksCommandInput
   | DescribeDBClusterEndpointsCommandInput
+  | DescribeDBClusterGroupAutomatedBackupMembersCommandInput
+  | DescribeDBClusterGroupAutomatedBackupsCommandInput
+  | DescribeDBClusterGroupSnapshotsCommandInput
+  | DescribeDBClusterGroupsCommandInput
   | DescribeDBClusterParameterGroupsCommandInput
   | DescribeDBClusterParametersCommandInput
   | DescribeDBClusterSnapshotAttributesCommandInput
+  | DescribeDBClusterSnapshotDataGroupsCommandInput
   | DescribeDBClusterSnapshotsCommandInput
   | DescribeDBClustersCommandInput
   | DescribeDBEngineVersionsCommandInput
@@ -759,6 +854,8 @@ export type ServiceInputTypes =
   | DescribeDBSnapshotTenantDatabasesCommandInput
   | DescribeDBSnapshotsCommandInput
   | DescribeDBSubnetGroupsCommandInput
+  | DescribeDataGroupRestoreWindowsCommandInput
+  | DescribeDataGroupsCommandInput
   | DescribeEngineDefaultClusterParametersCommandInput
   | DescribeEngineDefaultParametersCommandInput
   | DescribeEventCategoriesCommandInput
@@ -790,6 +887,7 @@ export type ServiceInputTypes =
   | ModifyDBCapacityReservationCommandInput
   | ModifyDBClusterCommandInput
   | ModifyDBClusterEndpointCommandInput
+  | ModifyDBClusterGroupCommandInput
   | ModifyDBClusterParameterGroupCommandInput
   | ModifyDBClusterSnapshotAttributeCommandInput
   | ModifyDBInstanceCommandInput
@@ -802,11 +900,13 @@ export type ServiceInputTypes =
   | ModifyDBSnapshotAttributeCommandInput
   | ModifyDBSnapshotCommandInput
   | ModifyDBSubnetGroupCommandInput
+  | ModifyDataGroupCommandInput
   | ModifyEventSubscriptionCommandInput
   | ModifyGlobalClusterCommandInput
   | ModifyIntegrationCommandInput
   | ModifyOptionGroupCommandInput
   | ModifyTenantDatabaseCommandInput
+  | MoveDataGroupCommandInput
   | PromoteReadReplicaCommandInput
   | PromoteReadReplicaDBClusterCommandInput
   | PurchaseReservedDBInstancesOfferingCommandInput
@@ -814,6 +914,7 @@ export type ServiceInputTypes =
   | RebootDBInstanceCommandInput
   | RebootDBShardGroupCommandInput
   | RegisterDBProxyTargetsCommandInput
+  | RemoveDBClusterFromDBClusterGroupCommandInput
   | RemoveFromGlobalClusterCommandInput
   | RemoveRoleFromDBClusterCommandInput
   | RemoveRoleFromDBInstanceCommandInput
@@ -823,10 +924,13 @@ export type ServiceInputTypes =
   | ResetDBParameterGroupCommandInput
   | RestoreDBClusterFromS3CommandInput
   | RestoreDBClusterFromSnapshotCommandInput
+  | RestoreDBClusterGroupFromSnapshotCommandInput
+  | RestoreDBClusterGroupToPointInTimeCommandInput
   | RestoreDBClusterToPointInTimeCommandInput
   | RestoreDBInstanceFromDBSnapshotCommandInput
   | RestoreDBInstanceFromS3CommandInput
   | RestoreDBInstanceToPointInTimeCommandInput
+  | ResyncIntegrationCommandInput
   | RevokeDBSecurityGroupIngressCommandInput
   | StartActivityStreamCommandInput
   | StartDBClusterCommandInput
@@ -845,6 +949,7 @@ export type ServiceInputTypes =
  * @public
  */
 export type ServiceOutputTypes =
+  | AddDBClusterToDBClusterGroupCommandOutput
   | AddRoleToDBClusterCommandOutput
   | AddRoleToDBInstanceCommandOutput
   | AddSourceIdentifierToSubscriptionCommandOutput
@@ -860,10 +965,13 @@ export type ServiceOutputTypes =
   | CopyDBSnapshotCommandOutput
   | CopyOptionGroupCommandOutput
   | CreateBlueGreenDeploymentCommandOutput
+  | CreateBranchCommandOutput
   | CreateCustomDBEngineVersionCommandOutput
   | CreateDBCapacityReservationCommandOutput
   | CreateDBClusterCommandOutput
   | CreateDBClusterEndpointCommandOutput
+  | CreateDBClusterGroupCommandOutput
+  | CreateDBClusterGroupSnapshotCommandOutput
   | CreateDBClusterParameterGroupCommandOutput
   | CreateDBClusterSnapshotCommandOutput
   | CreateDBInstanceCommandOutput
@@ -875,16 +983,21 @@ export type ServiceOutputTypes =
   | CreateDBShardGroupCommandOutput
   | CreateDBSnapshotCommandOutput
   | CreateDBSubnetGroupCommandOutput
+  | CreateDataGroupCommandOutput
   | CreateEventSubscriptionCommandOutput
   | CreateGlobalClusterCommandOutput
   | CreateIntegrationCommandOutput
   | CreateOptionGroupCommandOutput
   | CreateTenantDatabaseCommandOutput
   | DeleteBlueGreenDeploymentCommandOutput
+  | DeleteBranchCommandOutput
   | DeleteCustomDBEngineVersionCommandOutput
   | DeleteDBClusterAutomatedBackupCommandOutput
   | DeleteDBClusterCommandOutput
   | DeleteDBClusterEndpointCommandOutput
+  | DeleteDBClusterGroupAutomatedBackupCommandOutput
+  | DeleteDBClusterGroupCommandOutput
+  | DeleteDBClusterGroupSnapshotCommandOutput
   | DeleteDBClusterParameterGroupCommandOutput
   | DeleteDBClusterSnapshotCommandOutput
   | DeleteDBInstanceAutomatedBackupCommandOutput
@@ -896,6 +1009,7 @@ export type ServiceOutputTypes =
   | DeleteDBShardGroupCommandOutput
   | DeleteDBSnapshotCommandOutput
   | DeleteDBSubnetGroupCommandOutput
+  | DeleteDataGroupCommandOutput
   | DeleteEventSubscriptionCommandOutput
   | DeleteGlobalClusterCommandOutput
   | DeleteIntegrationCommandOutput
@@ -904,14 +1018,20 @@ export type ServiceOutputTypes =
   | DeregisterDBProxyTargetsCommandOutput
   | DescribeAccountAttributesCommandOutput
   | DescribeBlueGreenDeploymentsCommandOutput
+  | DescribeBranchesCommandOutput
   | DescribeCertificatesCommandOutput
   | DescribeDBCapacityReservationsCommandOutput
   | DescribeDBClusterAutomatedBackupsCommandOutput
   | DescribeDBClusterBacktracksCommandOutput
   | DescribeDBClusterEndpointsCommandOutput
+  | DescribeDBClusterGroupAutomatedBackupMembersCommandOutput
+  | DescribeDBClusterGroupAutomatedBackupsCommandOutput
+  | DescribeDBClusterGroupSnapshotsCommandOutput
+  | DescribeDBClusterGroupsCommandOutput
   | DescribeDBClusterParameterGroupsCommandOutput
   | DescribeDBClusterParametersCommandOutput
   | DescribeDBClusterSnapshotAttributesCommandOutput
+  | DescribeDBClusterSnapshotDataGroupsCommandOutput
   | DescribeDBClusterSnapshotsCommandOutput
   | DescribeDBClustersCommandOutput
   | DescribeDBEngineVersionsCommandOutput
@@ -932,6 +1052,8 @@ export type ServiceOutputTypes =
   | DescribeDBSnapshotTenantDatabasesCommandOutput
   | DescribeDBSnapshotsCommandOutput
   | DescribeDBSubnetGroupsCommandOutput
+  | DescribeDataGroupRestoreWindowsCommandOutput
+  | DescribeDataGroupsCommandOutput
   | DescribeEngineDefaultClusterParametersCommandOutput
   | DescribeEngineDefaultParametersCommandOutput
   | DescribeEventCategoriesCommandOutput
@@ -963,6 +1085,7 @@ export type ServiceOutputTypes =
   | ModifyDBCapacityReservationCommandOutput
   | ModifyDBClusterCommandOutput
   | ModifyDBClusterEndpointCommandOutput
+  | ModifyDBClusterGroupCommandOutput
   | ModifyDBClusterParameterGroupCommandOutput
   | ModifyDBClusterSnapshotAttributeCommandOutput
   | ModifyDBInstanceCommandOutput
@@ -975,11 +1098,13 @@ export type ServiceOutputTypes =
   | ModifyDBSnapshotAttributeCommandOutput
   | ModifyDBSnapshotCommandOutput
   | ModifyDBSubnetGroupCommandOutput
+  | ModifyDataGroupCommandOutput
   | ModifyEventSubscriptionCommandOutput
   | ModifyGlobalClusterCommandOutput
   | ModifyIntegrationCommandOutput
   | ModifyOptionGroupCommandOutput
   | ModifyTenantDatabaseCommandOutput
+  | MoveDataGroupCommandOutput
   | PromoteReadReplicaCommandOutput
   | PromoteReadReplicaDBClusterCommandOutput
   | PurchaseReservedDBInstancesOfferingCommandOutput
@@ -987,6 +1112,7 @@ export type ServiceOutputTypes =
   | RebootDBInstanceCommandOutput
   | RebootDBShardGroupCommandOutput
   | RegisterDBProxyTargetsCommandOutput
+  | RemoveDBClusterFromDBClusterGroupCommandOutput
   | RemoveFromGlobalClusterCommandOutput
   | RemoveRoleFromDBClusterCommandOutput
   | RemoveRoleFromDBInstanceCommandOutput
@@ -996,10 +1122,13 @@ export type ServiceOutputTypes =
   | ResetDBParameterGroupCommandOutput
   | RestoreDBClusterFromS3CommandOutput
   | RestoreDBClusterFromSnapshotCommandOutput
+  | RestoreDBClusterGroupFromSnapshotCommandOutput
+  | RestoreDBClusterGroupToPointInTimeCommandOutput
   | RestoreDBClusterToPointInTimeCommandOutput
   | RestoreDBInstanceFromDBSnapshotCommandOutput
   | RestoreDBInstanceFromS3CommandOutput
   | RestoreDBInstanceToPointInTimeCommandOutput
+  | ResyncIntegrationCommandOutput
   | RevokeDBSecurityGroupIngressCommandOutput
   | StartActivityStreamCommandOutput
   | StartDBClusterCommandOutput

@@ -55,6 +55,31 @@ export class BadRequestException extends __BaseException {
 }
 
 /**
+ * <p>Multiple instances of the same request were made simultaneously.</p>
+ * @public
+ */
+export class ConflictException extends __BaseException {
+  public static readonly shapeId: string = "com.amazonaws.chimesdkvoice#ConflictException";
+  readonly name = "ConflictException" as const;
+  readonly $fault = "client" as const;
+  Code?: ErrorCode | undefined;
+  Message?: string | undefined;
+  /**
+   * @internal
+   */
+  constructor(opts: __ExceptionOptionType<ConflictException, __BaseException>) {
+    super({
+      name: "ConflictException",
+      $fault: "client",
+      ...opts,
+    });
+    Object.setPrototypeOf(this, ConflictException.prototype);
+    this.Code = opts.Code;
+    this.Message = opts.Message;
+  }
+}
+
+/**
  * <p>The client is permanently forbidden from making the request.</p>
  * @public
  */
@@ -224,31 +249,6 @@ export class ResourceLimitExceededException extends __BaseException {
       ...opts,
     });
     Object.setPrototypeOf(this, ResourceLimitExceededException.prototype);
-    this.Code = opts.Code;
-    this.Message = opts.Message;
-  }
-}
-
-/**
- * <p>Multiple instances of the same request were made simultaneously.</p>
- * @public
- */
-export class ConflictException extends __BaseException {
-  public static readonly shapeId: string = "com.amazonaws.chimesdkvoice#ConflictException";
-  readonly name = "ConflictException" as const;
-  readonly $fault = "client" as const;
-  Code?: ErrorCode | undefined;
-  Message?: string | undefined;
-  /**
-   * @internal
-   */
-  constructor(opts: __ExceptionOptionType<ConflictException, __BaseException>) {
-    super({
-      name: "ConflictException",
-      $fault: "client",
-      ...opts,
-    });
-    Object.setPrototypeOf(this, ConflictException.prototype);
     this.Code = opts.Code;
     this.Message = opts.Message;
   }

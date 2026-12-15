@@ -143,6 +143,7 @@ import {
   CodeRepositorySortBy,
   CodeScanStatus,
   CodeSecurityIntegrationSummary$,
+  CodeSecurityIntegrationVpcConfiguration$,
   CodeSecurityResource$,
   CodeSecurityScanConfiguration$,
   CodeSecurityScanConfigurationAssociationSummary$,
@@ -213,6 +214,7 @@ import {
   CreateFindingsReportCommand,
   CreateFindingsReportRequest$,
   CreateFindingsReportResponse$,
+  CreateGitHubEnterpriseIntegrationDetail$,
   CreateGitLabSelfManagedIntegrationDetail$,
   CreateIntegrationDetail$,
   CreateSbomExport$,
@@ -392,6 +394,7 @@ import {
   GetSbomExportCommand,
   GetSbomExportRequest$,
   GetSbomExportResponse$,
+  GitHubEnterpriseServerAppRegistrationDetail$,
   GroupKey,
   Image$,
   ImageLayerAggregation$,
@@ -557,6 +560,8 @@ import {
   ProviderDetailCreate$,
   ProviderDetailUpdate$,
   ProviderFilter$,
+  PurlQualifierFilter$,
+  PurlQualifierKey,
   Recommendation$,
   RelationshipStatus,
   Remediation$,
@@ -585,6 +590,11 @@ import {
   ResourceType,
   RuleSetCategory,
   Runtime,
+  RuntimeReachability,
+  RuntimeReachabilityComparison,
+  RuntimeReachabilityFilter$,
+  RuntimeReachabilityReason,
+  RuntimeReachabilityReasonFilter$,
   SbomReportFormat,
   ScanMode,
   ScanSource,
@@ -706,6 +716,8 @@ import {
   UpdateFilterCommand,
   UpdateFilterRequest$,
   UpdateFilterResponse$,
+  UpdateGitHubEnterpriseServerAppInstallationDetail$,
+  UpdateGitHubEnterpriseServerIntegrationDetail$,
   UpdateGitHubIntegrationDetail$,
   UpdateGitLabSelfManagedIntegrationDetail$,
   UpdateIntegrationDetails$,
@@ -999,6 +1011,7 @@ assert(typeof CodeRepositoryDetails$ === "object");
 assert(typeof CodeRepositoryMetadata$ === "object");
 assert(typeof CodeRepositoryOnDemandScan$ === "object");
 assert(typeof CodeSecurityIntegrationSummary$ === "object");
+assert(typeof CodeSecurityIntegrationVpcConfiguration$ === "object");
 assert(typeof CodeSecurityResource$ === "object");
 assert(typeof CodeSecurityScanConfiguration$ === "object");
 assert(typeof CodeSecurityScanConfigurationAssociationSummary$ === "object");
@@ -1041,6 +1054,7 @@ assert(typeof CreateFilterRequest$ === "object");
 assert(typeof CreateFilterResponse$ === "object");
 assert(typeof CreateFindingsReportRequest$ === "object");
 assert(typeof CreateFindingsReportResponse$ === "object");
+assert(typeof CreateGitHubEnterpriseIntegrationDetail$ === "object");
 assert(typeof CreateGitLabSelfManagedIntegrationDetail$ === "object");
 assert(typeof CreateIntegrationDetail$ === "object");
 assert(typeof CreateSbomExportRequest$ === "object");
@@ -1142,6 +1156,7 @@ assert(typeof GetOnDemandScanStatusRequest$ === "object");
 assert(typeof GetOnDemandScanStatusResponse$ === "object");
 assert(typeof GetSbomExportRequest$ === "object");
 assert(typeof GetSbomExportResponse$ === "object");
+assert(typeof GitHubEnterpriseServerAppRegistrationDetail$ === "object");
 assert(typeof Image$ === "object");
 assert(typeof ImageLayerAggregation$ === "object");
 assert(typeof ImageLayerAggregationResponse$ === "object");
@@ -1220,6 +1235,7 @@ assert(typeof ProjectPeriodicScanConfiguration$ === "object");
 assert(typeof ProviderDetailCreate$ === "object");
 assert(typeof ProviderDetailUpdate$ === "object");
 assert(typeof ProviderFilter$ === "object");
+assert(typeof PurlQualifierFilter$ === "object");
 assert(typeof Recommendation$ === "object");
 assert(typeof Remediation$ === "object");
 assert(typeof RepositoryAggregation$ === "object");
@@ -1234,6 +1250,8 @@ assert(typeof ResourceScanMetadata$ === "object");
 assert(typeof ResourceState$ === "object");
 assert(typeof ResourceStatus$ === "object");
 assert(typeof ResourceStringFilter$ === "object");
+assert(typeof RuntimeReachabilityFilter$ === "object");
+assert(typeof RuntimeReachabilityReasonFilter$ === "object");
 assert(typeof ScanStatus$ === "object");
 assert(typeof Schedule$ === "object");
 assert(typeof ScopeConfiguration$ === "object");
@@ -1297,6 +1315,8 @@ assert(typeof UpdateEncryptionKeyRequest$ === "object");
 assert(typeof UpdateEncryptionKeyResponse$ === "object");
 assert(typeof UpdateFilterRequest$ === "object");
 assert(typeof UpdateFilterResponse$ === "object");
+assert(typeof UpdateGitHubEnterpriseServerAppInstallationDetail$ === "object");
+assert(typeof UpdateGitHubEnterpriseServerIntegrationDetail$ === "object");
 assert(typeof UpdateGitHubIntegrationDetail$ === "object");
 assert(typeof UpdateGitLabSelfManagedIntegrationDetail$ === "object");
 assert(typeof UpdateIntegrationDetails$ === "object");
@@ -1415,6 +1435,7 @@ assert(typeof PeriodicScanFrequency === "object");
 assert(typeof ProjectSelectionScope === "object");
 assert(typeof Provider === "object");
 assert(typeof ProviderComparison === "object");
+assert(typeof PurlQualifierKey === "object");
 assert(typeof RelationshipStatus === "object");
 assert(typeof ReportFormat === "object");
 assert(typeof ReportingErrorCode === "object");
@@ -1425,6 +1446,9 @@ assert(typeof ResourceStringComparison === "object");
 assert(typeof ResourceType === "object");
 assert(typeof RuleSetCategory === "object");
 assert(typeof Runtime === "object");
+assert(typeof RuntimeReachability === "object");
+assert(typeof RuntimeReachabilityComparison === "object");
+assert(typeof RuntimeReachabilityReason === "object");
 assert(typeof SbomReportFormat === "object");
 assert(typeof ScanMode === "object");
 assert(typeof ScanSource === "object");

@@ -44,6 +44,11 @@ import {
   CreateHealthCheckCommand,
 } from "./commands/CreateHealthCheckCommand";
 import {
+  type CreateHealthCheckSourceCommandInput,
+  type CreateHealthCheckSourceCommandOutput,
+  CreateHealthCheckSourceCommand,
+} from "./commands/CreateHealthCheckSourceCommand";
+import {
   type CreateHostedZoneCommandInput,
   type CreateHostedZoneCommandOutput,
   CreateHostedZoneCommand,
@@ -103,6 +108,11 @@ import {
   type DeleteHealthCheckCommandOutput,
   DeleteHealthCheckCommand,
 } from "./commands/DeleteHealthCheckCommand";
+import {
+  type DeleteHealthCheckSourceCommandInput,
+  type DeleteHealthCheckSourceCommandOutput,
+  DeleteHealthCheckSourceCommand,
+} from "./commands/DeleteHealthCheckSourceCommand";
 import {
   type DeleteHostedZoneCommandInput,
   type DeleteHostedZoneCommandOutput,
@@ -191,10 +201,20 @@ import {
   GetHealthCheckLastFailureReasonCommand,
 } from "./commands/GetHealthCheckLastFailureReasonCommand";
 import {
+  type GetHealthCheckSourceCommandInput,
+  type GetHealthCheckSourceCommandOutput,
+  GetHealthCheckSourceCommand,
+} from "./commands/GetHealthCheckSourceCommand";
+import {
   type GetHealthCheckStatusCommandInput,
   type GetHealthCheckStatusCommandOutput,
   GetHealthCheckStatusCommand,
 } from "./commands/GetHealthCheckStatusCommand";
+import {
+  type GetHostedZoneChangeBatchCommandInput,
+  type GetHostedZoneChangeBatchCommandOutput,
+  GetHostedZoneChangeBatchCommand,
+} from "./commands/GetHostedZoneChangeBatchCommand";
 import {
   type GetHostedZoneCommandInput,
   type GetHostedZoneCommandOutput,
@@ -261,10 +281,25 @@ import {
   ListGeoLocationsCommand,
 } from "./commands/ListGeoLocationsCommand";
 import {
+  type ListHealthChecksBySourceCommandInput,
+  type ListHealthChecksBySourceCommandOutput,
+  ListHealthChecksBySourceCommand,
+} from "./commands/ListHealthChecksBySourceCommand";
+import {
   type ListHealthChecksCommandInput,
   type ListHealthChecksCommandOutput,
   ListHealthChecksCommand,
 } from "./commands/ListHealthChecksCommand";
+import {
+  type ListHealthCheckSourcesCommandInput,
+  type ListHealthCheckSourcesCommandOutput,
+  ListHealthCheckSourcesCommand,
+} from "./commands/ListHealthCheckSourcesCommand";
+import {
+  type ListHostedZoneChangeBatchesCommandInput,
+  type ListHostedZoneChangeBatchesCommandOutput,
+  ListHostedZoneChangeBatchesCommand,
+} from "./commands/ListHostedZoneChangeBatchesCommand";
 import {
   type ListHostedZonesByNameCommandInput,
   type ListHostedZonesByNameCommandOutput,
@@ -285,6 +320,11 @@ import {
   type ListQueryLoggingConfigsCommandOutput,
   ListQueryLoggingConfigsCommand,
 } from "./commands/ListQueryLoggingConfigsCommand";
+import {
+  type ListResourceRecordSetChangesCommandInput,
+  type ListResourceRecordSetChangesCommandOutput,
+  ListResourceRecordSetChangesCommand,
+} from "./commands/ListResourceRecordSetChangesCommand";
 import {
   type ListResourceRecordSetProtectionsCommandInput,
   type ListResourceRecordSetProtectionsCommandOutput,
@@ -361,6 +401,11 @@ import {
   UpdateHostedZoneFeaturesCommand,
 } from "./commands/UpdateHostedZoneFeaturesCommand";
 import {
+  type UpdateHostedZoneTierCommandInput,
+  type UpdateHostedZoneTierCommandOutput,
+  UpdateHostedZoneTierCommand,
+} from "./commands/UpdateHostedZoneTierCommand";
+import {
   type UpdateTrafficPolicyCommentCommandInput,
   type UpdateTrafficPolicyCommentCommandOutput,
   UpdateTrafficPolicyCommentCommand,
@@ -370,15 +415,23 @@ import {
   type UpdateTrafficPolicyInstanceCommandOutput,
   UpdateTrafficPolicyInstanceCommand,
 } from "./commands/UpdateTrafficPolicyInstanceCommand";
+import type { NoSuchHealthCheckSource } from "./models/errors";
 import type { Route53ServiceException } from "./models/Route53ServiceException";
 import { paginateListCidrBlocks } from "./pagination/ListCidrBlocksPaginator";
 import { paginateListCidrCollections } from "./pagination/ListCidrCollectionsPaginator";
 import { paginateListCidrLocations } from "./pagination/ListCidrLocationsPaginator";
+import { paginateListHealthChecksBySource } from "./pagination/ListHealthChecksBySourcePaginator";
+import { paginateListHealthCheckSources } from "./pagination/ListHealthCheckSourcesPaginator";
 import { paginateListHealthChecks } from "./pagination/ListHealthChecksPaginator";
+import { paginateListHostedZoneChangeBatches } from "./pagination/ListHostedZoneChangeBatchesPaginator";
+import { paginateListHostedZonesByVPC } from "./pagination/ListHostedZonesByVPCPaginator";
 import { paginateListHostedZones } from "./pagination/ListHostedZonesPaginator";
 import { paginateListQueryLoggingConfigs } from "./pagination/ListQueryLoggingConfigsPaginator";
+import { paginateListResourceRecordSetChanges } from "./pagination/ListResourceRecordSetChangesPaginator";
 import { paginateListResourceRecordSetProtections } from "./pagination/ListResourceRecordSetProtectionsPaginator";
 import { Route53Client } from "./Route53Client";
+import { waitUntilHealthCheckSourceCreated } from "./waiters/waitForHealthCheckSourceCreated";
+import { waitUntilHealthCheckSourceDeleted } from "./waiters/waitForHealthCheckSourceDeleted";
 import { waitUntilResourceRecordSetsChanged } from "./waiters/waitForResourceRecordSetsChanged";
 
 const commands = {
@@ -389,6 +442,7 @@ const commands = {
   ChangeTagsForResourceCommand,
   CreateCidrCollectionCommand,
   CreateHealthCheckCommand,
+  CreateHealthCheckSourceCommand,
   CreateHostedZoneCommand,
   CreateKeySigningKeyCommand,
   CreateQueryLoggingConfigCommand,
@@ -401,6 +455,7 @@ const commands = {
   DeactivateKeySigningKeyCommand,
   DeleteCidrCollectionCommand,
   DeleteHealthCheckCommand,
+  DeleteHealthCheckSourceCommand,
   DeleteHostedZoneCommand,
   DeleteKeySigningKeyCommand,
   DeleteQueryLoggingConfigCommand,
@@ -420,8 +475,10 @@ const commands = {
   GetHealthCheckCommand,
   GetHealthCheckCountCommand,
   GetHealthCheckLastFailureReasonCommand,
+  GetHealthCheckSourceCommand,
   GetHealthCheckStatusCommand,
   GetHostedZoneCommand,
+  GetHostedZoneChangeBatchCommand,
   GetHostedZoneCountCommand,
   GetHostedZoneLimitCommand,
   GetQueryLoggingConfigCommand,
@@ -435,10 +492,14 @@ const commands = {
   ListCidrLocationsCommand,
   ListGeoLocationsCommand,
   ListHealthChecksCommand,
+  ListHealthChecksBySourceCommand,
+  ListHealthCheckSourcesCommand,
+  ListHostedZoneChangeBatchesCommand,
   ListHostedZonesCommand,
   ListHostedZonesByNameCommand,
   ListHostedZonesByVPCCommand,
   ListQueryLoggingConfigsCommand,
+  ListResourceRecordSetChangesCommand,
   ListResourceRecordSetProtectionsCommand,
   ListResourceRecordSetsCommand,
   ListReusableDelegationSetsCommand,
@@ -454,6 +515,7 @@ const commands = {
   UpdateHealthCheckCommand,
   UpdateHostedZoneCommentCommand,
   UpdateHostedZoneFeaturesCommand,
+  UpdateHostedZoneTierCommand,
   UpdateTrafficPolicyCommentCommand,
   UpdateTrafficPolicyInstanceCommand,
 };
@@ -462,12 +524,19 @@ const paginators = {
   paginateListCidrCollections,
   paginateListCidrLocations,
   paginateListHealthChecks,
+  paginateListHealthChecksBySource,
+  paginateListHealthCheckSources,
+  paginateListHostedZoneChangeBatches,
   paginateListHostedZones,
+  paginateListHostedZonesByVPC,
   paginateListQueryLoggingConfigs,
+  paginateListResourceRecordSetChanges,
   paginateListResourceRecordSetProtections,
 };
 const waiters = {
   waitUntilResourceRecordSetsChanged,
+  waitUntilHealthCheckSourceCreated,
+  waitUntilHealthCheckSourceDeleted,
 };
 
 /**
@@ -595,6 +664,23 @@ export interface Route53 {
     args: CreateHealthCheckCommandInput,
     options: Route53RequestOptions,
     cb: (err: any, data?: CreateHealthCheckCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link CreateHealthCheckSourceCommand}
+   */
+  createHealthCheckSource(
+    args: CreateHealthCheckSourceCommandInput,
+    options?: Route53RequestOptions
+  ): Promise<CreateHealthCheckSourceCommandOutput>;
+  createHealthCheckSource(
+    args: CreateHealthCheckSourceCommandInput,
+    cb: (err: any, data?: CreateHealthCheckSourceCommandOutput) => void
+  ): void;
+  createHealthCheckSource(
+    args: CreateHealthCheckSourceCommandInput,
+    options: Route53RequestOptions,
+    cb: (err: any, data?: CreateHealthCheckSourceCommandOutput) => void
   ): void;
 
   /**
@@ -799,6 +885,23 @@ export interface Route53 {
     args: DeleteHealthCheckCommandInput,
     options: Route53RequestOptions,
     cb: (err: any, data?: DeleteHealthCheckCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link DeleteHealthCheckSourceCommand}
+   */
+  deleteHealthCheckSource(
+    args: DeleteHealthCheckSourceCommandInput,
+    options?: Route53RequestOptions
+  ): Promise<DeleteHealthCheckSourceCommandOutput>;
+  deleteHealthCheckSource(
+    args: DeleteHealthCheckSourceCommandInput,
+    cb: (err: any, data?: DeleteHealthCheckSourceCommandOutput) => void
+  ): void;
+  deleteHealthCheckSource(
+    args: DeleteHealthCheckSourceCommandInput,
+    options: Route53RequestOptions,
+    cb: (err: any, data?: DeleteHealthCheckSourceCommandOutput) => void
   ): void;
 
   /**
@@ -1128,6 +1231,23 @@ export interface Route53 {
   ): void;
 
   /**
+   * @see {@link GetHealthCheckSourceCommand}
+   */
+  getHealthCheckSource(
+    args: GetHealthCheckSourceCommandInput,
+    options?: Route53RequestOptions
+  ): Promise<GetHealthCheckSourceCommandOutput>;
+  getHealthCheckSource(
+    args: GetHealthCheckSourceCommandInput,
+    cb: (err: any, data?: GetHealthCheckSourceCommandOutput) => void
+  ): void;
+  getHealthCheckSource(
+    args: GetHealthCheckSourceCommandInput,
+    options: Route53RequestOptions,
+    cb: (err: any, data?: GetHealthCheckSourceCommandOutput) => void
+  ): void;
+
+  /**
    * @see {@link GetHealthCheckStatusCommand}
    */
   getHealthCheckStatus(
@@ -1159,6 +1279,23 @@ export interface Route53 {
     args: GetHostedZoneCommandInput,
     options: Route53RequestOptions,
     cb: (err: any, data?: GetHostedZoneCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link GetHostedZoneChangeBatchCommand}
+   */
+  getHostedZoneChangeBatch(
+    args: GetHostedZoneChangeBatchCommandInput,
+    options?: Route53RequestOptions
+  ): Promise<GetHostedZoneChangeBatchCommandOutput>;
+  getHostedZoneChangeBatch(
+    args: GetHostedZoneChangeBatchCommandInput,
+    cb: (err: any, data?: GetHostedZoneChangeBatchCommandOutput) => void
+  ): void;
+  getHostedZoneChangeBatch(
+    args: GetHostedZoneChangeBatchCommandInput,
+    options: Route53RequestOptions,
+    cb: (err: any, data?: GetHostedZoneChangeBatchCommandOutput) => void
   ): void;
 
   /**
@@ -1388,6 +1525,58 @@ export interface Route53 {
   ): void;
 
   /**
+   * @see {@link ListHealthChecksBySourceCommand}
+   */
+  listHealthChecksBySource(
+    args: ListHealthChecksBySourceCommandInput,
+    options?: Route53RequestOptions
+  ): Promise<ListHealthChecksBySourceCommandOutput>;
+  listHealthChecksBySource(
+    args: ListHealthChecksBySourceCommandInput,
+    cb: (err: any, data?: ListHealthChecksBySourceCommandOutput) => void
+  ): void;
+  listHealthChecksBySource(
+    args: ListHealthChecksBySourceCommandInput,
+    options: Route53RequestOptions,
+    cb: (err: any, data?: ListHealthChecksBySourceCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link ListHealthCheckSourcesCommand}
+   */
+  listHealthCheckSources(): Promise<ListHealthCheckSourcesCommandOutput>;
+  listHealthCheckSources(
+    args: ListHealthCheckSourcesCommandInput,
+    options?: Route53RequestOptions
+  ): Promise<ListHealthCheckSourcesCommandOutput>;
+  listHealthCheckSources(
+    args: ListHealthCheckSourcesCommandInput,
+    cb: (err: any, data?: ListHealthCheckSourcesCommandOutput) => void
+  ): void;
+  listHealthCheckSources(
+    args: ListHealthCheckSourcesCommandInput,
+    options: Route53RequestOptions,
+    cb: (err: any, data?: ListHealthCheckSourcesCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link ListHostedZoneChangeBatchesCommand}
+   */
+  listHostedZoneChangeBatches(
+    args: ListHostedZoneChangeBatchesCommandInput,
+    options?: Route53RequestOptions
+  ): Promise<ListHostedZoneChangeBatchesCommandOutput>;
+  listHostedZoneChangeBatches(
+    args: ListHostedZoneChangeBatchesCommandInput,
+    cb: (err: any, data?: ListHostedZoneChangeBatchesCommandOutput) => void
+  ): void;
+  listHostedZoneChangeBatches(
+    args: ListHostedZoneChangeBatchesCommandInput,
+    options: Route53RequestOptions,
+    cb: (err: any, data?: ListHostedZoneChangeBatchesCommandOutput) => void
+  ): void;
+
+  /**
    * @see {@link ListHostedZonesCommand}
    */
   listHostedZones(): Promise<ListHostedZonesCommandOutput>;
@@ -1456,6 +1645,23 @@ export interface Route53 {
     args: ListQueryLoggingConfigsCommandInput,
     options: Route53RequestOptions,
     cb: (err: any, data?: ListQueryLoggingConfigsCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link ListResourceRecordSetChangesCommand}
+   */
+  listResourceRecordSetChanges(
+    args: ListResourceRecordSetChangesCommandInput,
+    options?: Route53RequestOptions
+  ): Promise<ListResourceRecordSetChangesCommandOutput>;
+  listResourceRecordSetChanges(
+    args: ListResourceRecordSetChangesCommandInput,
+    cb: (err: any, data?: ListResourceRecordSetChangesCommandOutput) => void
+  ): void;
+  listResourceRecordSetChanges(
+    args: ListResourceRecordSetChangesCommandInput,
+    options: Route53RequestOptions,
+    cb: (err: any, data?: ListResourceRecordSetChangesCommandOutput) => void
   ): void;
 
   /**
@@ -1717,6 +1923,23 @@ export interface Route53 {
   ): void;
 
   /**
+   * @see {@link UpdateHostedZoneTierCommand}
+   */
+  updateHostedZoneTier(
+    args: UpdateHostedZoneTierCommandInput,
+    options?: Route53RequestOptions
+  ): Promise<UpdateHostedZoneTierCommandOutput>;
+  updateHostedZoneTier(
+    args: UpdateHostedZoneTierCommandInput,
+    cb: (err: any, data?: UpdateHostedZoneTierCommandOutput) => void
+  ): void;
+  updateHostedZoneTier(
+    args: UpdateHostedZoneTierCommandInput,
+    options: Route53RequestOptions,
+    cb: (err: any, data?: UpdateHostedZoneTierCommandOutput) => void
+  ): void;
+
+  /**
    * @see {@link UpdateTrafficPolicyCommentCommand}
    */
   updateTrafficPolicyComment(
@@ -1795,6 +2018,39 @@ export interface Route53 {
   ): Paginator<ListHealthChecksCommandOutput>;
 
   /**
+   * @see {@link ListHealthChecksBySourceCommand}
+   * @param args - command input.
+   * @param paginationConfig - optional pagination config.
+   * @returns AsyncIterable of {@link ListHealthChecksBySourceCommandOutput}.
+   */
+  paginateListHealthChecksBySource(
+    args: ListHealthChecksBySourceCommandInput,
+    paginationConfig?: Omit<PaginationConfiguration, "client">
+  ): Paginator<ListHealthChecksBySourceCommandOutput>;
+
+  /**
+   * @see {@link ListHealthCheckSourcesCommand}
+   * @param args - command input.
+   * @param paginationConfig - optional pagination config.
+   * @returns AsyncIterable of {@link ListHealthCheckSourcesCommandOutput}.
+   */
+  paginateListHealthCheckSources(
+    args?: ListHealthCheckSourcesCommandInput,
+    paginationConfig?: Omit<PaginationConfiguration, "client">
+  ): Paginator<ListHealthCheckSourcesCommandOutput>;
+
+  /**
+   * @see {@link ListHostedZoneChangeBatchesCommand}
+   * @param args - command input.
+   * @param paginationConfig - optional pagination config.
+   * @returns AsyncIterable of {@link ListHostedZoneChangeBatchesCommandOutput}.
+   */
+  paginateListHostedZoneChangeBatches(
+    args: ListHostedZoneChangeBatchesCommandInput,
+    paginationConfig?: Omit<PaginationConfiguration, "client">
+  ): Paginator<ListHostedZoneChangeBatchesCommandOutput>;
+
+  /**
    * @see {@link ListHostedZonesCommand}
    * @param args - command input.
    * @param paginationConfig - optional pagination config.
@@ -1806,6 +2062,17 @@ export interface Route53 {
   ): Paginator<ListHostedZonesCommandOutput>;
 
   /**
+   * @see {@link ListHostedZonesByVPCCommand}
+   * @param args - command input.
+   * @param paginationConfig - optional pagination config.
+   * @returns AsyncIterable of {@link ListHostedZonesByVPCCommandOutput}.
+   */
+  paginateListHostedZonesByVPC(
+    args: ListHostedZonesByVPCCommandInput,
+    paginationConfig?: Omit<PaginationConfiguration, "client">
+  ): Paginator<ListHostedZonesByVPCCommandOutput>;
+
+  /**
    * @see {@link ListQueryLoggingConfigsCommand}
    * @param args - command input.
    * @param paginationConfig - optional pagination config.
@@ -1815,6 +2082,17 @@ export interface Route53 {
     args?: ListQueryLoggingConfigsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
   ): Paginator<ListQueryLoggingConfigsCommandOutput>;
+
+  /**
+   * @see {@link ListResourceRecordSetChangesCommand}
+   * @param args - command input.
+   * @param paginationConfig - optional pagination config.
+   * @returns AsyncIterable of {@link ListResourceRecordSetChangesCommandOutput}.
+   */
+  paginateListResourceRecordSetChanges(
+    args: ListResourceRecordSetChangesCommandInput,
+    paginationConfig?: Omit<PaginationConfiguration, "client">
+  ): Paginator<ListResourceRecordSetChangesCommandOutput>;
 
   /**
    * @see {@link ListResourceRecordSetProtectionsCommand}
@@ -1836,26 +2114,104 @@ export interface Route53 {
     args: GetChangeCommandInput,
     waiterConfig: number | Omit<WaiterConfiguration<Route53>, "client">
   ): Promise<WaiterResult<GetChangeCommandOutput>>;
+
+  /**
+   * @see {@link GetHealthCheckSourceCommand}
+   * @param args - command input.
+   * @param waiterConfig - `maxWaitTime` in seconds or waiter config object.
+   */
+  waitUntilHealthCheckSourceCreated(
+    args: GetHealthCheckSourceCommandInput,
+    waiterConfig: number | Omit<WaiterConfiguration<Route53>, "client">
+  ): Promise<WaiterResult<GetHealthCheckSourceCommandOutput>>;
+
+  /**
+   * @see {@link GetHealthCheckSourceCommand}
+   * @param args - command input.
+   * @param waiterConfig - `maxWaitTime` in seconds or waiter config object.
+   */
+  waitUntilHealthCheckSourceDeleted(
+    args: GetHealthCheckSourceCommandInput,
+    waiterConfig: number | Omit<WaiterConfiguration<Route53>, "client">
+  ): Promise<WaiterResult<GetHealthCheckSourceCommandOutput | NoSuchHealthCheckSource>>;
 }
 
 /**
- * <p>Amazon Route 53 is a highly available and scalable Domain Name System (DNS) web
- * 			service.</p>
- *          <p>You can use Route 53 to:</p>
+ * <p>Amazon Route 53 is a highly available and scalable Domain Name System (DNS) web service. Route 53 performs four main functions:</p>
  *          <ul>
  *             <li>
- *                <p>Register domain names.</p>
- *                <p>For more information, see <a href="https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/welcome-domain-registration.html">How domain registration works</a>.</p>
+ *                <p>
+ *                   <b>Domain registration</b> – Route 53 lets you register domain names such as example.com.</p>
  *             </li>
  *             <li>
- *                <p>Route internet traffic to the resources for your domain</p>
- *                <p>For more information, see <a href="https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/welcome-dns-service.html">How internet traffic is routed to your website or web application</a>.</p>
+ *                <p>
+ *                   <b>Domain Name System (DNS) service</b> – Route 53 translates friendly domain names into IP addresses using a global network of authoritative DNS servers, and provides DNS resolution within your VPCs for private hosted zones.</p>
  *             </li>
  *             <li>
- *                <p>Check the health of your resources.</p>
- *                <p>For more information, see <a href="https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/welcome-health-checks.html">How Route 53 checks the health of your resources</a>.</p>
+ *                <p>
+ *                   <b>Health checking</b> – Route 53 sends automated requests to your application, over the internet or from within your VPC for private endpoints, to verify that it's reachable, available, and functional.</p>
+ *             </li>
+ *             <li>
+ *                <p>
+ *                   <b>Resolver</b> – Route 53 Resolver lets you forward DNS queries from a VPC that you created using Amazon VPC to DNS resolvers in your network, and from your network to resolvers in your VPC.</p>
  *             </li>
  *          </ul>
+ *          <p>You can use the API to create and manage the following resources:</p>
+ *          <dl>
+ *             <dt>Public and Private Hosted Zones</dt>
+ *             <dd>
+ *                <p>A <i>public hosted zone</i> is a container that holds information about how you want to route traffic on the internet for a domain, such as example.com, and its subdomains.</p>
+ *                <p>A <i>private hosted zone</i> is a container that holds information about how you want to route traffic for a domain and its subdomains within one or more VPCs that you created with the Amazon VPC service.</p>
+ *             </dd>
+ *             <dt>Reusable Delegation Sets</dt>
+ *             <dd>
+ *                <p>By default, each hosted zone that you create gets a different set of four name servers—a different delegation set. If you create a lot of hosted zones, maintaining different delegation sets can be difficult and time consuming. Route 53 lets you create a delegation set that you can reuse with multiple hosted zones.</p>
+ *             </dd>
+ *             <dt>Resource Record Sets</dt>
+ *             <dd>
+ *                <p>After you create a hosted zone for your domain, such as example.com, you create resource record sets to tell the Domain Name System (DNS) how to route traffic for that domain.</p>
+ *             </dd>
+ *             <dt>Traffic Policies and Traffic Policy Instances</dt>
+ *             <dd>
+ *                <p>You can create complex routing configurations, known as traffic policies, that use weighted, latency, failover, and geolocation resource record sets. You can then associate a traffic policy with a domain name or subdomain name, such as www.example.com, by creating a traffic policy instance. When users submit DNS queries for the domain or subdomain, Route 53 responds based on the traffic policy that you used to create the traffic policy instance.</p>
+ *             </dd>
+ *             <dt>Health Checks</dt>
+ *             <dd>
+ *                <p>Route 53 health checks monitor the health and performance of your web applications, web servers, and other resources. At regular intervals that you specify, Route 53 submits automated requests to your application, server, or other resource, over the internet or from within your VPC for private endpoints, to verify that it's reachable, available, and functional.</p>
+ *             </dd>
+ *             <dt>Domain Registrations</dt>
+ *             <dd>
+ *                <p>When you want to get a new domain name, such as example.com, you can register it with Route 53. You can also transfer the registration for existing domains from other registrars to Route 53.</p>
+ *             </dd>
+ *             <dt>DNS–DNSSEC</dt>
+ *             <dd>
+ *                <p>You can protect your domain from DNS spoofing or a man-in-the-middle attack, by configuring Domain Name System Security Extensions (DNSSEC).</p>
+ *             </dd>
+ *             <dt>Query Logs</dt>
+ *             <dd>
+ *                <p>You can configure Route 53 to log information about the DNS queries that Route 53 receives, such as the domain or subdomain that was requested, the date and time of the request, and the DNS record type (such as A or AAAA).</p>
+ *                <p>You can also configure Route 53 Resolver to log information about the DNS queries that originate in Amazon VPCs.</p>
+ *             </dd>
+ *             <dt>Outbound and Inbound Endpoints, and Rules</dt>
+ *             <dd>
+ *                <p>You can configure Route 53 Resolver to forward DNS queries from your VPC to your network or vice versa. DNS queries pass through an outbound endpoint on their way from a VPC to your network, and they pass through an inbound endpoint on their way from your network to a VPC. For outbound queries, rules let you specify the domain names that you want to forward to your network and the IP addresses of the DNS resolvers in your network.</p>
+ *             </dd>
+ *             <dt>Tags</dt>
+ *             <dd>
+ *                <p>A tag is a label that you assign to an Amazon Web Services resource. Each tag consists of a key and a value, both of which you define. You can use tags for a variety of purposes; one common use is to categorize and track your Route 53 costs.</p>
+ *             </dd>
+ *             <dt>Profiles</dt>
+ *             <dd>
+ *                <p>A <i>profile</i> is a named container that groups DNS configurations—such as private hosted zone associations, Resolver rules, and DNS Firewall rule groups—into a single reusable unit. You can associate a profile with multiple VPCs and share it across Amazon Web Services accounts so that each VPC inherits the same DNS settings without requiring individual configuration.</p>
+ *             </dd>
+ *             <dt>DNS Firewall</dt>
+ *             <dd>
+ *                <p>A <i>DNS Firewall rule group</i> is an ordered collection of rules that each pair a domain list with an action—allow, block, or alert. You associate rule groups with your VPCs to filter outbound DNS queries made by VPC resources, preventing connections to known-malicious domains or restricting access to only approved domains.</p>
+ *             </dd>
+ *          </dl>
+ *          <p>You can also use the Route 53 API to get the current limit on Route 53 objects that you can create, such as hosted zones and health checks.</p>
+ *          <p>For information about Route 53 concepts and about how to use the Route 53 console, see the
+ * 			<a href="https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/">Amazon Route 53 Developer Guide</a>.</p>
  * @public
  */
 export class Route53 extends Route53Client implements Route53 {}

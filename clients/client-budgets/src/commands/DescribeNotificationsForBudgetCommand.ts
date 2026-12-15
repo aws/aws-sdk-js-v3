@@ -48,6 +48,7 @@ export interface DescribeNotificationsForBudgetCommandOutput extends DescribeNot
  * //       Threshold: Number("double"), // required
  * //       ThresholdType: "PERCENTAGE" || "ABSOLUTE_VALUE",
  * //       NotificationState: "OK" || "ALARM",
+ * //       InAlarmCount: Number("int"),
  * //     },
  * //   ],
  * //   NextToken: "STRING_VALUE",

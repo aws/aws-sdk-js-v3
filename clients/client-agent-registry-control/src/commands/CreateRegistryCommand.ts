@@ -124,15 +124,16 @@ export interface CreateRegistryCommandOutput extends CreateRegistryResponse, __M
  *     defaultSchema: "STRING_VALUE",
  *     recordTypeSchemaOverrides: [ // RecordTypeSchemaOverrideList
  *       { // RecordTypeSchemaOverride
- *         recordType: "MCP" || "AGENT" || "CUSTOM" || "SKILL" || "GATEWAY", // required
+ *         recordType: "MCP" || "AGENT" || "CUSTOM" || "SKILL" || "GATEWAY" || "WEB_BOT", // required
  *         schema: "STRING_VALUE", // required
  *       },
  *     ],
  *   },
  *   autoDetectionConfiguration: { // AutoDetectionConfiguration
- *     scope: "ORGANIZATION", // required
+ *     scope: "ORGANIZATION" || "ACCOUNT", // required
  *     enabled: true || false, // required
  *   },
+ *   recordVisibilityConfiguration: "STRING_VALUE",
  * };
  * const command = new CreateRegistryCommand(input);
  * const response = await client.send(command);

@@ -145,6 +145,82 @@ export interface CreateExportJobCommandOutput extends CreateExportJobResponse, _
  * <p>Base exception class for all service exceptions from SESv2 service.</p>
  *
  *
+ * @example Create Metrics export job
+ * ```javascript
+ * // Creates a new export job for Metrics data
+ * const input = {
+ *   ExportDataSource: {
+ *     MetricsDataSource: {
+ *       Dimensions: {
+ *         ISP: [
+ *           "*"
+ *         ]
+ *       },
+ *       EndDate: "2023-07-02T00:00:00Z",
+ *       Metrics: [
+ *         {
+ *           Aggregation: "VOLUME",
+ *           Name: "SEND"
+ *         },
+ *         {
+ *           Aggregation: "VOLUME",
+ *           Name: "COMPLAINT"
+ *         },
+ *         {
+ *           Aggregation: "RATE",
+ *           Name: "COMPLAINT"
+ *         }
+ *       ],
+ *       Namespace: "VDM",
+ *       StartDate: "2023-07-01T00:00:00Z"
+ *     }
+ *   },
+ *   ExportDestination: {
+ *     DataFormat: "CSV"
+ *   }
+ * };
+ * const command = new CreateExportJobCommand(input);
+ * const response = await client.send(command);
+ * /* response is
+ * {
+ *   JobId: "ef28cf62-9d8e-4b60-9283-b09816c99a99"
+ * }
+ * *\/
+ * ```
+ *
+ * @example Create Message Insights export job
+ * ```javascript
+ * // Creates a new export job for Message Insights data
+ * const input = {
+ *   ExportDataSource: {
+ *     MessageInsightsDataSource: {
+ *       EndDate: "2023-07-02T00:00:00Z",
+ *       Exclude: {
+ *         FromEmailAddress: [
+ *           "hello@example.com"
+ *         ]
+ *       },
+ *       Include: {
+ *         Subject: [
+ *           "Hello"
+ *         ]
+ *       },
+ *       StartDate: "2023-07-01T00:00:00Z"
+ *     }
+ *   },
+ *   ExportDestination: {
+ *     DataFormat: "CSV"
+ *   }
+ * };
+ * const command = new CreateExportJobCommand(input);
+ * const response = await client.send(command);
+ * /* response is
+ * {
+ *   JobId: "ef28cf62-9d8e-4b60-9283-b09816c99a99"
+ * }
+ * *\/
+ * ```
+ *
  * @public
  */
 export class CreateExportJobCommand extends command<CreateExportJobCommandInput, CreateExportJobCommandOutput>(

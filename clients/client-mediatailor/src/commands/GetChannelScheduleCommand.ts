@@ -64,6 +64,12 @@ export interface GetChannelScheduleCommandOutput extends GetChannelScheduleRespo
  * //       Audiences: [ // Audiences
  * //         "STRING_VALUE",
  * //       ],
+ * //       Scte35Markers: { // Scte35Markers
+ * //         ProgramStartEndMarkers: { // ProgramStartEndMarkers
+ * //           SegmentationUpidType: Number("int"), // required
+ * //           SegmentationUpid: "STRING_VALUE", // required
+ * //         },
+ * //       },
  * //     },
  * //   ],
  * //   NextToken: "STRING_VALUE",

@@ -234,6 +234,7 @@ export type {
   LaunchActionType,
   LaunchDisposition,
   LaunchStatus,
+  MultiAzEnabledType,
   OriginEnvironment,
   PITPolicyRuleUnits,
   ProductCodeMode,

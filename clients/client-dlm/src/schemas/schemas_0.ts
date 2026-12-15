@@ -8,7 +8,8 @@ const _Ac = "Actions";
 const _C = "Code";
 const _CA = "CmkArn";
 const _CE = "CronExpression";
-const _CI = "CreateInterval";
+const _CI = "CopyInterval";
+const _CIr = "CreateInterval";
 const _CLP = "CreateLifecyclePolicy";
 const _CLPR = "CreateLifecyclePolicyRequest";
 const _CLPRr = "CreateLifecyclePolicyResponse";
@@ -16,6 +17,8 @@ const _CR = "CreateRule";
 const _CRC = "CrossRegionCopy";
 const _CRCA = "CrossRegionCopyAction";
 const _CRCAL = "CrossRegionCopyActionList";
+const _CRCC = "CrossRegionCopyConfiguration";
+const _CRCDL = "CrossRegionCopyDestinationList";
 const _CRCDR = "CrossRegionCopyDeprecateRule";
 const _CRCR = "CrossRegionCopyRule";
 const _CRCRR = "CrossRegionCopyRetainRule";
@@ -35,6 +38,7 @@ const _DP = "DefaultPolicy";
 const _DPT = "DefaultPolicyType";
 const _DR = "DeprecateRule";
 const _DRe = "DescriptionRegex";
+const _De = "Destinations";
 const _E = "Exclusions";
 const _EBV = "ExcludeBootVolumes";
 const _EBVx = "ExcludeBootVolume";
@@ -81,6 +85,7 @@ const _N = "Name";
 const _NR = "NoReboot";
 const _P = "Parameters";
 const _PA = "PolicyArn";
+const _PC = "PolicyClass";
 const _PD = "PolicyDetails";
 const _PI = "PolicyId";
 const _PIo = "PolicyIds";
@@ -142,6 +147,7 @@ const _e = "error";
 const _h = "http";
 const _hE = "httpError";
 const _hQ = "httpQuery";
+const _pC = "policyClass";
 const _pI = "policyIds";
 const _rT = "resourceTypes";
 const _s = "smithy.ts.sdk.synthetic.com.amazonaws.dlm";
@@ -223,10 +229,15 @@ export var ArchiveRule$: StaticStructureSchema = [3, n0, _AR,
   [_RR],
   [() => ArchiveRetainRule$], 1
 ];
+export var CopyInterval$: StaticStructureSchema = [3, n0, _CI,
+  0,
+  [_I, _IU],
+  [1, 0], 2
+];
 export var CreateLifecyclePolicyRequest$: StaticStructureSchema = [3, n0, _CLPR,
   0,
-  [_ERA, _D, _S, _PD, _T, _DP, _CI, _RIe, _CT, _ED, _CRCT, _E],
-  [0, 0, 0, () => PolicyDetails$, 128 | 0, 0, 1, 1, 2, 2, () => CrossRegionCopyTargetList, () => Exclusions$], 3
+  [_ERA, _D, _S, _PD, _T, _DP, _PC, _CIr, _RIe, _CT, _ED, _CRCT, _CRCC, _E],
+  [0, 0, 0, () => PolicyDetails$, 128 | 0, 0, 0, 1, 1, 2, 2, () => CrossRegionCopyTargetList, () => CrossRegionCopyConfiguration$, () => Exclusions$], 3
 ];
 export var CreateLifecyclePolicyResponse$: StaticStructureSchema = [3, n0, _CLPRr,
   0,
@@ -242,6 +253,11 @@ export var CrossRegionCopyAction$: StaticStructureSchema = [3, n0, _CRCA,
   0,
   [_Ta, _EC, _RR],
   [0, () => EncryptionConfiguration$, () => CrossRegionCopyRetainRule$], 2
+];
+export var CrossRegionCopyConfiguration$: StaticStructureSchema = [3, n0, _CRCC,
+  0,
+  [_CI, _De],
+  [() => CopyInterval$, () => CrossRegionCopyDestinationList]
 ];
 export var CrossRegionCopyDeprecateRule$: StaticStructureSchema = [3, n0, _CRCDR,
   0,
@@ -305,8 +321,8 @@ export var FastRestoreRule$: StaticStructureSchema = [3, n0, _FRR,
 ];
 export var GetLifecyclePoliciesRequest$: StaticStructureSchema = [3, n0, _GLPR,
   0,
-  [_PIo, _S, _RTe, _TT, _TTA, _DPT],
-  [[64 | 0, { [_hQ]: _pI }], [0, { [_hQ]: _st }], [64 | 0, { [_hQ]: _rT }], [64 | 0, { [_hQ]: _tT }], [64 | 0, { [_hQ]: _tTA }], [0, { [_hQ]: _dPT }]]
+  [_PIo, _S, _RTe, _TT, _TTA, _DPT, _PC],
+  [[64 | 0, { [_hQ]: _pI }], [0, { [_hQ]: _st }], [64 | 0, { [_hQ]: _rT }], [64 | 0, { [_hQ]: _tT }], [64 | 0, { [_hQ]: _tTA }], [0, { [_hQ]: _dPT }], [0, { [_hQ]: _pC }]]
 ];
 export var GetLifecyclePoliciesResponse$: StaticStructureSchema = [3, n0, _GLPRe,
   0,
@@ -325,13 +341,13 @@ export var GetLifecyclePolicyResponse$: StaticStructureSchema = [3, n0, _GLPReti
 ];
 export var LifecyclePolicy$: StaticStructureSchema = [3, n0, _LP,
   0,
-  [_PI, _D, _S, _SM, _ERA, _DC, _DM, _PD, _T, _PA, _DP],
-  [0, 0, 0, 0, 0, 5, 5, () => PolicyDetails$, 128 | 0, 0, 2]
+  [_PI, _D, _S, _SM, _ERA, _DC, _DM, _PD, _T, _PA, _DP, _PC],
+  [0, 0, 0, 0, 0, 5, 5, () => PolicyDetails$, 128 | 0, 0, 2, 0]
 ];
 export var LifecyclePolicySummary$: StaticStructureSchema = [3, n0, _LPS,
   0,
-  [_PI, _D, _S, _T, _PT, _DP],
-  [0, 0, 0, 128 | 0, 0, 2]
+  [_PI, _D, _S, _T, _PT, _DP, _PC],
+  [0, 0, 0, 128 | 0, 0, 2, 0]
 ];
 export var ListTagsForResourceRequest$: StaticStructureSchema = [3, n0, _LTFRR,
   0,
@@ -350,8 +366,8 @@ export var _Parameters$: StaticStructureSchema = [3, n0, _P,
 ];
 export var PolicyDetails$: StaticStructureSchema = [3, n0, _PD,
   0,
-  [_PT, _RTe, _RL, _TT, _Sch, _P, _ES, _Ac, _PL, _RT, _CI, _RIe, _CT, _CRCT, _ED, _E],
-  [0, 64 | 0, 64 | 0, () => TargetTagList, () => ScheduleList, () => _Parameters$, () => EventSource$, () => ActionList, 0, 0, 1, 1, 2, () => CrossRegionCopyTargetList, 2, () => Exclusions$]
+  [_PT, _RTe, _RL, _TT, _Sch, _P, _ES, _Ac, _PL, _RT, _CIr, _RIe, _CT, _CRCT, _CRCC, _ED, _E],
+  [0, 64 | 0, 64 | 0, () => TargetTagList, () => ScheduleList, () => _Parameters$, () => EventSource$, () => ActionList, 0, 0, 1, 1, 2, () => CrossRegionCopyTargetList, () => CrossRegionCopyConfiguration$, 2, () => Exclusions$]
 ];
 export var RetainRule$: StaticStructureSchema = [3, n0, _RR,
   0,
@@ -405,8 +421,8 @@ export var UntagResourceResponse$: StaticStructureSchema = [3, n0, _URRn,
 ];
 export var UpdateLifecyclePolicyRequest$: StaticStructureSchema = [3, n0, _ULPR,
   0,
-  [_PI, _ERA, _S, _D, _PD, _CI, _RIe, _CT, _ED, _CRCT, _E],
-  [[0, 1], 0, 0, 0, () => PolicyDetails$, 1, 1, 2, 2, () => CrossRegionCopyTargetList, () => Exclusions$], 1
+  [_PI, _ERA, _S, _D, _PD, _CIr, _RIe, _CT, _ED, _CRCT, _CRCC, _E],
+  [[0, 1], 0, 0, 0, () => PolicyDetails$, 1, 1, 2, 2, () => CrossRegionCopyTargetList, () => CrossRegionCopyConfiguration$, () => Exclusions$], 1
 ];
 export var UpdateLifecyclePolicyResponse$: StaticStructureSchema = [3, n0, _ULPRp,
   0,
@@ -420,6 +436,9 @@ var AvailabilityZoneIdList = 64 | 0;
 var AvailabilityZoneList = 64 | 0;
 var CrossRegionCopyActionList: StaticListSchema = [1, n0, _CRCAL,
   0, () => CrossRegionCopyAction$
+];
+var CrossRegionCopyDestinationList: StaticListSchema = [1, n0, _CRCDL,
+  0, () => CrossRegionCopyTarget$
 ];
 var CrossRegionCopyRules: StaticListSchema = [1, n0, _CRCRr,
   0, () => CrossRegionCopyRule$

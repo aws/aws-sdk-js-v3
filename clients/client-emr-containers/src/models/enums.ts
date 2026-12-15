@@ -117,8 +117,11 @@ export type EndpointState = (typeof EndpointState)[keyof typeof EndpointState];
  */
 export const VirtualClusterState = {
   ARRESTED: "ARRESTED",
+  BOOTSTRAPPING: "BOOTSTRAPPING",
   RUNNING: "RUNNING",
+  SUBMITTED: "SUBMITTED",
   TERMINATED: "TERMINATED",
+  TERMINATED_WITH_ERRORS: "TERMINATED_WITH_ERRORS",
   TERMINATING: "TERMINATING",
 } as const;
 /**

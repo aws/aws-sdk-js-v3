@@ -36,18 +36,18 @@ import type {
   OAuthGrantType,
   OnBehalfOfClientAuthenticationMethod,
   OnBehalfOfTokenExchangeGrantTypeType,
-  OnlineEvaluationConfigStatus,
-  OnlineEvaluationExecutionStatus,
   OverrideType,
   PassthroughProtocolType,
   PrincipalMatchOperator,
   RecordExpiryAction,
   RestApiMethod,
   ResultDestination,
+  SearchType,
   SecretSourceType,
   SigningAlgorithm,
   StaticQueryParameterConflictResolution,
   Status,
+  SvidSigningAlgorithm,
   TargetStatus,
   TargetType,
   WafFailureMode,
@@ -61,8 +61,6 @@ import type {
   FilesystemConfiguration,
   GatewayInterceptorConfiguration,
   GatewayPolicyEngineConfiguration,
-  GatewayProtocolConfiguration,
-  LambdaTransformConfiguration,
   LifecycleConfiguration,
   NetworkConfiguration,
   PrivateEndpoint,
@@ -72,6 +70,218 @@ import type {
   Unit,
   WorkloadIdentityDetails,
 } from "./models_0";
+
+/**
+ * <p>The session configuration for an MCP gateway. This structure defines settings that control session behavior.</p>
+ * @public
+ */
+export interface SessionConfiguration {
+  /**
+   * <p>The session timeout in seconds. After this timeout, the session expires and subsequent requests to this session will receive an error. The minimum value is 900 seconds (15 minutes), the maximum value is 28800 seconds (8 hours), and the default value is 3600 seconds (1 hour).</p>
+   * @public
+   */
+  sessionTimeoutInSeconds?: number | undefined;
+}
+
+/**
+ * <p>The streaming configuration for an MCP gateway. This structure defines settings that control response streaming behavior.</p>
+ * @public
+ */
+export interface StreamingConfiguration {
+  /**
+   * <p>Indicates whether response streaming is enabled for the gateway. When set to <code>true</code>, the gateway streams responses from targets back to the client.</p>
+   * @public
+   */
+  enableResponseStreaming?: boolean | undefined;
+}
+
+/**
+ * <p>The configuration for a Model Context Protocol (MCP) gateway. This structure defines how the gateway implements the MCP protocol.</p>
+ * @public
+ */
+export interface MCPGatewayConfiguration {
+  /**
+   * <p>The supported versions of the Model Context Protocol. This field specifies which versions of the protocol the gateway can use.</p>
+   * @public
+   */
+  supportedVersions?: string[] | undefined;
+
+  /**
+   * <p>The instructions for using the Model Context Protocol gateway. These instructions provide guidance on how to interact with the gateway.</p>
+   * @public
+   */
+  instructions?: string | undefined;
+
+  /**
+   * <p>The search type for the Model Context Protocol gateway. This field specifies how the gateway handles search operations.</p>
+   * @public
+   */
+  searchType?: SearchType | undefined;
+
+  /**
+   * <p>The session configuration for the MCP gateway. This configuration controls session behavior, including session timeout settings.</p>
+   * @public
+   */
+  sessionConfiguration?: SessionConfiguration | undefined;
+
+  /**
+   * <p>The streaming configuration for the MCP gateway. This configuration controls whether response streaming is enabled for the gateway.</p>
+   * @public
+   */
+  streamingConfiguration?: StreamingConfiguration | undefined;
+
+  /**
+   * <p>Specifies whether the gateway disables pagination for the Model Context Protocol (MCP) <code>tools/list</code> operation. When set to <code>true</code>, the gateway returns the complete list of tools in a single response without a pagination cursor. When set to <code>false</code> or omitted, the gateway returns tools in paginated responses. For information about changing this value on an existing gateway, see <a href="https://docs.aws.amazon.com/bedrock-agentcore-control/latest/APIReference/API_UpdateGateway.html">UpdateGateway</a>.</p>
+   * @public
+   */
+  disableMcpListToolsPagination?: boolean | undefined;
+}
+
+/**
+ * <p>The configuration for a gateway protocol. This structure defines how the gateway communicates with external services.</p>
+ * @public
+ */
+export type GatewayProtocolConfiguration =
+  | GatewayProtocolConfiguration.McpMember
+  | GatewayProtocolConfiguration.$UnknownMember;
+
+/**
+ * @public
+ */
+export namespace GatewayProtocolConfiguration {
+  /**
+   * <p>The configuration for the Model Context Protocol (MCP). This protocol enables communication between Amazon Bedrock Agent and external tools.</p>
+   * @public
+   */
+  export interface McpMember {
+    mcp: MCPGatewayConfiguration;
+    $unknown?: never;
+  }
+
+  /**
+   * @public
+   */
+  export interface $UnknownMember {
+    mcp?: never;
+    $unknown: [string, any];
+  }
+
+  /**
+   * @deprecated unused in schema-serde mode.
+   *
+   */
+  export interface Visitor<T> {
+    mcp: (value: MCPGatewayConfiguration) => T;
+    _: (name: string, value: any) => T;
+  }
+}
+
+/**
+ * @public
+ */
+export interface CreateGatewayRequest {
+  /**
+   * <p>The name of the gateway. The name must be unique within your account.</p>
+   * @public
+   */
+  name: string | undefined;
+
+  /**
+   * <p>The description of the gateway.</p>
+   * @public
+   */
+  description?: string | undefined;
+
+  /**
+   * <p>A unique, case-sensitive identifier to ensure that the API request completes no more than one time. If you don't specify this field, a value is randomly generated for you. If this token matches a previous request, the service ignores the request, but doesn't return an error. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Run_Instance_Idempotency.html">Ensuring idempotency</a>.</p>
+   * @public
+   */
+  clientToken?: string | undefined;
+
+  /**
+   * <p>The Amazon Resource Name (ARN) of the IAM role that provides permissions for the gateway to access Amazon Web Services services.</p>
+   * @public
+   */
+  roleArn: string | undefined;
+
+  /**
+   * <p>The protocol type for the gateway.</p>
+   * @public
+   */
+  protocolType?: GatewayProtocolType | undefined;
+
+  /**
+   * <p>The configuration settings for the protocol specified in the <code>protocolType</code> parameter.</p>
+   * @public
+   */
+  protocolConfiguration?: GatewayProtocolConfiguration | undefined;
+
+  /**
+   * <p>The type of authorizer to use for the gateway.</p> <ul> <li> <p> <code>CUSTOM_JWT</code> - Authorize with a bearer token.</p> </li> <li> <p> <code>AWS_IAM</code> - Authorize with your Amazon Web Services IAM credentials.</p> </li> <li> <p> <code>NONE</code> - No authorization</p> </li> </ul>
+   * @public
+   */
+  authorizerType: AuthorizerType | undefined;
+
+  /**
+   * <p>The authorizer configuration for the gateway. Required if <code>authorizerType</code> is <code>CUSTOM_JWT</code>.</p>
+   * @public
+   */
+  authorizerConfiguration?: AuthorizerConfiguration | undefined;
+
+  /**
+   * <p>The Amazon Resource Name (ARN) of the KMS key used to encrypt data associated with the gateway.</p>
+   * @public
+   */
+  kmsKeyArn?: string | undefined;
+
+  /**
+   * <p>A list of configuration settings for a gateway interceptor. Gateway interceptors allow custom code to be invoked during gateway invocations.</p>
+   * @public
+   */
+  interceptorConfigurations?: GatewayInterceptorConfiguration[] | undefined;
+
+  /**
+   * <p>The policy engine configuration for the gateway. A policy engine is a collection of policies that evaluates and authorizes agent tool calls. When associated with a gateway, the policy engine intercepts all agent requests and determines whether to allow or deny each action based on the defined policies.</p>
+   * @public
+   */
+  policyEngineConfiguration?: GatewayPolicyEngineConfiguration | undefined;
+
+  /**
+   * <p>The level of detail in error messages returned when invoking the gateway.</p> <ul> <li> <p>If the value is <code>DEBUG</code>, granular exception messages are returned to help a user debug the gateway.</p> </li> <li> <p>If the value is omitted, a generic error message is returned to the end user.</p> </li> </ul>
+   * @public
+   */
+  exceptionLevel?: ExceptionLevel | undefined;
+
+  /**
+   * <p>A map of key-value pairs to associate with the gateway as metadata tags.</p>
+   * @public
+   */
+  tags?: Record<string, string> | undefined;
+
+  /**
+   * <p>The public domain names that the gateway advertises in its OAuth discovery URLs instead of the inbound Host header. Specify this when clients reach the gateway through your own proxy or custom domain.</p>
+   * @public
+   */
+  domainOverride?: DomainOverride | undefined;
+
+  /**
+   * <p>The Amazon Resource Name (ARN) of the IAM workload identity template for the gateway. The template defines the workload identity format of the gateway and grants permission for the gateway to render the workload identity.</p>
+   * @public
+   */
+  workloadIdentityTemplateArn?: string | undefined;
+}
+
+/**
+ * <p>The Lambda configuration for custom transformations. This structure defines the Lambda function that the gateway invokes to transform data.</p>
+ * @public
+ */
+export interface LambdaTransformConfiguration {
+  /**
+   * <p>The Amazon Resource Name (ARN) of the Lambda function. This function is invoked by the gateway to transform data.</p>
+   * @public
+   */
+  arn?: string | undefined;
+}
 
 /**
  * <p>The configuration for custom transformations applied to requests and responses through the gateway. This structure defines how the gateway transforms data.</p>
@@ -238,6 +448,12 @@ export interface CreateGatewayResponse {
    * @public
    */
   domainOverride?: DomainOverride | undefined;
+
+  /**
+   * <p>The Amazon Resource Name (ARN) of the IAM workload identity template for the gateway. The template defines the workload identity format of the gateway and grants permission for the gateway to render the workload identity.</p>
+   * @public
+   */
+  workloadIdentityTemplateArn?: string | undefined;
 }
 
 /**
@@ -426,6 +642,12 @@ export interface GetGatewayResponse {
    * @public
    */
   domainOverride?: DomainOverride | undefined;
+
+  /**
+   * <p>The Amazon Resource Name (ARN) of the IAM workload identity template for the gateway. The template defines the workload identity format of the gateway and grants permission for the gateway to render the workload identity.</p>
+   * @public
+   */
+  workloadIdentityTemplateArn?: string | undefined;
 }
 
 /**
@@ -497,6 +719,12 @@ export interface GatewaySummary {
    * @public
    */
   protocolType?: GatewayProtocolType | undefined;
+
+  /**
+   * <p>The Amazon Resource Name (ARN) of the IAM workload identity template for the gateway. The template defines the workload identity format of the gateway and grants permission for the gateway to render the workload identity.</p>
+   * @public
+   */
+  workloadIdentityTemplateArn?: string | undefined;
 }
 
 /**
@@ -609,6 +837,12 @@ export interface UpdateGatewayRequest {
    * @public
    */
   domainOverride?: DomainOverride | undefined;
+
+  /**
+   * <p>The updated Amazon Resource Name (ARN) of the IAM workload identity template for the gateway. The template defines the workload identity format of the gateway and grants permission for the gateway to render the workload identity.</p>
+   * @public
+   */
+  workloadIdentityTemplateArn?: string | undefined;
 }
 
 /**
@@ -752,6 +986,12 @@ export interface UpdateGatewayResponse {
    * @public
    */
   domainOverride?: DomainOverride | undefined;
+
+  /**
+   * <p>The Amazon Resource Name (ARN) of the IAM workload identity template for the gateway. The template defines the workload identity format of the gateway and grants permission for the gateway to render the workload identity.</p>
+   * @public
+   */
+  workloadIdentityTemplateArn?: string | undefined;
 }
 
 /**
@@ -1463,6 +1703,24 @@ export interface OAuthCredentialProvider {
 }
 
 /**
+ * <p>A JSON Web Token SVID (JWT-SVID) credential provider for gateway authentication. This structure contains the configuration for authenticating with the target endpoint using a JWT-SVID that represents the gateway's workload identity, scoped to the audience that you specify.</p>
+ * @public
+ */
+export interface SvidCredentialProvider {
+  /**
+   * <p>The intended recipient of the web identity token. This value populates the <code>aud</code> claim in the JWT and should identify the service or application that will validate and use the token. The external service should verify this claim to ensure the token was intended for their use. Currently, you can specify only one audience.</p>
+   * @public
+   */
+  audiences?: string[] | undefined;
+
+  /**
+   * <p>The cryptographic algorithm to use for signing the JSON Web Token (JWT). Valid values:</p> <ul> <li> <p> <code>RS256</code> - RSA with SHA-256</p> </li> <li> <p> <code>ES384</code> - ECDSA using the P-384 curve with SHA-384</p> </li> </ul>
+   * @public
+   */
+  signingAlgorithm?: SvidSigningAlgorithm | undefined;
+}
+
+/**
  * <p>A credential provider for gateway authentication. This structure contains the configuration for authenticating with the target endpoint.</p>
  * @public
  */
@@ -1470,6 +1728,7 @@ export type CredentialProvider =
   | CredentialProvider.ApiKeyCredentialProviderMember
   | CredentialProvider.IamCredentialProviderMember
   | CredentialProvider.OauthCredentialProviderMember
+  | CredentialProvider.SvidCredentialProviderMember
   | CredentialProvider.$UnknownMember;
 
 /**
@@ -1484,6 +1743,7 @@ export namespace CredentialProvider {
     oauthCredentialProvider: OAuthCredentialProvider;
     apiKeyCredentialProvider?: never;
     iamCredentialProvider?: never;
+    svidCredentialProvider?: never;
     $unknown?: never;
   }
 
@@ -1495,6 +1755,7 @@ export namespace CredentialProvider {
     oauthCredentialProvider?: never;
     apiKeyCredentialProvider: GatewayApiKeyCredentialProvider;
     iamCredentialProvider?: never;
+    svidCredentialProvider?: never;
     $unknown?: never;
   }
 
@@ -1506,6 +1767,19 @@ export namespace CredentialProvider {
     oauthCredentialProvider?: never;
     apiKeyCredentialProvider?: never;
     iamCredentialProvider: IamCredentialProvider;
+    svidCredentialProvider?: never;
+    $unknown?: never;
+  }
+
+  /**
+   * <p>The JSON Web Token SVID (JWT-SVID) credential provider. This provider uses a JWT-SVID to authenticate with the target endpoint.</p>
+   * @public
+   */
+  export interface SvidCredentialProviderMember {
+    oauthCredentialProvider?: never;
+    apiKeyCredentialProvider?: never;
+    iamCredentialProvider?: never;
+    svidCredentialProvider: SvidCredentialProvider;
     $unknown?: never;
   }
 
@@ -1516,6 +1790,7 @@ export namespace CredentialProvider {
     oauthCredentialProvider?: never;
     apiKeyCredentialProvider?: never;
     iamCredentialProvider?: never;
+    svidCredentialProvider?: never;
     $unknown: [string, any];
   }
 
@@ -1527,6 +1802,7 @@ export namespace CredentialProvider {
     oauthCredentialProvider: (value: OAuthCredentialProvider) => T;
     apiKeyCredentialProvider: (value: GatewayApiKeyCredentialProvider) => T;
     iamCredentialProvider: (value: IamCredentialProvider) => T;
+    svidCredentialProvider: (value: SvidCredentialProvider) => T;
     _: (name: string, value: any) => T;
   }
 }
@@ -9882,291 +10158,4 @@ export interface Rule {
    * @public
    */
   sessionConfig?: SessionConfig | undefined;
-}
-
-/**
- * @public
- */
-export interface CreateOnlineEvaluationConfigRequest {
-  /**
-   * <p>A unique, case-sensitive identifier to ensure that the API request completes no more than one time. If you don't specify this field, a value is randomly generated for you. If this token matches a previous request, the service ignores the request, but doesn't return an error. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Run_Instance_Idempotency.html">Ensuring idempotency</a>.</p>
-   * @public
-   */
-  clientToken?: string | undefined;
-
-  /**
-   * <p> The name of the online evaluation configuration. Must be unique within your account. </p>
-   * @public
-   */
-  onlineEvaluationConfigName: string | undefined;
-
-  /**
-   * <p> The description of the online evaluation configuration that explains its monitoring purpose and scope. </p>
-   * @public
-   */
-  description?: string | undefined;
-
-  /**
-   * <p> The evaluation rule that defines sampling configuration, filters, and session detection settings for the online evaluation. </p>
-   * @public
-   */
-  rule: Rule | undefined;
-
-  /**
-   * <p> The data source configuration that specifies CloudWatch log groups and service names to monitor for agent traces. </p>
-   * @public
-   */
-  dataSourceConfig: DataSourceConfig | undefined;
-
-  /**
-   * <p> The list of evaluators to apply during online evaluation. Can include both built-in evaluators and custom evaluators created with <code>CreateEvaluator</code>. </p>
-   * @public
-   */
-  evaluators?: EvaluatorReference[] | undefined;
-
-  /**
-   * <p>The list of insight types to run against agent sessions.</p>
-   * @public
-   */
-  insights?: Insight[] | undefined;
-
-  /**
-   * <p>Configuration for periodic batch evaluation clustering of insight results.</p>
-   * @public
-   */
-  clusteringConfig?: ClusteringConfig | undefined;
-
-  /**
-   * <p> The configuration that specifies where evaluation results should be written for monitoring and analysis. </p>
-   * @public
-   */
-  outputConfig?: OutputConfig | undefined;
-
-  /**
-   * <p> The Amazon Resource Name (ARN) of the IAM role that grants permissions to read from CloudWatch logs, write evaluation results, and invoke Amazon Bedrock models for evaluation. If the configuration references evaluators encrypted with a customer managed KMS key, this role must also have <code>kms:Decrypt</code> permission on the KMS key. The service validates this permission at configuration creation time. For more information, see <a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/evaluations-encryption.html">Encryption at rest for AgentCore Evaluations</a>. </p>
-   * @public
-   */
-  evaluationExecutionRoleArn: string | undefined;
-
-  /**
-   * <p> Whether to enable the online evaluation configuration immediately upon creation. If true, evaluation begins automatically. </p>
-   * @public
-   */
-  enableOnCreate: boolean | undefined;
-
-  /**
-   * <p>A map of tag keys and values to assign to an AgentCore Online Evaluation Config. Tags enable you to categorize your resources in different ways, for example, by purpose, owner, or environment.</p>
-   * @public
-   */
-  tags?: Record<string, string> | undefined;
-}
-
-/**
- * @public
- */
-export interface CreateOnlineEvaluationConfigResponse {
-  /**
-   * <p> The Amazon Resource Name (ARN) of the created online evaluation configuration. </p>
-   * @public
-   */
-  onlineEvaluationConfigArn: string | undefined;
-
-  /**
-   * <p> The unique identifier of the created online evaluation configuration. </p>
-   * @public
-   */
-  onlineEvaluationConfigId: string | undefined;
-
-  /**
-   * <p> The timestamp when the online evaluation configuration was created. </p>
-   * @public
-   */
-  createdAt: Date | undefined;
-
-  /**
-   * <p> The configuration that specifies where evaluation results should be written for monitoring and analysis. </p>
-   * @public
-   */
-  outputConfig?: OutputConfig | undefined;
-
-  /**
-   * <p> The status of the online evaluation configuration. </p>
-   * @public
-   */
-  status: OnlineEvaluationConfigStatus | undefined;
-
-  /**
-   * <p> The execution status indicating whether the online evaluation is currently running. </p>
-   * @public
-   */
-  executionStatus: OnlineEvaluationExecutionStatus | undefined;
-
-  /**
-   * <p> The reason for failure if the online evaluation configuration creation or execution failed. </p>
-   * @public
-   */
-  failureReason?: string | undefined;
-}
-
-/**
- * @public
- */
-export interface DeleteOnlineEvaluationConfigRequest {
-  /**
-   * <p> The unique identifier of the online evaluation configuration to delete. </p>
-   * @public
-   */
-  onlineEvaluationConfigId: string | undefined;
-}
-
-/**
- * @public
- */
-export interface DeleteOnlineEvaluationConfigResponse {
-  /**
-   * <p> The Amazon Resource Name (ARN) of the deleted online evaluation configuration. </p>
-   * @public
-   */
-  onlineEvaluationConfigArn: string | undefined;
-
-  /**
-   * <p> The unique identifier of the deleted online evaluation configuration. </p>
-   * @public
-   */
-  onlineEvaluationConfigId: string | undefined;
-
-  /**
-   * <p> The status of the online evaluation configuration deletion operation. </p>
-   * @public
-   */
-  status: OnlineEvaluationConfigStatus | undefined;
-}
-
-/**
- * @public
- */
-export interface GetOnlineEvaluationConfigRequest {
-  /**
-   * <p> The unique identifier of the online evaluation configuration to retrieve. </p>
-   * @public
-   */
-  onlineEvaluationConfigId: string | undefined;
-}
-
-/**
- * @public
- */
-export interface GetOnlineEvaluationConfigResponse {
-  /**
-   * <p> The Amazon Resource Name (ARN) of the online evaluation configuration. </p>
-   * @public
-   */
-  onlineEvaluationConfigArn: string | undefined;
-
-  /**
-   * <p> The unique identifier of the online evaluation configuration. </p>
-   * @public
-   */
-  onlineEvaluationConfigId: string | undefined;
-
-  /**
-   * <p> The name of the online evaluation configuration. </p>
-   * @public
-   */
-  onlineEvaluationConfigName: string | undefined;
-
-  /**
-   * <p> The description of the online evaluation configuration. </p>
-   * @public
-   */
-  description?: string | undefined;
-
-  /**
-   * <p> The evaluation rule containing sampling configuration, filters, and session settings. </p>
-   * @public
-   */
-  rule: Rule | undefined;
-
-  /**
-   * <p> The data source configuration specifying CloudWatch log groups and service names to monitor. </p>
-   * @public
-   */
-  dataSourceConfig: DataSourceConfig | undefined;
-
-  /**
-   * <p> The list of evaluators applied during online evaluation. </p>
-   * @public
-   */
-  evaluators?: EvaluatorReference[] | undefined;
-
-  /**
-   * <p>The list of insight types configured for this evaluation.</p>
-   * @public
-   */
-  insights?: Insight[] | undefined;
-
-  /**
-   * <p>The clustering configuration for periodic batch evaluation.</p>
-   * @public
-   */
-  clusteringConfig?: ClusteringConfig | undefined;
-
-  /**
-   * <p> The output configuration specifying where evaluation results are written. </p>
-   * @public
-   */
-  outputConfig?: OutputConfig | undefined;
-
-  /**
-   * <p> The Amazon Resource Name (ARN) of the IAM role used for evaluation execution. </p>
-   * @public
-   */
-  evaluationExecutionRoleArn?: string | undefined;
-
-  /**
-   * <p> The status of the online evaluation configuration. </p>
-   * @public
-   */
-  status: OnlineEvaluationConfigStatus | undefined;
-
-  /**
-   * <p> The execution status indicating whether the online evaluation is currently running. </p>
-   * @public
-   */
-  executionStatus: OnlineEvaluationExecutionStatus | undefined;
-
-  /**
-   * <p> The timestamp when the online evaluation configuration was created. </p>
-   * @public
-   */
-  createdAt: Date | undefined;
-
-  /**
-   * <p> The timestamp when the online evaluation configuration was last updated. </p>
-   * @public
-   */
-  updatedAt: Date | undefined;
-
-  /**
-   * <p> The reason for failure if the online evaluation configuration execution failed. </p>
-   * @public
-   */
-  failureReason?: string | undefined;
-}
-
-/**
- * @public
- */
-export interface ListOnlineEvaluationConfigsRequest {
-  /**
-   * <p> The pagination token from a previous request to retrieve the next page of results. </p>
-   * @public
-   */
-  nextToken?: string | undefined;
-
-  /**
-   * <p> The maximum number of online evaluation configurations to return in a single response. </p>
-   * @public
-   */
-  maxResults?: number | undefined;
 }

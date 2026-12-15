@@ -74,7 +74,7 @@ export interface GetEBSVolumeRecommendationsCommandOutput extends GetEBSVolumeRe
  * //       finding: "Optimized" || "NotOptimized",
  * //       utilizationMetrics: [ // EBSUtilizationMetrics
  * //         { // EBSUtilizationMetric
- * //           name: "VolumeReadOpsPerSecond" || "VolumeWriteOpsPerSecond" || "VolumeReadBytesPerSecond" || "VolumeWriteBytesPerSecond" || "VolumeIOPSExceeded" || "VolumeThroughputExceeded",
+ * //           name: "VolumeReadOpsPerSecond" || "VolumeWriteOpsPerSecond" || "VolumeReadBytesPerSecond" || "VolumeWriteBytesPerSecond" || "VolumeIOPSExceeded" || "VolumeThroughputExceeded" || "VolumeConsumedBytes",
  * //           statistic: "Maximum" || "Average",
  * //           value: Number("double"),
  * //         },

@@ -43,6 +43,7 @@ import type {
   HttpHandlerOptions as __HttpHandlerOptions,
   Logger as __Logger,
   Provider as __Provider,
+  SdkStreamMixinInjector as __SdkStreamMixinInjector,
   StreamCollector as __StreamCollector,
   UrlParser as __UrlParser,
   UserAgent as __UserAgent,
@@ -149,6 +150,10 @@ import type {
   GetQueryExecutionCommandOutput,
 } from "./commands/GetQueryExecutionCommand";
 import type { GetQueryResultsCommandInput, GetQueryResultsCommandOutput } from "./commands/GetQueryResultsCommand";
+import type {
+  GetQueryResultStreamCommandInput,
+  GetQueryResultStreamCommandOutput,
+} from "./commands/GetQueryResultStreamCommand";
 import type {
   GetQueryRuntimeStatisticsCommandInput,
   GetQueryRuntimeStatisticsCommandOutput,
@@ -313,6 +318,7 @@ export type ServiceInputTypes =
   | GetNotebookMetadataCommandInput
   | GetPreparedStatementCommandInput
   | GetQueryExecutionCommandInput
+  | GetQueryResultStreamCommandInput
   | GetQueryResultsCommandInput
   | GetQueryRuntimeStatisticsCommandInput
   | GetResourceDashboardCommandInput
@@ -393,6 +399,7 @@ export type ServiceOutputTypes =
   | GetNotebookMetadataCommandOutput
   | GetPreparedStatementCommandOutput
   | GetQueryExecutionCommandOutput
+  | GetQueryResultStreamCommandOutput
   | GetQueryResultsCommandOutput
   | GetQueryRuntimeStatisticsCommandOutput
   | GetResourceDashboardCommandOutput
@@ -588,6 +595,12 @@ export interface ClientDefaults extends Partial<__SmithyConfiguration<__HttpHand
    * The {@link @smithy/smithy-client#DefaultsMode} that will be used to determine how certain default configuration options are resolved in the SDK.
    */
   defaultsMode?: __DefaultsMode | __Provider<__DefaultsMode>;
+  /**
+   * The internal function that inject utilities to runtime-specific stream to help users consume the data
+   * @internal
+   */
+  sdkStreamMixin?: __SdkStreamMixinInjector;
+
 }
 
 /**

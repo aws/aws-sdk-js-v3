@@ -3,7 +3,7 @@ import type { MetadataBearer as __MetadataBearer } from "@smithy/types";
 
 import { _ep0, _mw0, command } from "../commandBuilder";
 import type { VolumeAttachment } from "../models/models_0";
-import type { DetachVolumeRequest } from "../models/models_5";
+import type { DetachVolumeRequest } from "../models/models_6";
 import { DetachVolume$ } from "../schemas/schemas_0";
 
 /**
@@ -60,6 +60,9 @@ export interface DetachVolumeCommandOutput extends VolumeAttachment, __MetadataB
  * //   AssociatedResource: "STRING_VALUE",
  * //   InstanceOwningService: "STRING_VALUE",
  * //   EbsCardIndex: Number("int"),
+ * //   AvailabilityZone: "STRING_VALUE",
+ * //   AvailabilityZoneId: "STRING_VALUE",
+ * //   TrimState: "enabled" || "disabled",
  * //   VolumeId: "STRING_VALUE",
  * //   InstanceId: "STRING_VALUE",
  * //   Device: "STRING_VALUE",

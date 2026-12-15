@@ -1,0 +1,114 @@
+// smithy-typescript generated code
+import type { MetadataBearer as __MetadataBearer } from "@smithy/types";
+
+import { _ep0, _mw0, command } from "../commandBuilder";
+import type {
+  StartServerlessDataRetentionBotDeviceRequest,
+  StartServerlessDataRetentionBotDeviceResponse,
+} from "../models/models_0";
+import { StartServerlessDataRetentionBotDevice$ } from "../schemas/schemas_0";
+
+/**
+ * @public
+ */
+export type { __MetadataBearer };
+/**
+ * @public
+ *
+ * The input for {@link StartServerlessDataRetentionBotDeviceCommand}.
+ */
+export interface StartServerlessDataRetentionBotDeviceCommandInput extends StartServerlessDataRetentionBotDeviceRequest {}
+/**
+ * @public
+ *
+ * The output of {@link StartServerlessDataRetentionBotDeviceCommand}.
+ */
+export interface StartServerlessDataRetentionBotDeviceCommandOutput extends StartServerlessDataRetentionBotDeviceResponse, __MetadataBearer {}
+
+/**
+ * <p>Starts the serverless data retention bot device for a Wickr network.</p>
+ * @example
+ * Use a bare-bones client and the command you need to make an API call.
+ * ```javascript
+ * import { WickrClient, StartServerlessDataRetentionBotDeviceCommand } from "@aws-sdk/client-wickr"; // ES Modules import
+ * // const { WickrClient, StartServerlessDataRetentionBotDeviceCommand } = require("@aws-sdk/client-wickr"); // CommonJS import
+ * // import type { WickrClientConfig } from "@aws-sdk/client-wickr";
+ * const config = {}; // type is WickrClientConfig
+ * const client = new WickrClient(config);
+ * const input = { // StartServerlessDataRetentionBotDeviceRequest
+ *   networkId: "STRING_VALUE", // required
+ * };
+ * const command = new StartServerlessDataRetentionBotDeviceCommand(input);
+ * const response = await client.send(command);
+ * // { // StartServerlessDataRetentionBotDeviceResponse
+ * //   message: "STRING_VALUE",
+ * // };
+ *
+ * ```
+ *
+ * @param StartServerlessDataRetentionBotDeviceCommandInput - {@link StartServerlessDataRetentionBotDeviceCommandInput}
+ * @returns {@link StartServerlessDataRetentionBotDeviceCommandOutput}
+ * @see {@link StartServerlessDataRetentionBotDeviceCommandInput} for command's `input` shape.
+ * @see {@link StartServerlessDataRetentionBotDeviceCommandOutput} for command's `response` shape.
+ * @see {@link WickrClientResolvedConfig | config} for WickrClient's `config` shape.
+ *
+ * @throws {@link BadRequestError} (client fault)
+ *  <p>The request was invalid or malformed. This error occurs when the request parameters do not meet the API requirements, such as invalid field values, missing required parameters, or improperly formatted data.</p>
+ *
+ * @throws {@link ForbiddenError} (client fault)
+ *  <p>Access to the requested resource is forbidden. This error occurs when the authenticated user does not have the necessary permissions to perform the requested operation, even though they are authenticated.</p>
+ *
+ * @throws {@link InternalServerError} (server fault)
+ *  <p>An unexpected error occurred on the server while processing the request. This indicates a problem with the Wickr service itself rather than with the request. If this error persists, contact Amazon Web Services Support.</p>
+ *
+ * @throws {@link RateLimitError} (client fault)
+ *  <p>The request was throttled because too many requests were sent in a short period of time. Wait a moment and retry the request. Consider implementing exponential backoff in your application.</p>
+ *
+ * @throws {@link ResourceNotFoundError} (client fault)
+ *  <p>The requested resource could not be found. This error occurs when you try to access or modify a network, user, bot, security group, or other resource that doesn't exist or has been deleted.</p>
+ *
+ * @throws {@link UnauthorizedError} (client fault)
+ *  <p>The request was not authenticated or the authentication credentials were invalid. This error occurs when the request lacks valid authentication credentials or the credentials have expired.</p>
+ *
+ * @throws {@link ValidationError} (client fault)
+ *  <p>One or more fields in the request failed validation. This error provides detailed information about which fields were invalid and why, allowing you to correct the request and retry.</p>
+ *
+ * @throws {@link WickrServiceException}
+ * <p>Base exception class for all service exceptions from Wickr service.</p>
+ *
+ *
+ * @example Start serverless data retention bot device successfully
+ * ```javascript
+ * //
+ * const input = {
+ *   networkId: "12345678"
+ * };
+ * const command = new StartServerlessDataRetentionBotDeviceCommand(input);
+ * const response = await client.send(command);
+ * /* response is
+ * {
+ *   message: "Serverless data retention bot started successfully"
+ * }
+ * *\/
+ * ```
+ *
+ * @public
+ */
+export class StartServerlessDataRetentionBotDeviceCommand extends command<StartServerlessDataRetentionBotDeviceCommandInput, StartServerlessDataRetentionBotDeviceCommandOutput>(
+  _ep0,
+  _mw0,
+  "StartServerlessDataRetentionBotDevice",
+  StartServerlessDataRetentionBotDevice$
+) {
+  /** @internal type navigation helper, not in runtime. */
+  protected declare static __types: {
+    api: {
+      input: StartServerlessDataRetentionBotDeviceRequest;
+      output: StartServerlessDataRetentionBotDeviceResponse;
+    };
+    sdk: {
+      input: StartServerlessDataRetentionBotDeviceCommandInput;
+      output: StartServerlessDataRetentionBotDeviceCommandOutput;
+    };
+  };
+}

@@ -31,6 +31,7 @@ import type {
   MouseButton,
   Oauth2FlowType,
   PaymentHttpMethodType,
+  PayPalEnvironmentType,
   ProgrammingLanguage,
   RecommendationStatus,
   RecommendationType,
@@ -8409,6 +8410,13 @@ export interface CoinbaseCdpTokenRequestInput {
 }
 
 /**
+ * PayPal token request. Takes no parameters. The service mints a short-lived OAuth2 bearer from
+ * the credential provider's PayPal client ID and client secret.
+ * @public
+ */
+export interface PayPalTokenRequestInput {}
+
+/**
  * <p>Stripe Privy token request parameters.</p>
  * @public
  */
@@ -8439,12 +8447,31 @@ export interface StripePrivyTokenRequestInput {
 }
 
 /**
+ * Stripe token request. Intentionally empty: the vend takes no parameters.
+ *
+ * The member exists because paymentTokenRequest is @required and a union needs exactly one member
+ * set, so a Stripe caller has to select this one. Nothing about the request varies the result.
+ *
+ * No requestPath: unlike Coinbase and Privy, Stripe is a bearer partner, so the declared path
+ * cannot constrain anything. A signature is valid only over the call it was computed for; a
+ * restricted key is not, and the caller can send it to any path Stripe accepts. What limits a
+ * restricted key is the scope the merchant set on it in the Stripe Dashboard.
+ *
+ * No requestHost: there is a single Stripe host, api.stripe.com, in live and test mode alike, and
+ * the mode comes from the key rather than from the caller.
+ * @public
+ */
+export interface StripeTokenRequestInput {}
+
+/**
  * <p>Vendor-specific token request configuration.</p>
  * @public
  */
 export type PaymentTokenRequestInput =
   | PaymentTokenRequestInput.CoinbaseCdpTokenRequestMember
+  | PaymentTokenRequestInput.PayPalTokenRequestMember
   | PaymentTokenRequestInput.StripePrivyTokenRequestMember
+  | PaymentTokenRequestInput.StripeTokenRequestMember
   | PaymentTokenRequestInput.$UnknownMember;
 
 /**
@@ -8458,6 +8485,8 @@ export namespace PaymentTokenRequestInput {
   export interface CoinbaseCdpTokenRequestMember {
     coinbaseCdpTokenRequest: CoinbaseCdpTokenRequestInput;
     stripePrivyTokenRequest?: never;
+    stripeTokenRequest?: never;
+    payPalTokenRequest?: never;
     $unknown?: never;
   }
 
@@ -8468,6 +8497,32 @@ export namespace PaymentTokenRequestInput {
   export interface StripePrivyTokenRequestMember {
     coinbaseCdpTokenRequest?: never;
     stripePrivyTokenRequest: StripePrivyTokenRequestInput;
+    stripeTokenRequest?: never;
+    payPalTokenRequest?: never;
+    $unknown?: never;
+  }
+
+  /**
+   * Request for the Stripe restricted key that the credential provider stores.
+   * @public
+   */
+  export interface StripeTokenRequestMember {
+    coinbaseCdpTokenRequest?: never;
+    stripePrivyTokenRequest?: never;
+    stripeTokenRequest: StripeTokenRequestInput;
+    payPalTokenRequest?: never;
+    $unknown?: never;
+  }
+
+  /**
+   * Request for a short-lived PayPal OAuth2 access token.
+   * @public
+   */
+  export interface PayPalTokenRequestMember {
+    coinbaseCdpTokenRequest?: never;
+    stripePrivyTokenRequest?: never;
+    stripeTokenRequest?: never;
+    payPalTokenRequest: PayPalTokenRequestInput;
     $unknown?: never;
   }
 
@@ -8477,6 +8532,8 @@ export namespace PaymentTokenRequestInput {
   export interface $UnknownMember {
     coinbaseCdpTokenRequest?: never;
     stripePrivyTokenRequest?: never;
+    stripeTokenRequest?: never;
+    payPalTokenRequest?: never;
     $unknown: [string, any];
   }
 
@@ -8487,6 +8544,8 @@ export namespace PaymentTokenRequestInput {
   export interface Visitor<T> {
     coinbaseCdpTokenRequest: (value: CoinbaseCdpTokenRequestInput) => T;
     stripePrivyTokenRequest: (value: StripePrivyTokenRequestInput) => T;
+    stripeTokenRequest: (value: StripeTokenRequestInput) => T;
+    payPalTokenRequest: (value: PayPalTokenRequestInput) => T;
     _: (name: string, value: any) => T;
   }
 }
@@ -8533,6 +8592,39 @@ export interface CoinbaseCdpTokenResponseOutput {
 }
 
 /**
+ * PayPal token response carrying the short-lived OAuth2 bearer and the environment it is valid in.
+ * @public
+ */
+export interface PayPalTokenResponseOutput {
+  /**
+   * Bearer credential for the Authorization header. A short-lived OAuth2 access token minted
+   * from the merchant's clientId/clientSecret. The caller applies it as
+   * `Authorization: Bearer <bearerToken>`.
+   * @public
+   */
+  bearerToken: string | undefined;
+
+  /**
+   * Unix timestamp (seconds) when the bearer token expires.
+   * @public
+   */
+  tokenExpiry?: number | undefined;
+
+  /**
+   * Space-delimited OAuth2 scopes granted to the token, when PayPal returns them.
+   * @public
+   */
+  scope?: string | undefined;
+
+  /**
+   * The provider's PayPal environment. The bearer is valid only against this environment's API:
+   * https://api-m.paypal.com for LIVE, https://api-m.sandbox.paypal.com for SANDBOX.
+   * @public
+   */
+  environment?: PayPalEnvironmentType | undefined;
+}
+
+/**
  * <p>Stripe Privy token response containing appId, basicAuthToken, and optionally authorizationSignature.</p>
  * @public
  */
@@ -8563,12 +8655,39 @@ export interface StripePrivyTokenResponseOutput {
 }
 
 /**
+ * Stripe token response carrying the bearer credential for the Authorization header.
+ *
+ * One member, because that is all a bearer partner needs. A MANUAL restricted key does not expire
+ * and only the merchant can revoke it, so there is no expiry to report. Task 06's QUICK_CREATE
+ * tokens do expire; adding an optional expiry member then is additive and breaks no client.
+ * @public
+ */
+export interface StripeTokenResponseOutput {
+  /**
+   * Bearer credential for the Authorization header. A merchant-created restricted key
+   * (rk_live_* or rk_test_*) for a MANUAL connector. The caller applies it as
+   * `Authorization: Bearer <bearerToken>`.
+   * @public
+   */
+  bearerToken: string | undefined;
+
+  /**
+   * Stripe publishable key (pk_live_* or pk_test_*). Present only when one is stored on the
+   * provider. Public by design, so the caller returns it to the browser for the Payment Element.
+   * @public
+   */
+  publishableKey?: string | undefined;
+}
+
+/**
  * <p>Vendor-specific token response configuration.</p>
  * @public
  */
 export type PaymentTokenResponseOutput =
   | PaymentTokenResponseOutput.CoinbaseCdpTokenResponseMember
+  | PaymentTokenResponseOutput.PayPalTokenResponseMember
   | PaymentTokenResponseOutput.StripePrivyTokenResponseMember
+  | PaymentTokenResponseOutput.StripeTokenResponseMember
   | PaymentTokenResponseOutput.$UnknownMember;
 
 /**
@@ -8582,6 +8701,8 @@ export namespace PaymentTokenResponseOutput {
   export interface CoinbaseCdpTokenResponseMember {
     coinbaseCdpTokenResponse: CoinbaseCdpTokenResponseOutput;
     stripePrivyTokenResponse?: never;
+    stripeTokenResponse?: never;
+    payPalTokenResponse?: never;
     $unknown?: never;
   }
 
@@ -8592,6 +8713,32 @@ export namespace PaymentTokenResponseOutput {
   export interface StripePrivyTokenResponseMember {
     coinbaseCdpTokenResponse?: never;
     stripePrivyTokenResponse: StripePrivyTokenResponseOutput;
+    stripeTokenResponse?: never;
+    payPalTokenResponse?: never;
+    $unknown?: never;
+  }
+
+  /**
+   * The Stripe restricted key that the credential provider stores.
+   * @public
+   */
+  export interface StripeTokenResponseMember {
+    coinbaseCdpTokenResponse?: never;
+    stripePrivyTokenResponse?: never;
+    stripeTokenResponse: StripeTokenResponseOutput;
+    payPalTokenResponse?: never;
+    $unknown?: never;
+  }
+
+  /**
+   * The short-lived PayPal OAuth2 access token and the environment it is valid in.
+   * @public
+   */
+  export interface PayPalTokenResponseMember {
+    coinbaseCdpTokenResponse?: never;
+    stripePrivyTokenResponse?: never;
+    stripeTokenResponse?: never;
+    payPalTokenResponse: PayPalTokenResponseOutput;
     $unknown?: never;
   }
 
@@ -8601,6 +8748,8 @@ export namespace PaymentTokenResponseOutput {
   export interface $UnknownMember {
     coinbaseCdpTokenResponse?: never;
     stripePrivyTokenResponse?: never;
+    stripeTokenResponse?: never;
+    payPalTokenResponse?: never;
     $unknown: [string, any];
   }
 
@@ -8611,6 +8760,8 @@ export namespace PaymentTokenResponseOutput {
   export interface Visitor<T> {
     coinbaseCdpTokenResponse: (value: CoinbaseCdpTokenResponseOutput) => T;
     stripePrivyTokenResponse: (value: StripePrivyTokenResponseOutput) => T;
+    stripeTokenResponse: (value: StripeTokenResponseOutput) => T;
+    payPalTokenResponse: (value: PayPalTokenResponseOutput) => T;
     _: (name: string, value: any) => T;
   }
 }
@@ -9819,156 +9970,6 @@ export interface HarnessSkillGitSource {
    * @public
    */
   auth?: HarnessSkillGitAuth | undefined;
-}
-
-/**
- * <p>An S3 source for a skill.</p>
- * @public
- */
-export interface HarnessSkillS3Source {
-  /**
-   * <p>The S3 URI pointing to the skill directory (e.g., s3://bucket/skills/my-skill/).</p>
-   * @public
-   */
-  uri: string | undefined;
-}
-
-/**
- * <p>A skill available to the agent.</p>
- * @public
- */
-export type HarnessSkill =
-  | HarnessSkill.AwsSkillsMember
-  | HarnessSkill.GitMember
-  | HarnessSkill.PathMember
-  | HarnessSkill.S3Member
-  | HarnessSkill.$UnknownMember;
-
-/**
- * @public
- */
-export namespace HarnessSkill {
-  /**
-   * <p>The filesystem path to the skill definition.</p>
-   * @public
-   */
-  export interface PathMember {
-    path: string;
-    s3?: never;
-    git?: never;
-    awsSkills?: never;
-    $unknown?: never;
-  }
-
-  /**
-   * <p>An S3 source containing the skill.</p>
-   * @public
-   */
-  export interface S3Member {
-    path?: never;
-    s3: HarnessSkillS3Source;
-    git?: never;
-    awsSkills?: never;
-    $unknown?: never;
-  }
-
-  /**
-   * <p>A git repository containing the skill.</p>
-   * @public
-   */
-  export interface GitMember {
-    path?: never;
-    s3?: never;
-    git: HarnessSkillGitSource;
-    awsSkills?: never;
-    $unknown?: never;
-  }
-
-  /**
-   * <p>Amazon Web Services Skills baked into the Harness's underlying Runtime.</p>
-   * @public
-   */
-  export interface AwsSkillsMember {
-    path?: never;
-    s3?: never;
-    git?: never;
-    awsSkills: HarnessSkillAwsSkillsSource;
-    $unknown?: never;
-  }
-
-  /**
-   * @public
-   */
-  export interface $UnknownMember {
-    path?: never;
-    s3?: never;
-    git?: never;
-    awsSkills?: never;
-    $unknown: [string, any];
-  }
-
-  /**
-   * @deprecated unused in schema-serde mode.
-   *
-   */
-  export interface Visitor<T> {
-    path: (value: string) => T;
-    s3: (value: HarnessSkillS3Source) => T;
-    git: (value: HarnessSkillGitSource) => T;
-    awsSkills: (value: HarnessSkillAwsSkillsSource) => T;
-    _: (name: string, value: any) => T;
-  }
-}
-
-/**
- * <p>A content block in the system prompt.</p>
- * @public
- */
-export type HarnessSystemContentBlock =
-  | HarnessSystemContentBlock.TextMember
-  | HarnessSystemContentBlock.$UnknownMember;
-
-/**
- * @public
- */
-export namespace HarnessSystemContentBlock {
-  /**
-   * <p>The text content of the system prompt block.</p>
-   * @public
-   */
-  export interface TextMember {
-    text: string;
-    $unknown?: never;
-  }
-
-  /**
-   * @public
-   */
-  export interface $UnknownMember {
-    text?: never;
-    $unknown: [string, any];
-  }
-
-  /**
-   * @deprecated unused in schema-serde mode.
-   *
-   */
-  export interface Visitor<T> {
-    text: (value: string) => T;
-    _: (name: string, value: any) => T;
-  }
-}
-
-/**
- * <p>Configuration for AgentCore Browser.</p>
- * @public
- */
-export interface HarnessAgentCoreBrowserConfig {
-  /**
-   * <p>If not populated, the built-in Browser ARN is used.</p>
-   * @public
-   */
-  browserArn?: string | undefined;
 }
 
 /**

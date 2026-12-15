@@ -130,6 +130,30 @@ export type AgentRuntimeEndpointStatus = (typeof AgentRuntimeEndpointStatus)[key
  * @public
  * @enum
  */
+export const AgentRuntimeQuarantineStatus = {
+  /**
+   * <p>The resource is quarantined and can't be invoked.</p>
+   */
+  QUARANTINED: "QUARANTINED",
+  /**
+   * <p>Quarantine is being applied.</p>
+   */
+  QUARANTINING: "QUARANTINING",
+  /**
+   * <p>The quarantine is being lifted.</p>
+   */
+  UNQUARANTINING: "UNQUARANTINING",
+} as const;
+/**
+ * @public
+ */
+export type AgentRuntimeQuarantineStatus =
+  (typeof AgentRuntimeQuarantineStatus)[keyof typeof AgentRuntimeQuarantineStatus];
+
+/**
+ * @public
+ * @enum
+ */
 export const AgentInsightStoreEnablementStatus = {
   DISABLED: "DISABLED",
   ENABLED: "ENABLED",
@@ -240,6 +264,32 @@ export const EndpointIpAddressType = {
  * @public
  */
 export type EndpointIpAddressType = (typeof EndpointIpAddressType)[keyof typeof EndpointIpAddressType];
+
+/**
+ * @public
+ * @enum
+ */
+export const PrivilegeMode = {
+  PRIVILEGED: "PRIVILEGED",
+  STANDARD: "STANDARD",
+} as const;
+/**
+ * @public
+ */
+export type PrivilegeMode = (typeof PrivilegeMode)[keyof typeof PrivilegeMode];
+
+/**
+ * @public
+ * @enum
+ */
+export const AgentRuntimeArchitecture = {
+  ARM64: "ARM64",
+  X86_64: "X86_64",
+} as const;
+/**
+ * @public
+ */
+export type AgentRuntimeArchitecture = (typeof AgentRuntimeArchitecture)[keyof typeof AgentRuntimeArchitecture];
 
 /**
  * @public
@@ -386,6 +436,19 @@ export const CapacityReservationPreference = {
  */
 export type CapacityReservationPreference =
   (typeof CapacityReservationPreference)[keyof typeof CapacityReservationPreference];
+
+/**
+ * @public
+ * @enum
+ */
+export const NestedVirtualization = {
+  DISABLED: "DISABLED",
+  ENABLED: "ENABLED",
+} as const;
+/**
+ * @public
+ */
+export type NestedVirtualization = (typeof NestedVirtualization)[keyof typeof NestedVirtualization];
 
 /**
  * @public
@@ -767,6 +830,19 @@ export type GatewayInterceptionPoint = (typeof GatewayInterceptionPoint)[keyof t
  * @public
  * @enum
  */
+export const ResponseInterceptionMode = {
+  BUFFERED: "BUFFERED",
+  STREAM: "STREAM",
+} as const;
+/**
+ * @public
+ */
+export type ResponseInterceptionMode = (typeof ResponseInterceptionMode)[keyof typeof ResponseInterceptionMode];
+
+/**
+ * @public
+ * @enum
+ */
 export const GatewayPolicyEngineMode = {
   ENFORCE: "ENFORCE",
   LOG_ONLY: "LOG_ONLY",
@@ -902,11 +978,25 @@ export type OAuthGrantType = (typeof OAuthGrantType)[keyof typeof OAuthGrantType
  * @public
  * @enum
  */
+export const SvidSigningAlgorithm = {
+  ES384: "ES384",
+  RS256: "RS256",
+} as const;
+/**
+ * @public
+ */
+export type SvidSigningAlgorithm = (typeof SvidSigningAlgorithm)[keyof typeof SvidSigningAlgorithm];
+
+/**
+ * @public
+ * @enum
+ */
 export const CredentialProviderType = {
   API_KEY: "API_KEY",
   CALLER_IAM_CREDENTIALS: "CALLER_IAM_CREDENTIALS",
   GATEWAY_IAM_ROLE: "GATEWAY_IAM_ROLE",
   JWT_PASSTHROUGH: "JWT_PASSTHROUGH",
+  JWT_SVID: "JWT_SVID",
   OAUTH: "OAUTH",
 } as const;
 /**
@@ -1546,9 +1636,29 @@ export type OnlineEvaluationConfigStatus =
  */
 export const PaymentCredentialProviderVendorType = {
   /**
+   * Amazon Pay - AgentCore is a hosted Solution Provider (SP). The merchant grants SP access
+   * in Seller Central and shares merchantId, storeId, and its MWSAuthToken (or the delegated
+   * token from the V2 authorization-token exchange). AgentCore exchanges an MWSAuthToken, signs
+   * each API call with its own SP key (AMZN-PAY-RSASSA-PSS-V2), and sends the delegated token in
+   * the X-Amz-Pay-AuthToken header. https://developer.amazon.com/docs/amazon-pay-registration/token-exchange.html
+   */
+  AmazonPay: "AmazonPay",
+  /**
    * <p>Coinbase Developer Platform.</p>
    */
   CoinbaseCDP: "CoinbaseCDP",
+  /**
+   * PayPal - the merchant's own PayPal REST app, called with a clientId/clientSecret the
+   * merchant creates in the PayPal Developer Dashboard. AgentCore mints a short-lived OAuth2
+   * access token from these credentials when you request a token.
+   * https://developer.paypal.com/api/rest/
+   */
+  PayPal: "PayPal",
+  /**
+   * Stripe - the merchant's own Stripe account, called with a restricted key the merchant
+   * creates in the Stripe Dashboard. https://docs.stripe.com/keys/restricted-api-keys
+   */
+  Stripe: "Stripe",
   /**
    * <p>Stripe and Privy.</p>
    */
@@ -1559,6 +1669,57 @@ export const PaymentCredentialProviderVendorType = {
  */
 export type PaymentCredentialProviderVendorType =
   (typeof PaymentCredentialProviderVendorType)[keyof typeof PaymentCredentialProviderVendorType];
+
+/**
+ * @public
+ * @enum
+ */
+export const AmazonPayRegionType = {
+  /**
+   * Europe (pay-api.amazon.eu).
+   */
+  EU: "EU",
+  /**
+   * North America (pay-api.amazon.com).
+   */
+  NA: "NA",
+} as const;
+/**
+ * @public
+ */
+export type AmazonPayRegionType = (typeof AmazonPayRegionType)[keyof typeof AmazonPayRegionType];
+
+/**
+ * @public
+ * @enum
+ */
+export const AmazonPayEnvironmentType = {
+  /**
+   * Production (pay-api.amazon.com).
+   */
+  LIVE: "LIVE",
+  /**
+   * Test (pay-api.amazon.com/sandbox).
+   */
+  SANDBOX: "SANDBOX",
+} as const;
+/**
+ * @public
+ */
+export type AmazonPayEnvironmentType = (typeof AmazonPayEnvironmentType)[keyof typeof AmazonPayEnvironmentType];
+
+/**
+ * @public
+ * @enum
+ */
+export const PayPalEnvironmentType = {
+  LIVE: "LIVE",
+  SANDBOX: "SANDBOX",
+} as const;
+/**
+ * @public
+ */
+export type PayPalEnvironmentType = (typeof PayPalEnvironmentType)[keyof typeof PayPalEnvironmentType];
 
 /**
  * @public
@@ -1610,7 +1771,11 @@ export type PaymentConnectorProvisionMode =
  * @enum
  */
 export const PaymentConnectorType = {
+  AMAZON_PAY: "AmazonPay",
+  AWS_BILLING: "AwsBilling",
   COINBASE_CDP: "CoinbaseCDP",
+  PAYPAL: "PayPal",
+  STRIPE: "Stripe",
   STRIPE_PRIVY: "StripePrivy",
 } as const;
 /**
@@ -1653,6 +1818,25 @@ export const CoinbaseCdpSecret = {
  * @public
  */
 export type CoinbaseCdpSecret = (typeof CoinbaseCdpSecret)[keyof typeof CoinbaseCdpSecret];
+
+/**
+ * @public
+ * @enum
+ */
+export const PolicyInformationProviderParameterTypeName = {
+  BOOL: "bool",
+  DECIMAL: "decimal",
+  INTEGER: "integer",
+  LONG: "long",
+  RECORD: "record",
+  SET: "set",
+  STRING: "string",
+} as const;
+/**
+ * @public
+ */
+export type PolicyInformationProviderParameterTypeName =
+  (typeof PolicyInformationProviderParameterTypeName)[keyof typeof PolicyInformationProviderParameterTypeName];
 
 /**
  * @public

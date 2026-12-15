@@ -181,6 +181,15 @@ export interface ListFleetsCommandOutput extends ListFleetsResponse, __MetadataB
  * //             workerIdleDurationSeconds: Number("int"),
  * //             scaleOutWorkersPerMinute: Number("int"),
  * //           },
+ * //           multiRegionConfiguration: { // MultiRegionConfiguration Union: only one key present
+ * //             regionSelection: { // RegionSelectionConfiguration
+ * //               regions: [ // AdditionalFleetRegions // required
+ * //                 { // RegionConfiguration
+ * //                   region: "STRING_VALUE", // required
+ * //                 },
+ * //               ],
+ * //             },
+ * //           },
  * //         },
  * //       },
  * //       createdAt: new Date("TIMESTAMP"), // required

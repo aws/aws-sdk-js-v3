@@ -5,7 +5,7 @@ import { _ep0, _mw0, command } from "../commandBuilder";
 import type {
   ValidateSecurityGroupQuotasForInterfaceRequest,
   ValidateSecurityGroupQuotasForInterfaceResult,
-} from "../models/models_8";
+} from "../models/models_9";
 import { ValidateSecurityGroupQuotasForInterface$ } from "../schemas/schemas_0";
 
 /**

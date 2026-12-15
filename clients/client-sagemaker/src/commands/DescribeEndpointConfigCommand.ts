@@ -251,6 +251,12 @@ export interface DescribeEndpointConfigCommandOutput extends DescribeEndpointCon
  * //     EnableDetailedObservability: true || false,
  * //     MetricPublishFrequencyInSeconds: 10 || 30 || 60 || 120 || 180 || 240 || 300,
  * //   },
+ * //   TracingConfig: { // TracingConfig
+ * //     EnableTracing: true || false, // required
+ * //     InitialSamplingPercentage: Number("int"), // required
+ * //     LargePayloadDeliveryS3Uri: "STRING_VALUE",
+ * //     KmsKeyId: "STRING_VALUE",
+ * //   },
  * //   CrossRegionTrafficConfig: { // CrossRegionTrafficConfig
  * //     MaxInvocationsPerSecondPerInstance: Number("int"), // required
  * //     MaxCrossRegionPercentPerEndpoint: Number("int"), // required

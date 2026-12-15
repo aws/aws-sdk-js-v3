@@ -20,10 +20,14 @@ const _AL = "AttachmentList";
 const _ALR = "AssociateLinkRequest";
 const _ALRs = "AssociateLinkResponse";
 const _ALs = "AssociateLink";
+const _AM = "AccessMode";
 const _AMS = "ApplianceModeSupport";
 const _ANC = "AttachmentNatConfiguration";
 const _ANCL = "AttachmentNatConfigurationList";
 const _ANCt = "AttachmentNatConfigurations";
+const _ANSP = "AssociateNetworkScopePrincipal";
+const _ANSPR = "AssociateNetworkScopePrincipalRequest";
+const _ANSPRs = "AssociateNetworkScopePrincipalResponse";
 const _AP = "AsPath";
 const _APRN = "AttachmentPolicyRuleNumber";
 const _AR = "AwsRegion";
@@ -31,6 +35,7 @@ const _ARP = "AssociatedRoutingPolicies";
 const _ARPA = "AttachmentRoutingPolicyAssociations";
 const _ARPAL = "AttachmentRoutingPolicyAssociationsList";
 const _ARPAS = "AttachmentRoutingPolicyAssociationSummary";
+const _ARt = "AttachmentRegions";
 const _AS = "AccountStatus";
 const _ASA = "AddSubnetArns";
 const _ASL = "AccountStatusList";
@@ -116,6 +121,7 @@ const _CNCEo = "CoreNetworkChangeEvents";
 const _CNCL = "CoreNetworkChangeList";
 const _CNCV = "CoreNetworkChangeValues";
 const _CNCo = "CoreNetworkChanges";
+const _CND = "CoreNetworkDestination";
 const _CNE = "CoreNetworkEdge";
 const _CNEL = "CoreNetworkEdgeList";
 const _CNI = "CoreNetworkId";
@@ -136,7 +142,10 @@ const _CNSE = "CoreNetworkSegmentEdge";
 const _CNSEI = "CoreNetworkSegmentEdgeIdentifier";
 const _CNSL = "CoreNetworkSegmentList";
 const _CNSLo = "CoreNetworkSummaryList";
+const _CNSR = "CreateNetworkScopeRequest";
+const _CNSRr = "CreateNetworkScopeResponse";
 const _CNSo = "CoreNetworkSummary";
+const _CNSr = "CreateNetworkScope";
 const _CNo = "CoreNetworks";
 const _CP = "ConnectPeer";
 const _CPA = "ConnectPeerAssociation";
@@ -158,6 +167,15 @@ const _CSA = "ContextStoreAssociation";
 const _CSAL = "ContextStoreAssociationList";
 const _CSAo = "ContextStoreArn";
 const _CSAon = "ContextStoreAssociations";
+const _CSC = "CreateSseConnect";
+const _CSCA = "CreateSseConnectAttachment";
+const _CSCAR = "CreateSseConnectAttachmentRequest";
+const _CSCARr = "CreateSseConnectAttachmentResponse";
+const _CSCR = "CreateSseConnectRequest";
+const _CSCRr = "CreateSseConnectResponse";
+const _CSCTGA = "CreateSseConnectTransitGatewayAttachment";
+const _CSCTGAR = "CreateSseConnectTransitGatewayAttachmentRequest";
+const _CSCTGARr = "CreateSseConnectTransitGatewayAttachmentResponse";
 const _CSI = "ContextStoreId";
 const _CSL = "ContextStoreList";
 const _CSR = "CreateSiteRequest";
@@ -244,13 +262,33 @@ const _DLRi = "DisassociateLinkRequest";
 const _DLRis = "DisassociateLinkResponse";
 const _DLe = "DeleteLink";
 const _DLi = "DisassociateLink";
+const _DNS = "DeleteNetworkScope";
+const _DNSP = "DisassociateNetworkScopePrincipal";
+const _DNSPR = "DisassociateNetworkScopePrincipalRequest";
+const _DNSPRi = "DisassociateNetworkScopePrincipalResponse";
+const _DNSR = "DeleteNetworkScopeRequest";
+const _DNSRe = "DeleteNetworkScopeResponse";
 const _DP = "DeletePeering";
 const _DPR = "DeletePeeringRequest";
 const _DPRe = "DeletePeeringResponse";
+const _DR = "DryRun";
+const _DRCS = "DryRunChangeStates";
+const _DRCSr = "DryRunChangeState";
+const _DRFM = "DryRunFilterMap";
+const _DRFR = "DryRunFailureReason";
+const _DRO = "DryRunOperation";
 const _DRP = "DeleteResourcePolicy";
 const _DRPR = "DeleteResourcePolicyRequest";
 const _DRPRe = "DeleteResourcePolicyResponse";
+const _DRS = "DryRunState";
+const _DRUA = "DryRunUpdatedAt";
 const _DS = "DownloadSpeed";
+const _DSC = "DeleteSseConnect";
+const _DSCR = "DeleteSseConnectRequest";
+const _DSCRe = "DeleteSseConnectResponse";
+const _DSCTGA = "DeleteSseConnectTransitGatewayAttachment";
+const _DSCTGAR = "DeleteSseConnectTransitGatewayAttachmentRequest";
+const _DSCTGARe = "DeleteSseConnectTransitGatewayAttachmentResponse";
 const _DSR = "DeleteSiteRequest";
 const _DSRe = "DeleteSiteResponse";
 const _DSe = "DeleteSite";
@@ -353,6 +391,9 @@ const _GNRRet = "GetNetworkRoutesRequest";
 const _GNRRete = "GetNetworkRoutesResponse";
 const _GNRRetet = "GetNetworkResourceRelationships";
 const _GNRe = "GetNetworkRoutes";
+const _GNS = "GetNetworkScope";
+const _GNSR = "GetNetworkScopeRequest";
+const _GNSRe = "GetNetworkScopeResponse";
 const _GNT = "GetNetworkTelemetry";
 const _GNTR = "GetNetworkTelemetryRequest";
 const _GNTRe = "GetNetworkTelemetryResponse";
@@ -364,6 +405,18 @@ const _GRP = "GetResourcePolicy";
 const _GRPR = "GetResourcePolicyRequest";
 const _GRPRe = "GetResourcePolicyResponse";
 const _GS = "GetSites";
+const _GSC = "GetSseConnect";
+const _GSCA = "GetSseConnectAttachment";
+const _GSCAR = "GetSseConnectAttachmentRequest";
+const _GSCARe = "GetSseConnectAttachmentResponse";
+const _GSCR = "GetSseConnectRequest";
+const _GSCRR = "GetSseConnectRoutesRequest";
+const _GSCRRe = "GetSseConnectRoutesResponse";
+const _GSCRe = "GetSseConnectResponse";
+const _GSCRet = "GetSseConnectRoutes";
+const _GSCTGA = "GetSseConnectTransitGatewayAttachment";
+const _GSCTGAR = "GetSseConnectTransitGatewayAttachmentRequest";
+const _GSCTGARe = "GetSseConnectTransitGatewayAttachmentResponse";
 const _GSR = "GetSitesRequest";
 const _GSRe = "GetSitesResponse";
 const _GSTSVA = "GetSiteToSiteVpnAttachment";
@@ -389,6 +442,7 @@ const _I = "Identifier";
 const _IA = "IpAddress";
 const _ICB = "InsideCidrBlocks";
 const _IM = "IsMiddlebox";
+const _IOR = "IsOverlappingRoute";
 const _IP = "IdentifierPath";
 const _IRP = "IncludeReturnPath";
 const _IS = "Ipv6Support";
@@ -414,6 +468,9 @@ const _LCC = "ListContextChanges";
 const _LCCR = "ListContextChangesRequest";
 const _LCCRi = "ListContextChangesResponse";
 const _LCN = "ListCoreNetworks";
+const _LCNDRR = "ListCoreNetworkDryRunRoutes";
+const _LCNDRRR = "ListCoreNetworkDryRunRoutesRequest";
+const _LCNDRRRi = "ListCoreNetworkDryRunRoutesResponse";
 const _LCNPLA = "ListCoreNetworkPrefixListAssociations";
 const _LCNPLAR = "ListCoreNetworkPrefixListAssociationsRequest";
 const _LCNPLARi = "ListCoreNetworkPrefixListAssociationsResponse";
@@ -441,6 +498,12 @@ const _LI = "LinkId";
 const _LIi = "LinkIds";
 const _LL = "LinkList";
 const _LME = "LastModificationErrors";
+const _LNS = "ListNetworkScopes";
+const _LNSP = "ListNetworkScopePrincipals";
+const _LNSPR = "ListNetworkScopePrincipalsRequest";
+const _LNSPRi = "ListNetworkScopePrincipalsResponse";
+const _LNSR = "ListNetworkScopesRequest";
+const _LNSRi = "ListNetworkScopesResponse";
 const _LOSAS = "ListOrganizationServiceAccessStatus";
 const _LOSASR = "ListOrganizationServiceAccessStatusRequest";
 const _LOSASRi = "ListOrganizationServiceAccessStatusResponse";
@@ -450,6 +513,15 @@ const _LPMo = "LocalPreferenceMatches";
 const _LPR = "ListPeeringsRequest";
 const _LPRi = "ListPeeringsResponse";
 const _LPi = "ListPeerings";
+const _LSC = "ListSseConnects";
+const _LSCR = "ListSseConnectsRequest";
+const _LSCRi = "ListSseConnectsResponse";
+const _LSCTGA = "ListSseConnectTransitGatewayAttachments";
+const _LSCTGAR = "ListSseConnectTransitGatewayAttachmentsRequest";
+const _LSCTGARi = "ListSseConnectTransitGatewayAttachmentsResponse";
+const _LSSER = "ListSSERegions";
+const _LSSERR = "ListSSERegionsRequest";
+const _LSSERRi = "ListSSERegionsResponse";
 const _LTFR = "ListTagsForResource";
 const _LTFRR = "ListTagsForResourceRequest";
 const _LTFRRi = "ListTagsForResourceResponse";
@@ -496,7 +568,19 @@ const _NRa = "NatRule";
 const _NRe = "NetworkRoutes";
 const _NRet = "NetworkResource";
 const _NRetw = "NetworkRoute";
+const _NS = "NetworkScope";
+const _NSA = "NetworkScopeArn";
+const _NSI = "NetworkScopeId";
+const _NSP = "NetworkScopePrincipals";
+const _NSPL = "NetworkScopePrincipalList";
+const _NSPSR = "NetworkScopePrincipalStateReason";
+const _NSPe = "NetworkScopePrincipal";
+const _NSR = "NetworkScopeRegions";
 const _NSRS = "NatSystemRouteSupport";
+const _NSS = "NetworkScopeSummary";
+const _NSSL = "NetworkScopeSummaryList";
+const _NSSR = "NetworkScopeStateReason";
+const _NSe = "NetworkScopes";
 const _NT = "NextToken";
 const _NTL = "NetworkTelemetryList";
 const _NTa = "NameTag";
@@ -507,7 +591,7 @@ const _OAI = "OwnerAccountId";
 const _OASAS = "OrganizationAwsServiceAccessStatus";
 const _OI = "OrganizationId";
 const _OS = "OrganizationStatus";
-const _P = "Protocol";
+const _P = "Principal";
 const _PA = "PeerAsn";
 const _PARPL = "PutAttachmentRoutingPolicyLabel";
 const _PARPLR = "PutAttachmentRoutingPolicyLabelRequest";
@@ -525,6 +609,7 @@ const _PEL = "PeerEdgeLocation";
 const _PELe = "PeerEdgeLocations";
 const _PELee = "PeeringErrorList";
 const _PEe = "PeeringError";
+const _PHS = "PeerHealthStatus";
 const _PI = "PublicId";
 const _PIe = "PeeringId";
 const _PL = "PeeringList";
@@ -535,7 +620,9 @@ const _PLAre = "PrefixListAssociations";
 const _PLAref = "PrefixListAssociation";
 const _PLI = "PrefixListIds";
 const _PLIr = "PrefixListId";
+const _PLS = "PartnerLinkStatus";
 const _PNFGC = "ProposedNetworkFunctionGroupChange";
+const _PR = "PrincipalRegions";
 const _PRP = "PendingRoutingPolicies";
 const _PRPR = "PutResourcePolicyRequest";
 const _PRPRu = "PutResourcePolicyResponse";
@@ -547,7 +634,9 @@ const _PVI = "PolicyVersionId";
 const _Pa = "Path";
 const _Pe = "Peering";
 const _Pee = "Peerings";
-const _Pr = "Prefix";
+const _Pr = "Protocol";
+const _Pre = "Prefix";
+const _Pri = "Principals";
 const _Pro = "Provider";
 const _R = "Reason";
 const _RA = "Retry-After";
@@ -565,19 +654,20 @@ const _RAS = "RetryAfterSeconds";
 const _RAe = "ResourceArn";
 const _RAej = "RejectAttachment";
 const _RAo = "RouteAnalysis";
-const _RC = "ResultCode";
+const _RC = "ReasonCode";
 const _RCNPV = "RestoreCoreNetworkPolicyVersion";
 const _RCNPVR = "RestoreCoreNetworkPolicyVersionRequest";
 const _RCNPVRe = "RestoreCoreNetworkPolicyVersionResponse";
-const _RCe = "ReasonCode";
+const _RCe = "ResultCode";
 const _RCea = "ReasonContext";
 const _RGA = "RegisteredGatewayArn";
 const _RI = "ResourceId";
 const _RINH = "RoutingInformationNextHop";
 const _RIe = "RequestId";
 const _RL = "RelationshipList";
-const _RN = "RuleNumber";
+const _RN = "RegionName";
 const _RNFE = "ResourceNotFoundException";
+const _RNu = "RuleNumber";
 const _RP = "RoutingPolicy";
 const _RPAD = "RoutingPolicyAssociationDetails";
 const _RPADL = "RoutingPolicyAssociationDetailsList";
@@ -596,14 +686,41 @@ const _RTI = "RouteTableIdentifier";
 const _RTT = "RouteTableType";
 const _RTTo = "RouteTableTimestamp";
 const _Re = "Region";
+const _Reg = "Regions";
 const _Rel = "Relationships";
 const _Rela = "Relationship";
 const _Res = "Resource";
+const _Ro = "Routes";
 const _S = "State";
 const _SA = "SubnetArn";
 const _SAi = "SiteArn";
 const _SAu = "SubnetArns";
 const _SC = "ServiceCode";
+const _SCA = "SseConnectArn";
+const _SCAR = "SseConnectAttachmentRegion";
+const _SCARL = "SseConnectAttachmentRegionList";
+const _SCAs = "SseConnectAttachment";
+const _SCCNAI = "SseConnectCoreNetworkAttachmentId";
+const _SCI = "SseConnectId";
+const _SCL = "SseConnectList";
+const _SCNPDR = "StartCoreNetworkPolicyDryRun";
+const _SCNPDRR = "StartCoreNetworkPolicyDryRunRequest";
+const _SCNPDRRt = "StartCoreNetworkPolicyDryRunResponse";
+const _SCR = "SseConnectRoute";
+const _SCRD = "SseConnectRouteDestination";
+const _SCRDFM = "SseConnectRouteDestinationFilterMap";
+const _SCRDL = "SseConnectRouteDestinationList";
+const _SCRL = "SseConnectRouteList";
+const _SCSR = "SseConnectSseRegion";
+const _SCTGA = "SseConnectTransitGatewayAttachment";
+const _SCTGAA = "SseConnectTransitGatewayAttachmentArn";
+const _SCTGAI = "SseConnectTransitGatewayAttachmentId";
+const _SCTGAL = "SseConnectTransitGatewayAttachmentList";
+const _SCTGASR = "SseConnectTransitGatewayAttachmentStateReason";
+const _SCTGAs = "SseConnectTransitGatewayAttachments";
+const _SCs = "SseConnect";
+const _SCse = "SseConnects";
+const _SD = "SseDestination";
 const _SGRS = "SecurityGroupReferencingSupport";
 const _SI = "SiteId";
 const _SIA = "ServiceInsertionActions";
@@ -614,6 +731,7 @@ const _SIi = "SiteIds";
 const _SJCNPD = "SynthesizedJsonCoreNetworkPolicyDocument";
 const _SJRPD = "SynthesizedJsonResourcePolicyDocument";
 const _SL = "SiteList";
+const _SLM = "SseLicenseModel";
 const _SLRDS = "SLRDeploymentStatus";
 const _SN = "SegmentName";
 const _SNe = "SerialNumber";
@@ -623,15 +741,24 @@ const _SOSAU = "StartOrganizationServiceAccessUpdate";
 const _SOSAUR = "StartOrganizationServiceAccessUpdateRequest";
 const _SOSAURt = "StartOrganizationServiceAccessUpdateResponse";
 const _SQEE = "ServiceQuotaExceededException";
+const _SR = "StateReason";
 const _SRA = "StartRouteAnalysis";
 const _SRAR = "StartRouteAnalysisRequest";
 const _SRARt = "StartRouteAnalysisResponse";
+const _SRCND = "SseRouteCoreNetworkDestination";
+const _SRL = "SseRegionList";
+const _SRSD = "SseRouteSseDestination";
+const _SRT = "SseRouteType";
+const _SRTGD = "SseRouteTransitGatewayDestination";
+const _SRs = "SseRegions";
+const _SRse = "SseRegion";
 const _SS = "SharedSegments";
 const _ST = "SegmentType";
 const _STSVA = "SiteToSiteVpnAttachment";
 const _STe = "SendTo";
 const _STt = "StartTimestamp";
-const _SV = "SendVia";
+const _SV = "SseVendor";
+const _SVe = "SendVia";
 const _Se = "Segments";
 const _Seq = "Sequence";
 const _Si = "Site";
@@ -651,6 +778,7 @@ const _TGCPAL = "TransitGatewayConnectPeerAssociationList";
 const _TGCPAr = "TransitGatewayConnectPeerAssociation";
 const _TGCPAra = "TransitGatewayConnectPeerArns";
 const _TGCPAran = "TransitGatewayConnectPeerAssociations";
+const _TGD = "TransitGatewayDestination";
 const _TGP = "TransitGatewayPeering";
 const _TGPAI = "TransitGatewayPeeringAttachmentId";
 const _TGR = "TransitGatewayRegistration";
@@ -700,10 +828,16 @@ const _UM = "UseMiddleboxes";
 const _UNRM = "UpdateNetworkResourceMetadata";
 const _UNRMR = "UpdateNetworkResourceMetadataRequest";
 const _UNRMRp = "UpdateNetworkResourceMetadataResponse";
+const _UNS = "UpdateNetworkScope";
+const _UNSR = "UpdateNetworkScopeRequest";
+const _UNSRp = "UpdateNetworkScopeResponse";
 const _UR = "UntagResource";
 const _URR = "UntagResourceRequest";
 const _URRn = "UntagResourceResponse";
 const _US = "UploadSpeed";
+const _USC = "UpdateSseConnect";
+const _USCR = "UpdateSseConnectRequest";
+const _USCRp = "UpdateSseConnectResponse";
 const _USR = "UpdateSiteRequest";
 const _USRp = "UpdateSiteResponse";
 const _USp = "UpdateSite";
@@ -742,6 +876,7 @@ const _cNI = "coreNetworkId";
 const _cPI = "connectPeerIds";
 const _dI = "deviceId";
 const _dIe = "deviceIds";
+const _dR = "dryRun";
 const _e = "error";
 const _eL = "edgeLocation";
 const _fVI = "fromVersionId";
@@ -760,12 +895,15 @@ const _p = "provider";
 const _pLA = "prefixListArn";
 const _pT = "peeringType";
 const _pVI = "policyVersionId";
+const _pr = "principals";
 const _rA = "resourceArn";
 const _rGA = "registeredGatewayArn";
 const _rT = "resourceType";
 const _s = "smithy.ts.sdk.synthetic.com.amazonaws.networkmanager";
+const _sCI = "sseConnectId";
 const _sI = "siteId";
 const _sIi = "siteIds";
+const _sV = "sseVendor";
 const _se = "server";
 const _st = "state";
 const _t = "type";
@@ -790,6 +928,7 @@ import {
   AccessDeniedException,
   ConflictException,
   CoreNetworkPolicyException,
+  DryRunOperation,
   InternalServerException,
   ResourceNotFoundException,
   ServiceQuotaExceededException,
@@ -805,8 +944,8 @@ _s_registry.registerError(NetworkManagerServiceException$, NetworkManagerService
 const n0_registry = new TypeRegistry(n0);
 export var AccessDeniedException$: StaticErrorSchema = [-3, n0, _ADE,
   { [_e]: _c, [_hE]: 403 },
-  [_M],
-  [0], 1
+  [_M, _RC],
+  [0, 0], 1
 ];
 n0_registry.registerError(AccessDeniedException$, AccessDeniedException);
 export var ConflictException$: StaticErrorSchema = [-3, n0, _CE,
@@ -821,6 +960,12 @@ export var CoreNetworkPolicyException$: StaticErrorSchema = [-3, n0, _CNPE,
   [0, () => CoreNetworkPolicyErrorList], 1
 ];
 n0_registry.registerError(CoreNetworkPolicyException$, CoreNetworkPolicyException);
+export var DryRunOperation$: StaticErrorSchema = [-3, n0, _DRO,
+  { [_e]: _c, [_hE]: 412 },
+  [_M],
+  [0], 1
+];
+n0_registry.registerError(DryRunOperation$, DryRunOperation);
 export var InternalServerException$: StaticErrorSchema = [-3, n0, _ISE,
   { [_e]: _se, [_hE]: 500 },
   [_M, _RAS],
@@ -847,8 +992,8 @@ export var ThrottlingException$: StaticErrorSchema = [-3, n0, _TE,
 n0_registry.registerError(ThrottlingException$, ThrottlingException);
 export var ValidationException$: StaticErrorSchema = [-3, n0, _VE,
   { [_e]: _c, [_hE]: 400 },
-  [_M, _R, _F],
-  [0, 0, () => ValidationExceptionFieldList], 1
+  [_M, _R, _F, _RC],
+  [0, 0, () => ValidationExceptionFieldList, 0], 1
 ];
 n0_registry.registerError(ValidationException$, ValidationException);
 /**
@@ -917,6 +1062,16 @@ export var AssociateLinkResponse$: StaticStructureSchema = [3, n0, _ALRs,
   [_LA],
   [() => LinkAssociation$]
 ];
+export var AssociateNetworkScopePrincipalRequest$: StaticStructureSchema = [3, n0, _ANSPR,
+  0,
+  [_NSI, _P],
+  [[0, 1], 0], 2
+];
+export var AssociateNetworkScopePrincipalResponse$: StaticStructureSchema = [3, n0, _ANSPRs,
+  0,
+  [_NSI, _P, _PR, _S, _SR],
+  [0, 0, 64 | 0, 0, () => NetworkScopePrincipalStateReason$], 4
+];
 export var AssociateTransitGatewayConnectPeerRequest$: StaticStructureSchema = [3, n0, _ATGCPR,
   0,
   [_GNI, _TGCPA, _DI, _LI],
@@ -969,7 +1124,7 @@ export var ConnectAttachment$: StaticStructureSchema = [3, n0, _CAo,
 ];
 export var ConnectAttachmentOptions$: StaticStructureSchema = [3, n0, _CAO,
   0,
-  [_P],
+  [_Pr],
   [0]
 ];
 export var Connection$: StaticStructureSchema = [3, n0, _Con,
@@ -999,7 +1154,7 @@ export var ConnectPeerBgpConfiguration$: StaticStructureSchema = [3, n0, _CPBC,
 ];
 export var ConnectPeerConfiguration$: StaticStructureSchema = [3, n0, _CPC,
   0,
-  [_CNAor, _PAe, _ICB, _P, _BC],
+  [_CNAor, _PAe, _ICB, _Pr, _BC],
   [0, 0, 64 | 0, 0, () => ConnectPeerBgpConfigurationList]
 ];
 export var ConnectPeerError$: StaticStructureSchema = [3, n0, _CPE,
@@ -1074,8 +1229,8 @@ export var CoreNetworkNetworkFunctionGroupIdentifier$: StaticStructureSchema = [
 ];
 export var CoreNetworkPolicy$: StaticStructureSchema = [3, n0, _CNP,
   0,
-  [_CNI, _PVI, _Al, _D, _CA, _CSS, _PE, _PD],
-  [0, 1, 0, 0, 4, 0, () => CoreNetworkPolicyErrorList, [() => SynthesizedJsonCoreNetworkPolicyDocument, 0]]
+  [_CNI, _PVI, _Al, _D, _CA, _CSS, _PE, _PD, _DRS, _DRUA, _DRFR],
+  [0, 1, 0, 0, 4, 0, () => CoreNetworkPolicyErrorList, [() => SynthesizedJsonCoreNetworkPolicyDocument, 0], 0, 4, 0]
 ];
 export var CoreNetworkPolicyError$: StaticStructureSchema = [3, n0, _CNPEo,
   0,
@@ -1089,7 +1244,7 @@ export var CoreNetworkPolicyVersion$: StaticStructureSchema = [3, n0, _CNPV,
 ];
 export var CoreNetworkRoutingInformation$: StaticStructureSchema = [3, n0, _CNRI,
   0,
-  [_Pr, _NH, _LP, _Me, _AP, _Com],
+  [_Pre, _NH, _LP, _Me, _AP, _Com],
   [0, () => RoutingInformationNextHop$, 0, 0, 64 | 0, 64 | 0]
 ];
 export var CoreNetworkSegment$: StaticStructureSchema = [3, n0, _CNS,
@@ -1207,6 +1362,16 @@ export var CreateLinkResponse$: StaticStructureSchema = [3, n0, _CLRr,
   [_Li],
   [() => Link$]
 ];
+export var CreateNetworkScopeRequest$: StaticStructureSchema = [3, n0, _CNSR,
+  0,
+  [_N, _AM, _NSR, _T, _CTl],
+  [0, 0, 64 | 0, () => TagList, [0, 4]], 3
+];
+export var CreateNetworkScopeResponse$: StaticStructureSchema = [3, n0, _CNSRr,
+  0,
+  [_NS],
+  [() => NetworkScope$], 1
+];
 export var CreateSiteRequest$: StaticStructureSchema = [3, n0, _CSR,
   0,
   [_GNI, _D, _L, _T],
@@ -1226,6 +1391,36 @@ export var CreateSiteToSiteVpnAttachmentResponse$: StaticStructureSchema = [3, n
   0,
   [_STSVA],
   [() => SiteToSiteVpnAttachment$]
+];
+export var CreateSseConnectAttachmentRequest$: StaticStructureSchema = [3, n0, _CSCAR,
+  0,
+  [_CNI, _SCA, _T, _CTl],
+  [0, 0, () => TagList, [0, 4]], 2
+];
+export var CreateSseConnectAttachmentResponse$: StaticStructureSchema = [3, n0, _CSCARr,
+  0,
+  [_SCAs],
+  [() => SseConnectAttachment$]
+];
+export var CreateSseConnectRequest$: StaticStructureSchema = [3, n0, _CSCR,
+  0,
+  [_SRs, _SV, _D, _SLM, _DR, _T, _CTl],
+  [64 | 0, 0, 0, 0, 2, () => TagList, [0, 4]], 2
+];
+export var CreateSseConnectResponse$: StaticStructureSchema = [3, n0, _CSCRr,
+  0,
+  [_SCs],
+  [() => SseConnect$]
+];
+export var CreateSseConnectTransitGatewayAttachmentRequest$: StaticStructureSchema = [3, n0, _CSCTGAR,
+  0,
+  [_SCI, _TGA, _DR, _T, _CTl],
+  [0, 0, 2, () => TagList, [0, 4]], 2
+];
+export var CreateSseConnectTransitGatewayAttachmentResponse$: StaticStructureSchema = [3, n0, _CSCTGARr,
+  0,
+  [_SCTGA],
+  [() => SseConnectTransitGatewayAttachment$]
 ];
 export var CreateTransitGatewayPeeringRequest$: StaticStructureSchema = [3, n0, _CTGPR,
   0,
@@ -1362,6 +1557,16 @@ export var DeleteLinkResponse$: StaticStructureSchema = [3, n0, _DLRe,
   [_Li],
   [() => Link$]
 ];
+export var DeleteNetworkScopeRequest$: StaticStructureSchema = [3, n0, _DNSR,
+  0,
+  [_NSI],
+  [[0, 1]], 1
+];
+export var DeleteNetworkScopeResponse$: StaticStructureSchema = [3, n0, _DNSRe,
+  0,
+  [_NS],
+  [() => NetworkScope$], 1
+];
 export var DeletePeeringRequest$: StaticStructureSchema = [3, n0, _DPR,
   0,
   [_PIe],
@@ -1391,6 +1596,26 @@ export var DeleteSiteResponse$: StaticStructureSchema = [3, n0, _DSRe,
   0,
   [_Si],
   [[() => Site$, 0]]
+];
+export var DeleteSseConnectRequest$: StaticStructureSchema = [3, n0, _DSCR,
+  0,
+  [_SCI, _DR],
+  [[0, 1], [2, { [_hQ]: _dR }]], 1
+];
+export var DeleteSseConnectResponse$: StaticStructureSchema = [3, n0, _DSCRe,
+  0,
+  [_SCs],
+  [() => SseConnect$]
+];
+export var DeleteSseConnectTransitGatewayAttachmentRequest$: StaticStructureSchema = [3, n0, _DSCTGAR,
+  0,
+  [_SCTGAI, _DR],
+  [[0, 1], [2, { [_hQ]: _dR }]], 1
+];
+export var DeleteSseConnectTransitGatewayAttachmentResponse$: StaticStructureSchema = [3, n0, _DSCTGARe,
+  0,
+  [_SCTGA],
+  [() => SseConnectTransitGatewayAttachment$]
 ];
 export var DeregisterTransitGatewayRequest$: StaticStructureSchema = [3, n0, _DTGR,
   0,
@@ -1461,6 +1686,16 @@ export var DisassociateLinkResponse$: StaticStructureSchema = [3, n0, _DLRis,
   0,
   [_LA],
   [() => LinkAssociation$]
+];
+export var DisassociateNetworkScopePrincipalRequest$: StaticStructureSchema = [3, n0, _DNSPR,
+  0,
+  [_NSI, _P],
+  [[0, 1], [0, 1]], 2
+];
+export var DisassociateNetworkScopePrincipalResponse$: StaticStructureSchema = [3, n0, _DNSPRi,
+  0,
+  [_NSI, _P, _S, _SR],
+  [0, 0, 0, () => NetworkScopePrincipalStateReason$], 3
 ];
 export var DisassociateTransitGatewayConnectPeerRequest$: StaticStructureSchema = [3, n0, _DTGCPR,
   0,
@@ -1687,6 +1922,16 @@ export var GetNetworkRoutesResponse$: StaticStructureSchema = [3, n0, _GNRRete,
   [_RTA, _CNSE, _CNNFG, _RTT, _RTTo, _NRe, _NT],
   [0, () => CoreNetworkSegmentEdgeIdentifier$, () => CoreNetworkNetworkFunctionGroupIdentifier$, 0, 4, () => NetworkRouteList, 0]
 ];
+export var GetNetworkScopeRequest$: StaticStructureSchema = [3, n0, _GNSR,
+  0,
+  [_NSI],
+  [[0, 1]], 1
+];
+export var GetNetworkScopeResponse$: StaticStructureSchema = [3, n0, _GNSRe,
+  0,
+  [_NS],
+  [() => NetworkScope$], 1
+];
 export var GetNetworkTelemetryRequest$: StaticStructureSchema = [3, n0, _GNTR,
   0,
   [_GNI, _CNI, _RGA, _AR, _AIc, _RT, _RAe, _MRa, _NT],
@@ -1736,6 +1981,46 @@ export var GetSiteToSiteVpnAttachmentResponse$: StaticStructureSchema = [3, n0, 
   0,
   [_STSVA],
   [() => SiteToSiteVpnAttachment$]
+];
+export var GetSseConnectAttachmentRequest$: StaticStructureSchema = [3, n0, _GSCAR,
+  0,
+  [_AI],
+  [[0, 1]], 1
+];
+export var GetSseConnectAttachmentResponse$: StaticStructureSchema = [3, n0, _GSCARe,
+  0,
+  [_SCAs],
+  [() => SseConnectAttachment$]
+];
+export var GetSseConnectRequest$: StaticStructureSchema = [3, n0, _GSCR,
+  0,
+  [_SCI],
+  [[0, 1]], 1
+];
+export var GetSseConnectResponse$: StaticStructureSchema = [3, n0, _GSCRe,
+  0,
+  [_SCs],
+  [() => SseConnect$]
+];
+export var GetSseConnectRoutesRequest$: StaticStructureSchema = [3, n0, _GSCRR,
+  0,
+  [_SCI, _RN, _MRa, _NT, _DF, _ECM],
+  [[0, 1], 0, 1, 0, [2, n0, _SCRDFM, 0, 0, 64 | 0], 64 | 0], 2
+];
+export var GetSseConnectRoutesResponse$: StaticStructureSchema = [3, n0, _GSCRRe,
+  0,
+  [_Ro, _NT],
+  [() => SseConnectRouteList, 0], 1
+];
+export var GetSseConnectTransitGatewayAttachmentRequest$: StaticStructureSchema = [3, n0, _GSCTGAR,
+  0,
+  [_SCTGAI],
+  [[0, 1]], 1
+];
+export var GetSseConnectTransitGatewayAttachmentResponse$: StaticStructureSchema = [3, n0, _GSCTGARe,
+  0,
+  [_SCTGA],
+  [() => SseConnectTransitGatewayAttachment$]
 ];
 export var GetTransitGatewayConnectPeerAssociationsRequest$: StaticStructureSchema = [3, n0, _GTGCPAR,
   0,
@@ -1882,6 +2167,16 @@ export var ListContextStoresResponse$: StaticStructureSchema = [3, n0, _LCSRi,
   [_CSo, _NT],
   [() => ContextStoreList, 0]
 ];
+export var ListCoreNetworkDryRunRoutesRequest$: StaticStructureSchema = [3, n0, _LCNDRRR,
+  0,
+  [_CNI, _EL, _PVI, _SN, _NFGN, _ECM, _LPM, _SOM, _SOMu, _PLI, _Sta, _Typ, _DF, _DRCS, _IOR, _MRa, _NT],
+  [[0, 1], 0, 1, 0, 0, 64 | 0, 64 | 0, 64 | 0, 64 | 0, 64 | 0, 64 | 0, 64 | 0, [2, n0, _DRFM, 0, 0, 64 | 0], 64 | 0, 2, [1, { [_hQ]: _mR }], [0, { [_hQ]: _nT }]], 3
+];
+export var ListCoreNetworkDryRunRoutesResponse$: StaticStructureSchema = [3, n0, _LCNDRRRi,
+  0,
+  [_NRe, _NT],
+  [() => NetworkRouteList, 0]
+];
 export var ListCoreNetworkPolicyVersionsRequest$: StaticStructureSchema = [3, n0, _LCNPVR,
   0,
   [_CNI, _MRa, _NT],
@@ -1922,6 +2217,26 @@ export var ListCoreNetworksResponse$: StaticStructureSchema = [3, n0, _LCNRi,
   [_CNo, _NT],
   [() => CoreNetworkSummaryList, 0]
 ];
+export var ListNetworkScopePrincipalsRequest$: StaticStructureSchema = [3, n0, _LNSPR,
+  0,
+  [_NSI, _Pri, _MRa, _NT],
+  [[0, 1], [64 | 0, { [_hQ]: _pr }], [1, { [_hQ]: _mR }], [0, { [_hQ]: _nT }]], 1
+];
+export var ListNetworkScopePrincipalsResponse$: StaticStructureSchema = [3, n0, _LNSPRi,
+  0,
+  [_NSP, _NT],
+  [() => NetworkScopePrincipalList, 0], 1
+];
+export var ListNetworkScopesRequest$: StaticStructureSchema = [3, n0, _LNSR,
+  0,
+  [_MRa, _NT],
+  [[1, { [_hQ]: _mR }], [0, { [_hQ]: _nT }]]
+];
+export var ListNetworkScopesResponse$: StaticStructureSchema = [3, n0, _LNSRi,
+  0,
+  [_NSe, _NT],
+  [() => NetworkScopeSummaryList, 0], 1
+];
 export var ListOrganizationServiceAccessStatusRequest$: StaticStructureSchema = [3, n0, _LOSASR,
   0,
   [_MRa, _NT],
@@ -1941,6 +2256,36 @@ export var ListPeeringsResponse$: StaticStructureSchema = [3, n0, _LPRi,
   0,
   [_Pee, _NT],
   [() => PeeringList, 0]
+];
+export var ListSseConnectsRequest$: StaticStructureSchema = [3, n0, _LSCR,
+  0,
+  [_MRa, _NT],
+  [[1, { [_hQ]: _mR }], [0, { [_hQ]: _nT }]]
+];
+export var ListSseConnectsResponse$: StaticStructureSchema = [3, n0, _LSCRi,
+  0,
+  [_SCse, _NT],
+  [() => SseConnectList, 0], 1
+];
+export var ListSseConnectTransitGatewayAttachmentsRequest$: StaticStructureSchema = [3, n0, _LSCTGAR,
+  0,
+  [_SCI, _MRa, _NT],
+  [[0, { [_hQ]: _sCI }], [1, { [_hQ]: _mR }], [0, { [_hQ]: _nT }]]
+];
+export var ListSseConnectTransitGatewayAttachmentsResponse$: StaticStructureSchema = [3, n0, _LSCTGARi,
+  0,
+  [_SCTGAs, _NT],
+  [() => SseConnectTransitGatewayAttachmentList, 0], 1
+];
+export var ListSSERegionsRequest$: StaticStructureSchema = [3, n0, _LSSERR,
+  0,
+  [_SV, _MRa, _NT],
+  [[0, { [_hQ]: _sV }], [1, { [_hQ]: _mR }], [0, { [_hQ]: _nT }]], 1
+];
+export var ListSSERegionsResponse$: StaticStructureSchema = [3, n0, _LSSERRi,
+  0,
+  [_Reg, _NT],
+  [64 | 0, 0], 1
 ];
 export var ListTagsForResourceRequest$: StaticStructureSchema = [3, n0, _LTFRR,
   0,
@@ -1964,12 +2309,12 @@ export var MultipathResilienceChangeValues$: StaticStructureSchema = [3, n0, _MR
 ];
 export var NatRule$: StaticStructureSchema = [3, n0, _NRa,
   0,
-  [_RN, _MSC, _NC, _S],
+  [_RNu, _MSC, _NC, _S],
   [1, 0, 0, 0]
 ];
 export var NatRuleRequest$: StaticStructureSchema = [3, n0, _NRR,
   0,
-  [_RN, _MSC, _NC],
+  [_RNu, _MSC, _NC],
   [1, 0, 0], 3
 ];
 export var NetworkFunctionGroup$: StaticStructureSchema = [3, n0, _NFGe,
@@ -1994,13 +2339,38 @@ export var NetworkResourceSummary$: StaticStructureSchema = [3, n0, _NRS,
 ];
 export var NetworkRoute$: StaticStructureSchema = [3, n0, _NRetw,
   0,
-  [_DCB, _Des, _PLIr, _S, _Ty],
-  [0, () => NetworkRouteDestinationList, 0, 0, 0]
+  [_DCB, _Des, _PLIr, _S, _Ty, _IOR, _DRCSr],
+  [0, () => NetworkRouteDestinationList, 0, 0, 0, 2, 0]
 ];
 export var NetworkRouteDestination$: StaticStructureSchema = [3, n0, _NRD,
   0,
   [_CNAI, _TGAI, _SN, _NFGN, _EL, _RT, _RI],
   [0, 0, 0, 0, 0, 0, 0]
+];
+export var NetworkScope$: StaticStructureSchema = [3, n0, _NS,
+  0,
+  [_NSI, _NSA, _N, _AM, _NSR, _S, _CA, _SR],
+  [0, 0, 0, 0, 64 | 0, 0, 4, () => NetworkScopeStateReason$], 7
+];
+export var NetworkScopePrincipal$: StaticStructureSchema = [3, n0, _NSPe,
+  0,
+  [_NSI, _P, _PR, _S, _SR],
+  [0, 0, 64 | 0, 0, () => NetworkScopePrincipalStateReason$], 4
+];
+export var NetworkScopePrincipalStateReason$: StaticStructureSchema = [3, n0, _NSPSR,
+  0,
+  [_Co, _M],
+  [0, 0]
+];
+export var NetworkScopeStateReason$: StaticStructureSchema = [3, n0, _NSSR,
+  0,
+  [_Co, _M],
+  [0, 0]
+];
+export var NetworkScopeSummary$: StaticStructureSchema = [3, n0, _NSS,
+  0,
+  [_NSI, _NSA, _N, _AM, _S, _CA, _SR],
+  [0, 0, 0, 0, 0, 4, () => NetworkScopeStateReason$], 6
 ];
 export var NetworkTelemetry$: StaticStructureSchema = [3, n0, _NTe,
   0,
@@ -2129,7 +2499,7 @@ export var RouteAnalysis$: StaticStructureSchema = [3, n0, _RAo,
 ];
 export var RouteAnalysisCompletion$: StaticStructureSchema = [3, n0, _RAC,
   0,
-  [_RC, _RCe, _RCea],
+  [_RCe, _RC, _RCea],
   [0, 0, 128 | 0]
 ];
 export var RouteAnalysisEndpointOptions$: StaticStructureSchema = [3, n0, _RAEO,
@@ -2169,7 +2539,7 @@ export var ServiceInsertionAction$: StaticStructureSchema = [3, n0, _SIAe,
 ];
 export var ServiceInsertionSegments$: StaticStructureSchema = [3, n0, _SIS,
   0,
-  [_SV, _STe],
+  [_SVe, _STe],
   [64 | 0, 64 | 0]
 ];
 export var Site$: StaticStructureSchema = [3, n0, _Si,
@@ -2181,6 +2551,71 @@ export var SiteToSiteVpnAttachment$: StaticStructureSchema = [3, n0, _STSVA,
   0,
   [_A, _VCA],
   [() => Attachment$, 0]
+];
+export var SseConnect$: StaticStructureSchema = [3, n0, _SCs,
+  0,
+  [_SCI, _SCA, _D, _SRs, _ARt, _SV, _S, _PLS, _CA, _UA, _T],
+  [0, 0, 0, () => SseRegionList, () => SseConnectAttachmentRegionList, 0, 0, 0, 4, 4, () => TagList]
+];
+export var SseConnectAttachment$: StaticStructureSchema = [3, n0, _SCAs,
+  0,
+  [_A, _SCA],
+  [() => Attachment$, 0]
+];
+export var SseConnectAttachmentRegion$: StaticStructureSchema = [3, n0, _SCAR,
+  0,
+  [_RN],
+  [0]
+];
+export var SseConnectRoute$: StaticStructureSchema = [3, n0, _SCR,
+  0,
+  [_DCB, _Des, _So],
+  [0, () => SseConnectRouteDestinationList, 0]
+];
+export var SseConnectRouteDestination$: StaticStructureSchema = [3, n0, _SCRD,
+  0,
+  [_SD, _TGD, _CND],
+  [() => SseRouteSseDestination$, () => SseRouteTransitGatewayDestination$, () => SseRouteCoreNetworkDestination$]
+];
+export var SseConnectSseRegion$: StaticStructureSchema = [3, n0, _SCSR,
+  0,
+  [_RN, _PHS],
+  [0, 0]
+];
+export var SseConnectTransitGatewayAttachment$: StaticStructureSchema = [3, n0, _SCTGA,
+  0,
+  [_SCTGAI, _SCTGAA, _SCI, _OAI, _TGA, _TGAI, _S, _SR, _CA, _UA, _T],
+  [0, 0, 0, 0, 0, 0, 0, () => SseConnectTransitGatewayAttachmentStateReason$, 4, 4, () => TagList]
+];
+export var SseConnectTransitGatewayAttachmentStateReason$: StaticStructureSchema = [3, n0, _SCTGASR,
+  0,
+  [_Co, _M],
+  [0, 0]
+];
+export var SseRouteCoreNetworkDestination$: StaticStructureSchema = [3, n0, _SRCND,
+  0,
+  [_SCCNAI],
+  [0]
+];
+export var SseRouteSseDestination$: StaticStructureSchema = [3, n0, _SRSD,
+  0,
+  [_SRse, _SV, _SRT],
+  [0, 0, 0]
+];
+export var SseRouteTransitGatewayDestination$: StaticStructureSchema = [3, n0, _SRTGD,
+  0,
+  [_SCTGAI],
+  [0]
+];
+export var StartCoreNetworkPolicyDryRunRequest$: StaticStructureSchema = [3, n0, _SCNPDRR,
+  0,
+  [_CNI, _PVI, _CTl],
+  [[0, 1], [1, 1], [0, 4]], 2
+];
+export var StartCoreNetworkPolicyDryRunResponse$: StaticStructureSchema = [3, n0, _SCNPDRRt,
+  0,
+  [_CNI, _PVI, _DRS],
+  [0, 1, 0]
 ];
 export var StartOrganizationServiceAccessUpdateRequest$: StaticStructureSchema = [3, n0, _SOSAUR,
   0,
@@ -2342,6 +2777,16 @@ export var UpdateNetworkResourceMetadataResponse$: StaticStructureSchema = [3, n
   [_RAe, _Met],
   [0, 128 | 0]
 ];
+export var UpdateNetworkScopeRequest$: StaticStructureSchema = [3, n0, _UNSR,
+  0,
+  [_NSI, _N, _NSR],
+  [[0, 1], 0, 64 | 0], 1
+];
+export var UpdateNetworkScopeResponse$: StaticStructureSchema = [3, n0, _UNSRp,
+  0,
+  [_NS],
+  [() => NetworkScope$], 1
+];
 export var UpdateSiteRequest$: StaticStructureSchema = [3, n0, _USR,
   0,
   [_GNI, _SI, _D, _L],
@@ -2351,6 +2796,16 @@ export var UpdateSiteResponse$: StaticStructureSchema = [3, n0, _USRp,
   0,
   [_Si],
   [[() => Site$, 0]]
+];
+export var UpdateSseConnectRequest$: StaticStructureSchema = [3, n0, _USCR,
+  0,
+  [_SCI, _SRs, _D, _DR],
+  [[0, 1], 64 | 0, 0, 2], 1
+];
+export var UpdateSseConnectResponse$: StaticStructureSchema = [3, n0, _USCRp,
+  0,
+  [_SCs],
+  [() => SseConnect$]
 ];
 export var UpdateVpcAttachmentRequest$: StaticStructureSchema = [3, n0, _UVAR,
   0,
@@ -2468,6 +2923,11 @@ var DeviceList: StaticListSchema = [1, n0, _DL,
   0, [() => Device$,
     0]
 ];
+var DryRunFilterValues = 64 | 0;
+var DryRunRouteChangeStateList = 64 | 0;
+var DryRunRouteFilterList = 64 | 0;
+var DryRunRouteStateList = 64 | 0;
+var DryRunRouteTypeList = 64 | 0;
 var EdgeSet = 64 | 0;
 var EdgeSetList: StaticListSchema = [1, n0, _ESL,
   0, 64 | 0
@@ -2506,6 +2966,13 @@ var NetworkRouteDestinationList: StaticListSchema = [1, n0, _NRDL,
 var NetworkRouteList: StaticListSchema = [1, n0, _NRLet,
   0, () => NetworkRoute$
 ];
+var NetworkScopePrincipalList: StaticListSchema = [1, n0, _NSPL,
+  0, () => NetworkScopePrincipal$
+];
+var NetworkScopeRegionList = 64 | 0;
+var NetworkScopeSummaryList: StaticListSchema = [1, n0, _NSSL,
+  0, () => NetworkScopeSummary$
+];
 var NetworkTelemetryList: StaticListSchema = [1, n0, _NTL,
   0, () => NetworkTelemetry$
 ];
@@ -2521,6 +2988,7 @@ var PeeringList: StaticListSchema = [1, n0, _PL,
 var PrefixListAssociationList: StaticListSchema = [1, n0, _PLAL,
   0, () => PrefixListAssociation$
 ];
+var PrincipalList = 64 | 0;
 var RelationshipList: StaticListSchema = [1, n0, _RL,
   0, () => Relationship$
 ];
@@ -2537,6 +3005,27 @@ var SiteList: StaticListSchema = [1, n0, _SL,
   0, [() => Site$,
     0]
 ];
+var SseConnectAttachmentRegionList: StaticListSchema = [1, n0, _SCARL,
+  0, () => SseConnectAttachmentRegion$
+];
+var SseConnectList: StaticListSchema = [1, n0, _SCL,
+  0, () => SseConnect$
+];
+var SseConnectRouteCidrMatchList = 64 | 0;
+var SseConnectRouteDestinationList: StaticListSchema = [1, n0, _SCRDL,
+  0, () => SseConnectRouteDestination$
+];
+var SseConnectRouteFilterValues = 64 | 0;
+var SseConnectRouteList: StaticListSchema = [1, n0, _SCRL,
+  0, () => SseConnectRoute$
+];
+var SseConnectTransitGatewayAttachmentList: StaticListSchema = [1, n0, _SCTGAL,
+  0, () => SseConnectTransitGatewayAttachment$
+];
+var SseRegionList: StaticListSchema = [1, n0, _SRL,
+  0, () => SseConnectSseRegion$
+];
+var SseRegionNameList = 64 | 0;
 var SubnetArnList = 64 | 0;
 var TagKeyList = 64 | 0;
 var TagList: StaticListSchema = [1, n0, _TL,
@@ -2557,12 +3046,18 @@ var WhenSentToSegmentsList = 64 | 0;
 var WithEdgeOverridesList: StaticListSchema = [1, n0, _WEOL,
   0, () => EdgeOverride$
 ];
+var DryRunFilterMap: StaticMapSchema = [2, n0, _DRFM,
+  0, 0, 64 | 0
+];
 var ExceptionContextMap = 128 | 0;
 var FilterMap: StaticMapSchema = [2, n0, _FM,
   0, 0, 64 | 0
 ];
 var NetworkResourceMetadataMap = 128 | 0;
 var ReasonContextMap = 128 | 0;
+var SseConnectRouteDestinationFilterMap: StaticMapSchema = [2, n0, _SCRDFM,
+  0, 0, 64 | 0
+];
 export var AcceptAttachment$: StaticOperationSchema = [9, n0, _AA,
   { [_h]: ["POST", "/attachments/{AttachmentId}/accept", 200] }, () => AcceptAttachmentRequest$, () => AcceptAttachmentResponse$
 ];
@@ -2577,6 +3072,9 @@ export var AssociateCustomerGateway$: StaticOperationSchema = [9, n0, _ACG,
 ];
 export var AssociateLink$: StaticOperationSchema = [9, n0, _ALs,
   { [_h]: ["POST", "/global-networks/{GlobalNetworkId}/link-associations", 200] }, () => AssociateLinkRequest$, () => AssociateLinkResponse$
+];
+export var AssociateNetworkScopePrincipal$: StaticOperationSchema = [9, n0, _ANSP,
+  { [_h]: ["POST", "/network-scopes/{NetworkScopeId}/principals", 200] }, () => AssociateNetworkScopePrincipalRequest$, () => AssociateNetworkScopePrincipalResponse$
 ];
 export var AssociateTransitGatewayConnectPeer$: StaticOperationSchema = [9, n0, _ATGCP,
   { [_h]: ["POST", "/global-networks/{GlobalNetworkId}/transit-gateway-connect-peer-associations", 200] }, () => AssociateTransitGatewayConnectPeerRequest$, () => AssociateTransitGatewayConnectPeerResponse$
@@ -2611,11 +3109,23 @@ export var CreateGlobalNetwork$: StaticOperationSchema = [9, n0, _CGN,
 export var CreateLink$: StaticOperationSchema = [9, n0, _CLr,
   { [_h]: ["POST", "/global-networks/{GlobalNetworkId}/links", 200] }, () => CreateLinkRequest$, () => CreateLinkResponse$
 ];
+export var CreateNetworkScope$: StaticOperationSchema = [9, n0, _CNSr,
+  { [_h]: ["POST", "/network-scopes", 200] }, () => CreateNetworkScopeRequest$, () => CreateNetworkScopeResponse$
+];
 export var CreateSite$: StaticOperationSchema = [9, n0, _CSr,
   { [_h]: ["POST", "/global-networks/{GlobalNetworkId}/sites", 200] }, () => CreateSiteRequest$, () => CreateSiteResponse$
 ];
 export var CreateSiteToSiteVpnAttachment$: StaticOperationSchema = [9, n0, _CSTSVA,
   { [_h]: ["POST", "/site-to-site-vpn-attachments", 200] }, () => CreateSiteToSiteVpnAttachmentRequest$, () => CreateSiteToSiteVpnAttachmentResponse$
+];
+export var CreateSseConnect$: StaticOperationSchema = [9, n0, _CSC,
+  { [_h]: ["POST", "/sse-connects", 200] }, () => CreateSseConnectRequest$, () => CreateSseConnectResponse$
+];
+export var CreateSseConnectAttachment$: StaticOperationSchema = [9, n0, _CSCA,
+  { [_h]: ["POST", "/sse-connect-attachments", 200] }, () => CreateSseConnectAttachmentRequest$, () => CreateSseConnectAttachmentResponse$
+];
+export var CreateSseConnectTransitGatewayAttachment$: StaticOperationSchema = [9, n0, _CSCTGA,
+  { [_h]: ["POST", "/sse-connect-tgw-attachments", 200] }, () => CreateSseConnectTransitGatewayAttachmentRequest$, () => CreateSseConnectTransitGatewayAttachmentResponse$
 ];
 export var CreateTransitGatewayPeering$: StaticOperationSchema = [9, n0, _CTGP,
   { [_h]: ["POST", "/transit-gateway-peerings", 200] }, () => CreateTransitGatewayPeeringRequest$, () => CreateTransitGatewayPeeringResponse$
@@ -2656,6 +3166,9 @@ export var DeleteGlobalNetwork$: StaticOperationSchema = [9, n0, _DGN,
 export var DeleteLink$: StaticOperationSchema = [9, n0, _DLe,
   { [_h]: ["DELETE", "/global-networks/{GlobalNetworkId}/links/{LinkId}", 200] }, () => DeleteLinkRequest$, () => DeleteLinkResponse$
 ];
+export var DeleteNetworkScope$: StaticOperationSchema = [9, n0, _DNS,
+  { [_h]: ["DELETE", "/network-scopes/{NetworkScopeId}", 200] }, () => DeleteNetworkScopeRequest$, () => DeleteNetworkScopeResponse$
+];
 export var DeletePeering$: StaticOperationSchema = [9, n0, _DP,
   { [_h]: ["DELETE", "/peerings/{PeeringId}", 200] }, () => DeletePeeringRequest$, () => DeletePeeringResponse$
 ];
@@ -2664,6 +3177,12 @@ export var DeleteResourcePolicy$: StaticOperationSchema = [9, n0, _DRP,
 ];
 export var DeleteSite$: StaticOperationSchema = [9, n0, _DSe,
   { [_h]: ["DELETE", "/global-networks/{GlobalNetworkId}/sites/{SiteId}", 200] }, () => DeleteSiteRequest$, () => DeleteSiteResponse$
+];
+export var DeleteSseConnect$: StaticOperationSchema = [9, n0, _DSC,
+  { [_h]: ["DELETE", "/sse-connects/{SseConnectId}", 200] }, () => DeleteSseConnectRequest$, () => DeleteSseConnectResponse$
+];
+export var DeleteSseConnectTransitGatewayAttachment$: StaticOperationSchema = [9, n0, _DSCTGA,
+  { [_h]: ["DELETE", "/sse-connect-tgw-attachments/{SseConnectTransitGatewayAttachmentId}", 200] }, () => DeleteSseConnectTransitGatewayAttachmentRequest$, () => DeleteSseConnectTransitGatewayAttachmentResponse$
 ];
 export var DeregisterTransitGateway$: StaticOperationSchema = [9, n0, _DTG,
   { [_h]: ["DELETE", "/global-networks/{GlobalNetworkId}/transit-gateway-registrations/{TransitGatewayArn}", 200] }, () => DeregisterTransitGatewayRequest$, () => DeregisterTransitGatewayResponse$
@@ -2682,6 +3201,9 @@ export var DisassociateCustomerGateway$: StaticOperationSchema = [9, n0, _DCG,
 ];
 export var DisassociateLink$: StaticOperationSchema = [9, n0, _DLi,
   { [_h]: ["DELETE", "/global-networks/{GlobalNetworkId}/link-associations", 200] }, () => DisassociateLinkRequest$, () => DisassociateLinkResponse$
+];
+export var DisassociateNetworkScopePrincipal$: StaticOperationSchema = [9, n0, _DNSP,
+  { [_h]: ["DELETE", "/network-scopes/{NetworkScopeId}/principals/{Principal}", 200] }, () => DisassociateNetworkScopePrincipalRequest$, () => DisassociateNetworkScopePrincipalResponse$
 ];
 export var DisassociateTransitGatewayConnectPeer$: StaticOperationSchema = [9, n0, _DTGCP,
   { [_h]: ["DELETE", "/global-networks/{GlobalNetworkId}/transit-gateway-connect-peer-associations/{TransitGatewayConnectPeerArn}", 200] }, () => DisassociateTransitGatewayConnectPeerRequest$, () => DisassociateTransitGatewayConnectPeerResponse$
@@ -2749,6 +3271,9 @@ export var GetNetworkResources$: StaticOperationSchema = [9, n0, _GNR,
 export var GetNetworkRoutes$: StaticOperationSchema = [9, n0, _GNRe,
   { [_h]: ["POST", "/global-networks/{GlobalNetworkId}/network-routes", 200] }, () => GetNetworkRoutesRequest$, () => GetNetworkRoutesResponse$
 ];
+export var GetNetworkScope$: StaticOperationSchema = [9, n0, _GNS,
+  { [_h]: ["GET", "/network-scopes/{NetworkScopeId}", 200] }, () => GetNetworkScopeRequest$, () => GetNetworkScopeResponse$
+];
 export var GetNetworkTelemetry$: StaticOperationSchema = [9, n0, _GNT,
   { [_h]: ["GET", "/global-networks/{GlobalNetworkId}/network-telemetry", 200] }, () => GetNetworkTelemetryRequest$, () => GetNetworkTelemetryResponse$
 ];
@@ -2763,6 +3288,18 @@ export var GetSites$: StaticOperationSchema = [9, n0, _GS,
 ];
 export var GetSiteToSiteVpnAttachment$: StaticOperationSchema = [9, n0, _GSTSVA,
   { [_h]: ["GET", "/site-to-site-vpn-attachments/{AttachmentId}", 200] }, () => GetSiteToSiteVpnAttachmentRequest$, () => GetSiteToSiteVpnAttachmentResponse$
+];
+export var GetSseConnect$: StaticOperationSchema = [9, n0, _GSC,
+  { [_h]: ["GET", "/sse-connects/{SseConnectId}", 200] }, () => GetSseConnectRequest$, () => GetSseConnectResponse$
+];
+export var GetSseConnectAttachment$: StaticOperationSchema = [9, n0, _GSCA,
+  { [_h]: ["GET", "/sse-connect-attachments/{AttachmentId}", 200] }, () => GetSseConnectAttachmentRequest$, () => GetSseConnectAttachmentResponse$
+];
+export var GetSseConnectRoutes$: StaticOperationSchema = [9, n0, _GSCRet,
+  { [_h]: ["POST", "/sse-connects/{SseConnectId}/routes", 200] }, () => GetSseConnectRoutesRequest$, () => GetSseConnectRoutesResponse$
+];
+export var GetSseConnectTransitGatewayAttachment$: StaticOperationSchema = [9, n0, _GSCTGA,
+  { [_h]: ["GET", "/sse-connect-tgw-attachments/{SseConnectTransitGatewayAttachmentId}", 200] }, () => GetSseConnectTransitGatewayAttachmentRequest$, () => GetSseConnectTransitGatewayAttachmentResponse$
 ];
 export var GetTransitGatewayConnectPeerAssociations$: StaticOperationSchema = [9, n0, _GTGCPA,
   { [_h]: ["GET", "/global-networks/{GlobalNetworkId}/transit-gateway-connect-peer-associations", 200] }, () => GetTransitGatewayConnectPeerAssociationsRequest$, () => GetTransitGatewayConnectPeerAssociationsResponse$
@@ -2803,6 +3340,9 @@ export var ListContextStoreAssociations$: StaticOperationSchema = [9, n0, _LCSA,
 export var ListContextStores$: StaticOperationSchema = [9, n0, _LCS,
   { [_h]: ["GET", "/context-stores", 200] }, () => ListContextStoresRequest$, () => ListContextStoresResponse$
 ];
+export var ListCoreNetworkDryRunRoutes$: StaticOperationSchema = [9, n0, _LCNDRR,
+  { [_h]: ["POST", "/core-networks/{CoreNetworkId}/core-network-dry-run-routes", 200] }, () => ListCoreNetworkDryRunRoutesRequest$, () => ListCoreNetworkDryRunRoutesResponse$
+];
 export var ListCoreNetworkPolicyVersions$: StaticOperationSchema = [9, n0, _LCNPV,
   { [_h]: ["GET", "/core-networks/{CoreNetworkId}/core-network-policy-versions", 200] }, () => ListCoreNetworkPolicyVersionsRequest$, () => ListCoreNetworkPolicyVersionsResponse$
 ];
@@ -2815,11 +3355,26 @@ export var ListCoreNetworkRoutingInformation$: StaticOperationSchema = [9, n0, _
 export var ListCoreNetworks$: StaticOperationSchema = [9, n0, _LCN,
   { [_h]: ["GET", "/core-networks", 200] }, () => ListCoreNetworksRequest$, () => ListCoreNetworksResponse$
 ];
+export var ListNetworkScopePrincipals$: StaticOperationSchema = [9, n0, _LNSP,
+  { [_h]: ["GET", "/network-scopes/{NetworkScopeId}/principals", 200] }, () => ListNetworkScopePrincipalsRequest$, () => ListNetworkScopePrincipalsResponse$
+];
+export var ListNetworkScopes$: StaticOperationSchema = [9, n0, _LNS,
+  { [_h]: ["GET", "/network-scopes", 200] }, () => ListNetworkScopesRequest$, () => ListNetworkScopesResponse$
+];
 export var ListOrganizationServiceAccessStatus$: StaticOperationSchema = [9, n0, _LOSAS,
   { [_h]: ["GET", "/organizations/service-access", 200] }, () => ListOrganizationServiceAccessStatusRequest$, () => ListOrganizationServiceAccessStatusResponse$
 ];
 export var ListPeerings$: StaticOperationSchema = [9, n0, _LPi,
   { [_h]: ["GET", "/peerings", 200] }, () => ListPeeringsRequest$, () => ListPeeringsResponse$
+];
+export var ListSseConnects$: StaticOperationSchema = [9, n0, _LSC,
+  { [_h]: ["GET", "/sse-connects", 200] }, () => ListSseConnectsRequest$, () => ListSseConnectsResponse$
+];
+export var ListSseConnectTransitGatewayAttachments$: StaticOperationSchema = [9, n0, _LSCTGA,
+  { [_h]: ["GET", "/sse-connect-tgw-attachments", 200] }, () => ListSseConnectTransitGatewayAttachmentsRequest$, () => ListSseConnectTransitGatewayAttachmentsResponse$
+];
+export var ListSSERegions$: StaticOperationSchema = [9, n0, _LSSER,
+  { [_h]: ["GET", "/sse-regions", 200] }, () => ListSSERegionsRequest$, () => ListSSERegionsResponse$
 ];
 export var ListTagsForResource$: StaticOperationSchema = [9, n0, _LTFR,
   { [_h]: ["GET", "/tags/{ResourceArn}", 200] }, () => ListTagsForResourceRequest$, () => ListTagsForResourceResponse$
@@ -2844,6 +3399,9 @@ export var RemoveAttachmentRoutingPolicyLabel$: StaticOperationSchema = [9, n0, 
 ];
 export var RestoreCoreNetworkPolicyVersion$: StaticOperationSchema = [9, n0, _RCNPV,
   { [_h]: ["POST", "/core-networks/{CoreNetworkId}/core-network-policy-versions/{PolicyVersionId}/restore", 200] }, () => RestoreCoreNetworkPolicyVersionRequest$, () => RestoreCoreNetworkPolicyVersionResponse$
+];
+export var StartCoreNetworkPolicyDryRun$: StaticOperationSchema = [9, n0, _SCNPDR,
+  { [_h]: ["POST", "/core-networks/{CoreNetworkId}/core-network-policy-versions/{PolicyVersionId}/dry-run", 200] }, () => StartCoreNetworkPolicyDryRunRequest$, () => StartCoreNetworkPolicyDryRunResponse$
 ];
 export var StartOrganizationServiceAccessUpdate$: StaticOperationSchema = [9, n0, _SOSAU,
   { [_h]: ["POST", "/organizations/service-access", 200] }, () => StartOrganizationServiceAccessUpdateRequest$, () => StartOrganizationServiceAccessUpdateResponse$
@@ -2884,8 +3442,14 @@ export var UpdateLink$: StaticOperationSchema = [9, n0, _UL,
 export var UpdateNetworkResourceMetadata$: StaticOperationSchema = [9, n0, _UNRM,
   { [_h]: ["PATCH", "/global-networks/{GlobalNetworkId}/network-resources/{ResourceArn}/metadata", 200] }, () => UpdateNetworkResourceMetadataRequest$, () => UpdateNetworkResourceMetadataResponse$
 ];
+export var UpdateNetworkScope$: StaticOperationSchema = [9, n0, _UNS,
+  { [_h]: ["PATCH", "/network-scopes/{NetworkScopeId}", 200] }, () => UpdateNetworkScopeRequest$, () => UpdateNetworkScopeResponse$
+];
 export var UpdateSite$: StaticOperationSchema = [9, n0, _USp,
   { [_h]: ["PATCH", "/global-networks/{GlobalNetworkId}/sites/{SiteId}", 200] }, () => UpdateSiteRequest$, () => UpdateSiteResponse$
+];
+export var UpdateSseConnect$: StaticOperationSchema = [9, n0, _USC,
+  { [_h]: ["PATCH", "/sse-connects/{SseConnectId}", 200] }, () => UpdateSseConnectRequest$, () => UpdateSseConnectResponse$
 ];
 export var UpdateVpcAttachment$: StaticOperationSchema = [9, n0, _UVA,
   { [_h]: ["PATCH", "/vpc-attachments/{AttachmentId}", 200] }, () => UpdateVpcAttachmentRequest$, () => UpdateVpcAttachmentResponse$

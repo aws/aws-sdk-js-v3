@@ -21,6 +21,8 @@ import type {
   SessionKeyDerivationMode,
   SymmetricKeyAlgorithm,
   WrappedKeyMaterialFormat,
+  ZkaEncryptionMode,
+  ZkaMacAlgorithm,
 } from "./enums";
 
 /**
@@ -882,6 +884,54 @@ export interface SymmetricEncryptionAttributes {
 }
 
 /**
+ * <p>Parameters that are required to decrypt ciphertext using a DK (ZKA) key.</p>
+ * @public
+ */
+export interface ZkaDecryptAttributes {
+  /**
+   * <p>The block cipher method to use for decryption.</p>
+   * @public
+   */
+  Mode: ZkaEncryptionMode | undefined;
+
+  /**
+   * <p>The random value that you receive from the encrypting party to derive the data session key.</p>
+   * @public
+   */
+  RandomValue: string | undefined;
+
+  /**
+   * <p>An input used to provide the initial state. This value must be 16 hexadecimal characters. If no value is provided, Amazon Web Services Payment Cryptography defaults it to zero.</p>
+   * @public
+   */
+  InitializationVector?: string | undefined;
+}
+
+/**
+ * <p>Parameters that are required to encrypt plaintext data using a DK (ZKA) key.</p>
+ * @public
+ */
+export interface ZkaEncryptAttributes {
+  /**
+   * <p>The block cipher method to use for encryption.</p>
+   * @public
+   */
+  Mode: ZkaEncryptionMode | undefined;
+
+  /**
+   * <p>The random value to derive the data session key. If no value is provided, Amazon Web Services Payment Cryptography generates one and returns it in the response.</p>
+   * @public
+   */
+  RandomValue?: string | undefined;
+
+  /**
+   * <p>An input used to provide the initial state. This value must be 16 hexadecimal characters. If no value is provided, Amazon Web Services Payment Cryptography defaults it to zero.</p>
+   * @public
+   */
+  InitializationVector?: string | undefined;
+}
+
+/**
  * <p>Parameters that are required to perform encryption and decryption operations.</p>
  * @public
  */
@@ -890,6 +940,8 @@ export type EncryptionDecryptionAttributes =
   | EncryptionDecryptionAttributes.DukptMember
   | EncryptionDecryptionAttributes.EmvMember
   | EncryptionDecryptionAttributes.SymmetricMember
+  | EncryptionDecryptionAttributes.ZkaDecryptMember
+  | EncryptionDecryptionAttributes.ZkaEncryptMember
   | EncryptionDecryptionAttributes.$UnknownMember;
 
 /**
@@ -905,6 +957,8 @@ export namespace EncryptionDecryptionAttributes {
     Asymmetric?: never;
     Dukpt?: never;
     Emv?: never;
+    ZkaEncrypt?: never;
+    ZkaDecrypt?: never;
     $unknown?: never;
   }
 
@@ -917,6 +971,8 @@ export namespace EncryptionDecryptionAttributes {
     Asymmetric: AsymmetricEncryptionAttributes;
     Dukpt?: never;
     Emv?: never;
+    ZkaEncrypt?: never;
+    ZkaDecrypt?: never;
     $unknown?: never;
   }
 
@@ -929,6 +985,8 @@ export namespace EncryptionDecryptionAttributes {
     Asymmetric?: never;
     Dukpt: DukptEncryptionAttributes;
     Emv?: never;
+    ZkaEncrypt?: never;
+    ZkaDecrypt?: never;
     $unknown?: never;
   }
 
@@ -941,6 +999,36 @@ export namespace EncryptionDecryptionAttributes {
     Asymmetric?: never;
     Dukpt?: never;
     Emv: EmvEncryptionAttributes;
+    ZkaEncrypt?: never;
+    ZkaDecrypt?: never;
+    $unknown?: never;
+  }
+
+  /**
+   * <p>Parameters for plaintext encryption using DK (ZKA) keys. You can use these parameters only with <code>EncryptData</code>.</p>
+   * @public
+   */
+  export interface ZkaEncryptMember {
+    Symmetric?: never;
+    Asymmetric?: never;
+    Dukpt?: never;
+    Emv?: never;
+    ZkaEncrypt: ZkaEncryptAttributes;
+    ZkaDecrypt?: never;
+    $unknown?: never;
+  }
+
+  /**
+   * <p>Parameters for ciphertext decryption using DK (ZKA) keys. You can use these parameters only with <code>DecryptData</code>.</p>
+   * @public
+   */
+  export interface ZkaDecryptMember {
+    Symmetric?: never;
+    Asymmetric?: never;
+    Dukpt?: never;
+    Emv?: never;
+    ZkaEncrypt?: never;
+    ZkaDecrypt: ZkaDecryptAttributes;
     $unknown?: never;
   }
 
@@ -952,6 +1040,8 @@ export namespace EncryptionDecryptionAttributes {
     Asymmetric?: never;
     Dukpt?: never;
     Emv?: never;
+    ZkaEncrypt?: never;
+    ZkaDecrypt?: never;
     $unknown: [string, any];
   }
 
@@ -964,6 +1054,8 @@ export namespace EncryptionDecryptionAttributes {
     Asymmetric: (value: AsymmetricEncryptionAttributes) => T;
     Dukpt: (value: DukptEncryptionAttributes) => T;
     Emv: (value: EmvEncryptionAttributes) => T;
+    ZkaEncrypt: (value: ZkaEncryptAttributes) => T;
+    ZkaDecrypt: (value: ZkaDecryptAttributes) => T;
     _: (name: string, value: any) => T;
   }
 }
@@ -1539,6 +1631,12 @@ export interface EncryptDataOutput {
    * @public
    */
   CipherText: string | undefined;
+
+  /**
+   * <p>This is the random value used to derive the data session key. Amazon Web Services Payment Cryptography returns it only when <code>EncryptionAttributes</code> is <code>ZkaEncrypt</code>. If you provided a <code>RandomValue</code> in the request, this is the same value.</p>
+   * @public
+   */
+  RandomValue?: string | undefined;
 }
 
 /**
@@ -2078,6 +2176,42 @@ export interface MacAlgorithmEmv {
 }
 
 /**
+ * <p>Parameters required for DK (ZKA) MAC generation.</p>
+ * @public
+ */
+export interface MacAlgorithmZkaGenerate {
+  /**
+   * <p>The encryption algorithm for MAC generation.</p>
+   * @public
+   */
+  Algorithm: ZkaMacAlgorithm | undefined;
+
+  /**
+   * <p>The random value to derive the MAC session key. If no value is provided, Amazon Web Services Payment Cryptography generates one and returns it in the response.</p>
+   * @public
+   */
+  RandomValue?: string | undefined;
+}
+
+/**
+ * <p>Parameters required for DK (ZKA) MAC verification.</p>
+ * @public
+ */
+export interface MacAlgorithmZkaVerify {
+  /**
+   * <p>The encryption algorithm for MAC verification.</p>
+   * @public
+   */
+  Algorithm: ZkaMacAlgorithm | undefined;
+
+  /**
+   * <p>The random value that you receive from the generating party to derive the MAC session key.</p>
+   * @public
+   */
+  RandomValue: string | undefined;
+}
+
+/**
  * <p>Parameters that are required for DUKPT, HMAC, or EMV MAC generation or verification.</p>
  * @public
  */
@@ -2087,6 +2221,8 @@ export type MacAttributes =
   | MacAttributes.DukptIso9797Algorithm1Member
   | MacAttributes.DukptIso9797Algorithm3Member
   | MacAttributes.EmvMacMember
+  | MacAttributes.ZkaGenerateMember
+  | MacAttributes.ZkaVerifyMember
   | MacAttributes.$UnknownMember;
 
 /**
@@ -2094,7 +2230,7 @@ export type MacAttributes =
  */
 export namespace MacAttributes {
   /**
-   * <p>The encryption algorithm for MAC generation or verification.</p>
+   * <p>The encryption algorithm for MAC generation or verification.</p> <p>For HMAC, the algorithm you choose depends on the key algorithm of the <code>TR31_M7_HMAC_KEY</code> key:</p> <ul> <li> <p> <code>HMAC</code>: the key algorithm must be <code>HMAC_SHA224</code>, <code>HMAC_SHA256</code>, <code>HMAC_SHA384</code>, or <code>HMAC_SHA512</code>. The hash algorithm is the one set by the key.</p> </li> <li> <p> <code>HMAC_SHA224</code>, <code>HMAC_SHA256</code>, <code>HMAC_SHA384</code>, and <code>HMAC_SHA512</code>: the key algorithm must be <code>TDES_2KEY</code>, <code>TDES_3KEY</code>, <code>AES_128</code>, <code>AES_192</code>, or <code>AES_256</code>. You cannot use these values with an <code>HMAC_SHA*</code> key; use <code>HMAC</code> instead.</p> </li> </ul>
    * @public
    */
   export interface AlgorithmMember {
@@ -2103,6 +2239,8 @@ export namespace MacAttributes {
     DukptIso9797Algorithm1?: never;
     DukptIso9797Algorithm3?: never;
     DukptCmac?: never;
+    ZkaGenerate?: never;
+    ZkaVerify?: never;
     $unknown?: never;
   }
 
@@ -2116,6 +2254,8 @@ export namespace MacAttributes {
     DukptIso9797Algorithm1?: never;
     DukptIso9797Algorithm3?: never;
     DukptCmac?: never;
+    ZkaGenerate?: never;
+    ZkaVerify?: never;
     $unknown?: never;
   }
 
@@ -2129,6 +2269,8 @@ export namespace MacAttributes {
     DukptIso9797Algorithm1: MacAlgorithmDukpt;
     DukptIso9797Algorithm3?: never;
     DukptCmac?: never;
+    ZkaGenerate?: never;
+    ZkaVerify?: never;
     $unknown?: never;
   }
 
@@ -2142,6 +2284,8 @@ export namespace MacAttributes {
     DukptIso9797Algorithm1?: never;
     DukptIso9797Algorithm3: MacAlgorithmDukpt;
     DukptCmac?: never;
+    ZkaGenerate?: never;
+    ZkaVerify?: never;
     $unknown?: never;
   }
 
@@ -2155,6 +2299,38 @@ export namespace MacAttributes {
     DukptIso9797Algorithm1?: never;
     DukptIso9797Algorithm3?: never;
     DukptCmac: MacAlgorithmDukpt;
+    ZkaGenerate?: never;
+    ZkaVerify?: never;
+    $unknown?: never;
+  }
+
+  /**
+   * <p>Parameters that are required for MAC generation using a DK (ZKA) key. You can use these parameters only with <code>GenerateMac</code>.</p>
+   * @public
+   */
+  export interface ZkaGenerateMember {
+    Algorithm?: never;
+    EmvMac?: never;
+    DukptIso9797Algorithm1?: never;
+    DukptIso9797Algorithm3?: never;
+    DukptCmac?: never;
+    ZkaGenerate: MacAlgorithmZkaGenerate;
+    ZkaVerify?: never;
+    $unknown?: never;
+  }
+
+  /**
+   * <p>Parameters that are required for MAC verification using a DK (ZKA) key. You can use these parameters only with <code>VerifyMac</code>.</p>
+   * @public
+   */
+  export interface ZkaVerifyMember {
+    Algorithm?: never;
+    EmvMac?: never;
+    DukptIso9797Algorithm1?: never;
+    DukptIso9797Algorithm3?: never;
+    DukptCmac?: never;
+    ZkaGenerate?: never;
+    ZkaVerify: MacAlgorithmZkaVerify;
     $unknown?: never;
   }
 
@@ -2167,6 +2343,8 @@ export namespace MacAttributes {
     DukptIso9797Algorithm1?: never;
     DukptIso9797Algorithm3?: never;
     DukptCmac?: never;
+    ZkaGenerate?: never;
+    ZkaVerify?: never;
     $unknown: [string, any];
   }
 
@@ -2180,6 +2358,8 @@ export namespace MacAttributes {
     DukptIso9797Algorithm1: (value: MacAlgorithmDukpt) => T;
     DukptIso9797Algorithm3: (value: MacAlgorithmDukpt) => T;
     DukptCmac: (value: MacAlgorithmDukpt) => T;
+    ZkaGenerate: (value: MacAlgorithmZkaGenerate) => T;
+    ZkaVerify: (value: MacAlgorithmZkaVerify) => T;
     _: (name: string, value: any) => T;
   }
 }
@@ -2207,7 +2387,7 @@ export interface GenerateMacInput {
   GenerationAttributes: MacAttributes | undefined;
 
   /**
-   * <p>The length of a MAC under generation.</p>
+   * <p>The length of a MAC under generation. The unit and valid values depend on the MAC algorithm:</p> <ul> <li> <p> <code>ISO9797_ALGORITHM1</code>, <code>ISO9797_ALGORITHM3</code>, and <code>CMAC</code> with a TDES key: 8 or 16 hexadecimal characters.</p> </li> <li> <p> <code>CMAC</code> with an AES key: 8, 16, or 32 hexadecimal characters.</p> </li> <li> <p> <code>AS2805_4_1</code>: 8 hexadecimal characters.</p> </li> <li> <p> <code>DukptCmac</code>, <code>DukptIso9797Algorithm1</code>, and <code>DukptIso9797Algorithm3</code>:</p> <ul> <li> <p>TDES working key: 8 or 16 hexadecimal characters.</p> </li> <li> <p>AES working key: 8, 16, or 32 hexadecimal characters.</p> </li> </ul> </li> <li> <p> <code>EmvMac</code>: 4 or 8 bytes.</p> </li> <li> <p> <code>ZkaGenerate</code>: 8 or 16 hexadecimal characters.</p> </li> <li> <p>HMAC: this value is currently ignored. The MAC is always the full output of the hash algorithm: 56, 64, 96, or 128 hexadecimal characters for SHA-224, SHA-256, SHA-384, or SHA-512.</p> </li> </ul>
    * @public
    */
   MacLength?: number | undefined;
@@ -2234,6 +2414,12 @@ export interface GenerateMacOutput {
    * @public
    */
   Mac: string | undefined;
+
+  /**
+   * <p>This is the random value used to derive the MAC session key. Amazon Web Services Payment Cryptography returns it only when <code>GenerationAttributes</code> is <code>ZkaGenerate</code>. If you provided a <code>RandomValue</code> in the request, this is the same value.</p>
+   * @public
+   */
+  RandomValue?: string | undefined;
 }
 
 /**
@@ -2904,6 +3090,18 @@ export namespace IncomingKeyMaterial {
 }
 
 /**
+ * <p>Parameter information to use an incoming PEK derived from a DK (ZKA) key.</p>
+ * @public
+ */
+export interface IncomingZkaPekDerivationAttributes {
+  /**
+   * <p>The random value that you receive from the sending party to derive the incoming PIN block session key.</p>
+   * @public
+   */
+  RandomValue: string | undefined;
+}
+
+/**
  * <p>Parameter information of the TR31WrappedKeyBlock containing the transaction key wrapped using a KEK.</p>
  * @public
  */
@@ -2952,6 +3150,18 @@ export namespace OutgoingKeyMaterial {
     Tr31KeyBlock: (value: OutgoingTr31KeyBlock) => T;
     _: (name: string, value: any) => T;
   }
+}
+
+/**
+ * <p>Parameter information to use an outgoing PEK derived from a DK (ZKA) key. Amazon Web Services Payment Cryptography generates the random value for the derivation and returns it in the response.</p>
+ * @public
+ */
+export interface OutgoingZkaPekDerivationAttributes {
+  /**
+   * <p>Amazon Web Services Payment Cryptography generates this value. You can't specify it.</p>
+   * @public
+   */
+  RandomValue?: string | undefined;
 }
 
 /**
@@ -3293,13 +3503,13 @@ export namespace TranslationIsoFormats {
  */
 export interface TranslatePinDataInput {
   /**
-   * <p>The <code>keyARN</code> of the encryption key under which incoming PIN block data is encrypted. This key type can be PEK or BDK.</p> <p>For dynamic keys, it is the <code>keyARN</code> of KEK of the TR-31 wrapped PEK. For ECDH, it is the <code>keyARN</code> of the asymmetric ECC key.</p>
+   * <p>The <code>keyARN</code> of the encryption key under which incoming PIN block data is encrypted. This key type can be PEK, BDK, or DK (ZKA) key.</p> <p>For dynamic keys, it is the <code>keyARN</code> of KEK of the TR-31 wrapped PEK. For ECDH, it is the <code>keyARN</code> of the asymmetric ECC key.</p>
    * @public
    */
   IncomingKeyIdentifier: string | undefined;
 
   /**
-   * <p>The <code>keyARN</code> of the encryption key for encrypting outgoing PIN block data. This key type can be PEK or BDK.</p> <p>For ECDH, it is the <code>keyARN</code> of the asymmetric ECC key.</p>
+   * <p>The <code>keyARN</code> of the encryption key for encrypting outgoing PIN block data. This key type can be PEK, BDK, or DK (ZKA) key.</p> <p>For ECDH, it is the <code>keyARN</code> of the asymmetric ECC key.</p>
    * @public
    */
   OutgoingKeyIdentifier: string | undefined;
@@ -3351,6 +3561,18 @@ export interface TranslatePinDataInput {
    * @public
    */
   IncomingAs2805Attributes?: As2805PekDerivationAttributes | undefined;
+
+  /**
+   * <p>The attributes and values to use for incoming DK (ZKA) key for PIN block translation. These attributes are required when the incoming key is a DK (ZKA) key, and you can't use them with any other incoming key.</p>
+   * @public
+   */
+  IncomingZkaAttributes?: IncomingZkaPekDerivationAttributes | undefined;
+
+  /**
+   * <p>The attributes and values to use for outgoing DK (ZKA) key after PIN block translation. These attributes are optional, and you can use them only when the outgoing key is a DK (ZKA) key.</p>
+   * @public
+   */
+  OutgoingZkaAttributes?: OutgoingZkaPekDerivationAttributes | undefined;
 }
 
 /**
@@ -3374,6 +3596,12 @@ export interface TranslatePinDataOutput {
    * @public
    */
   KeyCheckValue: string | undefined;
+
+  /**
+   * <p>This is the random value used to derive the outgoing PIN block session key. Amazon Web Services Payment Cryptography returns it only when the outgoing key is a DK (ZKA) key.</p>
+   * @public
+   */
+  RandomValue?: string | undefined;
 }
 
 /**
@@ -3515,7 +3743,7 @@ export interface VerifyMacInput {
   VerificationAttributes: MacAttributes | undefined;
 
   /**
-   * <p>The length of the MAC.</p>
+   * <p>The length of the MAC. The unit and valid values depend on the MAC algorithm:</p> <ul> <li> <p> <code>ISO9797_ALGORITHM1</code>, <code>ISO9797_ALGORITHM3</code>, and <code>CMAC</code> with a TDES key: 8 or 16 hexadecimal characters.</p> </li> <li> <p> <code>CMAC</code> with an AES key: 8, 16, or 32 hexadecimal characters.</p> </li> <li> <p> <code>AS2805_4_1</code>: 8 hexadecimal characters.</p> </li> <li> <p> <code>DukptCmac</code>, <code>DukptIso9797Algorithm1</code>, and <code>DukptIso9797Algorithm3</code>:</p> <ul> <li> <p>TDES working key: 8 or 16 hexadecimal characters.</p> </li> <li> <p>AES working key: 8, 16, or 32 hexadecimal characters.</p> </li> </ul> </li> <li> <p> <code>EmvMac</code>: 4 or 8 bytes.</p> </li> <li> <p> <code>ZkaVerify</code>: 8 or 16 hexadecimal characters.</p> </li> <li> <p>HMAC: this value is currently ignored. <code>Mac</code> must be the full output of the hash algorithm: 56, 64, 96, or 128 hexadecimal characters for SHA-224, SHA-256, SHA-384, or SHA-512.</p> </li> </ul> <p>For <code>ISO9797_ALGORITHM1</code>, <code>ISO9797_ALGORITHM3</code>, <code>CMAC</code>, and <code>ZkaVerify</code>, the number of hexadecimal characters in <code>Mac</code> must equal this value.</p>
    * @public
    */
   MacLength?: number | undefined;
@@ -3650,7 +3878,7 @@ export interface VerifyPinDataInput {
   PinBlockFormat: PinBlockFormatForPinData | undefined;
 
   /**
-   * <p>The length of PIN being verified.</p>
+   * <p>The length of PIN being verified. This value can be from 4 to 12 digits. If you do not specify this parameter, the entire PIN length that is protected by the offset value is validated.</p> <important> <p>If you want to validate only a part of the PIN, use the <code>PinDataLength</code> parameter. For example, if <code>PinDataLength</code> is set to 4 but the actual PIN is 6 digits, only the rightmost 4 digits are validated and 2 digits are not checked. You might do this intentionally if the cardholder PIN is 6 digits but the incoming PIN is only 4 digits, such as when the incoming network or merchant only supports a 4-digit PIN.</p> </important>
    * @public
    */
   PinDataLength?: number | undefined;

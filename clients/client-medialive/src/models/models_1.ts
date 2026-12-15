@@ -30,6 +30,48 @@ import type {
   GlobalConfigurationLowFramerateInputs,
   GlobalConfigurationOutputLockingMode,
   GlobalConfigurationOutputTimingSource,
+  H264AdaptiveQuantization,
+  H264AllowExplicitWeightedPrediction,
+  H264ColorMetadata,
+  H264EntropyEncoding,
+  H264FlickerAq,
+  H264ForceFieldPictures,
+  H264FramerateControl,
+  H264GopBReference,
+  H264GopSizeUnits,
+  H264Level,
+  H264LookAheadRateControl,
+  H264ParControl,
+  H264Profile,
+  H264QualityLevel,
+  H264RateControlMode,
+  H264ScanType,
+  H264SceneChangeDetect,
+  H264SpatialAq,
+  H264SubGopLength,
+  H264Syntax,
+  H264TemporalAq,
+  H264TimecodeInsertionBehavior,
+  H265AdaptiveQuantization,
+  H265AlternativeTransferFunction,
+  H265ColorMetadata,
+  H265Deblocking,
+  H265FlickerAq,
+  H265GopBReference,
+  H265GopSizeUnits,
+  H265Level,
+  H265LookAheadRateControl,
+  H265MvOverPictureBoundaries,
+  H265MvTemporalPredictor,
+  H265Profile,
+  H265RateControlMode,
+  H265ScanType,
+  H265SceneChangeDetect,
+  H265SubGopLength,
+  H265Tier,
+  H265TilePadding,
+  H265TimecodeInsertionBehavior,
+  H265TreeblockSize,
   InputClass,
   InputDeviceCodec,
   InputDeviceConfiguredInput,
@@ -85,7 +127,9 @@ import type {
 import type {
   AudioDescription,
   AudioFeedInput,
+  AutoFilterSettings,
   Av1Settings,
+  BandwidthReductionFilterSettings,
   BatchFailedResultModel,
   BatchSuccessfulResultModel,
   CaptionDescription,
@@ -99,6 +143,7 @@ import type {
   ClusterAlert,
   ClusterNetworkSettings,
   ColorCorrection,
+  ColorSpacePassthroughSettings,
   DescribeAnywhereSettings,
   DescribeChannelPlacementGroupSummary,
   DescribeClusterSummary,
@@ -110,8 +155,10 @@ import type {
   EventBridgeRuleTemplateSummary,
   EventBridgeRuleTemplateTarget,
   FrameCaptureSettings,
-  H264Settings,
-  H265Settings,
+  H264ColorSpaceSettings,
+  H264FilterSettings,
+  Hdr10Settings,
+  Hlg2020Settings,
   Input,
   InputAttachment,
   InputDestination,
@@ -134,11 +181,12 @@ import type {
   InterfaceMappingUpdateRequest,
   IpPool,
   IpPoolCreateRequest,
-  IpPoolUpdateRequest,
+  JpegXsInputSpecification,
   MaintenanceStatus,
   MediaConnectFlow,
   MediaConnectFlowRequest,
   MediaResourceNeighbor,
+  MotionGraphicsOverlay,
   MulticastSettings,
   MulticastSourceCreateRequest,
   MulticastSourceUpdateRequest,
@@ -149,10 +197,14 @@ import type {
   MultiplexSummary,
   NodeInterfaceMapping,
   NodeInterfaceMappingCreateRequest,
+  NoneFilterSettings,
   Offering,
   OutputDestination,
   OutputGroup,
+  PerceptualFilterSettings,
   PipelineDetail,
+  Rec601Settings,
+  Rec709Settings,
   RenewalSettings,
   Reservation,
   ReservationResourceSpecification,
@@ -160,7 +212,6 @@ import type {
   RouteCreateRequest,
   RouterDestinationSettings,
   RouterInputSettings,
-  RouteUpdateRequest,
   ScheduleAction,
   SdiSourceMapping,
   SdiSourceSummary,
@@ -174,6 +225,735 @@ import type {
   TransferringInputDeviceSummary,
   VpcOutputSettingsDescription,
 } from "./models_0";
+
+/**
+ * H264 Settings
+ * @public
+ */
+export interface H264Settings {
+  /**
+   * Enables or disables adaptive quantization (AQ), which is a technique MediaLive can apply to video on a frame-by-frame basis to produce more compression without losing quality. There are three types of adaptive quantization: spatial, temporal, and flicker. We recommend that you set the field to Auto. For more information about all the options, see the topic about video adaptive quantization in the MediaLive user guide.
+   * @public
+   */
+  AdaptiveQuantization?: H264AdaptiveQuantization | undefined;
+
+  /**
+   * Indicates that AFD values will be written into the output stream.  If afdSignaling is "auto", the system will try to preserve the input AFD value (in cases where multiple AFD values are valid). If set to "fixed", the AFD value will be the value configured in the fixedAfd parameter.
+   * @public
+   */
+  AfdSignaling?: AfdSignaling | undefined;
+
+  /**
+   * Average bitrate in bits/second. Required when the rate control mode is VBR or CBR. Not used for QVBR. In an MS Smooth output group, each output must have a unique value when its bitrate is rounded down to the nearest multiple of 1000.
+   * @public
+   */
+  Bitrate?: number | undefined;
+
+  /**
+   * Percentage of the buffer that should initially be filled (HRD buffer model).
+   * @public
+   */
+  BufFillPct?: number | undefined;
+
+  /**
+   * Size of buffer (HRD buffer model) in bits.
+   * @public
+   */
+  BufSize?: number | undefined;
+
+  /**
+   * Includes colorspace metadata in the output.
+   * @public
+   */
+  ColorMetadata?: H264ColorMetadata | undefined;
+
+  /**
+   * Specify the type of color space to apply or choose to pass through. The default is to pass through the color space that is in the source.
+   * @public
+   */
+  ColorSpaceSettings?: H264ColorSpaceSettings | undefined;
+
+  /**
+   * Entropy encoding mode.  Use cabac (must be in Main or High profile) or cavlc.
+   * @public
+   */
+  EntropyEncoding?: H264EntropyEncoding | undefined;
+
+  /**
+   * Optional. Both filters reduce bandwidth by removing imperceptible details. You can enable one of the filters. We
+   * recommend that you try both filters and observe the results to decide which one to use.
+   *
+   * The Temporal Filter reduces bandwidth by removing imperceptible details in the content. It combines perceptual
+   * filtering and motion compensated temporal filtering (MCTF). It operates independently of the compression level.
+   *
+   * The Bandwidth Reduction filter is a perceptual filter located within the encoding loop. It adapts to the current
+   * compression level to filter imperceptible signals. This filter works only when the resolution is 1080p or lower.
+   * @public
+   */
+  FilterSettings?: H264FilterSettings | undefined;
+
+  /**
+   * Four bit AFD value to write on all frames of video in the output stream. Only valid when afdSignaling is set to 'Fixed'.
+   * @public
+   */
+  FixedAfd?: FixedAfd | undefined;
+
+  /**
+   * Flicker AQ makes adjustments within each frame to reduce flicker or 'pop' on I-frames. The value to enter in this field depends on the value in the Adaptive quantization field. For more information, see the topic about video adaptive quantization in the MediaLive user guide.
+   * @public
+   */
+  FlickerAq?: H264FlickerAq | undefined;
+
+  /**
+   * This setting applies only when scan type is "interlaced." It controls whether coding is performed on a field basis or on a frame basis. (When the video is progressive, the coding is always performed on a frame basis.)
+   * enabled: Force MediaLive to code on a field basis, so that odd and even sets of fields are coded separately.
+   * disabled: Code the two sets of fields separately (on a field basis) or together (on a frame basis using PAFF), depending on what is most appropriate for the content.
+   * @public
+   */
+  ForceFieldPictures?: H264ForceFieldPictures | undefined;
+
+  /**
+   * This field indicates how the output video frame rate is specified.  If "specified" is selected then the output video frame rate is determined by framerateNumerator and framerateDenominator, else if "initializeFromSource" is selected then the output video frame rate will be set equal to the input video frame rate of the first input.
+   * @public
+   */
+  FramerateControl?: H264FramerateControl | undefined;
+
+  /**
+   * Framerate denominator.
+   * @public
+   */
+  FramerateDenominator?: number | undefined;
+
+  /**
+   * Framerate numerator - framerate is a fraction, e.g. 24000 / 1001 = 23.976 fps.
+   * @public
+   */
+  FramerateNumerator?: number | undefined;
+
+  /**
+   * Documentation update needed
+   * @public
+   */
+  GopBReference?: H264GopBReference | undefined;
+
+  /**
+   * Frequency of closed GOPs. In streaming applications, it is recommended that this be set to 1 so a decoder joining mid-stream will receive an IDR frame as quickly as possible. Setting this value to 0 will break output segmenting.
+   * @public
+   */
+  GopClosedCadence?: number | undefined;
+
+  /**
+   * Number of B-frames between reference frames.
+   * @public
+   */
+  GopNumBFrames?: number | undefined;
+
+  /**
+   * GOP size (keyframe interval) in units of either frames or seconds per gopSizeUnits.
+   * If gopSizeUnits is frames, gopSize must be an integer and must be greater than or equal to 1.
+   * If gopSizeUnits is seconds, gopSize must be greater than 0, but need not be an integer.
+   * @public
+   */
+  GopSize?: number | undefined;
+
+  /**
+   * Indicates if the gopSize is specified in frames or seconds. If seconds the system will convert the gopSize into a frame count at run time.
+   * @public
+   */
+  GopSizeUnits?: H264GopSizeUnits | undefined;
+
+  /**
+   * H.264 Level.
+   * @public
+   */
+  Level?: H264Level | undefined;
+
+  /**
+   * Amount of lookahead. A value of low can decrease latency and memory usage, while high can produce better quality for certain content.
+   * @public
+   */
+  LookAheadRateControl?: H264LookAheadRateControl | undefined;
+
+  /**
+   * For QVBR: See the tooltip for Quality level
+   *
+   * For VBR: Set the maximum bitrate in order to accommodate expected spikes in the complexity of the video.
+   * @public
+   */
+  MaxBitrate?: number | undefined;
+
+  /**
+   * Only meaningful if sceneChangeDetect is set to enabled.  Defaults to 5 if multiplex rate control is used.  Enforces separation between repeated (cadence) I-frames and I-frames inserted by Scene Change Detection. If a scene change I-frame is within I-interval frames of a cadence I-frame, the GOP is shrunk and/or stretched to the scene change I-frame. GOP stretch requires enabling lookahead as well as setting I-interval. The normal cadence resumes for the next GOP. Note: Maximum GOP stretch = GOP size + Min-I-interval - 1
+   * @public
+   */
+  MinIInterval?: number | undefined;
+
+  /**
+   * Number of reference frames to use. The encoder may use more than requested if using B-frames and/or interlaced encoding.
+   * @public
+   */
+  NumRefFrames?: number | undefined;
+
+  /**
+   * This field indicates how the output pixel aspect ratio is specified.  If "specified" is selected then the output video pixel aspect ratio is determined by parNumerator and parDenominator, else if "initializeFromSource" is selected then the output pixsel aspect ratio will be set equal to the input video pixel aspect ratio of the first input.
+   * @public
+   */
+  ParControl?: H264ParControl | undefined;
+
+  /**
+   * Pixel Aspect Ratio denominator.
+   * @public
+   */
+  ParDenominator?: number | undefined;
+
+  /**
+   * Pixel Aspect Ratio numerator.
+   * @public
+   */
+  ParNumerator?: number | undefined;
+
+  /**
+   * H.264 Profile.
+   * @public
+   */
+  Profile?: H264Profile | undefined;
+
+  /**
+   * Leave as STANDARD_QUALITY or choose a different value (which might result in additional costs to run the channel).
+   * - ENHANCED_QUALITY: Produces a slightly better video quality without an increase in the bitrate. Has an effect only when the Rate control mode is QVBR or CBR. If this channel is in a MediaLive multiplex, the value must be ENHANCED_QUALITY.
+   * - STANDARD_QUALITY: Valid for any Rate control mode.
+   * @public
+   */
+  QualityLevel?: H264QualityLevel | undefined;
+
+  /**
+   * Controls the target quality for the video encode. Applies only when the rate control mode is QVBR. You can set a target quality or you can let MediaLive determine the best quality. To set a target quality, enter values in the QVBR quality level field and the Max bitrate field. Enter values that suit your most important viewing devices. Recommended values are:
+   * - Primary screen: Quality level: 8 to 10. Max bitrate: 4M
+   * - PC or tablet: Quality level: 7. Max bitrate: 1.5M to 3M
+   * - Smartphone: Quality level: 6. Max bitrate: 1M to 1.5M
+   * To let MediaLive decide, leave the QVBR quality level field empty, and in Max bitrate enter the maximum rate you want in the video. For more information, see the section called "Video - rate control mode" in the MediaLive user guide
+   * @public
+   */
+  QvbrQualityLevel?: number | undefined;
+
+  /**
+   * Rate control mode.
+   *
+   * QVBR: Quality will match the specified quality level except when it is constrained by the
+   * maximum bitrate.  Recommended if you or your viewers pay for bandwidth.
+   *
+   * VBR: Quality and bitrate vary, depending on the video complexity. Recommended instead of QVBR
+   * if you want to maintain a specific average bitrate over the duration of the channel.
+   *
+   * CBR: Quality varies, depending on the video complexity. Recommended only if you distribute
+   * your assets to devices that cannot handle variable bitrates.
+   *
+   * Multiplex: This rate control mode is only supported (and is required) when the video is being
+   * delivered to a MediaLive Multiplex in which case the rate control configuration is controlled
+   * by the properties within the Multiplex Program.
+   * @public
+   */
+  RateControlMode?: H264RateControlMode | undefined;
+
+  /**
+   * Sets the scan type of the output to progressive or top-field-first interlaced.
+   * @public
+   */
+  ScanType?: H264ScanType | undefined;
+
+  /**
+   * Scene change detection.
+   *
+   * - On: inserts I-frames when scene change is detected.
+   * - Off: does not force an I-frame when scene change is detected.
+   * @public
+   */
+  SceneChangeDetect?: H264SceneChangeDetect | undefined;
+
+  /**
+   * Number of slices per picture. Must be less than or equal to the number of macroblock rows for progressive pictures, and less than or equal to half the number of macroblock rows for interlaced pictures.
+   * This field is optional; when no value is specified the encoder will choose the number of slices based on encode resolution.
+   * @public
+   */
+  Slices?: number | undefined;
+
+  /**
+   * Softness. Selects quantizer matrix, larger values reduce high-frequency content in the encoded image.  If not set to zero, must be greater than 15.
+   * @public
+   */
+  Softness?: number | undefined;
+
+  /**
+   * Spatial AQ makes adjustments within each frame based on spatial variation of content complexity. The value to enter in this field depends on the value in the Adaptive quantization field. For more information, see the topic about video adaptive quantization in the MediaLive user guide.
+   * @public
+   */
+  SpatialAq?: H264SpatialAq | undefined;
+
+  /**
+   * If set to fixed, use gopNumBFrames B-frames per sub-GOP. If set to dynamic, optimize the number of B-frames used for each sub-GOP to improve visual quality.
+   * @public
+   */
+  SubgopLength?: H264SubGopLength | undefined;
+
+  /**
+   * Produces a bitstream compliant with SMPTE RP-2027.
+   * @public
+   */
+  Syntax?: H264Syntax | undefined;
+
+  /**
+   * Temporal makes adjustments within each frame based on variations in content complexity over time. The value to enter in this field depends on the value in the Adaptive quantization field. For more information, see the topic about video adaptive quantization in the MediaLive user guide.
+   * @public
+   */
+  TemporalAq?: H264TemporalAq | undefined;
+
+  /**
+   * Determines how timecodes should be inserted into the video elementary stream.
+   * - 'disabled': Do not include timecodes
+   * - 'picTimingSei': Pass through picture timing SEI messages from the source specified in Timecode Config
+   * @public
+   */
+  TimecodeInsertion?: H264TimecodeInsertionBehavior | undefined;
+
+  /**
+   * Timecode burn-in settings
+   * @public
+   */
+  TimecodeBurninSettings?: TimecodeBurninSettings | undefined;
+
+  /**
+   * Sets the minimum QP. If you aren't familiar with quantization adjustment, leave the field empty. MediaLive will
+   * apply an appropriate value.
+   * @public
+   */
+  MinQp?: number | undefined;
+
+  /**
+   * Used for QVBR rate control mode only.
+   * Optional.
+   * Enter a minimum bitrate if you want to keep the output bitrate about a threshold, in order to prevent the downstream system from de-allocating network bandwidth for this output.
+   * @public
+   */
+  MinBitrate?: number | undefined;
+
+  /**
+   * Specifies whether the encoder may apply explicit weighted prediction (EWP), an H.264 coding tool that can improve compression. EWP applies a scaling factor and offset to reference frames, which helps when brightness changes between frames, such as during a fade. When this setting is enabled, the encoder decides whether to apply EWP based on the output's other codec settings, such as profile and quality level. We recommend that you keep the default, enabled. When disabled, the encoder never applies EWP.
+   * @public
+   */
+  AllowExplicitWeightedPrediction?: H264AllowExplicitWeightedPrediction | undefined;
+}
+
+/**
+ * Dolby Vision81 Settings
+ * @public
+ */
+export interface DolbyVision81Settings {}
+
+/**
+ * Dolby Vision Profile 8.4 is the HLG-based variant of Dolby Vision Profile 8.
+ * Two signaling forms exist, depending on whether or not to support SDR backward compatibility, selected by the `alternative_transfer_function` field in H265Settings.
+ * @public
+ */
+export interface DolbyVision84Settings {}
+
+/**
+ * H265 Color Space Settings
+ * @public
+ */
+export interface H265ColorSpaceSettings {
+  /**
+   * Passthrough applies no color space conversion to the output
+   * @public
+   */
+  ColorSpacePassthroughSettings?: ColorSpacePassthroughSettings | undefined;
+
+  /**
+   * Dolby Vision81 Settings
+   * @public
+   */
+  DolbyVision81Settings?: DolbyVision81Settings | undefined;
+
+  /**
+   * Hdr10 Settings
+   * @public
+   */
+  Hdr10Settings?: Hdr10Settings | undefined;
+
+  /**
+   * Rec601 Settings
+   * @public
+   */
+  Rec601Settings?: Rec601Settings | undefined;
+
+  /**
+   * Rec709 Settings
+   * @public
+   */
+  Rec709Settings?: Rec709Settings | undefined;
+
+  /**
+   * Hlg2020 Settings
+   * @public
+   */
+  Hlg2020Settings?: Hlg2020Settings | undefined;
+
+  /**
+   * Dolby Vision Profile 8.4 is the HLG-based variant of Dolby Vision Profile 8.
+   * Two signaling forms exist, depending on whether or not to support SDR backward compatibility, selected by the `alternative_transfer_function` field in H265Settings.
+   * @public
+   */
+  DolbyVision84Settings?: DolbyVision84Settings | undefined;
+}
+
+/**
+ * H265 Filter Settings
+ * @public
+ */
+export interface H265FilterSettings {
+  /**
+   * Temporal Filter Settings
+   * @public
+   */
+  TemporalFilterSettings?: TemporalFilterSettings | undefined;
+
+  /**
+   * Bandwidth Reduction Filter Settings
+   * @public
+   */
+  BandwidthReductionFilterSettings?: BandwidthReductionFilterSettings | undefined;
+
+  /**
+   * System-managed filter selection. Resolves to the perceptual filter at strength 1 where the codec
+   * is eligible (AV1 and H.265 unconditionally; H.264 only at enhanced_quality), and to no filter
+   * otherwise. An empty / undefined filter_settings_choice is treated as "auto".
+   *
+   * Carries no body (extends EmptySettings, which sets additionalProperties: false), mirroring the
+   * ColorSpacePassthroughSettings empty-settings pattern.
+   * @public
+   */
+  AutoFilterSettings?: AutoFilterSettings | undefined;
+
+  /**
+   * Explicitly disables the video filter. This is the customer opt-out: a video description set to
+   * "none" never has a filter applied and is never overridden by the system-managed "auto" default.
+   *
+   * Carries no body (extends EmptySettings, which sets additionalProperties: false), mirroring the
+   * ColorSpacePassthroughSettings empty-settings pattern.
+   * @public
+   */
+  NoneFilterSettings?: NoneFilterSettings | undefined;
+
+  /**
+   * Perceptual Filter Settings
+   * @public
+   */
+  PerceptualFilterSettings?: PerceptualFilterSettings | undefined;
+}
+
+/**
+ * H265 Settings
+ * @public
+ */
+export interface H265Settings {
+  /**
+   * Enables or disables adaptive quantization (AQ), which is a technique MediaLive can apply to video on a frame-by-frame basis to produce more compression without losing quality. There are three types of adaptive quantization: spatial, temporal, and flicker. Flicker is the only type that you can customize. We recommend that you set the field to Auto. For more information about all the options, see the topic about video adaptive quantization in the MediaLive user guide.
+   * @public
+   */
+  AdaptiveQuantization?: H265AdaptiveQuantization | undefined;
+
+  /**
+   * Indicates that AFD values will be written into the output stream.  If afdSignaling is "auto", the system will try to preserve the input AFD value (in cases where multiple AFD values are valid). If set to "fixed", the AFD value will be the value configured in the fixedAfd parameter.
+   * @public
+   */
+  AfdSignaling?: AfdSignaling | undefined;
+
+  /**
+   * When video uses HLG color space, whether to support backward compatibility with SDR decoders and displays.
+   * - 'insert': support SDR backward compatibility. Writes the VUI transferCharacteristics to 14 (BT.2020 10-bit) and emits an Alternative Transfer Characteristics SEI carrying preferredTransferCharacteristics=18.
+   * - 'omit' (the default): do not support SDR backward compatibility. Write the VUI transferCharacteristics to 18 (HLG) and do not insert such SEI.
+   * For Dolby Vision 8.4 this field also sets Chroma Location following H.265 (2018-02)
+   * @public
+   */
+  AlternativeTransferFunction?: H265AlternativeTransferFunction | undefined;
+
+  /**
+   * Average bitrate in bits/second. Required when the rate control mode is VBR or CBR. Not used for QVBR. In an MS Smooth output group, each output must have a unique value when its bitrate is rounded down to the nearest multiple of 1000.
+   * @public
+   */
+  Bitrate?: number | undefined;
+
+  /**
+   * Size of buffer (HRD buffer model) in bits.
+   * @public
+   */
+  BufSize?: number | undefined;
+
+  /**
+   * Includes colorspace metadata in the output.
+   * @public
+   */
+  ColorMetadata?: H265ColorMetadata | undefined;
+
+  /**
+   * Specify the type of color space to apply or choose to pass through. The default is to pass through the color space that is in the source.
+   * @public
+   */
+  ColorSpaceSettings?: H265ColorSpaceSettings | undefined;
+
+  /**
+   * Optional. Both filters reduce bandwidth by removing imperceptible details. You can enable one of the filters. We
+   * recommend that you try both filters and observe the results to decide which one to use.
+   *
+   * The Temporal Filter reduces bandwidth by removing imperceptible details in the content. It combines perceptual
+   * filtering and motion compensated temporal filtering (MCTF). It operates independently of the compression level.
+   *
+   * The Bandwidth Reduction filter is a perceptual filter located within the encoding loop. It adapts to the current
+   * compression level to filter imperceptible signals. This filter works only when the resolution is 1080p or lower.
+   * @public
+   */
+  FilterSettings?: H265FilterSettings | undefined;
+
+  /**
+   * Four bit AFD value to write on all frames of video in the output stream. Only valid when afdSignaling is set to 'Fixed'.
+   * @public
+   */
+  FixedAfd?: FixedAfd | undefined;
+
+  /**
+   * Flicker AQ makes adjustments within each frame to reduce flicker or 'pop' on I-frames. The value to enter in this field depends on the value in the Adaptive quantization field. For more information, see the topic about video adaptive quantization in the MediaLive user guide.
+   * @public
+   */
+  FlickerAq?: H265FlickerAq | undefined;
+
+  /**
+   * Framerate denominator.
+   * @public
+   */
+  FramerateDenominator: number | undefined;
+
+  /**
+   * Framerate numerator - framerate is a fraction, e.g. 24000 / 1001 = 23.976 fps.
+   * @public
+   */
+  FramerateNumerator: number | undefined;
+
+  /**
+   * Frequency of closed GOPs. In streaming applications, it is recommended that this be set to 1 so a decoder joining mid-stream will receive an IDR frame as quickly as possible. Setting this value to 0 will break output segmenting.
+   * @public
+   */
+  GopClosedCadence?: number | undefined;
+
+  /**
+   * GOP size (keyframe interval) in units of either frames or seconds per gopSizeUnits.
+   * If gopSizeUnits is frames, gopSize must be an integer and must be greater than or equal to 1.
+   * If gopSizeUnits is seconds, gopSize must be greater than 0, but need not be an integer.
+   * @public
+   */
+  GopSize?: number | undefined;
+
+  /**
+   * Indicates if the gopSize is specified in frames or seconds. If seconds the system will convert the gopSize into a frame count at run time.
+   * @public
+   */
+  GopSizeUnits?: H265GopSizeUnits | undefined;
+
+  /**
+   * H.265 Level.
+   * @public
+   */
+  Level?: H265Level | undefined;
+
+  /**
+   * Amount of lookahead. A value of low can decrease latency and memory usage, while high can produce better quality for certain content.
+   * @public
+   */
+  LookAheadRateControl?: H265LookAheadRateControl | undefined;
+
+  /**
+   * For QVBR: See the tooltip for Quality level
+   * @public
+   */
+  MaxBitrate?: number | undefined;
+
+  /**
+   * Only meaningful if sceneChangeDetect is set to enabled.  Defaults to 5 if multiplex rate control is used.  Enforces separation between repeated (cadence) I-frames and I-frames inserted by Scene Change Detection. If a scene change I-frame is within I-interval frames of a cadence I-frame, the GOP is shrunk and/or stretched to the scene change I-frame. GOP stretch requires enabling lookahead as well as setting I-interval. The normal cadence resumes for the next GOP. Note: Maximum GOP stretch = GOP size + Min-I-interval - 1
+   * @public
+   */
+  MinIInterval?: number | undefined;
+
+  /**
+   * Pixel Aspect Ratio denominator.
+   * @public
+   */
+  ParDenominator?: number | undefined;
+
+  /**
+   * Pixel Aspect Ratio numerator.
+   * @public
+   */
+  ParNumerator?: number | undefined;
+
+  /**
+   * H.265 Profile.
+   * @public
+   */
+  Profile?: H265Profile | undefined;
+
+  /**
+   * Controls the target quality for the video encode. Applies only when the rate control mode is QVBR. Set values for the QVBR quality level field and Max bitrate field that suit your most important viewing devices. Recommended values are:
+   * - Primary screen: Quality level: 8 to 10. Max bitrate: 4M
+   * - PC or tablet: Quality level: 7. Max bitrate: 1.5M to 3M
+   * - Smartphone: Quality level: 6. Max bitrate: 1M to 1.5M
+   * @public
+   */
+  QvbrQualityLevel?: number | undefined;
+
+  /**
+   * Rate control mode.
+   *
+   * QVBR: Quality will match the specified quality level except when it is constrained by the
+   * maximum bitrate.  Recommended if you or your viewers pay for bandwidth.
+   *
+   * CBR: Quality varies, depending on the video complexity. Recommended only if you distribute
+   * your assets to devices that cannot handle variable bitrates.
+   *
+   * Multiplex: This rate control mode is only supported (and is required) when the video is being
+   * delivered to a MediaLive Multiplex in which case the rate control configuration is controlled
+   * by the properties within the Multiplex Program.
+   * @public
+   */
+  RateControlMode?: H265RateControlMode | undefined;
+
+  /**
+   * Sets the scan type of the output to progressive or top-field-first interlaced.
+   * @public
+   */
+  ScanType?: H265ScanType | undefined;
+
+  /**
+   * Scene change detection.
+   * @public
+   */
+  SceneChangeDetect?: H265SceneChangeDetect | undefined;
+
+  /**
+   * Number of slices per picture. Must be less than or equal to the number of macroblock rows for progressive pictures, and less than or equal to half the number of macroblock rows for interlaced pictures.
+   * This field is optional; when no value is specified the encoder will choose the number of slices based on encode resolution.
+   * @public
+   */
+  Slices?: number | undefined;
+
+  /**
+   * H.265 Tier.
+   * @public
+   */
+  Tier?: H265Tier | undefined;
+
+  /**
+   * Determines how timecodes should be inserted into the video elementary stream.
+   * - 'disabled': Do not include timecodes
+   * - 'picTimingSei': Pass through picture timing SEI messages from the source specified in Timecode Config
+   * @public
+   */
+  TimecodeInsertion?: H265TimecodeInsertionBehavior | undefined;
+
+  /**
+   * Timecode burn-in settings
+   * @public
+   */
+  TimecodeBurninSettings?: TimecodeBurninSettings | undefined;
+
+  /**
+   * If you are setting up the picture as a tile, you must set this to "disabled". In all other configurations, you typically enter "enabled".
+   * @public
+   */
+  MvOverPictureBoundaries?: H265MvOverPictureBoundaries | undefined;
+
+  /**
+   * If you are setting up the picture as a tile, you must set this to "disabled". In other configurations, you typically enter "enabled".
+   * @public
+   */
+  MvTemporalPredictor?: H265MvTemporalPredictor | undefined;
+
+  /**
+   * Set this field to set up the picture as a tile. You must also set tileWidth.
+   * The tile height must result in 22 or fewer rows in the frame. The tile width
+   * must result in 20 or fewer columns in the frame. And finally, the product of the
+   * column count and row count must be 64 of less.
+   * If the tile width and height are specified, MediaLive will override the video
+   * codec slices field with a value that MediaLive calculates
+   * @public
+   */
+  TileHeight?: number | undefined;
+
+  /**
+   * Set to "padded" to force MediaLive to add padding to the frame, to obtain a frame that is a whole multiple of the tile size.
+   * If you are setting up the picture as a tile, you must enter "padded".
+   * In all other configurations, you typically enter "none".
+   * @public
+   */
+  TilePadding?: H265TilePadding | undefined;
+
+  /**
+   * Set this field to set up the picture as a tile. See tileHeight for more information.
+   * @public
+   */
+  TileWidth?: number | undefined;
+
+  /**
+   * Select the tree block size used for encoding. If you enter "auto", the encoder will pick the best size. If you are setting up the picture as a tile, you must set this to 32x32. In all other configurations, you typically enter "auto".
+   * @public
+   */
+  TreeblockSize?: H265TreeblockSize | undefined;
+
+  /**
+   * Sets the minimum QP. If you aren't familiar with quantization adjustment, leave the field empty. MediaLive will
+   * apply an appropriate value.
+   * @public
+   */
+  MinQp?: number | undefined;
+
+  /**
+   * Enable or disable the deblocking filter for this codec. The filter reduces blocking artifacts at block boundaries,
+   * which improves overall video quality. If the filter is disabled, visible block edges might appear in the output,
+   * especially at lower bitrates.
+   * @public
+   */
+  Deblocking?: H265Deblocking | undefined;
+
+  /**
+   * Allows the encoder to use a B-Frame as a reference frame as well.
+   * ENABLED: B-frames will also serve as reference frames.
+   * DISABLED: B-frames won't be reference frames.
+   * Must be DISABLED if resolution is greater than 1080p or when using tiled hevc encoding.
+   * @public
+   */
+  GopBReference?: H265GopBReference | undefined;
+
+  /**
+   * Sets the number of B-frames between reference frames.
+   * Set to 2 if resolution is greater than 1080p or when using tiled hevc encoding.
+   * @public
+   */
+  GopNumBFrames?: number | undefined;
+
+  /**
+   * Used for QVBR rate control mode only.
+   * Optional.
+   * Enter a minimum bitrate if you want to keep the output bitrate about a threshold, in order to prevent the downstream system from de-allocating network bandwidth for this output.
+   * @public
+   */
+  MinBitrate?: number | undefined;
+
+  /**
+   * Sets the number of B-frames in each sub-GOP.
+   * FIXED: Use the value in Num B-frames.
+   * DYNAMIC: Optimizes the number of B-frames in each sub-GOP to improve visual quality.
+   * Must be FIXED if resolution is greater than 1080p or when using tiled hevc encoding.
+   * @public
+   */
+  SubgopLength?: H265SubGopLength | undefined;
+}
 
 /**
  * Mpeg2 Filter Settings
@@ -1151,6 +1931,14 @@ export interface MotionGraphicsConfiguration {
    * @public
    */
   MotionGraphicsSettings: MotionGraphicsSettings | undefined;
+
+  /**
+   * Named overlays composited onto specific video descriptions (for example Starfish smart-crop renditions). Each
+   * overlay is driven independently by schedule actions that reference it by name, alongside the regular full-frame
+   * overlay.
+   * @public
+   */
+  MotionGraphicsOverlays?: MotionGraphicsOverlay[] | undefined;
 }
 
 /**
@@ -1438,6 +2226,12 @@ export interface Channel {
    * @public
    */
   InferenceSettings?: DescribeInferenceSettings | undefined;
+
+  /**
+   * Specification of the JPEG XS (TR-07) input for this channel. This field is present only on a channel that ingests JPEG XS video in an MPEG-2 transport stream. Such a channel uses this specification instead of inputSpecification, and every input attached to it is a MEDIACONNECT or MEDIACONNECT_ROUTER input.
+   * @public
+   */
+  JpegXsInputSpecification?: JpegXsInputSpecification | undefined;
 }
 
 /**
@@ -1751,6 +2545,12 @@ export interface CreateChannelRequest {
    * @public
    */
   InferenceSettings?: InferenceSettings | undefined;
+
+  /**
+   * Specification of the JPEG XS (TR-07) input for this channel. Set this field instead of inputSpecification when the channel ingests JPEG XS video in an MPEG-2 transport stream. Every input attached to the channel must be a MEDIACONNECT or MEDIACONNECT_ROUTER input. You can't set this field together with inputSpecification or cdiInputSpecification, on a MediaLive Anywhere channel, or on a channel that has a multiplex output destination.
+   * @public
+   */
+  JpegXsInputSpecification?: JpegXsInputSpecification | undefined;
 }
 
 /**
@@ -3902,6 +4702,12 @@ export interface DeleteChannelResponse {
    * @public
    */
   InferenceSettings?: DescribeInferenceSettings | undefined;
+
+  /**
+   * Specification of the JPEG XS (TR-07) input for this channel. This field is present only on a channel that ingests JPEG XS video in an MPEG-2 transport stream. Such a channel uses this specification instead of inputSpecification, and every input attached to it is a MEDIACONNECT or MEDIACONNECT_ROUTER input.
+   * @public
+   */
+  JpegXsInputSpecification?: JpegXsInputSpecification | undefined;
 }
 
 /**
@@ -4780,6 +5586,12 @@ export interface DescribeChannelResponse {
    * @public
    */
   InferenceSettings?: DescribeInferenceSettings | undefined;
+
+  /**
+   * Specification of the JPEG XS (TR-07) input for this channel. This field is present only on a channel that ingests JPEG XS video in an MPEG-2 transport stream. Such a channel uses this specification instead of inputSpecification, and every input attached to it is a MEDIACONNECT or MEDIACONNECT_ROUTER input.
+   * @public
+   */
+  JpegXsInputSpecification?: JpegXsInputSpecification | undefined;
 }
 
 /**
@@ -7773,6 +8585,12 @@ export interface RestartChannelPipelinesResponse {
    * @public
    */
   InferenceSettings?: DescribeInferenceSettings | undefined;
+
+  /**
+   * Specification of the JPEG XS (TR-07) input for this channel. This field is present only on a channel that ingests JPEG XS video in an MPEG-2 transport stream. Such a channel uses this specification instead of inputSpecification, and every input attached to it is a MEDIACONNECT or MEDIACONNECT_ROUTER input.
+   * @public
+   */
+  JpegXsInputSpecification?: JpegXsInputSpecification | undefined;
 }
 
 /**
@@ -7931,6 +8749,12 @@ export interface StartChannelResponse {
    * @public
    */
   InferenceSettings?: DescribeInferenceSettings | undefined;
+
+  /**
+   * Specification of the JPEG XS (TR-07) input for this channel. This field is present only on a channel that ingests JPEG XS video in an MPEG-2 transport stream. Such a channel uses this specification instead of inputSpecification, and every input attached to it is a MEDIACONNECT or MEDIACONNECT_ROUTER input.
+   * @public
+   */
+  JpegXsInputSpecification?: JpegXsInputSpecification | undefined;
 }
 
 /**
@@ -8623,6 +9447,12 @@ export interface StopChannelResponse {
    * @public
    */
   InferenceSettings?: DescribeInferenceSettings | undefined;
+
+  /**
+   * Specification of the JPEG XS (TR-07) input for this channel. This field is present only on a channel that ingests JPEG XS video in an MPEG-2 transport stream. Such a channel uses this specification instead of inputSpecification, and every input attached to it is a MEDIACONNECT or MEDIACONNECT_ROUTER input.
+   * @public
+   */
+  JpegXsInputSpecification?: JpegXsInputSpecification | undefined;
 }
 
 /**
@@ -8903,6 +9733,12 @@ export interface UpdateChannelRequest {
    * @public
    */
   SpecialRouterSettings?: SpecialRouterSettings | undefined;
+
+  /**
+   * Specification of the JPEG XS (TR-07) input for this channel. Set this field instead of inputSpecification when the channel ingests JPEG XS video in an MPEG-2 transport stream. Every input attached to the channel must be a MEDIACONNECT or MEDIACONNECT_ROUTER input. You can't set this field together with inputSpecification or cdiInputSpecification, on a MediaLive Anywhere channel, or on a channel that has a multiplex output destination. To switch an existing channel between inputSpecification and jpegXsInputSpecification, stop the channel first.
+   * @public
+   */
+  JpegXsInputSpecification?: JpegXsInputSpecification | undefined;
 }
 
 /**
@@ -9889,226 +10725,4 @@ export interface UpdateMultiplexProgramRequest {
    * @public
    */
   ProgramName: string | undefined;
-}
-
-/**
- * Placeholder documentation for UpdateMultiplexProgramResponse
- * @public
- */
-export interface UpdateMultiplexProgramResponse {
-  /**
-   * The updated multiplex program.
-   * @public
-   */
-  MultiplexProgram?: MultiplexProgram | undefined;
-}
-
-/**
- * A request to update the network.
- * @public
- */
-export interface UpdateNetworkRequest {
-  /**
-   * Include this parameter only if you want to change the pool of IP addresses in the network. An array of IpPoolCreateRequests that identify a collection of IP addresses in this network that you want to reserve for use in MediaLive Anywhere. MediaLive Anywhere uses these IP addresses for Push inputs (in both Bridge and NAT networks) and for output destinations (only in Bridge networks). Each IpPoolUpdateRequest specifies one CIDR block.
-   * @public
-   */
-  IpPools?: IpPoolUpdateRequest[] | undefined;
-
-  /**
-   * Include this parameter only if you want to change the name of the Network. Specify a name that is unique in the AWS account. Names are case-sensitive.
-   * @public
-   */
-  Name?: string | undefined;
-
-  /**
-   * The ID of the network
-   * @public
-   */
-  NetworkId: string | undefined;
-
-  /**
-   * Include this parameter only if you want to change or add routes in the Network. An array of Routes that MediaLive Anywhere needs to know about in order to route encoding traffic.
-   * @public
-   */
-  Routes?: RouteUpdateRequest[] | undefined;
-}
-
-/**
- * Placeholder documentation for UpdateNetworkResponse
- * @public
- */
-export interface UpdateNetworkResponse {
-  /**
-   * The ARN of this Network. It is automatically assigned when the Network is created.
-   * @public
-   */
-  Arn?: string | undefined;
-
-  /**
-   * Placeholder documentation for __listOf__string
-   * @public
-   */
-  AssociatedClusterIds?: string[] | undefined;
-
-  /**
-   * The ID of the Network. Unique in the AWS account. The ID is the resource-id portion of the ARN.
-   * @public
-   */
-  Id?: string | undefined;
-
-  /**
-   * An array of IpPools in your organization's network that identify a collection of IP addresses in this network that are reserved for use in MediaLive Anywhere. MediaLive Anywhere uses these IP addresses for Push inputs (in both Bridge and NAT networks) and for output destinations (only in Bridge networks). Each IpPool specifies one CIDR block.
-   * @public
-   */
-  IpPools?: IpPool[] | undefined;
-
-  /**
-   * The name that you specified for the Network.
-   * @public
-   */
-  Name?: string | undefined;
-
-  /**
-   * An array of Routes that MediaLive Anywhere needs to know about in order to route encoding traffic.
-   * @public
-   */
-  Routes?: Route[] | undefined;
-
-  /**
-   * The current state of the Network. Only MediaLive Anywhere can change the state.
-   * @public
-   */
-  State?: NetworkState | undefined;
-}
-
-/**
- * Used in SdiSourceMappingsUpdateRequest. One SDI source mapping. It connects one logical SdiSource to the physical SDI card and port that the physical SDI source uses. You must specify all three parameters in this object.
- * @public
- */
-export interface SdiSourceMappingUpdateRequest {
-  /**
-   * A number that uniquely identifies the SDI card on the node hardware. For information about how physical cards are identified on your node hardware, see the documentation for your node hardware. The numbering always starts at 1.
-   * @public
-   */
-  CardNumber?: number | undefined;
-
-  /**
-   * A number that uniquely identifies a port on the card. This must be an SDI port (not a timecode port, for example). For information about how ports are identified on physical cards, see the documentation for your node hardware.
-   * @public
-   */
-  ChannelNumber?: number | undefined;
-
-  /**
-   * The ID of a SDI source streaming on the given SDI capture card port.
-   * @public
-   */
-  SdiSource?: string | undefined;
-}
-
-/**
- * A request to update the node.
- * @public
- */
-export interface UpdateNodeRequest {
-  /**
-   * The ID of the cluster
-   * @public
-   */
-  ClusterId: string | undefined;
-
-  /**
-   * Include this parameter only if you want to change the current name of the Node. Specify a name that is unique in the Cluster. You can't change the name. Names are case-sensitive.
-   * @public
-   */
-  Name?: string | undefined;
-
-  /**
-   * The ID of the node.
-   * @public
-   */
-  NodeId: string | undefined;
-
-  /**
-   * The initial role of the Node in the Cluster. ACTIVE means the Node is available for encoding. BACKUP means the Node is a redundant Node and might get used if an ACTIVE Node fails.
-   * @public
-   */
-  Role?: NodeRole | undefined;
-
-  /**
-   * The mappings of a SDI capture card port to a logical SDI data stream
-   * @public
-   */
-  SdiSourceMappings?: SdiSourceMappingUpdateRequest[] | undefined;
-}
-
-/**
- * Placeholder documentation for UpdateNodeResponse
- * @public
- */
-export interface UpdateNodeResponse {
-  /**
-   * The ARN of the Node. It is automatically assigned when the Node is created.
-   * @public
-   */
-  Arn?: string | undefined;
-
-  /**
-   * An array of IDs. Each ID is one ChannelPlacementGroup that is associated with this Node. Empty if the Node is not yet associated with any groups.
-   * @public
-   */
-  ChannelPlacementGroups?: string[] | undefined;
-
-  /**
-   * The ID of the Cluster that the Node belongs to.
-   * @public
-   */
-  ClusterId?: string | undefined;
-
-  /**
-   * The current connection state of the Node.
-   * @public
-   */
-  ConnectionState?: NodeConnectionState | undefined;
-
-  /**
-   * The unique ID of the Node. Unique in the Cluster. The ID is the resource-id portion of the ARN.
-   * @public
-   */
-  Id?: string | undefined;
-
-  /**
-   * The ARN of the EC2 instance hosting the Node.
-   * @public
-   */
-  InstanceArn?: string | undefined;
-
-  /**
-   * The name that you specified for the Node.
-   * @public
-   */
-  Name?: string | undefined;
-
-  /**
-   * Documentation update needed
-   * @public
-   */
-  NodeInterfaceMappings?: NodeInterfaceMapping[] | undefined;
-
-  /**
-   * The initial role current role of the Node in the Cluster. ACTIVE means the Node is available for encoding. BACKUP means the Node is a redundant Node and might get used if an ACTIVE Node fails.
-   * @public
-   */
-  Role?: NodeRole | undefined;
-
-  /**
-   * The current state of the Node.
-   * @public
-   */
-  State?: NodeState | undefined;
-
-  /**
-   * An array of SDI source mappings. Each mapping connects one logical SdiSource to the physical SDI card and port that the physical SDI source uses.
-   * @public
-   */
-  SdiSourceMappings?: SdiSourceMapping[] | undefined;
 }

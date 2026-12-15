@@ -1,0 +1,194 @@
+======================== minimal response ========================
+[status] 200
+  
+content-type: application/xml
+x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
+
+[Uint8Array (xml)]
+<DescribeDataGroupRestoreWindowsResponse xmlns="https://placeholder.amazonaws.com"/>
+
+
+--- [output object] ---
+{
+  $metadata: {
+    httpStatusCode: (number) 200,
+    requestId: "1111amzn-requ-stid-uuid-000000001111",
+    extendedRequestId: (undefined),
+    cfId: (undefined),
+    attempts: (number) 1,
+    totalRetryDelay: (number) 0
+  }
+}
+
+======================== w/ optional fields ========================
+[status] 200
+  
+content-type: application/xml
+x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
+
+[Uint8Array (xml)]
+<DescribeDataGroupRestoreWindowsResponse xmlns="https://placeholder.amazonaws.com">
+    <DataGroupRestoreWindows>
+        <DataGroupRestoreWindow>
+            <DataGroupIdentifier>
+                __DataGroupIdentifier__
+            </DataGroupIdentifier>
+            <DBClusterAutomatedBackupsArn>
+                __DBClusterAutomatedBackupsArn__
+            </DBClusterAutomatedBackupsArn>
+            <KmsKeyId>
+                __KmsKeyId__
+            </KmsKeyId>
+            <StorageEncryptionType>
+                __StorageEncryptionType__
+            </StorageEncryptionType>
+            <AdditionalEncryptionContext>
+                <entry>
+                    <key>
+                        key1
+                    </key>
+                    <value>
+                        __value__
+                    </value>
+                </entry>
+                <entry>
+                    <key>
+                        key2
+                    </key>
+                    <value>
+                        __value__
+                    </value>
+                </entry>
+                <entry>
+                    <key>
+                        key3
+                    </key>
+                    <value>
+                        __value__
+                    </value>
+                </entry>
+            </AdditionalEncryptionContext>
+            <RestoreWindow>
+                <EarliestTime>
+                    2000-01-01T04:59:59.999Z
+                </EarliestTime>
+                <LatestTime>
+                    2000-01-01T04:59:59.999Z
+                </LatestTime>
+            </RestoreWindow>
+        </DataGroupRestoreWindow>
+        <DataGroupRestoreWindow>
+            <DataGroupIdentifier>
+                __DataGroupIdentifier__
+            </DataGroupIdentifier>
+            <DBClusterAutomatedBackupsArn>
+                __DBClusterAutomatedBackupsArn__
+            </DBClusterAutomatedBackupsArn>
+            <KmsKeyId>
+                __KmsKeyId__
+            </KmsKeyId>
+            <StorageEncryptionType>
+                __StorageEncryptionType__
+            </StorageEncryptionType>
+            <AdditionalEncryptionContext>
+                <entry>
+                    <key>
+                        key1
+                    </key>
+                    <value>
+                        __value__
+                    </value>
+                </entry>
+                <entry>
+                    <key>
+                        key2
+                    </key>
+                    <value>
+                        __value__
+                    </value>
+                </entry>
+                <entry>
+                    <key>
+                        key3
+                    </key>
+                    <value>
+                        __value__
+                    </value>
+                </entry>
+            </AdditionalEncryptionContext>
+            <RestoreWindow>
+                <EarliestTime>
+                    2000-01-01T04:59:59.999Z
+                </EarliestTime>
+                <LatestTime>
+                    2000-01-01T04:59:59.999Z
+                </LatestTime>
+            </RestoreWindow>
+        </DataGroupRestoreWindow>
+        <DataGroupRestoreWindow>
+            <DataGroupIdentifier>
+                __DataGroupIdentifier__
+            </DataGroupIdentifier>
+            <DBClusterAutomatedBackupsArn>
+                __DBClusterAutomatedBackupsArn__
+            </DBClusterAutomatedBackupsArn>
+            <KmsKeyId>
+                __KmsKeyId__
+            </KmsKeyId>
+            <StorageEncryptionType>
+                __StorageEncryptionType__
+            </StorageEncryptionType>
+            <AdditionalEncryptionContext>
+                <entry>
+                    <key>
+                        key1
+                    </key>
+                    <value>
+                        __value__
+                    </value>
+                </entry>
+                <entry>
+                    <key>
+                        key2
+                    </key>
+                    <value>
+                        __value__
+                    </value>
+                </entry>
+                <entry>
+                    <key>
+                        key3
+                    </key>
+                    <value>
+                        __value__
+                    </value>
+                </entry>
+            </AdditionalEncryptionContext>
+            <RestoreWindow>
+                <EarliestTime>
+                    2000-01-01T04:59:59.999Z
+                </EarliestTime>
+                <LatestTime>
+                    2000-01-01T04:59:59.999Z
+                </LatestTime>
+            </RestoreWindow>
+        </DataGroupRestoreWindow>
+    </DataGroupRestoreWindows>
+    <Marker>
+        __Marker__
+    </Marker>
+</DescribeDataGroupRestoreWindowsResponse>
+
+
+--- [output object] ---
+{
+  $metadata: {
+    httpStatusCode: (number) 200,
+    requestId: "1111amzn-requ-stid-uuid-000000001111",
+    extendedRequestId: (undefined),
+    cfId: (undefined),
+    attempts: (number) 1,
+    totalRetryDelay: (number) 0
+  }
+}
+

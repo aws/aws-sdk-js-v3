@@ -174,6 +174,35 @@ export interface ImportAppCommandOutput extends ImportAppResponse, __MetadataBea
  * //       connectedAt: new Date("TIMESTAMP"),
  * //       statusReason: "STRING_VALUE",
  * //     },
+ * //     resilienceScore: { // ResilienceScore
+ * //       score: Number("double"),
+ * //       band: "GOOD" || "FAIR" || "NEEDS_ATTENTION",
+ * //       signals: [ // ScoreSignalList
+ * //         { // ScoreSignal
+ * //           name: "FAILURE_MODE_FINDING_SEVERITY" || "FAILURE_MODE_FINDING_RESOLUTION_RATE" || "POLICY_ACHIEVABILITY" || "FAILURE_MODE_ASSESSMENT_RECENCY" || "TEST_RUN_SUCCESS_RATE", // required
+ * //           weight: Number("int"), // required
+ * //           status: "SCORED" || "INSUFFICIENT_DATA", // required
+ * //           subScore: Number("double"),
+ * //           details: { // ScoreSignalDetails Union: only one key present
+ * //             failureModeFindingSeverity: { // FailureModeFindingSeverityDetails
+ * //               openHighFindingCount: Number("int"),
+ * //               openMediumFindingCount: Number("int"),
+ * //               openLowFindingCount: Number("int"),
+ * //             },
+ * //             failureModeFindingResolutionRate: { // FailureModeFindingResolutionRateDetails
+ * //               resolvedFindingCount: Number("int"),
+ * //               totalResolutionDays: Number("int"),
+ * //               openFindingCount: Number("int"),
+ * //               totalOpenDays: Number("int"),
+ * //             },
+ * //             testRunSuccessRate: { // TestRunSuccessRateDetails
+ * //               totalTestRunCount: Number("int"),
+ * //               passedTestRunCount: Number("int"),
+ * //             },
+ * //           },
+ * //         },
+ * //       ],
+ * //     },
  * //     createdAt: new Date("TIMESTAMP"),
  * //     updatedAt: new Date("TIMESTAMP"),
  * //   },

@@ -1,0 +1,165 @@
+======================== minimal response ========================
+[status] 200
+  
+content-type: application/xml
+x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
+
+[Uint8Array (xml)]
+<DeleteVirtualEdgeNetworkRouteServerPeerResult xmlns="https://placeholder.amazonaws.com"/>
+
+
+--- [output object] ---
+{
+  $metadata: {
+    httpStatusCode: (number) 200,
+    requestId: "1111amzn-requ-stid-uuid-000000001111",
+    extendedRequestId: (undefined),
+    cfId: (undefined),
+    attempts: (number) 1,
+    totalRetryDelay: (number) 0
+  }
+}
+
+======================== w/ optional fields ========================
+[status] 200
+  
+content-type: application/xml
+x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
+
+[Uint8Array (xml)]
+<DeleteVirtualEdgeNetworkRouteServerPeerResult xmlns="https://placeholder.amazonaws.com">
+    <virtualEdgeNetworkRouteServerPeer>
+        <virtualEdgeNetworkRouteServerPeerId>
+            __VirtualEdgeNetworkRouteServerPeerId__
+        </virtualEdgeNetworkRouteServerPeerId>
+        <virtualEdgeNetworkRouteServerPeerArn>
+            __VirtualEdgeNetworkRouteServerPeerArn__
+        </virtualEdgeNetworkRouteServerPeerArn>
+        <secondarySubnetId>
+            __SecondarySubnetId__
+        </secondarySubnetId>
+        <ownerId>
+            __OwnerId__
+        </ownerId>
+        <availabilityZoneId>
+            __AvailabilityZoneId__
+        </availabilityZoneId>
+        <availabilityZone>
+            __AvailabilityZone__
+        </availabilityZone>
+        <amazonSideAsn>
+            0
+        </amazonSideAsn>
+        <ipv4PeerAddressRange>
+            __Ipv4PeerAddressRange__
+        </ipv4PeerAddressRange>
+        <ipv6PeerAddressRange>
+            __Ipv6PeerAddressRange__
+        </ipv6PeerAddressRange>
+        <bgpOptions>
+            <peerAsn>
+                0
+            </peerAsn>
+            <peerLivenessDetection>
+                __PeerLivenessDetection__
+            </peerLivenessDetection>
+            <bfdConfiguration>
+                <duration>
+                    0
+                </duration>
+                <multiplier>
+                    0
+                </multiplier>
+            </bfdConfiguration>
+        </bgpOptions>
+        <state>
+            __State__
+        </state>
+        <stateReason>
+            __StateReason__
+        </stateReason>
+        <tagSet>
+            <item>
+                <key>
+                    __Key__
+                </key>
+                <value>
+                    __Value__
+                </value>
+            </item>
+            <item>
+                <key>
+                    __Key__
+                </key>
+                <value>
+                    __Value__
+                </value>
+            </item>
+            <item>
+                <key>
+                    __Key__
+                </key>
+                <value>
+                    __Value__
+                </value>
+            </item>
+        </tagSet>
+        <routeServerEndpoint>
+            __RouteServerEndpoint__
+        </routeServerEndpoint>
+    </virtualEdgeNetworkRouteServerPeer>
+    <clientToken>
+        __ClientToken__
+    </clientToken>
+</DeleteVirtualEdgeNetworkRouteServerPeerResult>
+
+
+--- [output object] ---
+{
+  VirtualEdgeNetworkRouteServerPeer: {
+    VirtualEdgeNetworkRouteServerPeerId: "__VirtualEdgeNetworkRouteServerPeerId__",
+    VirtualEdgeNetworkRouteServerPeerArn: "__VirtualEdgeNetworkRouteServerPeerArn__",
+    SecondarySubnetId: "__SecondarySubnetId__",
+    OwnerId: "__OwnerId__",
+    AvailabilityZoneId: "__AvailabilityZoneId__",
+    AvailabilityZone: "__AvailabilityZone__",
+    AmazonSideAsn: (number) 0,
+    Ipv4PeerAddressRange: "__Ipv4PeerAddressRange__",
+    Ipv6PeerAddressRange: "__Ipv6PeerAddressRange__",
+    BgpOptions: {
+      PeerAsn: (number) 0,
+      PeerLivenessDetection: "__PeerLivenessDetection__",
+      BfdConfiguration: {
+        Duration: (number) 0,
+        Multiplier: (number) 0
+      }
+    },
+    State: "__State__",
+    StateReason: "__StateReason__",
+    Tags: [
+      {
+        Key: "__Key__",
+        Value: "__Value__"
+      },
+      {
+        Key: "__Key__",
+        Value: "__Value__"
+      },
+      {
+        Key: "__Key__",
+        Value: "__Value__"
+      }
+    ],
+    RouteServerEndpoint: "__RouteServerEndpoint__"
+  },
+  ClientToken: "__ClientToken__",
+  $metadata: {
+    httpStatusCode: (number) 200,
+    requestId: "1111amzn-requ-stid-uuid-000000001111",
+    extendedRequestId: (undefined),
+    cfId: (undefined),
+    attempts: (number) 1,
+    totalRetryDelay: (number) 0
+  }
+}
+

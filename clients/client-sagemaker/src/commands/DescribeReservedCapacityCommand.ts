@@ -42,6 +42,7 @@ export interface DescribeReservedCapacityCommandOutput extends DescribeReservedC
  * //   ReservedCapacityType: "UltraServer" || "Instance",
  * //   Status: "Pending" || "Active" || "Scheduled" || "Expired" || "Failed",
  * //   AvailabilityZone: "STRING_VALUE",
+ * //   AvailabilityZoneId: "STRING_VALUE",
  * //   DurationHours: Number("long"),
  * //   DurationMinutes: Number("long"),
  * //   StartTime: new Date("TIMESTAMP"),

@@ -23,7 +23,7 @@ export interface ScanSbomCommandInput extends ScanSbomRequest {}
 export interface ScanSbomCommandOutput extends ScanSbomResponse, __MetadataBearer {}
 
 /**
- * <p>Scans a provided CycloneDX 1.5 SBOM and reports on any vulnerabilities discovered in that SBOM. You can generate compatible SBOMs for your resources using the <a href="https://docs.aws.amazon.com/inspector/latest/user/sbom-generator.html">Amazon Inspector SBOM generator</a>.</p> <note> <p> The output of this action reports NVD and CVSS scores when NVD and CVSS scores are available. Because the output reports both scores, you might notice a discrepency between them. However, you can triage the severity of either score depending on the vendor of your choosing. </p> </note>
+ * <p> Scans a provided CycloneDX 1.5 SBOM and reports on any discovered vulnerabilities. You can generate compatible SBOMs for resources using the <a href="https://docs.aws.amazon.com/inspector/latest/user/sbom-generator.html">Amazon Inspector SBOM generator</a>. </p> <p> The output of this action reports NVD and CVSS scores when NVD and CVSS scores are available. Because the output reports both scores, you might notice a discrepency between them. However, you can triage the severity of either score depending on your chosen vendor. </p> <note> <p> This action supports a maximum of 5,000 components per request and supports a maximum response size of 10MB (compressed or uncompressed). </p> </note> <p> For information about the operating systems this API supports, see <a href="https://docs.aws.amazon.com/inspector/latest/user/supported.html#supported-os">Supported operating systems: Amazon Inspector Scans</a> in the <i>Amazon Inspector User Guide</i>. </p>
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -35,6 +35,9 @@ export interface ScanSbomCommandOutput extends ScanSbomResponse, __MetadataBeare
  * const input = { // ScanSbomRequest
  *   sbom: "DOCUMENT_VALUE", // required
  *   outputFormat: "CYCLONE_DX_1_5" || "INSPECTOR" || "INSPECTOR_ALT",
+ *   truncated: true || false,
+ *   scanDuplicates: true || false,
+ *   useVendorAdvisories: true || false,
  * };
  * const command = new ScanSbomCommand(input);
  * const response = await client.send(command);

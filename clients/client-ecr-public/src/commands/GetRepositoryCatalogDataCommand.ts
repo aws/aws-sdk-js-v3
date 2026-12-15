@@ -52,6 +52,15 @@ export interface GetRepositoryCatalogDataCommandOutput extends GetRepositoryCata
  * //     aboutText: "STRING_VALUE",
  * //     usageText: "STRING_VALUE",
  * //     marketplaceCertified: true || false,
+ * //     categories: [ // CategoryList
+ * //       "BASE_IMAGES" || "APPLICATION_RUNTIMES" || "DATABASES" || "AI_ML" || "NETWORKING" || "SECURITY" || "MONITORING" || "CI_CD_TOOLS" || "KUBERNETES_EXTENSIONS" || "WEB_SERVERS" || "STREAMING",
+ * //     ],
+ * //     badges: [ // BadgeList
+ * //       "FIPS" || "STIG" || "SIGNED" || "SBOM" || "CIS",
+ * //     ],
+ * //     artifactTypes: [ // RepositoryArtifactTypeList
+ * //       "IMAGE" || "HELM",
+ * //     ],
  * //   },
  * // };
  *
@@ -68,17 +77,21 @@ export interface GetRepositoryCatalogDataCommandOutput extends GetRepositoryCata
  *          request.</p>
  *
  * @throws {@link RepositoryCatalogDataNotFoundException} (client fault)
- *  <p>The repository catalog data doesn't exist.</p>
+ *  <p>The repository catalog data doesn't exist. Use <code>PutRepositoryCatalogData</code> or
+ *          <code>PutPremiumRepositoryCatalogData</code> to set the catalog data for the
+ *          repository.</p>
  *
  * @throws {@link RepositoryNotFoundException} (client fault)
  *  <p>The specified repository can't be found. Check the spelling of the specified repository
  *          and ensure that you're performing operations on the correct registry.</p>
  *
  * @throws {@link ServerException} (server fault)
- *  <p>These errors are usually caused by a server-side issue.</p>
+ *  <p>These errors are usually caused by a server-side issue. Retry the request. If it
+ *          continues to fail, contact Amazon Web Services Support.</p>
  *
  * @throws {@link UnsupportedCommandException} (client fault)
- *  <p>The action isn't supported in this Region.</p>
+ *  <p>The action isn't supported in this Region. Check that the action is available in the
+ *          Amazon Web Services Region that you're using, and try again in a supported Region.</p>
  *
  * @throws {@link ECRPUBLICServiceException}
  * <p>Base exception class for all service exceptions from ECRPUBLIC service.</p>

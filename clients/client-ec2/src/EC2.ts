@@ -39,6 +39,11 @@ import {
   AcceptTransitGatewayPeeringAttachmentCommand,
 } from "./commands/AcceptTransitGatewayPeeringAttachmentCommand";
 import {
+  type AcceptTransitGatewaySseConnectAttachmentCommandInput,
+  type AcceptTransitGatewaySseConnectAttachmentCommandOutput,
+  AcceptTransitGatewaySseConnectAttachmentCommand,
+} from "./commands/AcceptTransitGatewaySseConnectAttachmentCommand";
+import {
   type AcceptTransitGatewayVpcAttachmentCommandInput,
   type AcceptTransitGatewayVpcAttachmentCommandOutput,
   AcceptTransitGatewayVpcAttachmentCommand,
@@ -680,6 +685,21 @@ import {
   CreateRouteTableCommand,
 } from "./commands/CreateRouteTableCommand";
 import {
+  type CreateSecondaryNetworkAclAssociationCommandInput,
+  type CreateSecondaryNetworkAclAssociationCommandOutput,
+  CreateSecondaryNetworkAclAssociationCommand,
+} from "./commands/CreateSecondaryNetworkAclAssociationCommand";
+import {
+  type CreateSecondaryNetworkAclCommandInput,
+  type CreateSecondaryNetworkAclCommandOutput,
+  CreateSecondaryNetworkAclCommand,
+} from "./commands/CreateSecondaryNetworkAclCommand";
+import {
+  type CreateSecondaryNetworkAclEntriesCommandInput,
+  type CreateSecondaryNetworkAclEntriesCommandOutput,
+  CreateSecondaryNetworkAclEntriesCommand,
+} from "./commands/CreateSecondaryNetworkAclEntriesCommand";
+import {
   type CreateSecondaryNetworkCommandInput,
   type CreateSecondaryNetworkCommandOutput,
   CreateSecondaryNetworkCommand,
@@ -844,6 +864,36 @@ import {
   type CreateVerifiedAccessTrustProviderCommandOutput,
   CreateVerifiedAccessTrustProviderCommand,
 } from "./commands/CreateVerifiedAccessTrustProviderCommand";
+import {
+  type CreateVirtualEdgeNetworkGatewayAllowedAdvertisementCommandInput,
+  type CreateVirtualEdgeNetworkGatewayAllowedAdvertisementCommandOutput,
+  CreateVirtualEdgeNetworkGatewayAllowedAdvertisementCommand,
+} from "./commands/CreateVirtualEdgeNetworkGatewayAllowedAdvertisementCommand";
+import {
+  type CreateVirtualEdgeNetworkGatewayCommandInput,
+  type CreateVirtualEdgeNetworkGatewayCommandOutput,
+  CreateVirtualEdgeNetworkGatewayCommand,
+} from "./commands/CreateVirtualEdgeNetworkGatewayCommand";
+import {
+  type CreateVirtualEdgeNetworkGatewayRoutesCommandInput,
+  type CreateVirtualEdgeNetworkGatewayRoutesCommandOutput,
+  CreateVirtualEdgeNetworkGatewayRoutesCommand,
+} from "./commands/CreateVirtualEdgeNetworkGatewayRoutesCommand";
+import {
+  type CreateVirtualEdgeNetworkGatewayRouteTableAssociationCommandInput,
+  type CreateVirtualEdgeNetworkGatewayRouteTableAssociationCommandOutput,
+  CreateVirtualEdgeNetworkGatewayRouteTableAssociationCommand,
+} from "./commands/CreateVirtualEdgeNetworkGatewayRouteTableAssociationCommand";
+import {
+  type CreateVirtualEdgeNetworkGatewayRouteTableCommandInput,
+  type CreateVirtualEdgeNetworkGatewayRouteTableCommandOutput,
+  CreateVirtualEdgeNetworkGatewayRouteTableCommand,
+} from "./commands/CreateVirtualEdgeNetworkGatewayRouteTableCommand";
+import {
+  type CreateVirtualEdgeNetworkRouteServerPeerCommandInput,
+  type CreateVirtualEdgeNetworkRouteServerPeerCommandOutput,
+  CreateVirtualEdgeNetworkRouteServerPeerCommand,
+} from "./commands/CreateVirtualEdgeNetworkRouteServerPeerCommand";
 import {
   type CreateVolumeCommandInput,
   type CreateVolumeCommandOutput,
@@ -1186,6 +1236,21 @@ import {
   DeleteRouteTableCommand,
 } from "./commands/DeleteRouteTableCommand";
 import {
+  type DeleteSecondaryNetworkAclAssociationCommandInput,
+  type DeleteSecondaryNetworkAclAssociationCommandOutput,
+  DeleteSecondaryNetworkAclAssociationCommand,
+} from "./commands/DeleteSecondaryNetworkAclAssociationCommand";
+import {
+  type DeleteSecondaryNetworkAclCommandInput,
+  type DeleteSecondaryNetworkAclCommandOutput,
+  DeleteSecondaryNetworkAclCommand,
+} from "./commands/DeleteSecondaryNetworkAclCommand";
+import {
+  type DeleteSecondaryNetworkAclEntriesCommandInput,
+  type DeleteSecondaryNetworkAclEntriesCommandOutput,
+  DeleteSecondaryNetworkAclEntriesCommand,
+} from "./commands/DeleteSecondaryNetworkAclEntriesCommand";
+import {
   type DeleteSecondaryNetworkCommandInput,
   type DeleteSecondaryNetworkCommandOutput,
   DeleteSecondaryNetworkCommand,
@@ -1345,6 +1410,36 @@ import {
   type DeleteVerifiedAccessTrustProviderCommandOutput,
   DeleteVerifiedAccessTrustProviderCommand,
 } from "./commands/DeleteVerifiedAccessTrustProviderCommand";
+import {
+  type DeleteVirtualEdgeNetworkGatewayAllowedAdvertisementCommandInput,
+  type DeleteVirtualEdgeNetworkGatewayAllowedAdvertisementCommandOutput,
+  DeleteVirtualEdgeNetworkGatewayAllowedAdvertisementCommand,
+} from "./commands/DeleteVirtualEdgeNetworkGatewayAllowedAdvertisementCommand";
+import {
+  type DeleteVirtualEdgeNetworkGatewayCommandInput,
+  type DeleteVirtualEdgeNetworkGatewayCommandOutput,
+  DeleteVirtualEdgeNetworkGatewayCommand,
+} from "./commands/DeleteVirtualEdgeNetworkGatewayCommand";
+import {
+  type DeleteVirtualEdgeNetworkGatewayRoutesCommandInput,
+  type DeleteVirtualEdgeNetworkGatewayRoutesCommandOutput,
+  DeleteVirtualEdgeNetworkGatewayRoutesCommand,
+} from "./commands/DeleteVirtualEdgeNetworkGatewayRoutesCommand";
+import {
+  type DeleteVirtualEdgeNetworkGatewayRouteTableAssociationCommandInput,
+  type DeleteVirtualEdgeNetworkGatewayRouteTableAssociationCommandOutput,
+  DeleteVirtualEdgeNetworkGatewayRouteTableAssociationCommand,
+} from "./commands/DeleteVirtualEdgeNetworkGatewayRouteTableAssociationCommand";
+import {
+  type DeleteVirtualEdgeNetworkGatewayRouteTableCommandInput,
+  type DeleteVirtualEdgeNetworkGatewayRouteTableCommandOutput,
+  DeleteVirtualEdgeNetworkGatewayRouteTableCommand,
+} from "./commands/DeleteVirtualEdgeNetworkGatewayRouteTableCommand";
+import {
+  type DeleteVirtualEdgeNetworkRouteServerPeerCommandInput,
+  type DeleteVirtualEdgeNetworkRouteServerPeerCommandOutput,
+  DeleteVirtualEdgeNetworkRouteServerPeerCommand,
+} from "./commands/DeleteVirtualEdgeNetworkRouteServerPeerCommand";
 import {
   type DeleteVolumeCommandInput,
   type DeleteVolumeCommandOutput,
@@ -2107,6 +2202,21 @@ import {
   DescribeSecondaryInterfacesCommand,
 } from "./commands/DescribeSecondaryInterfacesCommand";
 import {
+  type DescribeSecondaryNetworkAclAssociationsCommandInput,
+  type DescribeSecondaryNetworkAclAssociationsCommandOutput,
+  DescribeSecondaryNetworkAclAssociationsCommand,
+} from "./commands/DescribeSecondaryNetworkAclAssociationsCommand";
+import {
+  type DescribeSecondaryNetworkAclEntriesCommandInput,
+  type DescribeSecondaryNetworkAclEntriesCommandOutput,
+  DescribeSecondaryNetworkAclEntriesCommand,
+} from "./commands/DescribeSecondaryNetworkAclEntriesCommand";
+import {
+  type DescribeSecondaryNetworkAclsCommandInput,
+  type DescribeSecondaryNetworkAclsCommandOutput,
+  DescribeSecondaryNetworkAclsCommand,
+} from "./commands/DescribeSecondaryNetworkAclsCommand";
+import {
   type DescribeSecondaryNetworksCommandInput,
   type DescribeSecondaryNetworksCommandOutput,
   DescribeSecondaryNetworksCommand,
@@ -2317,6 +2427,46 @@ import {
   DescribeVerifiedAccessTrustProvidersCommand,
 } from "./commands/DescribeVerifiedAccessTrustProvidersCommand";
 import {
+  type DescribeVirtualEdgeNetworkGatewayAllowedAdvertisementsCommandInput,
+  type DescribeVirtualEdgeNetworkGatewayAllowedAdvertisementsCommandOutput,
+  DescribeVirtualEdgeNetworkGatewayAllowedAdvertisementsCommand,
+} from "./commands/DescribeVirtualEdgeNetworkGatewayAllowedAdvertisementsCommand";
+import {
+  type DescribeVirtualEdgeNetworkGatewayRoutesCommandInput,
+  type DescribeVirtualEdgeNetworkGatewayRoutesCommandOutput,
+  DescribeVirtualEdgeNetworkGatewayRoutesCommand,
+} from "./commands/DescribeVirtualEdgeNetworkGatewayRoutesCommand";
+import {
+  type DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsCommandInput,
+  type DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsCommandOutput,
+  DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsCommand,
+} from "./commands/DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsCommand";
+import {
+  type DescribeVirtualEdgeNetworkGatewayRouteTableFibCommandInput,
+  type DescribeVirtualEdgeNetworkGatewayRouteTableFibCommandOutput,
+  DescribeVirtualEdgeNetworkGatewayRouteTableFibCommand,
+} from "./commands/DescribeVirtualEdgeNetworkGatewayRouteTableFibCommand";
+import {
+  type DescribeVirtualEdgeNetworkGatewayRouteTableRibCommandInput,
+  type DescribeVirtualEdgeNetworkGatewayRouteTableRibCommandOutput,
+  DescribeVirtualEdgeNetworkGatewayRouteTableRibCommand,
+} from "./commands/DescribeVirtualEdgeNetworkGatewayRouteTableRibCommand";
+import {
+  type DescribeVirtualEdgeNetworkGatewayRouteTablesCommandInput,
+  type DescribeVirtualEdgeNetworkGatewayRouteTablesCommandOutput,
+  DescribeVirtualEdgeNetworkGatewayRouteTablesCommand,
+} from "./commands/DescribeVirtualEdgeNetworkGatewayRouteTablesCommand";
+import {
+  type DescribeVirtualEdgeNetworkGatewaysCommandInput,
+  type DescribeVirtualEdgeNetworkGatewaysCommandOutput,
+  DescribeVirtualEdgeNetworkGatewaysCommand,
+} from "./commands/DescribeVirtualEdgeNetworkGatewaysCommand";
+import {
+  type DescribeVirtualEdgeNetworkRouteServerPeersCommandInput,
+  type DescribeVirtualEdgeNetworkRouteServerPeersCommandOutput,
+  DescribeVirtualEdgeNetworkRouteServerPeersCommand,
+} from "./commands/DescribeVirtualEdgeNetworkRouteServerPeersCommand";
+import {
   type DescribeVolumeAttributeCommandInput,
   type DescribeVolumeAttributeCommandOutput,
   DescribeVolumeAttributeCommand,
@@ -2481,6 +2631,16 @@ import {
   type DisableAwsNetworkPerformanceMetricSubscriptionCommandOutput,
   DisableAwsNetworkPerformanceMetricSubscriptionCommand,
 } from "./commands/DisableAwsNetworkPerformanceMetricSubscriptionCommand";
+import {
+  type DisableAwsOrganizationsFeatureCommandInput,
+  type DisableAwsOrganizationsFeatureCommandOutput,
+  DisableAwsOrganizationsFeatureCommand,
+} from "./commands/DisableAwsOrganizationsFeatureCommand";
+import {
+  type DisableAwsOrganizationsManagementCommandInput,
+  type DisableAwsOrganizationsManagementCommandOutput,
+  DisableAwsOrganizationsManagementCommand,
+} from "./commands/DisableAwsOrganizationsManagementCommand";
 import {
   type DisableCapacityManagerCommandInput,
   type DisableCapacityManagerCommandOutput,
@@ -2697,6 +2857,16 @@ import {
   EnableAwsNetworkPerformanceMetricSubscriptionCommand,
 } from "./commands/EnableAwsNetworkPerformanceMetricSubscriptionCommand";
 import {
+  type EnableAwsOrganizationsFeatureCommandInput,
+  type EnableAwsOrganizationsFeatureCommandOutput,
+  EnableAwsOrganizationsFeatureCommand,
+} from "./commands/EnableAwsOrganizationsFeatureCommand";
+import {
+  type EnableAwsOrganizationsManagementCommandInput,
+  type EnableAwsOrganizationsManagementCommandOutput,
+  EnableAwsOrganizationsManagementCommand,
+} from "./commands/EnableAwsOrganizationsManagementCommand";
+import {
   type EnableCapacityManagerCommandInput,
   type EnableCapacityManagerCommandOutput,
   EnableCapacityManagerCommand,
@@ -2827,6 +2997,11 @@ import {
   ExportVerifiedAccessInstanceClientConfigurationCommand,
 } from "./commands/ExportVerifiedAccessInstanceClientConfigurationCommand";
 import {
+  type FailoverVolumesCommandInput,
+  type FailoverVolumesCommandOutput,
+  FailoverVolumesCommand,
+} from "./commands/FailoverVolumesCommand";
+import {
   type GetActiveVpnTunnelStatusCommandInput,
   type GetActiveVpnTunnelStatusCommandOutput,
   GetActiveVpnTunnelStatusCommand,
@@ -2851,6 +3026,11 @@ import {
   type GetAwsNetworkPerformanceDataCommandOutput,
   GetAwsNetworkPerformanceDataCommand,
 } from "./commands/GetAwsNetworkPerformanceDataCommand";
+import {
+  type GetAwsOrganizationsFeatureStateCommandInput,
+  type GetAwsOrganizationsFeatureStateCommandOutput,
+  GetAwsOrganizationsFeatureStateCommand,
+} from "./commands/GetAwsOrganizationsFeatureStateCommand";
 import {
   type GetCapacityManagerAttributesCommandInput,
   type GetCapacityManagerAttributesCommandOutput,
@@ -3847,6 +4027,11 @@ import {
   RejectTransitGatewayPeeringAttachmentCommand,
 } from "./commands/RejectTransitGatewayPeeringAttachmentCommand";
 import {
+  type RejectTransitGatewaySseConnectAttachmentCommandInput,
+  type RejectTransitGatewaySseConnectAttachmentCommandOutput,
+  RejectTransitGatewaySseConnectAttachmentCommand,
+} from "./commands/RejectTransitGatewaySseConnectAttachmentCommand";
+import {
   type RejectTransitGatewayVpcAttachmentCommandInput,
   type RejectTransitGatewayVpcAttachmentCommandOutput,
   RejectTransitGatewayVpcAttachmentCommand,
@@ -4279,6 +4464,11 @@ import {
 } from "./pagination/DescribeScheduledInstanceAvailabilityPaginator";
 import { paginateDescribeScheduledInstances } from "./pagination/DescribeScheduledInstancesPaginator";
 import { paginateDescribeSecondaryInterfaces } from "./pagination/DescribeSecondaryInterfacesPaginator";
+import {
+  paginateDescribeSecondaryNetworkAclAssociations,
+} from "./pagination/DescribeSecondaryNetworkAclAssociationsPaginator";
+import { paginateDescribeSecondaryNetworkAclEntries } from "./pagination/DescribeSecondaryNetworkAclEntriesPaginator";
+import { paginateDescribeSecondaryNetworkAcls } from "./pagination/DescribeSecondaryNetworkAclsPaginator";
 import { paginateDescribeSecondaryNetworks } from "./pagination/DescribeSecondaryNetworksPaginator";
 import { paginateDescribeSecondarySubnets } from "./pagination/DescribeSecondarySubnetsPaginator";
 import { paginateDescribeSecurityGroupRules } from "./pagination/DescribeSecurityGroupRulesPaginator";
@@ -4326,6 +4516,28 @@ import { paginateDescribeVerifiedAccessInstances } from "./pagination/DescribeVe
 import {
   paginateDescribeVerifiedAccessTrustProviders,
 } from "./pagination/DescribeVerifiedAccessTrustProvidersPaginator";
+import {
+  paginateDescribeVirtualEdgeNetworkGatewayAllowedAdvertisements,
+} from "./pagination/DescribeVirtualEdgeNetworkGatewayAllowedAdvertisementsPaginator";
+import {
+  paginateDescribeVirtualEdgeNetworkGatewayRoutes,
+} from "./pagination/DescribeVirtualEdgeNetworkGatewayRoutesPaginator";
+import {
+  paginateDescribeVirtualEdgeNetworkGatewayRouteTableAssociations,
+} from "./pagination/DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsPaginator";
+import {
+  paginateDescribeVirtualEdgeNetworkGatewayRouteTableFib,
+} from "./pagination/DescribeVirtualEdgeNetworkGatewayRouteTableFibPaginator";
+import {
+  paginateDescribeVirtualEdgeNetworkGatewayRouteTableRib,
+} from "./pagination/DescribeVirtualEdgeNetworkGatewayRouteTableRibPaginator";
+import {
+  paginateDescribeVirtualEdgeNetworkGatewayRouteTables,
+} from "./pagination/DescribeVirtualEdgeNetworkGatewayRouteTablesPaginator";
+import { paginateDescribeVirtualEdgeNetworkGateways } from "./pagination/DescribeVirtualEdgeNetworkGatewaysPaginator";
+import {
+  paginateDescribeVirtualEdgeNetworkRouteServerPeers,
+} from "./pagination/DescribeVirtualEdgeNetworkRouteServerPeersPaginator";
 import { paginateDescribeVolumesModifications } from "./pagination/DescribeVolumesModificationsPaginator";
 import { paginateDescribeVolumes } from "./pagination/DescribeVolumesPaginator";
 import { paginateDescribeVolumeStatus } from "./pagination/DescribeVolumeStatusPaginator";
@@ -4418,6 +4630,14 @@ import { waitUntilNatGatewayAvailable } from "./waiters/waitForNatGatewayAvailab
 import { waitUntilNatGatewayDeleted } from "./waiters/waitForNatGatewayDeleted";
 import { waitUntilNetworkInterfaceAvailable } from "./waiters/waitForNetworkInterfaceAvailable";
 import { waitUntilPasswordDataAvailable } from "./waiters/waitForPasswordDataAvailable";
+import {
+  waitUntilSecondaryNetworkAclAssociationCreateComplete,
+} from "./waiters/waitForSecondaryNetworkAclAssociationCreateComplete";
+import {
+  waitUntilSecondaryNetworkAclAssociationDeleteComplete,
+} from "./waiters/waitForSecondaryNetworkAclAssociationDeleteComplete";
+import { waitUntilSecondaryNetworkAclCreateComplete } from "./waiters/waitForSecondaryNetworkAclCreateComplete";
+import { waitUntilSecondaryNetworkAclDeleteComplete } from "./waiters/waitForSecondaryNetworkAclDeleteComplete";
 import { waitUntilSecondaryNetworkCreateComplete } from "./waiters/waitForSecondaryNetworkCreateComplete";
 import { waitUntilSecondaryNetworkDeleteComplete } from "./waiters/waitForSecondaryNetworkDeleteComplete";
 import { waitUntilSecondarySubnetCreateComplete } from "./waiters/waitForSecondarySubnetCreateComplete";
@@ -4433,6 +4653,30 @@ import { waitUntilSpotInstanceRequestFulfilled } from "./waiters/waitForSpotInst
 import { waitUntilStoreImageTaskComplete } from "./waiters/waitForStoreImageTaskComplete";
 import { waitUntilSubnetAvailable } from "./waiters/waitForSubnetAvailable";
 import { waitUntilSystemStatusOk } from "./waiters/waitForSystemStatusOk";
+import {
+  waitUntilVirtualEdgeNetworkGatewayCreateComplete,
+} from "./waiters/waitForVirtualEdgeNetworkGatewayCreateComplete";
+import {
+  waitUntilVirtualEdgeNetworkGatewayDeleteComplete,
+} from "./waiters/waitForVirtualEdgeNetworkGatewayDeleteComplete";
+import {
+  waitUntilVirtualEdgeNetworkGatewayRouteTableAssociationCreateComplete,
+} from "./waiters/waitForVirtualEdgeNetworkGatewayRouteTableAssociationCreateComplete";
+import {
+  waitUntilVirtualEdgeNetworkGatewayRouteTableAssociationDeleteComplete,
+} from "./waiters/waitForVirtualEdgeNetworkGatewayRouteTableAssociationDeleteComplete";
+import {
+  waitUntilVirtualEdgeNetworkGatewayRouteTableCreateComplete,
+} from "./waiters/waitForVirtualEdgeNetworkGatewayRouteTableCreateComplete";
+import {
+  waitUntilVirtualEdgeNetworkGatewayRouteTableDeleteComplete,
+} from "./waiters/waitForVirtualEdgeNetworkGatewayRouteTableDeleteComplete";
+import {
+  waitUntilVirtualEdgeNetworkRouteServerPeerCreateComplete,
+} from "./waiters/waitForVirtualEdgeNetworkRouteServerPeerCreateComplete";
+import {
+  waitUntilVirtualEdgeNetworkRouteServerPeerDeleteComplete,
+} from "./waiters/waitForVirtualEdgeNetworkRouteServerPeerDeleteComplete";
 import { waitUntilVolumeAvailable } from "./waiters/waitForVolumeAvailable";
 import { waitUntilVolumeDeleted } from "./waiters/waitForVolumeDeleted";
 import { waitUntilVolumeInUse } from "./waiters/waitForVolumeInUse";
@@ -4450,6 +4694,7 @@ const commands = {
   AcceptTransitGatewayClientVpnAttachmentCommand,
   AcceptTransitGatewayMulticastDomainAssociationsCommand,
   AcceptTransitGatewayPeeringAttachmentCommand,
+  AcceptTransitGatewaySseConnectAttachmentCommand,
   AcceptTransitGatewayVpcAttachmentCommand,
   AcceptVpcEndpointConnectionsCommand,
   AcceptVpcPeeringConnectionCommand,
@@ -4580,6 +4825,9 @@ const commands = {
   CreateRouteServerPeerCommand,
   CreateRouteTableCommand,
   CreateSecondaryNetworkCommand,
+  CreateSecondaryNetworkAclCommand,
+  CreateSecondaryNetworkAclAssociationCommand,
+  CreateSecondaryNetworkAclEntriesCommand,
   CreateSecondarySubnetCommand,
   CreateSecurityGroupCommand,
   CreateSnapshotCommand,
@@ -4612,6 +4860,12 @@ const commands = {
   CreateVerifiedAccessGroupCommand,
   CreateVerifiedAccessInstanceCommand,
   CreateVerifiedAccessTrustProviderCommand,
+  CreateVirtualEdgeNetworkGatewayCommand,
+  CreateVirtualEdgeNetworkGatewayAllowedAdvertisementCommand,
+  CreateVirtualEdgeNetworkGatewayRoutesCommand,
+  CreateVirtualEdgeNetworkGatewayRouteTableCommand,
+  CreateVirtualEdgeNetworkGatewayRouteTableAssociationCommand,
+  CreateVirtualEdgeNetworkRouteServerPeerCommand,
   CreateVolumeCommand,
   CreateVpcCommand,
   CreateVpcBlockPublicAccessExclusionCommand,
@@ -4682,6 +4936,9 @@ const commands = {
   DeleteRouteServerPeerCommand,
   DeleteRouteTableCommand,
   DeleteSecondaryNetworkCommand,
+  DeleteSecondaryNetworkAclCommand,
+  DeleteSecondaryNetworkAclAssociationCommand,
+  DeleteSecondaryNetworkAclEntriesCommand,
   DeleteSecondarySubnetCommand,
   DeleteSecurityGroupCommand,
   DeleteSnapshotCommand,
@@ -4713,6 +4970,12 @@ const commands = {
   DeleteVerifiedAccessGroupCommand,
   DeleteVerifiedAccessInstanceCommand,
   DeleteVerifiedAccessTrustProviderCommand,
+  DeleteVirtualEdgeNetworkGatewayCommand,
+  DeleteVirtualEdgeNetworkGatewayAllowedAdvertisementCommand,
+  DeleteVirtualEdgeNetworkGatewayRoutesCommand,
+  DeleteVirtualEdgeNetworkGatewayRouteTableCommand,
+  DeleteVirtualEdgeNetworkGatewayRouteTableAssociationCommand,
+  DeleteVirtualEdgeNetworkRouteServerPeerCommand,
   DeleteVolumeCommand,
   DeleteVpcCommand,
   DeleteVpcBlockPublicAccessExclusionCommand,
@@ -4866,6 +5129,9 @@ const commands = {
   DescribeScheduledInstanceAvailabilityCommand,
   DescribeScheduledInstancesCommand,
   DescribeSecondaryInterfacesCommand,
+  DescribeSecondaryNetworkAclAssociationsCommand,
+  DescribeSecondaryNetworkAclEntriesCommand,
+  DescribeSecondaryNetworkAclsCommand,
   DescribeSecondaryNetworksCommand,
   DescribeSecondarySubnetsCommand,
   DescribeSecurityGroupReferencesCommand,
@@ -4908,6 +5174,14 @@ const commands = {
   DescribeVerifiedAccessInstanceLoggingConfigurationsCommand,
   DescribeVerifiedAccessInstancesCommand,
   DescribeVerifiedAccessTrustProvidersCommand,
+  DescribeVirtualEdgeNetworkGatewayAllowedAdvertisementsCommand,
+  DescribeVirtualEdgeNetworkGatewayRoutesCommand,
+  DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsCommand,
+  DescribeVirtualEdgeNetworkGatewayRouteTableFibCommand,
+  DescribeVirtualEdgeNetworkGatewayRouteTableRibCommand,
+  DescribeVirtualEdgeNetworkGatewayRouteTablesCommand,
+  DescribeVirtualEdgeNetworkGatewaysCommand,
+  DescribeVirtualEdgeNetworkRouteServerPeersCommand,
   DescribeVolumeAttributeCommand,
   DescribeVolumesCommand,
   DescribeVolumesModificationsCommand,
@@ -4941,6 +5215,8 @@ const commands = {
   DisableAllowedImagesSettingsCommand,
   DisableApplicationStatusCheckSuppressionCommand,
   DisableAwsNetworkPerformanceMetricSubscriptionCommand,
+  DisableAwsOrganizationsFeatureCommand,
+  DisableAwsOrganizationsManagementCommand,
   DisableCapacityManagerCommand,
   DisableEbsEncryptionByDefaultCommand,
   DisableFastLaunchCommand,
@@ -4984,6 +5260,8 @@ const commands = {
   EnableAllowedImagesSettingsCommand,
   EnableApplicationStatusCheckSuppressionCommand,
   EnableAwsNetworkPerformanceMetricSubscriptionCommand,
+  EnableAwsOrganizationsFeatureCommand,
+  EnableAwsOrganizationsManagementCommand,
   EnableCapacityManagerCommand,
   EnableEbsEncryptionByDefaultCommand,
   EnableFastLaunchCommand,
@@ -5010,11 +5288,13 @@ const commands = {
   ExportImageCommand,
   ExportTransitGatewayRoutesCommand,
   ExportVerifiedAccessInstanceClientConfigurationCommand,
+  FailoverVolumesCommand,
   GetActiveVpnTunnelStatusCommand,
   GetAllowedImagesSettingsCommand,
   GetAssociatedEnclaveCertificateIamRolesCommand,
   GetAssociatedIpv6PoolCidrsCommand,
   GetAwsNetworkPerformanceDataCommand,
+  GetAwsOrganizationsFeatureStateCommand,
   GetCapacityManagerAttributesCommand,
   GetCapacityManagerMetricDataCommand,
   GetCapacityManagerMetricDimensionsCommand,
@@ -5214,6 +5494,7 @@ const commands = {
   RejectTransitGatewayClientVpnAttachmentCommand,
   RejectTransitGatewayMulticastDomainAssociationsCommand,
   RejectTransitGatewayPeeringAttachmentCommand,
+  RejectTransitGatewaySseConnectAttachmentCommand,
   RejectTransitGatewayVpcAttachmentCommand,
   RejectVpcEndpointConnectionsCommand,
   RejectVpcPeeringConnectionCommand,
@@ -5371,6 +5652,9 @@ const paginators = {
   paginateDescribeScheduledInstanceAvailability,
   paginateDescribeScheduledInstances,
   paginateDescribeSecondaryInterfaces,
+  paginateDescribeSecondaryNetworkAclAssociations,
+  paginateDescribeSecondaryNetworkAclEntries,
+  paginateDescribeSecondaryNetworkAcls,
   paginateDescribeSecondaryNetworks,
   paginateDescribeSecondarySubnets,
   paginateDescribeSecurityGroupRules,
@@ -5404,6 +5688,14 @@ const paginators = {
   paginateDescribeVerifiedAccessInstanceLoggingConfigurations,
   paginateDescribeVerifiedAccessInstances,
   paginateDescribeVerifiedAccessTrustProviders,
+  paginateDescribeVirtualEdgeNetworkGatewayAllowedAdvertisements,
+  paginateDescribeVirtualEdgeNetworkGatewayRoutes,
+  paginateDescribeVirtualEdgeNetworkGatewayRouteTableAssociations,
+  paginateDescribeVirtualEdgeNetworkGatewayRouteTableFib,
+  paginateDescribeVirtualEdgeNetworkGatewayRouteTableRib,
+  paginateDescribeVirtualEdgeNetworkGatewayRouteTables,
+  paginateDescribeVirtualEdgeNetworkGateways,
+  paginateDescribeVirtualEdgeNetworkRouteServerPeers,
   paginateDescribeVolumes,
   paginateDescribeVolumesModifications,
   paginateDescribeVolumeStatus,
@@ -5475,6 +5767,10 @@ const waiters = {
   waitUntilNatGatewayAvailable,
   waitUntilNatGatewayDeleted,
   waitUntilNetworkInterfaceAvailable,
+  waitUntilSecondaryNetworkAclAssociationCreateComplete,
+  waitUntilSecondaryNetworkAclAssociationDeleteComplete,
+  waitUntilSecondaryNetworkAclCreateComplete,
+  waitUntilSecondaryNetworkAclDeleteComplete,
   waitUntilSecondaryNetworkCreateComplete,
   waitUntilSecondaryNetworkDeleteComplete,
   waitUntilSecondarySubnetCreateComplete,
@@ -5486,6 +5782,14 @@ const waiters = {
   waitUntilSpotInstanceRequestFulfilled,
   waitUntilStoreImageTaskComplete,
   waitUntilSubnetAvailable,
+  waitUntilVirtualEdgeNetworkGatewayRouteTableAssociationCreateComplete,
+  waitUntilVirtualEdgeNetworkGatewayRouteTableAssociationDeleteComplete,
+  waitUntilVirtualEdgeNetworkGatewayRouteTableCreateComplete,
+  waitUntilVirtualEdgeNetworkGatewayRouteTableDeleteComplete,
+  waitUntilVirtualEdgeNetworkGatewayCreateComplete,
+  waitUntilVirtualEdgeNetworkGatewayDeleteComplete,
+  waitUntilVirtualEdgeNetworkRouteServerPeerCreateComplete,
+  waitUntilVirtualEdgeNetworkRouteServerPeerDeleteComplete,
   waitUntilVolumeAvailable,
   waitUntilVolumeDeleted,
   waitUntilVolumeInUse,
@@ -5607,6 +5911,23 @@ export interface EC2 {
     args: AcceptTransitGatewayPeeringAttachmentCommandInput,
     options: EC2RequestOptions,
     cb: (err: any, data?: AcceptTransitGatewayPeeringAttachmentCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link AcceptTransitGatewaySseConnectAttachmentCommand}
+   */
+  acceptTransitGatewaySseConnectAttachment(
+    args: AcceptTransitGatewaySseConnectAttachmentCommandInput,
+    options?: EC2RequestOptions
+  ): Promise<AcceptTransitGatewaySseConnectAttachmentCommandOutput>;
+  acceptTransitGatewaySseConnectAttachment(
+    args: AcceptTransitGatewaySseConnectAttachmentCommandInput,
+    cb: (err: any, data?: AcceptTransitGatewaySseConnectAttachmentCommandOutput) => void
+  ): void;
+  acceptTransitGatewaySseConnectAttachment(
+    args: AcceptTransitGatewaySseConnectAttachmentCommandInput,
+    options: EC2RequestOptions,
+    cb: (err: any, data?: AcceptTransitGatewaySseConnectAttachmentCommandOutput) => void
   ): void;
 
   /**
@@ -7834,6 +8155,57 @@ export interface EC2 {
   ): void;
 
   /**
+   * @see {@link CreateSecondaryNetworkAclCommand}
+   */
+  createSecondaryNetworkAcl(
+    args: CreateSecondaryNetworkAclCommandInput,
+    options?: EC2RequestOptions
+  ): Promise<CreateSecondaryNetworkAclCommandOutput>;
+  createSecondaryNetworkAcl(
+    args: CreateSecondaryNetworkAclCommandInput,
+    cb: (err: any, data?: CreateSecondaryNetworkAclCommandOutput) => void
+  ): void;
+  createSecondaryNetworkAcl(
+    args: CreateSecondaryNetworkAclCommandInput,
+    options: EC2RequestOptions,
+    cb: (err: any, data?: CreateSecondaryNetworkAclCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link CreateSecondaryNetworkAclAssociationCommand}
+   */
+  createSecondaryNetworkAclAssociation(
+    args: CreateSecondaryNetworkAclAssociationCommandInput,
+    options?: EC2RequestOptions
+  ): Promise<CreateSecondaryNetworkAclAssociationCommandOutput>;
+  createSecondaryNetworkAclAssociation(
+    args: CreateSecondaryNetworkAclAssociationCommandInput,
+    cb: (err: any, data?: CreateSecondaryNetworkAclAssociationCommandOutput) => void
+  ): void;
+  createSecondaryNetworkAclAssociation(
+    args: CreateSecondaryNetworkAclAssociationCommandInput,
+    options: EC2RequestOptions,
+    cb: (err: any, data?: CreateSecondaryNetworkAclAssociationCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link CreateSecondaryNetworkAclEntriesCommand}
+   */
+  createSecondaryNetworkAclEntries(
+    args: CreateSecondaryNetworkAclEntriesCommandInput,
+    options?: EC2RequestOptions
+  ): Promise<CreateSecondaryNetworkAclEntriesCommandOutput>;
+  createSecondaryNetworkAclEntries(
+    args: CreateSecondaryNetworkAclEntriesCommandInput,
+    cb: (err: any, data?: CreateSecondaryNetworkAclEntriesCommandOutput) => void
+  ): void;
+  createSecondaryNetworkAclEntries(
+    args: CreateSecondaryNetworkAclEntriesCommandInput,
+    options: EC2RequestOptions,
+    cb: (err: any, data?: CreateSecondaryNetworkAclEntriesCommandOutput) => void
+  ): void;
+
+  /**
    * @see {@link CreateSecondarySubnetCommand}
    */
   createSecondarySubnet(
@@ -8379,6 +8751,108 @@ export interface EC2 {
     args: CreateVerifiedAccessTrustProviderCommandInput,
     options: EC2RequestOptions,
     cb: (err: any, data?: CreateVerifiedAccessTrustProviderCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link CreateVirtualEdgeNetworkGatewayCommand}
+   */
+  createVirtualEdgeNetworkGateway(
+    args: CreateVirtualEdgeNetworkGatewayCommandInput,
+    options?: EC2RequestOptions
+  ): Promise<CreateVirtualEdgeNetworkGatewayCommandOutput>;
+  createVirtualEdgeNetworkGateway(
+    args: CreateVirtualEdgeNetworkGatewayCommandInput,
+    cb: (err: any, data?: CreateVirtualEdgeNetworkGatewayCommandOutput) => void
+  ): void;
+  createVirtualEdgeNetworkGateway(
+    args: CreateVirtualEdgeNetworkGatewayCommandInput,
+    options: EC2RequestOptions,
+    cb: (err: any, data?: CreateVirtualEdgeNetworkGatewayCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link CreateVirtualEdgeNetworkGatewayAllowedAdvertisementCommand}
+   */
+  createVirtualEdgeNetworkGatewayAllowedAdvertisement(
+    args: CreateVirtualEdgeNetworkGatewayAllowedAdvertisementCommandInput,
+    options?: EC2RequestOptions
+  ): Promise<CreateVirtualEdgeNetworkGatewayAllowedAdvertisementCommandOutput>;
+  createVirtualEdgeNetworkGatewayAllowedAdvertisement(
+    args: CreateVirtualEdgeNetworkGatewayAllowedAdvertisementCommandInput,
+    cb: (err: any, data?: CreateVirtualEdgeNetworkGatewayAllowedAdvertisementCommandOutput) => void
+  ): void;
+  createVirtualEdgeNetworkGatewayAllowedAdvertisement(
+    args: CreateVirtualEdgeNetworkGatewayAllowedAdvertisementCommandInput,
+    options: EC2RequestOptions,
+    cb: (err: any, data?: CreateVirtualEdgeNetworkGatewayAllowedAdvertisementCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link CreateVirtualEdgeNetworkGatewayRoutesCommand}
+   */
+  createVirtualEdgeNetworkGatewayRoutes(
+    args: CreateVirtualEdgeNetworkGatewayRoutesCommandInput,
+    options?: EC2RequestOptions
+  ): Promise<CreateVirtualEdgeNetworkGatewayRoutesCommandOutput>;
+  createVirtualEdgeNetworkGatewayRoutes(
+    args: CreateVirtualEdgeNetworkGatewayRoutesCommandInput,
+    cb: (err: any, data?: CreateVirtualEdgeNetworkGatewayRoutesCommandOutput) => void
+  ): void;
+  createVirtualEdgeNetworkGatewayRoutes(
+    args: CreateVirtualEdgeNetworkGatewayRoutesCommandInput,
+    options: EC2RequestOptions,
+    cb: (err: any, data?: CreateVirtualEdgeNetworkGatewayRoutesCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link CreateVirtualEdgeNetworkGatewayRouteTableCommand}
+   */
+  createVirtualEdgeNetworkGatewayRouteTable(
+    args: CreateVirtualEdgeNetworkGatewayRouteTableCommandInput,
+    options?: EC2RequestOptions
+  ): Promise<CreateVirtualEdgeNetworkGatewayRouteTableCommandOutput>;
+  createVirtualEdgeNetworkGatewayRouteTable(
+    args: CreateVirtualEdgeNetworkGatewayRouteTableCommandInput,
+    cb: (err: any, data?: CreateVirtualEdgeNetworkGatewayRouteTableCommandOutput) => void
+  ): void;
+  createVirtualEdgeNetworkGatewayRouteTable(
+    args: CreateVirtualEdgeNetworkGatewayRouteTableCommandInput,
+    options: EC2RequestOptions,
+    cb: (err: any, data?: CreateVirtualEdgeNetworkGatewayRouteTableCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link CreateVirtualEdgeNetworkGatewayRouteTableAssociationCommand}
+   */
+  createVirtualEdgeNetworkGatewayRouteTableAssociation(
+    args: CreateVirtualEdgeNetworkGatewayRouteTableAssociationCommandInput,
+    options?: EC2RequestOptions
+  ): Promise<CreateVirtualEdgeNetworkGatewayRouteTableAssociationCommandOutput>;
+  createVirtualEdgeNetworkGatewayRouteTableAssociation(
+    args: CreateVirtualEdgeNetworkGatewayRouteTableAssociationCommandInput,
+    cb: (err: any, data?: CreateVirtualEdgeNetworkGatewayRouteTableAssociationCommandOutput) => void
+  ): void;
+  createVirtualEdgeNetworkGatewayRouteTableAssociation(
+    args: CreateVirtualEdgeNetworkGatewayRouteTableAssociationCommandInput,
+    options: EC2RequestOptions,
+    cb: (err: any, data?: CreateVirtualEdgeNetworkGatewayRouteTableAssociationCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link CreateVirtualEdgeNetworkRouteServerPeerCommand}
+   */
+  createVirtualEdgeNetworkRouteServerPeer(
+    args: CreateVirtualEdgeNetworkRouteServerPeerCommandInput,
+    options?: EC2RequestOptions
+  ): Promise<CreateVirtualEdgeNetworkRouteServerPeerCommandOutput>;
+  createVirtualEdgeNetworkRouteServerPeer(
+    args: CreateVirtualEdgeNetworkRouteServerPeerCommandInput,
+    cb: (err: any, data?: CreateVirtualEdgeNetworkRouteServerPeerCommandOutput) => void
+  ): void;
+  createVirtualEdgeNetworkRouteServerPeer(
+    args: CreateVirtualEdgeNetworkRouteServerPeerCommandInput,
+    options: EC2RequestOptions,
+    cb: (err: any, data?: CreateVirtualEdgeNetworkRouteServerPeerCommandOutput) => void
   ): void;
 
   /**
@@ -9577,6 +10051,57 @@ export interface EC2 {
   ): void;
 
   /**
+   * @see {@link DeleteSecondaryNetworkAclCommand}
+   */
+  deleteSecondaryNetworkAcl(
+    args: DeleteSecondaryNetworkAclCommandInput,
+    options?: EC2RequestOptions
+  ): Promise<DeleteSecondaryNetworkAclCommandOutput>;
+  deleteSecondaryNetworkAcl(
+    args: DeleteSecondaryNetworkAclCommandInput,
+    cb: (err: any, data?: DeleteSecondaryNetworkAclCommandOutput) => void
+  ): void;
+  deleteSecondaryNetworkAcl(
+    args: DeleteSecondaryNetworkAclCommandInput,
+    options: EC2RequestOptions,
+    cb: (err: any, data?: DeleteSecondaryNetworkAclCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link DeleteSecondaryNetworkAclAssociationCommand}
+   */
+  deleteSecondaryNetworkAclAssociation(
+    args: DeleteSecondaryNetworkAclAssociationCommandInput,
+    options?: EC2RequestOptions
+  ): Promise<DeleteSecondaryNetworkAclAssociationCommandOutput>;
+  deleteSecondaryNetworkAclAssociation(
+    args: DeleteSecondaryNetworkAclAssociationCommandInput,
+    cb: (err: any, data?: DeleteSecondaryNetworkAclAssociationCommandOutput) => void
+  ): void;
+  deleteSecondaryNetworkAclAssociation(
+    args: DeleteSecondaryNetworkAclAssociationCommandInput,
+    options: EC2RequestOptions,
+    cb: (err: any, data?: DeleteSecondaryNetworkAclAssociationCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link DeleteSecondaryNetworkAclEntriesCommand}
+   */
+  deleteSecondaryNetworkAclEntries(
+    args: DeleteSecondaryNetworkAclEntriesCommandInput,
+    options?: EC2RequestOptions
+  ): Promise<DeleteSecondaryNetworkAclEntriesCommandOutput>;
+  deleteSecondaryNetworkAclEntries(
+    args: DeleteSecondaryNetworkAclEntriesCommandInput,
+    cb: (err: any, data?: DeleteSecondaryNetworkAclEntriesCommandOutput) => void
+  ): void;
+  deleteSecondaryNetworkAclEntries(
+    args: DeleteSecondaryNetworkAclEntriesCommandInput,
+    options: EC2RequestOptions,
+    cb: (err: any, data?: DeleteSecondaryNetworkAclEntriesCommandOutput) => void
+  ): void;
+
+  /**
    * @see {@link DeleteSecondarySubnetCommand}
    */
   deleteSecondarySubnet(
@@ -10103,6 +10628,108 @@ export interface EC2 {
     args: DeleteVerifiedAccessTrustProviderCommandInput,
     options: EC2RequestOptions,
     cb: (err: any, data?: DeleteVerifiedAccessTrustProviderCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link DeleteVirtualEdgeNetworkGatewayCommand}
+   */
+  deleteVirtualEdgeNetworkGateway(
+    args: DeleteVirtualEdgeNetworkGatewayCommandInput,
+    options?: EC2RequestOptions
+  ): Promise<DeleteVirtualEdgeNetworkGatewayCommandOutput>;
+  deleteVirtualEdgeNetworkGateway(
+    args: DeleteVirtualEdgeNetworkGatewayCommandInput,
+    cb: (err: any, data?: DeleteVirtualEdgeNetworkGatewayCommandOutput) => void
+  ): void;
+  deleteVirtualEdgeNetworkGateway(
+    args: DeleteVirtualEdgeNetworkGatewayCommandInput,
+    options: EC2RequestOptions,
+    cb: (err: any, data?: DeleteVirtualEdgeNetworkGatewayCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link DeleteVirtualEdgeNetworkGatewayAllowedAdvertisementCommand}
+   */
+  deleteVirtualEdgeNetworkGatewayAllowedAdvertisement(
+    args: DeleteVirtualEdgeNetworkGatewayAllowedAdvertisementCommandInput,
+    options?: EC2RequestOptions
+  ): Promise<DeleteVirtualEdgeNetworkGatewayAllowedAdvertisementCommandOutput>;
+  deleteVirtualEdgeNetworkGatewayAllowedAdvertisement(
+    args: DeleteVirtualEdgeNetworkGatewayAllowedAdvertisementCommandInput,
+    cb: (err: any, data?: DeleteVirtualEdgeNetworkGatewayAllowedAdvertisementCommandOutput) => void
+  ): void;
+  deleteVirtualEdgeNetworkGatewayAllowedAdvertisement(
+    args: DeleteVirtualEdgeNetworkGatewayAllowedAdvertisementCommandInput,
+    options: EC2RequestOptions,
+    cb: (err: any, data?: DeleteVirtualEdgeNetworkGatewayAllowedAdvertisementCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link DeleteVirtualEdgeNetworkGatewayRoutesCommand}
+   */
+  deleteVirtualEdgeNetworkGatewayRoutes(
+    args: DeleteVirtualEdgeNetworkGatewayRoutesCommandInput,
+    options?: EC2RequestOptions
+  ): Promise<DeleteVirtualEdgeNetworkGatewayRoutesCommandOutput>;
+  deleteVirtualEdgeNetworkGatewayRoutes(
+    args: DeleteVirtualEdgeNetworkGatewayRoutesCommandInput,
+    cb: (err: any, data?: DeleteVirtualEdgeNetworkGatewayRoutesCommandOutput) => void
+  ): void;
+  deleteVirtualEdgeNetworkGatewayRoutes(
+    args: DeleteVirtualEdgeNetworkGatewayRoutesCommandInput,
+    options: EC2RequestOptions,
+    cb: (err: any, data?: DeleteVirtualEdgeNetworkGatewayRoutesCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link DeleteVirtualEdgeNetworkGatewayRouteTableCommand}
+   */
+  deleteVirtualEdgeNetworkGatewayRouteTable(
+    args: DeleteVirtualEdgeNetworkGatewayRouteTableCommandInput,
+    options?: EC2RequestOptions
+  ): Promise<DeleteVirtualEdgeNetworkGatewayRouteTableCommandOutput>;
+  deleteVirtualEdgeNetworkGatewayRouteTable(
+    args: DeleteVirtualEdgeNetworkGatewayRouteTableCommandInput,
+    cb: (err: any, data?: DeleteVirtualEdgeNetworkGatewayRouteTableCommandOutput) => void
+  ): void;
+  deleteVirtualEdgeNetworkGatewayRouteTable(
+    args: DeleteVirtualEdgeNetworkGatewayRouteTableCommandInput,
+    options: EC2RequestOptions,
+    cb: (err: any, data?: DeleteVirtualEdgeNetworkGatewayRouteTableCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link DeleteVirtualEdgeNetworkGatewayRouteTableAssociationCommand}
+   */
+  deleteVirtualEdgeNetworkGatewayRouteTableAssociation(
+    args: DeleteVirtualEdgeNetworkGatewayRouteTableAssociationCommandInput,
+    options?: EC2RequestOptions
+  ): Promise<DeleteVirtualEdgeNetworkGatewayRouteTableAssociationCommandOutput>;
+  deleteVirtualEdgeNetworkGatewayRouteTableAssociation(
+    args: DeleteVirtualEdgeNetworkGatewayRouteTableAssociationCommandInput,
+    cb: (err: any, data?: DeleteVirtualEdgeNetworkGatewayRouteTableAssociationCommandOutput) => void
+  ): void;
+  deleteVirtualEdgeNetworkGatewayRouteTableAssociation(
+    args: DeleteVirtualEdgeNetworkGatewayRouteTableAssociationCommandInput,
+    options: EC2RequestOptions,
+    cb: (err: any, data?: DeleteVirtualEdgeNetworkGatewayRouteTableAssociationCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link DeleteVirtualEdgeNetworkRouteServerPeerCommand}
+   */
+  deleteVirtualEdgeNetworkRouteServerPeer(
+    args: DeleteVirtualEdgeNetworkRouteServerPeerCommandInput,
+    options?: EC2RequestOptions
+  ): Promise<DeleteVirtualEdgeNetworkRouteServerPeerCommandOutput>;
+  deleteVirtualEdgeNetworkRouteServerPeer(
+    args: DeleteVirtualEdgeNetworkRouteServerPeerCommandInput,
+    cb: (err: any, data?: DeleteVirtualEdgeNetworkRouteServerPeerCommandOutput) => void
+  ): void;
+  deleteVirtualEdgeNetworkRouteServerPeer(
+    args: DeleteVirtualEdgeNetworkRouteServerPeerCommandInput,
+    options: EC2RequestOptions,
+    cb: (err: any, data?: DeleteVirtualEdgeNetworkRouteServerPeerCommandOutput) => void
   ): void;
 
   /**
@@ -12825,6 +13452,60 @@ export interface EC2 {
   ): void;
 
   /**
+   * @see {@link DescribeSecondaryNetworkAclAssociationsCommand}
+   */
+  describeSecondaryNetworkAclAssociations(): Promise<DescribeSecondaryNetworkAclAssociationsCommandOutput>;
+  describeSecondaryNetworkAclAssociations(
+    args: DescribeSecondaryNetworkAclAssociationsCommandInput,
+    options?: EC2RequestOptions
+  ): Promise<DescribeSecondaryNetworkAclAssociationsCommandOutput>;
+  describeSecondaryNetworkAclAssociations(
+    args: DescribeSecondaryNetworkAclAssociationsCommandInput,
+    cb: (err: any, data?: DescribeSecondaryNetworkAclAssociationsCommandOutput) => void
+  ): void;
+  describeSecondaryNetworkAclAssociations(
+    args: DescribeSecondaryNetworkAclAssociationsCommandInput,
+    options: EC2RequestOptions,
+    cb: (err: any, data?: DescribeSecondaryNetworkAclAssociationsCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link DescribeSecondaryNetworkAclEntriesCommand}
+   */
+  describeSecondaryNetworkAclEntries(): Promise<DescribeSecondaryNetworkAclEntriesCommandOutput>;
+  describeSecondaryNetworkAclEntries(
+    args: DescribeSecondaryNetworkAclEntriesCommandInput,
+    options?: EC2RequestOptions
+  ): Promise<DescribeSecondaryNetworkAclEntriesCommandOutput>;
+  describeSecondaryNetworkAclEntries(
+    args: DescribeSecondaryNetworkAclEntriesCommandInput,
+    cb: (err: any, data?: DescribeSecondaryNetworkAclEntriesCommandOutput) => void
+  ): void;
+  describeSecondaryNetworkAclEntries(
+    args: DescribeSecondaryNetworkAclEntriesCommandInput,
+    options: EC2RequestOptions,
+    cb: (err: any, data?: DescribeSecondaryNetworkAclEntriesCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link DescribeSecondaryNetworkAclsCommand}
+   */
+  describeSecondaryNetworkAcls(): Promise<DescribeSecondaryNetworkAclsCommandOutput>;
+  describeSecondaryNetworkAcls(
+    args: DescribeSecondaryNetworkAclsCommandInput,
+    options?: EC2RequestOptions
+  ): Promise<DescribeSecondaryNetworkAclsCommandOutput>;
+  describeSecondaryNetworkAcls(
+    args: DescribeSecondaryNetworkAclsCommandInput,
+    cb: (err: any, data?: DescribeSecondaryNetworkAclsCommandOutput) => void
+  ): void;
+  describeSecondaryNetworkAcls(
+    args: DescribeSecondaryNetworkAclsCommandInput,
+    options: EC2RequestOptions,
+    cb: (err: any, data?: DescribeSecondaryNetworkAclsCommandOutput) => void
+  ): void;
+
+  /**
    * @see {@link DescribeSecondaryNetworksCommand}
    */
   describeSecondaryNetworks(): Promise<DescribeSecondaryNetworksCommandOutput>;
@@ -13576,6 +14257,148 @@ export interface EC2 {
   ): void;
 
   /**
+   * @see {@link DescribeVirtualEdgeNetworkGatewayAllowedAdvertisementsCommand}
+   */
+  describeVirtualEdgeNetworkGatewayAllowedAdvertisements(): Promise<DescribeVirtualEdgeNetworkGatewayAllowedAdvertisementsCommandOutput>;
+  describeVirtualEdgeNetworkGatewayAllowedAdvertisements(
+    args: DescribeVirtualEdgeNetworkGatewayAllowedAdvertisementsCommandInput,
+    options?: EC2RequestOptions
+  ): Promise<DescribeVirtualEdgeNetworkGatewayAllowedAdvertisementsCommandOutput>;
+  describeVirtualEdgeNetworkGatewayAllowedAdvertisements(
+    args: DescribeVirtualEdgeNetworkGatewayAllowedAdvertisementsCommandInput,
+    cb: (err: any, data?: DescribeVirtualEdgeNetworkGatewayAllowedAdvertisementsCommandOutput) => void
+  ): void;
+  describeVirtualEdgeNetworkGatewayAllowedAdvertisements(
+    args: DescribeVirtualEdgeNetworkGatewayAllowedAdvertisementsCommandInput,
+    options: EC2RequestOptions,
+    cb: (err: any, data?: DescribeVirtualEdgeNetworkGatewayAllowedAdvertisementsCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link DescribeVirtualEdgeNetworkGatewayRoutesCommand}
+   */
+  describeVirtualEdgeNetworkGatewayRoutes(): Promise<DescribeVirtualEdgeNetworkGatewayRoutesCommandOutput>;
+  describeVirtualEdgeNetworkGatewayRoutes(
+    args: DescribeVirtualEdgeNetworkGatewayRoutesCommandInput,
+    options?: EC2RequestOptions
+  ): Promise<DescribeVirtualEdgeNetworkGatewayRoutesCommandOutput>;
+  describeVirtualEdgeNetworkGatewayRoutes(
+    args: DescribeVirtualEdgeNetworkGatewayRoutesCommandInput,
+    cb: (err: any, data?: DescribeVirtualEdgeNetworkGatewayRoutesCommandOutput) => void
+  ): void;
+  describeVirtualEdgeNetworkGatewayRoutes(
+    args: DescribeVirtualEdgeNetworkGatewayRoutesCommandInput,
+    options: EC2RequestOptions,
+    cb: (err: any, data?: DescribeVirtualEdgeNetworkGatewayRoutesCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsCommand}
+   */
+  describeVirtualEdgeNetworkGatewayRouteTableAssociations(): Promise<DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsCommandOutput>;
+  describeVirtualEdgeNetworkGatewayRouteTableAssociations(
+    args: DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsCommandInput,
+    options?: EC2RequestOptions
+  ): Promise<DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsCommandOutput>;
+  describeVirtualEdgeNetworkGatewayRouteTableAssociations(
+    args: DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsCommandInput,
+    cb: (err: any, data?: DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsCommandOutput) => void
+  ): void;
+  describeVirtualEdgeNetworkGatewayRouteTableAssociations(
+    args: DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsCommandInput,
+    options: EC2RequestOptions,
+    cb: (err: any, data?: DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link DescribeVirtualEdgeNetworkGatewayRouteTableFibCommand}
+   */
+  describeVirtualEdgeNetworkGatewayRouteTableFib(
+    args: DescribeVirtualEdgeNetworkGatewayRouteTableFibCommandInput,
+    options?: EC2RequestOptions
+  ): Promise<DescribeVirtualEdgeNetworkGatewayRouteTableFibCommandOutput>;
+  describeVirtualEdgeNetworkGatewayRouteTableFib(
+    args: DescribeVirtualEdgeNetworkGatewayRouteTableFibCommandInput,
+    cb: (err: any, data?: DescribeVirtualEdgeNetworkGatewayRouteTableFibCommandOutput) => void
+  ): void;
+  describeVirtualEdgeNetworkGatewayRouteTableFib(
+    args: DescribeVirtualEdgeNetworkGatewayRouteTableFibCommandInput,
+    options: EC2RequestOptions,
+    cb: (err: any, data?: DescribeVirtualEdgeNetworkGatewayRouteTableFibCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link DescribeVirtualEdgeNetworkGatewayRouteTableRibCommand}
+   */
+  describeVirtualEdgeNetworkGatewayRouteTableRib(
+    args: DescribeVirtualEdgeNetworkGatewayRouteTableRibCommandInput,
+    options?: EC2RequestOptions
+  ): Promise<DescribeVirtualEdgeNetworkGatewayRouteTableRibCommandOutput>;
+  describeVirtualEdgeNetworkGatewayRouteTableRib(
+    args: DescribeVirtualEdgeNetworkGatewayRouteTableRibCommandInput,
+    cb: (err: any, data?: DescribeVirtualEdgeNetworkGatewayRouteTableRibCommandOutput) => void
+  ): void;
+  describeVirtualEdgeNetworkGatewayRouteTableRib(
+    args: DescribeVirtualEdgeNetworkGatewayRouteTableRibCommandInput,
+    options: EC2RequestOptions,
+    cb: (err: any, data?: DescribeVirtualEdgeNetworkGatewayRouteTableRibCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link DescribeVirtualEdgeNetworkGatewayRouteTablesCommand}
+   */
+  describeVirtualEdgeNetworkGatewayRouteTables(): Promise<DescribeVirtualEdgeNetworkGatewayRouteTablesCommandOutput>;
+  describeVirtualEdgeNetworkGatewayRouteTables(
+    args: DescribeVirtualEdgeNetworkGatewayRouteTablesCommandInput,
+    options?: EC2RequestOptions
+  ): Promise<DescribeVirtualEdgeNetworkGatewayRouteTablesCommandOutput>;
+  describeVirtualEdgeNetworkGatewayRouteTables(
+    args: DescribeVirtualEdgeNetworkGatewayRouteTablesCommandInput,
+    cb: (err: any, data?: DescribeVirtualEdgeNetworkGatewayRouteTablesCommandOutput) => void
+  ): void;
+  describeVirtualEdgeNetworkGatewayRouteTables(
+    args: DescribeVirtualEdgeNetworkGatewayRouteTablesCommandInput,
+    options: EC2RequestOptions,
+    cb: (err: any, data?: DescribeVirtualEdgeNetworkGatewayRouteTablesCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link DescribeVirtualEdgeNetworkGatewaysCommand}
+   */
+  describeVirtualEdgeNetworkGateways(): Promise<DescribeVirtualEdgeNetworkGatewaysCommandOutput>;
+  describeVirtualEdgeNetworkGateways(
+    args: DescribeVirtualEdgeNetworkGatewaysCommandInput,
+    options?: EC2RequestOptions
+  ): Promise<DescribeVirtualEdgeNetworkGatewaysCommandOutput>;
+  describeVirtualEdgeNetworkGateways(
+    args: DescribeVirtualEdgeNetworkGatewaysCommandInput,
+    cb: (err: any, data?: DescribeVirtualEdgeNetworkGatewaysCommandOutput) => void
+  ): void;
+  describeVirtualEdgeNetworkGateways(
+    args: DescribeVirtualEdgeNetworkGatewaysCommandInput,
+    options: EC2RequestOptions,
+    cb: (err: any, data?: DescribeVirtualEdgeNetworkGatewaysCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link DescribeVirtualEdgeNetworkRouteServerPeersCommand}
+   */
+  describeVirtualEdgeNetworkRouteServerPeers(): Promise<DescribeVirtualEdgeNetworkRouteServerPeersCommandOutput>;
+  describeVirtualEdgeNetworkRouteServerPeers(
+    args: DescribeVirtualEdgeNetworkRouteServerPeersCommandInput,
+    options?: EC2RequestOptions
+  ): Promise<DescribeVirtualEdgeNetworkRouteServerPeersCommandOutput>;
+  describeVirtualEdgeNetworkRouteServerPeers(
+    args: DescribeVirtualEdgeNetworkRouteServerPeersCommandInput,
+    cb: (err: any, data?: DescribeVirtualEdgeNetworkRouteServerPeersCommandOutput) => void
+  ): void;
+  describeVirtualEdgeNetworkRouteServerPeers(
+    args: DescribeVirtualEdgeNetworkRouteServerPeersCommandInput,
+    options: EC2RequestOptions,
+    cb: (err: any, data?: DescribeVirtualEdgeNetworkRouteServerPeersCommandOutput) => void
+  ): void;
+
+  /**
    * @see {@link DescribeVolumeAttributeCommand}
    */
   describeVolumeAttribute(
@@ -14156,6 +14979,41 @@ export interface EC2 {
     args: DisableAwsNetworkPerformanceMetricSubscriptionCommandInput,
     options: EC2RequestOptions,
     cb: (err: any, data?: DisableAwsNetworkPerformanceMetricSubscriptionCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link DisableAwsOrganizationsFeatureCommand}
+   */
+  disableAwsOrganizationsFeature(
+    args: DisableAwsOrganizationsFeatureCommandInput,
+    options?: EC2RequestOptions
+  ): Promise<DisableAwsOrganizationsFeatureCommandOutput>;
+  disableAwsOrganizationsFeature(
+    args: DisableAwsOrganizationsFeatureCommandInput,
+    cb: (err: any, data?: DisableAwsOrganizationsFeatureCommandOutput) => void
+  ): void;
+  disableAwsOrganizationsFeature(
+    args: DisableAwsOrganizationsFeatureCommandInput,
+    options: EC2RequestOptions,
+    cb: (err: any, data?: DisableAwsOrganizationsFeatureCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link DisableAwsOrganizationsManagementCommand}
+   */
+  disableAwsOrganizationsManagement(): Promise<DisableAwsOrganizationsManagementCommandOutput>;
+  disableAwsOrganizationsManagement(
+    args: DisableAwsOrganizationsManagementCommandInput,
+    options?: EC2RequestOptions
+  ): Promise<DisableAwsOrganizationsManagementCommandOutput>;
+  disableAwsOrganizationsManagement(
+    args: DisableAwsOrganizationsManagementCommandInput,
+    cb: (err: any, data?: DisableAwsOrganizationsManagementCommandOutput) => void
+  ): void;
+  disableAwsOrganizationsManagement(
+    args: DisableAwsOrganizationsManagementCommandInput,
+    options: EC2RequestOptions,
+    cb: (err: any, data?: DisableAwsOrganizationsManagementCommandOutput) => void
   ): void;
 
   /**
@@ -14899,6 +15757,41 @@ export interface EC2 {
   ): void;
 
   /**
+   * @see {@link EnableAwsOrganizationsFeatureCommand}
+   */
+  enableAwsOrganizationsFeature(
+    args: EnableAwsOrganizationsFeatureCommandInput,
+    options?: EC2RequestOptions
+  ): Promise<EnableAwsOrganizationsFeatureCommandOutput>;
+  enableAwsOrganizationsFeature(
+    args: EnableAwsOrganizationsFeatureCommandInput,
+    cb: (err: any, data?: EnableAwsOrganizationsFeatureCommandOutput) => void
+  ): void;
+  enableAwsOrganizationsFeature(
+    args: EnableAwsOrganizationsFeatureCommandInput,
+    options: EC2RequestOptions,
+    cb: (err: any, data?: EnableAwsOrganizationsFeatureCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link EnableAwsOrganizationsManagementCommand}
+   */
+  enableAwsOrganizationsManagement(): Promise<EnableAwsOrganizationsManagementCommandOutput>;
+  enableAwsOrganizationsManagement(
+    args: EnableAwsOrganizationsManagementCommandInput,
+    options?: EC2RequestOptions
+  ): Promise<EnableAwsOrganizationsManagementCommandOutput>;
+  enableAwsOrganizationsManagement(
+    args: EnableAwsOrganizationsManagementCommandInput,
+    cb: (err: any, data?: EnableAwsOrganizationsManagementCommandOutput) => void
+  ): void;
+  enableAwsOrganizationsManagement(
+    args: EnableAwsOrganizationsManagementCommandInput,
+    options: EC2RequestOptions,
+    cb: (err: any, data?: EnableAwsOrganizationsManagementCommandOutput) => void
+  ): void;
+
+  /**
    * @see {@link EnableCapacityManagerCommand}
    */
   enableCapacityManager(): Promise<EnableCapacityManagerCommandOutput>;
@@ -15346,6 +16239,24 @@ export interface EC2 {
   ): void;
 
   /**
+   * @see {@link FailoverVolumesCommand}
+   */
+  failoverVolumes(): Promise<FailoverVolumesCommandOutput>;
+  failoverVolumes(
+    args: FailoverVolumesCommandInput,
+    options?: EC2RequestOptions
+  ): Promise<FailoverVolumesCommandOutput>;
+  failoverVolumes(
+    args: FailoverVolumesCommandInput,
+    cb: (err: any, data?: FailoverVolumesCommandOutput) => void
+  ): void;
+  failoverVolumes(
+    args: FailoverVolumesCommandInput,
+    options: EC2RequestOptions,
+    cb: (err: any, data?: FailoverVolumesCommandOutput) => void
+  ): void;
+
+  /**
    * @see {@link GetActiveVpnTunnelStatusCommand}
    */
   getActiveVpnTunnelStatus(
@@ -15430,6 +16341,23 @@ export interface EC2 {
     args: GetAwsNetworkPerformanceDataCommandInput,
     options: EC2RequestOptions,
     cb: (err: any, data?: GetAwsNetworkPerformanceDataCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link GetAwsOrganizationsFeatureStateCommand}
+   */
+  getAwsOrganizationsFeatureState(
+    args: GetAwsOrganizationsFeatureStateCommandInput,
+    options?: EC2RequestOptions
+  ): Promise<GetAwsOrganizationsFeatureStateCommandOutput>;
+  getAwsOrganizationsFeatureState(
+    args: GetAwsOrganizationsFeatureStateCommandInput,
+    cb: (err: any, data?: GetAwsOrganizationsFeatureStateCommandOutput) => void
+  ): void;
+  getAwsOrganizationsFeatureState(
+    args: GetAwsOrganizationsFeatureStateCommandInput,
+    options: EC2RequestOptions,
+    cb: (err: any, data?: GetAwsOrganizationsFeatureStateCommandOutput) => void
   ): void;
 
   /**
@@ -18836,6 +19764,23 @@ export interface EC2 {
   ): void;
 
   /**
+   * @see {@link RejectTransitGatewaySseConnectAttachmentCommand}
+   */
+  rejectTransitGatewaySseConnectAttachment(
+    args: RejectTransitGatewaySseConnectAttachmentCommandInput,
+    options?: EC2RequestOptions
+  ): Promise<RejectTransitGatewaySseConnectAttachmentCommandOutput>;
+  rejectTransitGatewaySseConnectAttachment(
+    args: RejectTransitGatewaySseConnectAttachmentCommandInput,
+    cb: (err: any, data?: RejectTransitGatewaySseConnectAttachmentCommandOutput) => void
+  ): void;
+  rejectTransitGatewaySseConnectAttachment(
+    args: RejectTransitGatewaySseConnectAttachmentCommandInput,
+    options: EC2RequestOptions,
+    cb: (err: any, data?: RejectTransitGatewaySseConnectAttachmentCommandOutput) => void
+  ): void;
+
+  /**
    * @see {@link RejectTransitGatewayVpcAttachmentCommand}
    */
   rejectTransitGatewayVpcAttachment(
@@ -20909,6 +21854,39 @@ export interface EC2 {
   ): Paginator<DescribeSecondaryInterfacesCommandOutput>;
 
   /**
+   * @see {@link DescribeSecondaryNetworkAclAssociationsCommand}
+   * @param args - command input.
+   * @param paginationConfig - optional pagination config.
+   * @returns AsyncIterable of {@link DescribeSecondaryNetworkAclAssociationsCommandOutput}.
+   */
+  paginateDescribeSecondaryNetworkAclAssociations(
+    args?: DescribeSecondaryNetworkAclAssociationsCommandInput,
+    paginationConfig?: Omit<PaginationConfiguration, "client">
+  ): Paginator<DescribeSecondaryNetworkAclAssociationsCommandOutput>;
+
+  /**
+   * @see {@link DescribeSecondaryNetworkAclEntriesCommand}
+   * @param args - command input.
+   * @param paginationConfig - optional pagination config.
+   * @returns AsyncIterable of {@link DescribeSecondaryNetworkAclEntriesCommandOutput}.
+   */
+  paginateDescribeSecondaryNetworkAclEntries(
+    args?: DescribeSecondaryNetworkAclEntriesCommandInput,
+    paginationConfig?: Omit<PaginationConfiguration, "client">
+  ): Paginator<DescribeSecondaryNetworkAclEntriesCommandOutput>;
+
+  /**
+   * @see {@link DescribeSecondaryNetworkAclsCommand}
+   * @param args - command input.
+   * @param paginationConfig - optional pagination config.
+   * @returns AsyncIterable of {@link DescribeSecondaryNetworkAclsCommandOutput}.
+   */
+  paginateDescribeSecondaryNetworkAcls(
+    args?: DescribeSecondaryNetworkAclsCommandInput,
+    paginationConfig?: Omit<PaginationConfiguration, "client">
+  ): Paginator<DescribeSecondaryNetworkAclsCommandOutput>;
+
+  /**
    * @see {@link DescribeSecondaryNetworksCommand}
    * @param args - command input.
    * @param paginationConfig - optional pagination config.
@@ -21270,6 +22248,94 @@ export interface EC2 {
     args?: DescribeVerifiedAccessTrustProvidersCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
   ): Paginator<DescribeVerifiedAccessTrustProvidersCommandOutput>;
+
+  /**
+   * @see {@link DescribeVirtualEdgeNetworkGatewayAllowedAdvertisementsCommand}
+   * @param args - command input.
+   * @param paginationConfig - optional pagination config.
+   * @returns AsyncIterable of {@link DescribeVirtualEdgeNetworkGatewayAllowedAdvertisementsCommandOutput}.
+   */
+  paginateDescribeVirtualEdgeNetworkGatewayAllowedAdvertisements(
+    args?: DescribeVirtualEdgeNetworkGatewayAllowedAdvertisementsCommandInput,
+    paginationConfig?: Omit<PaginationConfiguration, "client">
+  ): Paginator<DescribeVirtualEdgeNetworkGatewayAllowedAdvertisementsCommandOutput>;
+
+  /**
+   * @see {@link DescribeVirtualEdgeNetworkGatewayRoutesCommand}
+   * @param args - command input.
+   * @param paginationConfig - optional pagination config.
+   * @returns AsyncIterable of {@link DescribeVirtualEdgeNetworkGatewayRoutesCommandOutput}.
+   */
+  paginateDescribeVirtualEdgeNetworkGatewayRoutes(
+    args?: DescribeVirtualEdgeNetworkGatewayRoutesCommandInput,
+    paginationConfig?: Omit<PaginationConfiguration, "client">
+  ): Paginator<DescribeVirtualEdgeNetworkGatewayRoutesCommandOutput>;
+
+  /**
+   * @see {@link DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsCommand}
+   * @param args - command input.
+   * @param paginationConfig - optional pagination config.
+   * @returns AsyncIterable of {@link DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsCommandOutput}.
+   */
+  paginateDescribeVirtualEdgeNetworkGatewayRouteTableAssociations(
+    args?: DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsCommandInput,
+    paginationConfig?: Omit<PaginationConfiguration, "client">
+  ): Paginator<DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsCommandOutput>;
+
+  /**
+   * @see {@link DescribeVirtualEdgeNetworkGatewayRouteTableFibCommand}
+   * @param args - command input.
+   * @param paginationConfig - optional pagination config.
+   * @returns AsyncIterable of {@link DescribeVirtualEdgeNetworkGatewayRouteTableFibCommandOutput}.
+   */
+  paginateDescribeVirtualEdgeNetworkGatewayRouteTableFib(
+    args: DescribeVirtualEdgeNetworkGatewayRouteTableFibCommandInput,
+    paginationConfig?: Omit<PaginationConfiguration, "client">
+  ): Paginator<DescribeVirtualEdgeNetworkGatewayRouteTableFibCommandOutput>;
+
+  /**
+   * @see {@link DescribeVirtualEdgeNetworkGatewayRouteTableRibCommand}
+   * @param args - command input.
+   * @param paginationConfig - optional pagination config.
+   * @returns AsyncIterable of {@link DescribeVirtualEdgeNetworkGatewayRouteTableRibCommandOutput}.
+   */
+  paginateDescribeVirtualEdgeNetworkGatewayRouteTableRib(
+    args: DescribeVirtualEdgeNetworkGatewayRouteTableRibCommandInput,
+    paginationConfig?: Omit<PaginationConfiguration, "client">
+  ): Paginator<DescribeVirtualEdgeNetworkGatewayRouteTableRibCommandOutput>;
+
+  /**
+   * @see {@link DescribeVirtualEdgeNetworkGatewayRouteTablesCommand}
+   * @param args - command input.
+   * @param paginationConfig - optional pagination config.
+   * @returns AsyncIterable of {@link DescribeVirtualEdgeNetworkGatewayRouteTablesCommandOutput}.
+   */
+  paginateDescribeVirtualEdgeNetworkGatewayRouteTables(
+    args?: DescribeVirtualEdgeNetworkGatewayRouteTablesCommandInput,
+    paginationConfig?: Omit<PaginationConfiguration, "client">
+  ): Paginator<DescribeVirtualEdgeNetworkGatewayRouteTablesCommandOutput>;
+
+  /**
+   * @see {@link DescribeVirtualEdgeNetworkGatewaysCommand}
+   * @param args - command input.
+   * @param paginationConfig - optional pagination config.
+   * @returns AsyncIterable of {@link DescribeVirtualEdgeNetworkGatewaysCommandOutput}.
+   */
+  paginateDescribeVirtualEdgeNetworkGateways(
+    args?: DescribeVirtualEdgeNetworkGatewaysCommandInput,
+    paginationConfig?: Omit<PaginationConfiguration, "client">
+  ): Paginator<DescribeVirtualEdgeNetworkGatewaysCommandOutput>;
+
+  /**
+   * @see {@link DescribeVirtualEdgeNetworkRouteServerPeersCommand}
+   * @param args - command input.
+   * @param paginationConfig - optional pagination config.
+   * @returns AsyncIterable of {@link DescribeVirtualEdgeNetworkRouteServerPeersCommandOutput}.
+   */
+  paginateDescribeVirtualEdgeNetworkRouteServerPeers(
+    args?: DescribeVirtualEdgeNetworkRouteServerPeersCommandInput,
+    paginationConfig?: Omit<PaginationConfiguration, "client">
+  ): Paginator<DescribeVirtualEdgeNetworkRouteServerPeersCommandOutput>;
 
   /**
    * @see {@link DescribeVolumesCommand}
@@ -22009,6 +23075,46 @@ export interface EC2 {
   ): Promise<WaiterResult<DescribeNetworkInterfacesCommandOutput>>;
 
   /**
+   * @see {@link DescribeSecondaryNetworkAclAssociationsCommand}
+   * @param args - command input.
+   * @param waiterConfig - `maxWaitTime` in seconds or waiter config object.
+   */
+  waitUntilSecondaryNetworkAclAssociationCreateComplete(
+    args: DescribeSecondaryNetworkAclAssociationsCommandInput,
+    waiterConfig: number | Omit<WaiterConfiguration<EC2>, "client">
+  ): Promise<WaiterResult<DescribeSecondaryNetworkAclAssociationsCommandOutput>>;
+
+  /**
+   * @see {@link DescribeSecondaryNetworkAclAssociationsCommand}
+   * @param args - command input.
+   * @param waiterConfig - `maxWaitTime` in seconds or waiter config object.
+   */
+  waitUntilSecondaryNetworkAclAssociationDeleteComplete(
+    args: DescribeSecondaryNetworkAclAssociationsCommandInput,
+    waiterConfig: number | Omit<WaiterConfiguration<EC2>, "client">
+  ): Promise<WaiterResult<DescribeSecondaryNetworkAclAssociationsCommandOutput>>;
+
+  /**
+   * @see {@link DescribeSecondaryNetworkAclsCommand}
+   * @param args - command input.
+   * @param waiterConfig - `maxWaitTime` in seconds or waiter config object.
+   */
+  waitUntilSecondaryNetworkAclCreateComplete(
+    args: DescribeSecondaryNetworkAclsCommandInput,
+    waiterConfig: number | Omit<WaiterConfiguration<EC2>, "client">
+  ): Promise<WaiterResult<DescribeSecondaryNetworkAclsCommandOutput>>;
+
+  /**
+   * @see {@link DescribeSecondaryNetworkAclsCommand}
+   * @param args - command input.
+   * @param waiterConfig - `maxWaitTime` in seconds or waiter config object.
+   */
+  waitUntilSecondaryNetworkAclDeleteComplete(
+    args: DescribeSecondaryNetworkAclsCommandInput,
+    waiterConfig: number | Omit<WaiterConfiguration<EC2>, "client">
+  ): Promise<WaiterResult<DescribeSecondaryNetworkAclsCommandOutput>>;
+
+  /**
    * @see {@link DescribeSecondaryNetworksCommand}
    * @param args - command input.
    * @param waiterConfig - `maxWaitTime` in seconds or waiter config object.
@@ -22117,6 +23223,86 @@ export interface EC2 {
     args: DescribeSubnetsCommandInput,
     waiterConfig: number | Omit<WaiterConfiguration<EC2>, "client">
   ): Promise<WaiterResult<DescribeSubnetsCommandOutput>>;
+
+  /**
+   * @see {@link DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsCommand}
+   * @param args - command input.
+   * @param waiterConfig - `maxWaitTime` in seconds or waiter config object.
+   */
+  waitUntilVirtualEdgeNetworkGatewayRouteTableAssociationCreateComplete(
+    args: DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsCommandInput,
+    waiterConfig: number | Omit<WaiterConfiguration<EC2>, "client">
+  ): Promise<WaiterResult<DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsCommandOutput>>;
+
+  /**
+   * @see {@link DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsCommand}
+   * @param args - command input.
+   * @param waiterConfig - `maxWaitTime` in seconds or waiter config object.
+   */
+  waitUntilVirtualEdgeNetworkGatewayRouteTableAssociationDeleteComplete(
+    args: DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsCommandInput,
+    waiterConfig: number | Omit<WaiterConfiguration<EC2>, "client">
+  ): Promise<WaiterResult<DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsCommandOutput>>;
+
+  /**
+   * @see {@link DescribeVirtualEdgeNetworkGatewayRouteTablesCommand}
+   * @param args - command input.
+   * @param waiterConfig - `maxWaitTime` in seconds or waiter config object.
+   */
+  waitUntilVirtualEdgeNetworkGatewayRouteTableCreateComplete(
+    args: DescribeVirtualEdgeNetworkGatewayRouteTablesCommandInput,
+    waiterConfig: number | Omit<WaiterConfiguration<EC2>, "client">
+  ): Promise<WaiterResult<DescribeVirtualEdgeNetworkGatewayRouteTablesCommandOutput>>;
+
+  /**
+   * @see {@link DescribeVirtualEdgeNetworkGatewayRouteTablesCommand}
+   * @param args - command input.
+   * @param waiterConfig - `maxWaitTime` in seconds or waiter config object.
+   */
+  waitUntilVirtualEdgeNetworkGatewayRouteTableDeleteComplete(
+    args: DescribeVirtualEdgeNetworkGatewayRouteTablesCommandInput,
+    waiterConfig: number | Omit<WaiterConfiguration<EC2>, "client">
+  ): Promise<WaiterResult<DescribeVirtualEdgeNetworkGatewayRouteTablesCommandOutput>>;
+
+  /**
+   * @see {@link DescribeVirtualEdgeNetworkGatewaysCommand}
+   * @param args - command input.
+   * @param waiterConfig - `maxWaitTime` in seconds or waiter config object.
+   */
+  waitUntilVirtualEdgeNetworkGatewayCreateComplete(
+    args: DescribeVirtualEdgeNetworkGatewaysCommandInput,
+    waiterConfig: number | Omit<WaiterConfiguration<EC2>, "client">
+  ): Promise<WaiterResult<DescribeVirtualEdgeNetworkGatewaysCommandOutput>>;
+
+  /**
+   * @see {@link DescribeVirtualEdgeNetworkGatewaysCommand}
+   * @param args - command input.
+   * @param waiterConfig - `maxWaitTime` in seconds or waiter config object.
+   */
+  waitUntilVirtualEdgeNetworkGatewayDeleteComplete(
+    args: DescribeVirtualEdgeNetworkGatewaysCommandInput,
+    waiterConfig: number | Omit<WaiterConfiguration<EC2>, "client">
+  ): Promise<WaiterResult<DescribeVirtualEdgeNetworkGatewaysCommandOutput>>;
+
+  /**
+   * @see {@link DescribeVirtualEdgeNetworkRouteServerPeersCommand}
+   * @param args - command input.
+   * @param waiterConfig - `maxWaitTime` in seconds or waiter config object.
+   */
+  waitUntilVirtualEdgeNetworkRouteServerPeerCreateComplete(
+    args: DescribeVirtualEdgeNetworkRouteServerPeersCommandInput,
+    waiterConfig: number | Omit<WaiterConfiguration<EC2>, "client">
+  ): Promise<WaiterResult<DescribeVirtualEdgeNetworkRouteServerPeersCommandOutput>>;
+
+  /**
+   * @see {@link DescribeVirtualEdgeNetworkRouteServerPeersCommand}
+   * @param args - command input.
+   * @param waiterConfig - `maxWaitTime` in seconds or waiter config object.
+   */
+  waitUntilVirtualEdgeNetworkRouteServerPeerDeleteComplete(
+    args: DescribeVirtualEdgeNetworkRouteServerPeersCommandInput,
+    waiterConfig: number | Omit<WaiterConfiguration<EC2>, "client">
+  ): Promise<WaiterResult<DescribeVirtualEdgeNetworkRouteServerPeersCommandOutput>>;
 
   /**
    * @see {@link DescribeVolumesCommand}

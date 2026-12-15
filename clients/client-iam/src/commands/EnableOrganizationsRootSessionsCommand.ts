@@ -55,7 +55,7 @@ export interface EnableOrganizationsRootSessionsCommandOutput extends EnableOrga
  * // { // EnableOrganizationsRootSessionsResponse
  * //   OrganizationId: "STRING_VALUE",
  * //   EnabledFeatures: [ // FeaturesListType
- * //     "RootCredentialsManagement" || "RootSessions",
+ * //     "RootCredentialsManagement" || "RootSessions" || "OrganizationIamResources",
  * //   ],
  * // };
  *

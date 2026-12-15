@@ -147,6 +147,9 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
         <DBSystemId>
             __DBSystemId__
         </DBSystemId>
+        <CustomDataGroupPresent>
+            false
+        </CustomDataGroupPresent>
     </DBClusterSnapshot>
 </DeleteDBClusterSnapshotResult>
 

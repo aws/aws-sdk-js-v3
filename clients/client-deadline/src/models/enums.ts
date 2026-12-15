@@ -1007,6 +1007,7 @@ export const UsageGroupByField = {
   JOB_ID: "JOB_ID",
   LICENSE_PRODUCT: "LICENSE_PRODUCT",
   QUEUE_ID: "QUEUE_ID",
+  REGION: "REGION",
   USAGE_TYPE: "USAGE_TYPE",
   USER_ID: "USER_ID",
 } as const;

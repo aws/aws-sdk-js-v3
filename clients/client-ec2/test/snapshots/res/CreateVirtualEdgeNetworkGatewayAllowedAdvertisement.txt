@@ -1,0 +1,93 @@
+======================== minimal response ========================
+[status] 200
+  
+content-type: application/xml
+x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
+
+[Uint8Array (xml)]
+<CreateVirtualEdgeNetworkGatewayAllowedAdvertisementResult xmlns="https://placeholder.amazonaws.com"/>
+
+
+--- [output object] ---
+{
+  $metadata: {
+    httpStatusCode: (number) 200,
+    requestId: "1111amzn-requ-stid-uuid-000000001111",
+    extendedRequestId: (undefined),
+    cfId: (undefined),
+    attempts: (number) 1,
+    totalRetryDelay: (number) 0
+  }
+}
+
+======================== w/ optional fields ========================
+[status] 200
+  
+content-type: application/xml
+x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
+
+[Uint8Array (xml)]
+<CreateVirtualEdgeNetworkGatewayAllowedAdvertisementResult xmlns="https://placeholder.amazonaws.com">
+    <virtualEdgeNetworkGatewayAllowedAdvertisement>
+        <virtualEdgeNetworkGatewayId>
+            __VirtualEdgeNetworkGatewayId__
+        </virtualEdgeNetworkGatewayId>
+        <ipamPoolId>
+            __IpamPoolId__
+        </ipamPoolId>
+        <ipv4CidrBlock>
+            __Ipv4CidrBlock__
+        </ipv4CidrBlock>
+        <ipv6CidrBlock>
+            __Ipv6CidrBlock__
+        </ipv6CidrBlock>
+        <ownerId>
+            __OwnerId__
+        </ownerId>
+        <state>
+            __State__
+        </state>
+        <stateReason>
+            __StateReason__
+        </stateReason>
+        <typeSet>
+            <item>
+                __member__
+            </item>
+            <item>
+                __member__
+            </item>
+            <item>
+                __member__
+            </item>
+        </typeSet>
+    </virtualEdgeNetworkGatewayAllowedAdvertisement>
+</CreateVirtualEdgeNetworkGatewayAllowedAdvertisementResult>
+
+
+--- [output object] ---
+{
+  VirtualEdgeNetworkGatewayAllowedAdvertisement: {
+    VirtualEdgeNetworkGatewayId: "__VirtualEdgeNetworkGatewayId__",
+    IpamPoolId: "__IpamPoolId__",
+    Ipv4CidrBlock: "__Ipv4CidrBlock__",
+    Ipv6CidrBlock: "__Ipv6CidrBlock__",
+    OwnerId: "__OwnerId__",
+    State: "__State__",
+    StateReason: "__StateReason__",
+    Types: [
+      "__member__",
+      "__member__",
+      "__member__"
+    ]
+  },
+  $metadata: {
+    httpStatusCode: (number) 200,
+    requestId: "1111amzn-requ-stid-uuid-000000001111",
+    extendedRequestId: (undefined),
+    cfId: (undefined),
+    attempts: (number) 1,
+    totalRetryDelay: (number) 0
+  }
+}
+

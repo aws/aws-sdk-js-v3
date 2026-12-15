@@ -45,8 +45,10 @@ export interface DeleteMountTargetCommandOutput extends __MetadataBearer {}
  *           <code>deleting</code>. You can check the mount target deletion by calling the <a>DescribeMountTargets</a> operation, which returns a list of mount target
  *         descriptions for the given file system. </p>
  *          </note>
- *          <p>The operation also requires permissions for the following Amazon EC2 action on the
- *       mount target's network interface:</p>
+ *          <p>Unless you use the <a href="https://docs.aws.amazon.com/efs/latest/ug/using-service-linked-roles.html">Amazon EFS service-linked
+ *       role</a>, which performs this action on
+ *       your behalf by default, this operation also requires permissions for the following Amazon
+ *       EC2 action on the mount target's network interface:</p>
  *          <ul>
  *             <li>
  *                <p>
@@ -91,6 +93,11 @@ export interface DeleteMountTargetCommandOutput extends __MetadataBearer {}
  * @throws {@link MountTargetNotFound} (client fault)
  *  <p>Returned if there is no mount target with the specified ID found in the
  *             caller's Amazon Web Services account.</p>
+ *
+ * @throws {@link ThrottlingException} (client fault)
+ *  <p>Returned when the <code>CreateAccessPoint</code> API action is called too quickly and
+ *             the number of Access Points on the file system is nearing the
+ *             <a href="https://docs.aws.amazon.com/efs/latest/ug/limits.html#limits-efs-resources-per-account-per-region">limit of 120</a>.</p>
  *
  * @throws {@link EFSServiceException}
  * <p>Base exception class for all service exceptions from EFS service.</p>

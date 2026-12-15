@@ -539,6 +539,7 @@ export const Runtime = {
   NODEJS_20_X: "NODEJS_20_X",
   NODEJS_22_X: "NODEJS_22_X",
   NODEJS_24_X: "NODEJS_24_X",
+  NODEJS_26_X: "NODEJS_26_X",
   PYTHON_3_10: "PYTHON_3_10",
   PYTHON_3_11: "PYTHON_3_11",
   PYTHON_3_12: "PYTHON_3_12",
@@ -1112,10 +1113,16 @@ export type CodeScanStatus = (typeof CodeScanStatus)[keyof typeof CodeScanStatus
  */
 export const IntegrationStatus = {
   ACTIVE: "ACTIVE",
+  DELETE_FAILED: "DELETE_FAILED",
+  DELETE_IN_PROGRESS: "DELETE_IN_PROGRESS",
   DISABLING: "DISABLING",
+  ESTABLISHING_CONNECTION_COMPLETED: "ESTABLISHING_CONNECTION_COMPLETED",
+  ESTABLISHING_CONNECTION_FAILED: "ESTABLISHING_CONNECTION_FAILED",
+  ESTABLISHING_CONNECTION_IN_PROGRESS: "ESTABLISHING_CONNECTION_IN_PROGRESS",
   INACTIVE: "INACTIVE",
   IN_PROGRESS: "IN_PROGRESS",
   PENDING: "PENDING",
+  PENDING_MANIFEST_CODE: "PENDING_MANIFEST_CODE",
 } as const;
 /**
  * @public
@@ -1128,6 +1135,7 @@ export type IntegrationStatus = (typeof IntegrationStatus)[keyof typeof Integrat
  */
 export const IntegrationType = {
   GITHUB: "GITHUB",
+  GITHUB_ENTERPRISE_SERVER: "GITHUB_ENTERPRISE_SERVER",
   GITLAB_SELF_MANAGED: "GITLAB_SELF_MANAGED",
 } as const;
 /**
@@ -1480,6 +1488,76 @@ export const FilterAction = {
  * @public
  */
 export type FilterAction = (typeof FilterAction)[keyof typeof FilterAction];
+
+/**
+ * @public
+ * @enum
+ */
+export const PurlQualifierKey = {
+  ARCH: "arch",
+  COLLECTOR: "collector",
+  DEV_DEPENDENCY: "dev_dependency",
+  DISTRO: "distro",
+  EPOCH: "epoch",
+  GO_TOOLCHAIN: "go_toolchain",
+  HARDENED: "hardened",
+  PRIVATE: "private",
+  RUST_TOOLCHAIN: "rust_toolchain",
+  SCOPE: "scope",
+  SKIP_CHROMIUM_DOWNLOAD: "skip_chromium_download",
+  SOURCE: "source",
+  STREAM: "stream",
+  TRANSITIVE_DEPENDENCY: "transitive_dependency",
+  UNRESOLVED: "unresolved",
+  VENDOR: "vendor",
+} as const;
+/**
+ * @public
+ */
+export type PurlQualifierKey = (typeof PurlQualifierKey)[keyof typeof PurlQualifierKey];
+
+/**
+ * @public
+ * @enum
+ */
+export const RuntimeReachabilityComparison = {
+  EQUALS: "EQUALS",
+  NOT_EQUALS: "NOT_EQUALS",
+} as const;
+/**
+ * @public
+ */
+export type RuntimeReachabilityComparison =
+  (typeof RuntimeReachabilityComparison)[keyof typeof RuntimeReachabilityComparison];
+
+/**
+ * @public
+ * @enum
+ */
+export const RuntimeReachability = {
+  NOT_REACHABLE: "NOT_REACHABLE",
+  REACHABLE: "REACHABLE",
+  UNKNOWN: "UNKNOWN",
+} as const;
+/**
+ * @public
+ */
+export type RuntimeReachability = (typeof RuntimeReachability)[keyof typeof RuntimeReachability];
+
+/**
+ * @public
+ * @enum
+ */
+export const RuntimeReachabilityReason = {
+  PACKAGE_IN_DOCKERFILE_WORKLOAD_PATH: "PACKAGE_IN_DOCKERFILE_WORKLOAD_PATH",
+  PACKAGE_NOT_IN_DOCKERFILE_WORKLOAD_PATH: "PACKAGE_NOT_IN_DOCKERFILE_WORKLOAD_PATH",
+  PROCESS_NOT_OBSERVED_IN_EC2_RUNTIME: "PROCESS_NOT_OBSERVED_IN_EC2_RUNTIME",
+  PROCESS_OBSERVED_IN_EC2_RUNTIME: "PROCESS_OBSERVED_IN_EC2_RUNTIME",
+} as const;
+/**
+ * @public
+ */
+export type RuntimeReachabilityReason = (typeof RuntimeReachabilityReason)[keyof typeof RuntimeReachabilityReason];
 
 /**
  * @public

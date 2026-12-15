@@ -1,0 +1,194 @@
+======================== minimal response ========================
+[status] 200
+  
+content-type: application/json
+x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
+
+[Uint8Array (json)]
+{
+  "storageLensConfiguration": {
+    "id": "__id__",
+    "advancedMetricsCategories": [
+      "__member__",
+      "__member__",
+      "__member__"
+    ],
+    "isEnabled": false,
+    "include": {},
+    "exclude": {},
+    "dataExport": {},
+    "awsOrg": {},
+    "storageLensArn": "__storageLensArn__"
+  }
+}
+
+
+--- [output object] ---
+{
+  storageLensConfiguration: {
+    id: "__id__",
+    advancedMetricsCategories: [
+      "__member__",
+      "__member__",
+      "__member__"
+    ],
+    isEnabled: (boolean) false,
+    include: {},
+    exclude: {},
+    dataExport: {},
+    awsOrg: {},
+    storageLensArn: "__storageLensArn__"
+  },
+  $metadata: {
+    httpStatusCode: (number) 200,
+    requestId: "1111amzn-requ-stid-uuid-000000001111",
+    extendedRequestId: (undefined),
+    cfId: (undefined),
+    attempts: (number) 1,
+    totalRetryDelay: (number) 0
+  }
+}
+
+======================== w/ optional fields ========================
+[status] 200
+  
+content-type: application/json
+x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
+
+[Uint8Array (json)]
+{
+  "storageLensConfiguration": {
+    "id": "__id__",
+    "advancedMetricsCategories": [
+      "__member__",
+      "__member__",
+      "__member__"
+    ],
+    "isEnabled": false,
+    "include": {
+      "tableBuckets": [
+        "__member__",
+        "__member__",
+        "__member__"
+      ],
+      "regions": [
+        "__member__",
+        "__member__",
+        "__member__"
+      ]
+    },
+    "exclude": {
+      "tableBuckets": [
+        "__member__",
+        "__member__",
+        "__member__"
+      ],
+      "regions": [
+        "__member__",
+        "__member__",
+        "__member__"
+      ]
+    },
+    "dataExport": {
+      "cloudWatchMetrics": {
+        "isEnabled": false
+      },
+      "s3BucketDestination": {
+        "format": "__format__",
+        "outputSchemaVersion": "__outputSchemaVersion__",
+        "accountId": "123456789012",
+        "arn": "__arn__",
+        "prefix": "__prefix__",
+        "encryption": {
+          "sseAlgorithm": "__sseAlgorithm__",
+          "kmsKeyArn": "__kmsKeyArn__"
+        }
+      },
+      "storageLensTableDestination": {
+        "isEnabled": false,
+        "encryption": {
+          "sseAlgorithm": "__sseAlgorithm__",
+          "kmsKeyArn": "__kmsKeyArn__"
+        }
+      }
+    },
+    "awsOrg": {
+      "arn": "__arn__"
+    },
+    "storageLensArn": "__storageLensArn__"
+  }
+}
+
+
+--- [output object] ---
+{
+  storageLensConfiguration: {
+    id: "__id__",
+    advancedMetricsCategories: [
+      "__member__",
+      "__member__",
+      "__member__"
+    ],
+    isEnabled: (boolean) false,
+    include: {
+      tableBuckets: [
+        "__member__",
+        "__member__",
+        "__member__"
+      ],
+      regions: [
+        "__member__",
+        "__member__",
+        "__member__"
+      ]
+    },
+    exclude: {
+      tableBuckets: [
+        "__member__",
+        "__member__",
+        "__member__"
+      ],
+      regions: [
+        "__member__",
+        "__member__",
+        "__member__"
+      ]
+    },
+    dataExport: {
+      cloudWatchMetrics: {
+        isEnabled: (boolean) false
+      },
+      s3BucketDestination: {
+        format: "__format__",
+        outputSchemaVersion: "__outputSchemaVersion__",
+        accountId: "123456789012",
+        arn: "__arn__",
+        prefix: "__prefix__",
+        encryption: {
+          sseAlgorithm: "__sseAlgorithm__",
+          kmsKeyArn: "__kmsKeyArn__"
+        }
+      },
+      storageLensTableDestination: {
+        isEnabled: (boolean) false,
+        encryption: {
+          sseAlgorithm: "__sseAlgorithm__",
+          kmsKeyArn: "__kmsKeyArn__"
+        }
+      }
+    },
+    awsOrg: {
+      arn: "__arn__"
+    },
+    storageLensArn: "__storageLensArn__"
+  },
+  $metadata: {
+    httpStatusCode: (number) 200,
+    requestId: "1111amzn-requ-stid-uuid-000000001111",
+    extendedRequestId: (undefined),
+    cfId: (undefined),
+    attempts: (number) 1,
+    totalRetryDelay: (number) 0
+  }
+}
+

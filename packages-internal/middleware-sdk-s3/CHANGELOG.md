@@ -92,6 +92,55 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 
 
 
+
+
+
+
+
+
+
+# 3.972.96 (2026-12-14)
+### Bug Fixes
+* **middleware-sdk-s3:** for background refresh error handling ([#8476](https://github.com/aws/aws-sdk-js-v3/issues/8476)) ([ee2a305](https://github.com/aws/aws-sdk-js-v3/commit/ee2a3054ae6b45d7a2540abfbbf618c138aa7006))
+
+
+
+# 3.972.95 (2026-12-09)
+### Bug Fixes
+* **middleware-sdk-s3:** validate Outposts ARN region in S3 Control ([#8464](https://github.com/aws/aws-sdk-js-v3/issues/8464)) ([2c54332](https://github.com/aws/aws-sdk-js-v3/commit/2c54332e26a655d314b140276db0c80a35c6bc39))
+
+
+
+# 3.972.94 (2026-12-09)
+### Chores
+* **middleware-sdk-s3:** update dependencies.
+
+
+
+# 3.972.93 (2026-12-04)
+### Chores
+* **codegen:** sync for credential invalidation retry and imds ([#8459](https://github.com/aws/aws-sdk-js-v3/issues/8459)) ([4230a51](https://github.com/aws/aws-sdk-js-v3/commit/4230a51b8e438c0d04fae83a17853311031d2843))
+
+
+
+# 3.972.92 (2026-11-23)
+### Chores
+* **codegen:** smithy-aws-typescript-codegen 0.56.0 ([#8437](https://github.com/aws/aws-sdk-js-v3/issues/8437)) ([31e0007](https://github.com/aws/aws-sdk-js-v3/commit/31e0007f8f2ab1d64ee41229a383f6916a02b6b2))
+
+
+
+# 3.972.91 (2026-11-21)
+### Chores
+* **middleware-sdk-s3:** update dependencies.
+
+
+
+# 3.972.90 (2026-11-18)
+### Tests
+* **middleware-sdk-s3:** count retried commands once in s3 express e2e recorder ([#8428](https://github.com/aws/aws-sdk-js-v3/issues/8428)) ([08770cf](https://github.com/aws/aws-sdk-js-v3/commit/08770cfdf768c02fc68280e9719cf1241326216f))
+
+
+
 # 3.972.89 (2026-11-10)
 ### Chores
 * **codegen:** sync for 2026 retry defaults ([#8415](https://github.com/aws/aws-sdk-js-v3/issues/8415)) ([4fd26c2](https://github.com/aws/aws-sdk-js-v3/commit/4fd26c205f8b01b7755b426c7149e4038690563f))

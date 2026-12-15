@@ -34,6 +34,7 @@ import {
   DeleteProcurementPortalPreferenceResponse$,
   DiscountsBreakdown$,
   DiscountsBreakdownAmount$,
+  DocumentFormat,
   EinvoiceDeliveryAttachmentType,
   EinvoiceDeliveryDocumentType,
   EinvoiceDeliveryPreference$,
@@ -43,6 +44,10 @@ import {
   FeesBreakdown$,
   FeesBreakdownAmount$,
   Filters$,
+  GetEinvoiceDocument$,
+  GetEinvoiceDocumentCommand,
+  GetEinvoiceDocumentRequest$,
+  GetEinvoiceDocumentResponse$,
   GetInvoicePDF$,
   GetInvoicePDFCommand,
   GetInvoicePDFRequest$,
@@ -178,6 +183,8 @@ assert(typeof DeleteInvoiceUnitCommand === "function");
 assert(typeof DeleteInvoiceUnit$ === "object");
 assert(typeof DeleteProcurementPortalPreferenceCommand === "function");
 assert(typeof DeleteProcurementPortalPreference$ === "object");
+assert(typeof GetEinvoiceDocumentCommand === "function");
+assert(typeof GetEinvoiceDocument$ === "object");
 assert(typeof GetInvoicePDFCommand === "function");
 assert(typeof GetInvoicePDF$ === "object");
 assert(typeof GetInvoiceUnitCommand === "function");
@@ -234,6 +241,8 @@ assert(typeof FeatureConfigurations$ === "object");
 assert(typeof FeesBreakdown$ === "object");
 assert(typeof FeesBreakdownAmount$ === "object");
 assert(typeof Filters$ === "object");
+assert(typeof GetEinvoiceDocumentRequest$ === "object");
+assert(typeof GetEinvoiceDocumentResponse$ === "object");
 assert(typeof GetInvoicePDFRequest$ === "object");
 assert(typeof GetInvoicePDFResponse$ === "object");
 assert(typeof GetInvoiceUnitRequest$ === "object");
@@ -295,6 +304,7 @@ assert(typeof BillingEntity === "object");
 assert(typeof BillType === "object");
 assert(typeof BuyerDomain === "object");
 assert(typeof ConnectionTestingMethod === "object");
+assert(typeof DocumentFormat === "object");
 assert(typeof EinvoiceDeliveryAttachmentType === "object");
 assert(typeof EinvoiceDeliveryDocumentType === "object");
 assert(typeof EinvoiceDeliveryStatus === "object");

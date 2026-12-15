@@ -99,7 +99,92 @@ export type PolicyParameterTypeEnum = (typeof PolicyParameterTypeEnum)[keyof typ
  * @public
  * @enum
  */
+export const WorkloadIdentityProviderScopeType = {
+  ACCOUNT: "ACCOUNT",
+  ORGANIZATION: "ORGANIZATION",
+} as const;
+/**
+ * @public
+ */
+export type WorkloadIdentityProviderScopeType =
+  (typeof WorkloadIdentityProviderScopeType)[keyof typeof WorkloadIdentityProviderScopeType];
+
+/**
+ * @public
+ * @enum
+ */
+export const WorkloadIdentityProviderSchemeType = {
+  NONE: "NONE",
+  SPIFFE: "SPIFFE",
+} as const;
+/**
+ * @public
+ */
+export type WorkloadIdentityProviderSchemeType =
+  (typeof WorkloadIdentityProviderSchemeType)[keyof typeof WorkloadIdentityProviderSchemeType];
+
+/**
+ * @public
+ * @enum
+ */
+export const WorkloadIdentityOutboundSignerStatusType = {
+  ACTIVE: "ACTIVE",
+  INACTIVE: "INACTIVE",
+  IN_TRANSITION: "IN_TRANSITION",
+  VALIDATING: "VALIDATING",
+} as const;
+/**
+ * @public
+ */
+export type WorkloadIdentityOutboundSignerStatusType =
+  (typeof WorkloadIdentityOutboundSignerStatusType)[keyof typeof WorkloadIdentityOutboundSignerStatusType];
+
+/**
+ * @public
+ * @enum
+ */
+export const WorkloadIdentityResourceScopeType = {
+  ACCOUNT: "ACCOUNT",
+  ORGANIZATION: "ORGANIZATION",
+} as const;
+/**
+ * @public
+ */
+export type WorkloadIdentityResourceScopeType =
+  (typeof WorkloadIdentityResourceScopeType)[keyof typeof WorkloadIdentityResourceScopeType];
+
+/**
+ * @public
+ * @enum
+ */
+export const WorkloadIdentityOutboundSignerDeletionStatusType = {
+  SUCCEEDED: "SUCCEEDED",
+} as const;
+/**
+ * @public
+ */
+export type WorkloadIdentityOutboundSignerDeletionStatusType =
+  (typeof WorkloadIdentityOutboundSignerDeletionStatusType)[keyof typeof WorkloadIdentityOutboundSignerDeletionStatusType];
+
+/**
+ * @public
+ * @enum
+ */
+export const WorkloadIdentityTemplateDeletionStatusType = {
+  SUCCEEDED: "SUCCEEDED",
+} as const;
+/**
+ * @public
+ */
+export type WorkloadIdentityTemplateDeletionStatusType =
+  (typeof WorkloadIdentityTemplateDeletionStatusType)[keyof typeof WorkloadIdentityTemplateDeletionStatusType];
+
+/**
+ * @public
+ * @enum
+ */
 export const FeatureType = {
+  ORGANIZATION_IAM_RESOURCES: "OrganizationIamResources",
   ROOT_CREDENTIALS_MANAGEMENT: "RootCredentialsManagement",
   ROOT_SESSIONS: "RootSessions",
 } as const;
@@ -107,6 +192,20 @@ export const FeatureType = {
  * @public
  */
 export type FeatureType = (typeof FeatureType)[keyof typeof FeatureType];
+
+/**
+ * @public
+ * @enum
+ */
+export const WorkloadIdentityOutboundSignerTypeType = {
+  JWT: "JWT",
+  X509: "X509",
+} as const;
+/**
+ * @public
+ */
+export type WorkloadIdentityOutboundSignerTypeType =
+  (typeof WorkloadIdentityOutboundSignerTypeType)[keyof typeof WorkloadIdentityOutboundSignerTypeType];
 
 /**
  * @public

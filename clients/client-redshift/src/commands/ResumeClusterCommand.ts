@@ -41,6 +41,18 @@ export interface ResumeClusterCommandOutput extends ResumeClusterResult, __Metad
  * // { // ResumeClusterResult
  * //   Cluster: { // Cluster
  * //     ClusterIdentifier: "STRING_VALUE",
+ * //     IdentityConfiguration: { // IdentityConfiguration
+ * //       IdentityFederation: { // IdentityFederationSetting
+ * //         Mode: "DEFAULT" || "FEDERATED" || "FEDERATED_WITH_GROUPS",
+ * //         Inherited: true || false,
+ * //       },
+ * //       SystemRolesFederation: { // SystemRolesFederationSetting
+ * //         Roles: [ // SystemRoleNameList
+ * //           "STRING_VALUE",
+ * //         ],
+ * //         Inherited: true || false,
+ * //       },
+ * //     },
  * //     NodeType: "STRING_VALUE",
  * //     ClusterStatus: "STRING_VALUE",
  * //     ClusterAvailabilityStatus: "STRING_VALUE",

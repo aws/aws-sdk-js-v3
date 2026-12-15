@@ -271,6 +271,7 @@ const _PR = "PrefetchRetrieval";
 const _PRADSC = "PreRollAdDecisionServerConfiguration";
 const _PRVR = "PreRollVastResponse";
 const _PS = "PrefetchSchedule";
+const _PSEM = "ProgramStartEndMarkers";
 const _PT = "PeakTps";
 const _PTS = "PersonalizationThresholdSeconds";
 const _PU = "PlaybackUrl";
@@ -323,6 +324,7 @@ const _SIEP = "SessionInitializationEndpointPrefix";
 const _SIM = "SpliceInsertMessage";
 const _SL = "SourceLocation";
 const _SLN = "SourceLocationName";
+const _SM = "Scte35Markers";
 const _SMATC = "SecretsManagerAccessTokenConfiguration";
 const _SMFC = "StreamingMediaFileConditioning";
 const _SN = "SegmentNum";
@@ -505,8 +507,8 @@ export var Alert$: StaticStructureSchema = [3, n0, _A,
 ];
 export var AlternateMedia$: StaticStructureSchema = [3, n0, _AMl,
   0,
-  [_SLN, _LSN, _VSN, _CR, _SSTM, _ABd, _DM],
-  [0, 0, 0, () => ClipRange$, 1, () => __listOfAdBreak, 1]
+  [_SLN, _LSN, _VSN, _CR, _SSTM, _ABd, _DM, _SM],
+  [0, 0, 0, () => ClipRange$, 1, () => __listOfAdBreak, 1, () => Scte35Markers$]
 ];
 export var AudienceMedia$: StaticStructureSchema = [3, n0, _AMu,
   0,
@@ -615,13 +617,13 @@ export var CreatePrefetchScheduleResponse$: StaticStructureSchema = [3, n0, _CPS
 ];
 export var CreateProgramRequest$: StaticStructureSchema = [3, n0, _CPR,
   0,
-  [_CN, _PN, _SC, _SLN, _ABd, _LSN, _VSN, _AMu, _Ta],
-  [[0, 1], [0, 1], () => ScheduleConfiguration$, 0, () => __listOfAdBreak, 0, 0, () => __listOfAudienceMedia, [128 | 0, { [_jN]: _t }]], 4
+  [_CN, _PN, _SC, _SLN, _ABd, _LSN, _VSN, _AMu, _SM, _Ta],
+  [[0, 1], [0, 1], () => ScheduleConfiguration$, 0, () => __listOfAdBreak, 0, 0, () => __listOfAudienceMedia, () => Scte35Markers$, [128 | 0, { [_jN]: _t }]], 4
 ];
 export var CreateProgramResponse$: StaticStructureSchema = [3, n0, _CPRr,
   0,
-  [_ABd, _Ar, _CN, _CT, _LSN, _PN, _SST, _SLN, _VSN, _CR, _DM, _AMu, _Ta],
-  [() => __listOfAdBreak, 0, 0, 7, 0, 0, 7, 0, 0, () => ClipRange$, 1, () => __listOfAudienceMedia, [128 | 0, { [_jN]: _t }]]
+  [_ABd, _Ar, _CN, _CT, _LSN, _PN, _SST, _SLN, _VSN, _CR, _DM, _AMu, _SM, _Ta],
+  [() => __listOfAdBreak, 0, 0, 7, 0, 0, 7, 0, 0, () => ClipRange$, 1, () => __listOfAudienceMedia, () => Scte35Markers$, [128 | 0, { [_jN]: _t }]]
 ];
 export var CreateSourceLocationRequest$: StaticStructureSchema = [3, n0, _CSLR,
   0,
@@ -785,8 +787,8 @@ export var DescribeProgramRequest$: StaticStructureSchema = [3, n0, _DPRes,
 ];
 export var DescribeProgramResponse$: StaticStructureSchema = [3, n0, _DPResc,
   0,
-  [_ABd, _Ar, _CN, _CT, _LSN, _PN, _SST, _SLN, _VSN, _CR, _DM, _AMu, _Ta],
-  [() => __listOfAdBreak, 0, 0, 7, 0, 0, 7, 0, 0, () => ClipRange$, 1, () => __listOfAudienceMedia, [128 | 0, { [_jN]: _t }]]
+  [_ABd, _Ar, _CN, _CT, _LSN, _PN, _SST, _SLN, _VSN, _CR, _DM, _AMu, _SM, _Ta],
+  [() => __listOfAdBreak, 0, 0, 7, 0, 0, 7, 0, 0, () => ClipRange$, 1, () => __listOfAudienceMedia, () => Scte35Markers$, [128 | 0, { [_jN]: _t }]]
 ];
 export var DescribeSourceLocationRequest$: StaticStructureSchema = [3, n0, _DSLRes,
   0,
@@ -1063,6 +1065,11 @@ export var PreRollVastResponse$: StaticStructureSchema = [3, n0, _PRVR,
   [_ASM],
   [0]
 ];
+export var ProgramStartEndMarkers$: StaticStructureSchema = [3, n0, _PSEM,
+  0,
+  [_SUT, _SUe],
+  [1, 0], 2
+];
 export var PutChannelPolicyRequest$: StaticStructureSchema = [3, n0, _PCPR,
   0,
   [_CN, _P],
@@ -1130,8 +1137,13 @@ export var ScheduleConfiguration$: StaticStructureSchema = [3, n0, _SC,
 ];
 export var ScheduleEntry$: StaticStructureSchema = [3, n0, _SE,
   0,
-  [_Ar, _CN, _PN, _SLN, _ADS, _AST, _LSN, _SABc, _SET, _VSN, _Aud],
-  [0, 0, 0, 0, 1, 7, 0, () => __listOfScheduleAdBreak, 0, 0, 64 | 0], 4
+  [_Ar, _CN, _PN, _SLN, _ADS, _AST, _LSN, _SABc, _SET, _VSN, _Aud, _SM],
+  [0, 0, 0, 0, 1, 7, 0, () => __listOfScheduleAdBreak, 0, 0, 64 | 0, () => Scte35Markers$], 4
+];
+export var Scte35Markers$: StaticStructureSchema = [3, n0, _SM,
+  0,
+  [_PSEM],
+  [() => ProgramStartEndMarkers$]
 ];
 export var SecretsManagerAccessTokenConfiguration$: StaticStructureSchema = [3, n0, _SMATC,
   0,
@@ -1245,13 +1257,13 @@ export var UpdateLiveSourceResponse$: StaticStructureSchema = [3, n0, _ULSRp,
 ];
 export var UpdateProgramRequest$: StaticStructureSchema = [3, n0, _UPR,
   0,
-  [_CN, _PN, _SC, _ABd, _AMu],
-  [[0, 1], [0, 1], () => UpdateProgramScheduleConfiguration$, () => __listOfAdBreak, () => __listOfAudienceMedia], 3
+  [_CN, _PN, _SC, _ABd, _AMu, _SM],
+  [[0, 1], [0, 1], () => UpdateProgramScheduleConfiguration$, () => __listOfAdBreak, () => __listOfAudienceMedia, () => Scte35Markers$], 3
 ];
 export var UpdateProgramResponse$: StaticStructureSchema = [3, n0, _UPRp,
   0,
-  [_ABd, _Ar, _CN, _CT, _PN, _SLN, _VSN, _LSN, _CR, _DM, _SST, _AMu, _Ta],
-  [() => __listOfAdBreak, 0, 0, 7, 0, 0, 0, 0, () => ClipRange$, 1, 7, () => __listOfAudienceMedia, [128 | 0, { [_jN]: _t }]]
+  [_ABd, _Ar, _CN, _CT, _PN, _SLN, _VSN, _LSN, _CR, _DM, _SST, _AMu, _SM, _Ta],
+  [() => __listOfAdBreak, 0, 0, 7, 0, 0, 0, 0, () => ClipRange$, 1, 7, () => __listOfAudienceMedia, () => Scte35Markers$, [128 | 0, { [_jN]: _t }]]
 ];
 export var UpdateProgramScheduleConfiguration$: StaticStructureSchema = [3, n0, _UPSC,
   0,

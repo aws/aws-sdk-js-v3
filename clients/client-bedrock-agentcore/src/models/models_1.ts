@@ -2,7 +2,11 @@
 import type { DocumentType as __DocumentType } from "@smithy/types";
 
 import type {
+  AmountMode,
   BlockchainChainId,
+  BuyerApprovalStatus,
+  CaptureStatus,
+  CaptureStrategy,
   CryptoWalletNetwork,
   Currency,
   DescriptorType,
@@ -17,12 +21,16 @@ import type {
   HarnessToolUseStatus,
   HarnessToolUseType,
   InstrumentBalanceToken,
+  JwkEllipticCurve,
+  JwkKeyType,
   MemoryRecordOperatorType,
   MemoryRecordStatus,
   OAuthGrantType,
   OperatorType,
   PaymentInstrumentStatus,
   PaymentInstrumentType,
+  PaymentIntentCurrency,
+  PaymentIntentStatus,
   PaymentSessionStatus,
   PaymentStatus,
   PaymentType,
@@ -35,13 +43,162 @@ import type {
   A2aDescriptor,
   ActorSummary,
   AgentSkillsDescriptor,
-  HarnessAgentCoreBrowserConfig,
   HarnessMessage,
   HarnessModelConfiguration,
-  HarnessSkill,
-  HarnessSystemContentBlock,
+  HarnessSkillAwsSkillsSource,
+  HarnessSkillGitSource,
   Unit,
 } from "./models_0";
+
+/**
+ * <p>An S3 source for a skill.</p>
+ * @public
+ */
+export interface HarnessSkillS3Source {
+  /**
+   * <p>The S3 URI pointing to the skill directory (e.g., s3://bucket/skills/my-skill/).</p>
+   * @public
+   */
+  uri: string | undefined;
+}
+
+/**
+ * <p>A skill available to the agent.</p>
+ * @public
+ */
+export type HarnessSkill =
+  | HarnessSkill.AwsSkillsMember
+  | HarnessSkill.GitMember
+  | HarnessSkill.PathMember
+  | HarnessSkill.S3Member
+  | HarnessSkill.$UnknownMember;
+
+/**
+ * @public
+ */
+export namespace HarnessSkill {
+  /**
+   * <p>The filesystem path to the skill definition.</p>
+   * @public
+   */
+  export interface PathMember {
+    path: string;
+    s3?: never;
+    git?: never;
+    awsSkills?: never;
+    $unknown?: never;
+  }
+
+  /**
+   * <p>An S3 source containing the skill.</p>
+   * @public
+   */
+  export interface S3Member {
+    path?: never;
+    s3: HarnessSkillS3Source;
+    git?: never;
+    awsSkills?: never;
+    $unknown?: never;
+  }
+
+  /**
+   * <p>A git repository containing the skill.</p>
+   * @public
+   */
+  export interface GitMember {
+    path?: never;
+    s3?: never;
+    git: HarnessSkillGitSource;
+    awsSkills?: never;
+    $unknown?: never;
+  }
+
+  /**
+   * <p>Amazon Web Services Skills baked into the Harness's underlying Runtime.</p>
+   * @public
+   */
+  export interface AwsSkillsMember {
+    path?: never;
+    s3?: never;
+    git?: never;
+    awsSkills: HarnessSkillAwsSkillsSource;
+    $unknown?: never;
+  }
+
+  /**
+   * @public
+   */
+  export interface $UnknownMember {
+    path?: never;
+    s3?: never;
+    git?: never;
+    awsSkills?: never;
+    $unknown: [string, any];
+  }
+
+  /**
+   * @deprecated unused in schema-serde mode.
+   *
+   */
+  export interface Visitor<T> {
+    path: (value: string) => T;
+    s3: (value: HarnessSkillS3Source) => T;
+    git: (value: HarnessSkillGitSource) => T;
+    awsSkills: (value: HarnessSkillAwsSkillsSource) => T;
+    _: (name: string, value: any) => T;
+  }
+}
+
+/**
+ * <p>A content block in the system prompt.</p>
+ * @public
+ */
+export type HarnessSystemContentBlock =
+  | HarnessSystemContentBlock.TextMember
+  | HarnessSystemContentBlock.$UnknownMember;
+
+/**
+ * @public
+ */
+export namespace HarnessSystemContentBlock {
+  /**
+   * <p>The text content of the system prompt block.</p>
+   * @public
+   */
+  export interface TextMember {
+    text: string;
+    $unknown?: never;
+  }
+
+  /**
+   * @public
+   */
+  export interface $UnknownMember {
+    text?: never;
+    $unknown: [string, any];
+  }
+
+  /**
+   * @deprecated unused in schema-serde mode.
+   *
+   */
+  export interface Visitor<T> {
+    text: (value: string) => T;
+    _: (name: string, value: any) => T;
+  }
+}
+
+/**
+ * <p>Configuration for AgentCore Browser.</p>
+ * @public
+ */
+export interface HarnessAgentCoreBrowserConfig {
+  /**
+   * <p>If not populated, the built-in Browser ARN is used.</p>
+   * @public
+   */
+  browserArn?: string | undefined;
+}
 
 /**
  * <p>Configuration for AgentCore Code Interpreter.</p>
@@ -1341,7 +1498,7 @@ export interface PublishedDateFilter {
   publishedAfter?: Date | undefined;
 
   /**
-   * <p>The latest publication time of the results, inclusive. A date without a time, such as one passed to the AWS CLI, means midnight UTC. To include a whole day, use the last second of that day, for example <code>2026-01-31T23:59:59Z</code>.</p>
+   * <p>The latest publication time of the results, inclusive. A date without a time, such as one passed to the Amazon Web Services CLI, means midnight UTC. To include a whole day, use the last second of that day, for example <code>2026-01-31T23:59:59Z</code>.</p>
    * @public
    */
   publishedBefore?: Date | undefined;
@@ -1363,6 +1520,18 @@ export interface WebSearchFilters {
    * @public
    */
   publishedDateFilter?: PublishedDateFilter | undefined;
+}
+
+/**
+ * <p>The geographic location to use for the web search.</p>
+ * @public
+ */
+export interface WebSearchUserLocation {
+  /**
+   * <p>The two-letter ISO 3166-1 alpha-2 country code. The code is case-insensitive.</p>
+   * @public
+   */
+  country?: string | undefined;
 }
 
 /**
@@ -1393,6 +1562,12 @@ export interface InvokeWebSearchInput {
    * @public
    */
   filters?: WebSearchFilters | undefined;
+
+  /**
+   * <p> <code>userLocation</code> may allow for Web Search results to be refined for that location. This is done by supplying a <code>country</code>. The field is optional.</p> <p>The value is checked against assigned ISO 3166-1 alpha-2 codes, so unassigned and user-assigned codes such as <code>UK</code> and <code>XK</code>, empty or whitespace-only values are rejected. An omitted value is treated as absent. Without location, as a fallback Web Search may use your query to localize results or default to <code>en_US</code>.</p>
+   * @public
+   */
+  userLocation?: WebSearchUserLocation | undefined;
 }
 
 /**
@@ -4214,6 +4389,718 @@ export interface ListPaymentInstrumentsResponse {
 }
 
 /**
+ * Request structure for authorizing a payment intent
+ * @public
+ */
+export interface AuthorizePaymentIntentRequest {
+  /**
+   * The user ID associated with this payment intent.
+   * @public
+   */
+  userId?: string | undefined;
+
+  /**
+   * The agent name associated with this request, used for observability.
+   * @public
+   */
+  agentName?: string | undefined;
+
+  /**
+   * The ARN of the payment manager that owns this payment intent.
+   * @public
+   */
+  paymentManagerArn: string | undefined;
+
+  /**
+   * The ID of the payment intent to authorize (must be in INITIATED status).
+   * @public
+   */
+  paymentIntentId: string | undefined;
+
+  /**
+   * Optional callback result returned by the payment partner after browser interaction.
+   * Stripe and PayPal do not require it in the current flow; Amazon Pay uses it.
+   * @public
+   */
+  partnerCallbackResult?: string | undefined;
+
+  /**
+   * Idempotency token to ensure request uniqueness.
+   * @public
+   */
+  clientToken?: string | undefined;
+}
+
+/**
+ * Money amount with currency for payment intents, captures, and the mandates and buyer
+ * approvals that bind to them. Separate from `Amount`, which payment sessions use, so the
+ * currencies supported for traditional commerce can grow without widening session budgets.
+ * @public
+ */
+export interface PaymentIntentAmount {
+  /**
+   * The numeric value of the amount.
+   * @public
+   */
+  value: string | undefined;
+
+  /**
+   * The currency code for this amount.
+   * @public
+   */
+  currency: PaymentIntentCurrency | undefined;
+}
+
+/**
+ * A capture of previously-authorized funds against a payment intent.
+ * Created by CapturePaymentIntent (FUTURE) or at Authorize (INSTANT).
+ * @public
+ */
+export interface Capture {
+  /**
+   * The AgentCore identifier for this capture.
+   * @public
+   */
+  captureId: string | undefined;
+
+  /**
+   * The amount captured.
+   * @public
+   */
+  captureAmount: PaymentIntentAmount | undefined;
+
+  /**
+   * The status of this capture.
+   * @public
+   */
+  status: CaptureStatus | undefined;
+
+  /**
+   * The provider capture reference (Stripe the pi/charge, PayPal/Amazon Pay capture id).
+   * @public
+   */
+  partnerCaptureReference?: string | undefined;
+
+  /**
+   * The timestamp when this capture was created.
+   * @public
+   */
+  createdAt: Date | undefined;
+
+  /**
+   * The timestamp when this capture was last updated.
+   * @public
+   */
+  updatedAt: Date | undefined;
+}
+
+/**
+ * The non-item parts of a payment intent's total. Each amount is optional, must be zero or
+ * more, and must be in the same currency as `totalAmount`.
+ * @public
+ */
+export interface PaymentIntentAmountBreakdown {
+  /**
+   * The shipping charge for the order.
+   * @public
+   */
+  shipping?: PaymentIntentAmount | undefined;
+
+  /**
+   * The tax charged on the order.
+   * @public
+   */
+  tax?: PaymentIntentAmount | undefined;
+
+  /**
+   * The discount applied to the order, as a positive amount that is subtracted from the total.
+   * @public
+   */
+  discount?: PaymentIntentAmount | undefined;
+}
+
+/**
+ * A line item in a payment intent
+ * @public
+ */
+export interface PaymentLineItem {
+  /**
+   * The SKU identifier for this line item.
+   * @public
+   */
+  sku: string | undefined;
+
+  /**
+   * The quantity of this line item. Defaults to 1 if not specified.
+   * @public
+   */
+  quantity: number | undefined;
+
+  /**
+   * The unit price of one item. The line total is `amount` × `quantity`.
+   * @public
+   */
+  amount: PaymentIntentAmount | undefined;
+}
+
+/**
+ * A merchant (payee) that receives the payment. Copied into the Payment Mandate `payee`
+ * from trusted server state when the buyer confirms; the agent does not supply it at
+ * authorization.
+ * @public
+ */
+export interface Merchant {
+  /**
+   * The merchant name. The widget shows it to the buyer on the Trusted Surface.
+   * @public
+   */
+  name: string | undefined;
+
+  /**
+   * The optional website URL. The widget shows it so the buyer can confirm the payee.
+   * @public
+   */
+  website?: string | undefined;
+}
+
+/**
+ * Checkout details for a payment intent
+ * @public
+ */
+export interface PaymentIntentCheckoutDetails {
+  /**
+   * The line items included in this payment intent. When present, the service requires
+   * the sum of `amount` × `quantity` across them, plus `amountBreakdown.shipping` and
+   * `amountBreakdown.tax`, minus `amountBreakdown.discount`, to equal `totalAmount`, or,
+   * for a SETUP intent whose `totalAmount` is an UPTO ceiling, not to exceed it.
+   * @public
+   */
+  lineItems?: PaymentLineItem[] | undefined;
+
+  /**
+   * The total amount for this payment intent.
+   * @public
+   */
+  totalAmount: PaymentIntentAmount | undefined;
+
+  /**
+   * The shipping, tax and discount that make up `totalAmount` alongside the line items.
+   * Optional; absent means none of them apply.
+   * @public
+   */
+  amountBreakdown?: PaymentIntentAmountBreakdown | undefined;
+
+  /**
+   * How to interpret totalAmount. EXACT (default) charges totalAmount exactly. UPTO treats
+   * totalAmount as a ceiling for the save-and-reuse flow: off-session charges accumulate up to it,
+   * and the service rejects any charge that would take the total above it. Optional; absent means
+   * EXACT, so existing callers are unaffected.
+   * @public
+   */
+  amountMode?: AmountMode | undefined;
+
+  /**
+   * The URL to redirect to after payment selection.
+   * @public
+   */
+  returnUrl?: string | undefined;
+
+  /**
+   * The merchant's reference identifier. The service sends it to the payment provider. Optional.
+   * @public
+   */
+  referenceId?: string | undefined;
+
+  /**
+   * The merchant (payee) that receives this payment. The service copies it into the
+   * Payment Mandate `payee` when the buyer confirms, so the payee is trusted server
+   * state — the agent does not supply it at authorization.
+   * @public
+   */
+  merchant: Merchant | undefined;
+}
+
+/**
+ * Represents a payment intent
+ * @public
+ */
+export interface PaymentIntent {
+  /**
+   * The unique identifier for this payment intent.
+   * @public
+   */
+  paymentIntentId: string | undefined;
+
+  /**
+   * The ARN of the payment manager that owns this payment intent.
+   * @public
+   */
+  paymentManagerArn: string | undefined;
+
+  /**
+   * The immutable version represented by this response.
+   * @public
+   */
+  version: number | undefined;
+
+  /**
+   * Buyer Approval state for the current PaymentIntent version.
+   * @public
+   */
+  buyerApprovalStatus: BuyerApprovalStatus | undefined;
+
+  /**
+   * The single connector selected when this payment intent was created.
+   * @public
+   */
+  paymentConnectorId: string | undefined;
+
+  /**
+   * The checkout details for this payment intent.
+   * @public
+   */
+  checkoutDetails: PaymentIntentCheckoutDetails | undefined;
+
+  /**
+   * The current status of this payment intent.
+   * @public
+   */
+  status: PaymentIntentStatus | undefined;
+
+  /**
+   * The capture timing strategy for this intent (INSTANT | FUTURE). Set at CreatePaymentIntent.
+   * @public
+   */
+  captureStrategy?: CaptureStrategy | undefined;
+
+  /**
+   * The amount held at Authorize (for FUTURE); normally equal to checkoutDetails.totalAmount.
+   * @public
+   */
+  authorizedAmount?: PaymentIntentAmount | undefined;
+
+  /**
+   * The cumulative amount captured across all captures (aggregate roll-up).
+   * @public
+   */
+  capturedAmount?: PaymentIntentAmount | undefined;
+
+  /**
+   * The PSP session reference created by InitiatePaymentIntent.
+   * @public
+   */
+  partnerIntentReference?: string | undefined;
+
+  /**
+   * The provider authorization reference produced at Authorize (Stripe pi_, PayPal authorization_id,
+   * Amazon Pay chargeId). Consumed by CapturePaymentIntent and CancelPaymentIntent.
+   * @public
+   */
+  partnerAuthorizationReference?: string | undefined;
+
+  /**
+   * The captures created against this intent (populated on Get). Empty until first capture.
+   * @public
+   */
+  captures?: Capture[] | undefined;
+
+  /**
+   * The timestamp when this payment intent was created.
+   * @public
+   */
+  createdAt: Date | undefined;
+
+  /**
+   * The timestamp when this payment intent was last updated.
+   * @public
+   */
+  updatedAt: Date | undefined;
+}
+
+/**
+ * Response structure for authorizing a payment intent
+ * @public
+ */
+export interface AuthorizePaymentIntentResponse {
+  /**
+   * The updated payment intent (status AUTHORIZED for FUTURE, CAPTURED for INSTANT). For INSTANT,
+   * if the provider accepted the capture but has not settled it (capture status CAPTURE_PENDING),
+   * the intent stays INITIATED; call AuthorizePaymentIntent again to refresh it.
+   * Its partnerAuthorizationReference carries the provider authorization reference.
+   * @public
+   */
+  paymentIntent: PaymentIntent | undefined;
+
+  /**
+   * The capture created when captureStrategy=INSTANT (funds captured at authorization).
+   * @public
+   */
+  capture?: Capture | undefined;
+}
+
+/**
+ * Request structure for cancelling a payment intent
+ * @public
+ */
+export interface CancelPaymentIntentRequest {
+  /**
+   * The user ID associated with this payment intent.
+   * @public
+   */
+  userId?: string | undefined;
+
+  /**
+   * The agent name associated with this request, used for observability.
+   * @public
+   */
+  agentName?: string | undefined;
+
+  /**
+   * The ARN of the payment manager that owns this payment intent.
+   * @public
+   */
+  paymentManagerArn: string | undefined;
+
+  /**
+   * The ID of the payment intent to cancel.
+   * @public
+   */
+  paymentIntentId: string | undefined;
+
+  /**
+   * Idempotency token to ensure request uniqueness.
+   * @public
+   */
+  clientToken?: string | undefined;
+}
+
+/**
+ * Response structure for cancelling a payment intent
+ * @public
+ */
+export interface CancelPaymentIntentResponse {
+  /**
+   * The updated payment intent (status CANCELLED).
+   * @public
+   */
+  paymentIntent: PaymentIntent | undefined;
+}
+
+/**
+ * Request structure for capturing a payment intent
+ * @public
+ */
+export interface CapturePaymentIntentRequest {
+  /**
+   * The user ID associated with this payment intent.
+   * @public
+   */
+  userId?: string | undefined;
+
+  /**
+   * The agent name associated with this request, used for observability.
+   * @public
+   */
+  agentName?: string | undefined;
+
+  /**
+   * The ARN of the payment manager that owns this payment intent.
+   * @public
+   */
+  paymentManagerArn: string | undefined;
+
+  /**
+   * The ID of the payment intent to capture (must be in AUTHORIZED or PARTIALLY_CAPTURED status).
+   * @public
+   */
+  paymentIntentId: string | undefined;
+
+  /**
+   * The amount to capture. Omit to capture the remaining authorized amount.
+   * @public
+   */
+  captureAmount?: PaymentIntentAmount | undefined;
+
+  /**
+   * Idempotency token identifying this capture. AWS SDKs and the CLI generate one automatically.
+   *
+   * An intent can be captured more than once (partial captures), so the service cannot tell a
+   * retry from a new capture on its own: the token is what makes them distinguishable. Reuse the
+   * same clientToken when retrying the same capture (the original result is returned and the
+   * provider is not charged again); a new clientToken always requests a new capture.
+   * @public
+   */
+  clientToken?: string | undefined;
+}
+
+/**
+ * Response structure for capturing a payment intent
+ * @public
+ */
+export interface CapturePaymentIntentResponse {
+  /**
+   * The updated payment intent (status CAPTURED or PARTIALLY_CAPTURED; capturedAmount rolled up).
+   * @public
+   */
+  paymentIntent: PaymentIntent | undefined;
+
+  /**
+   * The capture that was created.
+   * @public
+   */
+  capture: Capture | undefined;
+}
+
+/**
+ * Request structure for creating a Buyer Approval URL.
+ * @public
+ */
+export interface CreateBuyerApprovalUrlRequest {
+  /**
+   * The user ID associated with this payment intent.
+   * @public
+   */
+  userId?: string | undefined;
+
+  /**
+   * The agent name associated with this request, used for observability.
+   * @public
+   */
+  agentName?: string | undefined;
+
+  /**
+   * The ARN of the payment manager that owns this payment intent.
+   * @public
+   */
+  paymentManagerArn: string | undefined;
+
+  /**
+   * The ID of the payment intent whose current version requires approval.
+   * @public
+   */
+  paymentIntentId: string | undefined;
+
+  /**
+   * The exact origin that is permitted to embed the Buyer Approval widget.
+   * @public
+   */
+  parentOrigin: string | undefined;
+
+  /**
+   * Idempotency token used to replay the original created URL response.
+   * @public
+   */
+  clientToken?: string | undefined;
+}
+
+/**
+ * Response structure containing the opaque Buyer Approval URL.
+ * @public
+ */
+export interface CreateBuyerApprovalUrlResponse {
+  /**
+   * The ID of the payment intent the buyer approval URL is for.
+   * @public
+   */
+  paymentIntentId: string | undefined;
+
+  /**
+   * The version of the payment intent that the buyer approves through this URL.
+   * @public
+   */
+  paymentIntentVersion: number | undefined;
+
+  /**
+   * The URL that opens buyer approval for the payment intent.
+   * @public
+   */
+  buyerApprovalUrl: string | undefined;
+
+  /**
+   * Deadline for the first redemption of this URL.
+   * @public
+   */
+  expiresAt: Date | undefined;
+}
+
+/**
+ * Request structure for creating a payment intent
+ * @public
+ */
+export interface CreatePaymentIntentRequest {
+  /**
+   * The user ID associated with this payment intent.
+   * @public
+   */
+  userId?: string | undefined;
+
+  /**
+   * The agent name associated with this request, used for observability.
+   * @public
+   */
+  agentName?: string | undefined;
+
+  /**
+   * The ARN of the payment manager that owns this payment intent.
+   * @public
+   */
+  paymentManagerArn: string | undefined;
+
+  /**
+   * The connector used for this payment intent.
+   * @public
+   */
+  paymentConnectorId: string | undefined;
+
+  /**
+   * The checkout details for this payment intent including line items and total amount.
+   * @public
+   */
+  checkoutDetails: PaymentIntentCheckoutDetails | undefined;
+
+  /**
+   * The capture timing strategy (INSTANT | FUTURE).
+   * @public
+   */
+  captureStrategy: CaptureStrategy | undefined;
+
+  /**
+   * Idempotency token to ensure request uniqueness.
+   * @public
+   */
+  clientToken?: string | undefined;
+}
+
+/**
+ * Response structure for creating a payment intent
+ * @public
+ */
+export interface CreatePaymentIntentResponse {
+  /**
+   * The payment intent that you created.
+   * @public
+   */
+  paymentIntent: PaymentIntent | undefined;
+}
+
+/**
+ * Request structure for getting a payment intent
+ * @public
+ */
+export interface GetPaymentIntentRequest {
+  /**
+   * The user ID associated with this payment intent.
+   * @public
+   */
+  userId?: string | undefined;
+
+  /**
+   * The agent name associated with this request, used for observability.
+   * @public
+   */
+  agentName?: string | undefined;
+
+  /**
+   * The ARN of the payment manager that owns this payment intent.
+   * @public
+   */
+  paymentManagerArn: string | undefined;
+
+  /**
+   * The ID of the payment intent to retrieve.
+   * @public
+   */
+  paymentIntentId: string | undefined;
+}
+
+/**
+ * Response structure for getting a payment intent
+ * @public
+ */
+export interface GetPaymentIntentResponse {
+  /**
+   * The requested payment intent.
+   * @public
+   */
+  paymentIntent: PaymentIntent | undefined;
+}
+
+/**
+ * Request structure for initiating a payment intent with a connector
+ * @public
+ */
+export interface InitiatePaymentIntentRequest {
+  /**
+   * The user ID associated with this payment intent.
+   * @public
+   */
+  userId?: string | undefined;
+
+  /**
+   * The agent name associated with this request, used for observability.
+   * @public
+   */
+  agentName?: string | undefined;
+
+  /**
+   * The ARN of the payment manager that owns this payment intent.
+   * @public
+   */
+  paymentManagerArn: string | undefined;
+
+  /**
+   * The ID of the payment intent to initiate.
+   * @public
+   */
+  paymentIntentId: string | undefined;
+
+  /**
+   * Idempotency token to ensure request uniqueness.
+   * @public
+   */
+  clientToken?: string | undefined;
+}
+
+/**
+ * Response structure for initiating a payment intent
+ * @public
+ */
+export interface InitiatePaymentIntentResponse {
+  /**
+   * The ARN of the payment manager.
+   * @public
+   */
+  paymentManagerArn: string | undefined;
+
+  /**
+   * The ID of the payment connector that was initiated.
+   * @public
+   */
+  paymentConnectorId: string | undefined;
+
+  /**
+   * The ID of the payment intent that was initiated.
+   * @public
+   */
+  paymentIntentId: string | undefined;
+
+  /**
+   * The partner reference identifier needed for frontend rendering.
+   * @public
+   */
+  partnerIntentReference: string | undefined;
+
+  /**
+   * Partner intent data needed for frontend rendering (stringified JSON or encrypted string).
+   * For the SETUP capture strategy (save-and-reuse), this carries the Stripe-hosted Checkout
+   * Session URL the buyer opens to save a payment method with no charge — the setup Checkout
+   * Session is created here, during InitiatePaymentIntent, not at CreatePaymentIntent.
+   * @public
+   */
+  partnerIntentData: __DocumentType | undefined;
+}
+
+/**
  * <p>Represents a monetary amount with a currency.</p>
  * @public
  */
@@ -4544,6 +5431,72 @@ export interface ListPaymentSessionsResponse {
 }
 
 /**
+ * <p>An elliptic curve public key in JSON Web Key (JWK) format, as described in RFC 7518 section 6.2, used to bind a payment token to the agent.</p>
+ * @public
+ */
+export interface DpopJwk {
+  /**
+   * <p>The key type. The only valid value is <code>EC</code>.</p>
+   * @public
+   */
+  kty: JwkKeyType | undefined;
+
+  /**
+   * <p>The elliptic curve of the key.</p>
+   * @public
+   */
+  crv: JwkEllipticCurve | undefined;
+
+  /**
+   * <p>The x-coordinate of the elliptic curve point, base64url-encoded.</p>
+   * @public
+   */
+  x: string | undefined;
+
+  /**
+   * <p>The y-coordinate of the elliptic curve point, base64url-encoded.</p>
+   * @public
+   */
+  y: string | undefined;
+}
+
+/**
+ * <p>Optional settings for an Amazon Web Services Billing payment.</p>
+ * @public
+ */
+export interface AwsBillingPaymentOptions {
+  /**
+   * <p>The agent's public key for Demonstrating Proof of Possession (DPoP), as described in RFC 9449. If you specify a key, the payment token is bound to it, and the seller can verify that the token is presented by the holder of the matching private key. If you don't specify a key, the payment token isn't bound to a key.</p>
+   * @public
+   */
+  dpopJwk?: DpopJwk | undefined;
+}
+
+/**
+ * <p>The input for an Amazon Web Services Billing x402 payment. The payment pays an Amazon Web Services Marketplace seller's x402 (HTTP 402) payment requirement and is billed to the Amazon Web Services account that owns the payment manager, through the payment manager's Amazon Web Services Billing payment connector.</p>
+ * @public
+ */
+export interface AwsBillingX402PaymentInput {
+  /**
+   * <p>The x402 protocol version of the seller's HTTP 402 response, from its <code>x402Version</code> field. For example, <code>2</code>.</p>
+   * @public
+   */
+  version: string | undefined;
+
+  /**
+   * <p>The seller's x402 payment requirement for Amazon Web Services Billing, passed unchanged as a JSON object. The service reads the seller-signed quote token from <code>extra.quoteToken</code> and returns a <code>ValidationException</code> if it is missing or invalid. Any change to the quote token invalidates its signature.</p>
+   * @public
+   */
+  payload: __DocumentType | undefined;
+
+  /**
+   * <p>Optional settings for the Amazon Web Services Billing payment.</p>
+   * @public
+   */
+  options?: AwsBillingPaymentOptions | undefined;
+}
+
+/**
  * <p>The input for a crypto X402 payment.</p>
  * @public
  */
@@ -4596,6 +5549,7 @@ export interface MppPaymentInput {
  * @public
  */
 export type PaymentInput =
+  | PaymentInput.AwsBillingX402Member
   | PaymentInput.CryptoX402Member
   | PaymentInput.MppMember
   | PaymentInput.$UnknownMember;
@@ -4611,6 +5565,7 @@ export namespace PaymentInput {
   export interface CryptoX402Member {
     cryptoX402: CryptoX402PaymentInput;
     mpp?: never;
+    awsBillingX402?: never;
     $unknown?: never;
   }
 
@@ -4621,6 +5576,18 @@ export namespace PaymentInput {
   export interface MppMember {
     cryptoX402?: never;
     mpp: MppPaymentInput;
+    awsBillingX402?: never;
+    $unknown?: never;
+  }
+
+  /**
+   * <p>Input for an Amazon Web Services Billing x402 payment, which pays an Amazon Web Services Marketplace seller's quote and charges it to the Amazon Web Services account that owns the payment manager.</p>
+   * @public
+   */
+  export interface AwsBillingX402Member {
+    cryptoX402?: never;
+    mpp?: never;
+    awsBillingX402: AwsBillingX402PaymentInput;
     $unknown?: never;
   }
 
@@ -4630,6 +5597,7 @@ export namespace PaymentInput {
   export interface $UnknownMember {
     cryptoX402?: never;
     mpp?: never;
+    awsBillingX402?: never;
     $unknown: [string, any];
   }
 
@@ -4640,6 +5608,7 @@ export namespace PaymentInput {
   export interface Visitor<T> {
     cryptoX402: (value: CryptoX402PaymentInput) => T;
     mpp: (value: MppPaymentInput) => T;
+    awsBillingX402: (value: AwsBillingX402PaymentInput) => T;
     _: (name: string, value: any) => T;
   }
 }
@@ -4674,7 +5643,7 @@ export interface ProcessPaymentRequest {
   paymentSessionId: string | undefined;
 
   /**
-   * <p>The ID of the payment instrument to use.</p>
+   * <p>The ID of the payment instrument to use. For the <code>CRYPTO_X402</code> and <code>MPP</code> payment types, specify the ID of a payment instrument that you created. For the <code>AWS_BILLING_X402</code> payment type, specify the service-managed instrument ID <code>aws.agentcorepayments.awsbilling.v1</code>. You don't create this instrument; it's available for any payment manager that has an Amazon Web Services Billing payment connector.</p>
    * @public
    */
   paymentInstrumentId: string | undefined;
@@ -4696,6 +5665,24 @@ export interface ProcessPaymentRequest {
    * @public
    */
   clientToken?: string | undefined;
+}
+
+/**
+ * <p>The output of an Amazon Web Services Billing x402 payment.</p>
+ * @public
+ */
+export interface AwsBillingX402PaymentOutput {
+  /**
+   * <p>The x402 protocol version. This is the same value as the <code>version</code> in the request.</p>
+   * @public
+   */
+  version: string | undefined;
+
+  /**
+   * <p>The payment token, a signed JSON Web Token (JWT). Include it when you retry your request to the seller. Treat the payment token as a credential: don't log or share it.</p>
+   * @public
+   */
+  paymentToken: string | undefined;
 }
 
 /**
@@ -4745,6 +5732,7 @@ export interface MppPaymentOutput {
  * @public
  */
 export type PaymentOutput =
+  | PaymentOutput.AwsBillingX402Member
   | PaymentOutput.CryptoX402Member
   | PaymentOutput.MppMember
   | PaymentOutput.$UnknownMember;
@@ -4760,6 +5748,7 @@ export namespace PaymentOutput {
   export interface CryptoX402Member {
     cryptoX402: CryptoX402PaymentOutput;
     mpp?: never;
+    awsBillingX402?: never;
     $unknown?: never;
   }
 
@@ -4770,6 +5759,18 @@ export namespace PaymentOutput {
   export interface MppMember {
     cryptoX402?: never;
     mpp: MppPaymentOutput;
+    awsBillingX402?: never;
+    $unknown?: never;
+  }
+
+  /**
+   * <p>Output from an Amazon Web Services Billing x402 payment.</p>
+   * @public
+   */
+  export interface AwsBillingX402Member {
+    cryptoX402?: never;
+    mpp?: never;
+    awsBillingX402: AwsBillingX402PaymentOutput;
     $unknown?: never;
   }
 
@@ -4779,6 +5780,7 @@ export namespace PaymentOutput {
   export interface $UnknownMember {
     cryptoX402?: never;
     mpp?: never;
+    awsBillingX402?: never;
     $unknown: [string, any];
   }
 
@@ -4789,6 +5791,7 @@ export namespace PaymentOutput {
   export interface Visitor<T> {
     cryptoX402: (value: CryptoX402PaymentOutput) => T;
     mpp: (value: MppPaymentOutput) => T;
+    awsBillingX402: (value: AwsBillingX402PaymentOutput) => T;
     _: (name: string, value: any) => T;
   }
 }
@@ -4817,7 +5820,7 @@ export interface ProcessPaymentResponse {
   paymentSessionId: string | undefined;
 
   /**
-   * <p>The ID of the payment instrument used.</p>
+   * <p>The ID of the payment instrument used. For the <code>AWS_BILLING_X402</code> payment type, this is the service-managed instrument ID <code>aws.agentcorepayments.awsbilling.v1</code>.</p>
    * @public
    */
   paymentInstrumentId: string | undefined;

@@ -2,10 +2,14 @@
 import type {
   AdministrativeActionType,
   AliasLifecycle,
+  AllowedSvmMode,
   AutocommitPeriodType,
   AutoImportPolicyType,
   BackupLifecycle,
   BackupType,
+  CloneSplitAction,
+  ClusterPeerFilterName,
+  ClusterPeerLifecycle,
   DataCompressionType,
   DataRepositoryLifecycle,
   DataRepositoryTaskFilterName,
@@ -51,16 +55,34 @@ import type {
   S3AccessPointAttachmentType,
   SecurityStyle,
   SnaplockType,
+  SnapmirrorPolicyFilterName,
+  SnapmirrorPolicyLifecycle,
+  SnapmirrorPolicyScope,
+  SnapmirrorPolicySnapshotCopyMode,
+  SnapmirrorRelationshipFilterName,
+  SnapmirrorRelationshipLifecycle,
+  SnapmirrorRelationshipState,
   SnapshotFilterName,
   SnapshotLifecycle,
+  SnapshotPolicyFilterName,
+  SnapshotPolicyLifecycle,
+  SnapshotPolicyRetentionPeriodType,
+  SnapshotPolicyScope,
+  SnapshotType,
   Status,
   StorageType,
   StorageVirtualMachineFilterName,
   StorageVirtualMachineLifecycle,
+  StorageVirtualMachinePeerApplication,
+  StorageVirtualMachinePeerFilterName,
+  StorageVirtualMachinePeerLifecycle,
+  StorageVirtualMachinePeerState,
+  StorageVirtualMachinePeerUpdateState,
   StorageVirtualMachineRootVolumeSecurityStyle,
   StorageVirtualMachineSubtype,
   TieringPolicyName,
   Unit,
+  UpdatableSnapmirrorRelationshipState,
   UpdateOpenZFSVolumeOption,
   VolumeFilterName,
   VolumeLifecycle,
@@ -155,8 +177,8 @@ export interface LustreReadCacheConfiguration {
    *             Specifies the size of the file system's SSD read cache, in gibibytes (GiB).
    *         </p>
    *          <p>The SSD read cache size is distributed across provisioned file servers in
-   *             your file system. Intelligent-Tiering file systems support a minimum of 32 GiB
-   *             and maximum of 131072 GiB for SSD read cache size for every 4,000 MB/s of throughput
+   *             your file system. Intelligent-Tiering file systems support a minimum of 8 GiB
+   *             and maximum of 32768 GiB for SSD read cache size for every 1000 MBps of throughput
    *             capacity provisioned.</p>
    * @public
    */
@@ -354,8 +376,9 @@ export interface FileSystemLustreMetadataConfiguration {
    *                     multiples of <code>12000</code> up to a maximum of <code>192000</code>.</p>
    *             </li>
    *             <li>
-   *                <p>For Intelligent-Tiering file systems, valid values are <code>6000</code>
-   *                     and <code>12000</code>.</p>
+   *                <p>For Intelligent-Tiering file systems, valid values are <code>1500</code>,
+   *                     <code>3000</code>, <code>6000</code>, <code>12000</code>, and multiples of <code>12000</code>
+   *                     up to a maximum of <code>192000</code>.</p>
    *             </li>
    *          </ul>
    * @public
@@ -367,10 +390,9 @@ export interface FileSystemLustreMetadataConfiguration {
    *             file system.</p>
    *          <ul>
    *             <li>
-   *                <p>In AUTOMATIC mode (supported only on SSD file systems),
-   *                     FSx for Lustre automatically provisions and scales the
-   *                     number of Metadata IOPS on your file system based on your file
-   *                     system storage capacity.</p>
+   *                <p>In AUTOMATIC mode, FSx for Lustre provisions and scales Metadata IOPS
+   *                     for you. For SSD file systems, the number is based on storage capacity. For Intelligent-Tiering
+   *                     file systems, it is based on throughput capacity.</p>
    *             </li>
    *             <li>
    *                <p>In USER_PROVISIONED mode, you can choose to specify the number
@@ -694,8 +716,9 @@ export interface FileSystemEndpoints {
 export interface OntapFileSystemConfiguration {
   /**
    * <p>The number of days to retain automatic backups. Setting this property to
-   *                 <code>0</code> disables automatic backups. You can retain automatic backups for a
-   *             maximum of 90 days. The default is <code>30</code>.</p>
+   *             <code>0</code> disables automatic backups and deletes all existing automatic backups
+   *             for the file system's volumes. You can retain automatic backups for a maximum of
+   *             90 days. The default is <code>30</code>.</p>
    * @public
    */
   AutomaticBackupRetentionDays?: number | undefined;
@@ -732,6 +755,16 @@ export interface OntapFileSystemConfiguration {
    *                <p>
    *                   <code>SINGLE_AZ_2</code> - A file system configured with multiple high-availability (HA) pairs for Single-AZ redundancy.
    *                 This is a second-generation FSx for ONTAP file system.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>MULTI_AZ_3</code> - A high availability file system configured for Multi-AZ redundancy to tolerate
+   *                 temporary AZ unavailability. This is a third-generation FSx for ONTAP file system.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>SINGLE_AZ_3</code> - A file system configured with multiple high-availability (HA) pairs for Single-AZ redundancy.
+   *                 This is a third-generation FSx for ONTAP file system.</p>
    *             </li>
    *          </ul>
    *          <p>For information about the use cases for Multi-AZ and Single-AZ deployments, refer to
@@ -814,7 +847,7 @@ export interface OntapFileSystemConfiguration {
    *                <p>The value of <code>HAPairs</code> is less than 1 or greater than 12.</p>
    *             </li>
    *             <li>
-   *                <p>The value of <code>HAPairs</code> is greater than 1 and the value of <code>DeploymentType</code> is <code>SINGLE_AZ_1</code>, <code>MULTI_AZ_1</code>, or <code>MULTI_AZ_2</code>.</p>
+   *                <p>The value of <code>HAPairs</code> is greater than 1 and the value of <code>DeploymentType</code> is <code>SINGLE_AZ_1</code>, <code>MULTI_AZ_1</code>, <code>MULTI_AZ_2</code>, or <code>MULTI_AZ_3</code>.</p>
    *             </li>
    *          </ul>
    * @public
@@ -835,6 +868,12 @@ export interface OntapFileSystemConfiguration {
    *             <li>
    *                <p>For <code>MULTI_AZ_2</code>, valid values are 384, 768, 1536, 3072, or 6144 MBps.</p>
    *             </li>
+   *             <li>
+   *                <p>For <code>SINGLE_AZ_3</code>, valid values are 1536, 3072, 6144, 12288, or 18432 MBps.</p>
+   *             </li>
+   *             <li>
+   *                <p>For <code>MULTI_AZ_3</code>, valid values are 384, 768, 1536, 3072, 6144, 12288, or 18432 MBps.</p>
+   *             </li>
    *          </ul>
    *          <p>Amazon FSx responds with an HTTP status code 400 (Bad Request) for the following conditions:</p>
    *          <ul>
@@ -842,7 +881,7 @@ export interface OntapFileSystemConfiguration {
    *                <p>The value of <code>ThroughputCapacity</code> and <code>ThroughputCapacityPerHAPair</code> are not the same value.</p>
    *             </li>
    *             <li>
-   *                <p>The value of deployment type is <code>SINGLE_AZ_2</code> and <code>ThroughputCapacity</code> / <code>ThroughputCapacityPerHAPair</code> is not a valid HA pair (a value between 1 and 12).</p>
+   *                <p>The value of deployment type is <code>SINGLE_AZ_2</code> or <code>SINGLE_AZ_3</code> and <code>ThroughputCapacity</code> / <code>ThroughputCapacityPerHAPair</code> is not a valid HA pair (a value between 1 and 12).</p>
    *             </li>
    *             <li>
    *                <p>The value of <code>ThroughputCapacityPerHAPair</code> is not a valid value.</p>
@@ -1251,8 +1290,8 @@ export interface SelfManagedActiveDirectoryAttributes {
   UserName?: string | undefined;
 
   /**
-   * <p>A list of up to three IP addresses of DNS servers or domain controllers in the
-   *             self-managed AD directory.</p>
+   * <p>A list of IP addresses of DNS servers or domain controllers in the
+   *             self-managed AD directory. FSx for ONTAP SVMs support up to three IP addresses, FSx for Windows supports up to two.</p>
    * @public
    */
   DnsIps?: string[] | undefined;
@@ -1433,6 +1472,25 @@ export interface WindowsFileSystemConfiguration {
 }
 
 /**
+ * <p>An error returned by ONTAP for an operation on an Amazon FSx for NetApp ONTAP
+ *             resource.</p>
+ * @public
+ */
+export interface OntapError {
+  /**
+   * <p>The error message returned by ONTAP.</p>
+   * @public
+   */
+  Message?: string | undefined;
+
+  /**
+   * <p>The error code returned by ONTAP.</p>
+   * @public
+   */
+  Code?: string | undefined;
+}
+
+/**
  * <p>Describes why a resource lifecycle state changed.</p>
  * @public
  */
@@ -1442,6 +1500,54 @@ export interface LifecycleTransitionReason {
    * @public
    */
   Message?: string | undefined;
+
+  /**
+   * <p>The error returned by ONTAP when an operation on the resource fails. Returned only
+   *             for certain FSx for ONTAP resources.</p>
+   * @public
+   */
+  OntapError?: OntapError | undefined;
+}
+
+/**
+ * <p>The configuration of an Amazon FSx for NetApp ONTAP snapshot.</p>
+ * @public
+ */
+export interface OntapSnapshotConfiguration {
+  /**
+   * <p>The configured size of the snapshot, in megabytes (MBs).</p>
+   * @public
+   */
+  SizeInMegabytes?: number | undefined;
+
+  /**
+   * <p>The SnapMirror label of the snapshot. SnapMirror policies use labels to select which
+   *             snapshots to replicate to a destination volume.</p>
+   * @public
+   */
+  SnapmirrorLabel?: string | undefined;
+
+  /**
+   * <p>The date and time when the snapshot expires. You can't delete the snapshot before
+   *             this time.</p>
+   * @public
+   */
+  ExpiryTime?: Date | undefined;
+
+  /**
+   * <p>The date and time until which the snapshot is locked. This setting takes effect only
+   *             if snapshot locking is enabled on the volume. Snapshot locking is separate from SnapLock,
+   *             and enabling SnapLock on a volume doesn't enable snapshot locking. You can't delete the
+   *             snapshot before this time.</p>
+   * @public
+   */
+  SnaplockExpiryTime?: Date | undefined;
+
+  /**
+   * <p>The snapshot's universally unique identifier (UUID).</p>
+   * @public
+   */
+  UUID?: string | undefined;
 }
 
 /**
@@ -1472,6 +1578,26 @@ export interface AggregateConfiguration {
    * @public
    */
   TotalConstituents?: number | undefined;
+}
+
+/**
+ * <p>Describes the parent volume, and the snapshot if one was specified, that an
+ *             FSx for ONTAP volume clone was created from.</p>
+ * @public
+ */
+export interface CloneConfiguration {
+  /**
+   * <p>The ID of the parent volume that the clone was created from.</p>
+   * @public
+   */
+  ParentVolumeId?: string | undefined;
+
+  /**
+   * <p>The ID of the snapshot of the parent volume that the clone was created from, if you
+   *             specified one when you created the clone.</p>
+   * @public
+   */
+  SnapshotId?: string | undefined;
 }
 
 /**
@@ -1920,6 +2046,14 @@ export interface OntapVolumeConfiguration {
    * @public
    */
   SizeInBytes?: number | undefined;
+
+  /**
+   * <p>The clone configuration of the volume, if the volume is a clone. This property doesn't
+   *             appear for a volume that isn't a clone, or for a clone that has been split from its
+   *             parent volume.</p>
+   * @public
+   */
+  CloneConfiguration?: CloneConfiguration | undefined;
 }
 
 /**
@@ -2757,7 +2891,7 @@ export interface CreateAndAttachS3AccessPointRequest {
   Name: string | undefined;
 
   /**
-   * <p>The type of S3 access point you want to create. Only <code>OpenZFS</code> is supported.</p>
+   * <p>The type of S3 access point you want to create. Valid values are <code>OPENZFS</code> and <code>ONTAP</code>.</p>
    * @public
    */
   Type: S3AccessPointAttachmentType | undefined;
@@ -2864,6 +2998,11 @@ export interface S3AccessPointAttachment {
    *                point attachment, and create a new one.</p>
    *             </li>
    *             <li>
+   *                <p>MISCONFIGURED - The S3 access point attachment has a configuration issue that prevents it from
+   *                serving requests. Amazon FSx periodically checks for this condition and automatically returns the
+   *                access point to AVAILABLE when the issue is resolved.</p>
+   *             </li>
+   *             <li>
    *                <p>UPDATING - Amazon FSx is updating the S3 access point attachment</p>
    *             </li>
    *          </ul>
@@ -2963,6 +3102,236 @@ export interface CreateBackupRequest {
 }
 
 /**
+ * @public
+ */
+export interface CreateClusterPeerRequest {
+  /**
+   * <p>(Optional) An idempotency token for resource creation, in a string of up to 63
+   *             ASCII characters. This token is automatically filled on your behalf when you use the
+   *             Command Line Interface (CLI) or an Amazon Web Services SDK.</p>
+   * @public
+   */
+  ClientRequestToken?: string | undefined;
+
+  /**
+   * <p>Specifies the ID of the Amazon FSx for NetApp ONTAP file system on which to create the
+   *             cluster peer relationship.</p>
+   * @public
+   */
+  FileSystemId: string | undefined;
+
+  /**
+   * <p>Specifies the IP addresses of the intercluster logical interfaces (LIFs) on the peer
+   *             cluster.</p>
+   * @public
+   */
+  PeerAddresses: string[] | undefined;
+
+  /**
+   * <p>Specifies the Amazon Resource Name (ARN) of the Amazon Web Services Secrets Manager
+   *             secret containing the cluster peering passphrase. Store the passphrase as a plaintext
+   *             secret value, not as a key-value pair. The secret must be in the same
+   *             Amazon Web Services Region as the file system. You must use the same passphrase when you
+   *             create the cluster peer relationship on the peer cluster.</p>
+   * @public
+   */
+  PassphraseSecretArn: string | undefined;
+
+  /**
+   * <p>Specifies the name that the file system uses to identify the peer cluster.</p>
+   * @public
+   */
+  PeerClusterName?: string | undefined;
+
+  /**
+   * <p>Specifies which SVMs on the file system are preauthorized for SVM peering with the
+   *             peer cluster.</p>
+   *          <ul>
+   *             <li>
+   *                <p>
+   *                   <code>ALL</code> – All SVMs on the file system are preauthorized. You can't
+   *                     specify <code>AllowedSvmIds</code> along with this property.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>NONE</code> – No SVMs on the file system are preauthorized. You can't
+   *                     specify <code>AllowedSvmIds</code> along with this property.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>SPECIFIED</code> – Only the SVMs in <code>AllowedSvmIds</code> are
+   *                     preauthorized. You must specify <code>AllowedSvmIds</code> along with this
+   *                     property.</p>
+   *             </li>
+   *          </ul>
+   * @public
+   */
+  AllowedSvmMode: AllowedSvmMode | undefined;
+
+  /**
+   * <p>Specifies the IDs of the SVMs on the file system that are preauthorized for SVM
+   *             peering with the peer cluster. You can specify <code>AllowedSvmIds</code> only when
+   *             <code>AllowedSvmMode</code> is <code>SPECIFIED</code>.</p>
+   * @public
+   */
+  AllowedSvmIds?: string[] | undefined;
+
+  /**
+   * <p>A list of <code>Tag</code> values, with a maximum of 50 elements.</p>
+   * @public
+   */
+  Tags?: Tag[] | undefined;
+}
+
+/**
+ * <p>Describes the authentication status of an Amazon FSx for NetApp ONTAP cluster peer
+ *             relationship.</p>
+ * @public
+ */
+export interface ClusterPeerAuthenticationStatus {
+  /**
+   * <p>The authentication state of the cluster peer relationship.</p>
+   * @public
+   */
+  State?: string | undefined;
+
+  /**
+   * <p>The status of the authentication that the cluster peer relationship is using.</p>
+   * @public
+   */
+  InUse?: string | undefined;
+}
+
+/**
+ * <p>Describes an Amazon FSx for NetApp ONTAP cluster peer relationship.</p>
+ * @public
+ */
+export interface ClusterPeer {
+  /**
+   * <p>The Amazon Resource Name (ARN) for a given resource. ARNs uniquely identify Amazon Web Services
+   *             resources. We require an ARN when you need to specify a resource unambiguously across
+   *             all of Amazon Web Services. For more information, see <a href="https://docs.aws.amazon.com/general/latest/gr/aws-arns-and-namespaces.html">Amazon Resource Names (ARNs)</a> in
+   *             the <i>Amazon Web Services General Reference</i>.</p>
+   * @public
+   */
+  ResourceARN?: string | undefined;
+
+  /**
+   * <p>The system-generated, unique ID of the cluster peer.</p>
+   * @public
+   */
+  ClusterPeerId?: string | undefined;
+
+  /**
+   * <p>The globally unique ID of the file system, assigned by Amazon FSx.</p>
+   * @public
+   */
+  FileSystemId?: string | undefined;
+
+  /**
+   * <p>The lifecycle status of the cluster peer can be one of the following:</p>
+   *          <ul>
+   *             <li>
+   *                <p>
+   *                   <code>CREATED</code> – The cluster peer is fully available for use.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>CREATING</code> – Amazon FSx is creating the cluster
+   *                     peer.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>DELETING</code> – Amazon FSx is deleting the cluster
+   *                     peer.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>FAILED</code> – Amazon FSx was unable to create the cluster
+   *                     peer.</p>
+   *             </li>
+   *          </ul>
+   * @public
+   */
+  Lifecycle?: ClusterPeerLifecycle | undefined;
+
+  /**
+   * <p>The reason why the cluster peer lifecycle status changed.</p>
+   * @public
+   */
+  LifecycleTransitionReason?: LifecycleTransitionReason | undefined;
+
+  /**
+   * <p>A list of <code>Tag</code> values, with a maximum of 50 elements.</p>
+   * @public
+   */
+  Tags?: Tag[] | undefined;
+
+  /**
+   * <p>The IP addresses of the intercluster logical interfaces (LIFs) on the peer
+   *             cluster.</p>
+   * @public
+   */
+  PeerAddresses?: string[] | undefined;
+
+  /**
+   * <p>The name that the file system uses to identify the peer cluster.</p>
+   * @public
+   */
+  PeerClusterName?: string | undefined;
+
+  /**
+   * <p>The Amazon Resource Name (ARN) of the Amazon Web Services Secrets Manager secret
+   *             containing the cluster peering passphrase.</p>
+   * @public
+   */
+  PassphraseSecretArn?: string | undefined;
+
+  /**
+   * <p>Indicates which SVMs on the file system are preauthorized for SVM peering with the
+   *             peer cluster.</p>
+   * @public
+   */
+  AllowedSvmMode?: AllowedSvmMode | undefined;
+
+  /**
+   * <p>The IDs of the SVMs on the file system that are preauthorized for SVM peering with the
+   *             peer cluster, if <code>AllowedSvmMode</code> is <code>SPECIFIED</code>.</p>
+   * @public
+   */
+  AllowedSvmIds?: string[] | undefined;
+
+  /**
+   * <p>The status of the connection to the peer cluster.</p>
+   * @public
+   */
+  Status?: string | undefined;
+
+  /**
+   * <p>The cluster peer's universally unique identifier (UUID).</p>
+   * @public
+   */
+  UUID?: string | undefined;
+
+  /**
+   * <p>The authentication status of the cluster peer relationship.</p>
+   * @public
+   */
+  AuthenticationStatus?: ClusterPeerAuthenticationStatus | undefined;
+}
+
+/**
+ * @public
+ */
+export interface CreateClusterPeerResponse {
+  /**
+   * <p>A description of the cluster peer.</p>
+   * @public
+   */
+  ClusterPeer?: ClusterPeer | undefined;
+}
+
+/**
  * <p>The configuration for an Amazon S3 data repository linked to an
  *             Amazon FSx for Lustre file system with a data repository association.
  *             The configuration consists of an <code>AutoImportPolicy</code> that
@@ -3015,6 +3384,9 @@ export interface CreateDataRepositoryAssociationRequest {
    *             a data repository is associated with file system path <code>/ns1/</code>,
    *             then you cannot link another data repository with file system
    *             path <code>/ns1/ns2</code>.</p>
+   *          <p>You must specify this path when you create a data repository association. There is
+   *             no default value; a request that omits it fails with a <code>BadRequest</code>
+   *             error.</p>
    *          <p>This path specifies where in your file system files will be exported
    *             from or imported to. This file system directory can be linked to only one
    *             Amazon S3 bucket, and no other S3 bucket can be linked to the directory.</p>
@@ -3464,9 +3836,23 @@ export interface CompletionReport {
   /**
    * <p>Required if <code>Enabled</code> is set to <code>true</code>. Specifies the location of the report on the file system's
    *             linked S3 data repository. An absolute path that defines where the completion report will be stored in the destination location.
-   *             The <code>Path</code> you provide must be located within the file system’s ExportPath.
-   *             An example <code>Path</code> value is "s3://amzn-s3-demo-bucket/myExportPath/optionalPrefix".
-   *             The report provides the following information for each file in the report:
+   *             The <code>Path</code> you provide must be within the Amazon S3 location that the file system is linked to.
+   *             That location depends on how the file system is configured:</p>
+   *          <ul>
+   *             <li>
+   *                <p>The <code>DataRepositoryPath</code> of one of the associations, if the file system has
+   *                 data repository associations</p>
+   *             </li>
+   *             <li>
+   *                <p>The <code>ExportPath</code>, if the file system was created with an
+   *                 <code>ImportPath</code> and an <code>ExportPath</code>
+   *                </p>
+   *             </li>
+   *          </ul>
+   *          <p>For example, if an association links to <code>s3://amzn-s3-demo-bucket/myPrefix</code>,
+   *             then <code>s3://amzn-s3-demo-bucket/myPrefix/reports</code> is valid. The path
+   *             <code>s3://amzn-s3-demo-bucket/reports</code> is not.</p>
+   *          <p>The report provides the following information for each file in the report:
    *             FilePath, FileStatus, and ErrorCode.</p>
    * @public
    */
@@ -4435,16 +4821,20 @@ export interface CreateFileSystemLustreMetadataConfiguration {
    *                     multiples of <code>12000</code> up to a maximum of <code>192000</code>.</p>
    *             </li>
    *             <li>
-   *                <p>For Intelligent-Tiering file systems, valid values are <code>6000</code>
-   *                     and <code>12000</code>.</p>
+   *                <p>For Intelligent-Tiering file systems, valid values are <code>1500</code>,
+   *                     <code>3000</code>, <code>6000</code>, <code>12000</code>, and multiples of <code>12000</code>
+   *                     up to a maximum of <code>192000</code>.</p>
    *             </li>
    *          </ul>
+   *          <p>You can't provision fewer Metadata IOPS than AUTOMATIC mode provisions for your
+   *             file system.</p>
    *          <note>
    *             <p>
    *                <code>Iops</code> doesn’t have a default value. If you're using USER_PROVISIONED mode,
    *                 you can choose to specify a valid value. If you're using AUTOMATIC mode,
    *                 you cannot specify a value because FSx for Lustre automatically sets
-   *                 the value based on your file system storage capacity.
+   *                 the value based on your file system's storage capacity for SSD file systems, and on
+   *                 throughput capacity for Intelligent-Tiering file systems.
    *             </p>
    *          </note>
    * @public
@@ -4457,10 +4847,9 @@ export interface CreateFileSystemLustreMetadataConfiguration {
    *             deployment type.</p>
    *          <ul>
    *             <li>
-   *                <p>In AUTOMATIC mode (supported only on SSD file systems),
-   *                     FSx for Lustre automatically provisions and scales the
-   *                     number of Metadata IOPS for your file system
-   *                 based on your file system storage capacity.</p>
+   *                <p>In AUTOMATIC mode, FSx for Lustre provisions and scales Metadata IOPS
+   *                     for you. For SSD file systems, the number is based on storage capacity. For Intelligent-Tiering
+   *                     file systems, it is based on throughput capacity.</p>
    *             </li>
    *             <li>
    *                <p>In USER_PROVISIONED mode, you specify the number of Metadata
@@ -4730,6 +5119,8 @@ export interface CreateFileSystemLustreConfiguration {
   /**
    * <p>(Optional) Specifies whether Elastic Fabric Adapter (EFA) and GPUDirect Storage (GDS)
    *             support is enabled for the Amazon FSx for Lustre file system.</p>
+   *          <p>On file systems that use the Intelligent-Tiering storage class, you can enable EFA only
+   *             when <code>ThroughputCapacity</code> is 4000 MBps or a multiple of 4000 MBps.</p>
    *          <p>(Default = <code>false</code>)</p>
    * @public
    */
@@ -4761,8 +5152,9 @@ export interface CreateFileSystemLustreConfiguration {
 
   /**
    * <p>Specifies the throughput of an FSx for Lustre file system using the Intelligent-Tiering storage class,
-   *             measured in megabytes per second (MBps). Valid values are 4000 MBps or
-   *             multiples of 4000 MBps. You pay for the amount of throughput that you provision.</p>
+   *             measured in megabytes per second (MBps). Valid values are 1000 MBps, 2000 MBps, and multiples
+   *             of 4000 MBps, up to a maximum of 2000000 MBps. You pay for the amount of throughput that
+   *             you provision.</p>
    * @public
    */
   ThroughputCapacity?: number | undefined;
@@ -4784,8 +5176,9 @@ export interface CreateFileSystemLustreConfiguration {
 export interface CreateFileSystemOntapConfiguration {
   /**
    * <p>The number of days to retain automatic backups. Setting this property to
-   *                 <code>0</code> disables automatic backups. You can retain automatic backups for a
-   *             maximum of 90 days. The default is <code>30</code>.</p>
+   *             <code>0</code> disables automatic backups and deletes all existing automatic backups
+   *             for the file system's volumes. You can retain automatic backups for a maximum of
+   *             90 days. The default is <code>30</code>.</p>
    * @public
    */
   AutomaticBackupRetentionDays?: number | undefined;
@@ -4823,6 +5216,16 @@ export interface CreateFileSystemOntapConfiguration {
    *                   <code>SINGLE_AZ_2</code> - A file system configured with multiple high-availability (HA) pairs for Single-AZ redundancy.
    *                 This is a second-generation FSx for ONTAP file system.</p>
    *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>MULTI_AZ_3</code> - A high availability file system configured for Multi-AZ redundancy to tolerate
+   *                 temporary AZ unavailability. This is a third-generation FSx for ONTAP file system.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>SINGLE_AZ_3</code> - A file system configured with multiple high-availability (HA) pairs for Single-AZ redundancy.
+   *                 This is a third-generation FSx for ONTAP file system.</p>
+   *             </li>
    *          </ul>
    *          <p>For information about the use cases for Multi-AZ and Single-AZ deployments, refer to
    *                 <a href="https://docs.aws.amazon.com/fsx/latest/ONTAPGuide/high-availability-AZ.html">Choosing a file system deployment type</a>. </p>
@@ -4856,7 +5259,7 @@ export interface CreateFileSystemOntapConfiguration {
   DiskIopsConfiguration?: DiskIopsConfiguration | undefined;
 
   /**
-   * <p>Required when <code>DeploymentType</code> is set to <code>MULTI_AZ_1</code> or <code>MULTI_AZ_2</code>. This
+   * <p>Required when <code>DeploymentType</code> is set to <code>MULTI_AZ_1</code>, <code>MULTI_AZ_2</code>, or <code>MULTI_AZ_3</code>. This
    *             specifies the subnet in which you want the preferred file server to be located.</p>
    * @public
    */
@@ -4904,7 +5307,7 @@ export interface CreateFileSystemOntapConfiguration {
 
   /**
    * <p>Specifies how many high-availability (HA) pairs of file servers will power your file system. First-generation file systems are powered by 1 HA pair.
-   *             Second-generation multi-AZ file systems are powered by 1 HA pair. Second generation single-AZ file systems are powered by up to 12 HA pairs. The default value is 1.
+   *             Second-generation and third-generation multi-AZ file systems are powered by 1 HA pair. Second-generation and third-generation single-AZ file systems are powered by up to 12 HA pairs. The default value is 1.
    *             The value of this property affects the values of <code>StorageCapacity</code>,
    *             <code>Iops</code>, and <code>ThroughputCapacity</code>. For more information, see
    *             <a href="https://docs.aws.amazon.com/fsx/latest/ONTAPGuide/administering-file-systems.html#HA-pairs">High-availability (HA) pairs</a> in the FSx for ONTAP user guide. Block storage protocol support
@@ -4916,7 +5319,7 @@ export interface CreateFileSystemOntapConfiguration {
    *                <p>The value of <code>HAPairs</code> is less than 1 or greater than 12.</p>
    *             </li>
    *             <li>
-   *                <p>The value of <code>HAPairs</code> is greater than 1 and the value of <code>DeploymentType</code> is <code>SINGLE_AZ_1</code>, <code>MULTI_AZ_1</code>, or <code>MULTI_AZ_2</code>.</p>
+   *                <p>The value of <code>HAPairs</code> is greater than 1 and the value of <code>DeploymentType</code> is <code>SINGLE_AZ_1</code>, <code>MULTI_AZ_1</code>, <code>MULTI_AZ_2</code>, or <code>MULTI_AZ_3</code>.</p>
    *             </li>
    *          </ul>
    * @public
@@ -4937,6 +5340,12 @@ export interface CreateFileSystemOntapConfiguration {
    *             <li>
    *                <p>For <code>MULTI_AZ_2</code>, valid values are 384, 768, 1536, 3072, or 6144 MBps.</p>
    *             </li>
+   *             <li>
+   *                <p>For <code>SINGLE_AZ_3</code>, valid values are 1536, 3072, 6144, 12288, or 18432 MBps.</p>
+   *             </li>
+   *             <li>
+   *                <p>For <code>MULTI_AZ_3</code>, valid values are 384, 768, 1536, 3072, 6144, 12288, or 18432 MBps.</p>
+   *             </li>
    *          </ul>
    *          <p>Amazon FSx responds with an HTTP status code 400 (Bad Request) for the following conditions:</p>
    *          <ul>
@@ -4944,7 +5353,7 @@ export interface CreateFileSystemOntapConfiguration {
    *                <p>The value of <code>ThroughputCapacity</code> and <code>ThroughputCapacityPerHAPair</code> are not the same value for file systems with one HA pair.</p>
    *             </li>
    *             <li>
-   *                <p>The value of deployment type is <code>SINGLE_AZ_2</code> and <code>ThroughputCapacity</code> / <code>ThroughputCapacityPerHAPair</code> is not a valid HA pair (a value between 1 and 12).</p>
+   *                <p>The value of deployment type is <code>SINGLE_AZ_2</code> or <code>SINGLE_AZ_3</code> and <code>ThroughputCapacity</code> / <code>ThroughputCapacityPerHAPair</code> is not a valid HA pair (a value between 1 and 12).</p>
    *             </li>
    *             <li>
    *                <p>The value of <code>ThroughputCapacityPerHAPair</code> is not a valid value.</p>
@@ -5357,8 +5766,8 @@ export interface SelfManagedActiveDirectoryConfiguration {
   Password?: string | undefined;
 
   /**
-   * <p>A list of up to three IP addresses of DNS servers or domain controllers in the
-   *             self-managed AD directory. </p>
+   * <p>A list of IP addresses of DNS servers or domain controllers in the
+   *             self-managed AD directory. FSx for ONTAP SVMs support up to three IP addresses, FSx for Windows supports up to two. </p>
    * @public
    */
   DnsIps: string[] | undefined;
@@ -5981,6 +6390,685 @@ export interface CreateFileSystemFromBackupRequest {
 }
 
 /**
+ * <p>Specifies a snapshot retention rule for an Amazon FSx for NetApp ONTAP SnapMirror
+ *             policy.</p>
+ * @public
+ */
+export interface SnapmirrorPolicyRetentionRule {
+  /**
+   * <p>The SnapMirror label of the snapshots that the rule applies to.</p>
+   * @public
+   */
+  Label: string | undefined;
+
+  /**
+   * <p>The number of snapshots with the label to retain on the destination volume.</p>
+   * @public
+   */
+  Count: number | undefined;
+
+  /**
+   * <p>The name of the ONTAP schedule on which SnapMirror creates snapshots with the label
+   *             directly on the destination volume.</p>
+   * @public
+   */
+  CreationSchedule?: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface CreateSnapmirrorPolicyRequest {
+  /**
+   * <p>(Optional) An idempotency token for resource creation, in a string of up to 63
+   *             ASCII characters. This token is automatically filled on your behalf when you use the
+   *             Command Line Interface (CLI) or an Amazon Web Services SDK.</p>
+   * @public
+   */
+  ClientRequestToken?: string | undefined;
+
+  /**
+   * <p>Specifies the ID of the Amazon FSx for NetApp ONTAP file system on which to create the
+   *             SnapMirror policy. You must specify either a <code>FileSystemId</code> or a
+   *             <code>StorageVirtualMachineId</code>, but not both.</p>
+   * @public
+   */
+  FileSystemId?: string | undefined;
+
+  /**
+   * <p>Specifies the ID of the SVM on which to create the SnapMirror policy. You must specify
+   *             either a <code>FileSystemId</code> or a <code>StorageVirtualMachineId</code>, but not
+   *             both.</p>
+   * @public
+   */
+  StorageVirtualMachineId?: string | undefined;
+
+  /**
+   * <p>Specifies the name of the SnapMirror policy.</p>
+   * @public
+   */
+  Name: string | undefined;
+
+  /**
+   * <p>Specifies which snapshots SnapMirror transfers to the destination volume:</p>
+   *          <ul>
+   *             <li>
+   *                <p>
+   *                   <code>COPY_ALL_SOURCE_SNAPSHOTS</code> – SnapMirror copies all snapshots
+   *                     of the source volume to the destination volume on a transfer. You can't specify
+   *                     <code>RetentionRules</code> along with this property.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>COPY_LATEST_SOURCE_SNAPSHOT</code> – SnapMirror copies the latest
+   *                     snapshot of the source volume to the destination volume on a transfer.
+   *                     You can't specify <code>RetentionRules</code> along with this property.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>NO_CREATE_SNAPSHOT_ON_SOURCE</code> – SnapMirror doesn't create a
+   *                     snapshot on the source volume at beginning of an update or resync operation.
+   *                     You must specify <code>RetentionRules</code> along with this property.</p>
+   *             </li>
+   *          </ul>
+   *          <p>If you don't specify a <code>SnapshotCopyMode</code>, SnapMirror creates a new
+   *             snapshot of the source volume and copies it, along with any snapshots that match
+   *             <code>RetentionRules</code>, to the destination volume on a transfer.
+   *             <code>RetentionRules</code> is optional.</p>
+   * @public
+   */
+  SnapshotCopyMode?: SnapmirrorPolicySnapshotCopyMode | undefined;
+
+  /**
+   * <p>Specifies the rules that determine which snapshots SnapMirror retains on the
+   *             destination volume, based on their SnapMirror labels.</p>
+   * @public
+   */
+  RetentionRules?: SnapmirrorPolicyRetentionRule[] | undefined;
+
+  /**
+   * <p>Specifies the name of the ONTAP schedule that determines when SnapMirror transfers
+   *             data.</p>
+   * @public
+   */
+  TransferSchedule?: string | undefined;
+
+  /**
+   * <p>Specifies whether SnapMirror compresses data when it transfers the data over the
+   *             network. This value defaults to <code>false</code>.</p>
+   * @public
+   */
+  NetworkCompressionEnabled?: boolean | undefined;
+
+  /**
+   * <p>Specifies the maximum bandwidth, in kilobytes per second (KBps), that SnapMirror uses to
+   *             transfer data. A value of <code>0</code> means that the bandwidth is unlimited.</p>
+   * @public
+   */
+  ThrottleInKbps?: number | undefined;
+
+  /**
+   * <p>A list of <code>Tag</code> values, with a maximum of 50 elements.</p>
+   * @public
+   */
+  Tags?: Tag[] | undefined;
+}
+
+/**
+ * <p>Describes an Amazon FSx for NetApp ONTAP SnapMirror policy.</p>
+ * @public
+ */
+export interface SnapmirrorPolicy {
+  /**
+   * <p>The Amazon Resource Name (ARN) for a given resource. ARNs uniquely identify Amazon Web Services
+   *             resources. We require an ARN when you need to specify a resource unambiguously across
+   *             all of Amazon Web Services. For more information, see <a href="https://docs.aws.amazon.com/general/latest/gr/aws-arns-and-namespaces.html">Amazon Resource Names (ARNs)</a> in
+   *             the <i>Amazon Web Services General Reference</i>.</p>
+   * @public
+   */
+  ResourceARN?: string | undefined;
+
+  /**
+   * <p>The system-generated, unique ID of the SnapMirror policy.</p>
+   * @public
+   */
+  SnapmirrorPolicyId?: string | undefined;
+
+  /**
+   * <p>The globally unique ID of the file system, assigned by Amazon FSx.</p>
+   * @public
+   */
+  FileSystemId?: string | undefined;
+
+  /**
+   * <p>The ID of the SnapMirror policy's storage virtual machine, if you created the
+   *             SnapMirror policy on a storage virtual machine.</p>
+   * @public
+   */
+  StorageVirtualMachineId?: string | undefined;
+
+  /**
+   * <p>The name of the SnapMirror policy.</p>
+   * @public
+   */
+  Name?: string | undefined;
+
+  /**
+   * <p>The snapshot copy mode of the SnapMirror policy, which determines which snapshots
+   *             SnapMirror transfers to the destination volume.</p>
+   * @public
+   */
+  SnapshotCopyMode?: SnapmirrorPolicySnapshotCopyMode | undefined;
+
+  /**
+   * <p>The rules that determine which snapshots SnapMirror retains on the destination
+   *             volume.</p>
+   * @public
+   */
+  RetentionRules?: SnapmirrorPolicyRetentionRule[] | undefined;
+
+  /**
+   * <p>The name of the ONTAP schedule that determines when SnapMirror transfers data.</p>
+   * @public
+   */
+  TransferSchedule?: string | undefined;
+
+  /**
+   * <p>Specifies whether SnapMirror compresses data when it transfers the data over the
+   *             network. This value defaults to <code>false</code>.</p>
+   * @public
+   */
+  NetworkCompressionEnabled?: boolean | undefined;
+
+  /**
+   * <p>The maximum bandwidth, in kilobytes per second (KBps), that SnapMirror uses to transfer data.
+   *             A value of <code>0</code> means that the bandwidth is unlimited.</p>
+   * @public
+   */
+  ThrottleInKbps?: number | undefined;
+
+  /**
+   * <p>The scope of the SnapMirror policy can be one of the following:</p>
+   *          <ul>
+   *             <li>
+   *                <p>
+   *                   <code>FILESYSTEM</code> – The SnapMirror policy was created on the file
+   *                     system.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>SVM</code> – The SnapMirror policy was created on an SVM.</p>
+   *             </li>
+   *          </ul>
+   * @public
+   */
+  Scope?: SnapmirrorPolicyScope | undefined;
+
+  /**
+   * <p>The lifecycle status of the SnapMirror policy can be one of the following:</p>
+   *          <ul>
+   *             <li>
+   *                <p>
+   *                   <code>CREATED</code> – The SnapMirror policy is fully available for
+   *                     use.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>CREATING</code> – Amazon FSx is creating the SnapMirror
+   *                     policy.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>DELETING</code> – Amazon FSx is deleting the SnapMirror
+   *                     policy.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>FAILED</code> – Amazon FSx was unable to create the SnapMirror
+   *                     policy.</p>
+   *             </li>
+   *          </ul>
+   * @public
+   */
+  Lifecycle?: SnapmirrorPolicyLifecycle | undefined;
+
+  /**
+   * <p>The SnapMirror policy's universally unique identifier (UUID).</p>
+   * @public
+   */
+  UUID?: string | undefined;
+
+  /**
+   * <p>The reason why the SnapMirror policy lifecycle status changed.</p>
+   * @public
+   */
+  LifecycleTransitionReason?: LifecycleTransitionReason | undefined;
+
+  /**
+   * <p>A list of <code>Tag</code> values, with a maximum of 50 elements.</p>
+   * @public
+   */
+  Tags?: Tag[] | undefined;
+}
+
+/**
+ * @public
+ */
+export interface CreateSnapmirrorPolicyResponse {
+  /**
+   * <p>A description of the SnapMirror policy.</p>
+   * @public
+   */
+  SnapmirrorPolicy?: SnapmirrorPolicy | undefined;
+}
+
+/**
+ * <p>Specifies the destination endpoint of the Amazon FSx for NetApp ONTAP SnapMirror
+ *             relationship that you are creating.</p>
+ * @public
+ */
+export interface CreateSnapmirrorDestination {
+  /**
+   * <p>Specifies the ID of the destination volume.</p>
+   * @public
+   */
+  VolumeId: string | undefined;
+}
+
+/**
+ * <p>Specifies the source endpoint of the Amazon FSx for NetApp ONTAP SnapMirror relationship
+ *             that you are creating.</p>
+ * @public
+ */
+export interface CreateSnapmirrorSource {
+  /**
+   * <p>Specifies the path of the source volume, in the format
+   *             <code>svm_name:volume_name</code>.</p>
+   * @public
+   */
+  Path: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface CreateSnapmirrorRelationshipRequest {
+  /**
+   * <p>(Optional) An idempotency token for resource creation, in a string of up to 63
+   *             ASCII characters. This token is automatically filled on your behalf when you use the
+   *             Command Line Interface (CLI) or an Amazon Web Services SDK.</p>
+   * @public
+   */
+  ClientRequestToken?: string | undefined;
+
+  /**
+   * <p>Specifies the source endpoint of the SnapMirror relationship.</p>
+   * @public
+   */
+  Source: CreateSnapmirrorSource | undefined;
+
+  /**
+   * <p>Specifies the destination endpoint of the SnapMirror relationship.</p>
+   * @public
+   */
+  Destination: CreateSnapmirrorDestination | undefined;
+
+  /**
+   * <p>Specifies the ID of the SnapMirror policy that the SnapMirror relationship uses.</p>
+   * @public
+   */
+  PolicyId?: string | undefined;
+
+  /**
+   * <p>Specifies the name of the ONTAP schedule that determines when SnapMirror transfers data
+   *             for the relationship. This schedule overrides the transfer schedule of the SnapMirror
+   *             policy.</p>
+   * @public
+   */
+  TransferSchedule?: string | undefined;
+
+  /**
+   * <p>Specifies the maximum bandwidth, in kilobytes per second (KBps), that SnapMirror uses to
+   *             transfer data for the relationship. A value of <code>0</code> means that the bandwidth is
+   *             unlimited. This value overrides the throttle of the SnapMirror policy.</p>
+   * @public
+   */
+  ThrottleInKbps?: number | undefined;
+
+  /**
+   * <p>A list of <code>Tag</code> values, with a maximum of 50 elements.</p>
+   * @public
+   */
+  Tags?: Tag[] | undefined;
+}
+
+/**
+ * <p>Describes the destination endpoint of an Amazon FSx for NetApp ONTAP SnapMirror
+ *             relationship. The destination volume is always an Amazon FSx for NetApp ONTAP
+ *             volume.</p>
+ * @public
+ */
+export interface SnapmirrorDestination {
+  /**
+   * <p>The path of the destination volume, in the format
+   *             <code>svm_name:volume_name</code>.</p>
+   * @public
+   */
+  Path?: string | undefined;
+
+  /**
+   * <p>The ID of the destination volume.</p>
+   * @public
+   */
+  VolumeId?: string | undefined;
+}
+
+/**
+ * <p>Describes the latest snapshot that SnapMirror transferred to the destination volume of an
+ *             Amazon FSx for NetApp ONTAP SnapMirror relationship.</p>
+ * @public
+ */
+export interface SnapmirrorExportedSnapshot {
+  /**
+   * <p>The ID of the snapshot, if Amazon FSx manages the snapshot.</p>
+   * @public
+   */
+  SnapshotId?: string | undefined;
+
+  /**
+   * <p>The name of the snapshot in ONTAP.</p>
+   * @public
+   */
+  SnapshotName?: string | undefined;
+}
+
+/**
+ * <p>Describes the SnapMirror policy that an Amazon FSx for NetApp ONTAP SnapMirror
+ *             relationship uses.</p>
+ * @public
+ */
+export interface SnapmirrorRelationshipPolicy {
+  /**
+   * <p>The ID of the SnapMirror policy.</p>
+   * @public
+   */
+  PolicyId?: string | undefined;
+
+  /**
+   * <p>The name of the SnapMirror policy in ONTAP.</p>
+   * @public
+   */
+  PolicyName?: string | undefined;
+}
+
+/**
+ * <p>Describes the source endpoint of an Amazon FSx for NetApp ONTAP SnapMirror relationship.
+ *             The source volume can be on an Amazon FSx for NetApp ONTAP file system or on another ONTAP
+ *             cluster.</p>
+ * @public
+ */
+export interface SnapmirrorSource {
+  /**
+   * <p>The path of the source volume, in the format
+   *             <code>svm_name:volume_name</code>.</p>
+   * @public
+   */
+  Path?: string | undefined;
+}
+
+/**
+ * <p>Describes the latest transfer of an Amazon FSx for NetApp ONTAP SnapMirror
+ *             relationship.</p>
+ * @public
+ */
+export interface SnapmirrorTransferState {
+  /**
+   * <p>The state of the transfer that ONTAP reports.</p>
+   * @public
+   */
+  State?: string | undefined;
+
+  /**
+   * <p>The type of the transfer that ONTAP reports.</p>
+   * @public
+   */
+  Type?: string | undefined;
+
+  /**
+   * <p>The number of bytes that the transfer transferred.</p>
+   * @public
+   */
+  BytesTransferred?: number | undefined;
+
+  /**
+   * <p>The duration of the transfer, in ISO 8601 duration format.</p>
+   * @public
+   */
+  Duration?: string | undefined;
+
+  /**
+   * <p>The time that the transfer ended.</p>
+   * @public
+   */
+  EndTime?: Date | undefined;
+}
+
+/**
+ * <p>Describes an Amazon FSx for NetApp ONTAP SnapMirror relationship.</p>
+ * @public
+ */
+export interface SnapmirrorRelationship {
+  /**
+   * <p>The Amazon Resource Name (ARN) for a given resource. ARNs uniquely identify Amazon Web Services
+   *             resources. We require an ARN when you need to specify a resource unambiguously across
+   *             all of Amazon Web Services. For more information, see <a href="https://docs.aws.amazon.com/general/latest/gr/aws-arns-and-namespaces.html">Amazon Resource Names (ARNs)</a> in
+   *             the <i>Amazon Web Services General Reference</i>.</p>
+   * @public
+   */
+  ResourceARN?: string | undefined;
+
+  /**
+   * <p>The system-generated, unique ID of the SnapMirror relationship.</p>
+   * @public
+   */
+  SnapmirrorRelationshipId?: string | undefined;
+
+  /**
+   * <p>The globally unique ID of the file system that the destination volume is on, assigned by
+   *             Amazon FSx.</p>
+   * @public
+   */
+  FileSystemId?: string | undefined;
+
+  /**
+   * <p>The lifecycle status of the SnapMirror relationship can be one of the following:</p>
+   *          <ul>
+   *             <li>
+   *                <p>
+   *                   <code>CREATED</code> – The SnapMirror relationship is fully available for
+   *                     use.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>CREATING</code> – Amazon FSx is creating the SnapMirror
+   *                     relationship.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>DELETING</code> – Amazon FSx is deleting the SnapMirror
+   *                     relationship.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>FAILED</code> – Amazon FSx was unable to create the SnapMirror
+   *                     relationship.</p>
+   *             </li>
+   *          </ul>
+   * @public
+   */
+  Lifecycle?: SnapmirrorRelationshipLifecycle | undefined;
+
+  /**
+   * <p>The reason why the SnapMirror relationship lifecycle status changed.</p>
+   * @public
+   */
+  LifecycleTransitionReason?: LifecycleTransitionReason | undefined;
+
+  /**
+   * <p>A list of <code>Tag</code> values, with a maximum of 50 elements.</p>
+   * @public
+   */
+  Tags?: Tag[] | undefined;
+
+  /**
+   * <p>The source endpoint of the SnapMirror relationship.</p>
+   * @public
+   */
+  Source?: SnapmirrorSource | undefined;
+
+  /**
+   * <p>The destination endpoint of the SnapMirror relationship.</p>
+   * @public
+   */
+  Destination?: SnapmirrorDestination | undefined;
+
+  /**
+   * <p>The SnapMirror policy that the SnapMirror relationship uses.</p>
+   * @public
+   */
+  SnapmirrorPolicy?: SnapmirrorRelationshipPolicy | undefined;
+
+  /**
+   * <p>The name of the ONTAP schedule that determines when SnapMirror transfers data for the
+   *             relationship. This schedule overrides the transfer schedule of the SnapMirror
+   *             policy.</p>
+   * @public
+   */
+  TransferSchedule?: string | undefined;
+
+  /**
+   * <p>The maximum bandwidth, in kilobytes per second (KBps), that SnapMirror uses to transfer data for
+   *             the relationship. A value of <code>0</code> means that the bandwidth is unlimited. This
+   *             value overrides the throttle of the SnapMirror policy.</p>
+   * @public
+   */
+  ThrottleInKbps?: number | undefined;
+
+  /**
+   * <p>The state of the SnapMirror relationship in ONTAP can be one of the following:</p>
+   *          <ul>
+   *             <li>
+   *                <p>
+   *                   <code>UNINITIALIZED</code> – SnapMirror hasn't transferred the baseline copy of
+   *                     the source volume to the destination volume.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>TRANSFERRING</code> – SnapMirror is transferring data to the destination
+   *                     volume.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>SNAPMIRRORED</code> – SnapMirror transferred the baseline copy, and the
+   *                     destination volume receives updates from the source volume.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>PAUSED</code> – SnapMirror transfers for the relationship are
+   *                     paused.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>BROKEN_OFF</code> – The relationship is broken off, and the destination
+   *                     volume is writable. SnapMirror doesn't transfer data to the destination
+   *                     volume.</p>
+   *             </li>
+   *          </ul>
+   * @public
+   */
+  State?: SnapmirrorRelationshipState | undefined;
+
+  /**
+   * <p>Indicates whether ONTAP reports the SnapMirror relationship as healthy.</p>
+   * @public
+   */
+  Healthy?: boolean | undefined;
+
+  /**
+   * <p>The reason that ONTAP reports for why the SnapMirror relationship is unhealthy, if
+   *             <code>Healthy</code> is <code>false</code>.</p>
+   * @public
+   */
+  UnhealthyReason?: string | undefined;
+
+  /**
+   * <p>The time, in minutes, since ONTAP created the latest snapshot that SnapMirror transferred
+   *             to the destination volume.</p>
+   * @public
+   */
+  LagTimeInMinutes?: number | undefined;
+
+  /**
+   * <p>The latest snapshot that SnapMirror transferred to the destination volume.</p>
+   * @public
+   */
+  ExportedSnapshot?: SnapmirrorExportedSnapshot | undefined;
+
+  /**
+   * <p>The latest SnapMirror transfer for the relationship. If a transfer is in progress, this is
+   *             the in-progress transfer. Otherwise, it's the most recently completed transfer.</p>
+   * @public
+   */
+  TransferState?: SnapmirrorTransferState | undefined;
+
+  /**
+   * <p>The SnapMirror relationship's universally unique identifier (UUID).</p>
+   * @public
+   */
+  UUID?: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface CreateSnapmirrorRelationshipResponse {
+  /**
+   * <p>A description of the SnapMirror relationship.</p>
+   * @public
+   */
+  SnapmirrorRelationship?: SnapmirrorRelationship | undefined;
+}
+
+/**
+ * <p>Specifies the configuration of the ONTAP snapshot that you are creating.</p>
+ * @public
+ */
+export interface CreateOntapSnapshotConfiguration {
+  /**
+   * <p>Specifies the SnapMirror label to assign to the snapshot. SnapMirror policies use labels to
+   *             select which snapshots to replicate to a destination volume.</p>
+   * @public
+   */
+  SnapmirrorLabel?: string | undefined;
+
+  /**
+   * <p>Specifies the date and time when the snapshot expires. You can't delete the snapshot before
+   *             this time.</p>
+   * @public
+   */
+  ExpiryTime?: Date | undefined;
+
+  /**
+   * <p>Specifies the date and time until which the snapshot is locked. This setting takes
+   *             effect only if snapshot locking is enabled on the volume. Snapshot locking is separate from
+   *             SnapLock, and enabling SnapLock on a volume doesn't enable snapshot locking. You can't
+   *             delete the snapshot before this time.</p>
+   * @public
+   */
+  SnaplockExpiryTime?: Date | undefined;
+}
+
+/**
  * @public
  */
 export interface CreateSnapshotRequest {
@@ -6009,6 +7097,253 @@ export interface CreateSnapshotRequest {
    * @public
    */
   Tags?: Tag[] | undefined;
+
+  /**
+   * <p>Specifies the configuration to use when creating the ONTAP snapshot.</p>
+   * @public
+   */
+  OntapConfiguration?: CreateOntapSnapshotConfiguration | undefined;
+}
+
+/**
+ * <p>The length of time that snapshots created by this schedule are locked. This setting
+ *             applies only to volumes that have snapshot locking enabled.</p>
+ * @public
+ */
+export interface SnapshotPolicyRetentionPeriod {
+  /**
+   * <p>The unit of time for the retention period. If you set it to
+   *             <code>INFINITE</code>, the snapshots are retained forever.</p>
+   * @public
+   */
+  Type: SnapshotPolicyRetentionPeriodType | undefined;
+
+  /**
+   * <p>Defines the amount of time for the retention period. You can't set a value for
+   *             <code>INFINITE</code>.</p>
+   * @public
+   */
+  Value?: number | undefined;
+}
+
+/**
+ * <p>Specifies a schedule for an Amazon FSx for NetApp ONTAP snapshot policy.</p>
+ * @public
+ */
+export interface SnapshotPolicySchedule {
+  /**
+   * <p>The name of the ONTAP schedule that determines when snapshots are created.</p>
+   * @public
+   */
+  Name: string | undefined;
+
+  /**
+   * <p>The number of snapshots to retain for the schedule.</p>
+   * @public
+   */
+  Count: number | undefined;
+
+  /**
+   * <p>The prefix for the schedule to use when creating snapshots.</p>
+   * @public
+   */
+  Prefix?: string | undefined;
+
+  /**
+   * <p>The SnapMirror label to assign to the snapshots that the schedule creates. SnapMirror
+   *             policies use labels to select which snapshots to replicate to a destination
+   *             volume.</p>
+   * @public
+   */
+  SnapmirrorLabel?: string | undefined;
+
+  /**
+   * <p>The length of time that the snapshots that the schedule creates are locked. This
+   *             setting applies only to volumes that have snapshot locking enabled.</p>
+   * @public
+   */
+  RetentionPeriod?: SnapshotPolicyRetentionPeriod | undefined;
+}
+
+/**
+ * @public
+ */
+export interface CreateSnapshotPolicyRequest {
+  /**
+   * <p>(Optional) An idempotency token for resource creation, in a string of up to 63
+   *             ASCII characters. This token is automatically filled on your behalf when you use the
+   *             Command Line Interface (CLI) or an Amazon Web Services SDK.</p>
+   * @public
+   */
+  ClientRequestToken?: string | undefined;
+
+  /**
+   * <p>Specifies the ID of the Amazon FSx for NetApp ONTAP file system on which to create the
+   *             snapshot policy. You must specify either a <code>FileSystemId</code> or a
+   *             <code>StorageVirtualMachineId</code>, but not both.</p>
+   * @public
+   */
+  FileSystemId?: string | undefined;
+
+  /**
+   * <p>Specifies the ID of the SVM on which to create the snapshot policy. You must specify
+   *             either a <code>FileSystemId</code> or a <code>StorageVirtualMachineId</code>, but not
+   *             both.</p>
+   * @public
+   */
+  StorageVirtualMachineId?: string | undefined;
+
+  /**
+   * <p>Specifies the name of the snapshot policy.</p>
+   * @public
+   */
+  Name: string | undefined;
+
+  /**
+   * <p>Specifies whether the snapshot policy is enabled. This value defaults to
+   *             <code>true</code>.</p>
+   * @public
+   */
+  Enabled?: boolean | undefined;
+
+  /**
+   * <p>Specifies the schedules on which ONTAP creates snapshots for the snapshot
+   *             policy.</p>
+   * @public
+   */
+  Schedules: SnapshotPolicySchedule[] | undefined;
+
+  /**
+   * <p>A list of <code>Tag</code> values, with a maximum of 50 elements.</p>
+   * @public
+   */
+  Tags?: Tag[] | undefined;
+}
+
+/**
+ * <p>Describes an Amazon FSx for NetApp ONTAP snapshot policy.</p>
+ * @public
+ */
+export interface SnapshotPolicy {
+  /**
+   * <p>The Amazon Resource Name (ARN) for a given resource. ARNs uniquely identify Amazon Web Services
+   *             resources. We require an ARN when you need to specify a resource unambiguously across
+   *             all of Amazon Web Services. For more information, see <a href="https://docs.aws.amazon.com/general/latest/gr/aws-arns-and-namespaces.html">Amazon Resource Names (ARNs)</a> in
+   *             the <i>Amazon Web Services General Reference</i>.</p>
+   * @public
+   */
+  ResourceARN?: string | undefined;
+
+  /**
+   * <p>The system-generated, unique ID of the snapshot policy.</p>
+   * @public
+   */
+  SnapshotPolicyId?: string | undefined;
+
+  /**
+   * <p>The globally unique ID of the file system, assigned by Amazon FSx.</p>
+   * @public
+   */
+  FileSystemId?: string | undefined;
+
+  /**
+   * <p>The ID of the snapshot policy's storage virtual machine, if you created the
+   *             snapshot policy on a storage virtual machine.</p>
+   * @public
+   */
+  StorageVirtualMachineId?: string | undefined;
+
+  /**
+   * <p>The name of the snapshot policy.</p>
+   * @public
+   */
+  Name?: string | undefined;
+
+  /**
+   * <p>Specifies whether the snapshot policy is enabled. This value defaults to
+   *             <code>true</code>.</p>
+   * @public
+   */
+  Enabled?: boolean | undefined;
+
+  /**
+   * <p>The schedules on which ONTAP creates snapshots for the snapshot policy.</p>
+   * @public
+   */
+  Schedules?: SnapshotPolicySchedule[] | undefined;
+
+  /**
+   * <p>The scope of the snapshot policy can be one of the following:</p>
+   *          <ul>
+   *             <li>
+   *                <p>
+   *                   <code>FILESYSTEM</code> – The snapshot policy was created on the file
+   *                     system.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>SVM</code> – The snapshot policy was created on an SVM.</p>
+   *             </li>
+   *          </ul>
+   * @public
+   */
+  Scope?: SnapshotPolicyScope | undefined;
+
+  /**
+   * <p>The lifecycle status of the snapshot policy can be one of the following:</p>
+   *          <ul>
+   *             <li>
+   *                <p>
+   *                   <code>CREATED</code> – The snapshot policy is fully available for use.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>CREATING</code> – Amazon FSx is creating the snapshot
+   *                     policy.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>DELETING</code> – Amazon FSx is deleting the snapshot
+   *                     policy.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>FAILED</code> – Amazon FSx was unable to create the snapshot
+   *                     policy.</p>
+   *             </li>
+   *          </ul>
+   * @public
+   */
+  Lifecycle?: SnapshotPolicyLifecycle | undefined;
+
+  /**
+   * <p>The snapshot policy's universally unique identifier (UUID).</p>
+   * @public
+   */
+  UUID?: string | undefined;
+
+  /**
+   * <p>The reason why the snapshot policy lifecycle status changed.</p>
+   * @public
+   */
+  LifecycleTransitionReason?: LifecycleTransitionReason | undefined;
+
+  /**
+   * <p>A list of <code>Tag</code> values, with a maximum of 50 elements.</p>
+   * @public
+   */
+  Tags?: Tag[] | undefined;
+}
+
+/**
+ * @public
+ */
+export interface CreateSnapshotPolicyResponse {
+  /**
+   * <p>A description of the snapshot policy.</p>
+   * @public
+   */
+  SnapshotPolicy?: SnapshotPolicy | undefined;
 }
 
 /**
@@ -6319,6 +7654,221 @@ export interface CreateStorageVirtualMachineResponse {
 }
 
 /**
+ * @public
+ */
+export interface CreateStorageVirtualMachinePeerRequest {
+  /**
+   * <p>(Optional) An idempotency token for resource creation, in a string of up to 63
+   *             ASCII characters. This token is automatically filled on your behalf when you use the
+   *             Command Line Interface (CLI) or an Amazon Web Services SDK.</p>
+   * @public
+   */
+  ClientRequestToken?: string | undefined;
+
+  /**
+   * <p>Specifies the ID of the SVM on which to create the SVM peer relationship.</p>
+   * @public
+   */
+  StorageVirtualMachineId: string | undefined;
+
+  /**
+   * <p>Specifies the name of the SVM to peer with.</p>
+   * @public
+   */
+  PeerSvmName: string | undefined;
+
+  /**
+   * <p>Specifies the name of the peer cluster that the peer SVM is on.</p>
+   * @public
+   */
+  PeerClusterName?: string | undefined;
+
+  /**
+   * <p>Specifies the applications that the SVM peer relationship authorizes.</p>
+   * @public
+   */
+  Applications: StorageVirtualMachinePeerApplication[] | undefined;
+
+  /**
+   * <p>Specifies the name that the local cluster uses to identify the peer SVM.</p>
+   * @public
+   */
+  PeerSvmAlias?: string | undefined;
+
+  /**
+   * <p>A list of <code>Tag</code> values, with a maximum of 50 elements.</p>
+   * @public
+   */
+  Tags?: Tag[] | undefined;
+}
+
+/**
+ * <p>Describes an Amazon FSx for NetApp ONTAP storage virtual machine (SVM) peer
+ *             relationship.</p>
+ * @public
+ */
+export interface StorageVirtualMachinePeer {
+  /**
+   * <p>The Amazon Resource Name (ARN) for a given resource. ARNs uniquely identify Amazon Web Services
+   *             resources. We require an ARN when you need to specify a resource unambiguously across
+   *             all of Amazon Web Services. For more information, see <a href="https://docs.aws.amazon.com/general/latest/gr/aws-arns-and-namespaces.html">Amazon Resource Names (ARNs)</a> in
+   *             the <i>Amazon Web Services General Reference</i>.</p>
+   * @public
+   */
+  ResourceARN?: string | undefined;
+
+  /**
+   * <p>The system-generated, unique ID of the SVM peer.</p>
+   * @public
+   */
+  StorageVirtualMachinePeerId?: string | undefined;
+
+  /**
+   * <p>The ID of the SVM on the file system that the SVM peer relationship belongs to.</p>
+   * @public
+   */
+  StorageVirtualMachineId?: string | undefined;
+
+  /**
+   * <p>The globally unique ID of the file system, assigned by Amazon FSx.</p>
+   * @public
+   */
+  FileSystemId?: string | undefined;
+
+  /**
+   * <p>The lifecycle status of the SVM peer can be one of the following:</p>
+   *          <ul>
+   *             <li>
+   *                <p>
+   *                   <code>CREATED</code> – The SVM peer is fully available for use.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>CREATING</code> – Amazon FSx is creating the SVM peer.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>DELETING</code> – Amazon FSx is deleting the SVM peer.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>FAILED</code> – Amazon FSx was unable to create the SVM
+   *                     peer.</p>
+   *             </li>
+   *          </ul>
+   * @public
+   */
+  Lifecycle?: StorageVirtualMachinePeerLifecycle | undefined;
+
+  /**
+   * <p>The reason why the SVM peer lifecycle status changed.</p>
+   * @public
+   */
+  LifecycleTransitionReason?: LifecycleTransitionReason | undefined;
+
+  /**
+   * <p>A list of <code>Tag</code> values, with a maximum of 50 elements.</p>
+   * @public
+   */
+  Tags?: Tag[] | undefined;
+
+  /**
+   * <p>The name of the SVM on the peer cluster.</p>
+   * @public
+   */
+  PeerSvmName?: string | undefined;
+
+  /**
+   * <p>The name that the local cluster uses to identify the peer SVM.</p>
+   * @public
+   */
+  PeerSvmAlias?: string | undefined;
+
+  /**
+   * <p>The name of the peer cluster that the peer SVM is on.</p>
+   * @public
+   */
+  PeerClusterName?: string | undefined;
+
+  /**
+   * <p>The applications that the SVM peer relationship authorizes. The applications can be one
+   *             or more of the following:</p>
+   *          <ul>
+   *             <li>
+   *                <p>
+   *                   <code>SNAPMIRROR</code> – SnapMirror replication.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>FILE_COPY</code> – File copy.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>LUN_COPY</code> – LUN copy.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>FLEXCACHE</code> – FlexCache.</p>
+   *             </li>
+   *          </ul>
+   * @public
+   */
+  Applications?: StorageVirtualMachinePeerApplication[] | undefined;
+
+  /**
+   * <p>The state of the SVM peer relationship in ONTAP can be one of the following:</p>
+   *          <ul>
+   *             <li>
+   *                <p>
+   *                   <code>PEERED</code> – The SVM peer relationship is established.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>INITIATED</code> – The local cluster sent a peering request to the peer
+   *                     SVM.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>PENDING</code> – A peering request from the peer SVM is waiting for
+   *                     acceptance.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>INITIALIZING</code> – ONTAP is setting up the SVM peer
+   *                     relationship.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>SUSPENDED</code> – The SVM peer relationship is suspended.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>REJECTED</code> – The peering request was rejected.</p>
+   *             </li>
+   *          </ul>
+   * @public
+   */
+  State?: StorageVirtualMachinePeerState | undefined;
+
+  /**
+   * <p>The SVM peer's universally unique identifier (UUID).</p>
+   * @public
+   */
+  UUID?: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface CreateStorageVirtualMachinePeerResponse {
+  /**
+   * <p>A description of the SVM peer.</p>
+   * @public
+   */
+  StorageVirtualMachinePeer?: StorageVirtualMachinePeer | undefined;
+}
+
+/**
  * <p>Used to specify the configuration options for an FSx for ONTAP volume's storage aggregate or aggregates.</p>
  * @public
  */
@@ -6334,6 +7884,28 @@ export interface CreateAggregateConfiguration {
    * @public
    */
   ConstituentsPerAggregate?: number | undefined;
+}
+
+/**
+ * <p>Specifies the parent volume, and optionally the snapshot, that an
+ *             FSx for ONTAP volume clone is created from.</p>
+ * @public
+ */
+export interface CreateCloneConfiguration {
+  /**
+   * <p>Specifies the ID of the volume to clone.</p>
+   * @public
+   */
+  ParentVolumeId: string | undefined;
+
+  /**
+   * <p>Specifies the ID of a snapshot of the parent volume to create the clone from. The
+   *             snapshot's lifecycle state must be <code>AVAILABLE</code>. If you don't specify a
+   *             snapshot, ONTAP creates a new snapshot of the parent volume and creates the clone from
+   *             it.</p>
+   * @public
+   */
+  SnapshotId?: string | undefined;
 }
 
 /**
@@ -6591,6 +8163,14 @@ export interface CreateOntapVolumeConfiguration {
    * @public
    */
   SizeInBytes?: number | undefined;
+
+  /**
+   * <p>Specifies the configuration to use when creating the volume as a clone of another
+   *             FSx for ONTAP volume. A clone is a writable, point-in-time copy of its parent
+   *             volume.</p>
+   * @public
+   */
+  CloneConfiguration?: CreateCloneConfiguration | undefined;
 }
 
 /**
@@ -6866,6 +8446,44 @@ export interface DeleteBackupResponse {
    * @public
    */
   Lifecycle?: BackupLifecycle | undefined;
+}
+
+/**
+ * @public
+ */
+export interface DeleteClusterPeerRequest {
+  /**
+   * <p>(Optional) An idempotency token for resource creation, in a string of up to 63
+   *             ASCII characters. This token is automatically filled on your behalf when you use the
+   *             Command Line Interface (CLI) or an Amazon Web Services SDK.</p>
+   * @public
+   */
+  ClientRequestToken?: string | undefined;
+
+  /**
+   * <p>The ID of the cluster peer that you are deleting.</p>
+   * @public
+   */
+  ClusterPeerId: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface DeleteClusterPeerResponse {
+  /**
+   * <p>The ID of the cluster peer that's being deleted.</p>
+   * @public
+   */
+  ClusterPeerId?: string | undefined;
+
+  /**
+   * <p>The lifecycle state of the cluster peer being deleted. If the
+   *             <code>DeleteClusterPeer</code> operation is successful, this value is
+   *             <code>DELETING</code>.</p>
+   * @public
+   */
+  Lifecycle?: ClusterPeerLifecycle | undefined;
 }
 
 /**
@@ -7177,6 +8795,82 @@ export interface DeleteFileSystemResponse {
 /**
  * @public
  */
+export interface DeleteSnapmirrorPolicyRequest {
+  /**
+   * <p>(Optional) An idempotency token for resource creation, in a string of up to 63
+   *             ASCII characters. This token is automatically filled on your behalf when you use the
+   *             Command Line Interface (CLI) or an Amazon Web Services SDK.</p>
+   * @public
+   */
+  ClientRequestToken?: string | undefined;
+
+  /**
+   * <p>The ID of the SnapMirror policy that you are deleting.</p>
+   * @public
+   */
+  SnapmirrorPolicyId: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface DeleteSnapmirrorPolicyResponse {
+  /**
+   * <p>The ID of the SnapMirror policy that's being deleted.</p>
+   * @public
+   */
+  SnapmirrorPolicyId?: string | undefined;
+
+  /**
+   * <p>The lifecycle state of the SnapMirror policy being deleted. If the
+   *             <code>DeleteSnapmirrorPolicy</code> operation is successful, this value is
+   *             <code>DELETING</code>.</p>
+   * @public
+   */
+  Lifecycle?: SnapmirrorPolicyLifecycle | undefined;
+}
+
+/**
+ * @public
+ */
+export interface DeleteSnapmirrorRelationshipRequest {
+  /**
+   * <p>(Optional) An idempotency token for resource creation, in a string of up to 63
+   *             ASCII characters. This token is automatically filled on your behalf when you use the
+   *             Command Line Interface (CLI) or an Amazon Web Services SDK.</p>
+   * @public
+   */
+  ClientRequestToken?: string | undefined;
+
+  /**
+   * <p>The ID of the SnapMirror relationship that you are deleting.</p>
+   * @public
+   */
+  SnapmirrorRelationshipId: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface DeleteSnapmirrorRelationshipResponse {
+  /**
+   * <p>The ID of the SnapMirror relationship that's being deleted.</p>
+   * @public
+   */
+  SnapmirrorRelationshipId?: string | undefined;
+
+  /**
+   * <p>The lifecycle state of the SnapMirror relationship being deleted. If the
+   *             <code>DeleteSnapmirrorRelationship</code> operation is successful, this value is
+   *             <code>DELETING</code>.</p>
+   * @public
+   */
+  Lifecycle?: SnapmirrorRelationshipLifecycle | undefined;
+}
+
+/**
+ * @public
+ */
 export interface DeleteSnapshotRequest {
   /**
    * <p>(Optional) An idempotency token for resource creation, in a string of up to 63
@@ -7214,6 +8908,44 @@ export interface DeleteSnapshotResponse {
 /**
  * @public
  */
+export interface DeleteSnapshotPolicyRequest {
+  /**
+   * <p>(Optional) An idempotency token for resource creation, in a string of up to 63
+   *             ASCII characters. This token is automatically filled on your behalf when you use the
+   *             Command Line Interface (CLI) or an Amazon Web Services SDK.</p>
+   * @public
+   */
+  ClientRequestToken?: string | undefined;
+
+  /**
+   * <p>The ID of the snapshot policy that you are deleting.</p>
+   * @public
+   */
+  SnapshotPolicyId: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface DeleteSnapshotPolicyResponse {
+  /**
+   * <p>The ID of the snapshot policy that's being deleted.</p>
+   * @public
+   */
+  SnapshotPolicyId?: string | undefined;
+
+  /**
+   * <p>The lifecycle state of the snapshot policy being deleted. If the
+   *             <code>DeleteSnapshotPolicy</code> operation is successful, this value is
+   *             <code>DELETING</code>.</p>
+   * @public
+   */
+  Lifecycle?: SnapshotPolicyLifecycle | undefined;
+}
+
+/**
+ * @public
+ */
 export interface DeleteStorageVirtualMachineRequest {
   /**
    * <p>(Optional) An idempotency token for resource creation, in a string of up to 63
@@ -7245,6 +8977,44 @@ export interface DeleteStorageVirtualMachineResponse {
    * @public
    */
   Lifecycle?: StorageVirtualMachineLifecycle | undefined;
+}
+
+/**
+ * @public
+ */
+export interface DeleteStorageVirtualMachinePeerRequest {
+  /**
+   * <p>(Optional) An idempotency token for resource creation, in a string of up to 63
+   *             ASCII characters. This token is automatically filled on your behalf when you use the
+   *             Command Line Interface (CLI) or an Amazon Web Services SDK.</p>
+   * @public
+   */
+  ClientRequestToken?: string | undefined;
+
+  /**
+   * <p>The ID of the SVM peer that you are deleting.</p>
+   * @public
+   */
+  StorageVirtualMachinePeerId: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface DeleteStorageVirtualMachinePeerResponse {
+  /**
+   * <p>The ID of the SVM peer that's being deleted.</p>
+   * @public
+   */
+  StorageVirtualMachinePeerId?: string | undefined;
+
+  /**
+   * <p>The lifecycle state of the SVM peer being deleted. If the
+   *             <code>DeleteStorageVirtualMachinePeer</code> operation is successful, this value is
+   *             <code>DELETING</code>.</p>
+   * @public
+   */
+  Lifecycle?: StorageVirtualMachinePeerLifecycle | undefined;
 }
 
 /**
@@ -7423,6 +9193,80 @@ export interface DescribeBackupsRequest {
    * <p>An opaque pagination token returned from a previous <code>DescribeBackups</code>
    *             operation. If a token is present, the operation continues the list from where the
    *             returning call left off.</p>
+   * @public
+   */
+  NextToken?: string | undefined;
+}
+
+/**
+ * <p>A filter used to restrict the results of describe calls for Amazon FSx for NetApp ONTAP
+ *             cluster peers.</p>
+ * @public
+ */
+export interface ClusterPeerFilter {
+  /**
+   * <p>The name for this filter.</p>
+   * @public
+   */
+  Name?: ClusterPeerFilterName | undefined;
+
+  /**
+   * <p>The values of the filter. These are all the values for any of the applied filters.</p>
+   * @public
+   */
+  Values?: string[] | undefined;
+}
+
+/**
+ * @public
+ */
+export interface DescribeClusterPeersRequest {
+  /**
+   * <p>The IDs of the cluster peers that you want to retrieve. If you also specify
+   *             <code>Filters</code>, only cluster peers that match both the IDs and the filters
+   *             are returned. If any IDs aren't found, or if a filter excludes any of them, a
+   *             <code>ClusterPeerNotFound</code> error occurs.</p>
+   * @public
+   */
+  ClusterPeerIds?: string[] | undefined;
+
+  /**
+   * <p>The filters structure. The supported name is <code>file-system-id</code>.</p>
+   * @public
+   */
+  Filters?: ClusterPeerFilter[] | undefined;
+
+  /**
+   * <p>The maximum number of resources to return in the response. This value must be an
+   *             integer greater than zero.</p>
+   * @public
+   */
+  MaxResults?: number | undefined;
+
+  /**
+   * <p>(Optional) Opaque pagination token returned from a previous operation (String). If
+   *             present, this token indicates from what point you can continue processing the request, where
+   *             the previous <code>NextToken</code> value left off.</p>
+   * @public
+   */
+  NextToken?: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface DescribeClusterPeersResponse {
+  /**
+   * <p>Describes each cluster peer returned by the <code>DescribeClusterPeers</code>
+   *             operation.</p>
+   * @public
+   */
+  ClusterPeers?: ClusterPeer[] | undefined;
+
+  /**
+   * <p>(Optional) Opaque pagination token returned from a previous operation (String). If
+   *             present, this token indicates from what point you can continue processing the request, where
+   *             the previous <code>NextToken</code> value left off.</p>
    * @public
    */
   NextToken?: string | undefined;
@@ -7920,6 +9764,231 @@ export interface DescribeSharedVpcConfigurationResponse {
 }
 
 /**
+ * <p>A filter used to restrict the results of describe calls for Amazon FSx for NetApp ONTAP
+ *             SnapMirror policies.</p>
+ * @public
+ */
+export interface SnapmirrorPolicyFilter {
+  /**
+   * <p>The name for this filter.</p>
+   * @public
+   */
+  Name?: SnapmirrorPolicyFilterName | undefined;
+
+  /**
+   * <p>The values of the filter. These are all the values for any of the applied filters.</p>
+   * @public
+   */
+  Values?: string[] | undefined;
+}
+
+/**
+ * @public
+ */
+export interface DescribeSnapmirrorPoliciesRequest {
+  /**
+   * <p>The IDs of the SnapMirror policies that you want to retrieve. If you also specify
+   *             <code>Filters</code>, only SnapMirror policies that match both the IDs and the filters
+   *             are returned. If any IDs aren't found, or if a filter excludes any of them, a
+   *             <code>SnapmirrorPolicyNotFound</code> error occurs.</p>
+   * @public
+   */
+  SnapmirrorPolicyIds?: string[] | undefined;
+
+  /**
+   * <p>The filters structure. The supported names are <code>file-system-id</code> or
+   *             <code>storage-virtual-machine-id</code>.</p>
+   * @public
+   */
+  Filters?: SnapmirrorPolicyFilter[] | undefined;
+
+  /**
+   * <p>The maximum number of resources to return in the response. This value must be an
+   *             integer greater than zero.</p>
+   * @public
+   */
+  MaxResults?: number | undefined;
+
+  /**
+   * <p>(Optional) Opaque pagination token returned from a previous operation (String). If
+   *             present, this token indicates from what point you can continue processing the request, where
+   *             the previous <code>NextToken</code> value left off.</p>
+   * @public
+   */
+  NextToken?: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface DescribeSnapmirrorPoliciesResponse {
+  /**
+   * <p>Describes each SnapMirror policy returned by the <code>DescribeSnapmirrorPolicies</code>
+   *             operation.</p>
+   * @public
+   */
+  SnapmirrorPolicies?: SnapmirrorPolicy[] | undefined;
+
+  /**
+   * <p>(Optional) Opaque pagination token returned from a previous operation (String). If
+   *             present, this token indicates from what point you can continue processing the request, where
+   *             the previous <code>NextToken</code> value left off.</p>
+   * @public
+   */
+  NextToken?: string | undefined;
+}
+
+/**
+ * <p>A filter used to restrict the results of describe calls for Amazon FSx for NetApp ONTAP
+ *             SnapMirror relationships.</p>
+ * @public
+ */
+export interface SnapmirrorRelationshipFilter {
+  /**
+   * <p>The name for this filter.</p>
+   * @public
+   */
+  Name?: SnapmirrorRelationshipFilterName | undefined;
+
+  /**
+   * <p>The values of the filter. These are all the values for any of the applied filters.</p>
+   * @public
+   */
+  Values?: string[] | undefined;
+}
+
+/**
+ * @public
+ */
+export interface DescribeSnapmirrorRelationshipsRequest {
+  /**
+   * <p>The IDs of the SnapMirror relationships that you want to retrieve. If you also specify
+   *             <code>Filters</code>, only SnapMirror relationships that match both the IDs and the filters
+   *             are returned. If any IDs aren't found, or if a filter excludes any of them, a
+   *             <code>SnapmirrorRelationshipNotFound</code> error occurs.</p>
+   * @public
+   */
+  SnapmirrorRelationshipIds?: string[] | undefined;
+
+  /**
+   * <p>The filters structure. The supported names are <code>file-system-id</code> or
+   *             <code>destination-volume-id</code>.</p>
+   * @public
+   */
+  Filters?: SnapmirrorRelationshipFilter[] | undefined;
+
+  /**
+   * <p>The maximum number of resources to return in the response. This value must be an
+   *             integer greater than zero.</p>
+   * @public
+   */
+  MaxResults?: number | undefined;
+
+  /**
+   * <p>(Optional) Opaque pagination token returned from a previous operation (String). If
+   *             present, this token indicates from what point you can continue processing the request, where
+   *             the previous <code>NextToken</code> value left off.</p>
+   * @public
+   */
+  NextToken?: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface DescribeSnapmirrorRelationshipsResponse {
+  /**
+   * <p>Describes each SnapMirror relationship returned by the
+   *             <code>DescribeSnapmirrorRelationships</code> operation.</p>
+   * @public
+   */
+  SnapmirrorRelationships?: SnapmirrorRelationship[] | undefined;
+
+  /**
+   * <p>(Optional) Opaque pagination token returned from a previous operation (String). If
+   *             present, this token indicates from what point you can continue processing the request, where
+   *             the previous <code>NextToken</code> value left off.</p>
+   * @public
+   */
+  NextToken?: string | undefined;
+}
+
+/**
+ * <p>A filter used to restrict the results of describe calls for Amazon FSx for NetApp ONTAP
+ *             snapshot policies.</p>
+ * @public
+ */
+export interface SnapshotPolicyFilter {
+  /**
+   * <p>The name for this filter.</p>
+   * @public
+   */
+  Name?: SnapshotPolicyFilterName | undefined;
+
+  /**
+   * <p>The values of the filter. These are all the values for any of the applied filters.</p>
+   * @public
+   */
+  Values?: string[] | undefined;
+}
+
+/**
+ * @public
+ */
+export interface DescribeSnapshotPoliciesRequest {
+  /**
+   * <p>The IDs of the snapshot policies that you want to retrieve. If you also specify
+   *             <code>Filters</code>, only snapshot policies that match both the IDs and the filters
+   *             are returned. If any IDs aren't found, or if a filter excludes any of them, a
+   *             <code>SnapshotPolicyNotFound</code> error occurs.</p>
+   * @public
+   */
+  SnapshotPolicyIds?: string[] | undefined;
+
+  /**
+   * <p>The filters structure. The supported names are <code>file-system-id</code> or
+   *             <code>storage-virtual-machine-id</code>.</p>
+   * @public
+   */
+  Filters?: SnapshotPolicyFilter[] | undefined;
+
+  /**
+   * <p>The maximum number of resources to return in the response. This value must be an
+   *             integer greater than zero.</p>
+   * @public
+   */
+  MaxResults?: number | undefined;
+
+  /**
+   * <p>(Optional) Opaque pagination token returned from a previous operation (String). If
+   *             present, this token indicates from what point you can continue processing the request, where
+   *             the previous <code>NextToken</code> value left off.</p>
+   * @public
+   */
+  NextToken?: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface DescribeSnapshotPoliciesResponse {
+  /**
+   * <p>Describes each snapshot policy returned by the <code>DescribeSnapshotPolicies</code>
+   *             operation.</p>
+   * @public
+   */
+  SnapshotPolicies?: SnapshotPolicy[] | undefined;
+
+  /**
+   * <p>(Optional) Opaque pagination token returned from a previous operation (String). If
+   *             present, this token indicates from what point you can continue processing the request, where
+   *             the previous <code>NextToken</code> value left off.</p>
+   * @public
+   */
+  NextToken?: string | undefined;
+}
+
+/**
  * <p>A filter used to restrict the results of <code>DescribeSnapshots</code> calls. You can
  *             use multiple filters to return results that meet all applied filter requirements.</p>
  * @public
@@ -7945,8 +10014,11 @@ export interface SnapshotFilter {
  */
 export interface DescribeSnapshotsRequest {
   /**
-   * <p>The IDs of the snapshots that you want to retrieve. This parameter value overrides any
-   *             filters. If any IDs aren't found, a <code>SnapshotNotFound</code> error occurs.</p>
+   * <p>The IDs of the snapshots that you want to retrieve. You can include snapshots of
+   *             Amazon FSx for OpenZFS and Amazon FSx for NetApp ONTAP volumes in the same
+   *             request. If you also specify <code>Filters</code>, only snapshots that match both the IDs
+   *             and the filters are returned. If any IDs aren't found, or if a filter excludes any of
+   *             them, a <code>SnapshotNotFound</code> error occurs.</p>
    * @public
    */
   SnapshotIds?: string[] | undefined;
@@ -7980,6 +10052,81 @@ export interface DescribeSnapshotsRequest {
    * @public
    */
   IncludeShared?: boolean | undefined;
+}
+
+/**
+ * <p>A filter used to restrict the results of describe calls for Amazon FSx for NetApp ONTAP
+ *             storage virtual machine (SVM) peers.</p>
+ * @public
+ */
+export interface StorageVirtualMachinePeerFilter {
+  /**
+   * <p>The name for this filter.</p>
+   * @public
+   */
+  Name?: StorageVirtualMachinePeerFilterName | undefined;
+
+  /**
+   * <p>The values of the filter. These are all the values for any of the applied filters.</p>
+   * @public
+   */
+  Values?: string[] | undefined;
+}
+
+/**
+ * @public
+ */
+export interface DescribeStorageVirtualMachinePeersRequest {
+  /**
+   * <p>The IDs of the SVM peers that you want to retrieve. If you also specify
+   *             <code>Filters</code>, only SVM peers that match both the IDs and the filters are
+   *             returned. If any IDs aren't found, or if a filter excludes any of them, a
+   *             <code>StorageVirtualMachinePeerNotFound</code> error occurs.</p>
+   * @public
+   */
+  StorageVirtualMachinePeerIds?: string[] | undefined;
+
+  /**
+   * <p>The filters structure. The supported names are <code>file-system-id</code> or
+   *             <code>storage-virtual-machine-id</code>.</p>
+   * @public
+   */
+  Filters?: StorageVirtualMachinePeerFilter[] | undefined;
+
+  /**
+   * <p>The maximum number of resources to return in the response. This value must be an
+   *             integer greater than zero.</p>
+   * @public
+   */
+  MaxResults?: number | undefined;
+
+  /**
+   * <p>(Optional) Opaque pagination token returned from a previous operation (String). If
+   *             present, this token indicates from what point you can continue processing the request, where
+   *             the previous <code>NextToken</code> value left off.</p>
+   * @public
+   */
+  NextToken?: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface DescribeStorageVirtualMachinePeersResponse {
+  /**
+   * <p>Describes each SVM peer returned by the
+   *             <code>DescribeStorageVirtualMachinePeers</code> operation.</p>
+   * @public
+   */
+  StorageVirtualMachinePeers?: StorageVirtualMachinePeer[] | undefined;
+
+  /**
+   * <p>(Optional) Opaque pagination token returned from a previous operation (String). If
+   *             present, this token indicates from what point you can continue processing the request, where
+   *             the previous <code>NextToken</code> value left off.</p>
+   * @public
+   */
+  NextToken?: string | undefined;
 }
 
 /**
@@ -8370,6 +10517,49 @@ export interface UntagResourceResponse {}
 /**
  * @public
  */
+export interface UpdateClusterPeerRequest {
+  /**
+   * <p>(Optional) An idempotency token for resource creation, in a string of up to 63
+   *             ASCII characters. This token is automatically filled on your behalf when you use the
+   *             Command Line Interface (CLI) or an Amazon Web Services SDK.</p>
+   * @public
+   */
+  ClientRequestToken?: string | undefined;
+
+  /**
+   * <p>The ID of the cluster peer that you want to update.</p>
+   * @public
+   */
+  ClusterPeerId: string | undefined;
+
+  /**
+   * <p>Specifies the name that the file system uses to identify the peer cluster.</p>
+   * @public
+   */
+  PeerClusterName?: string | undefined;
+
+  /**
+   * <p>Specifies the IP addresses of the intercluster logical interfaces (LIFs) on the peer
+   *             cluster. The addresses that you specify replace the existing peer addresses.</p>
+   * @public
+   */
+  PeerAddresses?: string[] | undefined;
+}
+
+/**
+ * @public
+ */
+export interface UpdateClusterPeerResponse {
+  /**
+   * <p>A description of the cluster peer that was just updated.</p>
+   * @public
+   */
+  ClusterPeer?: ClusterPeer | undefined;
+}
+
+/**
+ * @public
+ */
 export interface UpdateDataRepositoryAssociationRequest {
   /**
    * <p>The ID of the data repository association that you are updating.</p>
@@ -8489,12 +10679,14 @@ export interface UpdateFileSystemLustreMetadataConfiguration {
    *                     multiples of <code>12000</code> up to a maximum of <code>192000</code>.</p>
    *             </li>
    *             <li>
-   *                <p>For Intelligent-Tiering file systems, valid values are <code>6000</code>
-   *                     and <code>12000</code>.</p>
+   *                <p>For Intelligent-Tiering file systems, valid values are <code>1500</code>,
+   *                     <code>3000</code>, <code>6000</code>, <code>12000</code>, and multiples of <code>12000</code>
+   *                     up to a maximum of <code>192000</code>.</p>
    *             </li>
    *          </ul>
    *          <p>The value you provide must be greater than or equal to the current number of
-   *             Metadata IOPS provisioned for the file system.</p>
+   *             Metadata IOPS provisioned for the file system. You can't provision fewer Metadata IOPS than
+   *             AUTOMATIC mode provisions for your file system.</p>
    * @public
    */
   Iops?: number | undefined;
@@ -8505,26 +10697,23 @@ export interface UpdateFileSystemLustreMetadataConfiguration {
    *             deployment type.</p>
    *          <ul>
    *             <li>
-   *                <p>To increase the Metadata IOPS or to switch an SSD file system from
-   *                     AUTOMATIC,
+   *                <p>To increase the Metadata IOPS or to switch from AUTOMATIC mode,
    *                 specify <code>USER_PROVISIONED</code> as the value for this parameter. Then use the
    *                 Iops parameter to provide a Metadata IOPS value that is greater than or equal to
    *                 the current number of Metadata IOPS provisioned for the file system.</p>
    *             </li>
    *             <li>
-   *                <p>To switch from USER_PROVISIONED mode on an SSD file system, specify
+   *                <p>To switch from USER_PROVISIONED mode, specify
    *                 <code>AUTOMATIC</code> as the value for this parameter, but do not input a value
    *                 for Iops.</p>
    *                <note>
    *                   <ul>
    *                      <li>
-   *                         <p>If you request to switch from USER_PROVISIONED to AUTOMATIC mode and the
-   *                                 current Metadata IOPS value is greater than the automated default, FSx for Lustre
-   *                                 rejects the request because downscaling Metadata IOPS is not supported.</p>
-   *                      </li>
-   *                      <li>
-   *                         <p>AUTOMATIC mode is not supported on Intelligent-Tiering
-   *                                 file systems. For Intelligent-Tiering file systems, use USER_PROVISIONED mode.</p>
+   *                         <p>FSx for Lustre rejects a switch to AUTOMATIC mode when your current
+   *                                 Metadata IOPS value is greater than what AUTOMATIC mode provisions, because decreasing
+   *                                 Metadata IOPS is not supported. To unblock the switch, increase storage capacity for SSD
+   *                                 file systems, or throughput capacity for Intelligent-Tiering file systems, until AUTOMATIC
+   *                                 mode provisions at least your current Metadata IOPS.</p>
    *                      </li>
    *                   </ul>
    *                </note>
@@ -8671,9 +10860,10 @@ export interface UpdateFileSystemLustreConfiguration {
   MetadataConfiguration?: UpdateFileSystemLustreMetadataConfiguration | undefined;
 
   /**
-   * <p>The throughput of an Amazon FSx for Lustre file system using an Intelligent-Tiering
+   * <p>The throughput of an FSx for Lustre file system using the Intelligent-Tiering
    *             storage class, measured in megabytes per second (MBps). You can only increase your file
-   *             system's throughput. Valid values are 4000 MBps or multiples of 4000 MBps.</p>
+   *             system's throughput capacity. Valid values are 1000 MBps, 2000 MBps, and multiples of
+   *             4000 MBps, up to a maximum of 2000000 MBps.</p>
    * @public
    */
   ThroughputCapacity?: number | undefined;
@@ -8693,8 +10883,9 @@ export interface UpdateFileSystemLustreConfiguration {
 export interface UpdateFileSystemOntapConfiguration {
   /**
    * <p>The number of days to retain automatic backups. Setting this property to
-   *                 <code>0</code> disables automatic backups. You can retain automatic backups for a
-   *             maximum of 90 days. The default is <code>30</code>.</p>
+   *             <code>0</code> disables automatic backups and deletes all existing automatic backups
+   *             for the file system's volumes. You can retain automatic backups for a maximum of
+   *             90 days. The default is <code>30</code>.</p>
    * @public
    */
   AutomaticBackupRetentionDays?: number | undefined;
@@ -8782,6 +10973,12 @@ export interface UpdateFileSystemOntapConfiguration {
    *             <li>
    *                <p>For <code>MULTI_AZ_2</code>, valid values are 384, 768, 1536, 3072, or 6144 MBps.</p>
    *             </li>
+   *             <li>
+   *                <p>For <code>SINGLE_AZ_3</code>, valid values are 1536, 3072, 6144, 12288, or 18432 MBps.</p>
+   *             </li>
+   *             <li>
+   *                <p>For <code>MULTI_AZ_3</code>, valid values are 384, 768, 1536, 3072, 6144, 12288, or 18432 MBps.</p>
+   *             </li>
    *          </ul>
    *          <p>Amazon FSx responds with an HTTP status code 400 (Bad Request) for the following conditions:</p>
    *          <ul>
@@ -8789,7 +10986,7 @@ export interface UpdateFileSystemOntapConfiguration {
    *                <p>The value of <code>ThroughputCapacity</code> and <code>ThroughputCapacityPerHAPair</code> are not the same value for file systems with one HA pair.</p>
    *             </li>
    *             <li>
-   *                <p>The value of deployment type is <code>SINGLE_AZ_2</code> and <code>ThroughputCapacity</code> / <code>ThroughputCapacityPerHAPair</code> is not a valid HA pair (a value between 1 and 12).</p>
+   *                <p>The value of deployment type is <code>SINGLE_AZ_2</code> or <code>SINGLE_AZ_3</code> and <code>ThroughputCapacity</code> / <code>ThroughputCapacityPerHAPair</code> is not a valid HA pair (a value between 1 and 12).</p>
    *             </li>
    *             <li>
    *                <p>The value of <code>ThroughputCapacityPerHAPair</code> is not a valid value.</p>
@@ -8800,7 +10997,7 @@ export interface UpdateFileSystemOntapConfiguration {
   ThroughputCapacityPerHAPair?: number | undefined;
 
   /**
-   * <p>Use to update the number of high-availability (HA) pairs for a second-generation single-AZ file system.
+   * <p>Use to update the number of high-availability (HA) pairs for a second-generation or third-generation single-AZ file system.
    *             If you increase the number of HA pairs for your file system, you must specify proportional increases for <code>StorageCapacity</code>,
    *             <code>Iops</code>, and <code>ThroughputCapacity</code>. For more information, see
    *             <a href="https://docs.aws.amazon.com/fsx/latest/ONTAPGuide/administering-file-systems.html#HA-pairs">High-availability (HA) pairs</a> in the FSx for ONTAP user guide. Block storage protocol support
@@ -8956,8 +11153,8 @@ export interface SelfManagedActiveDirectoryConfigurationUpdates {
   Password?: string | undefined;
 
   /**
-   * <p>A list of up to three DNS server or domain controller IP addresses in your
-   *             self-managed Active Directory domain.</p>
+   * <p>A list of IP addresses of DNS servers or domain controllers in the
+   *             self-managed AD directory. FSx for ONTAP SVMs support up to three IP addresses, FSx for Windows supports up to two.</p>
    * @public
    */
   DnsIps?: string[] | undefined;
@@ -9079,7 +11276,7 @@ export interface UpdateFileSystemRequest {
   /**
    * <p>Use this parameter to increase the storage capacity of an FSx for Windows File Server,
    *       FSx for Lustre, FSx for OpenZFS, or FSx for ONTAP file system.
-   *       For second-generation FSx for ONTAP file systems, you can also decrease the storage capacity.
+   *       For second-generation and third-generation FSx for ONTAP file systems, you can also decrease the storage capacity.
    *       Specifies the storage capacity target value, in GiB, for the file system that you're updating. </p>
    *          <note>
    *             <p>You can't make a storage capacity increase request if there is an existing storage
@@ -9112,7 +11309,8 @@ export interface UpdateFileSystemRequest {
    *         capacity</a> in the <i>Amazon FSxfor Windows File Server User
    *           Guide</i>.</p>
    *          <p>For ONTAP file systems, when increasing storage capacity, the storage capacity target value must be at least 10 percent
-   *       greater than the current storage capacity value. When decreasing storage capacity on second-generation file systems, the target value must be at least 9 percent smaller than the current SSD storage capacity. For more information, see
+   *       greater than the current storage capacity value. If that increase would reach or exceed the maximum SSD storage capacity for your
+   *       file system's configuration, you can specify any greater value up to that maximum. When decreasing storage capacity on second-generation and third-generation file systems, the target value must be at least 9 percent smaller than the current SSD storage capacity. For more information, see
    *       <a href="https://docs.aws.amazon.com/fsx/latest/ONTAPGuide/storage-capacity-and-IOPS.html">File system storage capacity and IOPS</a> in the Amazon FSx for NetApp ONTAP User
    *           Guide.</p>
    * @public
@@ -9200,6 +11398,176 @@ export interface UpdateSharedVpcConfigurationResponse {
 /**
  * @public
  */
+export interface UpdateSnapmirrorPolicyRequest {
+  /**
+   * <p>(Optional) An idempotency token for resource creation, in a string of up to 63
+   *             ASCII characters. This token is automatically filled on your behalf when you use the
+   *             Command Line Interface (CLI) or an Amazon Web Services SDK.</p>
+   * @public
+   */
+  ClientRequestToken?: string | undefined;
+
+  /**
+   * <p>The ID of the SnapMirror policy that you want to update.</p>
+   * @public
+   */
+  SnapmirrorPolicyId: string | undefined;
+
+  /**
+   * <p>Specifies the rules that determine which snapshots SnapMirror retains on the
+   *             destination volume, based on their SnapMirror labels. The rules that you specify
+   *             replace all the SnapMirror policy's existing retention rules. To keep an existing rule,
+   *             include it in the list. To remove all retention rules, specify an empty list.</p>
+   * @public
+   */
+  RetentionRules?: SnapmirrorPolicyRetentionRule[] | undefined;
+
+  /**
+   * <p>Specifies the name of the ONTAP schedule that determines when SnapMirror transfers
+   *             data. To remove the transfer schedule, specify an empty string.</p>
+   * @public
+   */
+  TransferSchedule?: string | undefined;
+
+  /**
+   * <p>Specifies whether SnapMirror compresses data when it transfers the data over the
+   *             network.</p>
+   * @public
+   */
+  NetworkCompressionEnabled?: boolean | undefined;
+
+  /**
+   * <p>Specifies the maximum bandwidth, in kilobytes per second (KBps), that SnapMirror uses to
+   *             transfer data. A value of <code>0</code> means that the bandwidth is unlimited.</p>
+   * @public
+   */
+  ThrottleInKbps?: number | undefined;
+}
+
+/**
+ * @public
+ */
+export interface UpdateSnapmirrorPolicyResponse {
+  /**
+   * <p>A description of the SnapMirror policy that was just updated.</p>
+   * @public
+   */
+  SnapmirrorPolicy?: SnapmirrorPolicy | undefined;
+}
+
+/**
+ * @public
+ */
+export interface UpdateSnapmirrorRelationshipRequest {
+  /**
+   * <p>(Optional) An idempotency token for resource creation, in a string of up to 63
+   *             ASCII characters. This token is automatically filled on your behalf when you use the
+   *             Command Line Interface (CLI) or an Amazon Web Services SDK.</p>
+   * @public
+   */
+  ClientRequestToken?: string | undefined;
+
+  /**
+   * <p>The ID of the SnapMirror relationship that you want to update.</p>
+   * @public
+   */
+  SnapmirrorRelationshipId: string | undefined;
+
+  /**
+   * <p>Specifies the ID of the SnapMirror policy that the SnapMirror relationship uses.</p>
+   * @public
+   */
+  PolicyId?: string | undefined;
+
+  /**
+   * <p>Specifies the name of the ONTAP schedule that determines when SnapMirror transfers data
+   *             for the relationship. This schedule overrides the transfer schedule of the SnapMirror
+   *             policy.</p>
+   * @public
+   */
+  TransferSchedule?: string | undefined;
+
+  /**
+   * <p>Specifies the maximum bandwidth, in kilobytes per second (KBps), that SnapMirror uses to
+   *             transfer data for the relationship. A value of <code>0</code> means that the bandwidth is
+   *             unlimited. This value overrides the throttle of the SnapMirror policy.</p>
+   * @public
+   */
+  ThrottleInKbps?: number | undefined;
+
+  /**
+   * <p>Specifies the state to set for the SnapMirror relationship:</p>
+   *          <ul>
+   *             <li>
+   *                <p>
+   *                   <code>SNAPMIRRORED</code> – Resumes a paused SnapMirror relationship, or
+   *                     resynchronizes a broken-off SnapMirror relationship.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>PAUSED</code> – Pauses SnapMirror transfers for the relationship.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>BROKEN_OFF</code> – Breaks off the SnapMirror relationship, which makes the
+   *                     destination volume writable.</p>
+   *             </li>
+   *          </ul>
+   *          <important>
+   *             <p>Setting <code>State</code> to <code>SNAPMIRRORED</code> on a relationship that is
+   *                 <code>BROKEN_OFF</code> might resynchronize the relationship. A resync overwrites the
+   *                 destination volume with data from the source volume, and discards any data written to
+   *                 the destination volume that isn't present on the source volume. Use caution when
+   *                 you resynchronize a relationship.</p>
+   *          </important>
+   * @public
+   */
+  State?: UpdatableSnapmirrorRelationshipState | undefined;
+}
+
+/**
+ * @public
+ */
+export interface UpdateSnapmirrorRelationshipResponse {
+  /**
+   * <p>A description of the SnapMirror relationship that was just updated.</p>
+   * @public
+   */
+  SnapmirrorRelationship?: SnapmirrorRelationship | undefined;
+}
+
+/**
+ * <p>Used to specify changes to the ONTAP configuration for the snapshot you are updating.</p>
+ * @public
+ */
+export interface UpdateOntapSnapshotConfiguration {
+  /**
+   * <p>Specifies the SnapMirror label for the snapshot. SnapMirror policies use labels to select
+   *             which snapshots to replicate to a destination volume.</p>
+   * @public
+   */
+  SnapmirrorLabel?: string | undefined;
+
+  /**
+   * <p>Specifies the date and time when the snapshot expires. You can't delete the snapshot before
+   *             this time.</p>
+   * @public
+   */
+  ExpiryTime?: Date | undefined;
+
+  /**
+   * <p>Specifies the date and time until which the snapshot is locked. This setting takes
+   *             effect only if snapshot locking is enabled on the volume. Snapshot locking is separate from
+   *             SnapLock, and enabling SnapLock on a volume doesn't enable snapshot locking. You can't
+   *             delete the snapshot before this time.</p>
+   * @public
+   */
+  SnaplockExpiryTime?: Date | undefined;
+}
+
+/**
+ * @public
+ */
 export interface UpdateSnapshotRequest {
   /**
    * <p>(Optional) An idempotency token for resource creation, in a string of up to 63
@@ -9213,7 +11581,7 @@ export interface UpdateSnapshotRequest {
    * <p>The name of the snapshot to update.</p>
    * @public
    */
-  Name: string | undefined;
+  Name?: string | undefined;
 
   /**
    * <p>The ID of the snapshot that you want to update, in the format
@@ -9221,6 +11589,48 @@ export interface UpdateSnapshotRequest {
    * @public
    */
   SnapshotId: string | undefined;
+
+  /**
+   * <p>The configuration of the ONTAP snapshot that you are updating.</p>
+   * @public
+   */
+  OntapConfiguration?: UpdateOntapSnapshotConfiguration | undefined;
+}
+
+/**
+ * @public
+ */
+export interface UpdateSnapshotPolicyRequest {
+  /**
+   * <p>(Optional) An idempotency token for resource creation, in a string of up to 63
+   *             ASCII characters. This token is automatically filled on your behalf when you use the
+   *             Command Line Interface (CLI) or an Amazon Web Services SDK.</p>
+   * @public
+   */
+  ClientRequestToken?: string | undefined;
+
+  /**
+   * <p>The ID of the snapshot policy that you want to update.</p>
+   * @public
+   */
+  SnapshotPolicyId: string | undefined;
+
+  /**
+   * <p>Specifies whether the snapshot policy is enabled.</p>
+   * @public
+   */
+  Enabled?: boolean | undefined;
+}
+
+/**
+ * @public
+ */
+export interface UpdateSnapshotPolicyResponse {
+  /**
+   * <p>A description of the snapshot policy that was just updated.</p>
+   * @public
+   */
+  SnapshotPolicy?: SnapshotPolicy | undefined;
 }
 
 /**
@@ -9283,6 +11693,108 @@ export interface UpdateStorageVirtualMachineResponse {
    * @public
    */
   StorageVirtualMachine?: StorageVirtualMachine | undefined;
+}
+
+/**
+ * @public
+ */
+export interface UpdateStorageVirtualMachinePeerRequest {
+  /**
+   * <p>(Optional) An idempotency token for resource creation, in a string of up to 63
+   *             ASCII characters. This token is automatically filled on your behalf when you use the
+   *             Command Line Interface (CLI) or an Amazon Web Services SDK.</p>
+   * @public
+   */
+  ClientRequestToken?: string | undefined;
+
+  /**
+   * <p>The ID of the SVM peer that you want to update.</p>
+   * @public
+   */
+  StorageVirtualMachinePeerId: string | undefined;
+
+  /**
+   * <p>Specifies the applications that the SVM peer relationship authorizes. The applications
+   *             that you specify replace the existing applications.</p>
+   * @public
+   */
+  Applications?: StorageVirtualMachinePeerApplication[] | undefined;
+
+  /**
+   * <p>Specifies the name that the local cluster uses to identify the peer SVM.</p>
+   * @public
+   */
+  PeerSvmAlias?: string | undefined;
+
+  /**
+   * <p>Specifies the state to set for the SVM peer relationship:</p>
+   *          <ul>
+   *             <li>
+   *                <p>
+   *                   <code>PEERED</code> – Accepts a pending peering request, or resumes a
+   *                     suspended SVM peer relationship.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>SUSPENDED</code> – Suspends the SVM peer relationship.</p>
+   *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>REJECTED</code> – Rejects a pending peering request.</p>
+   *             </li>
+   *          </ul>
+   * @public
+   */
+  State?: StorageVirtualMachinePeerUpdateState | undefined;
+}
+
+/**
+ * @public
+ */
+export interface UpdateStorageVirtualMachinePeerResponse {
+  /**
+   * <p>A description of the SVM peer that was just updated.</p>
+   * @public
+   */
+  StorageVirtualMachinePeer?: StorageVirtualMachinePeer | undefined;
+}
+
+/**
+ * <p>Specifies changes to the clone configuration of an FSx for ONTAP
+ *             volume.</p>
+ * @public
+ */
+export interface UpdateCloneConfiguration {
+  /**
+   * <p>Set to <code>START</code> to split the clone from its parent volume. Splitting copies
+   *             the data that the clone shares with the parent volume, so that the clone becomes an
+   *             independent volume that no longer depends on the parent. After the split, the volume
+   *             uses storage for all of its data.</p>
+   *          <p>When you split a clone, keep the following in mind:</p>
+   *          <ul>
+   *             <li>
+   *                <p>
+   *                   <code>SplitAction</code> must be the only property that you change in the
+   *                     <code>UpdateVolume</code> request.</p>
+   *             </li>
+   *             <li>
+   *                <p>You can't split a data protection (<code>DP</code>) clone.</p>
+   *             </li>
+   *             <li>
+   *                <p>The split fails if the clone has locked snapshots, such as snapshots that a
+   *                     SnapMirror relationship uses or that a retention period protects, or if a backup
+   *                     of the clone is in progress. To allow the split, Amazon FSx deletes the
+   *                     snapshots that it created for backups of the clone, so the next backup transfers
+   *                     more data. Amazon FSx doesn't delete snapshots that you created.</p>
+   *             </li>
+   *          </ul>
+   *          <p>The split runs in the background. To monitor its progress, use the
+   *             <code>VOLUME_CLONE_SPLIT</code> administrative action in the volume's
+   *             <code>AdministrativeActions</code>. When the split completes, the volume no longer has a
+   *             <code>CloneConfiguration</code>.</p>
+   * @public
+   */
+  SplitAction?: CloneSplitAction | undefined;
 }
 
 /**
@@ -9422,6 +11934,13 @@ export interface UpdateOntapVolumeConfiguration {
    * @public
    */
   SizeInBytes?: number | undefined;
+
+  /**
+   * <p>Specifies the clone configuration changes to make to the volume. Use this property to
+   *             split a clone from its parent volume.</p>
+   * @public
+   */
+  CloneConfiguration?: UpdateCloneConfiguration | undefined;
 }
 
 /**
@@ -9661,7 +12180,7 @@ export interface AdministrativeAction {
    *             <li>
    *                <p>
    *                   <code>DOWNLOAD_DATA_FROM_BACKUP</code> - An FSx for ONTAP backup is
-   *                     being restored to a new volume on a second-generation file system. Once the all the file
+   *                     being restored to a new volume on a second-generation or third-generation file system. Once the all the file
    *                     metadata is loaded onto the volume, you can mount the volume with read-only access.
    *                     during this process.</p>
    *             </li>
@@ -9681,15 +12200,23 @@ export interface AdministrativeAction {
    *                         (<code>CopySnapshotAndUpdateVolume</code>), or CLI
    *                         (<code>copy-snapshot-and-update-volume</code>).</p>
    *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>VOLUME_CLONE_SPLIT</code> - An FSx for ONTAP volume clone is
+   *                     being split from its parent volume. You can initiate this from the
+   *                     Amazon FSx console, Amazon FSx API (<code>UpdateVolume</code>)
+   *                     or CLI (<code>update-volume</code>) by setting <code>SplitAction</code> to
+   *                     <code>START</code> in the volume's <code>CloneConfiguration</code>.</p>
+   *             </li>
    *          </ul>
    * @public
    */
   AdministrativeActionType?: AdministrativeActionType | undefined;
 
   /**
-   * <p>The percentage-complete status of a <code>STORAGE_OPTIMIZATION</code>
-   *              or <code>DOWNLOAD_DATA_FROM_BACKUP</code> administrative action. Does not apply to any
-   *             other administrative action type.</p>
+   * <p>The percentage-complete status of a <code>STORAGE_OPTIMIZATION</code>,
+   *             <code>DOWNLOAD_DATA_FROM_BACKUP</code>, or <code>VOLUME_CLONE_SPLIT</code>
+   *             administrative action. Does not apply to any other administrative action type.</p>
    * @public
    */
   ProgressPercent?: number | undefined;
@@ -9721,7 +12248,7 @@ export interface AdministrativeAction {
    *                <p>
    *                   <code>COMPLETED</code> - Amazon FSx has finished processing the administrative
    *                     task.</p>
-   *                <p>For a backup restore to a second-generation FSx for ONTAP file system,
+   *                <p>For a backup restore to a second-generation or third-generation FSx for ONTAP file system,
    *                     indicates that all data has been downloaded to the volume, and clients now have read-write access to volume.</p>
    *             </li>
    *             <li>
@@ -9732,12 +12259,12 @@ export interface AdministrativeAction {
    *             </li>
    *             <li>
    *                <p>
-   *                   <code>PENDING</code> - For a backup restore to a second-generation FSx for ONTAP file system,
+   *                   <code>PENDING</code> - For a backup restore to a second-generation or third-generation FSx for ONTAP file system,
    *                     indicates that the file metadata is being downloaded onto the volume. The volume's Lifecycle state is CREATING.</p>
    *             </li>
    *             <li>
    *                <p>
-   *                   <code>IN_PROGRESS</code> - For a backup restore to a second-generation FSx for ONTAP file system,
+   *                   <code>IN_PROGRESS</code> - For a backup restore to a second-generation or third-generation FSx for ONTAP file system,
    *                     indicates that all metadata has been downloaded to the new volume and client can access data with read-only access
    *                     while Amazon FSx downloads the file data to the volume. Track the
    *                     progress of this process with the <code>ProgressPercent</code> element.</p>
@@ -9768,7 +12295,7 @@ export interface AdministrativeAction {
   TargetVolumeValues?: Volume | undefined;
 
   /**
-   * <p>A snapshot of an Amazon FSx for OpenZFS volume.</p>
+   * <p>A snapshot of an Amazon FSx for OpenZFS or Amazon FSx for NetApp ONTAP volume.</p>
    * @public
    */
   TargetSnapshotValues?: Snapshot | undefined;
@@ -10021,7 +12548,7 @@ export interface FileSystem {
 }
 
 /**
- * <p>A snapshot of an Amazon FSx for OpenZFS volume.</p>
+ * <p>A snapshot of an Amazon FSx for OpenZFS or Amazon FSx for NetApp ONTAP volume.</p>
  * @public
  */
 export interface Snapshot {
@@ -10079,13 +12606,23 @@ export interface Snapshot {
    *                <p>
    *                   <code>AVAILABLE</code> - The snapshot is fully available.</p>
    *             </li>
+   *             <li>
+   *                <p>
+   *                   <code>FAILED</code> - Amazon FSx was unable to create the snapshot.</p>
+   *             </li>
    *          </ul>
    * @public
    */
   Lifecycle?: SnapshotLifecycle | undefined;
 
   /**
-   * <p>Describes why a resource lifecycle state changed.</p>
+   * <p>The type of the snapshot.</p>
+   * @public
+   */
+  SnapshotType?: SnapshotType | undefined;
+
+  /**
+   * <p>The reason why the snapshot lifecycle status changed.</p>
    * @public
    */
   LifecycleTransitionReason?: LifecycleTransitionReason | undefined;
@@ -10103,6 +12640,12 @@ export interface Snapshot {
    * @public
    */
   AdministrativeActions?: AdministrativeAction[] | undefined;
+
+  /**
+   * <p>The configuration of an Amazon FSx for NetApp ONTAP snapshot.</p>
+   * @public
+   */
+  OntapConfiguration?: OntapSnapshotConfiguration | undefined;
 }
 
 /**

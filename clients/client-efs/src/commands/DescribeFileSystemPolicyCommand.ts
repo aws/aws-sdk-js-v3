@@ -64,7 +64,8 @@ export interface DescribeFileSystemPolicyCommandOutput extends FileSystemPolicyD
  *  <p>Returned if an error occurred on the server side.</p>
  *
  * @throws {@link PolicyNotFound} (client fault)
- *  <p>Returned if <code>no backup</code> is specified for a One Zone EFS file system.</p>
+ *  <p>Returned if the specified IAM policy or resource policy cannot be located or accessed. Depending on the action being performed, the error may also be returned if the default file system policy
+ *             is in effect for the EFS file system or if no backup policy is specified.</p>
  *
  * @throws {@link EFSServiceException}
  * <p>Base exception class for all service exceptions from EFS service.</p>

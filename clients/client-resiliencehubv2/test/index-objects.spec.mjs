@@ -59,6 +59,14 @@ import {
   CreateTestCommand,
   CreateTestRequest$,
   CreateTestResponse$,
+  CreateTestTemplate$,
+  CreateTestTemplateCommand,
+  CreateTestTemplateRequest$,
+  CreateTestTemplateResponse$,
+  CreateTestTemplateVersion$,
+  CreateTestTemplateVersionCommand,
+  CreateTestTemplateVersionRequest$,
+  CreateTestTemplateVersionResponse$,
   CreateUserJourney$,
   CreateUserJourneyCommand,
   CreateUserJourneyRequest$,
@@ -101,6 +109,10 @@ import {
   DeleteTestSourcesCommand,
   DeleteTestSourcesRequest$,
   DeleteTestSourcesResponse$,
+  DeleteTestTemplate$,
+  DeleteTestTemplateCommand,
+  DeleteTestTemplateRequest$,
+  DeleteTestTemplateResponse$,
   DeleteUserJourney$,
   DeleteUserJourneyCommand,
   DeleteUserJourneyRequest$,
@@ -127,10 +139,17 @@ import {
   EksLabelSelectorOperator,
   EksLabelSelectorRequirement$,
   EksSource$,
+  EnablementStatus,
   EventActor$,
   ExperimentDetails$,
   FailedReportOutput$,
   FailureCategory,
+  FailureModeAssessmentRecencySignal$,
+  FailureModeAssessmentSignals$,
+  FailureModeFindingResolutionRateDetails$,
+  FailureModeFindingResolutionRateSignal$,
+  FailureModeFindingSeverityDetails$,
+  FailureModeFindingSeveritySignal$,
   Finding$,
   FindingSeverity,
   FindingStatus,
@@ -147,6 +166,14 @@ import {
   GetPolicyCommand,
   GetPolicyRequest$,
   GetPolicyResponse$,
+  GetResilienceScore$,
+  GetResilienceScoreCommand,
+  GetResilienceScoreRequest$,
+  GetResilienceScoreResponse$,
+  GetScoringConfiguration$,
+  GetScoringConfigurationCommand,
+  GetScoringConfigurationRequest$,
+  GetScoringConfigurationResponse$,
   GetService$,
   GetServiceCommand,
   GetServiceRequest$,
@@ -236,6 +263,10 @@ import {
   ListServiceFunctionsResponse$,
   ListServices$,
   ListServicesCommand,
+  ListServiceScoreEvents$,
+  ListServiceScoreEventsCommand,
+  ListServiceScoreEventsRequest$,
+  ListServiceScoreEventsResponse$,
   ListServicesRequest$,
   ListServicesResponse$,
   ListServiceTopologyEdges$,
@@ -286,6 +317,10 @@ import {
   ListTestTemplatesCommand,
   ListTestTemplatesRequest$,
   ListTestTemplatesResponse$,
+  ListTestTemplateVersions$,
+  ListTestTemplateVersionsCommand,
+  ListTestTemplateVersionsRequest$,
+  ListTestTemplateVersionsResponse$,
   ListUserJourneys$,
   ListUserJourneysCommand,
   ListUserJourneysRequest$,
@@ -311,6 +346,7 @@ import {
   paginateListServiceEvents,
   paginateListServiceFunctions,
   paginateListServices,
+  paginateListServiceScoreEvents,
   paginateListServiceTopologyEdges,
   paginateListSystemEvents,
   paginateListSystems,
@@ -321,10 +357,13 @@ import {
   paginateListTestRunSources,
   paginateListTests,
   paginateListTestSources,
+  paginateListTestTemplates,
+  paginateListTestTemplateVersions,
   paginateListUserJourneys,
   ParameterType,
   PermissionModel$,
   Policy$,
+  PolicyAchievabilitySignal$,
   PolicyAttachedToServiceMetadata$,
   PolicyComponent,
   PolicyDeletedMetadata$,
@@ -337,6 +376,10 @@ import {
   PolicySharingRevokedMetadata$,
   PolicySummary$,
   PolicyValueSource,
+  PutScoringConfiguration$,
+  PutScoringConfigurationCommand,
+  PutScoringConfigurationRequest$,
+  PutScoringConfigurationResponse$,
   PutTestSources$,
   PutTestSourcesCommand,
   PutTestSourcesRequest$,
@@ -353,6 +396,9 @@ import {
   Resiliencehubv2,
   Resiliencehubv2Client,
   Resiliencehubv2ServiceException,
+  ResilienceScore$,
+  ResilienceScoreSummary$,
+  ResilienceTestingSignals$,
   ResolvedTargetResource$,
   Resource$,
   ResourceConfiguration$,
@@ -364,6 +410,16 @@ import {
   ResourceTag$,
   S3ReportOutput$,
   S3ReportOutputConfiguration$,
+  ScoreBand,
+  ScoreSignal$,
+  ScoreSignalDetails$,
+  ScoreSignalName,
+  ScoreSignalStatus,
+  ScoreThresholds$,
+  ScoringConfiguration$,
+  ScoringConfigurationScope,
+  ScoringConfigurationSource,
+  ScoringSignals$,
   Service$,
   ServiceAchievabilityUpdatedMetadata$,
   ServiceCreatedMetadata$,
@@ -391,6 +447,9 @@ import {
   ServiceResource$,
   ServiceResourcesAssociatedMetadata$,
   ServiceResourcesDisassociatedMetadata$,
+  ServiceScoreEvent$,
+  ServiceScoreEventDetails$,
+  ServiceScoreEventType,
   ServiceSummary$,
   ServiceSystemAssociatedMetadata$,
   ServiceSystemDisassociatedMetadata$,
@@ -441,13 +500,17 @@ import {
   TargetSource$,
   Test$,
   TestAction$,
+  TestBoundary,
+  TestEvaluationCriteria,
   TestingRecommendation$,
   TestRun$,
   TestRunDependencySource,
   TestRunDependencySummary$,
+  TestRunEffectivePolicyValues$,
   TestRunEvent$,
   TestRunObservabilityAlarmSummary$,
   TestRunPolicySnapshot$,
+  TestRunReasonCode,
   TestRunReportConfiguration$,
   TestRunSourceEvent$,
   TestRunSourceEventDetail$,
@@ -458,6 +521,8 @@ import {
   TestRunSourceType,
   TestRunStatus,
   TestRunSuccessCriteriaAlarmSummary$,
+  TestRunSuccessRateDetails$,
+  TestRunSuccessRateSignal$,
   TestRunSummary$,
   TestSourceInput$,
   TestSourceOutcome,
@@ -465,8 +530,13 @@ import {
   TestSourceType,
   TestSummary$,
   TestTemplate$,
+  TestTemplateActionInput$,
+  TestTemplateEvaluationCriteria,
   TestTemplateParameter$,
+  TestTemplateSource,
   TestTemplateSummary$,
+  TestTemplateTestBoundary,
+  TestTemplateVersionSummary$,
   ThrottlingException,
   ThrottlingException$,
   TopologyType,
@@ -506,6 +576,10 @@ import {
   UpdateTestCommand,
   UpdateTestRequest$,
   UpdateTestResponse$,
+  UpdateTestTemplate$,
+  UpdateTestTemplateCommand,
+  UpdateTestTemplateRequest$,
+  UpdateTestTemplateResponse$,
   UpdateUserJourney$,
   UpdateUserJourneyCommand,
   UpdateUserJourneyRequest$,
@@ -549,6 +623,10 @@ assert(typeof CreateSystemCommand === "function");
 assert(typeof CreateSystem$ === "object");
 assert(typeof CreateTestCommand === "function");
 assert(typeof CreateTest$ === "object");
+assert(typeof CreateTestTemplateCommand === "function");
+assert(typeof CreateTestTemplate$ === "object");
+assert(typeof CreateTestTemplateVersionCommand === "function");
+assert(typeof CreateTestTemplateVersion$ === "object");
 assert(typeof CreateUserJourneyCommand === "function");
 assert(typeof CreateUserJourney$ === "object");
 assert(typeof DeleteAssertionCommand === "function");
@@ -569,6 +647,8 @@ assert(typeof DeleteTestCommand === "function");
 assert(typeof DeleteTest$ === "object");
 assert(typeof DeleteTestSourcesCommand === "function");
 assert(typeof DeleteTestSources$ === "object");
+assert(typeof DeleteTestTemplateCommand === "function");
+assert(typeof DeleteTestTemplate$ === "object");
 assert(typeof DeleteUserJourneyCommand === "function");
 assert(typeof DeleteUserJourney$ === "object");
 assert(typeof GetDependencyInsightsCommand === "function");
@@ -577,6 +657,10 @@ assert(typeof GetFailureModeFindingCommand === "function");
 assert(typeof GetFailureModeFinding$ === "object");
 assert(typeof GetPolicyCommand === "function");
 assert(typeof GetPolicy$ === "object");
+assert(typeof GetResilienceScoreCommand === "function");
+assert(typeof GetResilienceScore$ === "object");
+assert(typeof GetScoringConfigurationCommand === "function");
+assert(typeof GetScoringConfiguration$ === "object");
 assert(typeof GetServiceCommand === "function");
 assert(typeof GetService$ === "object");
 assert(typeof GetSystemCommand === "function");
@@ -619,6 +703,8 @@ assert(typeof ListServiceFunctionsCommand === "function");
 assert(typeof ListServiceFunctions$ === "object");
 assert(typeof ListServicesCommand === "function");
 assert(typeof ListServices$ === "object");
+assert(typeof ListServiceScoreEventsCommand === "function");
+assert(typeof ListServiceScoreEvents$ === "object");
 assert(typeof ListServiceTopologyEdgesCommand === "function");
 assert(typeof ListServiceTopologyEdges$ === "object");
 assert(typeof ListSystemEventsCommand === "function");
@@ -643,8 +729,12 @@ assert(typeof ListTestSourcesCommand === "function");
 assert(typeof ListTestSources$ === "object");
 assert(typeof ListTestTemplatesCommand === "function");
 assert(typeof ListTestTemplates$ === "object");
+assert(typeof ListTestTemplateVersionsCommand === "function");
+assert(typeof ListTestTemplateVersions$ === "object");
 assert(typeof ListUserJourneysCommand === "function");
 assert(typeof ListUserJourneys$ === "object");
+assert(typeof PutScoringConfigurationCommand === "function");
+assert(typeof PutScoringConfiguration$ === "object");
 assert(typeof PutTestSourcesCommand === "function");
 assert(typeof PutTestSources$ === "object");
 assert(typeof StartDependencyInsightsCommand === "function");
@@ -675,6 +765,8 @@ assert(typeof UpdateSystemCommand === "function");
 assert(typeof UpdateSystem$ === "object");
 assert(typeof UpdateTestCommand === "function");
 assert(typeof UpdateTest$ === "object");
+assert(typeof UpdateTestTemplateCommand === "function");
+assert(typeof UpdateTestTemplate$ === "object");
 assert(typeof UpdateUserJourneyCommand === "function");
 assert(typeof UpdateUserJourney$ === "object");
 // structural schemas
@@ -706,6 +798,10 @@ assert(typeof CreateSystemRequest$ === "object");
 assert(typeof CreateSystemResponse$ === "object");
 assert(typeof CreateTestRequest$ === "object");
 assert(typeof CreateTestResponse$ === "object");
+assert(typeof CreateTestTemplateRequest$ === "object");
+assert(typeof CreateTestTemplateResponse$ === "object");
+assert(typeof CreateTestTemplateVersionRequest$ === "object");
+assert(typeof CreateTestTemplateVersionResponse$ === "object");
 assert(typeof CreateUserJourneyRequest$ === "object");
 assert(typeof CreateUserJourneyResponse$ === "object");
 assert(typeof CrossAccountRole$ === "object");
@@ -728,6 +824,8 @@ assert(typeof DeleteTestRequest$ === "object");
 assert(typeof DeleteTestResponse$ === "object");
 assert(typeof DeleteTestSourcesRequest$ === "object");
 assert(typeof DeleteTestSourcesResponse$ === "object");
+assert(typeof DeleteTestTemplateRequest$ === "object");
+assert(typeof DeleteTestTemplateResponse$ === "object");
 assert(typeof DeleteUserJourneyRequest$ === "object");
 assert(typeof DeleteUserJourneyResponse$ === "object");
 assert(typeof DependencyDiscoveryConfig$ === "object");
@@ -745,6 +843,12 @@ assert(typeof EksSource$ === "object");
 assert(typeof EventActor$ === "object");
 assert(typeof ExperimentDetails$ === "object");
 assert(typeof FailedReportOutput$ === "object");
+assert(typeof FailureModeAssessmentRecencySignal$ === "object");
+assert(typeof FailureModeAssessmentSignals$ === "object");
+assert(typeof FailureModeFindingResolutionRateDetails$ === "object");
+assert(typeof FailureModeFindingResolutionRateSignal$ === "object");
+assert(typeof FailureModeFindingSeverityDetails$ === "object");
+assert(typeof FailureModeFindingSeveritySignal$ === "object");
 assert(typeof Finding$ === "object");
 assert(typeof FindingSummary$ === "object");
 assert(typeof GetDependencyInsightsRequest$ === "object");
@@ -753,6 +857,10 @@ assert(typeof GetFailureModeFindingRequest$ === "object");
 assert(typeof GetFailureModeFindingResponse$ === "object");
 assert(typeof GetPolicyRequest$ === "object");
 assert(typeof GetPolicyResponse$ === "object");
+assert(typeof GetResilienceScoreRequest$ === "object");
+assert(typeof GetResilienceScoreResponse$ === "object");
+assert(typeof GetScoringConfigurationRequest$ === "object");
+assert(typeof GetScoringConfigurationResponse$ === "object");
 assert(typeof GetServiceRequest$ === "object");
 assert(typeof GetServiceResponse$ === "object");
 assert(typeof GetSystemRequest$ === "object");
@@ -796,6 +904,8 @@ assert(typeof ListServiceEventsRequest$ === "object");
 assert(typeof ListServiceEventsResponse$ === "object");
 assert(typeof ListServiceFunctionsRequest$ === "object");
 assert(typeof ListServiceFunctionsResponse$ === "object");
+assert(typeof ListServiceScoreEventsRequest$ === "object");
+assert(typeof ListServiceScoreEventsResponse$ === "object");
 assert(typeof ListServicesRequest$ === "object");
 assert(typeof ListServicesResponse$ === "object");
 assert(typeof ListServiceTopologyEdgesRequest$ === "object");
@@ -822,6 +932,8 @@ assert(typeof ListTestsRequest$ === "object");
 assert(typeof ListTestsResponse$ === "object");
 assert(typeof ListTestTemplatesRequest$ === "object");
 assert(typeof ListTestTemplatesResponse$ === "object");
+assert(typeof ListTestTemplateVersionsRequest$ === "object");
+assert(typeof ListTestTemplateVersionsResponse$ === "object");
 assert(typeof ListUserJourneysRequest$ === "object");
 assert(typeof ListUserJourneysResponse$ === "object");
 assert(typeof LoggingConfiguration$ === "object");
@@ -832,6 +944,7 @@ assert(typeof ObservabilityAlarmSummary$ === "object");
 assert(typeof ObservabilityRecommendation$ === "object");
 assert(typeof PermissionModel$ === "object");
 assert(typeof Policy$ === "object");
+assert(typeof PolicyAchievabilitySignal$ === "object");
 assert(typeof PolicyAttachedToServiceMetadata$ === "object");
 assert(typeof PolicyDeletedMetadata$ === "object");
 assert(typeof PolicyDetachedFromServiceMetadata$ === "object");
@@ -840,6 +953,8 @@ assert(typeof PolicyEventDetails$ === "object");
 assert(typeof PolicyEventMetadata$ === "object");
 assert(typeof PolicySharingRevokedMetadata$ === "object");
 assert(typeof PolicySummary$ === "object");
+assert(typeof PutScoringConfigurationRequest$ === "object");
+assert(typeof PutScoringConfigurationResponse$ === "object");
 assert(typeof PutTestSourcesRequest$ === "object");
 assert(typeof PutTestSourcesResponse$ === "object");
 assert(typeof QueryDataPoint$ === "object");
@@ -847,6 +962,9 @@ assert(typeof QueryRange$ === "object");
 assert(typeof ReportGenerationResult$ === "object");
 assert(typeof ReportOutput$ === "object");
 assert(typeof ReportOutputConfiguration$ === "object");
+assert(typeof ResilienceScore$ === "object");
+assert(typeof ResilienceScoreSummary$ === "object");
+assert(typeof ResilienceTestingSignals$ === "object");
 assert(typeof ResolvedTargetResource$ === "object");
 assert(typeof Resource$ === "object");
 assert(typeof ResourceConfiguration$ === "object");
@@ -854,6 +972,11 @@ assert(typeof ResourceDiscoveryStatus$ === "object");
 assert(typeof ResourceTag$ === "object");
 assert(typeof S3ReportOutput$ === "object");
 assert(typeof S3ReportOutputConfiguration$ === "object");
+assert(typeof ScoreSignal$ === "object");
+assert(typeof ScoreSignalDetails$ === "object");
+assert(typeof ScoreThresholds$ === "object");
+assert(typeof ScoringConfiguration$ === "object");
+assert(typeof ScoringSignals$ === "object");
 assert(typeof Service$ === "object");
 assert(typeof ServiceAchievabilityUpdatedMetadata$ === "object");
 assert(typeof ServiceCreatedMetadata$ === "object");
@@ -876,6 +999,8 @@ assert(typeof ServiceReportConfiguration$ === "object");
 assert(typeof ServiceResource$ === "object");
 assert(typeof ServiceResourcesAssociatedMetadata$ === "object");
 assert(typeof ServiceResourcesDisassociatedMetadata$ === "object");
+assert(typeof ServiceScoreEvent$ === "object");
+assert(typeof ServiceScoreEventDetails$ === "object");
 assert(typeof ServiceSummary$ === "object");
 assert(typeof ServiceSystemAssociatedMetadata$ === "object");
 assert(typeof ServiceSystemDisassociatedMetadata$ === "object");
@@ -916,6 +1041,7 @@ assert(typeof TestAction$ === "object");
 assert(typeof TestingRecommendation$ === "object");
 assert(typeof TestRun$ === "object");
 assert(typeof TestRunDependencySummary$ === "object");
+assert(typeof TestRunEffectivePolicyValues$ === "object");
 assert(typeof TestRunEvent$ === "object");
 assert(typeof TestRunObservabilityAlarmSummary$ === "object");
 assert(typeof TestRunPolicySnapshot$ === "object");
@@ -925,13 +1051,17 @@ assert(typeof TestRunSourceEventDetail$ === "object");
 assert(typeof TestRunSourceEventError$ === "object");
 assert(typeof TestRunSourceSummary$ === "object");
 assert(typeof TestRunSuccessCriteriaAlarmSummary$ === "object");
+assert(typeof TestRunSuccessRateDetails$ === "object");
+assert(typeof TestRunSuccessRateSignal$ === "object");
 assert(typeof TestRunSummary$ === "object");
 assert(typeof TestSourceInput$ === "object");
 assert(typeof TestSourceSummary$ === "object");
 assert(typeof TestSummary$ === "object");
 assert(typeof TestTemplate$ === "object");
+assert(typeof TestTemplateActionInput$ === "object");
 assert(typeof TestTemplateParameter$ === "object");
 assert(typeof TestTemplateSummary$ === "object");
+assert(typeof TestTemplateVersionSummary$ === "object");
 assert(typeof UntagResourceRequest$ === "object");
 assert(typeof UntagResourceResponse$ === "object");
 assert(typeof UpdateAssertionRequest$ === "object");
@@ -950,6 +1080,8 @@ assert(typeof UpdateSystemRequest$ === "object");
 assert(typeof UpdateSystemResponse$ === "object");
 assert(typeof UpdateTestRequest$ === "object");
 assert(typeof UpdateTestResponse$ === "object");
+assert(typeof UpdateTestTemplateRequest$ === "object");
+assert(typeof UpdateTestTemplateResponse$ === "object");
 assert(typeof UpdateUserJourneyRequest$ === "object");
 assert(typeof UpdateUserJourneyResponse$ === "object");
 assert(typeof UserJourney$ === "object");
@@ -977,6 +1109,7 @@ assert(typeof DevOpsAgentConnectionStatus === "object");
 assert(typeof DevOpsAgentInvestigationStatus === "object");
 assert(typeof DevOpsAgentVerdict === "object");
 assert(typeof EksLabelSelectorOperator === "object");
+assert(typeof EnablementStatus === "object");
 assert(typeof FailureCategory === "object");
 assert(typeof FindingSeverity === "object");
 assert(typeof FindingStatus === "object");
@@ -995,19 +1128,31 @@ assert(typeof ReportGenerationStatus === "object");
 assert(typeof ReportType === "object");
 assert(typeof ResourceDiscoveryErrorCode === "object");
 assert(typeof ResourceDiscoveryRunStatus === "object");
+assert(typeof ScoreBand === "object");
+assert(typeof ScoreSignalName === "object");
+assert(typeof ScoreSignalStatus === "object");
+assert(typeof ScoringConfigurationScope === "object");
+assert(typeof ScoringConfigurationSource === "object");
 assert(typeof ServiceEventType === "object");
 assert(typeof ServiceFunctionCriticality === "object");
 assert(typeof ServiceFunctionSource === "object");
+assert(typeof ServiceScoreEventType === "object");
 assert(typeof SortOrder === "object");
 assert(typeof StopConditionSource === "object");
 assert(typeof SystemEventType === "object");
+assert(typeof TestBoundary === "object");
+assert(typeof TestEvaluationCriteria === "object");
 assert(typeof TestRunDependencySource === "object");
+assert(typeof TestRunReasonCode === "object");
 assert(typeof TestRunSourceEventErrorCode === "object");
 assert(typeof TestRunSourceEventType === "object");
 assert(typeof TestRunSourceType === "object");
 assert(typeof TestRunStatus === "object");
 assert(typeof TestSourceOutcome === "object");
 assert(typeof TestSourceType === "object");
+assert(typeof TestTemplateEvaluationCriteria === "object");
+assert(typeof TestTemplateSource === "object");
+assert(typeof TestTemplateTestBoundary === "object");
 assert(typeof TopologyType === "object");
 assert(typeof ValidationExceptionReason === "object");
 // errors
@@ -1048,6 +1193,7 @@ assert(typeof paginateListResolvedTestRunTargetResources === "function");
 assert(typeof paginateListResources === "function");
 assert(typeof paginateListServiceEvents === "function");
 assert(typeof paginateListServiceFunctions === "function");
+assert(typeof paginateListServiceScoreEvents === "function");
 assert(typeof paginateListServiceTopologyEdges === "function");
 assert(typeof paginateListServices === "function");
 assert(typeof paginateListSystemEvents === "function");
@@ -1058,6 +1204,8 @@ assert(typeof paginateListTestRunSourceEvents === "function");
 assert(typeof paginateListTestRunSources === "function");
 assert(typeof paginateListTestRuns === "function");
 assert(typeof paginateListTestSources === "function");
+assert(typeof paginateListTestTemplateVersions === "function");
+assert(typeof paginateListTestTemplates === "function");
 assert(typeof paginateListTests === "function");
 assert(typeof paginateListUserJourneys === "function");
 console.log(`Resiliencehubv2 index test passed.`);

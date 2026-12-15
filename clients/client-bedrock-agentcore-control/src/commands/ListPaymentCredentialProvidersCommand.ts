@@ -42,7 +42,7 @@ export interface ListPaymentCredentialProvidersCommandOutput extends ListPayment
  * //   credentialProviders: [ // PaymentCredentialProviders // required
  * //     { // PaymentCredentialProviderItem
  * //       name: "STRING_VALUE", // required
- * //       credentialProviderVendor: "CoinbaseCDP" || "StripePrivy", // required
+ * //       credentialProviderVendor: "CoinbaseCDP" || "StripePrivy" || "Stripe" || "PayPal" || "AmazonPay", // required
  * //       credentialProviderArn: "STRING_VALUE", // required
  * //       createdTime: new Date("TIMESTAMP"), // required
  * //       lastUpdatedTime: new Date("TIMESTAMP"), // required

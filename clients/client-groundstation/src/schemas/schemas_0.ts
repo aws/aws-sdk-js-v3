@@ -662,8 +662,8 @@ export var CreateMissionProfileRequest$: StaticStructureSchema = [3, n0, _CMPR,
 ];
 export var DataflowDetail$: StaticStructureSchema = [3, n0, _DD,
   0,
-  [_so, _de, _eM],
-  [() => Source$, () => Destination$, 0]
+  [_so, _de, _eM, _dI],
+  [() => Source$, () => Destination$, 0, 0]
 ];
 export var DataflowEndpoint$: StaticStructureSchema = [3, n0, _DEa,
   0,
@@ -1237,8 +1237,8 @@ export var UplinkEchoConfig$: StaticStructureSchema = [3, n0, _UEC,
 ];
 export var UplinkSpectrumConfig$: StaticStructureSchema = [3, n0, _USC,
   0,
-  [_cF, _pol],
-  [() => Frequency$, 0], 1
+  [_cF, _pol, _ba],
+  [() => Frequency$, 0, () => FrequencyBandwidth$], 1
 ];
 var AgentCpuCoresList = 64 | 1;
 var AntennaList: StaticListSchema = [1, n0, _AL,

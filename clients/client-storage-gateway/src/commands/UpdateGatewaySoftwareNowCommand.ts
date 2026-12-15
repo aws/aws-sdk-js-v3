@@ -24,7 +24,14 @@ export interface UpdateGatewaySoftwareNowCommandOutput extends UpdateGatewaySoft
 
 /**
  * <p>Updates the gateway virtual machine (VM) software. The request immediately triggers the
- *          software update.</p>
+ *          software update. By default, the gateway updates to the latest software version that is
+ *          available to it. To update the gateway to a specific software version that was already made available to it instead, specify
+ *             <code>TargetSoftwareVersion</code>. You can't specify
+ *             <code>TargetSoftwareVersion</code> for Amazon FSx File Gateway.</p>
+ *          <p>For information about the software versions for each gateway type, see the release
+ *             notes in the <a href="https://docs.aws.amazon.com/filegateway/latest/files3/release-notes.html">Amazon S3 File Gateway User Guide</a>, the <a href="https://docs.aws.amazon.com/storagegateway/latest/vgw/release-notes.html">Volume Gateway User Guide</a>,
+ *             or the <a href="https://docs.aws.amazon.com/storagegateway/latest/tgw/release-notes.html">Tape
+ *                Gateway User Guide</a>.</p>
  *          <note>
  *             <p>When you make this request, you get a <code>200 OK</code> success response
  *             immediately. However, it might take some time for the update to complete. You can call
@@ -47,11 +54,13 @@ export interface UpdateGatewaySoftwareNowCommandOutput extends UpdateGatewaySoft
  * const client = new StorageGatewayClient(config);
  * const input = { // UpdateGatewaySoftwareNowInput
  *   GatewayARN: "STRING_VALUE", // required
+ *   TargetSoftwareVersion: "STRING_VALUE",
  * };
  * const command = new UpdateGatewaySoftwareNowCommand(input);
  * const response = await client.send(command);
  * // { // UpdateGatewaySoftwareNowOutput
  * //   GatewayARN: "STRING_VALUE",
+ * //   TargetSoftwareVersion: "STRING_VALUE",
  * // };
  *
  * ```

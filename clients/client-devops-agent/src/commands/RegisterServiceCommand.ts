@@ -33,7 +33,7 @@ export interface RegisterServiceCommandOutput extends RegisterServiceOutput, __M
  * const config = {}; // type is DevOpsAgentClientConfig
  * const client = new DevOpsAgentClient(config);
  * const input = { // RegisterServiceInput
- *   service: "dynatrace" || "servicenow" || "pagerduty" || "gitlab" || "eventChannel" || "mcpservernewrelic" || "mcpservergrafana" || "mcpserverdatadog" || "mcpserver" || "mcpserversplunk" || "azureidentity" || "mcpserversigv4" || "remoteagent" || "remoteagentsigv4", // required
+ *   service: "dynatrace" || "servicenow" || "pagerduty" || "gitlab" || "eventChannel" || "mcpservernewrelic" || "mcpservergrafana" || "mcpserverdatadog" || "mcpserver" || "mcpserversplunk" || "azureidentity" || "mcpserversigv4" || "remoteagent" || "remoteagentsigv4" || "agentspace", // required
  *   serviceDetails: { // ServiceDetails Union: only one key present
  *     dynatrace: { // DynatraceServiceDetails
  *       accountUrn: "STRING_VALUE", // required
@@ -315,6 +315,9 @@ export interface RegisterServiceCommandOutput extends RegisterServiceOutput, __M
  *         service: "STRING_VALUE", // required
  *         roleArn: "STRING_VALUE",
  *       },
+ *     },
+ *     agentspace: { // AgentSpaceServiceDetails
+ *       assumableRoleArn: "STRING_VALUE", // required
  *     },
  *   },
  *   kmsKeyArn: "STRING_VALUE",

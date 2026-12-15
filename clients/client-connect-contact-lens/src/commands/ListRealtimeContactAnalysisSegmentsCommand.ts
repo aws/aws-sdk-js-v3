@@ -93,6 +93,8 @@ export interface ListRealtimeContactAnalysisSegmentsCommandOutput extends ListRe
  * //           },
  * //         ],
  * //         LanguageCode: "STRING_VALUE",
+ * //         InteractionStage: "AUTOMATED_INTERACTION" || "AGENT_INTERACTION" || "AFTER_CONTACT_WORK",
+ * //         InputType: "DTMF" || "VOICE",
  * //       },
  * //       Categories: { // Categories
  * //         MatchedCategories: [ // MatchedCategories // required
@@ -109,11 +111,12 @@ export interface ListRealtimeContactAnalysisSegmentsCommandOutput extends ListRe
  * //             RuleId: "STRING_VALUE",
  * //           },
  * //         },
+ * //         InteractionStage: "AUTOMATED_INTERACTION" || "AGENT_INTERACTION" || "AFTER_CONTACT_WORK",
  * //       },
  * //       PostContactSummary: { // PostContactSummary
  * //         Content: "STRING_VALUE",
  * //         Status: "FAILED" || "COMPLETED", // required
- * //         FailureCode: "QUOTA_EXCEEDED" || "INSUFFICIENT_CONVERSATION_CONTENT" || "FAILED_SAFETY_GUIDELINES" || "INVALID_ANALYSIS_CONFIGURATION" || "INTERNAL_ERROR",
+ * //         FailureCode: "QUOTA_EXCEEDED" || "INSUFFICIENT_CONVERSATION_CONTENT" || "FAILED_SAFETY_GUIDELINES" || "INVALID_ANALYSIS_CONFIGURATION" || "INTERNAL_ERROR" || "CRIS_ONLY_FEATURE",
  * //       },
  * //       ExtractedInformation: { // ExtractedInformation
  * //         ExtractionDefinitionId: "STRING_VALUE", // required
@@ -131,6 +134,12 @@ export interface ListRealtimeContactAnalysisSegmentsCommandOutput extends ListRe
  * //           },
  * //         ],
  * //         FailureCode: "QUOTA_EXCEEDED" || "INSUFFICIENT_CONVERSATION_CONTENT" || "FAILED_SAFETY_GUIDELINES" || "INTERNAL_ERROR" || "MAX_PACKAGE_FEATURE_ONLY",
+ * //         InteractionStage: "AUTOMATED_INTERACTION" || "AGENT_INTERACTION" || "AFTER_CONTACT_WORK",
+ * //       },
+ * //       AutomatedInteractionSummary: { // AutomatedInteractionSummary
+ * //         Content: "STRING_VALUE",
+ * //         Status: "FAILED" || "COMPLETED", // required
+ * //         FailureCode: "QUOTA_EXCEEDED" || "INSUFFICIENT_CONVERSATION_CONTENT" || "FAILED_SAFETY_GUIDELINES" || "INVALID_ANALYSIS_CONFIGURATION" || "INTERNAL_ERROR" || "CRIS_ONLY_FEATURE",
  * //       },
  * //     },
  * //   ],

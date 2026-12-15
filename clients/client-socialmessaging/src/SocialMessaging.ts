@@ -53,6 +53,11 @@ import {
   DeleteWhatsAppMessageTemplateCommand,
 } from "./commands/DeleteWhatsAppMessageTemplateCommand";
 import {
+  type DeleteWhatsAppUsernameCommandInput,
+  type DeleteWhatsAppUsernameCommandOutput,
+  DeleteWhatsAppUsernameCommand,
+} from "./commands/DeleteWhatsAppUsernameCommand";
+import {
   type DeprecateWhatsAppFlowCommandInput,
   type DeprecateWhatsAppFlowCommandOutput,
   DeprecateWhatsAppFlowCommand,
@@ -133,6 +138,11 @@ import {
   ListWhatsAppTemplateLibraryCommand,
 } from "./commands/ListWhatsAppTemplateLibraryCommand";
 import {
+  type ListWhatsAppUsernameSuggestionsCommandInput,
+  type ListWhatsAppUsernameSuggestionsCommandOutput,
+  ListWhatsAppUsernameSuggestionsCommand,
+} from "./commands/ListWhatsAppUsernameSuggestionsCommand";
+import {
   type PostWhatsAppMessageMediaCommandInput,
   type PostWhatsAppMessageMediaCommandOutput,
   PostWhatsAppMessageMediaCommand,
@@ -197,6 +207,11 @@ import {
   type UpdateWhatsAppMessageTemplateCommandOutput,
   UpdateWhatsAppMessageTemplateCommand,
 } from "./commands/UpdateWhatsAppMessageTemplateCommand";
+import {
+  type UpdateWhatsAppUsernameCommandInput,
+  type UpdateWhatsAppUsernameCommandOutput,
+  UpdateWhatsAppUsernameCommand,
+} from "./commands/UpdateWhatsAppUsernameCommand";
 import { paginateListLinkedWhatsAppBusinessAccounts } from "./pagination/ListLinkedWhatsAppBusinessAccountsPaginator";
 import { paginateListWhatsAppFlowAssets } from "./pagination/ListWhatsAppFlowAssetsPaginator";
 import { paginateListWhatsAppFlows } from "./pagination/ListWhatsAppFlowsPaginator";
@@ -214,6 +229,7 @@ const commands = {
   DeleteWhatsAppFlowCommand,
   DeleteWhatsAppMessageMediaCommand,
   DeleteWhatsAppMessageTemplateCommand,
+  DeleteWhatsAppUsernameCommand,
   DeprecateWhatsAppFlowCommand,
   DisassociateWhatsAppBusinessAccountCommand,
   GetLinkedWhatsAppBusinessAccountCommand,
@@ -230,6 +246,7 @@ const commands = {
   ListWhatsAppFlowsCommand,
   ListWhatsAppMessageTemplatesCommand,
   ListWhatsAppTemplateLibraryCommand,
+  ListWhatsAppUsernameSuggestionsCommand,
   PostWhatsAppMessageMediaCommand,
   PublishWhatsAppFlowCommand,
   PutWhatsAppBusinessAccountEventDestinationsCommand,
@@ -243,6 +260,7 @@ const commands = {
   UpdateWhatsAppFlowCommand,
   UpdateWhatsAppFlowAssetsCommand,
   UpdateWhatsAppMessageTemplateCommand,
+  UpdateWhatsAppUsernameCommand,
 };
 const paginators = {
   paginateListLinkedWhatsAppBusinessAccounts,
@@ -412,6 +430,23 @@ export interface SocialMessaging {
     args: DeleteWhatsAppMessageTemplateCommandInput,
     options: SocialMessagingRequestOptions,
     cb: (err: any, data?: DeleteWhatsAppMessageTemplateCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link DeleteWhatsAppUsernameCommand}
+   */
+  deleteWhatsAppUsername(
+    args: DeleteWhatsAppUsernameCommandInput,
+    options?: SocialMessagingRequestOptions
+  ): Promise<DeleteWhatsAppUsernameCommandOutput>;
+  deleteWhatsAppUsername(
+    args: DeleteWhatsAppUsernameCommandInput,
+    cb: (err: any, data?: DeleteWhatsAppUsernameCommandOutput) => void
+  ): void;
+  deleteWhatsAppUsername(
+    args: DeleteWhatsAppUsernameCommandInput,
+    options: SocialMessagingRequestOptions,
+    cb: (err: any, data?: DeleteWhatsAppUsernameCommandOutput) => void
   ): void;
 
   /**
@@ -688,6 +723,23 @@ export interface SocialMessaging {
   ): void;
 
   /**
+   * @see {@link ListWhatsAppUsernameSuggestionsCommand}
+   */
+  listWhatsAppUsernameSuggestions(
+    args: ListWhatsAppUsernameSuggestionsCommandInput,
+    options?: SocialMessagingRequestOptions
+  ): Promise<ListWhatsAppUsernameSuggestionsCommandOutput>;
+  listWhatsAppUsernameSuggestions(
+    args: ListWhatsAppUsernameSuggestionsCommandInput,
+    cb: (err: any, data?: ListWhatsAppUsernameSuggestionsCommandOutput) => void
+  ): void;
+  listWhatsAppUsernameSuggestions(
+    args: ListWhatsAppUsernameSuggestionsCommandInput,
+    options: SocialMessagingRequestOptions,
+    cb: (err: any, data?: ListWhatsAppUsernameSuggestionsCommandOutput) => void
+  ): void;
+
+  /**
    * @see {@link PostWhatsAppMessageMediaCommand}
    */
   postWhatsAppMessageMedia(
@@ -906,6 +958,23 @@ export interface SocialMessaging {
     args: UpdateWhatsAppMessageTemplateCommandInput,
     options: SocialMessagingRequestOptions,
     cb: (err: any, data?: UpdateWhatsAppMessageTemplateCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link UpdateWhatsAppUsernameCommand}
+   */
+  updateWhatsAppUsername(
+    args: UpdateWhatsAppUsernameCommandInput,
+    options?: SocialMessagingRequestOptions
+  ): Promise<UpdateWhatsAppUsernameCommandOutput>;
+  updateWhatsAppUsername(
+    args: UpdateWhatsAppUsernameCommandInput,
+    cb: (err: any, data?: UpdateWhatsAppUsernameCommandOutput) => void
+  ): void;
+  updateWhatsAppUsername(
+    args: UpdateWhatsAppUsernameCommandInput,
+    options: SocialMessagingRequestOptions,
+    cb: (err: any, data?: UpdateWhatsAppUsernameCommandOutput) => void
   ): void;
 
   /**

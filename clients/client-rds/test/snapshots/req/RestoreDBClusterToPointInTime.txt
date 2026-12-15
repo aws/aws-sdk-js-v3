@@ -2,14 +2,14 @@ POST https://rds.us-east-1.amazonaws.com
 /
 
 content-type: application/x-www-form-urlencoded
-content-length: 2820
+content-length: 5403
 x-amz-user-agent: aws-sdk-js/3.___._
 user-agent: aws-sdk-js/3.___._ ua/2.1 lang/js md/nodejs#_.__ api/rds#_.__ m/E,e
 host: rds.us-east-1.amazonaws.com
 amz-sdk-invocation-id: 1111abcd-uuid-uuid-uuid-000000001111
 amz-sdk-request: attempt=1; max=3
 x-amz-date: 19991231T235959Z
-x-amz-content-sha256: 3ee326814f4b51938e8731994c3139ec4e7bacbfaa153a60c6841d9f89aac82d
+x-amz-content-sha256: 90a3ddfd41834fe4c7fb3ca3929d32dc33b9ca3851eb986d82a52de9b58813d5
 authorization: AWS4-HMAC-SHA256 Credential=***/19991231/us-east-1/rds/aws4_request, SignedHeaders=amz-sdk-invocation-id;amz-sdk-request;content-length;content-type;host;x-amz-content-sha256;x-amz-date;x-amz-user-agent, Signature=***
 
 [string (query)]
@@ -80,4 +80,28 @@ AssociatedRoles.DBClusterAssociatedRole.1.FeatureName=__FeatureName__&
 AssociatedRoles.DBClusterAssociatedRole.2.RoleArn=__RoleArn__&
 AssociatedRoles.DBClusterAssociatedRole.2.FeatureName=__FeatureName__&
 AssociatedRoles.DBClusterAssociatedRole.3.RoleArn=__RoleArn__&
-AssociatedRoles.DBClusterAssociatedRole.3.FeatureName=__FeatureName__
+AssociatedRoles.DBClusterAssociatedRole.3.FeatureName=__FeatureName__&
+DataGroupRestoreConfigurations.DataGroupRestoreConfiguration.1.DataGroupIdentifier=__DataGroupIdentifier__&
+DataGroupRestoreConfigurations.DataGroupRestoreConfiguration.1.AdditionalEncryptionContext.entry.1.key=key1&
+DataGroupRestoreConfigurations.DataGroupRestoreConfiguration.1.AdditionalEncryptionContext.entry.1.value=__value__&
+DataGroupRestoreConfigurations.DataGroupRestoreConfiguration.1.AdditionalEncryptionContext.entry.2.key=key2&
+DataGroupRestoreConfigurations.DataGroupRestoreConfiguration.1.AdditionalEncryptionContext.entry.2.value=__value__&
+DataGroupRestoreConfigurations.DataGroupRestoreConfiguration.1.AdditionalEncryptionContext.entry.3.key=key3&
+DataGroupRestoreConfigurations.DataGroupRestoreConfiguration.1.AdditionalEncryptionContext.entry.3.value=__value__&
+DataGroupRestoreConfigurations.DataGroupRestoreConfiguration.1.KmsKeyId=__KmsKeyId__&
+DataGroupRestoreConfigurations.DataGroupRestoreConfiguration.2.DataGroupIdentifier=__DataGroupIdentifier__&
+DataGroupRestoreConfigurations.DataGroupRestoreConfiguration.2.AdditionalEncryptionContext.entry.1.key=key1&
+DataGroupRestoreConfigurations.DataGroupRestoreConfiguration.2.AdditionalEncryptionContext.entry.1.value=__value__&
+DataGroupRestoreConfigurations.DataGroupRestoreConfiguration.2.AdditionalEncryptionContext.entry.2.key=key2&
+DataGroupRestoreConfigurations.DataGroupRestoreConfiguration.2.AdditionalEncryptionContext.entry.2.value=__value__&
+DataGroupRestoreConfigurations.DataGroupRestoreConfiguration.2.AdditionalEncryptionContext.entry.3.key=key3&
+DataGroupRestoreConfigurations.DataGroupRestoreConfiguration.2.AdditionalEncryptionContext.entry.3.value=__value__&
+DataGroupRestoreConfigurations.DataGroupRestoreConfiguration.2.KmsKeyId=__KmsKeyId__&
+DataGroupRestoreConfigurations.DataGroupRestoreConfiguration.3.DataGroupIdentifier=__DataGroupIdentifier__&
+DataGroupRestoreConfigurations.DataGroupRestoreConfiguration.3.AdditionalEncryptionContext.entry.1.key=key1&
+DataGroupRestoreConfigurations.DataGroupRestoreConfiguration.3.AdditionalEncryptionContext.entry.1.value=__value__&
+DataGroupRestoreConfigurations.DataGroupRestoreConfiguration.3.AdditionalEncryptionContext.entry.2.key=key2&
+DataGroupRestoreConfigurations.DataGroupRestoreConfiguration.3.AdditionalEncryptionContext.entry.2.value=__value__&
+DataGroupRestoreConfigurations.DataGroupRestoreConfiguration.3.AdditionalEncryptionContext.entry.3.key=key3&
+DataGroupRestoreConfigurations.DataGroupRestoreConfiguration.3.AdditionalEncryptionContext.entry.3.value=__value__&
+DataGroupRestoreConfigurations.DataGroupRestoreConfiguration.3.KmsKeyId=__KmsKeyId__

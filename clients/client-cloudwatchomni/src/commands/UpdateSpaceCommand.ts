@@ -2,7 +2,7 @@
 import type { MetadataBearer as __MetadataBearer } from "@smithy/types";
 
 import { _ep0, _mw0, command } from "../commandBuilder";
-import type { UpdateSpaceInput, UpdateSpaceOutput } from "../models/models_0";
+import type { UpdateSpaceInput, UpdateSpaceOutput } from "../models/models_1";
 import { UpdateSpace$ } from "../schemas/schemas_0";
 
 /**
@@ -36,6 +36,9 @@ export interface UpdateSpaceCommandOutput extends UpdateSpaceOutput, __MetadataB
  * const client = new CloudWatchOmniClient(config);
  * const input = { // UpdateSpaceInput
  *   spaceId: "STRING_VALUE", // required
+ *   identityCenterConfiguration: { // SpaceIdentityCenterConfiguration
+ *     region: "STRING_VALUE", // required
+ *   },
  *   name: "STRING_VALUE",
  *   agentCoreEvaluationRoleArn: "STRING_VALUE",
  *   encryptionConfiguration: { // EncryptionConfiguration
@@ -52,6 +55,9 @@ export interface UpdateSpaceCommandOutput extends UpdateSpaceOutput, __MetadataB
  * //     spaceArn: "STRING_VALUE", // required
  * //     domainArn: "STRING_VALUE",
  * //     region: "STRING_VALUE", // required
+ * //     identityCenterConfiguration: { // SpaceIdentityCenterConfiguration
+ * //       region: "STRING_VALUE", // required
+ * //     },
  * //     ownerAccountId: "STRING_VALUE", // required
  * //     dataAccessRoleArn: "STRING_VALUE", // required
  * //     createdAt: new Date("TIMESTAMP"), // required

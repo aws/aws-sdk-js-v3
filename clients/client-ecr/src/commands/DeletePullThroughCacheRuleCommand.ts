@@ -45,6 +45,7 @@ export interface DeletePullThroughCacheRuleCommandOutput extends DeletePullThrou
  * //   registryId: "STRING_VALUE",
  * //   credentialArn: "STRING_VALUE",
  * //   customRoleArn: "STRING_VALUE",
+ * //   upstreamRoleArn: "STRING_VALUE",
  * //   upstreamRepositoryPrefix: "STRING_VALUE",
  * // };
  *

@@ -55,6 +55,14 @@ import {
   resolveHttpAuthSchemeConfig,
 } from "./auth/httpAuthSchemeProvider";
 import type {
+  BatchGetOmniSloReportCommandInput,
+  BatchGetOmniSloReportCommandOutput,
+} from "./commands/BatchGetOmniSloReportCommand";
+import type {
+  CompleteExperimentRunCommandInput,
+  CompleteExperimentRunCommandOutput,
+} from "./commands/CompleteExperimentRunCommand";
+import type {
   CreateAccessGrantCommandInput,
   CreateAccessGrantCommandOutput,
 } from "./commands/CreateAccessGrantCommand";
@@ -72,18 +80,25 @@ import type {
   CreateDomainForOrganizationCommandInput,
   CreateDomainForOrganizationCommandOutput,
 } from "./commands/CreateDomainForOrganizationCommand";
+import type { CreateExperimentCommandInput, CreateExperimentCommandOutput } from "./commands/CreateExperimentCommand";
 import type {
   CreateIntegrationCommandInput,
   CreateIntegrationCommandOutput,
 } from "./commands/CreateIntegrationCommand";
+import type { CreateLookupCommandInput, CreateLookupCommandOutput } from "./commands/CreateLookupCommand";
 import type {
   CreateOmniDashboardCommandInput,
   CreateOmniDashboardCommandOutput,
 } from "./commands/CreateOmniDashboardCommand";
+import type { CreateOmniSloCommandInput, CreateOmniSloCommandOutput } from "./commands/CreateOmniSloCommand";
 import type {
   CreateOneTimeDeepLinkCodeCommandInput,
   CreateOneTimeDeepLinkCodeCommandOutput,
 } from "./commands/CreateOneTimeDeepLinkCodeCommand";
+import type {
+  CreateProvisioningRolesForOrganizationCommandInput,
+  CreateProvisioningRolesForOrganizationCommandOutput,
+} from "./commands/CreateProvisioningRolesForOrganizationCommand";
 import type { CreateSpaceCommandInput, CreateSpaceCommandOutput } from "./commands/CreateSpaceCommand";
 import type { CreateViewCommandInput, CreateViewCommandOutput } from "./commands/CreateViewCommand";
 import type {
@@ -104,14 +119,21 @@ import type {
   DeleteDomainForOrganizationCommandInput,
   DeleteDomainForOrganizationCommandOutput,
 } from "./commands/DeleteDomainForOrganizationCommand";
+import type { DeleteExperimentCommandInput, DeleteExperimentCommandOutput } from "./commands/DeleteExperimentCommand";
+import type {
+  DeleteExperimentRunCommandInput,
+  DeleteExperimentRunCommandOutput,
+} from "./commands/DeleteExperimentRunCommand";
 import type {
   DeleteIntegrationCommandInput,
   DeleteIntegrationCommandOutput,
 } from "./commands/DeleteIntegrationCommand";
+import type { DeleteLookupCommandInput, DeleteLookupCommandOutput } from "./commands/DeleteLookupCommand";
 import type {
   DeleteOmniDashboardCommandInput,
   DeleteOmniDashboardCommandOutput,
 } from "./commands/DeleteOmniDashboardCommand";
+import type { DeleteOmniSloCommandInput, DeleteOmniSloCommandOutput } from "./commands/DeleteOmniSloCommand";
 import type { DeleteSpaceCommandInput, DeleteSpaceCommandOutput } from "./commands/DeleteSpaceCommand";
 import type { DeleteViewCommandInput, DeleteViewCommandOutput } from "./commands/DeleteViewCommand";
 import type { GetAccessGrantCommandInput, GetAccessGrantCommandOutput } from "./commands/GetAccessGrantCommand";
@@ -127,12 +149,17 @@ import type {
   GetDomainForOrganizationCommandInput,
   GetDomainForOrganizationCommandOutput,
 } from "./commands/GetDomainForOrganizationCommand";
+import type { GetExperimentCommandInput, GetExperimentCommandOutput } from "./commands/GetExperimentCommand";
+import type { GetExperimentRunCommandInput, GetExperimentRunCommandOutput } from "./commands/GetExperimentRunCommand";
 import type { GetIntegrationCommandInput, GetIntegrationCommandOutput } from "./commands/GetIntegrationCommand";
 import type {
   GetIntelligenceConfigurationCommandInput,
   GetIntelligenceConfigurationCommandOutput,
 } from "./commands/GetIntelligenceConfigurationCommand";
+import type { GetLookupCommandInput, GetLookupCommandOutput } from "./commands/GetLookupCommand";
+import type { GetLookupDataCommandInput, GetLookupDataCommandOutput } from "./commands/GetLookupDataCommand";
 import type { GetOmniDashboardCommandInput, GetOmniDashboardCommandOutput } from "./commands/GetOmniDashboardCommand";
+import type { GetOmniSloCommandInput, GetOmniSloCommandOutput } from "./commands/GetOmniSloCommand";
 import type { GetSpaceCommandInput, GetSpaceCommandOutput } from "./commands/GetSpaceCommand";
 import type {
   GetSpaceCredentialsForOrganizationCommandInput,
@@ -153,16 +180,25 @@ import type {
   ListAccessProfilesCommandOutput,
 } from "./commands/ListAccessProfilesCommand";
 import type { ListAlertsCommandInput, ListAlertsCommandOutput } from "./commands/ListAlertsCommand";
+import type { ListAnomaliesCommandInput, ListAnomaliesCommandOutput } from "./commands/ListAnomaliesCommand";
 import type {
   ListDomainAccessGrantsForOrganizationCommandInput,
   ListDomainAccessGrantsForOrganizationCommandOutput,
 } from "./commands/ListDomainAccessGrantsForOrganizationCommand";
 import type { ListDomainsCommandInput, ListDomainsCommandOutput } from "./commands/ListDomainsCommand";
+import type {
+  ListExperimentRunsCommandInput,
+  ListExperimentRunsCommandOutput,
+} from "./commands/ListExperimentRunsCommand";
+import type { ListExperimentsCommandInput, ListExperimentsCommandOutput } from "./commands/ListExperimentsCommand";
 import type { ListIntegrationsCommandInput, ListIntegrationsCommandOutput } from "./commands/ListIntegrationsCommand";
+import type { ListLookupsCommandInput, ListLookupsCommandOutput } from "./commands/ListLookupsCommand";
+import type { ListObservationsCommandInput, ListObservationsCommandOutput } from "./commands/ListObservationsCommand";
 import type {
   ListOmniDashboardsCommandInput,
   ListOmniDashboardsCommandOutput,
 } from "./commands/ListOmniDashboardsCommand";
+import type { ListOmniSlosCommandInput, ListOmniSlosCommandOutput } from "./commands/ListOmniSlosCommand";
 import type { ListSpacesCommandInput, ListSpacesCommandOutput } from "./commands/ListSpacesCommand";
 import type {
   ListSpacesForOrganizationCommandInput,
@@ -178,10 +214,18 @@ import type {
 } from "./commands/ListTelemetryQuerySessionsCommand";
 import type { ListViewsCommandInput, ListViewsCommandOutput } from "./commands/ListViewsCommand";
 import type {
+  PutExperimentRunResultsCommandInput,
+  PutExperimentRunResultsCommandOutput,
+} from "./commands/PutExperimentRunResultsCommand";
+import type {
   PutIntelligenceConfigurationCommandInput,
   PutIntelligenceConfigurationCommandOutput,
 } from "./commands/PutIntelligenceConfigurationCommand";
 import type { SearchPrincipalsCommandInput, SearchPrincipalsCommandOutput } from "./commands/SearchPrincipalsCommand";
+import type {
+  StartExperimentRunCommandInput,
+  StartExperimentRunCommandOutput,
+} from "./commands/StartExperimentRunCommand";
 import type {
   StartTelemetryQueryCommandInput,
   StartTelemetryQueryCommandOutput,
@@ -191,6 +235,10 @@ import type {
   StartTelemetryQuerySessionCommandOutput,
 } from "./commands/StartTelemetryQuerySessionCommand";
 import type {
+  StopExperimentRunCommandInput,
+  StopExperimentRunCommandOutput,
+} from "./commands/StopExperimentRunCommand";
+import type {
   StopTelemetryQueryCommandInput,
   StopTelemetryQueryCommandOutput,
 } from "./commands/StopTelemetryQueryCommand";
@@ -198,6 +246,7 @@ import type {
   StopTelemetryQuerySessionCommandInput,
   StopTelemetryQuerySessionCommandOutput,
 } from "./commands/StopTelemetryQuerySessionCommand";
+import type { SubmitFeedbackCommandInput, SubmitFeedbackCommandOutput } from "./commands/SubmitFeedbackCommand";
 import type {
   UpdateAccessProfileCommandInput,
   UpdateAccessProfileCommandOutput,
@@ -208,14 +257,17 @@ import type {
   UpdateDomainForOrganizationCommandInput,
   UpdateDomainForOrganizationCommandOutput,
 } from "./commands/UpdateDomainForOrganizationCommand";
+import type { UpdateExperimentCommandInput, UpdateExperimentCommandOutput } from "./commands/UpdateExperimentCommand";
 import type {
   UpdateIntegrationCommandInput,
   UpdateIntegrationCommandOutput,
 } from "./commands/UpdateIntegrationCommand";
+import type { UpdateLookupCommandInput, UpdateLookupCommandOutput } from "./commands/UpdateLookupCommand";
 import type {
   UpdateOmniDashboardCommandInput,
   UpdateOmniDashboardCommandOutput,
 } from "./commands/UpdateOmniDashboardCommand";
+import type { UpdateOmniSloCommandInput, UpdateOmniSloCommandOutput } from "./commands/UpdateOmniSloCommand";
 import type { UpdateSpaceCommandInput, UpdateSpaceCommandOutput } from "./commands/UpdateSpaceCommand";
 import type { UpdateViewCommandInput, UpdateViewCommandOutput } from "./commands/UpdateViewCommand";
 import {
@@ -233,15 +285,21 @@ export { __Client };
  * @public
  */
 export type ServiceInputTypes =
+  | BatchGetOmniSloReportCommandInput
+  | CompleteExperimentRunCommandInput
   | CreateAccessGrantCommandInput
   | CreateAccessProfileCommandInput
   | CreateAlertCommandInput
   | CreateDomainAccessGrantForOrganizationCommandInput
   | CreateDomainCommandInput
   | CreateDomainForOrganizationCommandInput
+  | CreateExperimentCommandInput
   | CreateIntegrationCommandInput
+  | CreateLookupCommandInput
   | CreateOmniDashboardCommandInput
+  | CreateOmniSloCommandInput
   | CreateOneTimeDeepLinkCodeCommandInput
+  | CreateProvisioningRolesForOrganizationCommandInput
   | CreateSpaceCommandInput
   | CreateViewCommandInput
   | DeleteAccessGrantCommandInput
@@ -250,8 +308,12 @@ export type ServiceInputTypes =
   | DeleteDomainAccessGrantForOrganizationCommandInput
   | DeleteDomainCommandInput
   | DeleteDomainForOrganizationCommandInput
+  | DeleteExperimentCommandInput
+  | DeleteExperimentRunCommandInput
   | DeleteIntegrationCommandInput
+  | DeleteLookupCommandInput
   | DeleteOmniDashboardCommandInput
+  | DeleteOmniSloCommandInput
   | DeleteSpaceCommandInput
   | DeleteViewCommandInput
   | GetAccessGrantCommandInput
@@ -261,9 +323,14 @@ export type ServiceInputTypes =
   | GetDomainAccessGrantForOrganizationCommandInput
   | GetDomainCommandInput
   | GetDomainForOrganizationCommandInput
+  | GetExperimentCommandInput
+  | GetExperimentRunCommandInput
   | GetIntegrationCommandInput
   | GetIntelligenceConfigurationCommandInput
+  | GetLookupCommandInput
+  | GetLookupDataCommandInput
   | GetOmniDashboardCommandInput
+  | GetOmniSloCommandInput
   | GetSpaceCommandInput
   | GetSpaceCredentialsForOrganizationCommandInput
   | GetSpaceDataAccessCommandInput
@@ -272,27 +339,40 @@ export type ServiceInputTypes =
   | ListAccessGrantsCommandInput
   | ListAccessProfilesCommandInput
   | ListAlertsCommandInput
+  | ListAnomaliesCommandInput
   | ListDomainAccessGrantsForOrganizationCommandInput
   | ListDomainsCommandInput
+  | ListExperimentRunsCommandInput
+  | ListExperimentsCommandInput
   | ListIntegrationsCommandInput
+  | ListLookupsCommandInput
+  | ListObservationsCommandInput
   | ListOmniDashboardsCommandInput
+  | ListOmniSlosCommandInput
   | ListSpacesCommandInput
   | ListSpacesForOrganizationCommandInput
   | ListTelemetryFieldsCommandInput
   | ListTelemetryQuerySessionsCommandInput
   | ListViewsCommandInput
+  | PutExperimentRunResultsCommandInput
   | PutIntelligenceConfigurationCommandInput
   | SearchPrincipalsCommandInput
+  | StartExperimentRunCommandInput
   | StartTelemetryQueryCommandInput
   | StartTelemetryQuerySessionCommandInput
+  | StopExperimentRunCommandInput
   | StopTelemetryQueryCommandInput
   | StopTelemetryQuerySessionCommandInput
+  | SubmitFeedbackCommandInput
   | UpdateAccessProfileCommandInput
   | UpdateAlertCommandInput
   | UpdateDomainCommandInput
   | UpdateDomainForOrganizationCommandInput
+  | UpdateExperimentCommandInput
   | UpdateIntegrationCommandInput
+  | UpdateLookupCommandInput
   | UpdateOmniDashboardCommandInput
+  | UpdateOmniSloCommandInput
   | UpdateSpaceCommandInput
   | UpdateViewCommandInput;
 
@@ -300,15 +380,21 @@ export type ServiceInputTypes =
  * @public
  */
 export type ServiceOutputTypes =
+  | BatchGetOmniSloReportCommandOutput
+  | CompleteExperimentRunCommandOutput
   | CreateAccessGrantCommandOutput
   | CreateAccessProfileCommandOutput
   | CreateAlertCommandOutput
   | CreateDomainAccessGrantForOrganizationCommandOutput
   | CreateDomainCommandOutput
   | CreateDomainForOrganizationCommandOutput
+  | CreateExperimentCommandOutput
   | CreateIntegrationCommandOutput
+  | CreateLookupCommandOutput
   | CreateOmniDashboardCommandOutput
+  | CreateOmniSloCommandOutput
   | CreateOneTimeDeepLinkCodeCommandOutput
+  | CreateProvisioningRolesForOrganizationCommandOutput
   | CreateSpaceCommandOutput
   | CreateViewCommandOutput
   | DeleteAccessGrantCommandOutput
@@ -317,8 +403,12 @@ export type ServiceOutputTypes =
   | DeleteDomainAccessGrantForOrganizationCommandOutput
   | DeleteDomainCommandOutput
   | DeleteDomainForOrganizationCommandOutput
+  | DeleteExperimentCommandOutput
+  | DeleteExperimentRunCommandOutput
   | DeleteIntegrationCommandOutput
+  | DeleteLookupCommandOutput
   | DeleteOmniDashboardCommandOutput
+  | DeleteOmniSloCommandOutput
   | DeleteSpaceCommandOutput
   | DeleteViewCommandOutput
   | GetAccessGrantCommandOutput
@@ -328,9 +418,14 @@ export type ServiceOutputTypes =
   | GetDomainAccessGrantForOrganizationCommandOutput
   | GetDomainCommandOutput
   | GetDomainForOrganizationCommandOutput
+  | GetExperimentCommandOutput
+  | GetExperimentRunCommandOutput
   | GetIntegrationCommandOutput
   | GetIntelligenceConfigurationCommandOutput
+  | GetLookupCommandOutput
+  | GetLookupDataCommandOutput
   | GetOmniDashboardCommandOutput
+  | GetOmniSloCommandOutput
   | GetSpaceCommandOutput
   | GetSpaceCredentialsForOrganizationCommandOutput
   | GetSpaceDataAccessCommandOutput
@@ -339,27 +434,40 @@ export type ServiceOutputTypes =
   | ListAccessGrantsCommandOutput
   | ListAccessProfilesCommandOutput
   | ListAlertsCommandOutput
+  | ListAnomaliesCommandOutput
   | ListDomainAccessGrantsForOrganizationCommandOutput
   | ListDomainsCommandOutput
+  | ListExperimentRunsCommandOutput
+  | ListExperimentsCommandOutput
   | ListIntegrationsCommandOutput
+  | ListLookupsCommandOutput
+  | ListObservationsCommandOutput
   | ListOmniDashboardsCommandOutput
+  | ListOmniSlosCommandOutput
   | ListSpacesCommandOutput
   | ListSpacesForOrganizationCommandOutput
   | ListTelemetryFieldsCommandOutput
   | ListTelemetryQuerySessionsCommandOutput
   | ListViewsCommandOutput
+  | PutExperimentRunResultsCommandOutput
   | PutIntelligenceConfigurationCommandOutput
   | SearchPrincipalsCommandOutput
+  | StartExperimentRunCommandOutput
   | StartTelemetryQueryCommandOutput
   | StartTelemetryQuerySessionCommandOutput
+  | StopExperimentRunCommandOutput
   | StopTelemetryQueryCommandOutput
   | StopTelemetryQuerySessionCommandOutput
+  | SubmitFeedbackCommandOutput
   | UpdateAccessProfileCommandOutput
   | UpdateAlertCommandOutput
   | UpdateDomainCommandOutput
   | UpdateDomainForOrganizationCommandOutput
+  | UpdateExperimentCommandOutput
   | UpdateIntegrationCommandOutput
+  | UpdateLookupCommandOutput
   | UpdateOmniDashboardCommandOutput
+  | UpdateOmniSloCommandOutput
   | UpdateSpaceCommandOutput
   | UpdateViewCommandOutput;
 

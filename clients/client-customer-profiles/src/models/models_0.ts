@@ -24,6 +24,10 @@ import type {
   IdentityResolutionJobStatus,
   Include,
   IncludeOptions,
+  IntentDomain,
+  IntentErrorCode,
+  IntentFilterComparisonOperator,
+  IntentType,
   JobScheduleDayOfTheWeek,
   LayoutType,
   MarketoConnectorOperator,
@@ -1307,6 +1311,107 @@ export interface BatchGetCalculatedAttributeForProfileResponse {
    * @public
    */
   ConditionOverrides?: ConditionOverrides | undefined;
+}
+
+/**
+ * @public
+ */
+export interface BatchGetIntentForProfileRequest {
+  /**
+   * <p>The unique name of the Customer Profiles domain.</p>
+   * @public
+   */
+  DomainName: string | undefined;
+
+  /**
+   * <p>The intent domain of the intent definition. The only supported value is <code>DEFAULT</code>.</p>
+   * @public
+   */
+  IntentDomain: IntentDomain | undefined;
+
+  /**
+   * <p>A list of intent types to generate. Intent types that aren't enabled in the intent definition are returned in <code>Errors</code> with the <code>INTENT_NOT_ENABLED</code> error code.</p>
+   * @public
+   */
+  Intents: IntentType[] | undefined;
+
+  /**
+   * <p>A searchable identifier of a customer profile. You can use a predefined key, such as <code>_profileId</code>, <code>_phone</code>, or <code>_email</code>, or a custom-defined key. For more information, see <a href="https://docs.aws.amazon.com/connect/latest/adminguide/mapping-key-definitions.html#object-type-mapping-default-search-keys">Key
+   *             definitions in Customer Profiles object type mappings</a>.</p>
+   * @public
+   */
+  KeyName: string | undefined;
+
+  /**
+   * <p>A list of key values. Provide one value for each field of the search key.</p>
+   * @public
+   */
+  KeyValues: string[] | undefined;
+}
+
+/**
+ * <p>An error for an intent type that couldn't be generated.</p>
+ * @public
+ */
+export interface IntentError {
+  /**
+   * <p>The intent type that couldn't be generated.</p>
+   * @public
+   */
+  IntentType: IntentType | undefined;
+
+  /**
+   * <p>The error code that describes why the intent couldn't be generated.</p>
+   * @public
+   */
+  Code: IntentErrorCode | undefined;
+
+  /**
+   * <p>A message that describes the error.</p>
+   * @public
+   */
+  Message?: string | undefined;
+}
+
+/**
+ * <p>An intent generated for a profile.</p>
+ * @public
+ */
+export interface IntentResult {
+  /**
+   * <p>The intent type.</p>
+   * @public
+   */
+  IntentType: IntentType | undefined;
+
+  /**
+   * <p>A natural language summary of the intent. This is returned for the <code>WEB_SESSION_SUMMARY</code> and <code>LAST_SEARCH_INTENT</code> intent types.</p>
+   * @public
+   */
+  Summary?: string | undefined;
+
+  /**
+   * <p>The classification of the intent, such as <code>HIGH</code> or <code>LOW</code>. This is returned for the <code>PRICE_SENSITIVITY</code> and <code>UPGRADE_UPSELL_PROPENSITY</code> intent types.</p>
+   * @public
+   */
+  Value?: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface BatchGetIntentForProfileResponse {
+  /**
+   * <p>A list of the intents that were generated. The list is empty if no intent could be generated.</p>
+   * @public
+   */
+  Intents: IntentResult[] | undefined;
+
+  /**
+   * <p>A list of errors for the requested intent types that couldn't be generated. The list is empty if every requested intent was generated.</p>
+   * @public
+   */
+  Errors: IntentError[] | undefined;
 }
 
 /**
@@ -2914,6 +3019,88 @@ export interface CreateDomainLayoutResponse {
 /**
  * @public
  */
+export interface CreateDomainReplicaDefinitionRequest {
+  /**
+   * <p>The unique name of the domain.</p>
+   * @public
+   */
+  DomainName: string | undefined;
+
+  /**
+   * <p>The Region to replicate the domain to. If you call this API in US East (N. Virginia), this
+   *          must be US West (Oregon), and the other way around.</p>
+   * @public
+   */
+  Region: string | undefined;
+
+  /**
+   * <p>The customer managed AWS Key Management Service key ARN in the replica Region. Customer Profiles uses this key to encrypt
+   *          the domain's data in the replica Region. You cannot change this value after the replica
+   *          definition is created.</p>
+   * @public
+   */
+  KmsKey: string | undefined;
+
+  /**
+   * <p>The URL of the SQS dead letter queue in the replica Region, which is used for reporting
+   *          errors associated with ingesting data from third party applications.</p>
+   * @public
+   */
+  DeadLetterQueueUrl?: string | undefined;
+}
+
+/**
+ * <p>The configuration for replicating a domain to a replica Region.</p>
+ * @public
+ */
+export interface DomainReplicaDefinition {
+  /**
+   * <p>The Region that the domain is replicated to.</p>
+   * @public
+   */
+  Region: string | undefined;
+
+  /**
+   * <p>The customer managed AWS Key Management Service key ARN in the replica Region that is used to encrypt the
+   *          domain's data in the replica Region.</p>
+   * @public
+   */
+  KmsKey: string | undefined;
+
+  /**
+   * <p>The URL of the SQS dead letter queue in the replica Region, which is used for reporting
+   *          errors associated with ingesting data from third party applications.</p>
+   * @public
+   */
+  DeadLetterQueueUrl?: string | undefined;
+
+  /**
+   * <p>The timestamp of when the replica definition was created.</p>
+   * @public
+   */
+  CreatedAt: Date | undefined;
+
+  /**
+   * <p>The timestamp of when the replica definition was most recently updated.</p>
+   * @public
+   */
+  LastUpdatedAt: Date | undefined;
+}
+
+/**
+ * @public
+ */
+export interface CreateDomainReplicaDefinitionResponse {
+  /**
+   * <p>The replica definition that was created.</p>
+   * @public
+   */
+  DomainReplicaDefinition: DomainReplicaDefinition | undefined;
+}
+
+/**
+ * @public
+ */
 export interface CreateEventStreamRequest {
   /**
    * <p>The unique name of the domain.</p>
@@ -3071,6 +3258,84 @@ export interface EventTriggerLimits {
 }
 
 /**
+ * <p>Identifies an intent by its intent domain and intent type.</p>
+ * @public
+ */
+export interface Intent {
+  /**
+   * <p>The intent domain of the intent. The only supported value is <code>DEFAULT</code>.</p>
+   * @public
+   */
+  IntentDomain: IntentDomain | undefined;
+
+  /**
+   * <p>The intent type. You can use <code>PRICE_SENSITIVITY</code>, <code>UPGRADE_UPSELL_PROPENSITY</code>, or <code>LAST_SEARCH_INTENT</code>. <code>WEB_SESSION_SUMMARY</code> can't be used in an intent filter.</p>
+   * @public
+   */
+  Type: IntentType | undefined;
+}
+
+/**
+ * <p>A condition that an intent of a profile must meet.</p>
+ * @public
+ */
+export interface IntentFilterCondition {
+  /**
+   * <p>The intent to evaluate.</p>
+   * @public
+   */
+  Intent: Intent | undefined;
+
+  /**
+   * <p>The operator used to compare the intent against the values. For <code>PRICE_SENSITIVITY</code> and <code>UPGRADE_UPSELL_PROPENSITY</code>, use <code>INCLUSIVE</code>, <code>EXCLUSIVE</code>, <code>EQUAL</code>, <code>GREATER_THAN</code>, <code>GREATER_THAN_OR_EQUAL</code>, <code>LESS_THAN</code>, or <code>LESS_THAN_OR_EQUAL</code>. For <code>LAST_SEARCH_INTENT</code>, use <code>CONTAINS</code>.</p>
+   * @public
+   */
+  ComparisonOperator: IntentFilterComparisonOperator | undefined;
+
+  /**
+   * <p>A list of values used for comparison. For <code>PRICE_SENSITIVITY</code> and <code>UPGRADE_UPSELL_PROPENSITY</code>, specify exactly one value, <code>HIGH</code> or <code>LOW</code>. For <code>LAST_SEARCH_INTENT</code>, specify up to 10 search phrases. The condition is met if the last search intent of the profile contains any of the phrases.</p>
+   * @public
+   */
+  Values: string[] | undefined;
+}
+
+/**
+ * <p>A group of intent conditions that are combined using a logical operator.</p>
+ * @public
+ */
+export interface IntentFilterGroup {
+  /**
+   * <p>A list of intent conditions. You can specify up to 5 conditions, and each intent type can appear at most once in a group.</p>
+   * @public
+   */
+  Conditions: IntentFilterCondition[] | undefined;
+
+  /**
+   * <p>The operator used to combine the conditions in the group.</p>
+   * @public
+   */
+  LogicalOperator: EventTriggerLogicalOperator | undefined;
+}
+
+/**
+ * <p>Defines a filter on the intents of a profile. An event trigger with an intent filter triggers the destination only for profiles whose intents meet the filter.</p>
+ * @public
+ */
+export interface IntentFilterDefinition {
+  /**
+   * <p>A list of groups of intent conditions. Only one group is supported.</p>
+   * @public
+   */
+  Groups: IntentFilterGroup[] | undefined;
+
+  /**
+   * <p>The operator used to combine the groups.</p>
+   * @public
+   */
+  LogicalOperator: EventTriggerLogicalOperator | undefined;
+}
+
+/**
  * @public
  */
 export interface CreateEventTriggerRequest {
@@ -3110,6 +3375,12 @@ export interface CreateEventTriggerRequest {
    * @public
    */
   SegmentFilter?: string | undefined;
+
+  /**
+   * <p>Defines a filter on the intents of a profile. When set, the destination is triggered only if the event trigger conditions are met and the profile's intents also meet this filter. The intent types used in the filter must be enabled in the intent definition of the domain.</p>
+   * @public
+   */
+  IntentFilterDefinition?: IntentFilterDefinition | undefined;
 
   /**
    * <p>Defines limits controlling whether an event triggers the destination, based on ingestion
@@ -3159,6 +3430,12 @@ export interface CreateEventTriggerResponse {
    * @public
    */
   SegmentFilter?: string | undefined;
+
+  /**
+   * <p>The filter on the intents of a profile. The destination is triggered only for profiles whose intents meet this filter.</p>
+   * @public
+   */
+  IntentFilterDefinition?: IntentFilterDefinition | undefined;
 
   /**
    * <p>Defines limits controlling whether an event triggers the destination, based on ingestion
@@ -4599,6 +4876,28 @@ export interface DeleteIntegrationResponse {
 /**
  * @public
  */
+export interface DeleteIntentDefinitionRequest {
+  /**
+   * <p>The unique name of the Customer Profiles domain.</p>
+   * @public
+   */
+  DomainName: string | undefined;
+
+  /**
+   * <p>The intent domain of the intent definition. The only supported value is <code>DEFAULT</code>.</p>
+   * @public
+   */
+  IntentDomain: IntentDomain | undefined;
+}
+
+/**
+ * @public
+ */
+export interface DeleteIntentDefinitionResponse {}
+
+/**
+ * @public
+ */
 export interface DeleteProfileRequest {
   /**
    * <p>The unique identifier of a customer profile.</p>
@@ -5521,6 +5820,34 @@ export interface GetDomainObjectTypeResponse {
 /**
  * @public
  */
+export interface GetDomainReplicaDefinitionRequest {
+  /**
+   * <p>The unique name of the domain.</p>
+   * @public
+   */
+  DomainName: string | undefined;
+
+  /**
+   * <p>The replica Region of the definition to return.</p>
+   * @public
+   */
+  Region: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface GetDomainReplicaDefinitionResponse {
+  /**
+   * <p>The replica definition for the specified Region.</p>
+   * @public
+   */
+  DomainReplicaDefinition: DomainReplicaDefinition | undefined;
+}
+
+/**
+ * @public
+ */
 export interface GetEventStreamRequest {
   /**
    * <p>The unique name of the domain.</p>
@@ -5665,6 +5992,12 @@ export interface GetEventTriggerResponse {
    * @public
    */
   SegmentFilter?: string | undefined;
+
+  /**
+   * <p>The filter on the intents of a profile. The destination is triggered only for profiles whose intents meet this filter.</p>
+   * @public
+   */
+  IntentFilterDefinition?: IntentFilterDefinition | undefined;
 
   /**
    * <p>Defines limits controlling whether an event triggers the destination, based on ingestion
@@ -5967,6 +6300,193 @@ export interface GetIntegrationResponse {
    * @public
    */
   Scope?: Scope | undefined;
+}
+
+/**
+ * @public
+ */
+export interface GetIntentDefinitionRequest {
+  /**
+   * <p>The unique name of the Customer Profiles domain.</p>
+   * @public
+   */
+  DomainName: string | undefined;
+
+  /**
+   * <p>The intent domain of the intent definition. The only supported value is <code>DEFAULT</code>.</p>
+   * @public
+   */
+  IntentDomain: IntentDomain | undefined;
+}
+
+/**
+ * <p>The configuration of the <code>LAST_SEARCH_INTENT</code> intent type.</p>
+ * @public
+ */
+export interface LastSearchIntentConfig {
+  /**
+   * <p>Whether the intent type is enabled.</p>
+   * @public
+   */
+  Enabled: boolean | undefined;
+}
+
+/**
+ * <p>The configuration of the <code>PRICE_SENSITIVITY</code> intent type.</p>
+ * @public
+ */
+export interface PriceSensitivityConfig {
+  /**
+   * <p>Whether the intent type is enabled.</p>
+   * @public
+   */
+  Enabled: boolean | undefined;
+}
+
+/**
+ * <p>The configuration of the <code>UPGRADE_UPSELL_PROPENSITY</code> intent type.</p>
+ * @public
+ */
+export interface UpgradeUpsellPropensityConfig {
+  /**
+   * <p>Whether the intent type is enabled.</p>
+   * @public
+   */
+  Enabled: boolean | undefined;
+}
+
+/**
+ * <p>The configuration of the <code>WEB_SESSION_SUMMARY</code> intent type.</p>
+ * @public
+ */
+export interface WebSessionSummaryConfig {
+  /**
+   * <p>Whether the intent type is enabled.</p>
+   * @public
+   */
+  Enabled: boolean | undefined;
+}
+
+/**
+ * <p>The configuration of a single intent type. Specify exactly one member.</p>
+ * @public
+ */
+export type IntentConfig =
+  | IntentConfig.LastSearchIntentConfigMember
+  | IntentConfig.PriceSensitivityConfigMember
+  | IntentConfig.UpgradeUpsellPropensityConfigMember
+  | IntentConfig.WebSessionSummaryConfigMember
+  | IntentConfig.$UnknownMember;
+
+/**
+ * @public
+ */
+export namespace IntentConfig {
+  /**
+   * <p>The configuration of the <code>PRICE_SENSITIVITY</code> intent type.</p>
+   * @public
+   */
+  export interface PriceSensitivityConfigMember {
+    PriceSensitivityConfig: PriceSensitivityConfig;
+    WebSessionSummaryConfig?: never;
+    UpgradeUpsellPropensityConfig?: never;
+    LastSearchIntentConfig?: never;
+    $unknown?: never;
+  }
+
+  /**
+   * <p>The configuration of the <code>WEB_SESSION_SUMMARY</code> intent type.</p>
+   * @public
+   */
+  export interface WebSessionSummaryConfigMember {
+    PriceSensitivityConfig?: never;
+    WebSessionSummaryConfig: WebSessionSummaryConfig;
+    UpgradeUpsellPropensityConfig?: never;
+    LastSearchIntentConfig?: never;
+    $unknown?: never;
+  }
+
+  /**
+   * <p>The configuration of the <code>UPGRADE_UPSELL_PROPENSITY</code> intent type.</p>
+   * @public
+   */
+  export interface UpgradeUpsellPropensityConfigMember {
+    PriceSensitivityConfig?: never;
+    WebSessionSummaryConfig?: never;
+    UpgradeUpsellPropensityConfig: UpgradeUpsellPropensityConfig;
+    LastSearchIntentConfig?: never;
+    $unknown?: never;
+  }
+
+  /**
+   * <p>The configuration of the <code>LAST_SEARCH_INTENT</code> intent type.</p>
+   * @public
+   */
+  export interface LastSearchIntentConfigMember {
+    PriceSensitivityConfig?: never;
+    WebSessionSummaryConfig?: never;
+    UpgradeUpsellPropensityConfig?: never;
+    LastSearchIntentConfig: LastSearchIntentConfig;
+    $unknown?: never;
+  }
+
+  /**
+   * @public
+   */
+  export interface $UnknownMember {
+    PriceSensitivityConfig?: never;
+    WebSessionSummaryConfig?: never;
+    UpgradeUpsellPropensityConfig?: never;
+    LastSearchIntentConfig?: never;
+    $unknown: [string, any];
+  }
+
+  /**
+   * @deprecated unused in schema-serde mode.
+   *
+   */
+  export interface Visitor<T> {
+    PriceSensitivityConfig: (value: PriceSensitivityConfig) => T;
+    WebSessionSummaryConfig: (value: WebSessionSummaryConfig) => T;
+    UpgradeUpsellPropensityConfig: (value: UpgradeUpsellPropensityConfig) => T;
+    LastSearchIntentConfig: (value: LastSearchIntentConfig) => T;
+    _: (name: string, value: any) => T;
+  }
+}
+
+/**
+ * @public
+ */
+export interface GetIntentDefinitionResponse {
+  /**
+   * <p>The unique name of the Customer Profiles domain.</p>
+   * @public
+   */
+  DomainName: string | undefined;
+
+  /**
+   * <p>The intent domain of the intent definition.</p>
+   * @public
+   */
+  IntentDomain: IntentDomain | undefined;
+
+  /**
+   * <p>The intent configurations of the intent definition.</p>
+   * @public
+   */
+  Intents: IntentConfig[] | undefined;
+
+  /**
+   * <p>The timestamp of when the intent definition was created.</p>
+   * @public
+   */
+  CreatedAt: Date | undefined;
+
+  /**
+   * <p>The timestamp of when the intent definition was most recently updated.</p>
+   * @public
+   */
+  LastUpdatedAt: Date | undefined;
 }
 
 /**
@@ -8284,6 +8804,47 @@ export interface ListDomainObjectTypesResponse {
 /**
  * @public
  */
+export interface ListDomainReplicaDefinitionsRequest {
+  /**
+   * <p>The unique name of the domain.</p>
+   * @public
+   */
+  DomainName: string | undefined;
+
+  /**
+   * <p>The maximum number of results to return per page.</p>
+   * @public
+   */
+  MaxResults?: number | undefined;
+
+  /**
+   * <p>The token for the next set of results. Use the value returned in the previous
+   * response in the next request to retrieve the next set of results.</p>
+   * @public
+   */
+  NextToken?: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface ListDomainReplicaDefinitionsResponse {
+  /**
+   * <p>The replica definitions of the domain.</p>
+   * @public
+   */
+  DomainReplicaDefinitions: DomainReplicaDefinition[] | undefined;
+
+  /**
+   * <p>If there are additional results, this is the token for the next set of results.</p>
+   * @public
+   */
+  NextToken?: string | undefined;
+}
+
+/**
+ * @public
+ */
 export interface ListDomainsRequest {
   /**
    * <p>The pagination token from the previous ListDomain API call.</p>
@@ -8521,691 +9082,4 @@ export interface EventTriggerSummaryItem {
    * @public
    */
   Tags?: Record<string, string> | undefined;
-}
-
-/**
- * @public
- */
-export interface ListEventTriggersResponse {
-  /**
-   * <p>The list of Event Triggers.</p>
-   * @public
-   */
-  Items?: EventTriggerSummaryItem[] | undefined;
-
-  /**
-   * <p>The pagination token from the previous call to ListEventTriggers.</p>
-   * @public
-   */
-  NextToken?: string | undefined;
-}
-
-/**
- * @public
- */
-export interface ListIdentityResolutionJobsRequest {
-  /**
-   * <p>The unique name of the domain.</p>
-   * @public
-   */
-  DomainName: string | undefined;
-
-  /**
-   * <p>The token for the next set of results. Use the value returned in the previous
-   * response in the next request to retrieve the next set of results.</p>
-   * @public
-   */
-  NextToken?: string | undefined;
-
-  /**
-   * <p>The maximum number of results to return per page.</p>
-   * @public
-   */
-  MaxResults?: number | undefined;
-}
-
-/**
- * <p>Information about the Identity Resolution Job.</p>
- * @public
- */
-export interface IdentityResolutionJob {
-  /**
-   * <p>The unique name of the domain.</p>
-   * @public
-   */
-  DomainName?: string | undefined;
-
-  /**
-   * <p>The unique identifier of the Identity Resolution Job.</p>
-   * @public
-   */
-  JobId?: string | undefined;
-
-  /**
-   * <p>The status of the Identity Resolution Job.</p>
-   *          <ul>
-   *             <li>
-   *                <p>
-   *                   <code>PENDING</code>: The Identity Resolution Job is scheduled but has not started yet. If you turn
-   *                off the Identity Resolution feature in your domain, jobs in the <code>PENDING</code> state are
-   *                deleted.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>PREPROCESSING</code>: The Identity Resolution Job is loading your data.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>FIND_MATCHING</code>: The Identity Resolution Job is using the machine learning model to
-   *                identify profiles that belong to the same matching group.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>MERGING</code>: The Identity Resolution Job is merging duplicate profiles.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>COMPLETED</code>: The Identity Resolution Job completed successfully.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>PARTIAL_SUCCESS</code>: There's a system error and not all of the data is
-   *                merged. The Identity Resolution Job writes a message indicating the source of the problem.</p>
-   *             </li>
-   *             <li>
-   *                <p>
-   *                   <code>FAILED</code>: The Identity Resolution Job did not merge any data. It writes a message
-   *                indicating the source of the problem.</p>
-   *             </li>
-   *          </ul>
-   * @public
-   */
-  Status?: IdentityResolutionJobStatus | undefined;
-
-  /**
-   * <p>The timestamp of when the job was started or will be started.</p>
-   * @public
-   */
-  JobStartTime?: Date | undefined;
-
-  /**
-   * <p>The timestamp of when the job was completed.</p>
-   * @public
-   */
-  JobEndTime?: Date | undefined;
-
-  /**
-   * <p>Statistics about an Identity Resolution Job.</p>
-   * @public
-   */
-  JobStats?: JobStats | undefined;
-
-  /**
-   * <p>The S3 location where the Identity Resolution Job writes result files.</p>
-   * @public
-   */
-  ExportingLocation?: ExportingLocation | undefined;
-
-  /**
-   * <p>The error messages that are generated when the Identity Resolution Job runs.</p>
-   * @public
-   */
-  Message?: string | undefined;
-}
-
-/**
- * @public
- */
-export interface ListIdentityResolutionJobsResponse {
-  /**
-   * <p>A list of Identity Resolution Jobs.</p>
-   * @public
-   */
-  IdentityResolutionJobsList?: IdentityResolutionJob[] | undefined;
-
-  /**
-   * <p>If there are additional results, this is the token for the next set of results.</p>
-   * @public
-   */
-  NextToken?: string | undefined;
-}
-
-/**
- * @public
- */
-export interface ListIntegrationsRequest {
-  /**
-   * <p>The unique name of the domain.</p>
-   * @public
-   */
-  DomainName: string | undefined;
-
-  /**
-   * <p>The pagination token from the previous ListIntegrations API call.</p>
-   * @public
-   */
-  NextToken?: string | undefined;
-
-  /**
-   * <p>The maximum number of objects returned per page.</p>
-   * @public
-   */
-  MaxResults?: number | undefined;
-
-  /**
-   * <p>Boolean to indicate if hidden integration should be returned. Defaults to <code>False</code>.</p>
-   * @public
-   */
-  IncludeHidden?: boolean | undefined;
-}
-
-/**
- * @public
- */
-export interface ListIntegrationsResponse {
-  /**
-   * <p>The list of ListIntegrations instances.</p>
-   * @public
-   */
-  Items?: ListIntegrationItem[] | undefined;
-
-  /**
-   * <p>The pagination token from the previous ListIntegrations API call.</p>
-   * @public
-   */
-  NextToken?: string | undefined;
-}
-
-/**
- * @public
- */
-export interface ListObjectTypeAttributesRequest {
-  /**
-   * <p>The pagination token from the previous call. </p>
-   * @public
-   */
-  NextToken?: string | undefined;
-
-  /**
-   * <p>The maximum number of objects returned per page.</p>
-   * @public
-   */
-  MaxResults?: number | undefined;
-
-  /**
-   * <p>The unique identifier of the domain.</p>
-   * @public
-   */
-  DomainName: string | undefined;
-
-  /**
-   * <p>The name of the profile object type.</p>
-   * @public
-   */
-  ObjectTypeName: string | undefined;
-}
-
-/**
- * <p>Item that contains the attribute and when it was last updated.</p>
- * @public
- */
-export interface ListObjectTypeAttributeItem {
-  /**
-   * <p>Name of the attribute.</p>
-   * @public
-   */
-  AttributeName: string | undefined;
-
-  /**
-   * <p>When the attribute was last updated.</p>
-   * @public
-   */
-  LastUpdatedAt: Date | undefined;
-}
-
-/**
- * @public
- */
-export interface ListObjectTypeAttributesResponse {
-  /**
-   * <p>The items returned as part of the response.</p>
-   * @public
-   */
-  Items?: ListObjectTypeAttributeItem[] | undefined;
-
-  /**
-   * <p>The pagination token from the previous call.</p>
-   * @public
-   */
-  NextToken?: string | undefined;
-}
-
-/**
- * @public
- */
-export interface ListObjectTypeAttributeValuesRequest {
-  /**
-   * <p>The pagination token from the previous call.</p>
-   * @public
-   */
-  NextToken?: string | undefined;
-
-  /**
-   * <p>The maximum number of objects returned per page. Valid Range: Minimum value of 1. Maximum value of 100. If not provided default as 100.</p>
-   * @public
-   */
-  MaxResults?: number | undefined;
-
-  /**
-   * <p>The unique name of the domain.</p>
-   * @public
-   */
-  DomainName: string | undefined;
-
-  /**
-   * <p>The unique name of the domain object type.</p>
-   * @public
-   */
-  ObjectTypeName: string | undefined;
-
-  /**
-   * <p>The attribute name.</p>
-   * @public
-   */
-  AttributeName: string | undefined;
-}
-
-/**
- * <p>Represents an item in the list of object type attribute values with its associated metadata.</p>
- * @public
- */
-export interface ListObjectTypeAttributeValuesItem {
-  /**
-   * <p>The actual value of the object type attribute.</p>
-   * @public
-   */
-  Value: string | undefined;
-
-  /**
-   * <p>The timestamp of when the object type attribute value was most recently updated.</p>
-   * @public
-   */
-  LastUpdatedAt: Date | undefined;
-}
-
-/**
- * @public
- */
-export interface ListObjectTypeAttributeValuesResponse {
-  /**
-   * <p>A list of unique attribute values sorted on the basis of LastUpdatedAt. </p>
-   * @public
-   */
-  Items?: ListObjectTypeAttributeValuesItem[] | undefined;
-
-  /**
-   * <p>The pagination token from the previous call to call ListObjectTypeAttributeValues. </p>
-   * @public
-   */
-  NextToken?: string | undefined;
-}
-
-/**
- * @public
- */
-export interface ProfileAttributeValuesRequest {
-  /**
-   * <p>The unique identifier of the domain.</p>
-   * @public
-   */
-  DomainName: string | undefined;
-
-  /**
-   * <p>The attribute name.</p>
-   * @public
-   */
-  AttributeName: string | undefined;
-}
-
-/**
- * @public
- */
-export interface ProfileAttributeValuesResponse {
-  /**
-   * <p>The name of the domain.</p>
-   * @public
-   */
-  DomainName?: string | undefined;
-
-  /**
-   * <p>The attribute name.</p>
-   * @public
-   */
-  AttributeName?: string | undefined;
-
-  /**
-   * <p>The items returned as part of the response.</p>
-   * @public
-   */
-  Items?: AttributeValueItem[] | undefined;
-
-  /**
-   * <p>The status code for the response.</p>
-   * @public
-   */
-  StatusCode?: number | undefined;
-}
-
-/**
- * @public
- */
-export interface ListProfileHistoryRecordsRequest {
-  /**
-   * <p>The unique name of the domain for which to return profile history records.</p>
-   * @public
-   */
-  DomainName: string | undefined;
-
-  /**
-   * <p>The identifier of the profile to be taken.</p>
-   * @public
-   */
-  ProfileId: string | undefined;
-
-  /**
-   * <p>Applies a filter to include profile history records only with the specified <code>ObjectTypeName</code> value in the response.</p>
-   * @public
-   */
-  ObjectTypeName?: string | undefined;
-
-  /**
-   * <p>The token for the next set of results. Use the value returned in the previous
-   * response in the next request to retrieve the next set of results.</p>
-   * @public
-   */
-  NextToken?: string | undefined;
-
-  /**
-   * <p>The maximum number of results to return per page.</p>
-   * @public
-   */
-  MaxResults?: number | undefined;
-
-  /**
-   * <p>Applies a filter to include profile history records only with the specified <code>ActionType</code> value in the response.</p>
-   * @public
-   */
-  ActionType?: ActionType | undefined;
-
-  /**
-   * <p>Applies a filter to include profile history records only with the specified <code>PerformedBy</code> value in the response. The <code>PerformedBy</code> value can be the Amazon Resource Name (ARN) of the person or service principal who performed the action.</p>
-   * @public
-   */
-  PerformedBy?: string | undefined;
-}
-
-/**
- * <p>Contains profile history record metadata.</p>
- * @public
- */
-export interface ProfileHistoryRecord {
-  /**
-   * <p>The unique identifier of the profile history record.</p>
-   * @public
-   */
-  Id: string | undefined;
-
-  /**
-   * <p>The name of the profile object type.</p>
-   * @public
-   */
-  ObjectTypeName: string | undefined;
-
-  /**
-   * <p>The timestamp of when the profile history record was created.</p>
-   * @public
-   */
-  CreatedAt: Date | undefined;
-
-  /**
-   * <p>The timestamp of when the profile history record was last updated.</p>
-   * @public
-   */
-  LastUpdatedAt?: Date | undefined;
-
-  /**
-   * <p>The action type of the profile history record.</p>
-   * @public
-   */
-  ActionType: ActionType | undefined;
-
-  /**
-   * <p>The unique identifier of the profile object generated by the service.</p>
-   * @public
-   */
-  ProfileObjectUniqueKey?: string | undefined;
-
-  /**
-   * <p>The Amazon Resource Name (ARN) of the person or service principal who performed the action.</p>
-   * @public
-   */
-  PerformedBy?: string | undefined;
-}
-
-/**
- * @public
- */
-export interface ListProfileHistoryRecordsResponse {
-  /**
-   * <p>The list of profile history records.</p>
-   * @public
-   */
-  ProfileHistoryRecords?: ProfileHistoryRecord[] | undefined;
-
-  /**
-   * <p>If there are additional results, this is the token for the next set of results.</p>
-   * @public
-   */
-  NextToken?: string | undefined;
-}
-
-/**
- * <p>The filter applied to <code>ListProfileObjects</code> response to include profile
- *          objects with the specified index values.</p>
- * @public
- */
-export interface ObjectFilter {
-  /**
-   * <p>A searchable identifier of a profile object. The predefined keys you can use to search
-   *          for <code>_asset</code> include: <code>_assetId</code>, <code>_assetName</code>, and
-   *             <code>_serialNumber</code>. The predefined keys you can use to search for
-   *             <code>_case</code> include: <code>_caseId</code>. The predefined keys you can use to
-   *          search for <code>_order</code> include: <code>_orderId</code>.</p>
-   * @public
-   */
-  KeyName: string | undefined;
-
-  /**
-   * <p>A list of key values.</p>
-   * @public
-   */
-  Values: string[] | undefined;
-}
-
-/**
- * @public
- */
-export interface ListProfileObjectsRequest {
-  /**
-   * <p>The pagination token from the previous call to ListProfileObjects.</p>
-   * @public
-   */
-  NextToken?: string | undefined;
-
-  /**
-   * <p>The maximum number of objects returned per page.</p>
-   * @public
-   */
-  MaxResults?: number | undefined;
-
-  /**
-   * <p>The unique name of the domain.</p>
-   * @public
-   */
-  DomainName: string | undefined;
-
-  /**
-   * <p>The name of the profile object type.</p>
-   * @public
-   */
-  ObjectTypeName: string | undefined;
-
-  /**
-   * <p>The unique identifier of a customer profile.</p>
-   * @public
-   */
-  ProfileId: string | undefined;
-
-  /**
-   * <p>Applies a filter to the response to include profile objects with the specified index
-   *          values.</p>
-   * @public
-   */
-  ObjectFilter?: ObjectFilter | undefined;
-}
-
-/**
- * <p>A ProfileObject in a list of ProfileObjects.</p>
- * @public
- */
-export interface ListProfileObjectsItem {
-  /**
-   * <p>Specifies the kind of object being added to a profile, such as
-   *          "Salesforce-Account."</p>
-   * @public
-   */
-  ObjectTypeName?: string | undefined;
-
-  /**
-   * <p>The unique identifier of the ProfileObject generated by the service.</p>
-   * @public
-   */
-  ProfileObjectUniqueKey?: string | undefined;
-
-  /**
-   * <p>A JSON representation of a ProfileObject that belongs to a profile.</p>
-   * @public
-   */
-  Object?: string | undefined;
-}
-
-/**
- * @public
- */
-export interface ListProfileObjectsResponse {
-  /**
-   * <p>The list of ListProfileObject instances.</p>
-   * @public
-   */
-  Items?: ListProfileObjectsItem[] | undefined;
-
-  /**
-   * <p>The pagination token from the previous call to ListProfileObjects.</p>
-   * @public
-   */
-  NextToken?: string | undefined;
-}
-
-/**
- * @public
- */
-export interface ListProfileObjectTypesRequest {
-  /**
-   * <p>The unique name of the domain.</p>
-   * @public
-   */
-  DomainName: string | undefined;
-
-  /**
-   * <p>Identifies the next page of results to return.</p>
-   * @public
-   */
-  NextToken?: string | undefined;
-
-  /**
-   * <p>The maximum number of objects returned per page.</p>
-   * @public
-   */
-  MaxResults?: number | undefined;
-}
-
-/**
- * <p>A ProfileObjectType instance.</p>
- * @public
- */
-export interface ListProfileObjectTypeItem {
-  /**
-   * <p>The name of the profile object type.</p>
-   * @public
-   */
-  ObjectTypeName: string | undefined;
-
-  /**
-   * <p>Description of the profile object type.</p>
-   * @public
-   */
-  Description: string | undefined;
-
-  /**
-   * <p>The timestamp of when the domain was created.</p>
-   * @public
-   */
-  CreatedAt?: Date | undefined;
-
-  /**
-   * <p>The timestamp of when the profile object type was most recently edited.</p>
-   * @public
-   */
-  LastUpdatedAt?: Date | undefined;
-
-  /**
-   * <p>The amount of profile object max count assigned to the object type.</p>
-   * @public
-   */
-  MaxProfileObjectCount?: number | undefined;
-
-  /**
-   * <p>The amount of provisioned profile object max count available.</p>
-   * @public
-   */
-  MaxAvailableProfileObjectCount?: number | undefined;
-
-  /**
-   * <p>An integer that determines the priority of this object type when data from multiple sources is ingested. Lower values take priority. Object types without a specified source priority default to the lowest priority.</p>
-   * @public
-   */
-  SourcePriority?: number | undefined;
-
-  /**
-   * <p>The tags used to organize, track, or control access for this resource.</p>
-   * @public
-   */
-  Tags?: Record<string, string> | undefined;
-}
-
-/**
- * @public
- */
-export interface ListProfileObjectTypesResponse {
-  /**
-   * <p>The list of ListProfileObjectTypes instances.</p>
-   * @public
-   */
-  Items?: ListProfileObjectTypeItem[] | undefined;
-
-  /**
-   * <p>Identifies the next page of results to return.</p>
-   * @public
-   */
-  NextToken?: string | undefined;
 }

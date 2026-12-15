@@ -635,6 +635,7 @@ import {
   Transformation$,
   TransformationFunction$,
   TransformationLambdaConfiguration$,
+  TrustedIdentitySource$,
   Type,
   UnfulfilledNodeInputFlowValidationDetails$,
   UnknownConnectionConditionFlowValidationDetails$,
@@ -696,6 +697,7 @@ import {
   UpdateRetrievalInstructionRequest$,
   UpdateRetrievalInstructionResponse$,
   UrlConfiguration$,
+  UserContextModeForRetrieval,
   ValidateFlowDefinition$,
   ValidateFlowDefinitionCommand,
   ValidateFlowDefinitionRequest$,
@@ -1281,6 +1283,7 @@ assert(typeof ToolSpecification$ === "object");
 assert(typeof Transformation$ === "object");
 assert(typeof TransformationFunction$ === "object");
 assert(typeof TransformationLambdaConfiguration$ === "object");
+assert(typeof TrustedIdentitySource$ === "object");
 assert(typeof UnfulfilledNodeInputFlowValidationDetails$ === "object");
 assert(typeof UnknownConnectionConditionFlowValidationDetails$ === "object");
 assert(typeof UnknownConnectionSourceFlowValidationDetails$ === "object");
@@ -1416,6 +1419,7 @@ assert(typeof StepType === "object");
 assert(typeof SupplementalDataStorageLocationType === "object");
 assert(typeof SupportedLanguages === "object");
 assert(typeof Type === "object");
+assert(typeof UserContextModeForRetrieval === "object");
 assert(typeof VectorSearchRerankingConfigurationType === "object");
 assert(typeof VpcConfigurationStatus === "object");
 assert(typeof VpcProtocol === "object");

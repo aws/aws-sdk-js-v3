@@ -2,7 +2,7 @@
 import type { MetadataBearer as __MetadataBearer } from "@smithy/types";
 
 import { _ep0, _mw0, command } from "../commandBuilder";
-import type { RegisterTransitGatewayRequest, RegisterTransitGatewayResponse } from "../models/models_0";
+import type { RegisterTransitGatewayRequest, RegisterTransitGatewayResponse } from "../models/models_1";
 import { RegisterTransitGateway$ } from "../schemas/schemas_0";
 
 /**

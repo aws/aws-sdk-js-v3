@@ -94,6 +94,10 @@ import {
   CreateFunctionUrlConfigCommand,
   CreateFunctionUrlConfigRequest$,
   CreateFunctionUrlConfigResponse$,
+  CreateLayer$,
+  CreateLayerCommand,
+  CreateLayerRequest$,
+  CreateLayerResponse$,
   DeadLetterConfig$,
   DeleteAlias$,
   DeleteAliasCommand,
@@ -129,6 +133,10 @@ import {
   DeleteFunctionUrlConfig$,
   DeleteFunctionUrlConfigCommand,
   DeleteFunctionUrlConfigRequest$,
+  DeleteLayer$,
+  DeleteLayerCommand,
+  DeleteLayerRequest$,
+  DeleteLayerResponse$,
   DeleteLayerVersion$,
   DeleteLayerVersionCommand,
   DeleteLayerVersionRequest$,
@@ -271,6 +279,10 @@ import {
   GetFunctionUrlConfigCommand,
   GetFunctionUrlConfigRequest$,
   GetFunctionUrlConfigResponse$,
+  GetLayer$,
+  GetLayerCommand,
+  GetLayerRequest$,
+  GetLayerResponse$,
   GetLayerVersion$,
   GetLayerVersionByArn$,
   GetLayerVersionByArnCommand,
@@ -355,7 +367,11 @@ import {
   LastUpdateStatus,
   LastUpdateStatusReasonCode,
   Layer$,
+  LayerLastUpdateStatusReasonCode,
   LayersListItem$,
+  LayerState,
+  LayerStateFilter,
+  LayerStateReasonCode,
   LayerVersionContentInput$,
   LayerVersionContentOutput$,
   LayerVersionsListItem$,
@@ -642,6 +658,10 @@ import {
   UpdateFunctionUrlConfigCommand,
   UpdateFunctionUrlConfigRequest$,
   UpdateFunctionUrlConfigResponse$,
+  UpdateLayer$,
+  UpdateLayerCommand,
+  UpdateLayerRequest$,
+  UpdateLayerResponse$,
   UpdateRuntimeOn,
   VpcConfig$,
   VpcConfigResponse$,
@@ -652,6 +672,8 @@ import {
   waitForFunctionExists,
   waitForFunctionUpdated,
   waitForFunctionUpdatedV2,
+  waitForLayerActive,
+  waitForLayerUpdated,
   waitForPublishedVersionActive,
   WaitOptions$,
   WaitStartedDetails$,
@@ -661,6 +683,8 @@ import {
   waitUntilFunctionExists,
   waitUntilFunctionUpdated,
   waitUntilFunctionUpdatedV2,
+  waitUntilLayerActive,
+  waitUntilLayerUpdated,
   waitUntilPublishedVersionActive,
 } from "../dist-cjs/index.js";
 import assert from "node:assert";
@@ -686,6 +710,8 @@ assert(typeof CreateFunctionCommand === "function");
 assert(typeof CreateFunction$ === "object");
 assert(typeof CreateFunctionUrlConfigCommand === "function");
 assert(typeof CreateFunctionUrlConfig$ === "object");
+assert(typeof CreateLayerCommand === "function");
+assert(typeof CreateLayer$ === "object");
 assert(typeof DeleteAliasCommand === "function");
 assert(typeof DeleteAlias$ === "object");
 assert(typeof DeleteCapacityProviderCommand === "function");
@@ -706,6 +732,8 @@ assert(typeof DeleteFunctionEventInvokeConfigCommand === "function");
 assert(typeof DeleteFunctionEventInvokeConfig$ === "object");
 assert(typeof DeleteFunctionUrlConfigCommand === "function");
 assert(typeof DeleteFunctionUrlConfig$ === "object");
+assert(typeof DeleteLayerCommand === "function");
+assert(typeof DeleteLayer$ === "object");
 assert(typeof DeleteLayerVersionCommand === "function");
 assert(typeof DeleteLayerVersion$ === "object");
 assert(typeof DeleteProvisionedConcurrencyConfigCommand === "function");
@@ -744,6 +772,8 @@ assert(typeof GetFunctionScalingConfigCommand === "function");
 assert(typeof GetFunctionScalingConfig$ === "object");
 assert(typeof GetFunctionUrlConfigCommand === "function");
 assert(typeof GetFunctionUrlConfig$ === "object");
+assert(typeof GetLayerCommand === "function");
+assert(typeof GetLayer$ === "object");
 assert(typeof GetLayerVersionCommand === "function");
 assert(typeof GetLayerVersion$ === "object");
 assert(typeof GetLayerVersionByArnCommand === "function");
@@ -850,6 +880,8 @@ assert(typeof UpdateFunctionEventInvokeConfigCommand === "function");
 assert(typeof UpdateFunctionEventInvokeConfig$ === "object");
 assert(typeof UpdateFunctionUrlConfigCommand === "function");
 assert(typeof UpdateFunctionUrlConfig$ === "object");
+assert(typeof UpdateLayerCommand === "function");
+assert(typeof UpdateLayer$ === "object");
 // structural schemas
 assert(typeof AcceleratorConfig$ === "object");
 assert(typeof AccountLimit$ === "object");
@@ -903,6 +935,8 @@ assert(typeof CreateEventSourceMappingRequest$ === "object");
 assert(typeof CreateFunctionRequest$ === "object");
 assert(typeof CreateFunctionUrlConfigRequest$ === "object");
 assert(typeof CreateFunctionUrlConfigResponse$ === "object");
+assert(typeof CreateLayerRequest$ === "object");
+assert(typeof CreateLayerResponse$ === "object");
 assert(typeof DeadLetterConfig$ === "object");
 assert(typeof DeleteAliasRequest$ === "object");
 assert(typeof DeleteCapacityProviderRequest$ === "object");
@@ -918,6 +952,8 @@ assert(typeof DeleteFunctionEventInvokeConfigRequest$ === "object");
 assert(typeof DeleteFunctionRequest$ === "object");
 assert(typeof DeleteFunctionResponse$ === "object");
 assert(typeof DeleteFunctionUrlConfigRequest$ === "object");
+assert(typeof DeleteLayerRequest$ === "object");
+assert(typeof DeleteLayerResponse$ === "object");
 assert(typeof DeleteLayerVersionRequest$ === "object");
 assert(typeof DeleteProvisionedConcurrencyConfigRequest$ === "object");
 assert(typeof DeleteResourcePolicyRequest$ === "object");
@@ -988,6 +1024,8 @@ assert(typeof GetFunctionScalingConfigRequest$ === "object");
 assert(typeof GetFunctionScalingConfigResponse$ === "object");
 assert(typeof GetFunctionUrlConfigRequest$ === "object");
 assert(typeof GetFunctionUrlConfigResponse$ === "object");
+assert(typeof GetLayerRequest$ === "object");
+assert(typeof GetLayerResponse$ === "object");
 assert(typeof GetLayerVersionByArnRequest$ === "object");
 assert(typeof GetLayerVersionPolicyRequest$ === "object");
 assert(typeof GetLayerVersionPolicyResponse$ === "object");
@@ -1129,6 +1167,8 @@ assert(typeof UpdateFunctionConfigurationRequest$ === "object");
 assert(typeof UpdateFunctionEventInvokeConfigRequest$ === "object");
 assert(typeof UpdateFunctionUrlConfigRequest$ === "object");
 assert(typeof UpdateFunctionUrlConfigResponse$ === "object");
+assert(typeof UpdateLayerRequest$ === "object");
+assert(typeof UpdateLayerResponse$ === "object");
 assert(typeof VpcConfig$ === "object");
 assert(typeof VpcConfigResponse$ === "object");
 assert(typeof WaitCancelledDetails$ === "object");
@@ -1163,6 +1203,10 @@ assert(typeof KafkaSchemaRegistryAuthType === "object");
 assert(typeof KafkaSchemaValidationAttribute === "object");
 assert(typeof LastUpdateStatus === "object");
 assert(typeof LastUpdateStatusReasonCode === "object");
+assert(typeof LayerLastUpdateStatusReasonCode === "object");
+assert(typeof LayerState === "object");
+assert(typeof LayerStateFilter === "object");
+assert(typeof LayerStateReasonCode === "object");
 assert(typeof LogFormat === "object");
 assert(typeof LogType === "object");
 assert(typeof OperationAction === "object");
@@ -1310,12 +1354,16 @@ assert(typeof waitForFunctionActiveV2 === "function");
 assert(typeof waitForFunctionExists === "function");
 assert(typeof waitForFunctionUpdated === "function");
 assert(typeof waitForFunctionUpdatedV2 === "function");
+assert(typeof waitForLayerActive === "function");
+assert(typeof waitForLayerUpdated === "function");
 assert(typeof waitForPublishedVersionActive === "function");
 assert(typeof waitUntilFunctionActive === "function");
 assert(typeof waitUntilFunctionActiveV2 === "function");
 assert(typeof waitUntilFunctionExists === "function");
 assert(typeof waitUntilFunctionUpdated === "function");
 assert(typeof waitUntilFunctionUpdatedV2 === "function");
+assert(typeof waitUntilLayerActive === "function");
+assert(typeof waitUntilLayerUpdated === "function");
 assert(typeof waitUntilPublishedVersionActive === "function");
 // paginators
 assert(typeof paginateGetDurableExecutionHistory === "function");

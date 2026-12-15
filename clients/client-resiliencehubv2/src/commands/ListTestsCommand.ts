@@ -44,6 +44,7 @@ export interface ListTestsCommandOutput extends ListTestsResponse, __MetadataBea
  * //     { // TestSummary
  * //       testId: "STRING_VALUE", // required
  * //       testTemplateArn: "STRING_VALUE", // required
+ * //       testTemplateVersion: "STRING_VALUE",
  * //       serviceArn: "STRING_VALUE", // required
  * //       totalTestRuns: Number("int"), // required
  * //       successfulTestRuns: Number("int"), // required

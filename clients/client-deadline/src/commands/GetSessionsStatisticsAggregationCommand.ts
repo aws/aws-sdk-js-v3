@@ -69,6 +69,7 @@ export interface GetSessionsStatisticsAggregationCommandOutput extends GetSessio
  * //       },
  * //       aggregationStartTime: new Date("TIMESTAMP"),
  * //       aggregationEndTime: new Date("TIMESTAMP"),
+ * //       region: "STRING_VALUE",
  * //     },
  * //   ],
  * //   status: "IN_PROGRESS" || "TIMEOUT" || "FAILED" || "COMPLETED", // required

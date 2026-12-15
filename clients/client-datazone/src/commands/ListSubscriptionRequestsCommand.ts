@@ -41,6 +41,7 @@ export interface ListSubscriptionRequestsCommandOutput extends ListSubscriptionR
  *   approverProjectId: "STRING_VALUE",
  *   owningUserId: "STRING_VALUE",
  *   owningGroupId: "STRING_VALUE",
+ *   requesterId: "STRING_VALUE",
  *   sortBy: "CREATED_AT" || "UPDATED_AT",
  *   sortOrder: "ASCENDING" || "DESCENDING",
  *   maxResults: Number("int"),
@@ -157,6 +158,10 @@ export interface ListSubscriptionRequestsCommandOutput extends ListSubscriptionR
  * //           typeRevision: "STRING_VALUE", // required
  * //         },
  * //       ],
+ * //       defaultSubscribedLocation: { // SubscribedLocation
+ * //         accountId: "STRING_VALUE", // required
+ * //         region: "STRING_VALUE", // required
+ * //       },
  * //     },
  * //   ],
  * //   nextToken: "STRING_VALUE",

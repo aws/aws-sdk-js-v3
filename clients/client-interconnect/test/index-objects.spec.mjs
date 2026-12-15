@@ -5,10 +5,13 @@ import {
   AcceptConnectionProposalResponse$,
   AccessDeniedException,
   AccessDeniedException$,
+  Address$,
   AttachPoint$,
   AttachPointDescriptor$,
   AttachPointType,
   Bandwidths$,
+  ConflictException,
+  ConflictException$,
   Connection$,
   ConnectionState,
   ConnectionSummary$,
@@ -26,6 +29,8 @@ import {
   DescribeConnectionProposalResponse$,
   Environment$,
   EnvironmentState,
+  EstimatedInstallationTime$,
+  EstimatedInstallationTimeUnit,
   GetConnection$,
   GetConnectionCommand,
   GetConnectionRequest$,
@@ -34,6 +39,10 @@ import {
   GetEnvironmentCommand,
   GetEnvironmentRequest$,
   GetEnvironmentResponse$,
+  GetPartnerAvailabilitySearch$,
+  GetPartnerAvailabilitySearchCommand,
+  GetPartnerAvailabilitySearchRequest$,
+  GetPartnerAvailabilitySearchResponse$,
   Interconnect,
   InterconnectClient,
   InterconnectClientException,
@@ -55,6 +64,10 @@ import {
   ListEnvironmentsCommand,
   ListEnvironmentsRequest$,
   ListEnvironmentsResponse$,
+  ListPartnerAvailabilitySearches$,
+  ListPartnerAvailabilitySearchesCommand,
+  ListPartnerAvailabilitySearchesRequest$,
+  ListPartnerAvailabilitySearchesResponse$,
   ListTagsForResource$,
   ListTagsForResourceCommand,
   ListTagsForResourceRequest$,
@@ -62,13 +75,22 @@ import {
   paginateListAttachPoints,
   paginateListConnections,
   paginateListEnvironments,
+  paginateListPartnerAvailabilitySearches,
+  PartnerAvailabilitySearchMetadata$,
+  PartnerAvailabilitySearchResult$,
+  PartnerAvailabilitySearchSummary$,
   Provider$,
   RemoteAccountIdentifier$,
   RemoteAccountIdentifierType,
   ResourceNotFoundException,
   ResourceNotFoundException$,
+  SearchStatus,
   ServiceQuotaExceededException,
   ServiceQuotaExceededException$,
+  StartPartnerAvailabilitySearch$,
+  StartPartnerAvailabilitySearchCommand,
+  StartPartnerAvailabilitySearchRequest$,
+  StartPartnerAvailabilitySearchResponse$,
   TagResource$,
   TagResourceCommand,
   TagResourceRequest$,
@@ -105,14 +127,20 @@ assert(typeof GetConnectionCommand === "function");
 assert(typeof GetConnection$ === "object");
 assert(typeof GetEnvironmentCommand === "function");
 assert(typeof GetEnvironment$ === "object");
+assert(typeof GetPartnerAvailabilitySearchCommand === "function");
+assert(typeof GetPartnerAvailabilitySearch$ === "object");
 assert(typeof ListAttachPointsCommand === "function");
 assert(typeof ListAttachPoints$ === "object");
 assert(typeof ListConnectionsCommand === "function");
 assert(typeof ListConnections$ === "object");
 assert(typeof ListEnvironmentsCommand === "function");
 assert(typeof ListEnvironments$ === "object");
+assert(typeof ListPartnerAvailabilitySearchesCommand === "function");
+assert(typeof ListPartnerAvailabilitySearches$ === "object");
 assert(typeof ListTagsForResourceCommand === "function");
 assert(typeof ListTagsForResource$ === "object");
+assert(typeof StartPartnerAvailabilitySearchCommand === "function");
+assert(typeof StartPartnerAvailabilitySearch$ === "object");
 assert(typeof TagResourceCommand === "function");
 assert(typeof TagResource$ === "object");
 assert(typeof UntagResourceCommand === "function");
@@ -122,6 +150,7 @@ assert(typeof UpdateConnection$ === "object");
 // structural schemas
 assert(typeof AcceptConnectionProposalRequest$ === "object");
 assert(typeof AcceptConnectionProposalResponse$ === "object");
+assert(typeof Address$ === "object");
 assert(typeof AttachPoint$ === "object");
 assert(typeof AttachPointDescriptor$ === "object");
 assert(typeof Bandwidths$ === "object");
@@ -134,20 +163,30 @@ assert(typeof DeleteConnectionResponse$ === "object");
 assert(typeof DescribeConnectionProposalRequest$ === "object");
 assert(typeof DescribeConnectionProposalResponse$ === "object");
 assert(typeof Environment$ === "object");
+assert(typeof EstimatedInstallationTime$ === "object");
 assert(typeof GetConnectionRequest$ === "object");
 assert(typeof GetConnectionResponse$ === "object");
 assert(typeof GetEnvironmentRequest$ === "object");
 assert(typeof GetEnvironmentResponse$ === "object");
+assert(typeof GetPartnerAvailabilitySearchRequest$ === "object");
+assert(typeof GetPartnerAvailabilitySearchResponse$ === "object");
 assert(typeof ListAttachPointsRequest$ === "object");
 assert(typeof ListAttachPointsResponse$ === "object");
 assert(typeof ListConnectionsRequest$ === "object");
 assert(typeof ListConnectionsResponse$ === "object");
 assert(typeof ListEnvironmentsRequest$ === "object");
 assert(typeof ListEnvironmentsResponse$ === "object");
+assert(typeof ListPartnerAvailabilitySearchesRequest$ === "object");
+assert(typeof ListPartnerAvailabilitySearchesResponse$ === "object");
 assert(typeof ListTagsForResourceRequest$ === "object");
 assert(typeof ListTagsForResourceResponse$ === "object");
+assert(typeof PartnerAvailabilitySearchMetadata$ === "object");
+assert(typeof PartnerAvailabilitySearchResult$ === "object");
+assert(typeof PartnerAvailabilitySearchSummary$ === "object");
 assert(typeof Provider$ === "object");
 assert(typeof RemoteAccountIdentifier$ === "object");
+assert(typeof StartPartnerAvailabilitySearchRequest$ === "object");
+assert(typeof StartPartnerAvailabilitySearchResponse$ === "object");
 assert(typeof TagResourceRequest$ === "object");
 assert(typeof TagResourceResponse$ === "object");
 assert(typeof UntagResourceRequest$ === "object");
@@ -158,10 +197,14 @@ assert(typeof UpdateConnectionResponse$ === "object");
 assert(typeof AttachPointType === "object");
 assert(typeof ConnectionState === "object");
 assert(typeof EnvironmentState === "object");
+assert(typeof EstimatedInstallationTimeUnit === "object");
 assert(typeof RemoteAccountIdentifierType === "object");
+assert(typeof SearchStatus === "object");
 // errors
 assert(AccessDeniedException.prototype instanceof InterconnectServiceException);
 assert(typeof AccessDeniedException$ === "object");
+assert(ConflictException.prototype instanceof InterconnectServiceException);
+assert(typeof ConflictException$ === "object");
 assert(InterconnectClientException.prototype instanceof InterconnectServiceException);
 assert(typeof InterconnectClientException$ === "object");
 assert(InterconnectServerException.prototype instanceof InterconnectServiceException);
@@ -184,4 +227,5 @@ assert(typeof waitUntilConnectionDeleted === "function");
 assert(typeof paginateListAttachPoints === "function");
 assert(typeof paginateListConnections === "function");
 assert(typeof paginateListEnvironments === "function");
+assert(typeof paginateListPartnerAvailabilitySearches === "function");
 console.log(`Interconnect index test passed.`);

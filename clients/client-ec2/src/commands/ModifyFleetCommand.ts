@@ -97,7 +97,16 @@ export interface ModifyFleetCommandOutput extends ModifyFleetResult, __MetadataB
  *                 KmsKeyId: "STRING_VALUE",
  *                 SnapshotId: "STRING_VALUE",
  *                 VolumeSize: Number("int"),
- *                 VolumeType: "standard" || "io1" || "io2" || "gp2" || "sc1" || "st1" || "gp3",
+ *                 VolumeType: "standard" || "io1" || "io2" || "gp2" || "sc1" || "st1" || "gp3" || "gp3a" || "io2a",
+ *                 MultiAvailabilityZoneConfiguration: { // MultiAvailabilityZoneVolumeConfigurationRequest
+ *                   ConfigurationType: "multi-az-1",
+ *                   StandbyAvailabilityZones: [ // StandbyVolumeAvailabilityZonesRequestList
+ *                     { // StandbyVolumeAvailabilityZoneRequest
+ *                       AvailabilityZone: "STRING_VALUE",
+ *                       AvailabilityZoneId: "STRING_VALUE",
+ *                     },
+ *                   ],
+ *                 },
  *               },
  *               NoDevice: "STRING_VALUE",
  *             },

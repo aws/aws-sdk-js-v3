@@ -41,6 +41,15 @@ export interface CreateQueueCommandOutput extends CreateQueueResponse, __Metadat
  *   jobAttachmentSettings: { // JobAttachmentSettings
  *     s3BucketName: "STRING_VALUE", // required
  *     rootPrefix: "STRING_VALUE", // required
+ *     multiRegionSettings: { // MultiRegionJobAttachmentSettings
+ *       regions: [ // RegionalJobAttachmentSettings // required
+ *         { // RegionalJobAttachmentSetting
+ *           region: "STRING_VALUE", // required
+ *           s3BucketName: "STRING_VALUE", // required
+ *           rootPrefix: "STRING_VALUE", // required
+ *         },
+ *       ],
+ *     },
  *   },
  *   roleArn: "STRING_VALUE",
  *   jobRunAsUser: { // JobRunAsUser

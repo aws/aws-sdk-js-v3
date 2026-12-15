@@ -5,7 +5,7 @@ import { _ep0, _mw0, command } from "../commandBuilder";
 import type {
   GetIpamRoutingPolicyRegistrationDeltasRequest,
   GetIpamRoutingPolicyRegistrationDeltasResult,
-} from "../models/models_6";
+} from "../models/models_7";
 import { GetIpamRoutingPolicyRegistrationDeltas$ } from "../schemas/schemas_0";
 
 /**

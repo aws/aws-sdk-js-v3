@@ -21,13 +21,13 @@ export function parseXML(xmlString: string): any {
 
   // Recursive function to convert XML nodes to JS object
   const xmlToObj = (node: Node): any => {
-    if (node.nodeType === Node.TEXT_NODE) {
+    if (node.nodeType === (3 satisfies typeof Node.TEXT_NODE)) {
       if (node.textContent?.trim()) {
         return node.textContent;
       }
     }
 
-    if (node.nodeType === Node.ELEMENT_NODE) {
+    if (node.nodeType === (1 satisfies typeof Node.ELEMENT_NODE)) {
       const element = node as Element;
       if (element.attributes.length === 0 && element.childNodes.length === 0) {
         return "";

@@ -72,6 +72,10 @@ import type {
   CreateReservationCommandOutput,
 } from "./commands/CreateReservationCommand";
 import type {
+  CreateRoleAssociationCommandInput,
+  CreateRoleAssociationCommandOutput,
+} from "./commands/CreateRoleAssociationCommand";
+import type {
   CreateScheduledActionCommandInput,
   CreateScheduledActionCommandOutput,
 } from "./commands/CreateScheduledActionCommand";
@@ -96,6 +100,10 @@ import type {
   DeleteResourcePolicyCommandOutput,
 } from "./commands/DeleteResourcePolicyCommand";
 import type {
+  DeleteRoleAssociationCommandInput,
+  DeleteRoleAssociationCommandOutput,
+} from "./commands/DeleteRoleAssociationCommand";
+import type {
   DeleteScheduledActionCommandInput,
   DeleteScheduledActionCommandOutput,
 } from "./commands/DeleteScheduledActionCommand";
@@ -115,6 +123,10 @@ import type {
   GetEndpointAccessCommandInput,
   GetEndpointAccessCommandOutput,
 } from "./commands/GetEndpointAccessCommand";
+import type {
+  GetExpressConfigurationCommandInput,
+  GetExpressConfigurationCommandOutput,
+} from "./commands/GetExpressConfigurationCommand";
 import type {
   GetIdentityCenterAuthTokenCommandInput,
   GetIdentityCenterAuthTokenCommandOutput,
@@ -164,6 +176,10 @@ import type {
   ListReservationOfferingsCommandOutput,
 } from "./commands/ListReservationOfferingsCommand";
 import type { ListReservationsCommandInput, ListReservationsCommandOutput } from "./commands/ListReservationsCommand";
+import type {
+  ListRoleAssociationsCommandInput,
+  ListRoleAssociationsCommandOutput,
+} from "./commands/ListRoleAssociationsCommand";
 import type {
   ListScheduledActionsCommandInput,
   ListScheduledActionsCommandOutput,
@@ -215,6 +231,10 @@ import type {
   UpdateEndpointAccessCommandOutput,
 } from "./commands/UpdateEndpointAccessCommand";
 import type {
+  UpdateExpressConfigurationCommandInput,
+  UpdateExpressConfigurationCommandOutput,
+} from "./commands/UpdateExpressConfigurationCommand";
+import type {
   UpdateLakehouseConfigurationCommandInput,
   UpdateLakehouseConfigurationCommandOutput,
 } from "./commands/UpdateLakehouseConfigurationCommand";
@@ -250,6 +270,7 @@ export type ServiceInputTypes =
   | CreateEndpointAccessCommandInput
   | CreateNamespaceCommandInput
   | CreateReservationCommandInput
+  | CreateRoleAssociationCommandInput
   | CreateScheduledActionCommandInput
   | CreateSnapshotCommandInput
   | CreateSnapshotCopyConfigurationCommandInput
@@ -259,6 +280,7 @@ export type ServiceInputTypes =
   | DeleteEndpointAccessCommandInput
   | DeleteNamespaceCommandInput
   | DeleteResourcePolicyCommandInput
+  | DeleteRoleAssociationCommandInput
   | DeleteScheduledActionCommandInput
   | DeleteSnapshotCommandInput
   | DeleteSnapshotCopyConfigurationCommandInput
@@ -267,6 +289,7 @@ export type ServiceInputTypes =
   | GetCredentialsCommandInput
   | GetCustomDomainAssociationCommandInput
   | GetEndpointAccessCommandInput
+  | GetExpressConfigurationCommandInput
   | GetIdentityCenterAuthTokenCommandInput
   | GetNamespaceCommandInput
   | GetRecoveryPointCommandInput
@@ -286,6 +309,7 @@ export type ServiceInputTypes =
   | ListRecoveryPointsCommandInput
   | ListReservationOfferingsCommandInput
   | ListReservationsCommandInput
+  | ListRoleAssociationsCommandInput
   | ListScheduledActionsCommandInput
   | ListSnapshotCopyConfigurationsCommandInput
   | ListSnapshotsCommandInput
@@ -303,6 +327,7 @@ export type ServiceInputTypes =
   | UntagResourceCommandInput
   | UpdateCustomDomainAssociationCommandInput
   | UpdateEndpointAccessCommandInput
+  | UpdateExpressConfigurationCommandInput
   | UpdateLakehouseConfigurationCommandInput
   | UpdateNamespaceCommandInput
   | UpdateScheduledActionCommandInput
@@ -320,6 +345,7 @@ export type ServiceOutputTypes =
   | CreateEndpointAccessCommandOutput
   | CreateNamespaceCommandOutput
   | CreateReservationCommandOutput
+  | CreateRoleAssociationCommandOutput
   | CreateScheduledActionCommandOutput
   | CreateSnapshotCommandOutput
   | CreateSnapshotCopyConfigurationCommandOutput
@@ -329,6 +355,7 @@ export type ServiceOutputTypes =
   | DeleteEndpointAccessCommandOutput
   | DeleteNamespaceCommandOutput
   | DeleteResourcePolicyCommandOutput
+  | DeleteRoleAssociationCommandOutput
   | DeleteScheduledActionCommandOutput
   | DeleteSnapshotCommandOutput
   | DeleteSnapshotCopyConfigurationCommandOutput
@@ -337,6 +364,7 @@ export type ServiceOutputTypes =
   | GetCredentialsCommandOutput
   | GetCustomDomainAssociationCommandOutput
   | GetEndpointAccessCommandOutput
+  | GetExpressConfigurationCommandOutput
   | GetIdentityCenterAuthTokenCommandOutput
   | GetNamespaceCommandOutput
   | GetRecoveryPointCommandOutput
@@ -356,6 +384,7 @@ export type ServiceOutputTypes =
   | ListRecoveryPointsCommandOutput
   | ListReservationOfferingsCommandOutput
   | ListReservationsCommandOutput
+  | ListRoleAssociationsCommandOutput
   | ListScheduledActionsCommandOutput
   | ListSnapshotCopyConfigurationsCommandOutput
   | ListSnapshotsCommandOutput
@@ -373,6 +402,7 @@ export type ServiceOutputTypes =
   | UntagResourceCommandOutput
   | UpdateCustomDomainAssociationCommandOutput
   | UpdateEndpointAccessCommandOutput
+  | UpdateExpressConfigurationCommandOutput
   | UpdateLakehouseConfigurationCommandOutput
   | UpdateNamespaceCommandOutput
   | UpdateScheduledActionCommandOutput

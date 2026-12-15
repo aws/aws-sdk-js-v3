@@ -22,6 +22,21 @@ describe("mapTraits", () => {
     expect(mapTraits({ "smithy.api#mediaType": "application/json" })).toEqual({ mediaType: "application/json" });
   });
 
+  it("maps data traits to the generated schema trait values", () => {
+    expect(mapTraits({ "smithy.api#hostLabel": {} })).toEqual({ hostLabel: 1 });
+    expect(mapTraits({ "smithy.api#httpError": 404 })).toEqual({ httpError: 404 });
+    expect(
+      mapTraits({ "smithy.api#xmlNamespace": { prefix: "xsi", uri: "http://www.w3.org/2001/XMLSchema-instance" } })
+    ).toEqual({ xmlNamespace: ["xsi", "http://www.w3.org/2001/XMLSchema-instance"] });
+    expect(mapTraits({ "smithy.api#xmlNamespace": { uri: "https://example.com" } })).toEqual({
+      xmlNamespace: ["", "https://example.com"],
+    });
+    expect(
+      mapTraits({ "aws.protocols#awsQueryError": { code: "AuthorizationNotFound", httpResponseCode: 404 } })
+    ).toEqual({ awsQueryError: ["AuthorizationNotFound", 404] });
+    expect(mapTraits({ "aws.protocols#ec2QueryName": "Min" })).toEqual({ ec2QueryName: "Min" });
+  });
+
   it("maps the error trait to its string fault value", () => {
     expect(mapTraits({ "smithy.api#error": "client" })).toEqual({ error: "client" });
     expect(mapTraits({ "smithy.api#error": "server" })).toEqual({ error: "server" });

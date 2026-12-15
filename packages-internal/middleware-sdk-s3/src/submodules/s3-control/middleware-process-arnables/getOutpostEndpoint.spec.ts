@@ -37,4 +37,27 @@ describe(getOutpostEndpoint.name, () => {
       testOutpostEndpoint(false);
     });
   });
+
+  describe("invalid regionOverride", () => {
+    const mockHostname = "s3-control.us-west-2.mockDnsSuffix";
+
+    const invalidRegions = ["us_west_2", "us-west-2.", "us west 2", "us-west-2-", "us-west-2/"];
+
+    it.each(invalidRegions)("throws for regionOverride %j", (regionOverride) => {
+      expect(() => getOutpostEndpoint(mockHostname, { ...mockInput, regionOverride })).toThrow(
+        `Invalid region in ARN: \`${regionOverride}\` (invalid DNS name)`
+      );
+    });
+
+    it("returns hostname unchanged if custom endpoint is set", () => {
+      const mockCustomHostname = "mockHostname";
+      expect(
+        getOutpostEndpoint(mockCustomHostname, {
+          ...mockInput,
+          isCustomEndpoint: true,
+          regionOverride: "us-west-2/",
+        })
+      ).toStrictEqual(mockCustomHostname);
+    });
+  });
 });

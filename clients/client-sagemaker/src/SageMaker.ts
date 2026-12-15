@@ -13,6 +13,16 @@ import {
   type AddAssociationCommandOutput,
   AddAssociationCommand,
 } from "./commands/AddAssociationCommand";
+import {
+  type AddCandidateCommandInput,
+  type AddCandidateCommandOutput,
+  AddCandidateCommand,
+} from "./commands/AddCandidateCommand";
+import {
+  type AddInferenceGatewayCommandInput,
+  type AddInferenceGatewayCommandOutput,
+  AddInferenceGatewayCommand,
+} from "./commands/AddInferenceGatewayCommand";
 import { type AddTagsCommandInput, type AddTagsCommandOutput, AddTagsCommand } from "./commands/AddTagsCommand";
 import {
   type AssociateTrialComponentCommandInput,
@@ -190,6 +200,11 @@ import {
   type CreateFlowDefinitionCommandOutput,
   CreateFlowDefinitionCommand,
 } from "./commands/CreateFlowDefinitionCommand";
+import {
+  type CreateGlobalInferenceGatewayCommandInput,
+  type CreateGlobalInferenceGatewayCommandOutput,
+  CreateGlobalInferenceGatewayCommand,
+} from "./commands/CreateGlobalInferenceGatewayCommand";
 import { type CreateHubCommandInput, type CreateHubCommandOutput, CreateHubCommand } from "./commands/CreateHubCommand";
 import {
   type CreateHubContentPresignedUrlsCommandInput,
@@ -248,6 +263,11 @@ import {
   CreateLabelingJobCommand,
 } from "./commands/CreateLabelingJobCommand";
 import {
+  type CreateLeaderboardCommandInput,
+  type CreateLeaderboardCommandOutput,
+  CreateLeaderboardCommand,
+} from "./commands/CreateLeaderboardCommand";
+import {
   type CreateMlflowAppCommandInput,
   type CreateMlflowAppCommandOutput,
   CreateMlflowAppCommand,
@@ -282,6 +302,11 @@ import {
   type CreateModelExplainabilityJobDefinitionCommandOutput,
   CreateModelExplainabilityJobDefinitionCommand,
 } from "./commands/CreateModelExplainabilityJobDefinitionCommand";
+import {
+  type CreateModelMonitorConfigCommandInput,
+  type CreateModelMonitorConfigCommandOutput,
+  CreateModelMonitorConfigCommand,
+} from "./commands/CreateModelMonitorConfigCommand";
 import {
   type CreateModelPackageCommandInput,
   type CreateModelPackageCommandOutput,
@@ -459,6 +484,11 @@ import {
   DeleteAssociationCommand,
 } from "./commands/DeleteAssociationCommand";
 import {
+  type DeleteCandidateCommandInput,
+  type DeleteCandidateCommandOutput,
+  DeleteCandidateCommand,
+} from "./commands/DeleteCandidateCommand";
+import {
   type DeleteClusterCommandInput,
   type DeleteClusterCommandOutput,
   DeleteClusterCommand,
@@ -548,6 +578,11 @@ import {
   type DeleteFlowDefinitionCommandOutput,
   DeleteFlowDefinitionCommand,
 } from "./commands/DeleteFlowDefinitionCommand";
+import {
+  type DeleteGlobalInferenceGatewayCommandInput,
+  type DeleteGlobalInferenceGatewayCommandOutput,
+  DeleteGlobalInferenceGatewayCommand,
+} from "./commands/DeleteGlobalInferenceGatewayCommand";
 import { type DeleteHubCommandInput, type DeleteHubCommandOutput, DeleteHubCommand } from "./commands/DeleteHubCommand";
 import {
   type DeleteHubContentCommandInput,
@@ -596,6 +631,11 @@ import {
 } from "./commands/DeleteInferenceRouterCommand";
 import { type DeleteJobCommandInput, type DeleteJobCommandOutput, DeleteJobCommand } from "./commands/DeleteJobCommand";
 import {
+  type DeleteLeaderboardCommandInput,
+  type DeleteLeaderboardCommandOutput,
+  DeleteLeaderboardCommand,
+} from "./commands/DeleteLeaderboardCommand";
+import {
   type DeleteMlflowAppCommandInput,
   type DeleteMlflowAppCommandOutput,
   DeleteMlflowAppCommand,
@@ -625,6 +665,11 @@ import {
   type DeleteModelExplainabilityJobDefinitionCommandOutput,
   DeleteModelExplainabilityJobDefinitionCommand,
 } from "./commands/DeleteModelExplainabilityJobDefinitionCommand";
+import {
+  type DeleteModelMonitorConfigCommandInput,
+  type DeleteModelMonitorConfigCommandOutput,
+  DeleteModelMonitorConfigCommand,
+} from "./commands/DeleteModelMonitorConfigCommand";
 import {
   type DeleteModelPackageCommandInput,
   type DeleteModelPackageCommandOutput,
@@ -791,6 +836,11 @@ import {
   DescribeAutoMLJobV2Command,
 } from "./commands/DescribeAutoMLJobV2Command";
 import {
+  type DescribeCapacityReservationCommandInput,
+  type DescribeCapacityReservationCommandOutput,
+  DescribeCapacityReservationCommand,
+} from "./commands/DescribeCapacityReservationCommand";
+import {
   type DescribeClusterCommandInput,
   type DescribeClusterCommandOutput,
   DescribeClusterCommand,
@@ -900,6 +950,11 @@ import {
   type DescribeFlowDefinitionCommandOutput,
   DescribeFlowDefinitionCommand,
 } from "./commands/DescribeFlowDefinitionCommand";
+import {
+  type DescribeGlobalInferenceGatewayCommandInput,
+  type DescribeGlobalInferenceGatewayCommandOutput,
+  DescribeGlobalInferenceGatewayCommand,
+} from "./commands/DescribeGlobalInferenceGatewayCommand";
 import {
   type DescribeHubCommandInput,
   type DescribeHubCommandOutput,
@@ -1076,6 +1131,11 @@ import {
   DescribeReservedCapacityCommand,
 } from "./commands/DescribeReservedCapacityCommand";
 import {
+  type DescribeResourceAssociationsCommandInput,
+  type DescribeResourceAssociationsCommandOutput,
+  DescribeResourceAssociationsCommand,
+} from "./commands/DescribeResourceAssociationsCommand";
+import {
   type DescribeSpaceCommandInput,
   type DescribeSpaceCommandOutput,
   DescribeSpaceCommand,
@@ -1166,6 +1226,16 @@ import {
   ExtendTrainingPlanCommand,
 } from "./commands/ExtendTrainingPlanCommand";
 import {
+  type GetCandidateCommandInput,
+  type GetCandidateCommandOutput,
+  GetCandidateCommand,
+} from "./commands/GetCandidateCommand";
+import {
+  type GetCapacityReservationUsageCommandInput,
+  type GetCapacityReservationUsageCommandOutput,
+  GetCapacityReservationUsageCommand,
+} from "./commands/GetCapacityReservationUsageCommand";
+import {
   type GetDeviceFleetReportCommandInput,
   type GetDeviceFleetReportCommandOutput,
   GetDeviceFleetReportCommand,
@@ -1176,10 +1246,25 @@ import {
   GetEndpointPolicyCommand,
 } from "./commands/GetEndpointPolicyCommand";
 import {
+  type GetLeaderboardCommandInput,
+  type GetLeaderboardCommandOutput,
+  GetLeaderboardCommand,
+} from "./commands/GetLeaderboardCommand";
+import {
   type GetLineageGroupPolicyCommandInput,
   type GetLineageGroupPolicyCommandOutput,
   GetLineageGroupPolicyCommand,
 } from "./commands/GetLineageGroupPolicyCommand";
+import {
+  type GetModelMonitorConfigCommandInput,
+  type GetModelMonitorConfigCommandOutput,
+  GetModelMonitorConfigCommand,
+} from "./commands/GetModelMonitorConfigCommand";
+import {
+  type GetModelMonitorExecutionCommandInput,
+  type GetModelMonitorExecutionCommandOutput,
+  GetModelMonitorExecutionCommand,
+} from "./commands/GetModelMonitorExecutionCommand";
 import {
   type GetModelPackageGroupPolicyCommandInput,
   type GetModelPackageGroupPolicyCommandOutput,
@@ -1257,10 +1342,20 @@ import {
   ListAutoMLJobsCommand,
 } from "./commands/ListAutoMLJobsCommand";
 import {
+  type ListCandidatesCommandInput,
+  type ListCandidatesCommandOutput,
+  ListCandidatesCommand,
+} from "./commands/ListCandidatesCommand";
+import {
   type ListCandidatesForAutoMLJobCommandInput,
   type ListCandidatesForAutoMLJobCommandOutput,
   ListCandidatesForAutoMLJobCommand,
 } from "./commands/ListCandidatesForAutoMLJobCommand";
+import {
+  type ListCapacityReservationsCommandInput,
+  type ListCapacityReservationsCommandOutput,
+  ListCapacityReservationsCommand,
+} from "./commands/ListCapacityReservationsCommand";
 import {
   type ListClusterEventsCommandInput,
   type ListClusterEventsCommandOutput,
@@ -1372,6 +1467,11 @@ import {
   ListFlowDefinitionsCommand,
 } from "./commands/ListFlowDefinitionsCommand";
 import {
+  type ListGlobalInferenceGatewaysCommandInput,
+  type ListGlobalInferenceGatewaysCommandOutput,
+  ListGlobalInferenceGatewaysCommand,
+} from "./commands/ListGlobalInferenceGatewaysCommand";
+import {
   type ListHubContentsCommandInput,
   type ListHubContentsCommandOutput,
   ListHubContentsCommand,
@@ -1413,6 +1513,11 @@ import {
   ListInferenceExperimentsCommand,
 } from "./commands/ListInferenceExperimentsCommand";
 import {
+  type ListInferenceGatewaysCommandInput,
+  type ListInferenceGatewaysCommandOutput,
+  ListInferenceGatewaysCommand,
+} from "./commands/ListInferenceGatewaysCommand";
+import {
   type ListInferenceRecommendationsJobsCommandInput,
   type ListInferenceRecommendationsJobsCommandOutput,
   ListInferenceRecommendationsJobsCommand,
@@ -1443,6 +1548,11 @@ import {
   type ListLabelingJobsForWorkteamCommandOutput,
   ListLabelingJobsForWorkteamCommand,
 } from "./commands/ListLabelingJobsForWorkteamCommand";
+import {
+  type ListLeaderboardsCommandInput,
+  type ListLeaderboardsCommandOutput,
+  ListLeaderboardsCommand,
+} from "./commands/ListLeaderboardsCommand";
 import {
   type ListLineageGroupsCommandInput,
   type ListLineageGroupsCommandOutput,
@@ -1488,6 +1598,16 @@ import {
   type ListModelMetadataCommandOutput,
   ListModelMetadataCommand,
 } from "./commands/ListModelMetadataCommand";
+import {
+  type ListModelMonitorConfigsCommandInput,
+  type ListModelMonitorConfigsCommandOutput,
+  ListModelMonitorConfigsCommand,
+} from "./commands/ListModelMonitorConfigsCommand";
+import {
+  type ListModelMonitorExecutionsCommandInput,
+  type ListModelMonitorExecutionsCommandOutput,
+  ListModelMonitorExecutionsCommand,
+} from "./commands/ListModelMonitorExecutionsCommand";
 import {
   type ListModelPackageGroupsCommandInput,
   type ListModelPackageGroupsCommandOutput,
@@ -1665,6 +1785,11 @@ import {
   ListWorkteamsCommand,
 } from "./commands/ListWorkteamsCommand";
 import {
+  type MoveClusterNodesCommandInput,
+  type MoveClusterNodesCommandOutput,
+  MoveClusterNodesCommand,
+} from "./commands/MoveClusterNodesCommand";
+import {
   type PutEndpointPolicyCommandInput,
   type PutEndpointPolicyCommandOutput,
   PutEndpointPolicyCommand,
@@ -1684,6 +1809,11 @@ import {
   type RegisterDevicesCommandOutput,
   RegisterDevicesCommand,
 } from "./commands/RegisterDevicesCommand";
+import {
+  type RemoveInferenceGatewayCommandInput,
+  type RemoveInferenceGatewayCommandOutput,
+  RemoveInferenceGatewayCommand,
+} from "./commands/RemoveInferenceGatewayCommand";
 import {
   type RenderUiTemplateCommandInput,
   type RenderUiTemplateCommandOutput,
@@ -1936,6 +2066,11 @@ import {
   type UpdateFeatureMetadataCommandOutput,
   UpdateFeatureMetadataCommand,
 } from "./commands/UpdateFeatureMetadataCommand";
+import {
+  type UpdateGlobalInferenceGatewayCommandInput,
+  type UpdateGlobalInferenceGatewayCommandOutput,
+  UpdateGlobalInferenceGatewayCommand,
+} from "./commands/UpdateGlobalInferenceGatewayCommand";
 import { type UpdateHubCommandInput, type UpdateHubCommandOutput, UpdateHubCommand } from "./commands/UpdateHubCommand";
 import {
   type UpdateHubContentCommandInput,
@@ -1992,6 +2127,11 @@ import {
   type UpdateModelCardCommandOutput,
   UpdateModelCardCommand,
 } from "./commands/UpdateModelCardCommand";
+import {
+  type UpdateModelMonitorConfigCommandInput,
+  type UpdateModelMonitorConfigCommandOutput,
+  UpdateModelMonitorConfigCommand,
+} from "./commands/UpdateModelMonitorConfigCommand";
 import {
   type UpdateModelPackageCommandInput,
   type UpdateModelPackageCommandOutput,
@@ -2053,6 +2193,11 @@ import {
   UpdateTrainingJobCommand,
 } from "./commands/UpdateTrainingJobCommand";
 import {
+  type UpdateTrainingPlanCommandInput,
+  type UpdateTrainingPlanCommandOutput,
+  UpdateTrainingPlanCommand,
+} from "./commands/UpdateTrainingPlanCommand";
+import {
   type UpdateTrialCommandInput,
   type UpdateTrialCommandOutput,
   UpdateTrialCommand,
@@ -2080,9 +2225,11 @@ import {
 import type { ResourceNotFound } from "./models/errors";
 import type { SageMakerServiceException } from "./models/SageMakerServiceException";
 import { paginateCreateHubContentPresignedUrls } from "./pagination/CreateHubContentPresignedUrlsPaginator";
+import { paginateDescribeResourceAssociations } from "./pagination/DescribeResourceAssociationsPaginator";
 import {
   paginateDescribeTrainingPlanExtensionHistory,
 } from "./pagination/DescribeTrainingPlanExtensionHistoryPaginator";
+import { paginateGetCapacityReservationUsage } from "./pagination/GetCapacityReservationUsagePaginator";
 import { paginateListActions } from "./pagination/ListActionsPaginator";
 import { paginateListAIBenchmarkJobs } from "./pagination/ListAIBenchmarkJobsPaginator";
 import { paginateListAIRecommendationJobs } from "./pagination/ListAIRecommendationJobsPaginator";
@@ -2095,6 +2242,8 @@ import { paginateListArtifacts } from "./pagination/ListArtifactsPaginator";
 import { paginateListAssociations } from "./pagination/ListAssociationsPaginator";
 import { paginateListAutoMLJobs } from "./pagination/ListAutoMLJobsPaginator";
 import { paginateListCandidatesForAutoMLJob } from "./pagination/ListCandidatesForAutoMLJobPaginator";
+import { paginateListCandidates } from "./pagination/ListCandidatesPaginator";
+import { paginateListCapacityReservations } from "./pagination/ListCapacityReservationsPaginator";
 import { paginateListClusterEvents } from "./pagination/ListClusterEventsPaginator";
 import { paginateListClusterExtensions } from "./pagination/ListClusterExtensionsPaginator";
 import { paginateListClusterExtensionVersions } from "./pagination/ListClusterExtensionVersionsPaginator";
@@ -2117,12 +2266,14 @@ import { paginateListEndpoints } from "./pagination/ListEndpointsPaginator";
 import { paginateListExperiments } from "./pagination/ListExperimentsPaginator";
 import { paginateListFeatureGroups } from "./pagination/ListFeatureGroupsPaginator";
 import { paginateListFlowDefinitions } from "./pagination/ListFlowDefinitionsPaginator";
+import { paginateListGlobalInferenceGateways } from "./pagination/ListGlobalInferenceGatewaysPaginator";
 import { paginateListHumanTaskUis } from "./pagination/ListHumanTaskUisPaginator";
 import { paginateListHyperParameterTuningJobs } from "./pagination/ListHyperParameterTuningJobsPaginator";
 import { paginateListImages } from "./pagination/ListImagesPaginator";
 import { paginateListImageVersions } from "./pagination/ListImageVersionsPaginator";
 import { paginateListInferenceComponents } from "./pagination/ListInferenceComponentsPaginator";
 import { paginateListInferenceExperiments } from "./pagination/ListInferenceExperimentsPaginator";
+import { paginateListInferenceGateways } from "./pagination/ListInferenceGatewaysPaginator";
 import { paginateListInferenceRecommendationsJobs } from "./pagination/ListInferenceRecommendationsJobsPaginator";
 import {
   paginateListInferenceRecommendationsJobSteps,
@@ -2132,6 +2283,7 @@ import { paginateListJobSchemaVersions } from "./pagination/ListJobSchemaVersion
 import { paginateListJobs } from "./pagination/ListJobsPaginator";
 import { paginateListLabelingJobsForWorkteam } from "./pagination/ListLabelingJobsForWorkteamPaginator";
 import { paginateListLabelingJobs } from "./pagination/ListLabelingJobsPaginator";
+import { paginateListLeaderboards } from "./pagination/ListLeaderboardsPaginator";
 import { paginateListLineageGroups } from "./pagination/ListLineageGroupsPaginator";
 import { paginateListMlflowApps } from "./pagination/ListMlflowAppsPaginator";
 import { paginateListMlflowTrackingServers } from "./pagination/ListMlflowTrackingServersPaginator";
@@ -2143,6 +2295,8 @@ import {
   paginateListModelExplainabilityJobDefinitions,
 } from "./pagination/ListModelExplainabilityJobDefinitionsPaginator";
 import { paginateListModelMetadata } from "./pagination/ListModelMetadataPaginator";
+import { paginateListModelMonitorConfigs } from "./pagination/ListModelMonitorConfigsPaginator";
+import { paginateListModelMonitorExecutions } from "./pagination/ListModelMonitorExecutionsPaginator";
 import { paginateListModelPackageGroups } from "./pagination/ListModelPackageGroupsPaginator";
 import { paginateListModelPackages } from "./pagination/ListModelPackagesPaginator";
 import { paginateListModelQualityJobDefinitions } from "./pagination/ListModelQualityJobDefinitionsPaginator";
@@ -2202,6 +2356,8 @@ import { waitUntilTransformJobCompletedOrStopped } from "./waiters/waitForTransf
 
 const commands = {
   AddAssociationCommand,
+  AddCandidateCommand,
+  AddInferenceGatewayCommand,
   AddTagsCommand,
   AssociateTrialComponentCommand,
   AttachClusterNodeNetworkInterfaceCommand,
@@ -2239,6 +2395,7 @@ const commands = {
   CreateExperimentCommand,
   CreateFeatureGroupCommand,
   CreateFlowDefinitionCommand,
+  CreateGlobalInferenceGatewayCommand,
   CreateHubCommand,
   CreateHubContentPresignedUrlsCommand,
   CreateHubContentReferenceCommand,
@@ -2252,6 +2409,7 @@ const commands = {
   CreateInferenceRouterCommand,
   CreateJobCommand,
   CreateLabelingJobCommand,
+  CreateLeaderboardCommand,
   CreateMlflowAppCommand,
   CreateMlflowTrackingServerCommand,
   CreateModelCommand,
@@ -2259,6 +2417,7 @@ const commands = {
   CreateModelCardCommand,
   CreateModelCardExportJobCommand,
   CreateModelExplainabilityJobDefinitionCommand,
+  CreateModelMonitorConfigCommand,
   CreateModelPackageCommand,
   CreateModelPackageGroupCommand,
   CreateModelQualityJobDefinitionCommand,
@@ -2295,6 +2454,7 @@ const commands = {
   DeleteAppImageConfigCommand,
   DeleteArtifactCommand,
   DeleteAssociationCommand,
+  DeleteCandidateCommand,
   DeleteClusterCommand,
   DeleteClusterExtensionCommand,
   DeleteClusterSchedulerConfigCommand,
@@ -2313,6 +2473,7 @@ const commands = {
   DeleteExperimentCommand,
   DeleteFeatureGroupCommand,
   DeleteFlowDefinitionCommand,
+  DeleteGlobalInferenceGatewayCommand,
   DeleteHubCommand,
   DeleteHubContentCommand,
   DeleteHubContentReferenceCommand,
@@ -2324,12 +2485,14 @@ const commands = {
   DeleteInferenceExperimentCommand,
   DeleteInferenceRouterCommand,
   DeleteJobCommand,
+  DeleteLeaderboardCommand,
   DeleteMlflowAppCommand,
   DeleteMlflowTrackingServerCommand,
   DeleteModelCommand,
   DeleteModelBiasJobDefinitionCommand,
   DeleteModelCardCommand,
   DeleteModelExplainabilityJobDefinitionCommand,
+  DeleteModelMonitorConfigCommand,
   DeleteModelPackageCommand,
   DeleteModelPackageGroupCommand,
   DeleteModelPackageGroupPolicyCommand,
@@ -2363,6 +2526,7 @@ const commands = {
   DescribeArtifactCommand,
   DescribeAutoMLJobCommand,
   DescribeAutoMLJobV2Command,
+  DescribeCapacityReservationCommand,
   DescribeClusterCommand,
   DescribeClusterEventCommand,
   DescribeClusterExtensionCommand,
@@ -2385,6 +2549,7 @@ const commands = {
   DescribeFeatureGroupCommand,
   DescribeFeatureMetadataCommand,
   DescribeFlowDefinitionCommand,
+  DescribeGlobalInferenceGatewayCommand,
   DescribeHubCommand,
   DescribeHubContentCommand,
   DescribeHumanTaskUiCommand,
@@ -2420,6 +2585,7 @@ const commands = {
   DescribeProcessingJobCommand,
   DescribeProjectCommand,
   DescribeReservedCapacityCommand,
+  DescribeResourceAssociationsCommand,
   DescribeSpaceCommand,
   DescribeStudioLifecycleConfigCommand,
   DescribeSubscribedWorkteamCommand,
@@ -2438,9 +2604,14 @@ const commands = {
   DisassociateTrialComponentCommand,
   EnableSagemakerServicecatalogPortfolioCommand,
   ExtendTrainingPlanCommand,
+  GetCandidateCommand,
+  GetCapacityReservationUsageCommand,
   GetDeviceFleetReportCommand,
   GetEndpointPolicyCommand,
+  GetLeaderboardCommand,
   GetLineageGroupPolicyCommand,
+  GetModelMonitorConfigCommand,
+  GetModelMonitorExecutionCommand,
   GetModelPackageGroupPolicyCommand,
   GetSagemakerServicecatalogPortfolioStatusCommand,
   GetScalingConfigurationRecommendationCommand,
@@ -2457,7 +2628,9 @@ const commands = {
   ListArtifactsCommand,
   ListAssociationsCommand,
   ListAutoMLJobsCommand,
+  ListCandidatesCommand,
   ListCandidatesForAutoMLJobCommand,
+  ListCapacityReservationsCommand,
   ListClusterEventsCommand,
   ListClusterExtensionsCommand,
   ListClusterExtensionVersionsCommand,
@@ -2480,6 +2653,7 @@ const commands = {
   ListExperimentsCommand,
   ListFeatureGroupsCommand,
   ListFlowDefinitionsCommand,
+  ListGlobalInferenceGatewaysCommand,
   ListHubContentsCommand,
   ListHubContentVersionsCommand,
   ListHubsCommand,
@@ -2489,6 +2663,7 @@ const commands = {
   ListImageVersionsCommand,
   ListInferenceComponentsCommand,
   ListInferenceExperimentsCommand,
+  ListInferenceGatewaysCommand,
   ListInferenceRecommendationsJobsCommand,
   ListInferenceRecommendationsJobStepsCommand,
   ListInferenceRoutersCommand,
@@ -2496,6 +2671,7 @@ const commands = {
   ListJobSchemaVersionsCommand,
   ListLabelingJobsCommand,
   ListLabelingJobsForWorkteamCommand,
+  ListLeaderboardsCommand,
   ListLineageGroupsCommand,
   ListMlflowAppsCommand,
   ListMlflowTrackingServersCommand,
@@ -2505,6 +2681,8 @@ const commands = {
   ListModelCardVersionsCommand,
   ListModelExplainabilityJobDefinitionsCommand,
   ListModelMetadataCommand,
+  ListModelMonitorConfigsCommand,
+  ListModelMonitorExecutionsCommand,
   ListModelPackageGroupsCommand,
   ListModelPackagesCommand,
   ListModelQualityJobDefinitionsCommand,
@@ -2541,10 +2719,12 @@ const commands = {
   ListUserProfilesCommand,
   ListWorkforcesCommand,
   ListWorkteamsCommand,
+  MoveClusterNodesCommand,
   PutEndpointPolicyCommand,
   PutModelPackageGroupPolicyCommand,
   QueryLineageCommand,
   RegisterDevicesCommand,
+  RemoveInferenceGatewayCommand,
   RenderUiTemplateCommand,
   RetryPipelineExecutionCommand,
   SearchCommand,
@@ -2597,6 +2777,7 @@ const commands = {
   UpdateExperimentCommand,
   UpdateFeatureGroupCommand,
   UpdateFeatureMetadataCommand,
+  UpdateGlobalInferenceGatewayCommand,
   UpdateHubCommand,
   UpdateHubContentCommand,
   UpdateHubContentReferenceCommand,
@@ -2609,6 +2790,7 @@ const commands = {
   UpdateMlflowAppCommand,
   UpdateMlflowTrackingServerCommand,
   UpdateModelCardCommand,
+  UpdateModelMonitorConfigCommand,
   UpdateModelPackageCommand,
   UpdateMonitoringAlertCommand,
   UpdateMonitoringScheduleCommand,
@@ -2621,6 +2803,7 @@ const commands = {
   UpdateProjectCommand,
   UpdateSpaceCommand,
   UpdateTrainingJobCommand,
+  UpdateTrainingPlanCommand,
   UpdateTrialCommand,
   UpdateTrialComponentCommand,
   UpdateUserProfileCommand,
@@ -2629,7 +2812,9 @@ const commands = {
 };
 const paginators = {
   paginateCreateHubContentPresignedUrls,
+  paginateDescribeResourceAssociations,
   paginateDescribeTrainingPlanExtensionHistory,
+  paginateGetCapacityReservationUsage,
   paginateListActions,
   paginateListAIBenchmarkJobs,
   paginateListAIRecommendationJobs,
@@ -2641,7 +2826,9 @@ const paginators = {
   paginateListArtifacts,
   paginateListAssociations,
   paginateListAutoMLJobs,
+  paginateListCandidates,
   paginateListCandidatesForAutoMLJob,
+  paginateListCapacityReservations,
   paginateListClusterEvents,
   paginateListClusterExtensions,
   paginateListClusterExtensionVersions,
@@ -2664,12 +2851,14 @@ const paginators = {
   paginateListExperiments,
   paginateListFeatureGroups,
   paginateListFlowDefinitions,
+  paginateListGlobalInferenceGateways,
   paginateListHumanTaskUis,
   paginateListHyperParameterTuningJobs,
   paginateListImages,
   paginateListImageVersions,
   paginateListInferenceComponents,
   paginateListInferenceExperiments,
+  paginateListInferenceGateways,
   paginateListInferenceRecommendationsJobs,
   paginateListInferenceRecommendationsJobSteps,
   paginateListInferenceRouters,
@@ -2677,6 +2866,7 @@ const paginators = {
   paginateListJobSchemaVersions,
   paginateListLabelingJobs,
   paginateListLabelingJobsForWorkteam,
+  paginateListLeaderboards,
   paginateListLineageGroups,
   paginateListMlflowApps,
   paginateListMlflowTrackingServers,
@@ -2686,6 +2876,8 @@ const paginators = {
   paginateListModelCardVersions,
   paginateListModelExplainabilityJobDefinitions,
   paginateListModelMetadata,
+  paginateListModelMonitorConfigs,
+  paginateListModelMonitorExecutions,
   paginateListModelPackageGroups,
   paginateListModelPackages,
   paginateListModelQualityJobDefinitions,
@@ -2764,6 +2956,40 @@ export interface SageMaker {
     args: AddAssociationCommandInput,
     options: SageMakerRequestOptions,
     cb: (err: any, data?: AddAssociationCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link AddCandidateCommand}
+   */
+  addCandidate(
+    args: AddCandidateCommandInput,
+    options?: SageMakerRequestOptions
+  ): Promise<AddCandidateCommandOutput>;
+  addCandidate(
+    args: AddCandidateCommandInput,
+    cb: (err: any, data?: AddCandidateCommandOutput) => void
+  ): void;
+  addCandidate(
+    args: AddCandidateCommandInput,
+    options: SageMakerRequestOptions,
+    cb: (err: any, data?: AddCandidateCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link AddInferenceGatewayCommand}
+   */
+  addInferenceGateway(
+    args: AddInferenceGatewayCommandInput,
+    options?: SageMakerRequestOptions
+  ): Promise<AddInferenceGatewayCommandOutput>;
+  addInferenceGateway(
+    args: AddInferenceGatewayCommandInput,
+    cb: (err: any, data?: AddInferenceGatewayCommandOutput) => void
+  ): void;
+  addInferenceGateway(
+    args: AddInferenceGatewayCommandInput,
+    options: SageMakerRequestOptions,
+    cb: (err: any, data?: AddInferenceGatewayCommandOutput) => void
   ): void;
 
   /**
@@ -3396,6 +3622,23 @@ export interface SageMaker {
   ): void;
 
   /**
+   * @see {@link CreateGlobalInferenceGatewayCommand}
+   */
+  createGlobalInferenceGateway(
+    args: CreateGlobalInferenceGatewayCommandInput,
+    options?: SageMakerRequestOptions
+  ): Promise<CreateGlobalInferenceGatewayCommandOutput>;
+  createGlobalInferenceGateway(
+    args: CreateGlobalInferenceGatewayCommandInput,
+    cb: (err: any, data?: CreateGlobalInferenceGatewayCommandOutput) => void
+  ): void;
+  createGlobalInferenceGateway(
+    args: CreateGlobalInferenceGatewayCommandInput,
+    options: SageMakerRequestOptions,
+    cb: (err: any, data?: CreateGlobalInferenceGatewayCommandOutput) => void
+  ): void;
+
+  /**
    * @see {@link CreateHubCommand}
    */
   createHub(
@@ -3617,6 +3860,23 @@ export interface SageMaker {
   ): void;
 
   /**
+   * @see {@link CreateLeaderboardCommand}
+   */
+  createLeaderboard(
+    args: CreateLeaderboardCommandInput,
+    options?: SageMakerRequestOptions
+  ): Promise<CreateLeaderboardCommandOutput>;
+  createLeaderboard(
+    args: CreateLeaderboardCommandInput,
+    cb: (err: any, data?: CreateLeaderboardCommandOutput) => void
+  ): void;
+  createLeaderboard(
+    args: CreateLeaderboardCommandInput,
+    options: SageMakerRequestOptions,
+    cb: (err: any, data?: CreateLeaderboardCommandOutput) => void
+  ): void;
+
+  /**
    * @see {@link CreateMlflowAppCommand}
    */
   createMlflowApp(
@@ -3733,6 +3993,23 @@ export interface SageMaker {
     args: CreateModelExplainabilityJobDefinitionCommandInput,
     options: SageMakerRequestOptions,
     cb: (err: any, data?: CreateModelExplainabilityJobDefinitionCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link CreateModelMonitorConfigCommand}
+   */
+  createModelMonitorConfig(
+    args: CreateModelMonitorConfigCommandInput,
+    options?: SageMakerRequestOptions
+  ): Promise<CreateModelMonitorConfigCommandOutput>;
+  createModelMonitorConfig(
+    args: CreateModelMonitorConfigCommandInput,
+    cb: (err: any, data?: CreateModelMonitorConfigCommandOutput) => void
+  ): void;
+  createModelMonitorConfig(
+    args: CreateModelMonitorConfigCommandInput,
+    options: SageMakerRequestOptions,
+    cb: (err: any, data?: CreateModelMonitorConfigCommandOutput) => void
   ): void;
 
   /**
@@ -4350,6 +4627,23 @@ export interface SageMaker {
   ): void;
 
   /**
+   * @see {@link DeleteCandidateCommand}
+   */
+  deleteCandidate(
+    args: DeleteCandidateCommandInput,
+    options?: SageMakerRequestOptions
+  ): Promise<DeleteCandidateCommandOutput>;
+  deleteCandidate(
+    args: DeleteCandidateCommandInput,
+    cb: (err: any, data?: DeleteCandidateCommandOutput) => void
+  ): void;
+  deleteCandidate(
+    args: DeleteCandidateCommandInput,
+    options: SageMakerRequestOptions,
+    cb: (err: any, data?: DeleteCandidateCommandOutput) => void
+  ): void;
+
+  /**
    * @see {@link DeleteClusterCommand}
    */
   deleteCluster(
@@ -4656,6 +4950,23 @@ export interface SageMaker {
   ): void;
 
   /**
+   * @see {@link DeleteGlobalInferenceGatewayCommand}
+   */
+  deleteGlobalInferenceGateway(
+    args: DeleteGlobalInferenceGatewayCommandInput,
+    options?: SageMakerRequestOptions
+  ): Promise<DeleteGlobalInferenceGatewayCommandOutput>;
+  deleteGlobalInferenceGateway(
+    args: DeleteGlobalInferenceGatewayCommandInput,
+    cb: (err: any, data?: DeleteGlobalInferenceGatewayCommandOutput) => void
+  ): void;
+  deleteGlobalInferenceGateway(
+    args: DeleteGlobalInferenceGatewayCommandInput,
+    options: SageMakerRequestOptions,
+    cb: (err: any, data?: DeleteGlobalInferenceGatewayCommandOutput) => void
+  ): void;
+
+  /**
    * @see {@link DeleteHubCommand}
    */
   deleteHub(
@@ -4843,6 +5154,23 @@ export interface SageMaker {
   ): void;
 
   /**
+   * @see {@link DeleteLeaderboardCommand}
+   */
+  deleteLeaderboard(
+    args: DeleteLeaderboardCommandInput,
+    options?: SageMakerRequestOptions
+  ): Promise<DeleteLeaderboardCommandOutput>;
+  deleteLeaderboard(
+    args: DeleteLeaderboardCommandInput,
+    cb: (err: any, data?: DeleteLeaderboardCommandOutput) => void
+  ): void;
+  deleteLeaderboard(
+    args: DeleteLeaderboardCommandInput,
+    options: SageMakerRequestOptions,
+    cb: (err: any, data?: DeleteLeaderboardCommandOutput) => void
+  ): void;
+
+  /**
    * @see {@link DeleteMlflowAppCommand}
    */
   deleteMlflowApp(
@@ -4942,6 +5270,23 @@ export interface SageMaker {
     args: DeleteModelExplainabilityJobDefinitionCommandInput,
     options: SageMakerRequestOptions,
     cb: (err: any, data?: DeleteModelExplainabilityJobDefinitionCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link DeleteModelMonitorConfigCommand}
+   */
+  deleteModelMonitorConfig(
+    args: DeleteModelMonitorConfigCommandInput,
+    options?: SageMakerRequestOptions
+  ): Promise<DeleteModelMonitorConfigCommandOutput>;
+  deleteModelMonitorConfig(
+    args: DeleteModelMonitorConfigCommandInput,
+    cb: (err: any, data?: DeleteModelMonitorConfigCommandOutput) => void
+  ): void;
+  deleteModelMonitorConfig(
+    args: DeleteModelMonitorConfigCommandInput,
+    options: SageMakerRequestOptions,
+    cb: (err: any, data?: DeleteModelMonitorConfigCommandOutput) => void
   ): void;
 
   /**
@@ -5506,6 +5851,23 @@ export interface SageMaker {
   ): void;
 
   /**
+   * @see {@link DescribeCapacityReservationCommand}
+   */
+  describeCapacityReservation(
+    args: DescribeCapacityReservationCommandInput,
+    options?: SageMakerRequestOptions
+  ): Promise<DescribeCapacityReservationCommandOutput>;
+  describeCapacityReservation(
+    args: DescribeCapacityReservationCommandInput,
+    cb: (err: any, data?: DescribeCapacityReservationCommandOutput) => void
+  ): void;
+  describeCapacityReservation(
+    args: DescribeCapacityReservationCommandInput,
+    options: SageMakerRequestOptions,
+    cb: (err: any, data?: DescribeCapacityReservationCommandOutput) => void
+  ): void;
+
+  /**
    * @see {@link DescribeClusterCommand}
    */
   describeCluster(
@@ -5877,6 +6239,23 @@ export interface SageMaker {
     args: DescribeFlowDefinitionCommandInput,
     options: SageMakerRequestOptions,
     cb: (err: any, data?: DescribeFlowDefinitionCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link DescribeGlobalInferenceGatewayCommand}
+   */
+  describeGlobalInferenceGateway(
+    args: DescribeGlobalInferenceGatewayCommandInput,
+    options?: SageMakerRequestOptions
+  ): Promise<DescribeGlobalInferenceGatewayCommandOutput>;
+  describeGlobalInferenceGateway(
+    args: DescribeGlobalInferenceGatewayCommandInput,
+    cb: (err: any, data?: DescribeGlobalInferenceGatewayCommandOutput) => void
+  ): void;
+  describeGlobalInferenceGateway(
+    args: DescribeGlobalInferenceGatewayCommandInput,
+    options: SageMakerRequestOptions,
+    cb: (err: any, data?: DescribeGlobalInferenceGatewayCommandOutput) => void
   ): void;
 
   /**
@@ -6475,6 +6854,23 @@ export interface SageMaker {
   ): void;
 
   /**
+   * @see {@link DescribeResourceAssociationsCommand}
+   */
+  describeResourceAssociations(
+    args: DescribeResourceAssociationsCommandInput,
+    options?: SageMakerRequestOptions
+  ): Promise<DescribeResourceAssociationsCommandOutput>;
+  describeResourceAssociations(
+    args: DescribeResourceAssociationsCommandInput,
+    cb: (err: any, data?: DescribeResourceAssociationsCommandOutput) => void
+  ): void;
+  describeResourceAssociations(
+    args: DescribeResourceAssociationsCommandInput,
+    options: SageMakerRequestOptions,
+    cb: (err: any, data?: DescribeResourceAssociationsCommandOutput) => void
+  ): void;
+
+  /**
    * @see {@link DescribeSpaceCommand}
    */
   describeSpace(
@@ -6783,6 +7179,40 @@ export interface SageMaker {
   ): void;
 
   /**
+   * @see {@link GetCandidateCommand}
+   */
+  getCandidate(
+    args: GetCandidateCommandInput,
+    options?: SageMakerRequestOptions
+  ): Promise<GetCandidateCommandOutput>;
+  getCandidate(
+    args: GetCandidateCommandInput,
+    cb: (err: any, data?: GetCandidateCommandOutput) => void
+  ): void;
+  getCandidate(
+    args: GetCandidateCommandInput,
+    options: SageMakerRequestOptions,
+    cb: (err: any, data?: GetCandidateCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link GetCapacityReservationUsageCommand}
+   */
+  getCapacityReservationUsage(
+    args: GetCapacityReservationUsageCommandInput,
+    options?: SageMakerRequestOptions
+  ): Promise<GetCapacityReservationUsageCommandOutput>;
+  getCapacityReservationUsage(
+    args: GetCapacityReservationUsageCommandInput,
+    cb: (err: any, data?: GetCapacityReservationUsageCommandOutput) => void
+  ): void;
+  getCapacityReservationUsage(
+    args: GetCapacityReservationUsageCommandInput,
+    options: SageMakerRequestOptions,
+    cb: (err: any, data?: GetCapacityReservationUsageCommandOutput) => void
+  ): void;
+
+  /**
    * @see {@link GetDeviceFleetReportCommand}
    */
   getDeviceFleetReport(
@@ -6817,6 +7247,23 @@ export interface SageMaker {
   ): void;
 
   /**
+   * @see {@link GetLeaderboardCommand}
+   */
+  getLeaderboard(
+    args: GetLeaderboardCommandInput,
+    options?: SageMakerRequestOptions
+  ): Promise<GetLeaderboardCommandOutput>;
+  getLeaderboard(
+    args: GetLeaderboardCommandInput,
+    cb: (err: any, data?: GetLeaderboardCommandOutput) => void
+  ): void;
+  getLeaderboard(
+    args: GetLeaderboardCommandInput,
+    options: SageMakerRequestOptions,
+    cb: (err: any, data?: GetLeaderboardCommandOutput) => void
+  ): void;
+
+  /**
    * @see {@link GetLineageGroupPolicyCommand}
    */
   getLineageGroupPolicy(
@@ -6831,6 +7278,40 @@ export interface SageMaker {
     args: GetLineageGroupPolicyCommandInput,
     options: SageMakerRequestOptions,
     cb: (err: any, data?: GetLineageGroupPolicyCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link GetModelMonitorConfigCommand}
+   */
+  getModelMonitorConfig(
+    args: GetModelMonitorConfigCommandInput,
+    options?: SageMakerRequestOptions
+  ): Promise<GetModelMonitorConfigCommandOutput>;
+  getModelMonitorConfig(
+    args: GetModelMonitorConfigCommandInput,
+    cb: (err: any, data?: GetModelMonitorConfigCommandOutput) => void
+  ): void;
+  getModelMonitorConfig(
+    args: GetModelMonitorConfigCommandInput,
+    options: SageMakerRequestOptions,
+    cb: (err: any, data?: GetModelMonitorConfigCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link GetModelMonitorExecutionCommand}
+   */
+  getModelMonitorExecution(
+    args: GetModelMonitorExecutionCommandInput,
+    options?: SageMakerRequestOptions
+  ): Promise<GetModelMonitorExecutionCommandOutput>;
+  getModelMonitorExecution(
+    args: GetModelMonitorExecutionCommandInput,
+    cb: (err: any, data?: GetModelMonitorExecutionCommandOutput) => void
+  ): void;
+  getModelMonitorExecution(
+    args: GetModelMonitorExecutionCommandInput,
+    options: SageMakerRequestOptions,
+    cb: (err: any, data?: GetModelMonitorExecutionCommandOutput) => void
   ): void;
 
   /**
@@ -7117,6 +7598,23 @@ export interface SageMaker {
   ): void;
 
   /**
+   * @see {@link ListCandidatesCommand}
+   */
+  listCandidates(
+    args: ListCandidatesCommandInput,
+    options?: SageMakerRequestOptions
+  ): Promise<ListCandidatesCommandOutput>;
+  listCandidates(
+    args: ListCandidatesCommandInput,
+    cb: (err: any, data?: ListCandidatesCommandOutput) => void
+  ): void;
+  listCandidates(
+    args: ListCandidatesCommandInput,
+    options: SageMakerRequestOptions,
+    cb: (err: any, data?: ListCandidatesCommandOutput) => void
+  ): void;
+
+  /**
    * @see {@link ListCandidatesForAutoMLJobCommand}
    */
   listCandidatesForAutoMLJob(
@@ -7131,6 +7629,24 @@ export interface SageMaker {
     args: ListCandidatesForAutoMLJobCommandInput,
     options: SageMakerRequestOptions,
     cb: (err: any, data?: ListCandidatesForAutoMLJobCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link ListCapacityReservationsCommand}
+   */
+  listCapacityReservations(): Promise<ListCapacityReservationsCommandOutput>;
+  listCapacityReservations(
+    args: ListCapacityReservationsCommandInput,
+    options?: SageMakerRequestOptions
+  ): Promise<ListCapacityReservationsCommandOutput>;
+  listCapacityReservations(
+    args: ListCapacityReservationsCommandInput,
+    cb: (err: any, data?: ListCapacityReservationsCommandOutput) => void
+  ): void;
+  listCapacityReservations(
+    args: ListCapacityReservationsCommandInput,
+    options: SageMakerRequestOptions,
+    cb: (err: any, data?: ListCapacityReservationsCommandOutput) => void
   ): void;
 
   /**
@@ -7525,6 +8041,24 @@ export interface SageMaker {
   ): void;
 
   /**
+   * @see {@link ListGlobalInferenceGatewaysCommand}
+   */
+  listGlobalInferenceGateways(): Promise<ListGlobalInferenceGatewaysCommandOutput>;
+  listGlobalInferenceGateways(
+    args: ListGlobalInferenceGatewaysCommandInput,
+    options?: SageMakerRequestOptions
+  ): Promise<ListGlobalInferenceGatewaysCommandOutput>;
+  listGlobalInferenceGateways(
+    args: ListGlobalInferenceGatewaysCommandInput,
+    cb: (err: any, data?: ListGlobalInferenceGatewaysCommandOutput) => void
+  ): void;
+  listGlobalInferenceGateways(
+    args: ListGlobalInferenceGatewaysCommandInput,
+    options: SageMakerRequestOptions,
+    cb: (err: any, data?: ListGlobalInferenceGatewaysCommandOutput) => void
+  ): void;
+
+  /**
    * @see {@link ListHubContentsCommand}
    */
   listHubContents(
@@ -7684,6 +8218,23 @@ export interface SageMaker {
   ): void;
 
   /**
+   * @see {@link ListInferenceGatewaysCommand}
+   */
+  listInferenceGateways(
+    args: ListInferenceGatewaysCommandInput,
+    options?: SageMakerRequestOptions
+  ): Promise<ListInferenceGatewaysCommandOutput>;
+  listInferenceGateways(
+    args: ListInferenceGatewaysCommandInput,
+    cb: (err: any, data?: ListInferenceGatewaysCommandOutput) => void
+  ): void;
+  listInferenceGateways(
+    args: ListInferenceGatewaysCommandInput,
+    options: SageMakerRequestOptions,
+    cb: (err: any, data?: ListInferenceGatewaysCommandOutput) => void
+  ): void;
+
+  /**
    * @see {@link ListInferenceRecommendationsJobsCommand}
    */
   listInferenceRecommendationsJobs(): Promise<ListInferenceRecommendationsJobsCommandOutput>;
@@ -7803,6 +8354,24 @@ export interface SageMaker {
     args: ListLabelingJobsForWorkteamCommandInput,
     options: SageMakerRequestOptions,
     cb: (err: any, data?: ListLabelingJobsForWorkteamCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link ListLeaderboardsCommand}
+   */
+  listLeaderboards(): Promise<ListLeaderboardsCommandOutput>;
+  listLeaderboards(
+    args: ListLeaderboardsCommandInput,
+    options?: SageMakerRequestOptions
+  ): Promise<ListLeaderboardsCommandOutput>;
+  listLeaderboards(
+    args: ListLeaderboardsCommandInput,
+    cb: (err: any, data?: ListLeaderboardsCommandOutput) => void
+  ): void;
+  listLeaderboards(
+    args: ListLeaderboardsCommandInput,
+    options: SageMakerRequestOptions,
+    cb: (err: any, data?: ListLeaderboardsCommandOutput) => void
   ): void;
 
   /**
@@ -7963,6 +8532,40 @@ export interface SageMaker {
     args: ListModelMetadataCommandInput,
     options: SageMakerRequestOptions,
     cb: (err: any, data?: ListModelMetadataCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link ListModelMonitorConfigsCommand}
+   */
+  listModelMonitorConfigs(
+    args: ListModelMonitorConfigsCommandInput,
+    options?: SageMakerRequestOptions
+  ): Promise<ListModelMonitorConfigsCommandOutput>;
+  listModelMonitorConfigs(
+    args: ListModelMonitorConfigsCommandInput,
+    cb: (err: any, data?: ListModelMonitorConfigsCommandOutput) => void
+  ): void;
+  listModelMonitorConfigs(
+    args: ListModelMonitorConfigsCommandInput,
+    options: SageMakerRequestOptions,
+    cb: (err: any, data?: ListModelMonitorConfigsCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link ListModelMonitorExecutionsCommand}
+   */
+  listModelMonitorExecutions(
+    args: ListModelMonitorExecutionsCommandInput,
+    options?: SageMakerRequestOptions
+  ): Promise<ListModelMonitorExecutionsCommandOutput>;
+  listModelMonitorExecutions(
+    args: ListModelMonitorExecutionsCommandInput,
+    cb: (err: any, data?: ListModelMonitorExecutionsCommandOutput) => void
+  ): void;
+  listModelMonitorExecutions(
+    args: ListModelMonitorExecutionsCommandInput,
+    options: SageMakerRequestOptions,
+    cb: (err: any, data?: ListModelMonitorExecutionsCommandOutput) => void
   ): void;
 
   /**
@@ -8606,6 +9209,23 @@ export interface SageMaker {
   ): void;
 
   /**
+   * @see {@link MoveClusterNodesCommand}
+   */
+  moveClusterNodes(
+    args: MoveClusterNodesCommandInput,
+    options?: SageMakerRequestOptions
+  ): Promise<MoveClusterNodesCommandOutput>;
+  moveClusterNodes(
+    args: MoveClusterNodesCommandInput,
+    cb: (err: any, data?: MoveClusterNodesCommandOutput) => void
+  ): void;
+  moveClusterNodes(
+    args: MoveClusterNodesCommandInput,
+    options: SageMakerRequestOptions,
+    cb: (err: any, data?: MoveClusterNodesCommandOutput) => void
+  ): void;
+
+  /**
    * @see {@link PutEndpointPolicyCommand}
    */
   putEndpointPolicy(
@@ -8672,6 +9292,23 @@ export interface SageMaker {
     args: RegisterDevicesCommandInput,
     options: SageMakerRequestOptions,
     cb: (err: any, data?: RegisterDevicesCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link RemoveInferenceGatewayCommand}
+   */
+  removeInferenceGateway(
+    args: RemoveInferenceGatewayCommandInput,
+    options?: SageMakerRequestOptions
+  ): Promise<RemoveInferenceGatewayCommandOutput>;
+  removeInferenceGateway(
+    args: RemoveInferenceGatewayCommandInput,
+    cb: (err: any, data?: RemoveInferenceGatewayCommandOutput) => void
+  ): void;
+  removeInferenceGateway(
+    args: RemoveInferenceGatewayCommandInput,
+    options: SageMakerRequestOptions,
+    cb: (err: any, data?: RemoveInferenceGatewayCommandOutput) => void
   ): void;
 
   /**
@@ -9560,6 +10197,23 @@ export interface SageMaker {
   ): void;
 
   /**
+   * @see {@link UpdateGlobalInferenceGatewayCommand}
+   */
+  updateGlobalInferenceGateway(
+    args: UpdateGlobalInferenceGatewayCommandInput,
+    options?: SageMakerRequestOptions
+  ): Promise<UpdateGlobalInferenceGatewayCommandOutput>;
+  updateGlobalInferenceGateway(
+    args: UpdateGlobalInferenceGatewayCommandInput,
+    cb: (err: any, data?: UpdateGlobalInferenceGatewayCommandOutput) => void
+  ): void;
+  updateGlobalInferenceGateway(
+    args: UpdateGlobalInferenceGatewayCommandInput,
+    options: SageMakerRequestOptions,
+    cb: (err: any, data?: UpdateGlobalInferenceGatewayCommandOutput) => void
+  ): void;
+
+  /**
    * @see {@link UpdateHubCommand}
    */
   updateHub(
@@ -9761,6 +10415,23 @@ export interface SageMaker {
     args: UpdateModelCardCommandInput,
     options: SageMakerRequestOptions,
     cb: (err: any, data?: UpdateModelCardCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link UpdateModelMonitorConfigCommand}
+   */
+  updateModelMonitorConfig(
+    args: UpdateModelMonitorConfigCommandInput,
+    options?: SageMakerRequestOptions
+  ): Promise<UpdateModelMonitorConfigCommandOutput>;
+  updateModelMonitorConfig(
+    args: UpdateModelMonitorConfigCommandInput,
+    cb: (err: any, data?: UpdateModelMonitorConfigCommandOutput) => void
+  ): void;
+  updateModelMonitorConfig(
+    args: UpdateModelMonitorConfigCommandInput,
+    options: SageMakerRequestOptions,
+    cb: (err: any, data?: UpdateModelMonitorConfigCommandOutput) => void
   ): void;
 
   /**
@@ -9968,6 +10639,23 @@ export interface SageMaker {
   ): void;
 
   /**
+   * @see {@link UpdateTrainingPlanCommand}
+   */
+  updateTrainingPlan(
+    args: UpdateTrainingPlanCommandInput,
+    options?: SageMakerRequestOptions
+  ): Promise<UpdateTrainingPlanCommandOutput>;
+  updateTrainingPlan(
+    args: UpdateTrainingPlanCommandInput,
+    cb: (err: any, data?: UpdateTrainingPlanCommandOutput) => void
+  ): void;
+  updateTrainingPlan(
+    args: UpdateTrainingPlanCommandInput,
+    options: SageMakerRequestOptions,
+    cb: (err: any, data?: UpdateTrainingPlanCommandOutput) => void
+  ): void;
+
+  /**
    * @see {@link UpdateTrialCommand}
    */
   updateTrial(
@@ -10064,6 +10752,17 @@ export interface SageMaker {
   ): Paginator<CreateHubContentPresignedUrlsCommandOutput>;
 
   /**
+   * @see {@link DescribeResourceAssociationsCommand}
+   * @param args - command input.
+   * @param paginationConfig - optional pagination config.
+   * @returns AsyncIterable of {@link DescribeResourceAssociationsCommandOutput}.
+   */
+  paginateDescribeResourceAssociations(
+    args: DescribeResourceAssociationsCommandInput,
+    paginationConfig?: Omit<PaginationConfiguration, "client">
+  ): Paginator<DescribeResourceAssociationsCommandOutput>;
+
+  /**
    * @see {@link DescribeTrainingPlanExtensionHistoryCommand}
    * @param args - command input.
    * @param paginationConfig - optional pagination config.
@@ -10073,6 +10772,17 @@ export interface SageMaker {
     args: DescribeTrainingPlanExtensionHistoryCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
   ): Paginator<DescribeTrainingPlanExtensionHistoryCommandOutput>;
+
+  /**
+   * @see {@link GetCapacityReservationUsageCommand}
+   * @param args - command input.
+   * @param paginationConfig - optional pagination config.
+   * @returns AsyncIterable of {@link GetCapacityReservationUsageCommandOutput}.
+   */
+  paginateGetCapacityReservationUsage(
+    args: GetCapacityReservationUsageCommandInput,
+    paginationConfig?: Omit<PaginationConfiguration, "client">
+  ): Paginator<GetCapacityReservationUsageCommandOutput>;
 
   /**
    * @see {@link ListActionsCommand}
@@ -10196,6 +10906,17 @@ export interface SageMaker {
   ): Paginator<ListAutoMLJobsCommandOutput>;
 
   /**
+   * @see {@link ListCandidatesCommand}
+   * @param args - command input.
+   * @param paginationConfig - optional pagination config.
+   * @returns AsyncIterable of {@link ListCandidatesCommandOutput}.
+   */
+  paginateListCandidates(
+    args: ListCandidatesCommandInput,
+    paginationConfig?: Omit<PaginationConfiguration, "client">
+  ): Paginator<ListCandidatesCommandOutput>;
+
+  /**
    * @see {@link ListCandidatesForAutoMLJobCommand}
    * @param args - command input.
    * @param paginationConfig - optional pagination config.
@@ -10205,6 +10926,17 @@ export interface SageMaker {
     args: ListCandidatesForAutoMLJobCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
   ): Paginator<ListCandidatesForAutoMLJobCommandOutput>;
+
+  /**
+   * @see {@link ListCapacityReservationsCommand}
+   * @param args - command input.
+   * @param paginationConfig - optional pagination config.
+   * @returns AsyncIterable of {@link ListCapacityReservationsCommandOutput}.
+   */
+  paginateListCapacityReservations(
+    args?: ListCapacityReservationsCommandInput,
+    paginationConfig?: Omit<PaginationConfiguration, "client">
+  ): Paginator<ListCapacityReservationsCommandOutput>;
 
   /**
    * @see {@link ListClusterEventsCommand}
@@ -10449,6 +11181,17 @@ export interface SageMaker {
   ): Paginator<ListFlowDefinitionsCommandOutput>;
 
   /**
+   * @see {@link ListGlobalInferenceGatewaysCommand}
+   * @param args - command input.
+   * @param paginationConfig - optional pagination config.
+   * @returns AsyncIterable of {@link ListGlobalInferenceGatewaysCommandOutput}.
+   */
+  paginateListGlobalInferenceGateways(
+    args?: ListGlobalInferenceGatewaysCommandInput,
+    paginationConfig?: Omit<PaginationConfiguration, "client">
+  ): Paginator<ListGlobalInferenceGatewaysCommandOutput>;
+
+  /**
    * @see {@link ListHumanTaskUisCommand}
    * @param args - command input.
    * @param paginationConfig - optional pagination config.
@@ -10513,6 +11256,17 @@ export interface SageMaker {
     args?: ListInferenceExperimentsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
   ): Paginator<ListInferenceExperimentsCommandOutput>;
+
+  /**
+   * @see {@link ListInferenceGatewaysCommand}
+   * @param args - command input.
+   * @param paginationConfig - optional pagination config.
+   * @returns AsyncIterable of {@link ListInferenceGatewaysCommandOutput}.
+   */
+  paginateListInferenceGateways(
+    args: ListInferenceGatewaysCommandInput,
+    paginationConfig?: Omit<PaginationConfiguration, "client">
+  ): Paginator<ListInferenceGatewaysCommandOutput>;
 
   /**
    * @see {@link ListInferenceRecommendationsJobsCommand}
@@ -10590,6 +11344,17 @@ export interface SageMaker {
     args: ListLabelingJobsForWorkteamCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
   ): Paginator<ListLabelingJobsForWorkteamCommandOutput>;
+
+  /**
+   * @see {@link ListLeaderboardsCommand}
+   * @param args - command input.
+   * @param paginationConfig - optional pagination config.
+   * @returns AsyncIterable of {@link ListLeaderboardsCommandOutput}.
+   */
+  paginateListLeaderboards(
+    args?: ListLeaderboardsCommandInput,
+    paginationConfig?: Omit<PaginationConfiguration, "client">
+  ): Paginator<ListLeaderboardsCommandOutput>;
 
   /**
    * @see {@link ListLineageGroupsCommand}
@@ -10689,6 +11454,28 @@ export interface SageMaker {
     args?: ListModelMetadataCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
   ): Paginator<ListModelMetadataCommandOutput>;
+
+  /**
+   * @see {@link ListModelMonitorConfigsCommand}
+   * @param args - command input.
+   * @param paginationConfig - optional pagination config.
+   * @returns AsyncIterable of {@link ListModelMonitorConfigsCommandOutput}.
+   */
+  paginateListModelMonitorConfigs(
+    args: ListModelMonitorConfigsCommandInput,
+    paginationConfig?: Omit<PaginationConfiguration, "client">
+  ): Paginator<ListModelMonitorConfigsCommandOutput>;
+
+  /**
+   * @see {@link ListModelMonitorExecutionsCommand}
+   * @param args - command input.
+   * @param paginationConfig - optional pagination config.
+   * @returns AsyncIterable of {@link ListModelMonitorExecutionsCommandOutput}.
+   */
+  paginateListModelMonitorExecutions(
+    args: ListModelMonitorExecutionsCommandInput,
+    paginationConfig?: Omit<PaginationConfiguration, "client">
+  ): Paginator<ListModelMonitorExecutionsCommandOutput>;
 
   /**
    * @see {@link ListModelPackageGroupsCommand}

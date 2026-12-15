@@ -35,12 +35,12 @@ export interface ListTypesCommandOutput extends ListTypesOutput, __MetadataBeare
  * const config = {}; // type is CloudFormationClientConfig
  * const client = new CloudFormationClient(config);
  * const input = { // ListTypesInput
- *   Visibility: "PUBLIC" || "PRIVATE",
+ *   Visibility: "PUBLIC" || "PRIVATE" || "ORG",
  *   ProvisioningType: "NON_PROVISIONABLE" || "IMMUTABLE" || "FULLY_MUTABLE",
  *   DeprecatedStatus: "LIVE" || "DEPRECATED",
  *   Type: "RESOURCE" || "MODULE" || "HOOK",
  *   Filters: { // TypeFilters
- *     Category: "REGISTERED" || "ACTIVATED" || "THIRD_PARTY" || "AWS_TYPES",
+ *     Category: "REGISTERED" || "ACTIVATED" || "THIRD_PARTY" || "AWS_TYPES" || "AWS_MANAGED",
  *     PublisherId: "STRING_VALUE",
  *     TypeNamePrefix: "STRING_VALUE",
  *   },

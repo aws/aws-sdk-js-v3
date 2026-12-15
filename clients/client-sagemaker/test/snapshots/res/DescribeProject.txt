@@ -30,7 +30,9 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
   ],
   "CreatedBy": {},
   "LastModifiedTime": 946702799.999,
-  "LastModifiedBy": {}
+  "LastModifiedBy": {},
+  "ProjectType": "__ProjectType__",
+  "ProjectConfigDetails": {}
 }
 
 
@@ -61,6 +63,8 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
   CreatedBy: {},
   LastModifiedTime: (Date) Fri, Dec 31, 1999, 20:59:59 Pacific Standard Time,
   LastModifiedBy: {},
+  ProjectType: "__ProjectType__",
+  ProjectConfigDetails: {},
   $metadata: {
     httpStatusCode: (number) 200,
     requestId: "1111amzn-requ-stid-uuid-000000001111",
@@ -208,6 +212,17 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
       "PrincipalId": "__PrincipalId__",
       "SourceIdentity": "__SourceIdentity__"
     }
+  },
+  "ProjectType": "__ProjectType__",
+  "ProjectConfigDetails": {
+    "RepositoryConfig": {
+      "CodeCommitConfig": {
+        "RepositoryName": "__RepositoryName__"
+      }
+    },
+    "RepositoryUrl": "__RepositoryUrl__",
+    "LeaderboardArn": "__LeaderboardArn__",
+    "StatusMessage": "__StatusMessage__"
   }
 }
 
@@ -343,6 +358,17 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
       PrincipalId: "__PrincipalId__",
       SourceIdentity: "__SourceIdentity__"
     }
+  },
+  ProjectType: "__ProjectType__",
+  ProjectConfigDetails: {
+    RepositoryConfig: {
+      CodeCommitConfig: {
+        RepositoryName: "__RepositoryName__"
+      }
+    },
+    RepositoryUrl: "__RepositoryUrl__",
+    LeaderboardArn: "__LeaderboardArn__",
+    StatusMessage: "__StatusMessage__"
   },
   $metadata: {
     httpStatusCode: (number) 200,

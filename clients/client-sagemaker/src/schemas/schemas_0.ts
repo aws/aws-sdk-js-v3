@@ -1,4 +1,4 @@
-const _A = "Alarm";
+const _A = "Arn";
 const _AA = "ActionArn";
 const _AAR = "AddAssociationRequest";
 const _AARd = "AddAssociationResponse";
@@ -13,7 +13,8 @@ const _ABL = "AbsoluteBorrowLimits";
 const _ABLRL = "AbsoluteBorrowLimitResourceList";
 const _ABRA = "AmazonBedrockRoleArn";
 const _AC = "AgentCount";
-const _ACC = "AnnotationConsolidationConfig";
+const _ACC = "AccessControlConfiguration";
+const _ACCn = "AnnotationConsolidationConfig";
 const _ACLA = "AnnotationConsolidationLambdaArn";
 const _ACNNI = "AttachClusterNodeNetworkInterface";
 const _ACNNIR = "AttachClusterNodeNetworkInterfaceRequest";
@@ -23,10 +24,13 @@ const _ACNSL = "AddClusterNodeSpecificationList";
 const _ACNV = "AttachClusterNodeVolume";
 const _ACNVR = "AttachClusterNodeVolumeRequest";
 const _ACNVRt = "AttachClusterNodeVolumeResponse";
-const _ACR = "AdditionalCodeRepositories";
+const _ACR = "AddCandidateRequest";
 const _ACRE = "AdditionalCodeRepositoryEquals";
+const _ACRd = "AddCandidateResponse";
+const _ACRdd = "AdditionalCodeRepositories";
 const _ACc = "AccessConfig";
 const _ACct = "ActiveCount";
+const _ACd = "AddCandidate";
 const _ACl = "AlgorithmsConfig";
 const _ACp = "ApplicationConfig";
 const _ACt = "AttemptCount";
@@ -77,6 +81,9 @@ const _AICWLL = "AICloudWatchLogsList";
 const _AICp = "AppImageConfigs";
 const _AICv = "AvailableInstanceCount";
 const _AIDC = "AIDatasetConfig";
+const _AIG = "AddInferenceGateway";
+const _AIGR = "AddInferenceGatewayRequest";
+const _AIGRd = "AddInferenceGatewayResponse";
 const _AIL = "AssociationInfoList";
 const _AIMC = "AIMlflowConfig";
 const _AIMS = "AIModelSource";
@@ -122,6 +129,7 @@ const _AIWDS = "AIWorkloadDataSource";
 const _AIWIDC = "AIWorkloadInputDataConfig";
 const _AIWIDCL = "AIWorkloadInputDataConfigList";
 const _AIWSDS = "AIWorkloadS3DataSource";
+const _AIc = "AccountId";
 const _AIp = "ApplicationId";
 const _AIs = "AssociationInfo";
 const _AIt = "AttachmentId";
@@ -184,6 +192,7 @@ const _AO = "AliasOperations";
 const _AOc = "ActiveOperations";
 const _AOm = "AmiOverride";
 const _AP = "AutoParameter";
+const _APA = "AdminPrincipalArn";
 const _APC = "AcceleratorPartitionConfig";
 const _APCu = "AutoPatchConfig";
 const _APL = "AcceleratorPartitionLayout";
@@ -244,6 +253,7 @@ const _ATd = "AddTags";
 const _ATp = "AppType";
 const _ATr = "ArtifactType";
 const _ATs = "AssociationType";
+const _ATss = "AssociatedTime";
 const _ATt = "AttachTime";
 const _ATu = "AuthType";
 const _AU = "AuthorizedUrl";
@@ -269,15 +279,15 @@ const _Act = "Actions";
 const _Ad = "Add";
 const _Adv = "Advisory";
 const _Ag = "Aggregation";
-const _Al = "Alarms";
+const _Al = "Alarm";
+const _Ala = "Alarms";
 const _Ali = "Aliases";
 const _Alia = "Alias";
 const _Alp = "Alpha";
 const _Ap = "Apps";
-const _Ar = "Arn";
+const _Ar = "Artifact";
 const _Arc = "Arch";
 const _Arg = "Arguments";
-const _Art = "Artifact";
 const _As = "Associations";
 const _At = "Athena";
 const _Au = "Autotune";
@@ -319,6 +329,8 @@ const _BMA = "BaseModelArn";
 const _BMI = "BedrockModelImport";
 const _BMIM = "BedrockModelImportMetadata";
 const _BMN = "BaseModelName";
+const _BMS = "BedrockModelSource";
+const _BMe = "BedrockModel";
 const _BONI = "BestObjectiveNotImproving";
 const _BPMT = "BedrockProvisionedModelThroughput";
 const _BPMTM = "BedrockProvisionedModelThroughputMetadata";
@@ -351,7 +363,7 @@ const _BUFDCS = "BaselineUsedForDriftCheckStatistics";
 const _Br = "Branch";
 const _Bu = "Bucket";
 const _C = "Count";
-const _CA = "ContainerArguments";
+const _CA = "ClusterArn";
 const _CAD = "ClusterAccountingDatabase";
 const _CAFO = "CrossAccountFilterOption";
 const _CAI = "CreateAlgorithmInput";
@@ -387,9 +399,9 @@ const _CARreate = "CreateArtifactResponse";
 const _CAS = "CanvasAppSettings";
 const _CASC = "ClusterAutoScalingConfig";
 const _CASCO = "ClusterAutoScalingConfigOutput";
-const _CAl = "ClusterArn";
-const _CAo = "ContextArn";
-const _CAon = "ContextArns";
+const _CAo = "ContainerArguments";
+const _CAon = "ContextArn";
+const _CAont = "ContextArns";
 const _CAr = "CreatedAt";
 const _CAre = "CreatedAfter";
 const _CArea = "CreateAction";
@@ -400,8 +412,9 @@ const _CB = "CreatedBy";
 const _CBC = "CalculatedBaselineConstraints";
 const _CBS = "CalculatedBaselineStatistics";
 const _CBr = "CreatedBefore";
-const _CC = "ClientConfig";
-const _CCC = "CurrentCopyCount";
+const _CC = "CandidateConfig";
+const _CCC = "CodeCommitConfig";
+const _CCCu = "CurrentCopyCount";
 const _CCE = "CreateClusterExtension";
 const _CCER = "CreateClusterExtensionRequest";
 const _CCERr = "CreateClusterExtensionResponse";
@@ -428,8 +441,9 @@ const _CCT = "CsvContentTypes";
 const _CCTH = "CaptureContentTypeHeader";
 const _CCTP = "CfnCreateTemplateProvider";
 const _CCh = "CheckpointConfig";
-const _CCl = "ClusterConfig";
+const _CCl = "ClientConfig";
 const _CCla = "ClarifyCheck";
+const _CClu = "ClusterConfig";
 const _CCo = "CompletionCriteria";
 const _CCog = "CognitoConfig";
 const _CCol = "CollectionConfiguration";
@@ -510,6 +524,9 @@ const _CFSLDP = "CurrentFSxLustreDeletionPolicy";
 const _CFSu = "CustomFileSystem";
 const _CFo = "ConfigFile";
 const _CGC = "CandidateGenerationConfig";
+const _CGIG = "CreateGlobalInferenceGateway";
+const _CGIGR = "CreateGlobalInferenceGatewayRequest";
+const _CGIGRr = "CreateGlobalInferenceGatewayResponse";
 const _CH = "ContainerHostname";
 const _CHCPU = "CreateHubContentPresignedUrls";
 const _CHCPUR = "CreateHubContentPresignedUrlsRequest";
@@ -527,7 +544,7 @@ const _CHTU = "CreateHumanTaskUi";
 const _CHTUR = "CreateHumanTaskUiRequest";
 const _CHTURr = "CreateHumanTaskUiResponse";
 const _CHr = "CreateHub";
-const _CI = "CustomImages";
+const _CI = "CandidateId";
 const _CIC = "ClarifyInferenceConfig";
 const _CICI = "CreateInferenceComponentInput";
 const _CICO = "CreateInferenceComponentOutput";
@@ -568,7 +585,8 @@ const _CIlu = "ClusterId";
 const _CIo = "ContainerImage";
 const _CIom = "CommitId";
 const _CIr = "CreateImage";
-const _CIu = "CustomImage";
+const _CIu = "CustomImages";
+const _CIus = "CustomImage";
 const _CJ = "CreateJob";
 const _CJA = "CheckJobArn";
 const _CJAo = "CompilationJobArn";
@@ -588,6 +606,9 @@ const _CLCC = "ClusterLifeCycleConfig";
 const _CLJ = "CreateLabelingJob";
 const _CLJR = "CreateLabelingJobRequest";
 const _CLJRr = "CreateLabelingJobResponse";
+const _CLR = "CreateLeaderboardRequest";
+const _CLRr = "CreateLeaderboardResponse";
+const _CLr = "CreateLeaderboard";
 const _CM = "CandidateMetrics";
 const _CMA = "CreateMlflowApp";
 const _CMAR = "CreateMlflowAppRequest";
@@ -602,11 +623,15 @@ const _CMCEJRr = "CreateModelCardExportJobResponse";
 const _CMCR = "CreateModelCardRequest";
 const _CMCRr = "CreateModelCardResponse";
 const _CMCr = "CreateModelCard";
+const _CMCu = "CustomerModelConfig";
 const _CMD = "CognitoMemberDefinition";
 const _CMEJD = "CreateModelExplainabilityJobDefinition";
 const _CMEJDR = "CreateModelExplainabilityJobDefinitionRequest";
 const _CMEJDRr = "CreateModelExplainabilityJobDefinitionResponse";
 const _CMI = "CreateModelInput";
+const _CMMC = "CreateModelMonitorConfig";
+const _CMMCR = "CreateModelMonitorConfigRequest";
+const _CMMCRr = "CreateModelMonitorConfigResponse";
 const _CMO = "CreateModelOutput";
 const _CMP = "CustomerMetadataProperties";
 const _CMPG = "CreateModelPackageGroup";
@@ -646,6 +671,7 @@ const _CNa = "CandidateName";
 const _CNl = "ClusterName";
 const _CNo = "CollectionName";
 const _CNon = "ContextName";
+const _CNr = "CriterionName";
 const _CO = "CaptureOption";
 const _COC = "CompleteOnConvergence";
 const _COCo = "CompiledOutputConfig";
@@ -722,17 +748,30 @@ const _CR = "CapacityReservation";
 const _CRA = "CodeRepositoryArn";
 const _CRAl = "ClusterRoleArn";
 const _CRC = "CapacityReservationConfig";
+const _CRD = "CapacityReservationDetail";
+const _CREA = "CapacityReservationEndpointsAssociation";
+const _CRF = "CapacityReservationFilter";
+const _CRFa = "CapacityReservationFilters";
+const _CRHPCA = "CapacityReservationHyperPodClustersAssociation";
 const _CRIGC = "ClusterRestrictedInstanceGroupsConfig";
 const _CRIGCO = "ClusterRestrictedInstanceGroupsConfigOutput";
 const _CRIGD = "ClusterRestrictedInstanceGroupDetails";
 const _CRIGDL = "ClusterRestrictedInstanceGroupDetailsList";
 const _CRIGS = "ClusterRestrictedInstanceGroupSpecification";
 const _CRIGSl = "ClusterRestrictedInstanceGroupSpecifications";
+const _CRIU = "CapacityReservationInstanceUsage";
+const _CRIUS = "CapacityReservationInstanceUsageSet";
 const _CRN = "CodeRepositoryName";
 const _CRP = "CapacityReservationPreference";
 const _CRR = "ComputeResourceRequirements";
-const _CRS = "CodeRepositorySummary";
+const _CRRA = "CapacityReservationResourceAssociations";
+const _CRRAa = "CapacityReservationResourceAssociation";
+const _CRRU = "CapacityReservationResourceUsage";
+const _CRRUS = "CapacityReservationResourceUsageSet";
+const _CRS = "CapacityReservationSummary";
 const _CRSL = "CodeRepositorySummaryList";
+const _CRSa = "CapacityReservationSummaries";
+const _CRSo = "CodeRepositorySummary";
 const _CRT = "ClientRequestToken";
 const _CRTC = "CrossRegionTrafficConfig";
 const _CRa = "CapacityRequirements";
@@ -850,6 +889,7 @@ const _CUTP = "CfnUpdateTemplateProvider";
 const _CUp = "CpuUtilization";
 const _CV = "ConfigurationValues";
 const _CVED = "CurrentVersionEolDate";
+const _CVo = "ConfigVersion";
 const _CW = "CurrentWeight";
 const _CWL = "CloudWatchLogs";
 const _CWR = "CreateWorkforceRequest";
@@ -988,16 +1028,21 @@ const _DCRC = "DefaultCodeRepositoryContains";
 const _DCRI = "DeleteCodeRepositoryInput";
 const _DCRIe = "DescribeCodeRepositoryInput";
 const _DCRO = "DescribeCodeRepositoryOutput";
-const _DCRe = "DeleteClusterRequest";
-const _DCRel = "DeleteClusterResponse";
-const _DCRele = "DeleteContextRequest";
-const _DCRelet = "DeleteContextResponse";
-const _DCRelete = "DeleteCodeRepository";
+const _DCRR = "DescribeCapacityReservationRequest";
+const _DCRRe = "DescribeCapacityReservationResponse";
+const _DCRe = "DeleteCandidateRequest";
+const _DCRel = "DeleteCandidateResponse";
+const _DCRele = "DeleteClusterRequest";
+const _DCRelet = "DeleteClusterResponse";
+const _DCRelete = "DeleteContextRequest";
+const _DCReleteo = "DeleteContextResponse";
+const _DCReleteod = "DeleteCodeRepository";
 const _DCRes = "DescribeClusterRequest";
 const _DCResc = "DescribeClusterResponse";
 const _DCRescr = "DescribeContextRequest";
 const _DCRescri = "DescribeContextResponse";
-const _DCRescrib = "DescribeCodeRepository";
+const _DCRescrib = "DescribeCapacityReservation";
+const _DCRescribe = "DescribeCodeRepository";
 const _DCSC = "DeleteClusterSchedulerConfig";
 const _DCSCR = "DeleteClusterSchedulerConfigRequest";
 const _DCSCRe = "DescribeClusterSchedulerConfigRequest";
@@ -1006,8 +1051,9 @@ const _DCSCe = "DescribeClusterSchedulerConfig";
 const _DCa = "DatasetConfig";
 const _DCat = "DatabaseConfiguration";
 const _DCe = "DeploymentConfig";
-const _DCel = "DeleteCluster";
-const _DCele = "DeleteContext";
+const _DCel = "DeleteCandidate";
+const _DCele = "DeleteCluster";
+const _DCelet = "DeleteContext";
 const _DCes = "DescribeCluster";
 const _DCesc = "DescribeContext";
 const _DD = "DatasetDefinition";
@@ -1098,6 +1144,12 @@ const _DFSLC = "DesiredFSxLustreConfig";
 const _DFSLDP = "DesiredFSxLustreDeletionPolicy";
 const _DFSe = "DeviceFleetSummaries";
 const _DG = "DefaultGid";
+const _DGIG = "DeleteGlobalInferenceGateway";
+const _DGIGR = "DeleteGlobalInferenceGatewayRequest";
+const _DGIGRe = "DeleteGlobalInferenceGatewayResponse";
+const _DGIGRes = "DescribeGlobalInferenceGatewayRequest";
+const _DGIGResc = "DescribeGlobalInferenceGatewayResponse";
+const _DGIGe = "DescribeGlobalInferenceGateway";
 const _DGTC = "DisableGlueTableCreation";
 const _DH = "DurationHours";
 const _DHC = "DebugHookConfig";
@@ -1188,10 +1240,13 @@ const _DLGRe = "DescribeLineageGroupResponse";
 const _DLJ = "DescribeLabelingJob";
 const _DLJR = "DescribeLabelingJobRequest";
 const _DLJRe = "DescribeLabelingJobResponse";
+const _DLR = "DeleteLeaderboardRequest";
+const _DLRe = "DeleteLeaderboardResponse";
 const _DLU = "DefaultLandingUri";
 const _DLe = "DestinationList";
+const _DLel = "DeleteLeaderboard";
 const _DLo = "DomainList";
-const _DM = "DurationMinutes";
+const _DM = "DcgmMetrics";
 const _DMA = "DeleteMlflowApp";
 const _DMAR = "DeleteMlflowAppRequest";
 const _DMARe = "DeleteMlflowAppResponse";
@@ -1218,6 +1273,9 @@ const _DMEJDRes = "DescribeModelExplainabilityJobDefinitionResponse";
 const _DMEJDe = "DescribeModelExplainabilityJobDefinition";
 const _DMI = "DeleteModelInput";
 const _DMIe = "DescribeModelInput";
+const _DMMC = "DeleteModelMonitorConfig";
+const _DMMCR = "DeleteModelMonitorConfigRequest";
+const _DMMCRe = "DeleteModelMonitorConfigResponse";
 const _DMO = "DescribeModelOutput";
 const _DMP = "DeleteModelPackage";
 const _DMPG = "DeleteModelPackageGroup";
@@ -1250,7 +1308,8 @@ const _DMTSe = "DescribeMlflowTrackingServer";
 const _DMV = "DesiredModelVariants";
 const _DMe = "DeleteModel";
 const _DMes = "DescribeModel";
-const _DN = "DestinationName";
+const _DMu = "DurationMinutes";
+const _DN = "DisplayName";
 const _DNC = "DeviceNameContains";
 const _DNI = "DeleteNotebookInstance";
 const _DNII = "DeleteNotebookInstanceInput";
@@ -1262,12 +1321,13 @@ const _DNILCO = "DescribeNotebookInstanceLifecycleConfigOutput";
 const _DNILCe = "DescribeNotebookInstanceLifecycleConfig";
 const _DNIO = "DescribeNotebookInstanceOutput";
 const _DNIe = "DescribeNotebookInstance";
-const _DNe = "DeviceName";
+const _DNe = "DestinationName";
 const _DNef = "DefinitionName";
-const _DNev = "DeviceNames";
-const _DNi = "DisplayName";
+const _DNev = "DeviceName";
+const _DNevi = "DeviceNames";
 const _DNn = "DnsName";
 const _DNo = "DomainName";
+const _DOC = "DetailedObservabilityConfig";
 const _DOJ = "DeleteOptimizationJob";
 const _DOJR = "DeleteOptimizationJobRequest";
 const _DOJRe = "DescribeOptimizationJobRequest";
@@ -1313,6 +1373,9 @@ const _DQBC = "DataQualityBaselineConfig";
 const _DQJI = "DataQualityJobInput";
 const _DQJOC = "DataQualityJobOutputConfig";
 const _DR = "DeploymentRecommendation";
+const _DRA = "DescribeResourceAssociations";
+const _DRAR = "DescribeResourceAssociationsRequest";
+const _DRARe = "DescribeResourceAssociationsResponse";
 const _DRC = "DebugRuleConfigurations";
 const _DRCR = "DescribeReservedCapacityRequest";
 const _DRCRe = "DescribeReservedCapacityResponse";
@@ -1439,8 +1502,9 @@ const _Des = "Destination";
 const _Dest = "Destinations";
 const _Dev = "Device";
 const _Devi = "Devices";
-const _Di = "Direction";
+const _Di = "Dimensions";
 const _Dim = "Dimension";
+const _Dir = "Direction";
 const _Do = "Domain";
 const _Dol = "Dollars";
 const _Dom = "Domains";
@@ -1448,13 +1512,18 @@ const _E = "Environment";
 const _EA = "ExtensionArn";
 const _EAMVU = "EnableAutoMinorVersionUpgrade";
 const _EAn = "EndpointArn";
+const _EAnd = "EndedAt";
 const _EAv = "EvaluatorArn";
 const _EAx = "ExperimentArn";
 const _EAxp = "ExportArtifacts";
 const _EAxt = "ExtendedAt";
 const _EC = "ErrorCode";
 const _ECA = "EndpointConfigArn";
+const _ECAv = "EvalCriteriaArn";
+const _ECC = "EvalCriteriaConfig";
+const _ECCL = "EvalCriteriaConfigList";
 const _ECD = "EnvironmentConfigDetails";
+const _ECL = "EvalCriteriaList";
 const _ECN = "EndpointConfigName";
 const _ECR = "Ec2CapacityReservation";
 const _ECRI = "Ec2CapacityReservationId";
@@ -1463,6 +1532,7 @@ const _ECRc = "Ec2CapacityReservations";
 const _ECS = "EndpointConfigSummary";
 const _ECSL = "EndpointConfigSummaryList";
 const _ECSM = "EndpointConfigStepMetadata";
+const _ECV = "EvalCriteriaVersion";
 const _ECn = "EnvironmentConfig";
 const _ECna = "EnableCapture";
 const _ECnab = "EnableCaching";
@@ -1470,6 +1540,8 @@ const _ECnd = "EndpointConfiguration";
 const _ECndp = "EndpointConfigs";
 const _ECndpo = "EndpointConfig";
 const _ECndpoi = "EndpointConfigurations";
+const _ECv = "EvaluationConfig";
+const _ECva = "EvalCriteria";
 const _ECx = "ExplainerConfig";
 const _ECxp = "ExperimentConfig";
 const _ED = "EventDetails";
@@ -1560,7 +1632,7 @@ const _EPnd = "EndpointPerformance";
 const _EPnv = "EnvironmentParameter";
 const _EPnvi = "EnvironmentParameters";
 const _EPv = "EvaluationPeriod";
-const _ER = "ErrorResponse";
+const _ER = "EvaluationResults";
 const _ERA = "ExecutionRoleArn";
 const _ERAE = "EksRoleAccessEntries";
 const _ERARN = "ExecutionRoleARN";
@@ -1569,8 +1641,11 @@ const _ERD = "EnableRemoteDebug";
 const _ERIC = "ExecutionRoleIdentityConfig";
 const _ERSNM = "ExecutionRoleSessionNameMode";
 const _ERVP = "ExcludeRetainedVariantProperties";
+const _ERl = "EligibleResources";
+const _ERr = "ErrorResponse";
+const _ERrr = "ErrorRate";
 const _ERx = "ExecutionRole";
-const _ES = "EndpointStatus";
+const _ES = "EndpointSharing";
 const _ESCC = "EmrServerlessComputeConfig";
 const _ESL = "EndpointSummaryList";
 const _ESM = "EndpointStepMetadata";
@@ -1585,7 +1660,8 @@ const _EST = "ExtensionStartTime";
 const _ESTC = "EnableSessionTagChaining";
 const _ESU = "ExpectedS3Url";
 const _ESm = "EmrSettings";
-const _ESn = "EndpointSummary";
+const _ESn = "EndpointStatus";
+const _ESnd = "EndpointSummary";
 const _ESx = "ExperimentSource";
 const _ESxp = "ExperimentSummary";
 const _ESxpe = "ExperimentSummaries";
@@ -1602,9 +1678,11 @@ const _ETP = "ExtendTrainingPlan";
 const _ETPR = "ExtendTrainingPlanRequest";
 const _ETPRx = "ExtendTrainingPlanResponse";
 const _ETn = "EndTime";
+const _ETna = "EnableTracing";
 const _ETr = "ErrorTopic";
 const _ETv = "EventTime";
 const _ETva = "EvaluationType";
+const _EU = "EndpointUrl";
 const _EV = "EnvironmentVariables";
 const _EVC = "EbsVolumeConfig";
 const _EVS = "ExtensionVersionSummary";
@@ -1655,6 +1733,7 @@ const _FHP = "FailureHandlingPolicy";
 const _FHPTJOM = "FinalHyperParameterTuningJobObjectiveMetric";
 const _FHo = "ForecastHorizon";
 const _FI = "FlatInvocations";
+const _FK = "FailureKind";
 const _FL = "FilterList";
 const _FLC = "FsxLustreConfig";
 const _FM = "FailureMessage";
@@ -1696,23 +1775,50 @@ const _Fai = "Fail";
 const _Fi = "Filter";
 const _Fil = "Filters";
 const _Fill = "Filling";
-const _G = "Granularity";
+const _G = "Gateway";
 const _GAN = "GroupingAttributeNames";
 const _GAS = "GenerativeAiSettings";
 const _GB = "GeneratedBy";
 const _GC = "GitConfig";
 const _GCDO = "GenerateCandidateDefinitionsOnly";
 const _GCFU = "GitConfigForUpdate";
+const _GCR = "GetCandidateRequest";
+const _GCRU = "GetCapacityReservationUsage";
+const _GCRUR = "GetCapacityReservationUsageRequest";
+const _GCRURe = "GetCapacityReservationUsageResponse";
+const _GCRe = "GetCandidateResponse";
+const _GCe = "GetCandidate";
 const _GDFR = "GetDeviceFleetReport";
 const _GDFRR = "GetDeviceFleetReportRequest";
 const _GDFRRe = "GetDeviceFleetReportResponse";
 const _GEP = "GetEndpointPolicy";
 const _GEPR = "GetEndpointPolicyRequest";
 const _GEPRe = "GetEndpointPolicyResponse";
+const _GIGF = "GlobalInferenceGatewayFilter";
+const _GIGFl = "GlobalInferenceGatewayFilters";
+const _GIGM = "GlobalInferenceGatewayMember";
+const _GIGMF = "GlobalInferenceGatewayMemberFilter";
+const _GIGMFl = "GlobalInferenceGatewayMemberFilters";
+const _GIGMS = "GlobalInferenceGatewayMemberSummary";
+const _GIGMSl = "GlobalInferenceGatewayMemberSummaries";
+const _GIGMl = "GlobalInferenceGatewayMembers";
+const _GIGR = "GlobalInferenceGatewayRouting";
+const _GIGRW = "GlobalInferenceGatewayRoutingWeights";
+const _GIGS = "GlobalInferenceGatewaySummary";
+const _GIGSl = "GlobalInferenceGatewaySummaries";
 const _GII = "GenerateInferenceId";
+const _GL = "GetLeaderboard";
 const _GLGP = "GetLineageGroupPolicy";
 const _GLGPR = "GetLineageGroupPolicyRequest";
 const _GLGPRe = "GetLineageGroupPolicyResponse";
+const _GLR = "GetLeaderboardRequest";
+const _GLRe = "GetLeaderboardResponse";
+const _GMMC = "GetModelMonitorConfig";
+const _GMMCR = "GetModelMonitorConfigRequest";
+const _GMMCRe = "GetModelMonitorConfigResponse";
+const _GMME = "GetModelMonitorExecution";
+const _GMMER = "GetModelMonitorExecutionRequest";
+const _GMMERe = "GetModelMonitorExecutionResponse";
 const _GMPGP = "GetModelPackageGroupPolicy";
 const _GMPGPI = "GetModelPackageGroupPolicyInput";
 const _GMPGPO = "GetModelPackageGroupPolicyOutput";
@@ -1727,8 +1833,10 @@ const _GSSPSO = "GetSagemakerServicecatalogPortfolioStatusOutput";
 const _GSSR = "GetSearchSuggestionsRequest";
 const _GSSRe = "GetSearchSuggestionsResponse";
 const _GTSI = "GroundTruthS3Input";
+const _Ga = "Gateways";
 const _Gi = "Gid";
-const _Gr = "Groups";
+const _Gr = "Granularity";
+const _Gro = "Groups";
 const _H = "Horovod";
 const _HA = "HubArn";
 const _HAC = "HubAccessConfig";
@@ -1769,10 +1877,12 @@ const _HLACC = "HumanLoopActivationConditionsConfig";
 const _HLACu = "HumanLoopActivationConfig";
 const _HLC = "HumanLoopConfig";
 const _HLRS = "HumanLoopRequestSource";
+const _HM = "HostMetrics";
 const _HMT = "HiddenMlTools";
 const _HN = "HubName";
 const _HP = "HyperParameters";
 const _HPAS = "HyperParameterAlgorithmSpecification";
+const _HPC = "HyperPodClusters";
 const _HPR = "HyperParameterRanges";
 const _HPS = "HyperParameterSpecification";
 const _HPSy = "HyperParameterSpecifications";
@@ -1801,6 +1911,7 @@ const _HPTRC = "HyperParameterTuningResourceConfig";
 const _HPo = "HookParameters";
 const _HS = "HubStatus";
 const _HSC = "HyperbandStrategyConfig";
+const _HSF = "HiddenSpaceFeatures";
 const _HSK = "HubSearchKeywords";
 const _HSMI = "HiddenSageMakerImage";
 const _HSMIVA = "HiddenSageMakerImageVersionAliases";
@@ -1825,6 +1936,7 @@ const _IAU = "IncludeAvailableUpgrade";
 const _IAV = "InferenceAmiVersion";
 const _IAm = "ImageArn";
 const _IAn = "InputArtifacts";
+const _IAng = "IngestedAt";
 const _IAns = "InstanceArn";
 const _IAs = "IsActive";
 const _IB = "InferenceBenchmark";
@@ -1890,8 +2002,9 @@ const _IGM = "InstanceGroupMetadata";
 const _IGN = "InstanceGroupName";
 const _IGNC = "InstanceGroupNameContains";
 const _IGNn = "InstanceGroupNames";
-const _IGS = "InstanceGroupScaling";
+const _IGS = "InferenceGatewaySummaries";
 const _IGSM = "InstanceGroupScalingMetadata";
+const _IGSn = "InstanceGroupScaling";
 const _IGTD = "InstanceGroupsToDelete";
 const _IGn = "InstanceGroup";
 const _IHAC = "InferenceHubAccessConfig";
@@ -1961,6 +2074,7 @@ const _ISS = "ImageScanStatuses";
 const _IST = "InvocationStartTime";
 const _ISm = "ImageStatus";
 const _ISn = "InferenceSpecification";
+const _ISnc = "IncludeSource";
 const _ISns = "InstanceStatus";
 const _IT = "InstanceTypes";
 const _ITCB = "IncrementTargetCountBy";
@@ -1974,6 +2088,7 @@ const _ITnt = "InterfaceType";
 const _ITs = "IsTunable";
 const _IU = "ImageUri";
 const _IUIC = "InUseInstanceCount";
+const _IUS = "InstanceUsageSet";
 const _IV = "ImageVersion";
 const _IVA = "ImageVersionArn";
 const _IVN = "ImageVersionNumber";
@@ -1991,6 +2106,7 @@ const _Ins = "Instance";
 const _Is = "Issues";
 const _Iss = "Issuer";
 const _It = "Item";
+const _Ite = "Items";
 const _J = "Job";
 const _JA = "JobArn";
 const _JC = "JobCategory";
@@ -2036,8 +2152,9 @@ const _KKI = "KmsKeyId";
 const _KS = "KendraSettings";
 const _KSe = "KernelSpecs";
 const _KSer = "KernelSpec";
-const _L = "Language";
-const _LA = "LabelAttribute";
+const _KVH = "KVHeadroom";
+const _L = "Labels";
+const _LA = "LeaderboardArn";
 const _LAI = "ListAlgorithmsInput";
 const _LAIBJ = "ListAIBenchmarkJobs";
 const _LAIBJR = "ListAIBenchmarkJobsRequest";
@@ -2066,6 +2183,7 @@ const _LARistr = "ListArtifactsRequest";
 const _LARistrt = "ListArtifactsResponse";
 const _LARists = "ListAssociationsRequest";
 const _LARistss = "ListAssociationsResponse";
+const _LAa = "LabelAttribute";
 const _LAi = "ListActions";
 const _LAis = "ListAlgorithms";
 const _LAist = "ListAliases";
@@ -2078,15 +2196,21 @@ const _LCA = "LifecycleConfigArns";
 const _LCAi = "LifecycleConfigArn";
 const _LCC = "LifeCycleConfig";
 const _LCCSU = "LabelCategoryConfigS3Uri";
+const _LCCe = "LeaderboardCandidateConfig";
+const _LCD = "LeaderboardCandidateDimension";
+const _LCDL = "LeaderboardCandidateDimensionList";
 const _LCE = "ListClusterEvents";
-const _LCER = "ListClusterEventsRequest";
-const _LCERi = "ListClusterEventsResponse";
-const _LCERis = "ListClusterExtensionsRequest";
-const _LCERist = "ListClusterExtensionsResponse";
+const _LCER = "LeaderboardCandidateEvaluationResult";
+const _LCERL = "LeaderboardCandidateEvaluationResultList";
+const _LCERi = "ListClusterEventsRequest";
+const _LCERis = "ListClusterEventsResponse";
+const _LCERist = "ListClusterExtensionsRequest";
+const _LCERistl = "ListClusterExtensionsResponse";
 const _LCEV = "ListClusterExtensionVersions";
 const _LCEVR = "ListClusterExtensionVersionsRequest";
 const _LCEVRi = "ListClusterExtensionVersionsResponse";
 const _LCEi = "ListClusterExtensions";
+const _LCF = "LeaderboardCandidateFilters";
 const _LCFAMLJ = "ListCandidatesForAutoMLJob";
 const _LCFAMLJR = "ListCandidatesForAutoMLJobRequest";
 const _LCFAMLJRi = "ListCandidatesForAutoMLJobResponse";
@@ -2094,6 +2218,7 @@ const _LCFW = "LabelCountersForWorkteam";
 const _LCJ = "ListCompilationJobs";
 const _LCJR = "ListCompilationJobsRequest";
 const _LCJRi = "ListCompilationJobsResponse";
+const _LCMC = "LeaderboardCustomerModelConfig";
 const _LCN = "LifecycleConfigName";
 const _LCNR = "ListClusterNodesRequest";
 const _LCNRi = "ListClusterNodesResponse";
@@ -2104,19 +2229,27 @@ const _LCORi = "ListClusterOperationsResponse";
 const _LCQ = "ListComputeQuotas";
 const _LCQR = "ListComputeQuotasRequest";
 const _LCQRi = "ListComputeQuotasResponse";
-const _LCR = "ListClustersRequest";
+const _LCR = "ListCandidatesRequest";
 const _LCRI = "ListCodeRepositoriesInput";
 const _LCRO = "ListCodeRepositoriesOutput";
-const _LCRi = "ListClustersResponse";
-const _LCRis = "ListContextsRequest";
-const _LCRist = "ListContextsResponse";
-const _LCRisto = "ListCodeRepositories";
+const _LCRR = "ListCapacityReservationsRequest";
+const _LCRRi = "ListCapacityReservationsResponse";
+const _LCRi = "ListCandidatesResponse";
+const _LCRis = "ListClustersRequest";
+const _LCRist = "ListClustersResponse";
+const _LCRista = "ListCapacityReservations";
+const _LCRisto = "ListContextsRequest";
+const _LCRistod = "ListCodeRepositories";
+const _LCRiston = "ListContextsResponse";
+const _LCS = "LeaderboardCandidateSummary";
 const _LCSC = "ListClusterSchedulerConfigs";
 const _LCSCR = "ListClusterSchedulerConfigsRequest";
 const _LCSCRi = "ListClusterSchedulerConfigsResponse";
+const _LCSL = "LeaderboardCandidateSummaryList";
 const _LCa = "LabelCounters";
-const _LCi = "ListClusters";
-const _LCis = "ListContexts";
+const _LCi = "ListCandidates";
+const _LCis = "ListClusters";
+const _LCist = "ListContexts";
 const _LD = "ListDevices";
 const _LDC = "LastDeploymentConfig";
 const _LDF = "ListDeviceFleets";
@@ -2146,8 +2279,10 @@ const _LEPES = "LastExecutedPipelineExecutionStatus";
 const _LEPJ = "ListEdgePackagingJobs";
 const _LEPJR = "ListEdgePackagingJobsRequest";
 const _LEPJRi = "ListEdgePackagingJobsResponse";
-const _LER = "ListExperimentsRequest";
-const _LERi = "ListExperimentsResponse";
+const _LER = "LeaderboardEvaluationResult";
+const _LERL = "LeaderboardEvaluationResultList";
+const _LERi = "ListExperimentsRequest";
+const _LERis = "ListExperimentsResponse";
 const _LES = "LcsExecutionState";
 const _LET = "LastExecutionTime";
 const _LEi = "ListEndpoints";
@@ -2161,6 +2296,9 @@ const _LFGRi = "ListFeatureGroupsResponse";
 const _LFP = "LogFilePath";
 const _LGA = "LogGroupArn";
 const _LGAi = "LineageGroupArn";
+const _LGIG = "ListGlobalInferenceGateways";
+const _LGIGR = "ListGlobalInferenceGatewaysRequest";
+const _LGIGRi = "ListGlobalInferenceGatewaysResponse";
 const _LGN = "LineageGroupName";
 const _LGS = "LineageGroupSummary";
 const _LGSi = "LineageGroupSummaries";
@@ -2190,6 +2328,9 @@ const _LICO = "ListInferenceComponentsOutput";
 const _LIE = "ListInferenceExperiments";
 const _LIER = "ListInferenceExperimentsRequest";
 const _LIERi = "ListInferenceExperimentsResponse";
+const _LIG = "ListInferenceGateways";
+const _LIGR = "ListInferenceGatewaysRequest";
+const _LIGRi = "ListInferenceGatewaysResponse";
 const _LIR = "ListImagesRequest";
 const _LIRI = "ListInferenceRoutersInput";
 const _LIRJ = "ListInferenceRecommendationsJobs";
@@ -2231,6 +2372,7 @@ const _LJSV = "ListJobSchemaVersions";
 const _LJSVR = "ListJobSchemaVersionsRequest";
 const _LJSVRi = "ListJobSchemaVersionsResponse";
 const _LJSa = "LabelingJobSummary";
+const _LL = "ListLeaderboards";
 const _LLG = "ListLineageGroups";
 const _LLGR = "ListLineageGroupsRequest";
 const _LLGRi = "ListLineageGroupsResponse";
@@ -2240,6 +2382,8 @@ const _LLJFWR = "ListLabelingJobsForWorkteamRequest";
 const _LLJFWRi = "ListLabelingJobsForWorkteamResponse";
 const _LLJR = "ListLabelingJobsRequest";
 const _LLJRi = "ListLabelingJobsResponse";
+const _LLR = "ListLeaderboardsRequest";
+const _LLRi = "ListLeaderboardsResponse";
 const _LM = "LifecycleManagement";
 const _LMA = "LastModifiedAt";
 const _LMAH = "ListMonitoringAlertHistory";
@@ -2273,6 +2417,12 @@ const _LMERi = "ListMonitoringExecutionsResponse";
 const _LMES = "LastMonitoringExecutionSummary";
 const _LMI = "ListModelsInput";
 const _LMM = "ListModelMetadata";
+const _LMMC = "ListModelMonitorConfigs";
+const _LMMCR = "ListModelMonitorConfigsRequest";
+const _LMMCRi = "ListModelMonitorConfigsResponse";
+const _LMME = "ListModelMonitorExecutions";
+const _LMMER = "ListModelMonitorExecutionsRequest";
+const _LMMERi = "ListModelMonitorExecutionsResponse";
 const _LMMR = "ListModelMetadataRequest";
 const _LMMRi = "ListModelMetadataResponse";
 const _LMO = "ListModelsOutput";
@@ -2309,6 +2459,7 @@ const _LP = "LocalPath";
 const _LPA = "ListPartnerApps";
 const _LPAR = "ListPartnerAppsRequest";
 const _LPARi = "ListPartnerAppsResponse";
+const _LPDSU = "LargePayloadDeliveryS3Uri";
 const _LPE = "ListPipelineExecutions";
 const _LPER = "ListPipelineExecutionsRequest";
 const _LPERi = "ListPipelineExecutionsResponse";
@@ -2333,16 +2484,21 @@ const _LPis = "ListProjects";
 const _LRC = "ListResourceCatalogs";
 const _LRCR = "ListResourceCatalogsRequest";
 const _LRCRi = "ListResourceCatalogsResponse";
+const _LRM = "LeaderboardRequiredMetric";
+const _LRML = "LeaderboardRequiredMetricList";
 const _LRSN = "LastReceivedSequenceNumber";
 const _LRT = "LastRunTime";
-const _LS = "ListSpaces";
+const _LRTa = "LastRefreshTime";
+const _LS = "LeaderboardSummary";
 const _LSD = "ListStageDevices";
 const _LSDR = "ListStageDevicesRequest";
 const _LSDRi = "ListStageDevicesResponse";
+const _LSL = "LeaderboardSummaryList";
 const _LSLC = "ListStudioLifecycleConfigs";
 const _LSLCR = "ListStudioLifecycleConfigsRequest";
 const _LSLCRi = "ListStudioLifecycleConfigsResponse";
 const _LSM = "LambdaStepMetadata";
+const _LSMe = "LeaderboardSortMetric";
 const _LSN = "LogStreamName";
 const _LSR = "ListSpacesRequest";
 const _LSRi = "ListSpacesResponse";
@@ -2352,6 +2508,7 @@ const _LSUT = "LastSoftwareUpdateTime";
 const _LSW = "ListSubscribedWorkteams";
 const _LSWR = "ListSubscribedWorkteamsRequest";
 const _LSWRi = "ListSubscribedWorkteamsResponse";
+const _LSi = "ListSpaces";
 const _LT = "LaunchTime";
 const _LTC = "ListTrialComponents";
 const _LTCR = "ListTrialComponentsRequest";
@@ -2395,7 +2552,7 @@ const _LWRi = "ListWorkforcesResponse";
 const _LWRis = "ListWorkteamsRequest";
 const _LWRist = "ListWorkteamsResponse";
 const _LWi = "ListWorkteams";
-const _La = "Labels";
+const _La = "Language";
 const _Lam = "Lambda";
 const _Las = "Last";
 const _Li = "Line";
@@ -2445,6 +2602,13 @@ const _MCEOC = "ModelCardExportOutputConfig";
 const _MCIPI = "MaxConcurrentInvocationsPerInstance";
 const _MCMRIM = "MinCpuMemoryRequiredInMb";
 const _MCN = "ModelCardName";
+const _MCNE = "MoveClusterNodesError";
+const _MCNEL = "MoveClusterNodesErrorList";
+const _MCNLIE = "MoveClusterNodeLogicalIdsError";
+const _MCNLIEL = "MoveClusterNodeLogicalIdsErrorList";
+const _MCNR = "MoveClusterNodesRequest";
+const _MCNRo = "MoveClusterNodesResponse";
+const _MCNo = "MoveClusterNodes";
 const _MCPS = "ModelCardProcessingStatus";
 const _MCR = "MonitoringConstraintsResource";
 const _MCRPPE = "MaxCrossRegionPercentPerEndpoint";
@@ -2462,6 +2626,7 @@ const _MCVSL = "ModelCardVersionSummaryList";
 const _MCa = "MaxCandidates";
 const _MCai = "MaintenanceConfig";
 const _MCan = "ManagedConfiguration";
+const _MCat = "MatchCriteria";
 const _MCax = "MaxCapacity";
 const _MCaxo = "MaxConcurrency";
 const _MCe = "MetricsConfig";
@@ -2521,7 +2686,7 @@ const _MEe = "MetricsEndpoint";
 const _MGTSI = "MonitoringGroundTruthS3Input";
 const _MH = "ModelHandle";
 const _MHLOC = "MaxHumanLabeledObjectCount";
-const _MI = "ModelInsights";
+const _MI = "ModelId";
 const _MIC = "MinInstanceCount";
 const _MICa = "MaxInstanceCount";
 const _MICo = "ModelInfrastructureConfig";
@@ -2535,7 +2700,7 @@ const _MITIM = "MinIdleTimeoutInMinutes";
 const _MITIMa = "MaxIdleTimeoutInMinutes";
 const _MIa = "MaxImbalance";
 const _MIax = "MaxInvocations";
-const _MIo = "ModelId";
+const _MIo = "ModelInsights";
 const _MIod = "ModelInput";
 const _MIon = "MonitoringInput";
 const _MIoni = "MonitoringInputs";
@@ -2545,7 +2710,7 @@ const _MJDF = "MonitoringJsonDatasetFormat";
 const _MJDN = "MonitoringJobDefinitionName";
 const _MJDS = "MonitoringJobDefinitionSummary";
 const _MJDSL = "MonitoringJobDefinitionSummaryList";
-const _ML = "ModelLatency";
+const _ML = "MetricLevel";
 const _MLC = "ModelLifeCycle";
 const _MLCf = "MLflowConfig";
 const _MLCfl = "MLflowConfiguration";
@@ -2553,15 +2718,30 @@ const _MLF = "MLFramework";
 const _MLT = "ModelLatencyThreshold";
 const _MLTo = "ModelLatencyThresholds";
 const _MLa = "MachineLabeled";
+const _MLo = "ModelLatency";
 const _MM = "ModelMetrics";
 const _MMC = "MultiModelConfig";
+const _MMCA = "ModelMonitorConfigArn";
+const _MMCN = "ModelMonitorConfigName";
+const _MMCNOA = "ModelMonitorConfigNameOrArn";
+const _MMCS = "ModelMonitorConfigSummaries";
+const _MMCSL = "ModelMonitorConfigSummaryList";
+const _MMCSo = "ModelMonitorConfigSummary";
+const _MMES = "ModelMonitorExecutionSummaries";
+const _MMESL = "ModelMonitorExecutionSummaryList";
+const _MMESo = "ModelMonitorExecutionSummary";
 const _MMF = "ModelMetadataFilter";
 const _MMFo = "ModelMetadataFilters";
 const _MMRIM = "MinMemoryRequiredInMb";
 const _MMRIMa = "MaxMemoryRequiredInMb";
 const _MMS = "ModelMetadataSummaries";
+const _MMSC = "ModelMonitorScheduleConfig";
 const _MMSE = "ModelMetadataSearchExpression";
+const _MMSS = "ModelMonitorScorerStat";
+const _MMSSL = "ModelMonitorScorerStatList";
 const _MMSo = "ModelMetadataSummary";
+const _MMSod = "ModelMonitorSampling";
+const _MMT = "ModelMonitorTarget";
 const _MMa = "MaxModels";
 const _MN = "MetricName";
 const _MNC = "ModelNameContains";
@@ -2571,6 +2751,7 @@ const _MNO = "ModelNameOverride";
 const _MNOT = "MaxNumberOfTests";
 const _MNOTJ = "MaxNumberOfTrainingJobs";
 const _MNOTJNI = "MaxNumberOfTrainingJobsNotImproving";
+const _MNe = "MetricNames";
 const _MNo = "MountName";
 const _MNod = "ModelName";
 const _MO = "MonitoringOutput";
@@ -2632,15 +2813,18 @@ const _MRAa = "MaximumRetryAttempts";
 const _MRAl = "MlflowResourceArn";
 const _MRAle = "MlReservationArn";
 const _MRC = "MaxRecordCount";
-const _MRI = "MlflowRunId";
+const _MRI = "MlReservationId";
 const _MRIS = "MaxRuntimeInSeconds";
+const _MRIl = "MlflowRunId";
 const _MRM = "ModelRegistrationMode";
 const _MRN = "MlflowRunName";
 const _MRPTJIS = "MaxRuntimePerTrainingJobInSeconds";
 const _MRS = "ModelRegisterSettings";
 const _MRa = "MaxResource";
+const _MRax = "MaxRecords";
 const _MRi = "MinResource";
-const _MRo = "MonitoringResources";
+const _MRo = "ModelRef";
+const _MRon = "MonitoringResources";
 const _MS = "ModelSource";
 const _MSA = "MonitoringScheduleArn";
 const _MSC = "MonitoringScheduleConfig";
@@ -2667,9 +2851,10 @@ const _MSV = "MaxSchemaVersion";
 const _MSa = "MaintenanceStatus";
 const _MSe = "MetricsSource";
 const _MSet = "MetricSpecification";
-const _MSo = "ModelSignature";
-const _MSod = "ModelStats";
-const _MSode = "ModelSummary";
+const _MSo = "MonitoringSource";
+const _MSod = "ModelSignature";
+const _MSode = "ModelStats";
+const _MSodel = "ModelSummary";
 const _MSon = "MonitoringSchedules";
 const _MSoni = "MonitoringSchedule";
 const _MT = "MimeType";
@@ -2702,7 +2887,7 @@ const _Mi = "Min";
 const _Mo = "Mode";
 const _Mod = "Models";
 const _Mode = "Model";
-const _N = "Name";
+const _N = "Namespace";
 const _NAR = "NodeAdditionResult";
 const _NARL = "NodeAdditionResultList";
 const _NC = "NotificationConfig";
@@ -2733,7 +2918,9 @@ const _NIo = "NodeIds";
 const _NIot = "NotebookInstances";
 const _NLI = "NodeLogicalId";
 const _NLIo = "NodeLogicalIds";
+const _NM = "NcclMetrics";
 const _NMN = "NearestModelName";
+const _NMe = "NetworkMetrics";
 const _NOADR = "NumberOfAcceleratorDevicesRequired";
 const _NOCCR = "NumberOfCpuCoresRequired";
 const _NOHWPDO = "NumberOfHumanWorkersPerDataObject";
@@ -2753,8 +2940,8 @@ const _NTAo = "NotificationTopicArn";
 const _NTe = "NextToken";
 const _NV = "NumberValue";
 const _NVC = "NeoVpcConfig";
-const _Na = "Namespace";
-const _O = "Original";
+const _Na = "Name";
+const _O = "Owner";
 const _OA = "OutputArtifacts";
 const _OATR = "OutputArtifactsToRemove";
 const _OBTJ = "OverallBestTrainingJob";
@@ -2820,7 +3007,8 @@ const _OUPN = "OwnerUserProfileName";
 const _OVC = "OverrideVpcConfig";
 const _OVCp = "OptimizationVpcConfig";
 const _Op = "Operator";
-const _Or = "Orchestrator";
+const _Or = "Original";
+const _Orc = "Orchestrator";
 const _Os = "Os";
 const _Ou = "Outcome";
 const _Out = "Outputs";
@@ -2838,14 +3026,16 @@ const _PAi = "PipelineArn";
 const _PAr = "ProjectArn";
 const _PC = "PrimaryContainer";
 const _PCC = "ProcessingClusterConfig";
+const _PCD = "ProjectConfigDetails";
 const _PCFU = "ProfilerConfigForUpdate";
 const _PCL = "PriorityClassList";
 const _PCa = "ParallelismConfiguration";
 const _PCay = "PayloadConfig";
-const _PCr = "ProfilerConfig";
+const _PCr = "ProjectConfig";
 const _PCri = "PriorityClass";
 const _PCrio = "PriorityClasses";
-const _PCro = "ProvisionedConcurrency";
+const _PCro = "ProfilerConfig";
+const _PCrov = "ProvisionedConcurrency";
 const _PD = "PipelineDefinition";
 const _PDC = "PresetDeploymentConfig";
 const _PDH = "PrivateDnsHostname";
@@ -2953,6 +3143,7 @@ const _PSP = "ProjectS3Path";
 const _PST = "ProcessingStartTime";
 const _PSa = "PatchSchedule";
 const _PSay = "PaymentStatus";
+const _PSe = "PerScorer";
 const _PSi = "PipelineStatus";
 const _PSip = "PipelineSummaries";
 const _PSipe = "PipelineSummary";
@@ -2966,6 +3157,7 @@ const _PSro = "ProfilingStatus";
 const _PSroj = "ProjectSummary";
 const _PT = "PerformanceTarget";
 const _PTA = "ProbabilityThresholdAttribute";
+const _PTAr = "PromptTemplateArn";
 const _PTC = "PrefillTokenCount";
 const _PTCo = "PostTrainingConstraints";
 const _PTCr = "PreTrainingConstraints";
@@ -2975,6 +3167,7 @@ const _PTRo = "PostTrainingReport";
 const _PTRr = "PropertiesToRemove";
 const _PTT = "PreemptTeamTasks";
 const _PTr = "ProblemType";
+const _PTro = "ProjectType";
 const _PUAC = "PresignedUrlAccessConfig";
 const _PUST = "PerUnitStorageThroughput";
 const _PV = "ProductionVariants";
@@ -3022,9 +3215,11 @@ const _Pr = "Properties";
 const _Pre = "Predefined";
 const _Pri = "Priority";
 const _Pro = "Processor";
+const _Prod = "Producer";
 const _Proj = "Project";
 const _QC = "QualityCheck";
 const _QCSM = "QualityCheckStepMetadata";
+const _QD = "QueueDepth";
 const _QEI = "QueryExecutionId";
 const _QF = "QueryFilters";
 const _QL = "QueryLineage";
@@ -3040,7 +3235,10 @@ const _RAM = "RepositoryAccessMode";
 const _RARN = "RoleARN";
 const _RAVP = "RetainAllVariantProperties";
 const _RAe = "ResolvedAttributes";
+const _RAec = "RecordedAt";
 const _RAem = "RemoteAccess";
+const _RAes = "ResourceAssociations";
+const _RAeso = "ResourceAssociation";
 const _RAo = "RoleArn";
 const _RAoo = "RootAccess";
 const _RBJ = "ReusedByJob";
@@ -3058,7 +3256,9 @@ const _RCS = "ReservedCapacitySummaries";
 const _RCSe = "ReservedCapacitySummary";
 const _RCT = "ReservedCapacityType";
 const _RCe = "ResourceConfig";
+const _RCea = "ReasonCode";
 const _RCen = "RenderedContent";
+const _RCep = "RepositoryConfig";
 const _RCes = "ResourceCatalogs";
 const _RCeso = "ResourceCatalog";
 const _RCo = "RoutingConfig";
@@ -3087,6 +3287,9 @@ const _RI = "ResolvedImage";
 const _RIFN = "RecordIdentifierFeatureName";
 const _RIG = "RestrictedInstanceGroups";
 const _RIGC = "RestrictedInstanceGroupsConfig";
+const _RIGR = "RemoveInferenceGatewayRequest";
+const _RIGRe = "RemoveInferenceGatewayResponse";
+const _RIGe = "RemoveInferenceGateway";
 const _RII = "RecommendedInferenceImage";
 const _RIS = "RuntimeInSeconds";
 const _RIU = "ResourceInUse";
@@ -3105,16 +3308,19 @@ const _RK = "ResourceKey";
 const _RL = "ResourceLimits";
 const _RLE = "ResourceLimitExceeded";
 const _RLe = "ResourceLimit";
-const _RM = "RecoveryMode";
+const _RM = "RequestMetadata";
 const _RMBS = "RollbackMaximumBatchSize";
 const _RMSM = "RegisterModelStepMetadata";
 const _RMV = "ReferenceMinVersion";
-const _RMe = "RegisterModel";
+const _RMe = "RecoveryMode";
 const _RMec = "RecommendationMetrics";
+const _RMeg = "RegisterModel";
+const _RMeq = "RequiredMetrics";
 const _RN = "ReleaseNotes";
 const _RNB = "RegisterNewBaseline";
 const _RNF = "ResourceNotFound";
 const _RNe = "RecipeName";
+const _RNep = "RepositoryName";
 const _RNo = "RoleName";
 const _RNu = "RunName";
 const _ROSU = "ResolvedOutputS3Uri";
@@ -3124,6 +3330,7 @@ const _RPER = "RetryPipelineExecutionRequest";
 const _RPERe = "RetryPipelineExecutionResponse";
 const _RPSU = "RecordPreprocessorSourceUri";
 const _RPe = "RetentionPolicy";
+const _RPeg = "RegionProximity";
 const _RPes = "ResourcePolicy";
 const _RPo = "RoutingPreference";
 const _RR = "RiskRating";
@@ -3157,11 +3364,12 @@ const _RTeg = "RegistrationTime";
 const _RTen = "RenderableTask";
 const _RTo = "RoutingTargets";
 const _RTou = "RoutingTarget";
-const _RU = "RepositoryUrl";
+const _RU = "ResourcesUsage";
 const _RUP = "RollingUpdatePolicy";
 const _RUT = "RenderUiTemplate";
 const _RUTR = "RenderUiTemplateRequest";
 const _RUTRe = "RenderUiTemplateResponse";
+const _RUe = "RepositoryUrl";
 const _RV = "RootVolume";
 const _RWT = "RecordWrapperType";
 const _Ra = "Range";
@@ -3169,12 +3377,14 @@ const _Ran = "Rank";
 const _Re = "Report";
 const _Rea = "Reason";
 const _Rec = "Recommendations";
+const _Ref = "References";
 const _Reg = "Regex";
 const _Rel = "Relation";
 const _Rep = "Repository";
 const _Res = "Resource";
 const _Resu = "Results";
-const _S = "Source";
+const _Ro = "Routing";
+const _S = "Status";
 const _SA = "SourceArn";
 const _SAE = "SlrAccessEntry";
 const _SAIBJ = "StopAIBenchmarkJob";
@@ -3189,18 +3399,23 @@ const _SAMLJ = "StopAutoMLJob";
 const _SAMLJR = "StopAutoMLJobRequest";
 const _SAP = "S3ArtifactPath";
 const _SAS = "SourceAlgorithmSpecification";
+const _SAc = "ScheduledAt";
+const _SAch = "ScheduledAfter";
 const _SAe = "SecretArn";
 const _SAo = "SourceAlgorithm";
 const _SAou = "SourceAlgorithms";
 const _SAp = "SpaceArn";
-const _SAt = "StartArns";
+const _SAt = "StartedAt";
+const _SAta = "StartArns";
 const _SB = "ShapBaseline";
 const _SBC = "ShapBaselineConfig";
 const _SBOAI = "S3BucketOwnerAccountId";
 const _SBOV = "S3BucketOwnerVerification";
 const _SBU = "ShapBaselineUri";
+const _SBc = "ScheduledBefore";
 const _SBo = "SortBy";
 const _SC = "SecurityConfig";
+const _SCA = "SourceClusterArn";
 const _SCC = "SessionChainingConfig";
 const _SCEAS = "SpaceCodeEditorAppSettings";
 const _SCHC = "StartClusterHealthCheck";
@@ -3216,8 +3431,9 @@ const _SCT = "SupportedContentTypes";
 const _SCTo = "S3CompressionType";
 const _SCTu = "SupportedCompressionTypes";
 const _SCc = "SchedulerConfig";
-const _SCch = "SchedulingConfig";
-const _SCche = "ScheduleConfig";
+const _SCch = "ScheduleConfig";
+const _SCche = "SchedulingConfig";
+const _SCco = "ScorerCount";
 const _SCe = "ServerlessConfig";
 const _SCh = "ShuffleConfig";
 const _SCha = "ShapConfig";
@@ -3284,13 +3500,17 @@ const _SIERt = "StartInferenceExperimentResponse";
 const _SIERto = "StopInferenceExperimentRequest";
 const _SIERtop = "StopInferenceExperimentResponse";
 const _SIEt = "StopInferenceExperiment";
+const _SIF = "ScorerInvocationsFailed";
 const _SIGB = "SizeInGiB";
+const _SIGN = "SourceInstanceGroupName";
 const _SIM = "S3InputMode";
 const _SIMu = "SupportedInputModes";
 const _SIP = "ScaleInPolicy";
+const _SIR = "ScorerInvocationsRun";
 const _SIRJ = "StopInferenceRecommendationsJob";
 const _SIRJR = "StopInferenceRecommendationsJobRequest";
-const _SIS = "SpaceIdleSettings";
+const _SIS = "ScorerInvocationsSucceeded";
+const _SISp = "SpaceIdleSettings";
 const _SIT = "SourceIdType";
 const _SITe = "SelectedInstanceType";
 const _SITu = "SupportedInstanceTypes";
@@ -3323,7 +3543,11 @@ const _SLp = "SpaceList";
 const _SM = "StatusMessage";
 const _SMA = "S3ModelArtifacts";
 const _SMC = "ShadowModeConfig";
+const _SMCRA = "SMCapacityReservationArn";
+const _SMCRI = "SMCapacityReservationId";
 const _SMDS = "S3ModelDataSource";
+const _SME = "SageMakerEndpoint";
+const _SMES = "SageMakerEndpointSource";
 const _SMIA = "SageMakerImageArn";
 const _SMIN = "SageMakerImageName";
 const _SMIVA = "SageMakerImageVersionAliases";
@@ -3350,6 +3574,7 @@ const _SMVCL = "ShadowModelVariantConfigList";
 const _SMVN = "SourceModelVariantName";
 const _SMVNh = "ShadowModelVariantName";
 const _SMVh = "ShadowModelVariants";
+const _SMo = "SortMetric";
 const _SN = "SpaceName";
 const _SNC = "SpaceNameContains";
 const _SNE = "SpaceNameEquals";
@@ -3467,6 +3692,7 @@ const _SUC = "ScheduledUpdateConfig";
 const _SUCe = "ServerlessUpdateConfig";
 const _SUM = "S3UploadMode";
 const _SUS = "SoftwareUpdateStatus";
+const _SUo = "SourceUrl";
 const _SUr = "S3Uri";
 const _SUri = "S3Uris";
 const _SUt = "StreamUrl";
@@ -3478,6 +3704,7 @@ const _SWPA = "StudioWebPortalAccess";
 const _SWPS = "StudioWebPortalSettings";
 const _SWu = "SubscribedWorkteams";
 const _S_ = "S3";
+const _Sa = "Sampling";
 const _Sc = "Schedule";
 const _Sco = "Scope";
 const _Se = "Seed";
@@ -3485,15 +3712,15 @@ const _Sea = "Search";
 const _Sel = "Selector";
 const _Set = "Set";
 const _Sl = "Slurm";
-const _So = "Sources";
+const _So = "Source";
+const _Sou = "Sources";
 const _Sp = "Spot";
 const _Spa = "Spaces";
 const _Spe = "Specification";
 const _Spec = "Specifications";
-const _St = "Status";
-const _Sta = "Stat";
-const _Stag = "Stages";
-const _Stage = "Stage";
+const _St = "Stat";
+const _Sta = "Stages";
+const _Stag = "Stage";
 const _Stai = "Stairs";
 const _Stat = "Statistic";
 const _Stati = "Statistics";
@@ -3515,6 +3742,7 @@ const _TBAS = "TensorBoardAppSettings";
 const _TBOC = "TensorBoardOutputConfig";
 const _TC = "TextConfig";
 const _TCA = "TrialComponentArn";
+const _TCAa = "TargetClusterArn";
 const _TCAr = "TrialComponentArtifact";
 const _TCAri = "TrialComponentArtifacts";
 const _TCD = "ThroughputConfigDescription";
@@ -3540,8 +3768,9 @@ const _TCa = "TargetCount";
 const _TCas = "TaskCount";
 const _TCh = "ThroughputConfig";
 const _TCo = "TotalCount";
-const _TCr = "TrialComponent";
+const _TCr = "TracingConfig";
 const _TCra = "TrainingChannels";
+const _TCri = "TrialComponent";
 const _TD = "TaskDescription";
 const _TDS = "TrainingDataSource";
 const _TDSr = "TransformDataSource";
@@ -3561,6 +3790,7 @@ const _TI = "TrainingImage";
 const _TIC = "TrainingImageConfig";
 const _TICo = "TotalInstanceCount";
 const _TID = "TrainingImageDigest";
+const _TIGN = "TargetInstanceGroupName";
 const _TIM = "TrainingInputMode";
 const _TIPS = "TrustedIdentityPropagationSettings";
 const _TIr = "TransformInput";
@@ -3599,6 +3829,7 @@ const _TLa = "TagList";
 const _TM = "ThroughputMode";
 const _TN = "TrialName";
 const _TNa = "TableName";
+const _TNar = "TargetName";
 const _TNe = "TemplateName";
 const _TNea = "TeamName";
 const _TO = "TransformOutput";
@@ -3639,6 +3870,8 @@ const _TRC = "TrafficRoutingConfiguration";
 const _TRCPA = "TrainingRepositoryCredentialsProviderArn";
 const _TRCr = "TrafficRoutingConfig";
 const _TRa = "TargetResources";
+const _TRar = "TargetResource";
+const _TRr = "TracesRead";
 const _TS = "TrainingSpecification";
 const _TSA = "TrackingServerArn";
 const _TSAr = "TrainingSessionArn";
@@ -3670,15 +3903,17 @@ const _TSTi = "TimeSeriesTransformations";
 const _TSTr = "TransformStartTime";
 const _TSU = "TrackingServerUrl";
 const _TSi = "TimeStamp";
-const _TSr = "TrialSummaries";
-const _TSri = "TrialSource";
-const _TSria = "TrialSummary";
+const _TSr = "TracesSampled";
+const _TSri = "TrialSummaries";
+const _TSria = "TrialSource";
+const _TSrial = "TrialSummary";
 const _TT = "TaskTitle";
 const _TTC = "TrainingTokenCount";
 const _TTIS = "TrainingTimeInSeconds";
 const _TTLIS = "TaskTimeLimitInSeconds";
 const _TTSPC = "TargetTrackingScalingPolicyConfiguration";
-const _TTa = "TargetTracking";
+const _TTa = "TargetType";
+const _TTar = "TargetTracking";
 const _TTr = "TrafficType";
 const _TURL = "TemplateURL";
 const _TUSC = "TotalUltraServerCount";
@@ -3689,6 +3924,7 @@ const _TWIS = "TerminationWaitInSeconds";
 const _Ta = "Tags";
 const _Tag = "Tag";
 const _Tai = "Taints";
+const _Tar = "Target";
 const _Tas = "Task";
 const _Te = "Technique";
 const _Ti = "Tier";
@@ -3698,7 +3934,7 @@ const _Tr = "Trial";
 const _Tra = "Transformations";
 const _Ty = "Types";
 const _U = "Uri";
-const _UA = "UpdateAction";
+const _UA = "UpdatedAt";
 const _UAIC = "UpdateAppImageConfig";
 const _UAICR = "UpdateAppImageConfigRequest";
 const _UAICRp = "UpdateAppImageConfigResponse";
@@ -3706,7 +3942,8 @@ const _UAR = "UpdateActionRequest";
 const _UARp = "UpdateActionResponse";
 const _UARpd = "UpdateArtifactRequest";
 const _UARpda = "UpdateArtifactResponse";
-const _UAp = "UpdateArtifact";
+const _UAp = "UpdateAction";
+const _UApd = "UpdateArtifact";
 const _UBCE = "UsedByCurrentEndpoint";
 const _UC = "UiConfig";
 const _UCE = "UpdateClusterExtension";
@@ -3756,6 +3993,9 @@ const _UFGRp = "UpdateFeatureGroupResponse";
 const _UFM = "UpdateFeatureMetadata";
 const _UFMR = "UpdateFeatureMetadataRequest";
 const _UG = "UserGroup";
+const _UGIG = "UpdateGlobalInferenceGateway";
+const _UGIGR = "UpdateGlobalInferenceGatewayRequest";
+const _UGIGRp = "UpdateGlobalInferenceGatewayResponse";
 const _UH = "UpdateHub";
 const _UHC = "UpdateHubContent";
 const _UHCR = "UpdateHubContentRequest";
@@ -3795,6 +4035,9 @@ const _UMAp = "UpdateMonitoringAlert";
 const _UMC = "UpdateModelCard";
 const _UMCR = "UpdateModelCardRequest";
 const _UMCRp = "UpdateModelCardResponse";
+const _UMMC = "UpdateModelMonitorConfig";
+const _UMMCR = "UpdateModelMonitorConfigRequest";
+const _UMMCRp = "UpdateModelMonitorConfigResponse";
 const _UMP = "UpdateModelPackage";
 const _UMPI = "UpdateModelPackageInput";
 const _UMPO = "UpdateModelPackageOutput";
@@ -3857,6 +4100,9 @@ const _UTJR = "UpdateTrainingJobRequest";
 const _UTJRp = "UpdateTrainingJobResponse";
 const _UTP = "UpdateTemplateProvider";
 const _UTPL = "UpdateTemplateProviderList";
+const _UTPR = "UpdateTrainingPlanRequest";
+const _UTPRp = "UpdateTrainingPlanResponse";
+const _UTPp = "UpdateTrainingPlan";
 const _UTR = "UpdateTrialRequest";
 const _UTRp = "UpdateTrialResponse";
 const _UTSU = "UiTemplateS3Uri";
@@ -3882,6 +4128,7 @@ const _VCe = "VectorConfig";
 const _VCi = "VisibilityConditions";
 const _VCp = "VCpu";
 const _VEI = "VpcEndpointId";
+const _VESN = "VpcEndpointServiceName";
 const _VF = "ValidationFraction";
 const _VG = "VendorGuidance";
 const _VH = "ValueHint";
@@ -3905,6 +4152,7 @@ const _VSI = "VpcSourceIp";
 const _VSIGB = "VolumeSizeInGB";
 const _VSa = "ValidationSpecification";
 const _VSar = "VariantStatus";
+const _VSe = "VertexSource";
 const _VT = "ValueType";
 const _Va = "Value";
 const _Val = "Values";
@@ -3929,7 +4177,8 @@ const _WSo = "WorkspaceSettings";
 const _WVC = "WorkforceVpcConfig";
 const _WVCR = "WorkforceVpcConfigRequest";
 const _WVCRo = "WorkforceVpcConfigResponse";
-const _We = "Weight";
+const _We = "Weights";
+const _Wei = "Weight";
 const _Wo = "Workteam";
 const _Wor = "Workforces";
 const _Work = "Workteams";
@@ -4018,6 +4267,11 @@ export var AcceleratorPartitionLayout$: StaticStructureSchema = [3, n0, _APL,
   [_APT],
   [64 | 0]
 ];
+export var AccessControlConfiguration$: StaticStructureSchema = [3, n0, _ACC,
+  0,
+  [_S, _APA],
+  [0, 0]
+];
 export var ActionSource$: StaticStructureSchema = [3, n0, _AS,
   0,
   [_SU, _ST, _SI],
@@ -4025,7 +4279,7 @@ export var ActionSource$: StaticStructureSchema = [3, n0, _AS,
 ];
 export var ActionSummary$: StaticStructureSchema = [3, n0, _ASc,
   0,
-  [_AA, _AN, _S, _AT, _St, _CT, _LMT],
+  [_AA, _AN, _So, _AT, _S, _CT, _LMT],
   [0, 0, () => ActionSource$, 0, 0, 4, 4]
 ];
 export var AddAssociationRequest$: StaticStructureSchema = [3, n0, _AAR,
@@ -4038,10 +4292,30 @@ export var AddAssociationResponse$: StaticStructureSchema = [3, n0, _AARd,
   [_SA, _DA],
   [0, 0]
 ];
+export var AddCandidateRequest$: StaticStructureSchema = [3, n0, _ACR,
+  0,
+  [_LA, _CC, _ER, _DN, _L, _CTl],
+  [0, () => LeaderboardCandidateConfig$, () => LeaderboardEvaluationResultList, 0, 128 | 0, [0, 4]], 3
+];
+export var AddCandidateResponse$: StaticStructureSchema = [3, n0, _ACRd,
+  0,
+  [_CI],
+  [0]
+];
 export var AddClusterNodeSpecification$: StaticStructureSchema = [3, n0, _ACNS,
   0,
   [_IGN, _ITCB, _AZ, _IT],
   [0, 1, 64 | 0, 64 | 0], 2
+];
+export var AddInferenceGatewayRequest$: StaticStructureSchema = [3, n0, _AIGR,
+  0,
+  [_I, _CA, _N, _Na],
+  [0, 0, 0, 0], 4
+];
+export var AddInferenceGatewayResponse$: StaticStructureSchema = [3, n0, _AIGRd,
+  0,
+  [_A, _Id, _Na, _G, _S],
+  [0, 0, 0, () => GlobalInferenceGatewayMember$, 0], 4
 ];
 export var AdditionalEnis$: StaticStructureSchema = [3, n0, _AE,
   0,
@@ -4050,7 +4324,7 @@ export var AdditionalEnis$: StaticStructureSchema = [3, n0, _AE,
 ];
 export var AdditionalInferenceSpecificationDefinition$: StaticStructureSchema = [3, n0, _AISD,
   0,
-  [_N, _Co, _D, _STIT, _SRIIT, _SCT, _SRMIMET],
+  [_Na, _Co, _D, _STIT, _SRIIT, _SCT, _SRMIMET],
   [0, () => ModelPackageContainerDefinitionList, 0, 64 | 0, 64 | 0, 64 | 0, 64 | 0], 2
 ];
 export var AdditionalModelDataSource$: StaticStructureSchema = [3, n0, _AMDS,
@@ -4205,7 +4479,7 @@ export var AIRecommendationOutputResult$: StaticStructureSchema = [3, n0, _AIROR
 ];
 export var AIRecommendationPerformanceMetric$: StaticStructureSchema = [3, n0, _AIRPM,
   0,
-  [_Me, _Va, _Sta, _Un],
+  [_Me, _Va, _St, _Un],
   [0, 0, 0, 0], 2
 ];
 export var AIRecommendationPerformanceTarget$: StaticStructureSchema = [3, n0, _AIRPT,
@@ -4238,7 +4512,7 @@ export var AIWorkloadS3DataSource$: StaticStructureSchema = [3, n0, _AIWSDS,
   [_SUr],
   [0], 1
 ];
-export var Alarm$: StaticStructureSchema = [3, n0, _A,
+export var Alarm$: StaticStructureSchema = [3, n0, _Al,
   0,
   [_ANl],
   [0]
@@ -4250,7 +4524,7 @@ export var AlarmDetails$: StaticStructureSchema = [3, n0, _ADl,
 ];
 export var AlgorithmSpecification$: StaticStructureSchema = [3, n0, _ASl,
   0,
-  [_TIM, _TI, _ANlg, _MDe, _ESMMTS, _CEo, _CA, _TIC],
+  [_TIM, _TI, _ANlg, _MDe, _ESMMTS, _CEo, _CAo, _TIC],
   [0, 0, 0, () => MetricDefinitionList, 2, 64 | 0, 64 | 0, () => TrainingImageConfig$], 1
 ];
 export var AlgorithmStatusDetails$: StaticStructureSchema = [3, n0, _ASD,
@@ -4260,7 +4534,7 @@ export var AlgorithmStatusDetails$: StaticStructureSchema = [3, n0, _ASD,
 ];
 export var AlgorithmStatusItem$: StaticStructureSchema = [3, n0, _ASI,
   0,
-  [_N, _St, _FR],
+  [_Na, _S, _FR],
   [0, 0, 0], 2
 ];
 export var AlgorithmSummary$: StaticStructureSchema = [3, n0, _ASlg,
@@ -4285,17 +4559,17 @@ export var AliasOperations$: StaticStructureSchema = [3, n0, _AO,
 ];
 export var AmazonQSettings$: StaticStructureSchema = [3, n0, _AQS,
   0,
-  [_St, _QPA],
+  [_S, _QPA],
   [0, 0]
 ];
-export var AnnotationConsolidationConfig$: StaticStructureSchema = [3, n0, _ACC,
+export var AnnotationConsolidationConfig$: StaticStructureSchema = [3, n0, _ACCn,
   0,
   [_ACLA],
   [0], 1
 ];
 export var AppDetails$: StaticStructureSchema = [3, n0, _ADp,
   0,
-  [_DI, _UPN, _SN, _ATp, _ANp, _St, _CT, _RS],
+  [_DI, _UPN, _SN, _ATp, _ANp, _S, _CT, _RS],
   [0, 0, 0, 0, 0, 0, 4, () => ResourceSpec$]
 ];
 export var AppImageConfigDetails$: StaticStructureSchema = [3, n0, _AICD,
@@ -4310,7 +4584,7 @@ export var AppLifecycleManagement$: StaticStructureSchema = [3, n0, _ALM,
 ];
 export var AppSpecification$: StaticStructureSchema = [3, n0, _ASp,
   0,
-  [_IU, _CEo, _CA],
+  [_IU, _CEo, _CAo],
   [0, 64 | 0, 64 | 0], 1
 ];
 export var ArtifactSource$: StaticStructureSchema = [3, n0, _ASr,
@@ -4325,7 +4599,7 @@ export var ArtifactSourceType$: StaticStructureSchema = [3, n0, _AST,
 ];
 export var ArtifactSummary$: StaticStructureSchema = [3, n0, _ASrt,
   0,
-  [_AAr, _ANr, _S, _ATr, _CT, _LMT],
+  [_AAr, _ANr, _So, _ATr, _CT, _LMT],
   [0, 0, () => ArtifactSource$, 0, 4, 4]
 ];
 export var AssociateTrialComponentRequest$: StaticStructureSchema = [3, n0, _ATCR,
@@ -4345,7 +4619,7 @@ export var AssociationInfo$: StaticStructureSchema = [3, n0, _AIs,
 ];
 export var AssociationSummary$: StaticStructureSchema = [3, n0, _ASs,
   0,
-  [_SA, _DA, _ST, _DT, _ATs, _SNo, _DN, _CT, _CB],
+  [_SA, _DA, _ST, _DT, _ATs, _SNo, _DNe, _CT, _CB],
   [0, 0, 0, 0, 0, 0, 0, 4, () => UserContext$]
 ];
 export var AsyncInferenceClientConfig$: StaticStructureSchema = [3, n0, _AICC,
@@ -4355,7 +4629,7 @@ export var AsyncInferenceClientConfig$: StaticStructureSchema = [3, n0, _AICC,
 ];
 export var AsyncInferenceConfig$: StaticStructureSchema = [3, n0, _AIC,
   0,
-  [_OCu, _CC],
+  [_OCu, _CCl],
   [() => AsyncInferenceOutputConfig$, () => AsyncInferenceClientConfig$], 1
 ];
 export var AsyncInferenceNotificationConfig$: StaticStructureSchema = [3, n0, _AINC,
@@ -4385,17 +4659,17 @@ export var AttachClusterNodeNetworkInterfaceRequest$: StaticStructureSchema = [3
 ];
 export var AttachClusterNodeNetworkInterfaceResponse$: StaticStructureSchema = [3, n0, _ACNNIRt,
   0,
-  [_CAl, _NI, _NII, _AIt],
+  [_CA, _NI, _NII, _AIt],
   [0, 0, 0, 0], 4
 ];
 export var AttachClusterNodeVolumeRequest$: StaticStructureSchema = [3, n0, _ACNVR,
   0,
-  [_CAl, _NI, _VI],
+  [_CA, _NI, _VI],
   [0, 0, 0], 3
 ];
 export var AttachClusterNodeVolumeResponse$: StaticStructureSchema = [3, n0, _ACNVRt,
   0,
-  [_CAl, _NI, _VI, _ATt, _St, _DNe],
+  [_CA, _NI, _VI, _ATt, _S, _DNev],
   [0, 0, 0, 4, 0, 0], 6
 ];
 export var AuthorizedUrl$: StaticStructureSchema = [3, n0, _AU,
@@ -4475,7 +4749,7 @@ export var AutoMLJobObjective$: StaticStructureSchema = [3, n0, _AMLJO,
 ];
 export var AutoMLJobStepMetadata$: StaticStructureSchema = [3, n0, _AMLJSM,
   0,
-  [_Ar],
+  [_A],
   [0]
 ];
 export var AutoMLJobSummary$: StaticStructureSchema = [3, n0, _AMLJS,
@@ -4510,12 +4784,12 @@ export var AutoMLSecurityConfig$: StaticStructureSchema = [3, n0, _AMLSC,
 ];
 export var AutoParameter$: StaticStructureSchema = [3, n0, _AP,
   0,
-  [_N, _VH],
+  [_Na, _VH],
   [0, 0], 2
 ];
 export var AutoRollbackConfig$: StaticStructureSchema = [3, n0, _ARC,
   0,
-  [_Al],
+  [_Ala],
   [() => AlarmList]
 ];
 export var Autotune$: StaticStructureSchema = [3, n0, _Au,
@@ -4575,7 +4849,7 @@ export var BatchDeleteClusterNodesResponse$: StaticStructureSchema = [3, n0, _BD
 ];
 export var BatchDescribeModelPackageError$: StaticStructureSchema = [3, n0, _BDMPE,
   0,
-  [_EC, _ER],
+  [_EC, _ERr],
   [0, 0], 2
 ];
 export var BatchDescribeModelPackageInput$: StaticStructureSchema = [3, n0, _BDMPI,
@@ -4640,22 +4914,27 @@ export var BatchTransformInput$: StaticStructureSchema = [3, n0, _BTI,
 ];
 export var BedrockCustomModelDeploymentMetadata$: StaticStructureSchema = [3, n0, _BCMDM,
   0,
-  [_Ar],
+  [_A],
   [0]
 ];
 export var BedrockCustomModelMetadata$: StaticStructureSchema = [3, n0, _BCMM,
   0,
-  [_Ar],
+  [_A],
   [0]
 ];
 export var BedrockModelImportMetadata$: StaticStructureSchema = [3, n0, _BMIM,
   0,
-  [_Ar],
+  [_A],
   [0]
+];
+export var BedrockModelSource$: StaticStructureSchema = [3, n0, _BMS,
+  0,
+  [_MI, _RM],
+  [0, 128 | 0], 1
 ];
 export var BedrockProvisionedModelThroughputMetadata$: StaticStructureSchema = [3, n0, _BPMTM,
   0,
-  [_Ar],
+  [_A],
   [0]
 ];
 export var BestObjectiveNotImproving$: StaticStructureSchema = [3, n0, _BONI,
@@ -4690,7 +4969,7 @@ export var CallbackStepMetadata$: StaticStructureSchema = [3, n0, _CSM,
 ];
 export var CandidateArtifactLocations$: StaticStructureSchema = [3, n0, _CAL,
   0,
-  [_Ex, _MI, _BR],
+  [_Ex, _MIo, _BR],
   [0, 0, 0], 1
 ];
 export var CandidateGenerationConfig$: StaticStructureSchema = [3, n0, _CGC,
@@ -4710,8 +4989,43 @@ export var CanvasAppSettings$: StaticStructureSchema = [3, n0, _CAS,
 ];
 export var CapacityReservation$: StaticStructureSchema = [3, n0, _CR,
   0,
-  [_Ar, _T],
+  [_A, _T],
   [0, 0]
+];
+export var CapacityReservationDetail$: StaticStructureSchema = [3, n0, _CRD,
+  0,
+  [_SMCRA, _SMCRI, _O, _S, _ITn, _AZI, _TICo, _STt, _CT, _AZv, _ETn],
+  [0, 0, 0, 0, 0, 0, 1, 4, 4, 0, 4], 9
+];
+export var CapacityReservationEndpointsAssociation$: StaticStructureSchema = [3, n0, _CREA,
+  0,
+  [_S, _ATss, _MRI, _MCat, _ES, _MRAle, _FR],
+  [0, 4, 0, 0, 0, 0, 0], 2
+];
+export var CapacityReservationFilter$: StaticStructureSchema = [3, n0, _CRF,
+  0,
+  [_Na, _Val],
+  [0, 64 | 0], 2
+];
+export var CapacityReservationHyperPodClustersAssociation$: StaticStructureSchema = [3, n0, _CRHPCA,
+  0,
+  [_S, _ATss, _FR],
+  [0, 4, 0], 2
+];
+export var CapacityReservationInstanceUsage$: StaticStructureSchema = [3, n0, _CRIU,
+  0,
+  [_AIc, _IUIC, _RU],
+  [0, 1, () => CapacityReservationResourceUsageSet], 3
+];
+export var CapacityReservationResourceUsage$: StaticStructureSchema = [3, n0, _CRRU,
+  0,
+  [_RT, _IUIC],
+  [0, 1], 2
+];
+export var CapacityReservationSummary$: StaticStructureSchema = [3, n0, _CRS,
+  0,
+  [_SMCRA, _SMCRI, _O, _S, _ITn, _AZI, _TICo, _STt, _CT, _AZv, _ETn],
+  [0, 0, 0, 0, 0, 0, 1, 4, 4, 0, 4], 9
 ];
 export var CapacitySize$: StaticStructureSchema = [3, n0, _CSap,
   0,
@@ -4735,12 +5049,12 @@ export var CaptureOption$: StaticStructureSchema = [3, n0, _CO,
 ];
 export var CategoricalParameter$: StaticStructureSchema = [3, n0, _CPa,
   0,
-  [_N, _Va],
+  [_Na, _Va],
   [0, 64 | 0], 2
 ];
 export var CategoricalParameterRange$: StaticStructureSchema = [3, n0, _CPR,
   0,
-  [_N, _Val],
+  [_Na, _Val],
   [0, 64 | 0], 2
 ];
 export var CategoricalParameterRangeSpecification$: StaticStructureSchema = [3, n0, _CPRS,
@@ -4760,7 +5074,7 @@ export var CfnStackCreateParameter$: StaticStructureSchema = [3, n0, _CSCP,
 ];
 export var CfnStackDetail$: StaticStructureSchema = [3, n0, _CSD,
   0,
-  [_SM, _N, _Id],
+  [_SM, _Na, _Id],
   [0, 0, 0], 1
 ];
 export var CfnStackParameter$: StaticStructureSchema = [3, n0, _CSP,
@@ -4790,7 +5104,7 @@ export var Channel$: StaticStructureSchema = [3, n0, _Ch,
 ];
 export var ChannelSpecification$: StaticStructureSchema = [3, n0, _CSh,
   0,
-  [_N, _SCT, _SIMu, _D, _IR, _SCTu],
+  [_Na, _SCT, _SIMu, _D, _IR, _SCTu],
   [0, 64 | 0, 64 | 0, 0, 2, 64 | 0], 3
 ];
 export var CheckpointConfig$: StaticStructureSchema = [3, n0, _CCh,
@@ -4810,7 +5124,7 @@ export var ClarifyExplainerConfig$: StaticStructureSchema = [3, n0, _CEC,
 ];
 export var ClarifyInferenceConfig$: StaticStructureSchema = [3, n0, _CIC,
   0,
-  [_FA, _CTont, _MRC, _MPIMB, _PI, _LI, _PA, _LA, _LH, _FH, _FT],
+  [_FA, _CTont, _MRC, _MPIMB, _PI, _LI, _PA, _LAa, _LH, _FH, _FT],
   [0, 0, 1, 1, 1, 1, 0, 0, 64 | 0, 64 | 0, 64 | 0]
 ];
 export var ClarifyShapBaselineConfig$: StaticStructureSchema = [3, n0, _CSBC,
@@ -4825,7 +5139,7 @@ export var ClarifyShapConfig$: StaticStructureSchema = [3, n0, _CSCl,
 ];
 export var ClarifyTextConfig$: StaticStructureSchema = [3, n0, _CTC,
   0,
-  [_L, _G],
+  [_La, _Gr],
   [0, 0], 2
 ];
 export var CleanupFailure$: StaticStructureSchema = [3, n0, _CF,
@@ -4840,7 +5154,7 @@ export var CleanupStepMetadata$: StaticStructureSchema = [3, n0, _CSMl,
 ];
 export var ClusterAccountingDatabase$: StaticStructureSchema = [3, n0, _CAD,
   0,
-  [_En, _SAe, _Po, _N],
+  [_En, _SAe, _Po, _Na],
   [0, 0, 1, 0], 2
 ];
 export var ClusterAutoPatchConfig$: StaticStructureSchema = [3, n0, _CAPC,
@@ -4860,7 +5174,7 @@ export var ClusterAutoScalingConfig$: StaticStructureSchema = [3, n0, _CASC,
 ];
 export var ClusterAutoScalingConfigOutput$: StaticStructureSchema = [3, n0, _CASCO,
   0,
-  [_Mo, _St, _ASTu, _FM],
+  [_Mo, _S, _ASTu, _FM],
   [0, 0, 0, 0], 2
 ];
 export var ClusterCapacityRequirements$: StaticStructureSchema = [3, n0, _CCR,
@@ -4880,12 +5194,12 @@ export var ClusterEbsVolumeConfig$: StaticStructureSchema = [3, n0, _CEVC,
 ];
 export var ClusterEventDetail$: StaticStructureSchema = [3, n0, _CED,
   0,
-  [_EI, _CAl, _CNl, _RT, _ETv, _IGN, _II, _ED, _D, _EL, _OI],
+  [_EI, _CA, _CNl, _RT, _ETv, _IGN, _II, _ED, _D, _EL, _OI],
   [0, 0, 0, 0, 4, 0, 0, () => EventDetails$, 0, 0, 0], 5
 ];
 export var ClusterEventSummary$: StaticStructureSchema = [3, n0, _CES,
   0,
-  [_EI, _CAl, _CNl, _RT, _ETv, _IGN, _II, _D, _EL, _OI],
+  [_EI, _CA, _CNl, _RT, _ETv, _IGN, _II, _D, _EL, _OI],
   [0, 0, 0, 0, 4, 0, 0, 0, 0, 0], 5
 ];
 export var ClusterFsxLustreConfig$: StaticStructureSchema = [3, n0, _CFLC,
@@ -4900,7 +5214,7 @@ export var ClusterFsxOpenZfsConfig$: StaticStructureSchema = [3, n0, _CFOZC,
 ];
 export var ClusterInstanceGroupDetails$: StaticStructureSchema = [3, n0, _CIGD,
   0,
-  [_CCu, _TCa, _MCi, _IGN, _ITn, _IRn, _ITD, _LCC, _ERx, _TPC, _ISC, _OSDHC, _St, _TPA, _TPS, _OVC, _SUC, _APCu, _CII, _DII, _CIRV, _DIRV, _IVS, _AOc, _KC, _CRa, _TSC, _SUS, _ASUC, _SCl, _NIe],
+  [_CCu, _TCa, _MCi, _IGN, _ITn, _IRn, _ITD, _LCC, _ERx, _TPC, _ISC, _OSDHC, _S, _TPA, _TPS, _OVC, _SUC, _APCu, _CII, _DII, _CIRV, _DIRV, _IVS, _AOc, _KC, _CRa, _TSC, _SUS, _ASUC, _SCl, _NIe],
   [1, 1, 1, 0, 0, () => ClusterInstanceRequirementDetails$, () => ClusterInstanceTypeDetails, () => ClusterLifeCycleConfig$, 0, 1, () => ClusterInstanceStorageConfigs, 64 | 0, 0, 0, 0, () => VpcConfig$, () => ScheduledUpdateConfig$, () => ClusterAutoPatchConfigDetails$, 0, 0, 0, 0, 0, 128 | 1, () => ClusterKubernetesConfigDetails$, () => ClusterCapacityRequirements$, 1, 0, () => DeploymentConfiguration$, () => ClusterSlurmConfigDetails$, () => ClusterNetworkInterfaceDetails$]
 ];
 export var ClusterInstanceGroupSpecification$: StaticStructureSchema = [3, n0, _CIGS,
@@ -4925,7 +5239,7 @@ export var ClusterInstanceRequirements$: StaticStructureSchema = [3, n0, _CIR,
 ];
 export var ClusterInstanceStatusDetails$: StaticStructureSchema = [3, n0, _CISD,
   0,
-  [_St, _M],
+  [_S, _M],
   [0, 0], 1
 ];
 export var ClusterInstanceTypeDetail$: StaticStructureSchema = [3, n0, _CITD,
@@ -4935,7 +5249,7 @@ export var ClusterInstanceTypeDetail$: StaticStructureSchema = [3, n0, _CITD,
 ];
 export var ClusterKubernetesConfig$: StaticStructureSchema = [3, n0, _CKC,
   0,
-  [_La, _Tai],
+  [_L, _Tai],
   [128 | 0, () => ClusterKubernetesTaints]
 ];
 export var ClusterKubernetesConfigDetails$: StaticStructureSchema = [3, n0, _CKCD,
@@ -4995,12 +5309,12 @@ export var ClusterOperationScalingConfiguration$: StaticStructureSchema = [3, n0
 ];
 export var ClusterOperationScalingDetails$: StaticStructureSchema = [3, n0, _COSD,
   0,
-  [_IGN, _St, _O, _De],
+  [_IGN, _S, _Or, _De],
   [0, 0, () => ClusterOperationScalingConfiguration$, () => ClusterOperationScalingConfiguration$]
 ];
 export var ClusterOperationSummary$: StaticStructureSchema = [3, n0, _COS,
   0,
-  [_OI, _CAl, _T, _St, _CT],
+  [_OI, _CA, _T, _S, _CT],
   [0, 0, 0, 0, 4]
 ];
 export var ClusterOrchestrator$: StaticStructureSchema = [3, n0, _COl,
@@ -5010,7 +5324,7 @@ export var ClusterOrchestrator$: StaticStructureSchema = [3, n0, _COl,
 ];
 export var ClusterOrchestratorEksConfig$: StaticStructureSchema = [3, n0, _COEC,
   0,
-  [_CAl],
+  [_CA],
   [0], 1
 ];
 export var ClusterOrchestratorSlurmConfig$: StaticStructureSchema = [3, n0, _COSCl,
@@ -5030,7 +5344,7 @@ export var ClusterPatchScheduleDetails$: StaticStructureSchema = [3, n0, _CPSD,
 ];
 export var ClusterRestrictedInstanceGroupDetails$: StaticStructureSchema = [3, n0, _CRIGD,
   0,
-  [_CCu, _TCa, _IGN, _ITn, _ERx, _TPC, _ISC, _OSDHC, _St, _TPA, _TPS, _OVC, _SUC, _ECn],
+  [_CCu, _TCa, _IGN, _ITn, _ERx, _TPC, _ISC, _OSDHC, _S, _TPA, _TPS, _OVC, _SUC, _ECn],
   [1, 1, 0, 0, 0, 1, () => ClusterInstanceStorageConfigs, 64 | 0, 0, 0, 0, () => VpcConfig$, () => ScheduledUpdateConfig$, () => EnvironmentConfigDetails$]
 ];
 export var ClusterRestrictedInstanceGroupsConfig$: StaticStructureSchema = [3, n0, _CRIGC,
@@ -5050,7 +5364,7 @@ export var ClusterRestrictedInstanceGroupSpecification$: StaticStructureSchema =
 ];
 export var ClusterSchedulerConfigSummary$: StaticStructureSchema = [3, n0, _CSCS,
   0,
-  [_CSCA, _CSCI, _N, _CT, _St, _CSCV, _LMT, _CAl],
+  [_CSCA, _CSCI, _Na, _CT, _S, _CSCV, _LMT, _CA],
   [0, 0, 0, 4, 0, 1, 4, 0], 5
 ];
 export var ClusterSharedEnvironmentConfig$: StaticStructureSchema = [3, n0, _CSEC,
@@ -5080,13 +5394,18 @@ export var ClusterSpotOptions$: StaticStructureSchema = [3, n0, _CSO,
 ];
 export var ClusterSummary$: StaticStructureSchema = [3, n0, _CSlu,
   0,
-  [_CAl, _CNl, _CT, _CSlus, _TPAr, _IVS],
+  [_CA, _CNl, _CT, _CSlus, _TPAr, _IVS],
   [0, 0, 4, 0, 64 | 0, 0], 4
 ];
 export var ClusterTieredStorageConfig$: StaticStructureSchema = [3, n0, _CTSC,
   0,
   [_Mo, _IMAP],
   [0, 1], 1
+];
+export var CodeCommitConfig$: StaticStructureSchema = [3, n0, _CCC,
+  0,
+  [_RNep],
+  [0], 1
 ];
 export var CodeEditorAppImageConfig$: StaticStructureSchema = [3, n0, _CEAIC,
   0,
@@ -5095,15 +5414,15 @@ export var CodeEditorAppImageConfig$: StaticStructureSchema = [3, n0, _CEAIC,
 ];
 export var CodeEditorAppSettings$: StaticStructureSchema = [3, n0, _CEAS,
   0,
-  [_DRS, _CI, _LCA, _ALM, _BILCA],
+  [_DRS, _CIu, _LCA, _ALM, _BILCA],
   [() => ResourceSpec$, () => CustomImages, 64 | 0, () => AppLifecycleManagement$, 0]
 ];
 export var CodeRepository$: StaticStructureSchema = [3, n0, _CRo,
   0,
-  [_RU],
+  [_RUe],
   [0], 1
 ];
-export var CodeRepositorySummary$: StaticStructureSchema = [3, n0, _CRS,
+export var CodeRepositorySummary$: StaticStructureSchema = [3, n0, _CRSo,
   0,
   [_CRN, _CRA, _CT, _LMT, _GC],
   [0, 0, 4, 4, () => GitConfig$], 4
@@ -5140,7 +5459,7 @@ export var ComputeQuotaResourceConfig$: StaticStructureSchema = [3, n0, _CQRC,
 ];
 export var ComputeQuotaSummary$: StaticStructureSchema = [3, n0, _CQS,
   0,
-  [_CQA, _CQI, _N, _St, _CQT, _CT, _CQV, _CAl, _CQC, _ASct, _LMT],
+  [_CQA, _CQI, _Na, _S, _CQT, _CT, _CQV, _CA, _CQC, _ASct, _LMT],
   [0, 0, 0, 0, () => ComputeQuotaTarget$, 4, 1, 0, () => ComputeQuotaConfig$, 0, 4], 6
 ];
 export var ComputeQuotaTarget$: StaticStructureSchema = [3, n0, _CQT,
@@ -5155,7 +5474,7 @@ export var ConditionStepMetadata$: StaticStructureSchema = [3, n0, _CSMo,
 ];
 export var ContainerConfig$: StaticStructureSchema = [3, n0, _CCon,
   0,
-  [_CA, _CEo, _CEV],
+  [_CAo, _CEo, _CEV],
   [64 | 0, 64 | 0, 128 | 0]
 ];
 export var ContainerDefinition$: StaticStructureSchema = [3, n0, _CD,
@@ -5175,12 +5494,12 @@ export var ContextSource$: StaticStructureSchema = [3, n0, _CSo,
 ];
 export var ContextSummary$: StaticStructureSchema = [3, n0, _CSon,
   0,
-  [_CAo, _CNon, _S, _CTonte, _CT, _LMT],
+  [_CAon, _CNon, _So, _CTonte, _CT, _LMT],
   [0, 0, () => ContextSource$, 0, 4, 4]
 ];
 export var ContinuousParameterRange$: StaticStructureSchema = [3, n0, _CPRo,
   0,
-  [_N, _MV, _MVa, _STc],
+  [_Na, _MV, _MVa, _STc],
   [0, 0, 0, 0], 3
 ];
 export var ContinuousParameterRangeSpecification$: StaticStructureSchema = [3, n0, _CPRSo,
@@ -5195,7 +5514,7 @@ export var ConvergenceDetected$: StaticStructureSchema = [3, n0, _CDo,
 ];
 export var CreateActionRequest$: StaticStructureSchema = [3, n0, _CAR,
   0,
-  [_AN, _S, _AT, _D, _St, _Pr, _MPe, _Ta],
+  [_AN, _So, _AT, _D, _S, _Pr, _MPe, _Ta],
   [0, () => ActionSource$, 0, 0, 0, 128 | 0, () => MetadataProperties$, () => TagList], 3
 ];
 export var CreateActionResponse$: StaticStructureSchema = [3, n0, _CARr,
@@ -5255,7 +5574,7 @@ export var CreateAppImageConfigResponse$: StaticStructureSchema = [3, n0, _CAICR
 ];
 export var CreateAppRequest$: StaticStructureSchema = [3, n0, _CARre,
   0,
-  [_DI, _ATp, _ANp, _UPN, _SN, _Ta, _RS, _RM],
+  [_DI, _ATp, _ANp, _UPN, _SN, _Ta, _RS, _RMe],
   [0, 0, 0, 0, 0, () => TagList, () => ResourceSpec$, 2], 3
 ];
 export var CreateAppResponse$: StaticStructureSchema = [3, n0, _CARrea,
@@ -5265,7 +5584,7 @@ export var CreateAppResponse$: StaticStructureSchema = [3, n0, _CARrea,
 ];
 export var CreateArtifactRequest$: StaticStructureSchema = [3, n0, _CARreat,
   0,
-  [_S, _ATr, _ANr, _Pr, _MPe, _Ta],
+  [_So, _ATr, _ANr, _Pr, _MPe, _Ta],
   [() => ArtifactSource$, 0, 0, 128 | 0, () => MetadataProperties$, () => TagList], 2
 ];
 export var CreateArtifactResponse$: StaticStructureSchema = [3, n0, _CARreate,
@@ -5295,7 +5614,7 @@ export var CreateAutoMLJobV2Response$: StaticStructureSchema = [3, n0, _CAMLJVRr
 ];
 export var CreateClusterExtensionRequest$: StaticStructureSchema = [3, n0, _CCER,
   0,
-  [_CAl, _EN, _EVx, _CV, _Ta, _CTl],
+  [_CA, _EN, _EVx, _CV, _Ta, _CTl],
   [0, 0, 0, 0, () => TagList, [0, 4]], 2
 ];
 export var CreateClusterExtensionResponse$: StaticStructureSchema = [3, n0, _CCERr,
@@ -5305,17 +5624,17 @@ export var CreateClusterExtensionResponse$: StaticStructureSchema = [3, n0, _CCE
 ];
 export var CreateClusterRequest$: StaticStructureSchema = [3, n0, _CCRr,
   0,
-  [_CNl, _IG, _RIG, _RIGC, _VC, _Ta, _Or, _NR, _TSCi, _NPM, _CRl, _ASu],
+  [_CNl, _IG, _RIG, _RIGC, _VC, _Ta, _Orc, _NR, _TSCi, _NPM, _CRl, _ASu],
   [0, () => ClusterInstanceGroupSpecifications, () => ClusterRestrictedInstanceGroupSpecifications, () => ClusterRestrictedInstanceGroupsConfig$, () => VpcConfig$, () => TagList, () => ClusterOrchestrator$, 0, () => ClusterTieredStorageConfig$, 0, 0, () => ClusterAutoScalingConfig$], 1
 ];
 export var CreateClusterResponse$: StaticStructureSchema = [3, n0, _CCRre,
   0,
-  [_CAl],
+  [_CA],
   [0], 1
 ];
 export var CreateClusterSchedulerConfigRequest$: StaticStructureSchema = [3, n0, _CCSCR,
   0,
-  [_N, _CAl, _SCc, _D, _Ta],
+  [_Na, _CA, _SCc, _D, _Ta],
   [0, 0, () => SchedulerConfig$, 0, () => TagList], 3
 ];
 export var CreateClusterSchedulerConfigResponse$: StaticStructureSchema = [3, n0, _CCSCRr,
@@ -5345,7 +5664,7 @@ export var CreateCompilationJobResponse$: StaticStructureSchema = [3, n0, _CCJRr
 ];
 export var CreateComputeQuotaRequest$: StaticStructureSchema = [3, n0, _CCQR,
   0,
-  [_N, _CAl, _CQC, _CQT, _D, _ASct, _Ta],
+  [_Na, _CA, _CQC, _CQT, _D, _ASct, _Ta],
   [0, 0, () => ComputeQuotaConfig$, () => ComputeQuotaTarget$, 0, 0, () => TagList], 4
 ];
 export var CreateComputeQuotaResponse$: StaticStructureSchema = [3, n0, _CCQRr,
@@ -5355,12 +5674,12 @@ export var CreateComputeQuotaResponse$: StaticStructureSchema = [3, n0, _CCQRr,
 ];
 export var CreateContextRequest$: StaticStructureSchema = [3, n0, _CCRrea,
   0,
-  [_CNon, _S, _CTonte, _D, _Pr, _Ta],
+  [_CNon, _So, _CTonte, _D, _Pr, _Ta],
   [0, () => ContextSource$, 0, 0, 128 | 0, () => TagList], 3
 ];
 export var CreateContextResponse$: StaticStructureSchema = [3, n0, _CCRreat,
   0,
-  [_CAo],
+  [_CAon],
   [0]
 ];
 export var CreateDataQualityJobDefinitionRequest$: StaticStructureSchema = [3, n0, _CDQJDR,
@@ -5390,7 +5709,7 @@ export var CreateDomainResponse$: StaticStructureSchema = [3, n0, _CDRr,
 ];
 export var CreateEdgeDeploymentPlanRequest$: StaticStructureSchema = [3, n0, _CEDPR,
   0,
-  [_EDPN, _MCo, _DFN, _Stag, _Ta],
+  [_EDPN, _MCo, _DFN, _Sta, _Ta],
   [0, () => EdgeDeploymentModelConfigs, 0, () => DeploymentStages, () => TagList], 3
 ];
 export var CreateEdgeDeploymentPlanResponse$: StaticStructureSchema = [3, n0, _CEDPRr,
@@ -5400,7 +5719,7 @@ export var CreateEdgeDeploymentPlanResponse$: StaticStructureSchema = [3, n0, _C
 ];
 export var CreateEdgeDeploymentStageRequest$: StaticStructureSchema = [3, n0, _CEDSR,
   0,
-  [_EDPN, _Stag],
+  [_EDPN, _Sta],
   [0, () => DeploymentStages], 2
 ];
 export var CreateEdgePackagingJobRequest$: StaticStructureSchema = [3, n0, _CEPJR,
@@ -5410,8 +5729,8 @@ export var CreateEdgePackagingJobRequest$: StaticStructureSchema = [3, n0, _CEPJ
 ];
 export var CreateEndpointConfigInput$: StaticStructureSchema = [3, n0, _CECI,
   0,
-  [_ECN, _PV, _DCC, _Ta, _KKI, _AIC, _ECx, _SPV, _ERA, _VC, _ENI, _MCe, _CRTC],
-  [0, () => ProductionVariantList, () => DataCaptureConfig$, () => TagList, 0, () => AsyncInferenceConfig$, () => ExplainerConfig$, () => ProductionVariantList, 0, () => VpcConfig$, 2, () => MetricsConfig$, () => CrossRegionTrafficConfig$], 2
+  [_ECN, _PV, _DCC, _Ta, _KKI, _AIC, _ECx, _SPV, _ERA, _VC, _ENI, _MCe, _TCr, _CRTC],
+  [0, () => ProductionVariantList, () => DataCaptureConfig$, () => TagList, 0, () => AsyncInferenceConfig$, () => ExplainerConfig$, () => ProductionVariantList, 0, () => VpcConfig$, 2, () => MetricsConfig$, () => TracingConfig$, () => CrossRegionTrafficConfig$], 2
 ];
 export var CreateEndpointConfigOutput$: StaticStructureSchema = [3, n0, _CECO,
   0,
@@ -5430,7 +5749,7 @@ export var CreateEndpointOutput$: StaticStructureSchema = [3, n0, _CEO,
 ];
 export var CreateExperimentRequest$: StaticStructureSchema = [3, n0, _CER,
   0,
-  [_ENx, _DNi, _D, _Ta],
+  [_ENx, _DN, _D, _Ta],
   [0, 0, 0, () => TagList], 1
 ];
 export var CreateExperimentResponse$: StaticStructureSchema = [3, n0, _CERr,
@@ -5457,6 +5776,16 @@ export var CreateFlowDefinitionResponse$: StaticStructureSchema = [3, n0, _CFDRr
   0,
   [_FDA],
   [0], 1
+];
+export var CreateGlobalInferenceGatewayRequest$: StaticStructureSchema = [3, n0, _CGIGR,
+  0,
+  [_Na, _ERA, _Ga, _Ro, _CTl, _Ta],
+  [0, 0, () => GlobalInferenceGatewayMembers, () => GlobalInferenceGatewayRouting$, [0, 4], () => TagList], 3
+];
+export var CreateGlobalInferenceGatewayResponse$: StaticStructureSchema = [3, n0, _CGIGRr,
+  0,
+  [_A, _Id, _Na, _S, _ERA, _Ro, _Ga],
+  [0, 0, 0, 0, 0, () => GlobalInferenceGatewayRouting$, () => GlobalInferenceGatewayMembers], 4
 ];
 export var CreateHubContentPresignedUrlsRequest$: StaticStructureSchema = [3, n0, _CHCPUR,
   0,
@@ -5510,7 +5839,7 @@ export var CreateHyperParameterTuningJobResponse$: StaticStructureSchema = [3, n
 ];
 export var CreateImageRequest$: StaticStructureSchema = [3, n0, _CIRr,
   0,
-  [_IN, _RAo, _D, _DNi, _Ta],
+  [_IN, _RAo, _D, _DN, _Ta],
   [0, 0, 0, 0, () => TagList], 2
 ];
 export var CreateImageResponse$: StaticStructureSchema = [3, n0, _CIRre,
@@ -5540,7 +5869,7 @@ export var CreateInferenceComponentOutput$: StaticStructureSchema = [3, n0, _CIC
 ];
 export var CreateInferenceExperimentRequest$: StaticStructureSchema = [3, n0, _CIER,
   0,
-  [_N, _T, _RAo, _ENn, _MVod, _SMC, _Sc, _D, _DSCa, _KK, _Ta],
+  [_Na, _T, _RAo, _ENn, _MVod, _SMC, _Sc, _D, _DSCa, _KK, _Ta],
   [0, 0, 0, 0, () => ModelVariantConfigList, () => ShadowModeConfig$, () => InferenceExperimentSchedule$, 0, () => InferenceExperimentDataStorageConfig$, 0, () => TagList], 6
 ];
 export var CreateInferenceExperimentResponse$: StaticStructureSchema = [3, n0, _CIERr,
@@ -5588,14 +5917,24 @@ export var CreateLabelingJobResponse$: StaticStructureSchema = [3, n0, _CLJRr,
   [_LJA],
   [0], 1
 ];
+export var CreateLeaderboardRequest$: StaticStructureSchema = [3, n0, _CLR,
+  0,
+  [_Na, _T, _D, _RMeq, _CTl, _Ta],
+  [0, 0, 0, () => LeaderboardRequiredMetricList, [0, 4], () => TagList], 2
+];
+export var CreateLeaderboardResponse$: StaticStructureSchema = [3, n0, _CLRr,
+  0,
+  [_A],
+  [0]
+];
 export var CreateMlflowAppRequest$: StaticStructureSchema = [3, n0, _CMAR,
   0,
-  [_N, _ASU, _RAo, _KKI, _MRM, _WMWS, _ADS, _DDIL, _Ta],
-  [0, 0, 0, 0, 0, 0, 0, 64 | 0, () => TagList], 3
+  [_Na, _ASU, _RAo, _KKI, _ACC, _MRM, _WMWS, _ADS, _DDIL, _Ta],
+  [0, 0, 0, 0, () => AccessControlConfiguration$, 0, 0, 0, 64 | 0, () => TagList], 3
 ];
 export var CreateMlflowAppResponse$: StaticStructureSchema = [3, n0, _CMARr,
   0,
-  [_Ar],
+  [_A],
   [0]
 ];
 export var CreateMlflowTrackingServerRequest$: StaticStructureSchema = [3, n0, _CMTSR,
@@ -5653,6 +5992,16 @@ export var CreateModelInput$: StaticStructureSchema = [3, n0, _CMI,
   [_MNod, _PC, _Co, _IEC, _ERA, _Ta, _VC, _ENI],
   [0, () => ContainerDefinition$, () => ContainerDefinitionList, () => InferenceExecutionConfig$, 0, () => TagList, () => VpcConfig$, 2], 1
 ];
+export var CreateModelMonitorConfigRequest$: StaticStructureSchema = [3, n0, _CMMCR,
+  0,
+  [_MMCN, _MSo, _SCch, _RAo, _ECv, _Ta, _CTl],
+  [0, () => MonitoringSource$, () => ModelMonitorScheduleConfig$, 0, () => EvaluationConfig$, () => TagList, [0, 4]], 4
+];
+export var CreateModelMonitorConfigResponse$: StaticStructureSchema = [3, n0, _CMMCRr,
+  0,
+  [_MMCA],
+  [0], 1
+];
 export var CreateModelOutput$: StaticStructureSchema = [3, n0, _CMO,
   0,
   [_MA],
@@ -5700,7 +6049,7 @@ export var CreateMonitoringScheduleResponse$: StaticStructureSchema = [3, n0, _C
 ];
 export var CreateNotebookInstanceInput$: StaticStructureSchema = [3, n0, _CNII,
   0,
-  [_NIN, _ITn, _RAo, _SIub, _SGI, _IAT, _KKI, _Ta, _LCN, _DIA, _VSIGB, _ATc, _DCR, _ACR, _RAoo, _PIl, _IMSC],
+  [_NIN, _ITn, _RAo, _SIub, _SGI, _IAT, _KKI, _Ta, _LCN, _DIA, _VSIGB, _ATc, _DCR, _ACRdd, _RAoo, _PIl, _IMSC],
   [0, 0, 0, 0, 64 | 0, 0, 0, () => TagList, 0, 0, 1, 64 | 0, 0, 64 | 0, 0, 0, () => InstanceMetadataServiceConfiguration$], 3
 ];
 export var CreateNotebookInstanceLifecycleConfigInput$: StaticStructureSchema = [3, n0, _CNILCI,
@@ -5730,7 +6079,7 @@ export var CreateOptimizationJobResponse$: StaticStructureSchema = [3, n0, _COJR
 ];
 export var CreatePartnerAppPresignedUrlRequest$: StaticStructureSchema = [3, n0, _CPAPUR,
   0,
-  [_Ar, _EIS, _SEDIS],
+  [_A, _EIS, _SEDIS],
   [0, 1, 1], 1
 ];
 export var CreatePartnerAppPresignedUrlResponse$: StaticStructureSchema = [3, n0, _CPAPURr,
@@ -5740,12 +6089,12 @@ export var CreatePartnerAppPresignedUrlResponse$: StaticStructureSchema = [3, n0
 ];
 export var CreatePartnerAppRequest$: StaticStructureSchema = [3, n0, _CPAR,
   0,
-  [_N, _T, _ERA, _Ti, _ATu, _KKI, _MCai, _ACp, _ICd, _EISBI, _EAMVU, _CTl, _Ta],
+  [_Na, _T, _ERA, _Ti, _ATu, _KKI, _MCai, _ACp, _ICd, _EISBI, _EAMVU, _CTl, _Ta],
   [0, 0, 0, 0, 0, 0, () => PartnerAppMaintenanceConfig$, () => PartnerAppConfig$, () => IdcConfigInput$, 2, 2, [0, 4], () => TagList], 5
 ];
 export var CreatePartnerAppResponse$: StaticStructureSchema = [3, n0, _CPARr,
   0,
-  [_Ar],
+  [_A],
   [0]
 ];
 export var CreatePipelineRequest$: StaticStructureSchema = [3, n0, _CPRr,
@@ -5770,7 +6119,7 @@ export var CreatePresignedDomainUrlResponse$: StaticStructureSchema = [3, n0, _C
 ];
 export var CreatePresignedMlflowAppUrlRequest$: StaticStructureSchema = [3, n0, _CPMAUR,
   0,
-  [_Ar, _EIS, _SEDIS],
+  [_A, _EIS, _SEDIS],
   [0, 1, 1], 1
 ];
 export var CreatePresignedMlflowAppUrlResponse$: StaticStructureSchema = [3, n0, _CPMAURr,
@@ -5810,8 +6159,8 @@ export var CreateProcessingJobResponse$: StaticStructureSchema = [3, n0, _CPJRr,
 ];
 export var CreateProjectInput$: StaticStructureSchema = [3, n0, _CPI,
   0,
-  [_PNr, _PDr, _SCPD, _Ta, _TPe],
-  [0, 0, () => ServiceCatalogProvisioningDetails$, () => TagList, () => CreateTemplateProviderList], 1
+  [_PNr, _PDr, _SCPD, _Ta, _TPe, _PCr],
+  [0, 0, () => ServiceCatalogProvisioningDetails$, () => TagList, () => CreateTemplateProviderList, () => ProjectConfig$], 1
 ];
 export var CreateProjectOutput$: StaticStructureSchema = [3, n0, _CPO,
   0,
@@ -5845,8 +6194,8 @@ export var CreateTemplateProvider$: StaticStructureSchema = [3, n0, _CTP,
 ];
 export var CreateTrainingJobRequest$: StaticStructureSchema = [3, n0, _CTJR,
   0,
-  [_TJN, _RAo, _ODC, _HP, _ASl, _IDC, _RCe, _VC, _SCt, _Ta, _ENI, _EICTE, _EMST, _CCh, _DHC, _DRC, _TBOC, _ECxp, _PCr, _PRC, _E, _RSe, _RDC, _ICC, _SCC, _SJC, _MC, _MPC],
-  [0, 0, () => OutputDataConfig$, 128 | 0, () => AlgorithmSpecification$, () => InputDataConfig, () => ResourceConfig$, () => VpcConfig$, () => StoppingCondition$, () => TagList, 2, 2, 2, () => CheckpointConfig$, () => DebugHookConfig$, () => DebugRuleConfigurations, () => TensorBoardOutputConfig$, () => ExperimentConfig$, () => ProfilerConfig$, () => ProfilerRuleConfigurations, 128 | 0, () => RetryStrategy$, () => RemoteDebugConfig$, () => InfraCheckConfig$, () => SessionChainingConfig$, () => ServerlessJobConfig$, () => MlflowConfig$, () => ModelPackageConfig$], 3
+  [_TJN, _RAo, _ODC, _HP, _ASl, _IDC, _RCe, _VC, _SCt, _Ta, _ENI, _EICTE, _EMST, _CCh, _DHC, _DRC, _TBOC, _ECxp, _PCro, _PRC, _E, _RSe, _RDC, _ICC, _SCC, _SJC, _MC, _MPC, _DOC],
+  [0, 0, () => OutputDataConfig$, 128 | 0, () => AlgorithmSpecification$, () => InputDataConfig, () => ResourceConfig$, () => VpcConfig$, () => StoppingCondition$, () => TagList, 2, 2, 2, () => CheckpointConfig$, () => DebugHookConfig$, () => DebugRuleConfigurations, () => TensorBoardOutputConfig$, () => ExperimentConfig$, () => ProfilerConfig$, () => ProfilerRuleConfigurations, 128 | 0, () => RetryStrategy$, () => RemoteDebugConfig$, () => InfraCheckConfig$, () => SessionChainingConfig$, () => ServerlessJobConfig$, () => MlflowConfig$, () => ModelPackageConfig$, () => DetailedObservabilityConfig$], 3
 ];
 export var CreateTrainingJobResponse$: StaticStructureSchema = [3, n0, _CTJRr,
   0,
@@ -5885,7 +6234,7 @@ export var CreateTransformJobResponse$: StaticStructureSchema = [3, n0, _CTJRrea
 ];
 export var CreateTrialComponentRequest$: StaticStructureSchema = [3, n0, _CTCR,
   0,
-  [_TCN, _DNi, _St, _STt, _ETn, _P, _IAn, _OA, _MPe, _Ta],
+  [_TCN, _DN, _S, _STt, _ETn, _P, _IAn, _OA, _MPe, _Ta],
   [0, 0, () => TrialComponentStatus$, 4, 4, () => TrialComponentParameters, () => TrialComponentArtifacts, () => TrialComponentArtifacts, () => MetadataProperties$, () => TagList], 1
 ];
 export var CreateTrialComponentResponse$: StaticStructureSchema = [3, n0, _CTCRr,
@@ -5895,7 +6244,7 @@ export var CreateTrialComponentResponse$: StaticStructureSchema = [3, n0, _CTCRr
 ];
 export var CreateTrialRequest$: StaticStructureSchema = [3, n0, _CTR,
   0,
-  [_TN, _ENx, _DNi, _MPe, _Ta],
+  [_TN, _ENx, _DN, _MPe, _Ta],
   [0, 0, 0, () => MetadataProperties$, () => TagList], 2
 ];
 export var CreateTrialResponse$: StaticStructureSchema = [3, n0, _CTRr,
@@ -5938,14 +6287,14 @@ export var CrossRegionTrafficConfig$: StaticStructureSchema = [3, n0, _CRTC,
   [_MIPSPI, _MCRPPE],
   [1, 1], 2
 ];
-export var CustomImage$: StaticStructureSchema = [3, n0, _CIu,
+export var CustomImage$: StaticStructureSchema = [3, n0, _CIus,
   0,
   [_IN, _AICN, _IVN],
   [0, 0, 1], 2
 ];
 export var CustomizedMetricSpecification$: StaticStructureSchema = [3, n0, _CMS,
   0,
-  [_MN, _Na, _Stat],
+  [_MN, _N, _Stat],
   [0, 0, 0]
 ];
 export var CustomPosixUserConfig$: StaticStructureSchema = [3, n0, _CPUC,
@@ -5980,7 +6329,7 @@ export var DataProcessing$: StaticStructureSchema = [3, n0, _DPa,
 ];
 export var DataQualityAppSpecification$: StaticStructureSchema = [3, n0, _DQAS,
   0,
-  [_IU, _CEo, _CA, _RPSU, _PAPSU, _E],
+  [_IU, _CEo, _CAo, _RPSU, _PAPSU, _E],
   [0, 64 | 0, 64 | 0, 0, 0, 128 | 0], 1
 ];
 export var DataQualityBaselineConfig$: StaticStructureSchema = [3, n0, _DQBC,
@@ -6007,6 +6356,11 @@ export var DataSource$: StaticStructureSchema = [3, n0, _DS,
   0,
   [_SDS, _FSDS, _DSa],
   [() => S3DataSource$, () => FileSystemDataSource$, () => DatasetSource$]
+];
+export var DcgmMetrics$: StaticStructureSchema = [3, n0, _DM,
+  0,
+  [_ML],
+  [0], 1
 ];
 export var DebugHookConfig$: StaticStructureSchema = [3, n0, _DHC,
   0,
@@ -6095,7 +6449,7 @@ export var DeleteAppRequest$: StaticStructureSchema = [3, n0, _DARel,
 ];
 export var DeleteArtifactRequest$: StaticStructureSchema = [3, n0, _DARele,
   0,
-  [_AAr, _S],
+  [_AAr, _So],
   [0, () => ArtifactSource$]
 ];
 export var DeleteArtifactResponse$: StaticStructureSchema = [3, n0, _DARelet,
@@ -6113,9 +6467,19 @@ export var DeleteAssociationResponse$: StaticStructureSchema = [3, n0, _DARelete
   [_SA, _DA],
   [0, 0]
 ];
+export var DeleteCandidateRequest$: StaticStructureSchema = [3, n0, _DCRe,
+  0,
+  [_LA, _CI],
+  [0, 0], 2
+];
+export var DeleteCandidateResponse$: StaticStructureSchema = [3, n0, _DCRel,
+  0,
+  [],
+  []
+];
 export var DeleteClusterExtensionRequest$: StaticStructureSchema = [3, n0, _DCER,
   0,
-  [_CAl, _EA],
+  [_CA, _EA],
   [0, 0], 2
 ];
 export var DeleteClusterExtensionResponse$: StaticStructureSchema = [3, n0, _DCERe,
@@ -6123,14 +6487,14 @@ export var DeleteClusterExtensionResponse$: StaticStructureSchema = [3, n0, _DCE
   [_EA],
   [0], 1
 ];
-export var DeleteClusterRequest$: StaticStructureSchema = [3, n0, _DCRe,
+export var DeleteClusterRequest$: StaticStructureSchema = [3, n0, _DCRele,
   0,
   [_CNl],
   [0], 1
 ];
-export var DeleteClusterResponse$: StaticStructureSchema = [3, n0, _DCRel,
+export var DeleteClusterResponse$: StaticStructureSchema = [3, n0, _DCRelet,
   0,
-  [_CAl],
+  [_CA],
   [0], 1
 ];
 export var DeleteClusterSchedulerConfigRequest$: StaticStructureSchema = [3, n0, _DCSCR,
@@ -6153,14 +6517,14 @@ export var DeleteComputeQuotaRequest$: StaticStructureSchema = [3, n0, _DCQR,
   [_CQI],
   [0], 1
 ];
-export var DeleteContextRequest$: StaticStructureSchema = [3, n0, _DCRele,
+export var DeleteContextRequest$: StaticStructureSchema = [3, n0, _DCRelete,
   0,
   [_CNon],
   [0], 1
 ];
-export var DeleteContextResponse$: StaticStructureSchema = [3, n0, _DCRelet,
+export var DeleteContextResponse$: StaticStructureSchema = [3, n0, _DCReleteo,
   0,
-  [_CAo],
+  [_CAon],
   [0]
 ];
 export var DeleteDataQualityJobDefinitionRequest$: StaticStructureSchema = [3, n0, _DDQJDR,
@@ -6233,6 +6597,16 @@ export var DeleteFlowDefinitionResponse$: StaticStructureSchema = [3, n0, _DFDRe
   [],
   []
 ];
+export var DeleteGlobalInferenceGatewayRequest$: StaticStructureSchema = [3, n0, _DGIGR,
+  0,
+  [_I],
+  [0], 1
+];
+export var DeleteGlobalInferenceGatewayResponse$: StaticStructureSchema = [3, n0, _DGIGRe,
+  0,
+  [_A, _Id, _Na],
+  [0, 0, 0]
+];
 export var DeleteHubContentReferenceRequest$: StaticStructureSchema = [3, n0, _DHCRR,
   0,
   [_HN, _HCT, _HCN],
@@ -6290,7 +6664,7 @@ export var DeleteInferenceComponentInput$: StaticStructureSchema = [3, n0, _DICI
 ];
 export var DeleteInferenceExperimentRequest$: StaticStructureSchema = [3, n0, _DIER,
   0,
-  [_N],
+  [_Na],
   [0], 1
 ];
 export var DeleteInferenceExperimentResponse$: StaticStructureSchema = [3, n0, _DIERe,
@@ -6313,14 +6687,24 @@ export var DeleteJobResponse$: StaticStructureSchema = [3, n0, _DJRe,
   [],
   []
 ];
+export var DeleteLeaderboardRequest$: StaticStructureSchema = [3, n0, _DLR,
+  0,
+  [_A],
+  [0], 1
+];
+export var DeleteLeaderboardResponse$: StaticStructureSchema = [3, n0, _DLRe,
+  0,
+  [],
+  []
+];
 export var DeleteMlflowAppRequest$: StaticStructureSchema = [3, n0, _DMAR,
   0,
-  [_Ar],
+  [_A],
   [0], 1
 ];
 export var DeleteMlflowAppResponse$: StaticStructureSchema = [3, n0, _DMARe,
   0,
-  [_Ar],
+  [_A],
   [0]
 ];
 export var DeleteMlflowTrackingServerRequest$: StaticStructureSchema = [3, n0, _DMTSR,
@@ -6352,6 +6736,16 @@ export var DeleteModelInput$: StaticStructureSchema = [3, n0, _DMI,
   0,
   [_MNod],
   [0], 1
+];
+export var DeleteModelMonitorConfigRequest$: StaticStructureSchema = [3, n0, _DMMCR,
+  0,
+  [_MMCNOA],
+  [0], 1
+];
+export var DeleteModelMonitorConfigResponse$: StaticStructureSchema = [3, n0, _DMMCRe,
+  0,
+  [],
+  []
 ];
 export var DeleteModelPackageGroupInput$: StaticStructureSchema = [3, n0, _DMPGI,
   0,
@@ -6395,12 +6789,12 @@ export var DeleteOptimizationJobRequest$: StaticStructureSchema = [3, n0, _DOJR,
 ];
 export var DeletePartnerAppRequest$: StaticStructureSchema = [3, n0, _DPAR,
   0,
-  [_Ar, _CTl],
+  [_A, _CTl],
   [0, [0, 4]], 1
 ];
 export var DeletePartnerAppResponse$: StaticStructureSchema = [3, n0, _DPARe,
   0,
-  [_Ar],
+  [_A],
   [0]
 ];
 export var DeletePipelineRequest$: StaticStructureSchema = [3, n0, _DPR,
@@ -6535,7 +6929,7 @@ export var DeploymentStageStatusSummary$: StaticStructureSchema = [3, n0, _DSSSe
 ];
 export var DeregisterDevicesRequest$: StaticStructureSchema = [3, n0, _DDRe,
   0,
-  [_DFN, _DNev],
+  [_DFN, _DNevi],
   [0, 64 | 0], 2
 ];
 export var DerivedInformation$: StaticStructureSchema = [3, n0, _DIer,
@@ -6550,7 +6944,7 @@ export var DescribeActionRequest$: StaticStructureSchema = [3, n0, _DARes,
 ];
 export var DescribeActionResponse$: StaticStructureSchema = [3, n0, _DAResc,
   0,
-  [_AN, _AA, _S, _AT, _D, _St, _Pr, _CT, _CB, _LMT, _LMB, _MPe, _LGAi],
+  [_AN, _AA, _So, _AT, _D, _S, _Pr, _CT, _CB, _LMT, _LMB, _MPe, _LGAi],
   [0, 0, () => ActionSource$, 0, 0, 0, 128 | 0, 4, () => UserContext$, 4, () => UserContext$, () => MetadataProperties$, 0]
 ];
 export var DescribeAIBenchmarkJobRequest$: StaticStructureSchema = [3, n0, _DAIBJRes,
@@ -6610,7 +7004,7 @@ export var DescribeAppRequest$: StaticStructureSchema = [3, n0, _DARescr,
 ];
 export var DescribeAppResponse$: StaticStructureSchema = [3, n0, _DARescri,
   0,
-  [_AAp, _ATp, _ANp, _DI, _UPN, _SN, _St, _ETIPS, _RM, _LHCT, _LUAT, _CT, _FR, _RS, _BILCA],
+  [_AAp, _ATp, _ANp, _DI, _UPN, _SN, _S, _ETIPS, _RMe, _LHCT, _LUAT, _CT, _FR, _RS, _BILCA],
   [0, 0, 0, 0, 0, 0, 0, 0, 2, 4, 4, 4, 0, () => ResourceSpec$, 0]
 ];
 export var DescribeArtifactRequest$: StaticStructureSchema = [3, n0, _DARescrib,
@@ -6620,7 +7014,7 @@ export var DescribeArtifactRequest$: StaticStructureSchema = [3, n0, _DARescrib,
 ];
 export var DescribeArtifactResponse$: StaticStructureSchema = [3, n0, _DARescribe,
   0,
-  [_ANr, _AAr, _S, _ATr, _Pr, _CT, _CB, _LMT, _LMB, _MPe, _LGAi],
+  [_ANr, _AAr, _So, _ATr, _Pr, _CT, _CB, _LMT, _LMB, _MPe, _LGAi],
   [0, 0, () => ArtifactSource$, 0, 128 | 0, 4, () => UserContext$, 4, () => UserContext$, () => MetadataProperties$, 0]
 ];
 export var DescribeAutoMLJobRequest$: StaticStructureSchema = [3, n0, _DAMLJR,
@@ -6643,6 +7037,16 @@ export var DescribeAutoMLJobV2Response$: StaticStructureSchema = [3, n0, _DAMLJV
   [_AMLJN, _AMLJAu, _AMLJIDC, _ODC, _RAo, _CT, _LMT, _AMLJSu, _AMLJSS, _AMLJO, _AMLPTC, _AMLPTCN, _ETn, _FR, _PFR, _BC, _AMLJA, _RAe, _MDC, _MDR, _DSC, _SC, _AMLCC],
   [0, 0, () => AutoMLJobInputDataConfig, () => AutoMLOutputDataConfig$, 0, 4, 4, 0, 0, () => AutoMLJobObjective$, () => AutoMLProblemTypeConfig$, 0, 4, 0, () => AutoMLPartialFailureReasons, () => AutoMLCandidate$, () => AutoMLJobArtifacts$, () => AutoMLResolvedAttributes$, () => ModelDeployConfig$, () => ModelDeployResult$, () => AutoMLDataSplitConfig$, () => AutoMLSecurityConfig$, () => AutoMLComputeConfig$], 9
 ];
+export var DescribeCapacityReservationRequest$: StaticStructureSchema = [3, n0, _DCRR,
+  0,
+  [_SMCRA],
+  [0], 1
+];
+export var DescribeCapacityReservationResponse$: StaticStructureSchema = [3, n0, _DCRRe,
+  0,
+  [_CR],
+  [() => CapacityReservationDetail$], 1
+];
 export var DescribeClusterEventRequest$: StaticStructureSchema = [3, n0, _DCERes,
   0,
   [_EI, _CNl],
@@ -6655,7 +7059,7 @@ export var DescribeClusterEventResponse$: StaticStructureSchema = [3, n0, _DCERe
 ];
 export var DescribeClusterExtensionRequest$: StaticStructureSchema = [3, n0, _DCERescr,
   0,
-  [_CAl, _EA],
+  [_CA, _EA],
   [0, 0], 2
 ];
 export var DescribeClusterExtensionResponse$: StaticStructureSchema = [3, n0, _DCERescri,
@@ -6680,7 +7084,7 @@ export var DescribeClusterOperationRequest$: StaticStructureSchema = [3, n0, _DC
 ];
 export var DescribeClusterOperationResponse$: StaticStructureSchema = [3, n0, _DCORe,
   0,
-  [_OI, _CAl, _T, _St, _CT, _SDc, _DHCD],
+  [_OI, _CA, _T, _S, _CT, _SDc, _DHCD],
   [0, 0, 0, 0, 4, () => ClusterOperationScalingDetailsList, () => DeepHealthCheckConfigurations]
 ];
 export var DescribeClusterRequest$: StaticStructureSchema = [3, n0, _DCRes,
@@ -6690,7 +7094,7 @@ export var DescribeClusterRequest$: StaticStructureSchema = [3, n0, _DCRes,
 ];
 export var DescribeClusterResponse$: StaticStructureSchema = [3, n0, _DCResc,
   0,
-  [_CAl, _CSlus, _IG, _CNl, _CT, _FM, _RIG, _RIGC, _VC, _Or, _TSCi, _NR, _NPM, _CRl, _ASu],
+  [_CA, _CSlus, _IG, _CNl, _CT, _FM, _RIG, _RIGC, _VC, _Orc, _TSCi, _NR, _NPM, _CRl, _ASu],
   [0, 0, () => ClusterInstanceGroupDetailsList, 0, 4, 0, () => ClusterRestrictedInstanceGroupDetailsList, () => ClusterRestrictedInstanceGroupsConfigOutput$, () => VpcConfig$, () => ClusterOrchestrator$, () => ClusterTieredStorageConfig$, 0, 0, 0, () => ClusterAutoScalingConfigOutput$], 3
 ];
 export var DescribeClusterSchedulerConfigRequest$: StaticStructureSchema = [3, n0, _DCSCRe,
@@ -6700,7 +7104,7 @@ export var DescribeClusterSchedulerConfigRequest$: StaticStructureSchema = [3, n
 ];
 export var DescribeClusterSchedulerConfigResponse$: StaticStructureSchema = [3, n0, _DCSCRes,
   0,
-  [_CSCA, _CSCI, _N, _CSCV, _St, _CT, _FR, _SDt, _CAl, _SCc, _D, _CB, _LMT, _LMB],
+  [_CSCA, _CSCI, _Na, _CSCV, _S, _CT, _FR, _SDt, _CA, _SCc, _D, _CB, _LMT, _LMB],
   [0, 0, 0, 1, 0, 4, 0, 128 | 0, 0, () => SchedulerConfig$, 0, () => UserContext$, 4, () => UserContext$], 6
 ];
 export var DescribeCodeRepositoryInput$: StaticStructureSchema = [3, n0, _DCRIe,
@@ -6730,7 +7134,7 @@ export var DescribeComputeQuotaRequest$: StaticStructureSchema = [3, n0, _DCQRe,
 ];
 export var DescribeComputeQuotaResponse$: StaticStructureSchema = [3, n0, _DCQRes,
   0,
-  [_CQA, _CQI, _N, _CQV, _St, _CQT, _CT, _D, _FR, _CAl, _CQC, _ASct, _CB, _LMT, _LMB],
+  [_CQA, _CQI, _Na, _CQV, _S, _CQT, _CT, _D, _FR, _CA, _CQC, _ASct, _CB, _LMT, _LMB],
   [0, 0, 0, 1, 0, () => ComputeQuotaTarget$, 4, 0, 0, 0, () => ComputeQuotaConfig$, 0, () => UserContext$, 4, () => UserContext$], 7
 ];
 export var DescribeContextRequest$: StaticStructureSchema = [3, n0, _DCRescr,
@@ -6740,7 +7144,7 @@ export var DescribeContextRequest$: StaticStructureSchema = [3, n0, _DCRescr,
 ];
 export var DescribeContextResponse$: StaticStructureSchema = [3, n0, _DCRescri,
   0,
-  [_CNon, _CAo, _S, _CTonte, _D, _Pr, _CT, _CB, _LMT, _LMB, _LGAi],
+  [_CNon, _CAon, _So, _CTonte, _D, _Pr, _CT, _CB, _LMT, _LMB, _LGAi],
   [0, 0, () => ContextSource$, 0, 0, 128 | 0, 4, () => UserContext$, 4, () => UserContext$, 0]
 ];
 export var DescribeDataQualityJobDefinitionRequest$: StaticStructureSchema = [3, n0, _DDQJDRe,
@@ -6765,12 +7169,12 @@ export var DescribeDeviceFleetResponse$: StaticStructureSchema = [3, n0, _DDFRes
 ];
 export var DescribeDeviceRequest$: StaticStructureSchema = [3, n0, _DDRes,
   0,
-  [_DNe, _DFN, _NTe],
+  [_DNev, _DFN, _NTe],
   [0, 0, 0], 2
 ];
 export var DescribeDeviceResponse$: StaticStructureSchema = [3, n0, _DDResc,
   0,
-  [_DNe, _DFN, _RTeg, _DAe, _D, _ITN, _LHa, _Mod, _MMa, _NTe, _AV],
+  [_DNev, _DFN, _RTeg, _DAe, _D, _ITN, _LHa, _Mod, _MMa, _NTe, _AV],
   [0, 0, 4, 0, 0, 0, 4, () => EdgeModels, 1, 0, 0], 3
 ];
 export var DescribeDomainRequest$: StaticStructureSchema = [3, n0, _DDRescr,
@@ -6780,7 +7184,7 @@ export var DescribeDomainRequest$: StaticStructureSchema = [3, n0, _DDRescr,
 ];
 export var DescribeDomainResponse$: StaticStructureSchema = [3, n0, _DDRescri,
   0,
-  [_DAo, _DI, _DNo, _HEFSI, _SSOMAII, _SSOAA, _St, _CT, _LMT, _FR, _SGIFDB, _AM, _DUS, _DSo, _ANAT, _HEFSKKI, _SIu, _Ur, _VIp, _KKI, _ASGM, _HEFSC, _TP, _DSS],
+  [_DAo, _DI, _DNo, _HEFSI, _SSOMAII, _SSOAA, _S, _CT, _LMT, _FR, _SGIFDB, _AM, _DUS, _DSo, _ANAT, _HEFSKKI, _SIu, _Ur, _VIp, _KKI, _ASGM, _HEFSC, _TP, _DSS],
   [0, 0, 0, 0, 0, 0, 0, 4, 4, 0, 0, 0, () => UserSettings$, () => DomainSettings$, 0, 0, 64 | 0, 0, 0, 0, 0, 0, 0, () => DefaultSpaceSettings$]
 ];
 export var DescribeEdgeDeploymentPlanRequest$: StaticStructureSchema = [3, n0, _DEDPRe,
@@ -6790,7 +7194,7 @@ export var DescribeEdgeDeploymentPlanRequest$: StaticStructureSchema = [3, n0, _
 ];
 export var DescribeEdgeDeploymentPlanResponse$: StaticStructureSchema = [3, n0, _DEDPRes,
   0,
-  [_EDPA, _EDPN, _MCo, _DFN, _Stag, _EDS, _EDP, _EDF, _NTe, _CT, _LMT],
+  [_EDPA, _EDPN, _MCo, _DFN, _Sta, _EDS, _EDP, _EDF, _NTe, _CT, _LMT],
   [0, 0, () => EdgeDeploymentModelConfigs, 0, () => DeploymentStageStatusSummaries, 1, 1, 1, 0, 4, 4], 5
 ];
 export var DescribeEdgePackagingJobRequest$: StaticStructureSchema = [3, n0, _DEPJR,
@@ -6800,7 +7204,7 @@ export var DescribeEdgePackagingJobRequest$: StaticStructureSchema = [3, n0, _DE
 ];
 export var DescribeEdgePackagingJobResponse$: StaticStructureSchema = [3, n0, _DEPJRe,
   0,
-  [_EPJA, _EPJN, _EPJS, _CJN, _MNod, _MVo, _RAo, _OCu, _RK, _EPJSM, _CT, _LMT, _MAod, _MSo, _PDO],
+  [_EPJA, _EPJN, _EPJS, _CJN, _MNod, _MVo, _RAo, _OCu, _RK, _EPJSM, _CT, _LMT, _MAod, _MSod, _PDO],
   [0, 0, 0, 0, 0, 0, 0, () => EdgeOutputConfig$, 0, 0, 4, 4, 0, 0, () => EdgePresetDeploymentOutput$], 3
 ];
 export var DescribeEndpointConfigInput$: StaticStructureSchema = [3, n0, _DECIe,
@@ -6810,8 +7214,8 @@ export var DescribeEndpointConfigInput$: StaticStructureSchema = [3, n0, _DECIe,
 ];
 export var DescribeEndpointConfigOutput$: StaticStructureSchema = [3, n0, _DECO,
   0,
-  [_ECN, _ECA, _PV, _CT, _DCC, _KKI, _AIC, _ECx, _SPV, _ERA, _VC, _ENI, _MCe, _CRTC],
-  [0, 0, () => ProductionVariantList, 4, () => DataCaptureConfig$, 0, () => AsyncInferenceConfig$, () => ExplainerConfig$, () => ProductionVariantList, 0, () => VpcConfig$, 2, () => MetricsConfig$, () => CrossRegionTrafficConfig$], 4
+  [_ECN, _ECA, _PV, _CT, _DCC, _KKI, _AIC, _ECx, _SPV, _ERA, _VC, _ENI, _MCe, _TCr, _CRTC],
+  [0, 0, () => ProductionVariantList, 4, () => DataCaptureConfig$, 0, () => AsyncInferenceConfig$, () => ExplainerConfig$, () => ProductionVariantList, 0, () => VpcConfig$, 2, () => MetricsConfig$, () => TracingConfig$, () => CrossRegionTrafficConfig$], 4
 ];
 export var DescribeEndpointInput$: StaticStructureSchema = [3, n0, _DEIe,
   0,
@@ -6820,8 +7224,8 @@ export var DescribeEndpointInput$: StaticStructureSchema = [3, n0, _DEIe,
 ];
 export var DescribeEndpointOutput$: StaticStructureSchema = [3, n0, _DEO,
   0,
-  [_ENn, _EAn, _ES, _CT, _LMT, _ECN, _PV, _DCC, _FR, _LDC, _AIC, _PDS, _ECx, _SPV, _MCe, _CRTC],
-  [0, 0, 0, 4, 4, 0, () => ProductionVariantSummaryList, () => DataCaptureConfigSummary$, 0, () => DeploymentConfig$, () => AsyncInferenceConfig$, () => PendingDeploymentSummary$, () => ExplainerConfig$, () => ProductionVariantSummaryList, () => MetricsConfig$, () => CrossRegionTrafficConfig$], 5
+  [_ENn, _EAn, _ESn, _CT, _LMT, _ECN, _PV, _DCC, _FR, _LDC, _AIC, _PDS, _ECx, _SPV, _MCe, _TCr, _CRTC],
+  [0, 0, 0, 4, 4, 0, () => ProductionVariantSummaryList, () => DataCaptureConfigSummary$, 0, () => DeploymentConfig$, () => AsyncInferenceConfig$, () => PendingDeploymentSummary$, () => ExplainerConfig$, () => ProductionVariantSummaryList, () => MetricsConfig$, () => TracingConfig$, () => CrossRegionTrafficConfig$], 5
 ];
 export var DescribeExperimentRequest$: StaticStructureSchema = [3, n0, _DERes,
   0,
@@ -6830,7 +7234,7 @@ export var DescribeExperimentRequest$: StaticStructureSchema = [3, n0, _DERes,
 ];
 export var DescribeExperimentResponse$: StaticStructureSchema = [3, n0, _DEResc,
   0,
-  [_ENx, _EAx, _DNi, _S, _D, _CT, _CB, _LMT, _LMB],
+  [_ENx, _EAx, _DN, _So, _D, _CT, _CB, _LMT, _LMB],
   [0, 0, 0, () => ExperimentSource$, 0, 4, () => UserContext$, 4, () => UserContext$]
 ];
 export var DescribeFeatureGroupRequest$: StaticStructureSchema = [3, n0, _DFGRe,
@@ -6862,6 +7266,16 @@ export var DescribeFlowDefinitionResponse$: StaticStructureSchema = [3, n0, _DFD
   0,
   [_FDA, _FDN, _FDS, _CT, _OCu, _RAo, _HLRS, _HLACu, _HLC, _FR],
   [0, 0, 0, 4, () => FlowDefinitionOutputConfig$, 0, () => HumanLoopRequestSource$, [() => HumanLoopActivationConfig$, 0], () => HumanLoopConfig$, 0], 6
+];
+export var DescribeGlobalInferenceGatewayRequest$: StaticStructureSchema = [3, n0, _DGIGRes,
+  0,
+  [_I],
+  [0], 1
+];
+export var DescribeGlobalInferenceGatewayResponse$: StaticStructureSchema = [3, n0, _DGIGResc,
+  0,
+  [_A, _Id, _Na, _ERA, _S, _EU, _VESN, _Ro, _CT, _FR],
+  [0, 0, 0, 0, 0, 0, 0, () => GlobalInferenceGatewayRouting$, 4, 0], 5
 ];
 export var DescribeHubContentRequest$: StaticStructureSchema = [3, n0, _DHCRe,
   0,
@@ -6910,7 +7324,7 @@ export var DescribeImageRequest$: StaticStructureSchema = [3, n0, _DIRes,
 ];
 export var DescribeImageResponse$: StaticStructureSchema = [3, n0, _DIResc,
   0,
-  [_CT, _D, _DNi, _FR, _IAm, _IN, _ISm, _LMT, _RAo],
+  [_CT, _D, _DN, _FR, _IAm, _IN, _ISm, _LMT, _RAo],
   [4, 0, 0, 0, 0, 0, 0, 4, 0]
 ];
 export var DescribeImageVersionRequest$: StaticStructureSchema = [3, n0, _DIVRes,
@@ -6935,12 +7349,12 @@ export var DescribeInferenceComponentOutput$: StaticStructureSchema = [3, n0, _D
 ];
 export var DescribeInferenceExperimentRequest$: StaticStructureSchema = [3, n0, _DIERes,
   0,
-  [_N],
+  [_Na],
   [0], 1
 ];
 export var DescribeInferenceExperimentResponse$: StaticStructureSchema = [3, n0, _DIEResc,
   0,
-  [_Ar, _N, _T, _St, _EMn, _MVod, _Sc, _SRt, _D, _CT, _CTom, _LMT, _RAo, _DSCa, _SMC, _KK],
+  [_A, _Na, _T, _S, _EMn, _MVod, _Sc, _SRt, _D, _CT, _CTom, _LMT, _RAo, _DSCa, _SMC, _KK],
   [0, 0, 0, 0, () => EndpointMetadata$, () => ModelVariantConfigSummaryList, () => InferenceExperimentSchedule$, 0, 0, 4, 4, 4, 0, () => InferenceExperimentDataStorageConfig$, () => ShadowModeConfig$, 0], 6
 ];
 export var DescribeInferenceRecommendationsJobRequest$: StaticStructureSchema = [3, n0, _DIRJR,
@@ -6950,7 +7364,7 @@ export var DescribeInferenceRecommendationsJobRequest$: StaticStructureSchema = 
 ];
 export var DescribeInferenceRecommendationsJobResponse$: StaticStructureSchema = [3, n0, _DIRJRe,
   0,
-  [_JN, _JT, _JA, _RAo, _St, _CT, _LMT, _ICnp, _JD, _CTom, _FR, _SCto, _IRnf, _EPn],
+  [_JN, _JT, _JA, _RAo, _S, _CT, _LMT, _ICnp, _JD, _CTom, _FR, _SCto, _IRnf, _EPn],
   [0, 0, 0, 0, 0, 4, 4, () => RecommendationJobInputConfig$, 0, 4, 0, () => RecommendationJobStoppingConditions$, () => InferenceRecommendations, () => EndpointPerformances], 8
 ];
 export var DescribeInferenceRouterInput$: StaticStructureSchema = [3, n0, _DIRIe,
@@ -6960,7 +7374,7 @@ export var DescribeInferenceRouterInput$: StaticStructureSchema = [3, n0, _DIRIe
 ];
 export var DescribeInferenceRouterOutput$: StaticStructureSchema = [3, n0, _DIRO,
   0,
-  [_IRN, _IRA, _RTo, _St, _CT, _LMT, _SRt],
+  [_IRN, _IRA, _RTo, _S, _CT, _LMT, _SRt],
   [0, 0, () => RoutingTargetList, 0, 4, 4, 0], 6
 ];
 export var DescribeJobRequest$: StaticStructureSchema = [3, n0, _DJRes,
@@ -7000,18 +7414,18 @@ export var DescribeLineageGroupRequest$: StaticStructureSchema = [3, n0, _DLGR,
 ];
 export var DescribeLineageGroupResponse$: StaticStructureSchema = [3, n0, _DLGRe,
   0,
-  [_LGN, _LGAi, _DNi, _D, _CT, _CB, _LMT, _LMB],
+  [_LGN, _LGAi, _DN, _D, _CT, _CB, _LMT, _LMB],
   [0, 0, 0, 0, 4, () => UserContext$, 4, () => UserContext$]
 ];
 export var DescribeMlflowAppRequest$: StaticStructureSchema = [3, n0, _DMARes,
   0,
-  [_Ar],
+  [_A],
   [0], 1
 ];
 export var DescribeMlflowAppResponse$: StaticStructureSchema = [3, n0, _DMAResc,
   0,
-  [_Ar, _N, _ASU, _MVl, _RAo, _KKI, _St, _MRM, _ADS, _DDIL, _CT, _CB, _LMT, _LMB, _WMWS, _MSa],
-  [0, 0, 0, 0, 0, 0, 0, 0, 0, 64 | 0, 4, () => UserContext$, 4, () => UserContext$, 0, 0]
+  [_A, _Na, _ASU, _MVl, _RAo, _KKI, _ACC, _S, _MRM, _ADS, _DDIL, _CT, _CB, _LMT, _LMB, _WMWS, _MSa],
+  [0, 0, 0, 0, 0, 0, () => AccessControlConfiguration$, 0, 0, 0, 64 | 0, 4, () => UserContext$, 4, () => UserContext$, 0, 0]
 ];
 export var DescribeMlflowTrackingServerRequest$: StaticStructureSchema = [3, n0, _DMTSRes,
   0,
@@ -7040,7 +7454,7 @@ export var DescribeModelCardExportJobRequest$: StaticStructureSchema = [3, n0, _
 ];
 export var DescribeModelCardExportJobResponse$: StaticStructureSchema = [3, n0, _DMCEJRe,
   0,
-  [_MCEJN, _MCEJA, _St, _MCN, _MCV, _OCu, _CAr, _LMA, _FR, _EAxp],
+  [_MCEJN, _MCEJA, _S, _MCN, _MCV, _OCu, _CAr, _LMA, _FR, _EAxp],
   [0, 0, 0, 0, 1, () => ModelCardExportOutputConfig$, 4, 4, 0, () => ModelCardExportArtifacts$], 8
 ];
 export var DescribeModelCardRequest$: StaticStructureSchema = [3, n0, _DMCRe,
@@ -7130,7 +7544,7 @@ export var DescribeNotebookInstanceLifecycleConfigOutput$: StaticStructureSchema
 ];
 export var DescribeNotebookInstanceOutput$: StaticStructureSchema = [3, n0, _DNIO,
   0,
-  [_NIA, _NIN, _NIS, _FR, _Ur, _ITn, _IAT, _SIub, _SG, _RAo, _KKI, _NII, _LMT, _CT, _NILCN, _DIA, _VSIGB, _ATc, _DCR, _ACR, _RAoo, _PIl, _IMSC],
+  [_NIA, _NIN, _NIS, _FR, _Ur, _ITn, _IAT, _SIub, _SG, _RAo, _KKI, _NII, _LMT, _CT, _NILCN, _DIA, _VSIGB, _ATc, _DCR, _ACRdd, _RAoo, _PIl, _IMSC],
   [0, 0, 0, 0, 0, 0, 0, 0, 64 | 0, 0, 0, 0, 4, 4, 0, 0, 1, 64 | 0, 0, 64 | 0, 0, 0, () => InstanceMetadataServiceConfiguration$]
 ];
 export var DescribeOptimizationJobRequest$: StaticStructureSchema = [3, n0, _DOJRe,
@@ -7145,12 +7559,12 @@ export var DescribeOptimizationJobResponse$: StaticStructureSchema = [3, n0, _DO
 ];
 export var DescribePartnerAppRequest$: StaticStructureSchema = [3, n0, _DPARes,
   0,
-  [_Ar, _IAU],
+  [_A, _IAU],
   [0, 2], 1
 ];
 export var DescribePartnerAppResponse$: StaticStructureSchema = [3, n0, _DPAResc,
   0,
-  [_Ar, _N, _T, _St, _CT, _LMT, _ERA, _KKI, _BU, _MCai, _Ti, _V, _ACp, _ATu, _EISBI, _Er, _EAMVU, _CVED, _AUv, _ICd],
+  [_A, _Na, _T, _S, _CT, _LMT, _ERA, _KKI, _BU, _MCai, _Ti, _V, _ACp, _ATu, _EISBI, _Er, _EAMVU, _CVED, _AUv, _ICd],
   [0, 0, 0, 0, 4, 4, 0, 0, 0, () => PartnerAppMaintenanceConfig$, 0, 0, () => PartnerAppConfig$, 0, 2, () => ErrorInfo$, 2, 4, () => AvailableUpgrade$, () => IdcConfigOutput$]
 ];
 export var DescribePipelineDefinitionForExecutionRequest$: StaticStructureSchema = [3, n0, _DPDFER,
@@ -7200,8 +7614,8 @@ export var DescribeProjectInput$: StaticStructureSchema = [3, n0, _DPIe,
 ];
 export var DescribeProjectOutput$: StaticStructureSchema = [3, n0, _DPO,
   0,
-  [_PAr, _PNr, _PIro, _PSr, _CT, _PDr, _SCPD, _SCPPD, _TPD, _CB, _LMT, _LMB],
-  [0, 0, 0, 0, 4, 0, () => ServiceCatalogProvisioningDetails$, () => ServiceCatalogProvisionedProductDetails$, () => TemplateProviderDetailList, () => UserContext$, 4, () => UserContext$], 5
+  [_PAr, _PNr, _PIro, _PSr, _CT, _PDr, _SCPD, _SCPPD, _TPD, _CB, _LMT, _LMB, _PTro, _PCD],
+  [0, 0, 0, 0, 4, 0, () => ServiceCatalogProvisioningDetails$, () => ServiceCatalogProvisionedProductDetails$, () => TemplateProviderDetailList, () => UserContext$, 4, () => UserContext$, 0, () => ProjectConfigDetails$], 5
 ];
 export var DescribeReservedCapacityRequest$: StaticStructureSchema = [3, n0, _DRCR,
   0,
@@ -7210,8 +7624,18 @@ export var DescribeReservedCapacityRequest$: StaticStructureSchema = [3, n0, _DR
 ];
 export var DescribeReservedCapacityResponse$: StaticStructureSchema = [3, n0, _DRCRe,
   0,
-  [_RCA, _ITn, _TICo, _RCT, _St, _AZv, _DH, _DM, _STt, _ETn, _AICv, _IUIC, _USS],
-  [0, 0, 1, 0, 0, 0, 1, 1, 4, 4, 1, 1, () => UltraServerSummary$], 3
+  [_RCA, _ITn, _TICo, _RCT, _S, _AZv, _AZI, _DH, _DMu, _STt, _ETn, _AICv, _IUIC, _USS],
+  [0, 0, 1, 0, 0, 0, 0, 1, 1, 4, 4, 1, 1, () => UltraServerSummary$], 3
+];
+export var DescribeResourceAssociationsRequest$: StaticStructureSchema = [3, n0, _DRAR,
+  0,
+  [_SMCRA, _MR, _NTe],
+  [0, 1, 0], 1
+];
+export var DescribeResourceAssociationsResponse$: StaticStructureSchema = [3, n0, _DRARe,
+  0,
+  [_SMCRA, _SMCRI, _RAes, _NTe],
+  [0, 0, () => CapacityReservationResourceAssociations, 0], 3
 ];
 export var DescribeSpaceRequest$: StaticStructureSchema = [3, n0, _DSRe,
   0,
@@ -7220,7 +7644,7 @@ export var DescribeSpaceRequest$: StaticStructureSchema = [3, n0, _DSRe,
 ];
 export var DescribeSpaceResponse$: StaticStructureSchema = [3, n0, _DSRes,
   0,
-  [_DI, _SAp, _SN, _HEFSU, _St, _LMT, _CT, _FR, _SSp, _OSw, _SSS, _SDN, _Ur],
+  [_DI, _SAp, _SN, _HEFSU, _S, _LMT, _CT, _FR, _SSp, _OSw, _SSS, _SDN, _Ur],
   [0, 0, 0, 0, 0, 4, 4, 0, () => SpaceSettings$, () => OwnershipSettings$, () => SpaceSharingSettings$, 0, 0]
 ];
 export var DescribeStudioLifecycleConfigRequest$: StaticStructureSchema = [3, n0, _DSLCRe,
@@ -7250,8 +7674,8 @@ export var DescribeTrainingJobRequest$: StaticStructureSchema = [3, n0, _DTJRe,
 ];
 export var DescribeTrainingJobResponse$: StaticStructureSchema = [3, n0, _DTJRes,
   0,
-  [_TJN, _TJA, _MAo, _TJS, _SSe, _SCt, _CT, _TJAu, _LJA, _AMLJAu, _FR, _HP, _ASl, _RAo, _IDC, _ODC, _RCe, _WPS, _VC, _TST, _TET, _LMT, _SST, _FMDL, _ENI, _EICTE, _EMST, _CCh, _TTIS, _BTIS, _BTC, _DHC, _ECxp, _DRC, _TBOC, _DRESe, _PCr, _PRC, _PRES, _PSro, _E, _RSe, _RDC, _ICC, _SJC, _MC, _MPC, _MDl, _PIrog, _OMPA],
-  [0, 0, () => ModelArtifacts$, 0, 0, () => StoppingCondition$, 4, 0, 0, 0, 0, 128 | 0, () => AlgorithmSpecification$, 0, () => InputDataConfig, () => OutputDataConfig$, () => ResourceConfig$, () => WarmPoolStatus$, () => VpcConfig$, 4, 4, 4, () => SecondaryStatusTransitions, () => FinalMetricDataList, 2, 2, 2, () => CheckpointConfig$, 1, 1, 1, () => DebugHookConfig$, () => ExperimentConfig$, () => DebugRuleConfigurations, () => TensorBoardOutputConfig$, () => DebugRuleEvaluationStatuses, () => ProfilerConfig$, () => ProfilerRuleConfigurations, () => ProfilerRuleEvaluationStatuses, 0, 128 | 0, () => RetryStrategy$, () => RemoteDebugConfig$, () => InfraCheckConfig$, () => ServerlessJobConfig$, () => MlflowConfig$, () => ModelPackageConfig$, () => MlflowDetails$, () => TrainingProgressInfo$, 0], 7
+  [_TJN, _TJA, _MAo, _TJS, _SSe, _SCt, _CT, _TJAu, _LJA, _AMLJAu, _FR, _HP, _ASl, _RAo, _IDC, _ODC, _RCe, _WPS, _VC, _TST, _TET, _LMT, _SST, _FMDL, _ENI, _EICTE, _EMST, _CCh, _TTIS, _BTIS, _BTC, _DHC, _ECxp, _DRC, _TBOC, _DRESe, _PCro, _PRC, _PRES, _PSro, _E, _RSe, _RDC, _ICC, _SJC, _MC, _MPC, _MDl, _PIrog, _OMPA, _DOC],
+  [0, 0, () => ModelArtifacts$, 0, 0, () => StoppingCondition$, 4, 0, 0, 0, 0, 128 | 0, () => AlgorithmSpecification$, 0, () => InputDataConfig, () => OutputDataConfig$, () => ResourceConfig$, () => WarmPoolStatus$, () => VpcConfig$, 4, 4, 4, () => SecondaryStatusTransitions, () => FinalMetricDataList, 2, 2, 2, () => CheckpointConfig$, 1, 1, 1, () => DebugHookConfig$, () => ExperimentConfig$, () => DebugRuleConfigurations, () => TensorBoardOutputConfig$, () => DebugRuleEvaluationStatuses, () => ProfilerConfig$, () => ProfilerRuleConfigurations, () => ProfilerRuleEvaluationStatuses, 0, 128 | 0, () => RetryStrategy$, () => RemoteDebugConfig$, () => InfraCheckConfig$, () => ServerlessJobConfig$, () => MlflowConfig$, () => ModelPackageConfig$, () => MlflowDetails$, () => TrainingProgressInfo$, 0, () => DetailedObservabilityConfig$], 7
 ];
 export var DescribeTrainingPlanExtensionHistoryRequest$: StaticStructureSchema = [3, n0, _DTPEHR,
   0,
@@ -7270,8 +7694,8 @@ export var DescribeTrainingPlanRequest$: StaticStructureSchema = [3, n0, _DTPR,
 ];
 export var DescribeTrainingPlanResponse$: StaticStructureSchema = [3, n0, _DTPRe,
   0,
-  [_TPA, _TPN, _St, _SM, _DH, _DM, _STt, _ETn, _UF, _CCur, _TICo, _AICv, _IUIC, _UIC, _ASIC, _TUSC, _TRa, _RCS],
-  [0, 0, 0, 0, 1, 1, 4, 4, 0, 0, 1, 1, 1, 1, 1, 1, 64 | 0, () => ReservedCapacitySummaries], 3
+  [_TPA, _TPN, _S, _SM, _DH, _DMu, _STt, _ETn, _UF, _CCur, _TICo, _AICv, _IUIC, _UIC, _ASIC, _TUSC, _TRa, _RAes, _RCS],
+  [0, 0, 0, 0, 1, 1, 4, 4, 0, 0, 1, 1, 1, 1, 1, 1, 64 | 0, () => ResourceAssociations, () => ReservedCapacitySummaries], 3
 ];
 export var DescribeTrainingSessionRequest$: StaticStructureSchema = [3, n0, _DTSRes,
   0,
@@ -7300,7 +7724,7 @@ export var DescribeTrialComponentRequest$: StaticStructureSchema = [3, n0, _DTCR
 ];
 export var DescribeTrialComponentResponse$: StaticStructureSchema = [3, n0, _DTCResc,
   0,
-  [_TCN, _TCA, _DNi, _S, _St, _STt, _ETn, _CT, _CB, _LMT, _LMB, _P, _IAn, _OA, _MPe, _Met, _LGAi, _So],
+  [_TCN, _TCA, _DN, _So, _S, _STt, _ETn, _CT, _CB, _LMT, _LMB, _P, _IAn, _OA, _MPe, _Met, _LGAi, _Sou],
   [0, 0, 0, () => TrialComponentSource$, () => TrialComponentStatus$, 4, 4, 4, () => UserContext$, 4, () => UserContext$, () => TrialComponentParameters, () => TrialComponentArtifacts, () => TrialComponentArtifacts, () => MetadataProperties$, () => TrialComponentMetricSummaries, 0, () => TrialComponentSources]
 ];
 export var DescribeTrialRequest$: StaticStructureSchema = [3, n0, _DTRes,
@@ -7310,7 +7734,7 @@ export var DescribeTrialRequest$: StaticStructureSchema = [3, n0, _DTRes,
 ];
 export var DescribeTrialResponse$: StaticStructureSchema = [3, n0, _DTResc,
   0,
-  [_TN, _TA, _DNi, _ENx, _S, _CT, _CB, _LMT, _LMB, _MPe],
+  [_TN, _TA, _DN, _ENx, _So, _CT, _CB, _LMT, _LMB, _MPe],
   [0, 0, 0, 0, () => TrialSource$, 4, () => UserContext$, 4, () => UserContext$, () => MetadataProperties$]
 ];
 export var DescribeUserProfileRequest$: StaticStructureSchema = [3, n0, _DUPRe,
@@ -7320,7 +7744,7 @@ export var DescribeUserProfileRequest$: StaticStructureSchema = [3, n0, _DUPRe,
 ];
 export var DescribeUserProfileResponse$: StaticStructureSchema = [3, n0, _DUPRes,
   0,
-  [_DI, _UPA, _UPN, _HEFSU, _St, _LMT, _CT, _FR, _SSOUI, _SSOUV, _US],
+  [_DI, _UPA, _UPN, _HEFSU, _S, _LMT, _CT, _FR, _SSOUI, _SSOUV, _US],
   [0, 0, 0, 0, 0, 4, 4, 0, 0, 0, () => UserSettings$]
 ];
 export var DescribeWorkforceRequest$: StaticStructureSchema = [3, n0, _DWRes,
@@ -7355,22 +7779,27 @@ export var Destination$: StaticStructureSchema = [3, n0, _Des,
 ];
 export var DetachClusterNodeVolumeRequest$: StaticStructureSchema = [3, n0, _DCNVR,
   0,
-  [_CAl, _NI, _VI],
+  [_CA, _NI, _VI],
   [0, 0, 0], 3
 ];
 export var DetachClusterNodeVolumeResponse$: StaticStructureSchema = [3, n0, _DCNVRe,
   0,
-  [_CAl, _NI, _VI, _ATt, _St, _DNe],
+  [_CA, _NI, _VI, _ATt, _S, _DNev],
   [0, 0, 0, 4, 0, 0], 6
+];
+export var DetailedObservabilityConfig$: StaticStructureSchema = [3, n0, _DOC,
+  0,
+  [_DM, _HM, _NM, _NMe],
+  [() => DcgmMetrics$, () => HostMetrics$, () => NcclMetrics$, () => NetworkMetrics$]
 ];
 export var Device$: StaticStructureSchema = [3, n0, _Dev,
   0,
-  [_DNe, _D, _ITN],
+  [_DNev, _D, _ITN],
   [0, 0, 0], 1
 ];
 export var DeviceDeploymentSummary$: StaticStructureSchema = [3, n0, _DDSe,
   0,
-  [_EDPA, _EDPN, _SNta, _DNe, _DAe, _DSN, _DFN, _DDSev, _DDSM, _D, _DST],
+  [_EDPA, _EDPN, _SNta, _DNev, _DAe, _DSN, _DFN, _DDSev, _DDSM, _D, _DST],
   [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4], 5
 ];
 export var DeviceFleetSummary$: StaticStructureSchema = [3, n0, _DFS,
@@ -7380,7 +7809,7 @@ export var DeviceFleetSummary$: StaticStructureSchema = [3, n0, _DFS,
 ];
 export var DeviceSelectionConfig$: StaticStructureSchema = [3, n0, _DSCe,
   0,
-  [_DSTe, _Pe, _DNev, _DNC],
+  [_DSTe, _Pe, _DNevi, _DNC],
   [0, 1, 64 | 0, 0], 1
 ];
 export var DeviceStats$: StaticStructureSchema = [3, n0, _DSev,
@@ -7390,12 +7819,12 @@ export var DeviceStats$: StaticStructureSchema = [3, n0, _DSev,
 ];
 export var DeviceSummary$: StaticStructureSchema = [3, n0, _DSevi,
   0,
-  [_DNe, _DAe, _D, _DFN, _ITN, _RTeg, _LHa, _Mod, _AV],
+  [_DNev, _DAe, _D, _DFN, _ITN, _RTeg, _LHa, _Mod, _AV],
   [0, 0, 0, 0, 0, 4, 4, () => EdgeModelSummaries, 0], 2
 ];
 export var DirectDeploySettings$: StaticStructureSchema = [3, n0, _DDS,
   0,
-  [_St],
+  [_S],
   [0]
 ];
 export var DisableSagemakerServicecatalogPortfolioInput$: StaticStructureSchema = [3, n0, _DSSPI,
@@ -7425,7 +7854,7 @@ export var DockerSettings$: StaticStructureSchema = [3, n0, _DSoc,
 ];
 export var DomainDetails$: StaticStructureSchema = [3, n0, _DDo,
   0,
-  [_DAo, _DI, _DNo, _St, _CT, _LMT, _Ur],
+  [_DAo, _DI, _DNo, _S, _CT, _LMT, _Ur],
   [0, 0, 0, 0, 4, 4, 0]
 ];
 export var DomainSettings$: StaticStructureSchema = [3, n0, _DSo,
@@ -7530,7 +7959,7 @@ export var EdgePackagingJobSummary$: StaticStructureSchema = [3, n0, _EPJSd,
 ];
 export var EdgePresetDeploymentOutput$: StaticStructureSchema = [3, n0, _EPDO,
   0,
-  [_T, _Art, _St, _SM],
+  [_T, _Ar, _S, _SM],
   [0, 0, 0, 0], 1
 ];
 export var EFSFileSystem$: StaticStructureSchema = [3, n0, _EFSFS,
@@ -7550,7 +7979,7 @@ export var EmrServerlessComputeConfig$: StaticStructureSchema = [3, n0, _ESCC,
 ];
 export var EmrServerlessSettings$: StaticStructureSchema = [3, n0, _ESS,
   0,
-  [_ERA, _St],
+  [_ERA, _S],
   [0, 0]
 ];
 export var EMRServerlessStepMetadata$: StaticStructureSchema = [3, n0, _EMRSSM,
@@ -7580,12 +8009,12 @@ export var EnableSagemakerServicecatalogPortfolioOutput$: StaticStructureSchema 
 ];
 export var Endpoint$: StaticStructureSchema = [3, n0, _En,
   0,
-  [_ENn, _EAn, _ECN, _ES, _CT, _LMT, _PV, _DCC, _FR, _MSon, _Ta, _SPV],
+  [_ENn, _EAn, _ECN, _ESn, _CT, _LMT, _PV, _DCC, _FR, _MSon, _Ta, _SPV],
   [0, 0, 0, 0, 4, 4, () => ProductionVariantSummaryList, () => DataCaptureConfigSummary$, 0, () => MonitoringScheduleList, () => TagList, () => ProductionVariantSummaryList], 6
 ];
 export var EndpointConfigStepMetadata$: StaticStructureSchema = [3, n0, _ECSM,
   0,
-  [_Ar],
+  [_A],
   [0]
 ];
 export var EndpointConfigSummary$: StaticStructureSchema = [3, n0, _ECS,
@@ -7610,7 +8039,7 @@ export var EndpointInputConfiguration$: StaticStructureSchema = [3, n0, _EIC,
 ];
 export var EndpointMetadata$: StaticStructureSchema = [3, n0, _EMn,
   0,
-  [_ENn, _ECN, _ES, _FR],
+  [_ENn, _ECN, _ESn, _FR],
   [0, 0, 0, 0], 1
 ];
 export var EndpointOutputConfiguration$: StaticStructureSchema = [3, n0, _EOCn,
@@ -7625,12 +8054,12 @@ export var EndpointPerformance$: StaticStructureSchema = [3, n0, _EPnd,
 ];
 export var EndpointStepMetadata$: StaticStructureSchema = [3, n0, _ESM,
   0,
-  [_Ar],
+  [_A],
   [0]
 ];
-export var EndpointSummary$: StaticStructureSchema = [3, n0, _ESn,
+export var EndpointSummary$: StaticStructureSchema = [3, n0, _ESnd,
   0,
-  [_ENn, _EAn, _CT, _LMT, _ES],
+  [_ENn, _EAn, _CT, _LMT, _ESn],
   [0, 0, 4, 4, 0], 5
 ];
 export var EnvironmentConfig$: StaticStructureSchema = [3, n0, _ECn,
@@ -7658,6 +8087,11 @@ export var ErrorInfo$: StaticStructureSchema = [3, n0, _EIr,
   [_Cod, _Rea],
   [0, 0]
 ];
+export var EvalCriteriaConfig$: StaticStructureSchema = [3, n0, _ECC,
+  0,
+  [_ECAv, _Sa, _ECV],
+  [0, () => ModelMonitorSampling$, 0], 2
+];
 export var EventDetails$: StaticStructureSchema = [3, n0, _ED,
   0,
   [_EMv],
@@ -7665,7 +8099,7 @@ export var EventDetails$: StaticStructureSchema = [3, n0, _ED,
 ];
 export var Experiment$: StaticStructureSchema = [3, n0, _Exp,
   0,
-  [_ENx, _EAx, _DNi, _S, _D, _CT, _CB, _LMT, _LMB, _Ta],
+  [_ENx, _EAx, _DN, _So, _D, _CT, _CB, _LMT, _LMB, _Ta],
   [0, 0, 0, () => ExperimentSource$, 0, 4, () => UserContext$, 4, () => UserContext$, () => TagList]
 ];
 export var ExperimentConfig$: StaticStructureSchema = [3, n0, _ECxp,
@@ -7680,7 +8114,7 @@ export var ExperimentSource$: StaticStructureSchema = [3, n0, _ESx,
 ];
 export var ExperimentSummary$: StaticStructureSchema = [3, n0, _ESxp,
   0,
-  [_EAx, _ENx, _DNi, _ESx, _CT, _LMT],
+  [_EAx, _ENx, _DN, _ESx, _CT, _LMT],
   [0, 0, 0, () => ExperimentSource$, 4, 4]
 ];
 export var Explainability$: StaticStructureSchema = [3, n0, _Ex,
@@ -7705,7 +8139,7 @@ export var ExtendTrainingPlanResponse$: StaticStructureSchema = [3, n0, _ETPRx,
 ];
 export var ExtensionDetails$: StaticStructureSchema = [3, n0, _EDx,
   0,
-  [_CAl, _EA, _EN, _EVx, _St, _CV, _CT, _LMT],
+  [_CA, _EA, _EN, _EVx, _S, _CV, _CT, _LMT],
   [0, 0, 0, 0, 0, 0, 4, 4], 5
 ];
 export var ExtensionHealth$: StaticStructureSchema = [3, n0, _EH,
@@ -7725,7 +8159,7 @@ export var ExtensionNodeSummary$: StaticStructureSchema = [3, n0, _ENS,
 ];
 export var ExtensionSummary$: StaticStructureSchema = [3, n0, _ESxt,
   0,
-  [_EA, _EN, _EVx, _St, _CT],
+  [_EA, _EN, _EVx, _S, _CT],
   [0, 0, 0, 0, 4], 4
 ];
 export var ExtensionVersionSummary$: StaticStructureSchema = [3, n0, _EVS,
@@ -7780,7 +8214,7 @@ export var FileSystemDataSource$: StaticStructureSchema = [3, n0, _FSDS,
 ];
 export var Filter$: StaticStructureSchema = [3, n0, _Fi,
   0,
-  [_N, _Op, _Va],
+  [_Na, _Op, _Va],
   [0, 0, 0], 1
 ];
 export var FinalAutoMLJobObjectiveMetric$: StaticStructureSchema = [3, n0, _FAMLJOM,
@@ -7810,7 +8244,7 @@ export var ForEachSelectorResult$: StaticStructureSchema = [3, n0, _FESR,
 ];
 export var ForEachStepMetadata$: StaticStructureSchema = [3, n0, _FESM,
   0,
-  [_St, _IICn, _TSCo, _SSCu, _FSCa, _SSCt, _Sel],
+  [_S, _IICn, _TSCo, _SSCu, _FSCa, _SSCt, _Sel],
   [0, 1, 1, 1, 1, 1, () => ForEachSelectorResult$]
 ];
 export var FSxLustreConfig$: StaticStructureSchema = [3, n0, _FSLC,
@@ -7833,6 +8267,26 @@ export var GenerativeAiSettings$: StaticStructureSchema = [3, n0, _GAS,
   [_ABRA],
   [0]
 ];
+export var GetCandidateRequest$: StaticStructureSchema = [3, n0, _GCR,
+  0,
+  [_LA, _CI],
+  [0, 0], 2
+];
+export var GetCandidateResponse$: StaticStructureSchema = [3, n0, _GCRe,
+  0,
+  [_CI, _LA, _DN, _L, _CC, _ER, _CT, _LMT],
+  [0, 0, 0, 128 | 0, () => LeaderboardCandidateConfig$, () => LeaderboardEvaluationResultList, 4, 4]
+];
+export var GetCapacityReservationUsageRequest$: StaticStructureSchema = [3, n0, _GCRUR,
+  0,
+  [_SMCRA, _MR, _NTe],
+  [0, 1, 0], 1
+];
+export var GetCapacityReservationUsageResponse$: StaticStructureSchema = [3, n0, _GCRURe,
+  0,
+  [_SMCRI, _TICo, _AICv, _LRTa, _IUS, _NTe],
+  [0, 1, 1, 4, () => CapacityReservationInstanceUsageSet, 0], 5
+];
 export var GetDeviceFleetReportRequest$: StaticStructureSchema = [3, n0, _GDFRR,
   0,
   [_DFN],
@@ -7840,7 +8294,7 @@ export var GetDeviceFleetReportRequest$: StaticStructureSchema = [3, n0, _GDFRR,
 ];
 export var GetDeviceFleetReportResponse$: StaticStructureSchema = [3, n0, _GDFRRe,
   0,
-  [_DFA, _DFN, _OCu, _D, _RG, _DSev, _AVg, _MSod],
+  [_DFA, _DFN, _OCu, _D, _RG, _DSev, _AVg, _MSode],
   [0, 0, () => EdgeOutputConfig$, 0, 4, () => DeviceStats$, () => AgentVersions, () => EdgeModelStats], 2
 ];
 export var GetEndpointPolicyRequest$: StaticStructureSchema = [3, n0, _GEPR,
@@ -7853,6 +8307,16 @@ export var GetEndpointPolicyResponse$: StaticStructureSchema = [3, n0, _GEPRe,
   [_ENn, _EAn, _RPes],
   [0, 0, 0]
 ];
+export var GetLeaderboardRequest$: StaticStructureSchema = [3, n0, _GLR,
+  0,
+  [_A],
+  [0], 1
+];
+export var GetLeaderboardResponse$: StaticStructureSchema = [3, n0, _GLRe,
+  0,
+  [_A, _Na, _T, _D, _RMeq, _Ta, _CT],
+  [0, 0, 0, 0, () => LeaderboardRequiredMetricList, () => TagList, 4]
+];
 export var GetLineageGroupPolicyRequest$: StaticStructureSchema = [3, n0, _GLGPR,
   0,
   [_LGN],
@@ -7862,6 +8326,26 @@ export var GetLineageGroupPolicyResponse$: StaticStructureSchema = [3, n0, _GLGP
   0,
   [_LGAi, _RPes],
   [0, 0]
+];
+export var GetModelMonitorConfigRequest$: StaticStructureSchema = [3, n0, _GMMCR,
+  0,
+  [_MMCNOA],
+  [0], 1
+];
+export var GetModelMonitorConfigResponse$: StaticStructureSchema = [3, n0, _GMMCRe,
+  0,
+  [_MMCA, _MMCN, _MSo, _SCch, _S, _RAo, _CAr, _UA, _ECv, _SRt, _V],
+  [0, 0, () => MonitoringSource$, () => ModelMonitorScheduleConfig$, 0, 0, 4, 4, () => EvaluationConfig$, 0, 1], 8
+];
+export var GetModelMonitorExecutionRequest$: StaticStructureSchema = [3, n0, _GMMER,
+  0,
+  [_MMCNOA, _SAc],
+  [0, 4], 2
+];
+export var GetModelMonitorExecutionResponse$: StaticStructureSchema = [3, n0, _GMMERe,
+  0,
+  [_MMCA, _MMCN, _SAc, _S, _CVo, _SAt, _EAnd, _FR, _RCea, _TRr, _TSr, _SCco, _SIR, _SIS, _SIF, _PSe, _ECV],
+  [0, 0, 4, 0, 1, 4, 4, 0, 0, 1, 1, 1, 1, 1, 1, () => ModelMonitorScorerStatList, 0], 4
 ];
 export var GetModelPackageGroupPolicyInput$: StaticStructureSchema = [3, n0, _GMPGPI,
   0,
@@ -7880,7 +8364,7 @@ export var GetSagemakerServicecatalogPortfolioStatusInput$: StaticStructureSchem
 ];
 export var GetSagemakerServicecatalogPortfolioStatusOutput$: StaticStructureSchema = [3, n0, _GSSPSO,
   0,
-  [_St],
+  [_S],
   [0]
 ];
 export var GetScalingConfigurationRecommendationRequest$: StaticStructureSchema = [3, n0, _GSCRR,
@@ -7905,13 +8389,48 @@ export var GetSearchSuggestionsResponse$: StaticStructureSchema = [3, n0, _GSSRe
 ];
 export var GitConfig$: StaticStructureSchema = [3, n0, _GC,
   0,
-  [_RU, _Br, _SAe],
+  [_RUe, _Br, _SAe],
   [0, 0, 0], 1
 ];
 export var GitConfigForUpdate$: StaticStructureSchema = [3, n0, _GCFU,
   0,
   [_SAe],
   [0]
+];
+export var GlobalInferenceGatewayFilter$: StaticStructureSchema = [3, n0, _GIGF,
+  0,
+  [_Na, _Va],
+  [0, 0], 2
+];
+export var GlobalInferenceGatewayMember$: StaticStructureSchema = [3, n0, _GIGM,
+  0,
+  [_Na, _N, _CA],
+  [0, 0, 0], 3
+];
+export var GlobalInferenceGatewayMemberFilter$: StaticStructureSchema = [3, n0, _GIGMF,
+  0,
+  [_Na, _Va],
+  [0, 0], 2
+];
+export var GlobalInferenceGatewayMemberSummary$: StaticStructureSchema = [3, n0, _GIGMS,
+  0,
+  [_Na, _N, _CA, _S, _FR],
+  [0, 0, 0, 0, 0], 3
+];
+export var GlobalInferenceGatewayRouting$: StaticStructureSchema = [3, n0, _GIGR,
+  0,
+  [_We],
+  [() => GlobalInferenceGatewayRoutingWeights$], 1
+];
+export var GlobalInferenceGatewayRoutingWeights$: StaticStructureSchema = [3, n0, _GIGRW,
+  0,
+  [_KVH, _QD, _RPeg, _ERrr],
+  [1, 1, 1, 1]
+];
+export var GlobalInferenceGatewaySummary$: StaticStructureSchema = [3, n0, _GIGS,
+  0,
+  [_A, _Id, _Na, _S, _CT],
+  [0, 0, 0, 0, 4], 4
 ];
 export var HiddenSageMakerImage$: StaticStructureSchema = [3, n0, _HSMI,
   0,
@@ -7922,6 +8441,11 @@ export var HolidayConfigAttributes$: StaticStructureSchema = [3, n0, _HCAo,
   0,
   [_CCou],
   [0]
+];
+export var HostMetrics$: StaticStructureSchema = [3, n0, _HM,
+  0,
+  [_ML],
+  [0], 1
 ];
 export var HubAccessConfig$: StaticStructureSchema = [3, n0, _HAC,
   0,
@@ -7980,7 +8504,7 @@ export var HumanLoopRequestSource$: StaticStructureSchema = [3, n0, _HLRS,
 ];
 export var HumanTaskConfig$: StaticStructureSchema = [3, n0, _HTC,
   0,
-  [_WAo, _UC, _TT, _TD, _NOHWPDO, _TTLIS, _PHTLA, _TKa, _TALIS, _MCTC, _ACC, _PWTP],
+  [_WAo, _UC, _TT, _TD, _NOHWPDO, _TTLIS, _PHTLA, _TKa, _TALIS, _MCTC, _ACCn, _PWTP],
   [0, () => UiConfig$, 0, 0, 1, 1, 0, 64 | 0, 1, 1, () => AnnotationConsolidationConfig$, () => PublicWorkforceTaskPrice$], 6
 ];
 export var HumanTaskUiSummary$: StaticStructureSchema = [3, n0, _HTUSu,
@@ -8000,7 +8524,7 @@ export var HyperParameterAlgorithmSpecification$: StaticStructureSchema = [3, n0
 ];
 export var HyperParameterSpecification$: StaticStructureSchema = [3, n0, _HPS,
   0,
-  [_N, _T, _D, _Ra, _ITs, _IR, _DV],
+  [_Na, _T, _D, _Ra, _ITs, _IR, _DV],
   [0, 0, 0, () => ParameterRange$, 2, 2, 0], 2
 ];
 export var HyperParameterTrainingJobDefinition$: StaticStructureSchema = [3, n0, _HPTJD,
@@ -8065,7 +8589,7 @@ export var HyperParameterTuningResourceConfig$: StaticStructureSchema = [3, n0, 
 ];
 export var IamIdentity$: StaticStructureSchema = [3, n0, _IIa,
   0,
-  [_Ar, _PIri, _SIo],
+  [_A, _PIri, _SIo],
   [0, 0, 0]
 ];
 export var IamPolicyConstraints$: StaticStructureSchema = [3, n0, _IPC,
@@ -8085,7 +8609,7 @@ export var IdcConfigOutput$: StaticStructureSchema = [3, n0, _ICO,
 ];
 export var IdentityProviderOAuthSetting$: StaticStructureSchema = [3, n0, _IPOASd,
   0,
-  [_DSNa, _St, _SAe],
+  [_DSNa, _S, _SAe],
   [0, 0, 0]
 ];
 export var IdleSettings$: StaticStructureSchema = [3, n0, _IS,
@@ -8095,7 +8619,7 @@ export var IdleSettings$: StaticStructureSchema = [3, n0, _IS,
 ];
 export var Image$: StaticStructureSchema = [3, n0, _Im,
   0,
-  [_CT, _IAm, _IN, _ISm, _LMT, _D, _DNi, _FR],
+  [_CT, _IAm, _IN, _ISm, _LMT, _D, _DN, _FR],
   [4, 0, 0, 0, 4, 0, 0, 0], 5
 ];
 export var ImageClassificationJobConfig$: StaticStructureSchema = [3, n0, _ICJC,
@@ -8165,12 +8689,12 @@ export var InferenceComponentDeploymentConfig$: StaticStructureSchema = [3, n0, 
 ];
 export var InferenceComponentMetadata$: StaticStructureSchema = [3, n0, _ICM,
   0,
-  [_Ar],
+  [_A],
   [0]
 ];
 export var InferenceComponentPlacementStatus$: StaticStructureSchema = [3, n0, _ICPS,
   0,
-  [_ITn, _CCC],
+  [_ITn, _CCCu],
   [0, 1], 2
 ];
 export var InferenceComponentRollingUpdatePolicy$: StaticStructureSchema = [3, n0, _ICRUP,
@@ -8185,7 +8709,7 @@ export var InferenceComponentRuntimeConfig$: StaticStructureSchema = [3, n0, _IC
 ];
 export var InferenceComponentRuntimeConfigSummary$: StaticStructureSchema = [3, n0, _ICRCS,
   0,
-  [_DCCe, _CCC, _PSl],
+  [_DCCe, _CCCu, _PSl],
   [1, 1, () => InferenceComponentPlacementStatusList]
 ];
 export var InferenceComponentSchedulingConfig$: StaticStructureSchema = [3, n0, _ICSC,
@@ -8195,12 +8719,12 @@ export var InferenceComponentSchedulingConfig$: StaticStructureSchema = [3, n0, 
 ];
 export var InferenceComponentSpecification$: StaticStructureSchema = [3, n0, _ICSn,
   0,
-  [_ITn, _MNod, _Conta, _SPt, _CRR, _BICN, _DCCat, _SCch],
+  [_ITn, _MNod, _Conta, _SPt, _CRR, _BICN, _DCCat, _SCche],
   [0, 0, () => InferenceComponentContainerSpecification$, () => InferenceComponentStartupParameters$, () => InferenceComponentComputeResourceRequirements$, 0, () => InferenceComponentDataCacheConfig$, () => InferenceComponentSchedulingConfig$]
 ];
 export var InferenceComponentSpecificationSummary$: StaticStructureSchema = [3, n0, _ICSS,
   0,
-  [_ITn, _MNod, _Conta, _SPt, _CRR, _BICN, _DCCat, _SCch],
+  [_ITn, _MNod, _Conta, _SPt, _CRR, _BICN, _DCCat, _SCche],
   [0, 0, () => InferenceComponentContainerSpecificationSummary$, () => InferenceComponentStartupParameters$, () => InferenceComponentComputeResourceRequirements$, 0, () => InferenceComponentDataCacheConfigSummary$, () => InferenceComponentSchedulingConfig$]
 ];
 export var InferenceComponentStartupParameters$: StaticStructureSchema = [3, n0, _ICSP,
@@ -8230,7 +8754,7 @@ export var InferenceExperimentSchedule$: StaticStructureSchema = [3, n0, _IES,
 ];
 export var InferenceExperimentSummary$: StaticStructureSchema = [3, n0, _IESn,
   0,
-  [_N, _T, _St, _CT, _LMT, _Sc, _SRt, _D, _CTom, _RAo],
+  [_Na, _T, _S, _CT, _LMT, _Sc, _SRt, _D, _CTom, _RAo],
   [0, 0, 0, 4, 4, () => InferenceExperimentSchedule$, 0, 0, 4, 0], 5
 ];
 export var InferenceHubAccessConfig$: StaticStructureSchema = [3, n0, _IHAC,
@@ -8240,7 +8764,7 @@ export var InferenceHubAccessConfig$: StaticStructureSchema = [3, n0, _IHAC,
 ];
 export var InferenceMetrics$: StaticStructureSchema = [3, n0, _IMn,
   0,
-  [_MIax, _ML],
+  [_MIax, _MLo],
   [1, 1], 2
 ];
 export var InferenceRecommendation$: StaticStructureSchema = [3, n0, _IRnfe,
@@ -8250,12 +8774,12 @@ export var InferenceRecommendation$: StaticStructureSchema = [3, n0, _IRnfe,
 ];
 export var InferenceRecommendationsJob$: StaticStructureSchema = [3, n0, _IRJ,
   0,
-  [_JN, _JD, _JT, _JA, _St, _CT, _RAo, _LMT, _CTom, _FR, _MNod, _SPU, _MPVA],
+  [_JN, _JD, _JT, _JA, _S, _CT, _RAo, _LMT, _CTom, _FR, _MNod, _SPU, _MPVA],
   [0, 0, 0, 0, 0, 4, 0, 4, 4, 0, 0, 0, 0], 8
 ];
 export var InferenceRecommendationsJobStep$: StaticStructureSchema = [3, n0, _IRJS,
   0,
-  [_STte, _JN, _St, _IB],
+  [_STte, _JN, _S, _IB],
   [0, 0, 0, () => RecommendationJobInferenceBenchmark$], 3
 ];
 export var InferenceRouterSummary$: StaticStructureSchema = [3, n0, _IRS,
@@ -8335,7 +8859,7 @@ export var InstanceRequirementsEniConfiguration$: StaticStructureSchema = [3, n0
 ];
 export var IntegerParameterRange$: StaticStructureSchema = [3, n0, _IPR,
   0,
-  [_N, _MV, _MVa, _STc],
+  [_Na, _MV, _MVa, _STc],
   [0, 0, 0, 0], 3
 ];
 export var IntegerParameterRangeSpecification$: StaticStructureSchema = [3, n0, _IPRS,
@@ -8360,12 +8884,12 @@ export var JobConfigSchemaVersionSummary$: StaticStructureSchema = [3, n0, _JCSV
 ];
 export var JobSecondaryStatusTransition$: StaticStructureSchema = [3, n0, _JSST,
   0,
-  [_St, _STt, _ETn, _SM],
+  [_S, _STt, _ETn, _SM],
   [0, 4, 4, 0], 2
 ];
 export var JobStepMetadata$: StaticStructureSchema = [3, n0, _JSM,
   0,
-  [_Ar],
+  [_A],
   [0]
 ];
 export var JobSummary$: StaticStructureSchema = [3, n0, _JSob,
@@ -8380,7 +8904,7 @@ export var JupyterLabAppImageConfig$: StaticStructureSchema = [3, n0, _JLAIC,
 ];
 export var JupyterLabAppSettings$: StaticStructureSchema = [3, n0, _JLAS,
   0,
-  [_DRS, _CI, _LCA, _CRod, _ALM, _ESm, _BILCA],
+  [_DRS, _CIu, _LCA, _CRod, _ALM, _ESm, _BILCA],
   [() => ResourceSpec$, () => CustomImages, 64 | 0, () => CodeRepositories, () => AppLifecycleManagement$, () => EmrSettings$, 0]
 ];
 export var JupyterServerAppSettings$: StaticStructureSchema = [3, n0, _JSAS,
@@ -8390,12 +8914,12 @@ export var JupyterServerAppSettings$: StaticStructureSchema = [3, n0, _JSAS,
 ];
 export var KendraSettings$: StaticStructureSchema = [3, n0, _KS,
   0,
-  [_St],
+  [_S],
   [0]
 ];
 export var KernelGatewayAppSettings$: StaticStructureSchema = [3, n0, _KGAS,
   0,
-  [_DRS, _CI, _LCA],
+  [_DRS, _CIu, _LCA],
   [() => ResourceSpec$, () => CustomImages, 64 | 0]
 ];
 export var KernelGatewayImageConfig$: StaticStructureSchema = [3, n0, _KGIC,
@@ -8405,7 +8929,7 @@ export var KernelGatewayImageConfig$: StaticStructureSchema = [3, n0, _KGIC,
 ];
 export var KernelSpec$: StaticStructureSchema = [3, n0, _KSer,
   0,
-  [_N, _DNi],
+  [_Na, _DN],
   [0, 0], 1
 ];
 export var LabelCounters$: StaticStructureSchema = [3, n0, _LCa,
@@ -8480,22 +9004,72 @@ export var LabelingJobSummary$: StaticStructureSchema = [3, n0, _LJSa,
 ];
 export var LambdaStepMetadata$: StaticStructureSchema = [3, n0, _LSM,
   0,
-  [_Ar, _OP],
+  [_A, _OP],
   [0, () => OutputParameterList]
 ];
 export var LastUpdateStatus$: StaticStructureSchema = [3, n0, _LUS,
   0,
-  [_St, _FR],
+  [_S, _FR],
   [0, 0], 1
+];
+export var LeaderboardCandidateConfig$: StaticStructureSchema = [3, n0, _LCCe,
+  0,
+  [_CMCu],
+  [() => LeaderboardCustomerModelConfig$]
+];
+export var LeaderboardCandidateDimension$: StaticStructureSchema = [3, n0, _LCD,
+  0,
+  [_K, _Va],
+  [0, 0], 2
+];
+export var LeaderboardCandidateEvaluationResult$: StaticStructureSchema = [3, n0, _LCER,
+  0,
+  [_CNr, _Met, _SI, _RAec],
+  [0, 128 | 1, 0, 4]
+];
+export var LeaderboardCandidateFilters$: StaticStructureSchema = [3, n0, _LCF,
+  0,
+  [_DAa, _ECAv],
+  [0, 0]
+];
+export var LeaderboardCandidateSummary$: StaticStructureSchema = [3, n0, _LCS,
+  0,
+  [_CI, _DN, _L, _CC, _ER],
+  [0, 0, 128 | 0, () => LeaderboardCandidateConfig$, () => LeaderboardCandidateEvaluationResultList]
+];
+export var LeaderboardCustomerModelConfig$: StaticStructureSchema = [3, n0, _LCMC,
+  0,
+  [_MRo, _ECAv, _DAa, _PTAr, _Di],
+  [0, 0, 0, 0, () => LeaderboardCandidateDimensionList], 2
+];
+export var LeaderboardEvaluationResult$: StaticStructureSchema = [3, n0, _LER,
+  0,
+  [_CNr, _Met, _RAec, _Prod, _SI, _SUo, _Ref, _IAng],
+  [0, 128 | 1, 4, 0, 0, 0, 128 | 0, 4], 3
+];
+export var LeaderboardRequiredMetric$: StaticStructureSchema = [3, n0, _LRM,
+  0,
+  [_CNr, _MNe],
+  [0, 64 | 0], 2
+];
+export var LeaderboardSortMetric$: StaticStructureSchema = [3, n0, _LSMe,
+  0,
+  [_CNr, _MN],
+  [0, 0], 2
+];
+export var LeaderboardSummary$: StaticStructureSchema = [3, n0, _LS,
+  0,
+  [_A, _Na, _CT, _LMT],
+  [0, 0, 4, 4]
 ];
 export var LineageGroupSummary$: StaticStructureSchema = [3, n0, _LGS,
   0,
-  [_LGAi, _LGN, _DNi, _CT, _LMT],
+  [_LGAi, _LGN, _DN, _CT, _LMT],
   [0, 0, 0, 4, 4]
 ];
 export var LineageMetadata$: StaticStructureSchema = [3, n0, _LMi,
   0,
-  [_AAc, _AArt, _CAon, _As],
+  [_AAc, _AArt, _CAont, _As],
   [128 | 0, 128 | 0, 128 | 0, () => AssociationInfoList]
 ];
 export var ListActionsRequest$: StaticStructureSchema = [3, n0, _LAR,
@@ -8618,22 +9192,42 @@ export var ListCandidatesForAutoMLJobResponse$: StaticStructureSchema = [3, n0, 
   [_Can, _NTe],
   [() => AutoMLCandidates, 0], 1
 ];
-export var ListClusterEventsRequest$: StaticStructureSchema = [3, n0, _LCER,
+export var ListCandidatesRequest$: StaticStructureSchema = [3, n0, _LCR,
+  0,
+  [_LA, _Fil, _SBo, _SMo, _SO, _MR, _NTe],
+  [0, () => LeaderboardCandidateFilters$, 0, () => LeaderboardSortMetric$, 0, 1, 0], 1
+];
+export var ListCandidatesResponse$: StaticStructureSchema = [3, n0, _LCRi,
+  0,
+  [_Ite, _NTe],
+  [() => LeaderboardCandidateSummaryList, 0]
+];
+export var ListCapacityReservationsRequest$: StaticStructureSchema = [3, n0, _LCRR,
+  0,
+  [_MR, _NTe, _Fil],
+  [1, 0, () => CapacityReservationFilters]
+];
+export var ListCapacityReservationsResponse$: StaticStructureSchema = [3, n0, _LCRRi,
+  0,
+  [_CRSa, _NTe],
+  [() => CapacityReservationSummaries, 0], 1
+];
+export var ListClusterEventsRequest$: StaticStructureSchema = [3, n0, _LCERi,
   0,
   [_CNl, _IGN, _NI, _ETA, _ETB, _SBo, _SO, _RT, _OI, _MR, _NTe],
   [0, 0, 0, 4, 4, 0, 0, 0, 0, 1, 0], 1
 ];
-export var ListClusterEventsResponse$: StaticStructureSchema = [3, n0, _LCERi,
+export var ListClusterEventsResponse$: StaticStructureSchema = [3, n0, _LCERis,
   0,
   [_NTe, _Ev],
   [0, () => ClusterEventSummaries]
 ];
-export var ListClusterExtensionsRequest$: StaticStructureSchema = [3, n0, _LCERis,
+export var ListClusterExtensionsRequest$: StaticStructureSchema = [3, n0, _LCERist,
   0,
-  [_CAl, _MR, _NTe, _CTA, _CTB],
+  [_CA, _MR, _NTe, _CTA, _CTB],
   [0, 1, 0, 4, 4], 1
 ];
-export var ListClusterExtensionsResponse$: StaticStructureSchema = [3, n0, _LCERist,
+export var ListClusterExtensionsResponse$: StaticStructureSchema = [3, n0, _LCERistl,
   0,
   [_Ext, _NTe],
   [() => ExtensionSummaries, 0], 1
@@ -8660,7 +9254,7 @@ export var ListClusterNodesResponse$: StaticStructureSchema = [3, n0, _LCNRi,
 ];
 export var ListClusterOperationsRequest$: StaticStructureSchema = [3, n0, _LCOR,
   0,
-  [_CNl, _St, _T, _CTA, _CTB, _SBo, _SO, _MR, _NTe],
+  [_CNl, _S, _T, _CTA, _CTB, _SBo, _SO, _MR, _NTe],
   [0, 0, 0, 4, 4, 0, 0, 1, 0], 1
 ];
 export var ListClusterOperationsResponse$: StaticStructureSchema = [3, n0, _LCORi,
@@ -8670,7 +9264,7 @@ export var ListClusterOperationsResponse$: StaticStructureSchema = [3, n0, _LCOR
 ];
 export var ListClusterSchedulerConfigsRequest$: StaticStructureSchema = [3, n0, _LCSCR,
   0,
-  [_CAre, _CBr, _NCa, _CAl, _St, _SBo, _SO, _NTe, _MR],
+  [_CAre, _CBr, _NCa, _CA, _S, _SBo, _SO, _NTe, _MR],
   [4, 4, 0, 0, 0, 0, 0, 0, 1]
 ];
 export var ListClusterSchedulerConfigsResponse$: StaticStructureSchema = [3, n0, _LCSCRi,
@@ -8678,12 +9272,12 @@ export var ListClusterSchedulerConfigsResponse$: StaticStructureSchema = [3, n0,
   [_CSCSl, _NTe],
   [() => ClusterSchedulerConfigSummaryList, 0]
 ];
-export var ListClustersRequest$: StaticStructureSchema = [3, n0, _LCR,
+export var ListClustersRequest$: StaticStructureSchema = [3, n0, _LCRis,
   0,
   [_CTA, _CTB, _MR, _NCa, _NTe, _SBo, _SO, _TPA],
   [4, 4, 1, 0, 0, 0, 0, 0]
 ];
-export var ListClustersResponse$: StaticStructureSchema = [3, n0, _LCRi,
+export var ListClustersResponse$: StaticStructureSchema = [3, n0, _LCRist,
   0,
   [_CSlust, _NTe],
   [() => ClusterSummaries, 0], 1
@@ -8710,7 +9304,7 @@ export var ListCompilationJobsResponse$: StaticStructureSchema = [3, n0, _LCJRi,
 ];
 export var ListComputeQuotasRequest$: StaticStructureSchema = [3, n0, _LCQR,
   0,
-  [_CAre, _CBr, _NCa, _St, _CAl, _SBo, _SO, _NTe, _MR],
+  [_CAre, _CBr, _NCa, _S, _CA, _SBo, _SO, _NTe, _MR],
   [4, 4, 0, 0, 0, 0, 0, 0, 1]
 ];
 export var ListComputeQuotasResponse$: StaticStructureSchema = [3, n0, _LCQRi,
@@ -8718,12 +9312,12 @@ export var ListComputeQuotasResponse$: StaticStructureSchema = [3, n0, _LCQRi,
   [_CQSo, _NTe],
   [() => ComputeQuotaSummaryList, 0]
 ];
-export var ListContextsRequest$: StaticStructureSchema = [3, n0, _LCRis,
+export var ListContextsRequest$: StaticStructureSchema = [3, n0, _LCRisto,
   0,
   [_SU, _CTonte, _CAre, _CBr, _SBo, _SO, _NTe, _MR],
   [0, 0, 4, 4, 0, 0, 0, 1]
 ];
-export var ListContextsResponse$: StaticStructureSchema = [3, n0, _LCRist,
+export var ListContextsResponse$: StaticStructureSchema = [3, n0, _LCRiston,
   0,
   [_CSont, _NTe],
   [() => ContextSummaries, 0]
@@ -8808,12 +9402,12 @@ export var ListEndpointsOutput$: StaticStructureSchema = [3, n0, _LEO,
   [_End, _NTe],
   [() => EndpointSummaryList, 0], 1
 ];
-export var ListExperimentsRequest$: StaticStructureSchema = [3, n0, _LER,
+export var ListExperimentsRequest$: StaticStructureSchema = [3, n0, _LERi,
   0,
   [_CAre, _CBr, _SBo, _SO, _NTe, _MR],
   [4, 4, 0, 0, 0, 1]
 ];
-export var ListExperimentsResponse$: StaticStructureSchema = [3, n0, _LERi,
+export var ListExperimentsResponse$: StaticStructureSchema = [3, n0, _LERis,
   0,
   [_ESxpe, _NTe],
   [() => ExperimentSummaries, 0]
@@ -8837,6 +9431,16 @@ export var ListFlowDefinitionsResponse$: StaticStructureSchema = [3, n0, _LFDRi,
   0,
   [_FDSlo, _NTe],
   [() => FlowDefinitionSummaries, 0], 1
+];
+export var ListGlobalInferenceGatewaysRequest$: StaticStructureSchema = [3, n0, _LGIGR,
+  0,
+  [_Fil, _NTe, _MR],
+  [() => GlobalInferenceGatewayFilters, 0, 1]
+];
+export var ListGlobalInferenceGatewaysResponse$: StaticStructureSchema = [3, n0, _LGIGRi,
+  0,
+  [_GIGSl, _NTe],
+  [() => GlobalInferenceGatewaySummaries, 0], 1
 ];
 export var ListHubContentsRequest$: StaticStructureSchema = [3, n0, _LHCR,
   0,
@@ -8928,6 +9532,16 @@ export var ListInferenceExperimentsResponse$: StaticStructureSchema = [3, n0, _L
   [_IE, _NTe],
   [() => InferenceExperimentList, 0]
 ];
+export var ListInferenceGatewaysRequest$: StaticStructureSchema = [3, n0, _LIGR,
+  0,
+  [_I, _Fil, _NTe, _MR],
+  [0, () => GlobalInferenceGatewayMemberFilters, 0, 1], 1
+];
+export var ListInferenceGatewaysResponse$: StaticStructureSchema = [3, n0, _LIGRi,
+  0,
+  [_IGS, _NTe],
+  [() => GlobalInferenceGatewayMemberSummaries, 0], 1
+];
 export var ListInferenceRecommendationsJobsRequest$: StaticStructureSchema = [3, n0, _LIRJR,
   0,
   [_CTA, _CTB, _LMTA, _LMTB, _NCa, _SE, _SBo, _SO, _NTe, _MR, _MNE, _MPVAE],
@@ -8940,7 +9554,7 @@ export var ListInferenceRecommendationsJobsResponse$: StaticStructureSchema = [3
 ];
 export var ListInferenceRecommendationsJobStepsRequest$: StaticStructureSchema = [3, n0, _LIRJSR,
   0,
-  [_JN, _St, _STte, _MR, _NTe],
+  [_JN, _S, _STte, _MR, _NTe],
   [0, 0, 0, 1, 0], 1
 ];
 export var ListInferenceRecommendationsJobStepsResponse$: StaticStructureSchema = [3, n0, _LIRJSRi,
@@ -8998,6 +9612,16 @@ export var ListLabelingJobsResponse$: StaticStructureSchema = [3, n0, _LLJRi,
   [_LJSL, _NTe],
   [() => LabelingJobSummaryList, 0]
 ];
+export var ListLeaderboardsRequest$: StaticStructureSchema = [3, n0, _LLR,
+  0,
+  [_MR, _NTe],
+  [1, 0]
+];
+export var ListLeaderboardsResponse$: StaticStructureSchema = [3, n0, _LLRi,
+  0,
+  [_Ite, _NTe],
+  [() => LeaderboardSummaryList, 0]
+];
 export var ListLineageGroupsRequest$: StaticStructureSchema = [3, n0, _LLGR,
   0,
   [_CAre, _CBr, _SBo, _SO, _NTe, _MR],
@@ -9010,7 +9634,7 @@ export var ListLineageGroupsResponse$: StaticStructureSchema = [3, n0, _LLGRi,
 ];
 export var ListMlflowAppsRequest$: StaticStructureSchema = [3, n0, _LMAR,
   0,
-  [_CAre, _CBr, _St, _MVl, _DFDI, _ADS, _SBo, _SO, _NTe, _MR],
+  [_CAre, _CBr, _S, _MVl, _DFDI, _ADS, _SBo, _SO, _NTe, _MR],
   [4, 4, 0, 0, 0, 0, 0, 0, 0, 1]
 ];
 export var ListMlflowAppsResponse$: StaticStructureSchema = [3, n0, _LMARi,
@@ -9087,6 +9711,26 @@ export var ListModelMetadataResponse$: StaticStructureSchema = [3, n0, _LMMRi,
   0,
   [_MMS, _NTe],
   [() => ModelMetadataSummaries, 0], 1
+];
+export var ListModelMonitorConfigsRequest$: StaticStructureSchema = [3, n0, _LMMCR,
+  0,
+  [_TTa, _TNar, _NTe, _MR],
+  [0, 0, 0, 1], 2
+];
+export var ListModelMonitorConfigsResponse$: StaticStructureSchema = [3, n0, _LMMCRi,
+  0,
+  [_MMCS, _NTe],
+  [() => ModelMonitorConfigSummaryList, 0], 1
+];
+export var ListModelMonitorExecutionsRequest$: StaticStructureSchema = [3, n0, _LMMER,
+  0,
+  [_MMCNOA, _SE, _SAch, _SBc, _NTe, _MR],
+  [0, 0, 4, 4, 0, 1], 1
+];
+export var ListModelMonitorExecutionsResponse$: StaticStructureSchema = [3, n0, _LMMERi,
+  0,
+  [_MMES, _NTe],
+  [() => ModelMonitorExecutionSummaryList, 0], 1
 ];
 export var ListModelPackageGroupsInput$: StaticStructureSchema = [3, n0, _LMPGI,
   0,
@@ -9270,8 +9914,8 @@ export var ListProcessingJobsResponse$: StaticStructureSchema = [3, n0, _LPJRi,
 ];
 export var ListProjectsInput$: StaticStructureSchema = [3, n0, _LPI,
   0,
-  [_CTA, _CTB, _MR, _NCa, _NTe, _SBo, _SO],
-  [4, 4, 1, 0, 0, 0, 0]
+  [_CTA, _CTB, _MR, _NCa, _NTe, _SBo, _SO, _PTro],
+  [4, 4, 1, 0, 0, 0, 0, 0]
 ];
 export var ListProjectsOutput$: StaticStructureSchema = [3, n0, _LPO,
   0,
@@ -9405,7 +10049,7 @@ export var ListTrialsRequest$: StaticStructureSchema = [3, n0, _LTR,
 ];
 export var ListTrialsResponse$: StaticStructureSchema = [3, n0, _LTRi,
   0,
-  [_TSr, _NTe],
+  [_TSri, _NTe],
   [() => TrialSummaries, 0]
 ];
 export var ListUltraServersByReservedCapacityRequest$: StaticStructureSchema = [3, n0, _LUSBRCR,
@@ -9480,7 +10124,7 @@ export var MetricDatum$: StaticStructureSchema = [3, n0, _MDetr,
 ];
 export var MetricDefinition$: StaticStructureSchema = [3, n0, _MDetri,
   0,
-  [_N, _Reg],
+  [_Na, _Reg],
   [0, 0], 2
 ];
 export var MetricsConfig$: StaticStructureSchema = [3, n0, _MCe,
@@ -9500,7 +10144,7 @@ export var MetricsSource$: StaticStructureSchema = [3, n0, _MSe,
 ];
 export var MlflowAppSummary$: StaticStructureSchema = [3, n0, _MASl,
   0,
-  [_Ar, _N, _St, _CT, _LMT, _MVl],
+  [_A, _Na, _S, _CT, _LMT, _MVl],
   [0, 0, 0, 4, 4, 0]
 ];
 export var MlflowConfig$: StaticStructureSchema = [3, n0, _MC,
@@ -9515,7 +10159,7 @@ export var MLflowConfiguration$: StaticStructureSchema = [3, n0, _MLCfl,
 ];
 export var MlflowDetails$: StaticStructureSchema = [3, n0, _MDl,
   0,
-  [_MEI, _MRI],
+  [_MEI, _MRIl],
   [0, 0]
 ];
 export var Model$: StaticStructureSchema = [3, n0, _Mode,
@@ -9550,7 +10194,7 @@ export var ModelBiasJobInput$: StaticStructureSchema = [3, n0, _MBJI,
 ];
 export var ModelCard$: StaticStructureSchema = [3, n0, _MCod,
   0,
-  [_MCA, _MCN, _MCV, _Cont, _MCS, _SC, _CT, _CB, _LMT, _LMB, _Ta, _MIo, _RR, _MPGN],
+  [_MCA, _MCN, _MCV, _Cont, _MCS, _SC, _CT, _CB, _LMT, _LMB, _Ta, _MI, _RR, _MPGN],
   [0, 0, 1, [() => ModelCardContent, 0], 0, () => ModelCardSecurityConfig$, 4, () => UserContext$, 4, () => UserContext$, () => TagList, 0, 0, 0]
 ];
 export var ModelCardExportArtifacts$: StaticStructureSchema = [3, n0, _MCEA,
@@ -9560,7 +10204,7 @@ export var ModelCardExportArtifacts$: StaticStructureSchema = [3, n0, _MCEA,
 ];
 export var ModelCardExportJobSummary$: StaticStructureSchema = [3, n0, _MCEJSo,
   0,
-  [_MCEJN, _MCEJA, _St, _MCN, _MCV, _CAr, _LMA],
+  [_MCEJN, _MCEJA, _S, _MCN, _MCV, _CAr, _LMA],
   [0, 0, 0, 0, 1, 4, 4], 7
 ];
 export var ModelCardExportOutputConfig$: StaticStructureSchema = [3, n0, _MCEOC,
@@ -9600,7 +10244,7 @@ export var ModelConfiguration$: StaticStructureSchema = [3, n0, _MCodel,
 ];
 export var ModelDashboardEndpoint$: StaticStructureSchema = [3, n0, _MDE,
   0,
-  [_ENn, _EAn, _CT, _LMT, _ES],
+  [_ENn, _EAn, _CT, _LMT, _ESn],
   [0, 0, 4, 4, 0], 5
 ];
 export var ModelDashboardIndicatorAction$: StaticStructureSchema = [3, n0, _MDIA,
@@ -9615,7 +10259,7 @@ export var ModelDashboardModel$: StaticStructureSchema = [3, n0, _MDM,
 ];
 export var ModelDashboardModelCard$: StaticStructureSchema = [3, n0, _MDMC,
   0,
-  [_MCA, _MCN, _MCV, _MCS, _SC, _CT, _CB, _LMT, _LMB, _Ta, _MIo, _RR],
+  [_MCA, _MCN, _MCV, _MCS, _SC, _CT, _CB, _LMT, _LMB, _Ta, _MI, _RR],
   [0, 0, 1, 0, () => ModelCardSecurityConfig$, 4, () => UserContext$, 4, () => UserContext$, () => TagList, 0, 0]
 ];
 export var ModelDashboardMonitoringSchedule$: StaticStructureSchema = [3, n0, _MDMS,
@@ -9680,12 +10324,12 @@ export var ModelLatencyThreshold$: StaticStructureSchema = [3, n0, _MLT,
 ];
 export var ModelLifeCycle$: StaticStructureSchema = [3, n0, _MLC,
   0,
-  [_Stage, _SSt, _SDta],
+  [_Stag, _SSt, _SDta],
   [0, 0, 0], 2
 ];
 export var ModelMetadataFilter$: StaticStructureSchema = [3, n0, _MMF,
   0,
-  [_N, _Va],
+  [_Na, _Va],
   [0, 0], 2
 ];
 export var ModelMetadataSearchExpression$: StaticStructureSchema = [3, n0, _MMSE,
@@ -9702,6 +10346,36 @@ export var ModelMetrics$: StaticStructureSchema = [3, n0, _MM,
   0,
   [_MQ, _MDQ, _B, _Ex],
   [() => ModelQuality$, () => ModelDataQuality$, () => Bias$, () => Explainability$]
+];
+export var ModelMonitorConfigSummary$: StaticStructureSchema = [3, n0, _MMCSo,
+  0,
+  [_MMCA, _MMCN, _S, _Tar, _CAr],
+  [0, 0, 0, () => ModelMonitorTarget$, 4], 5
+];
+export var ModelMonitorExecutionSummary$: StaticStructureSchema = [3, n0, _MMESo,
+  0,
+  [_SAc, _S, _SAt, _EAnd, _TSr, _RCea],
+  [4, 0, 4, 4, 1, 0], 2
+];
+export var ModelMonitorSampling$: StaticStructureSchema = [3, n0, _MMSod,
+  0,
+  [_SPa, _MRax],
+  [1, 1], 1
+];
+export var ModelMonitorScheduleConfig$: StaticStructureSchema = [3, n0, _MMSC,
+  0,
+  [_SEc],
+  [0], 1
+];
+export var ModelMonitorScorerStat$: StaticStructureSchema = [3, n0, _MMSS,
+  0,
+  [_EAv, _SIR, _SIS, _SIF, _FK],
+  [0, 1, 1, 1, 0]
+];
+export var ModelMonitorTarget$: StaticStructureSchema = [3, n0, _MMT,
+  0,
+  [_TTa, _TNar],
+  [0, 0], 2
 ];
 export var ModelPackage$: StaticStructureSchema = [3, n0, _MPo,
   0,
@@ -9745,7 +10419,7 @@ export var ModelPackageStatusDetails$: StaticStructureSchema = [3, n0, _MPSD,
 ];
 export var ModelPackageStatusItem$: StaticStructureSchema = [3, n0, _MPSI,
   0,
-  [_N, _St, _FR],
+  [_Na, _S, _FR],
   [0, 0, 0], 2
 ];
 export var ModelPackageSummary$: StaticStructureSchema = [3, n0, _MPSod,
@@ -9770,7 +10444,7 @@ export var ModelQuality$: StaticStructureSchema = [3, n0, _MQ,
 ];
 export var ModelQualityAppSpecification$: StaticStructureSchema = [3, n0, _MQAS,
   0,
-  [_IU, _CEo, _CA, _RPSU, _PAPSU, _PTr, _E],
+  [_IU, _CEo, _CAo, _RPSU, _PAPSU, _PTr, _E],
   [0, 64 | 0, 64 | 0, 0, 0, 0, 128 | 0], 1
 ];
 export var ModelQualityBaselineConfig$: StaticStructureSchema = [3, n0, _MQBC,
@@ -9790,7 +10464,7 @@ export var ModelQuantizationConfig$: StaticStructureSchema = [3, n0, _MQC,
 ];
 export var ModelRegisterSettings$: StaticStructureSchema = [3, n0, _MRS,
   0,
-  [_St, _CAMRRA],
+  [_S, _CAMRRA],
   [0, 0]
 ];
 export var ModelShardingConfig$: StaticStructureSchema = [3, n0, _MSCo,
@@ -9810,10 +10484,10 @@ export var ModelSpeculativeDecodingTrainingDataSource$: StaticStructureSchema = 
 ];
 export var ModelStepMetadata$: StaticStructureSchema = [3, n0, _MSM,
   0,
-  [_Ar],
+  [_A],
   [0]
 ];
-export var ModelSummary$: StaticStructureSchema = [3, n0, _MSode,
+export var ModelSummary$: StaticStructureSchema = [3, n0, _MSodel,
   0,
   [_MNod, _MA, _CT],
   [0, 0, 4], 3
@@ -9825,7 +10499,7 @@ export var ModelVariantConfig$: StaticStructureSchema = [3, n0, _MVC,
 ];
 export var ModelVariantConfigSummary$: StaticStructureSchema = [3, n0, _MVCS,
   0,
-  [_MNod, _VN, _ICnfr, _St],
+  [_MNod, _VN, _ICnfr, _S],
   [0, 0, () => ModelInfrastructureConfig$, 0], 4
 ];
 export var MonitoringAlertActions$: StaticStructureSchema = [3, n0, _MAA,
@@ -9845,7 +10519,7 @@ export var MonitoringAlertSummary$: StaticStructureSchema = [3, n0, _MASon,
 ];
 export var MonitoringAppSpecification$: StaticStructureSchema = [3, n0, _MASoni,
   0,
-  [_IU, _CEo, _CA, _RPSU, _PAPSU],
+  [_IU, _CEo, _CAo, _RPSU, _PAPSU],
   [0, 64 | 0, 64 | 0, 0, 0], 1
 ];
 export var MonitoringBaselineConfig$: StaticStructureSchema = [3, n0, _MBC,
@@ -9890,7 +10564,7 @@ export var MonitoringInput$: StaticStructureSchema = [3, n0, _MIon,
 ];
 export var MonitoringJobDefinition$: StaticStructureSchema = [3, n0, _MJD,
   0,
-  [_MIoni, _MOC, _MRo, _MASoni, _RAo, _BCa, _SCt, _E, _NCe],
+  [_MIoni, _MOC, _MRon, _MASoni, _RAo, _BCa, _SCt, _E, _NCe],
   [() => MonitoringInputs, () => MonitoringOutputConfig$, () => MonitoringResources$, () => MonitoringAppSpecification$, 0, () => MonitoringBaselineConfig$, () => MonitoringStoppingCondition$, 128 | 0, () => NetworkConfig$], 5
 ];
 export var MonitoringJobDefinitionSummary$: StaticStructureSchema = [3, n0, _MJDS,
@@ -9923,9 +10597,9 @@ export var MonitoringParquetDatasetFormat$: StaticStructureSchema = [3, n0, _MPD
   [],
   []
 ];
-export var MonitoringResources$: StaticStructureSchema = [3, n0, _MRo,
+export var MonitoringResources$: StaticStructureSchema = [3, n0, _MRon,
   0,
-  [_CCl],
+  [_CClu],
   [() => MonitoringClusterConfig$], 1
 ];
 export var MonitoringS3Output$: StaticStructureSchema = [3, n0, _MSO,
@@ -9940,7 +10614,7 @@ export var MonitoringSchedule$: StaticStructureSchema = [3, n0, _MSoni,
 ];
 export var MonitoringScheduleConfig$: StaticStructureSchema = [3, n0, _MSC,
   0,
-  [_SCche, _MJD, _MJDN, _MTo],
+  [_SCch, _MJD, _MJDN, _MTo],
   [() => ScheduleConfig$, () => MonitoringJobDefinition$, 0, 0]
 ];
 export var MonitoringScheduleSummary$: StaticStructureSchema = [3, n0, _MSSon,
@@ -9958,10 +10632,35 @@ export var MonitoringStoppingCondition$: StaticStructureSchema = [3, n0, _MSCon,
   [_MRIS],
   [1], 1
 ];
+export var MoveClusterNodeLogicalIdsError$: StaticStructureSchema = [3, n0, _MCNLIE,
+  0,
+  [_Cod, _M, _NLI],
+  [0, 0, 0], 3
+];
+export var MoveClusterNodesError$: StaticStructureSchema = [3, n0, _MCNE,
+  0,
+  [_Cod, _M, _NI],
+  [0, 0, 0], 3
+];
+export var MoveClusterNodesRequest$: StaticStructureSchema = [3, n0, _MCNR,
+  0,
+  [_SCA, _SIGN, _TCAa, _TIGN, _ICn, _NIo, _NLIo, _CTl],
+  [0, 0, 0, 0, 1, 64 | 0, 64 | 0, [0, 4]], 4
+];
+export var MoveClusterNodesResponse$: StaticStructureSchema = [3, n0, _MCNRo,
+  0,
+  [_Su, _Fa, _SNLI, _FNLI],
+  [64 | 0, () => MoveClusterNodesErrorList, 64 | 0, () => MoveClusterNodeLogicalIdsErrorList]
+];
 export var MultiModelConfig$: StaticStructureSchema = [3, n0, _MMC,
   0,
   [_MCSode],
   [0]
+];
+export var NcclMetrics$: StaticStructureSchema = [3, n0, _NM,
+  0,
+  [_ML],
+  [0], 1
 ];
 export var NeoVpcConfig$: StaticStructureSchema = [3, n0, _NVC,
   0,
@@ -9978,9 +10677,14 @@ export var NetworkConfig$: StaticStructureSchema = [3, n0, _NCe,
   [_EICTE, _ENI, _VC],
   [2, 2, () => VpcConfig$]
 ];
+export var NetworkMetrics$: StaticStructureSchema = [3, n0, _NMe,
+  0,
+  [_ML],
+  [0], 1
+];
 export var NodeAdditionResult$: StaticStructureSchema = [3, n0, _NAR,
   0,
-  [_NLI, _IGN, _St, _AZ, _IT],
+  [_NLI, _IGN, _S, _AZ, _IT],
   [0, 0, 0, 64 | 0, 64 | 0], 3
 ];
 export var NotebookInstanceLifecycleConfigSummary$: StaticStructureSchema = [3, n0, _NILCS,
@@ -9995,7 +10699,7 @@ export var NotebookInstanceLifecycleHook$: StaticStructureSchema = [3, n0, _NILH
 ];
 export var NotebookInstanceSummary$: StaticStructureSchema = [3, n0, _NISo,
   0,
-  [_NIN, _NIA, _NIS, _Ur, _ITn, _CT, _LMT, _NILCN, _DCR, _ACR],
+  [_NIN, _NIA, _NIS, _Ur, _ITn, _CT, _LMT, _NILCN, _DCR, _ACRdd],
   [0, 0, 0, 0, 0, 4, 4, 0, 0, 64 | 0], 2
 ];
 export var NotificationConfiguration$: StaticStructureSchema = [3, n0, _NCo,
@@ -10015,7 +10719,7 @@ export var OfflineStoreConfig$: StaticStructureSchema = [3, n0, _OSCf,
 ];
 export var OfflineStoreStatus$: StaticStructureSchema = [3, n0, _OSS,
   0,
-  [_St, _BRl],
+  [_S, _BRl],
   [0, 0], 1
 ];
 export var OidcConfig$: StaticStructureSchema = [3, n0, _OCi,
@@ -10030,7 +10734,7 @@ export var OidcConfigForResponse$: StaticStructureSchema = [3, n0, _OCFR,
 ];
 export var OidcMemberDefinition$: StaticStructureSchema = [3, n0, _OMD,
   0,
-  [_Gr],
+  [_Gro],
   [64 | 0]
 ];
 export var OnlineStoreConfig$: StaticStructureSchema = [3, n0, _OSC,
@@ -10100,7 +10804,7 @@ export var OutputDataConfig$: StaticStructureSchema = [3, n0, _ODC,
 ];
 export var OutputParameter$: StaticStructureSchema = [3, n0, _OPu,
   0,
-  [_N, _Va],
+  [_Na, _Va],
   [0, 0], 2
 ];
 export var OwnershipSettings$: StaticStructureSchema = [3, n0, _OSw,
@@ -10120,7 +10824,7 @@ export var ParallelismConfiguration$: StaticStructureSchema = [3, n0, _PCa,
 ];
 export var Parameter$: StaticStructureSchema = [3, n0, _Par,
   0,
-  [_N, _Va],
+  [_Na, _Va],
   [0, 0], 2
 ];
 export var ParameterRange$: StaticStructureSchema = [3, n0, _PRar,
@@ -10155,7 +10859,7 @@ export var PartnerAppMaintenanceConfig$: StaticStructureSchema = [3, n0, _PAMC,
 ];
 export var PartnerAppSummary$: StaticStructureSchema = [3, n0, _PAS,
   0,
-  [_Ar, _N, _T, _St, _CT],
+  [_A, _Na, _T, _S, _CT],
   [0, 0, 0, 0, 4]
 ];
 export var PendingDeploymentSummary$: StaticStructureSchema = [3, n0, _PDS,
@@ -10195,7 +10899,7 @@ export var PipelineExecutionStep$: StaticStructureSchema = [3, n0, _PESipe,
 ];
 export var PipelineExecutionStepMetadata$: StaticStructureSchema = [3, n0, _PESM,
   0,
-  [_TJ, _PJ, _TJr, _TJu, _Mode, _RMe, _Cond, _Cal, _Lam, _EMR, _EMRS, _QC, _CCla, _Fai, _AMLJ, _En, _ECndpo, _BCM, _BCMD, _BPMT, _BMI, _ICnfer, _Lin, _J, _At, _Cl, _FE, _HC],
+  [_TJ, _PJ, _TJr, _TJu, _Mode, _RMeg, _Cond, _Cal, _Lam, _EMR, _EMRS, _QC, _CCla, _Fai, _AMLJ, _En, _ECndpo, _BCM, _BCMD, _BPMT, _BMI, _ICnfer, _Lin, _J, _At, _Cl, _FE, _HC],
   [() => TrainingJobStepMetadata$, () => ProcessingJobStepMetadata$, () => TransformJobStepMetadata$, () => TuningJobStepMetaData$, () => ModelStepMetadata$, () => RegisterModelStepMetadata$, () => ConditionStepMetadata$, () => CallbackStepMetadata$, () => LambdaStepMetadata$, () => EMRStepMetadata$, () => EMRServerlessStepMetadata$, () => QualityCheckStepMetadata$, () => ClarifyCheckStepMetadata$, () => FailStepMetadata$, () => AutoMLJobStepMetadata$, () => EndpointStepMetadata$, () => EndpointConfigStepMetadata$, () => BedrockCustomModelMetadata$, () => BedrockCustomModelDeploymentMetadata$, () => BedrockProvisionedModelThroughputMetadata$, () => BedrockModelImportMetadata$, () => InferenceComponentMetadata$, () => LineageMetadata$, () => JobStepMetadata$, () => AthenaStepMetadata$, () => CleanupStepMetadata$, () => ForEachStepMetadata$, () => HubContentStepMetadata$]
 ];
 export var PipelineExecutionSummary$: StaticStructureSchema = [3, n0, _PESipel,
@@ -10245,7 +10949,7 @@ export var PresignedUrlAccessConfig$: StaticStructureSchema = [3, n0, _PUAC,
 ];
 export var PriorityClass$: StaticStructureSchema = [3, n0, _PCri,
   0,
-  [_N, _We],
+  [_Na, _Wei],
   [0, 1], 2
 ];
 export var ProcessingClusterConfig$: StaticStructureSchema = [3, n0, _PCC,
@@ -10275,7 +10979,7 @@ export var ProcessingJob$: StaticStructureSchema = [3, n0, _PJ,
 ];
 export var ProcessingJobStepMetadata$: StaticStructureSchema = [3, n0, _PJSM,
   0,
-  [_Ar],
+  [_A],
   [0]
 ];
 export var ProcessingJobSummary$: StaticStructureSchema = [3, n0, _PJSro,
@@ -10295,7 +10999,7 @@ export var ProcessingOutputConfig$: StaticStructureSchema = [3, n0, _POC,
 ];
 export var ProcessingResources$: StaticStructureSchema = [3, n0, _PR,
   0,
-  [_CCl],
+  [_CClu],
   [() => ProcessingClusterConfig$], 1
 ];
 export var ProcessingS3Input$: StaticStructureSchema = [3, n0, _PSI,
@@ -10335,7 +11039,7 @@ export var ProductionVariantCoreDumpConfig$: StaticStructureSchema = [3, n0, _PV
 ];
 export var ProductionVariantManagedInstanceScaling$: StaticStructureSchema = [3, n0, _PVMIS,
   0,
-  [_St, _MIC, _MICa, _SIP],
+  [_S, _MIC, _MICa, _SIP],
   [0, 1, 1, () => ProductionVariantManagedInstanceScalingScaleInPolicy$]
 ];
 export var ProductionVariantManagedInstanceScalingScaleInPolicy$: StaticStructureSchema = [3, n0, _PVMISSIP,
@@ -10350,17 +11054,17 @@ export var ProductionVariantRoutingConfig$: StaticStructureSchema = [3, n0, _PVR
 ];
 export var ProductionVariantServerlessConfig$: StaticStructureSchema = [3, n0, _PVSC,
   0,
-  [_MSIMB, _MCaxo, _PCro],
+  [_MSIMB, _MCaxo, _PCrov],
   [1, 1, 1], 2
 ];
 export var ProductionVariantServerlessUpdateConfig$: StaticStructureSchema = [3, n0, _PVSUC,
   0,
-  [_MCaxo, _PCro],
+  [_MCaxo, _PCrov],
   [1, 1]
 ];
 export var ProductionVariantStatus$: StaticStructureSchema = [3, n0, _PVSr,
   0,
-  [_St, _SM, _STt],
+  [_S, _SM, _STt],
   [0, 0, 4], 1
 ];
 export var ProductionVariantSummary$: StaticStructureSchema = [3, n0, _PVSro,
@@ -10368,7 +11072,7 @@ export var ProductionVariantSummary$: StaticStructureSchema = [3, n0, _PVSro,
   [_VN, _DIep, _CW, _DW, _CICu, _DIC, _IPns, _VSar, _CSCu, _DSCes, _MIS, _RCo, _CRC, _APLc],
   [0, () => DeployedImages, 1, 1, 1, 1, () => InstancePoolSummaryList, () => ProductionVariantStatusList, () => ProductionVariantServerlessConfig$, () => ProductionVariantServerlessConfig$, () => ProductionVariantManagedInstanceScaling$, () => ProductionVariantRoutingConfig$, () => ProductionVariantCapacityReservationSummary$, () => AcceleratorPartitionLayouts], 1
 ];
-export var ProfilerConfig$: StaticStructureSchema = [3, n0, _PCr,
+export var ProfilerConfig$: StaticStructureSchema = [3, n0, _PCro,
   0,
   [_SOP, _PIIM, _PPr, _DPis],
   [0, 1, 128 | 0, 2]
@@ -10390,13 +11094,23 @@ export var ProfilerRuleEvaluationStatus$: StaticStructureSchema = [3, n0, _PRESr
 ];
 export var Project$: StaticStructureSchema = [3, n0, _Proj,
   0,
-  [_PAr, _PNr, _PIro, _PDr, _SCPD, _SCPPD, _PSr, _CB, _CT, _TPD, _Ta, _LMT, _LMB],
-  [0, 0, 0, 0, () => ServiceCatalogProvisioningDetails$, () => ServiceCatalogProvisionedProductDetails$, 0, () => UserContext$, 4, () => TemplateProviderDetailList, () => TagList, 4, () => UserContext$]
+  [_PAr, _PNr, _PIro, _PDr, _SCPD, _SCPPD, _PSr, _CB, _CT, _TPD, _Ta, _LMT, _LMB, _PTro, _PCD],
+  [0, 0, 0, 0, () => ServiceCatalogProvisioningDetails$, () => ServiceCatalogProvisionedProductDetails$, 0, () => UserContext$, 4, () => TemplateProviderDetailList, () => TagList, 4, () => UserContext$, 0, () => ProjectConfigDetails$]
+];
+export var ProjectConfig$: StaticStructureSchema = [3, n0, _PCr,
+  0,
+  [_RCep, _LA],
+  [() => RepositoryConfig$, 0]
+];
+export var ProjectConfigDetails$: StaticStructureSchema = [3, n0, _PCD,
+  0,
+  [_RCep, _RUe, _LA, _SM],
+  [() => RepositoryConfig$, 0, 0, 0]
 ];
 export var ProjectSummary$: StaticStructureSchema = [3, n0, _PSroj,
   0,
-  [_PNr, _PAr, _PIro, _CT, _PSr, _PDr],
-  [0, 0, 0, 4, 0, 0], 5
+  [_PNr, _PAr, _PIro, _CT, _PSr, _PDr, _PTro],
+  [0, 0, 0, 4, 0, 0, 0], 5
 ];
 export var PropertyNameQuery$: StaticStructureSchema = [3, n0, _PNQ,
   0,
@@ -10450,8 +11164,8 @@ export var QueryFilters$: StaticStructureSchema = [3, n0, _QF,
 ];
 export var QueryLineageRequest$: StaticStructureSchema = [3, n0, _QLR,
   0,
-  [_SAt, _Di, _IEn, _Fil, _MDa, _MR, _NTe],
-  [64 | 0, 0, 2, () => QueryFilters$, 1, 1, 0]
+  [_SAta, _Dir, _IEn, _ISnc, _Fil, _MDa, _MR, _NTe],
+  [64 | 0, 0, 2, 2, () => QueryFilters$, 1, 1, 0]
 ];
 export var QueryLineageResponse$: StaticStructureSchema = [3, n0, _QLRu,
   0,
@@ -10515,7 +11229,7 @@ export var RecommendationJobVpcConfig$: StaticStructureSchema = [3, n0, _RJVC,
 ];
 export var RecommendationMetrics$: StaticStructureSchema = [3, n0, _RMec,
   0,
-  [_CPH, _CPIo, _MIax, _ML, _CUp, _MU, _MSTo],
+  [_CPH, _CPIo, _MIax, _MLo, _CUp, _MU, _MSTo],
   [1, 1, 1, 1, 1, 1, 1]
 ];
 export var RedshiftDatasetDefinition$: StaticStructureSchema = [3, n0, _RDD,
@@ -10530,7 +11244,7 @@ export var RegisterDevicesRequest$: StaticStructureSchema = [3, n0, _RDR,
 ];
 export var RegisterModelStepMetadata$: StaticStructureSchema = [3, n0, _RMSM,
   0,
-  [_Ar],
+  [_A],
   [0]
 ];
 export var RemoteDebugConfig$: StaticStructureSchema = [3, n0, _RDC,
@@ -10542,6 +11256,16 @@ export var RemoteDebugConfigForUpdate$: StaticStructureSchema = [3, n0, _RDCFU,
   0,
   [_ERD],
   [2]
+];
+export var RemoveInferenceGatewayRequest$: StaticStructureSchema = [3, n0, _RIGR,
+  0,
+  [_I, _CA, _N, _Na],
+  [0, 0, 0, 0], 4
+];
+export var RemoveInferenceGatewayResponse$: StaticStructureSchema = [3, n0, _RIGRe,
+  0,
+  [_A, _Id, _Na, _G, _S],
+  [0, 0, 0, () => GlobalInferenceGatewayMember$, 0], 4
 ];
 export var RenderableTask$: StaticStructureSchema = [3, n0, _RTen,
   0,
@@ -10568,20 +11292,30 @@ export var RepositoryAuthConfig$: StaticStructureSchema = [3, n0, _RAC,
   [_RCPA],
   [0], 1
 ];
+export var RepositoryConfig$: StaticStructureSchema = [3, n0, _RCep,
+  0,
+  [_CCC],
+  [() => CodeCommitConfig$]
+];
 export var ReservedCapacityOffering$: StaticStructureSchema = [3, n0, _RCO,
   0,
-  [_ITn, _ICn, _RCT, _UST, _USC, _AZv, _DH, _DM, _STt, _ETn, _EST, _EET],
-  [0, 1, 0, 0, 1, 0, 1, 1, 4, 4, 4, 4], 2
+  [_ITn, _ICn, _RCT, _UST, _USC, _AZv, _AZI, _DH, _DMu, _STt, _ETn, _EST, _EET],
+  [0, 1, 0, 0, 1, 0, 0, 1, 1, 4, 4, 4, 4], 2
 ];
 export var ReservedCapacitySummary$: StaticStructureSchema = [3, n0, _RCSe,
   0,
-  [_RCA, _ITn, _TICo, _St, _RCT, _UST, _USC, _AZv, _AZI, _DH, _DM, _STt, _ETn],
+  [_RCA, _ITn, _TICo, _S, _RCT, _UST, _USC, _AZv, _AZI, _DH, _DMu, _STt, _ETn],
   [0, 0, 1, 0, 0, 0, 1, 0, 0, 1, 1, 4, 4], 4
 ];
 export var ResolvedAttributes$: StaticStructureSchema = [3, n0, _RAe,
   0,
   [_AMLJO, _PTr, _CCo],
   [() => AutoMLJobObjective$, 0, () => AutoMLJobCompletionCriteria$]
+];
+export var ResourceAssociation$: StaticStructureSchema = [3, n0, _RAeso,
+  0,
+  [_TRar, _S],
+  [0, 0], 2
 ];
 export var ResourceCatalog$: StaticStructureSchema = [3, n0, _RCeso,
   0,
@@ -10650,7 +11384,7 @@ export var RollingUpdatePolicy$: StaticStructureSchema = [3, n0, _RUP,
 ];
 export var RoutingTarget$: StaticStructureSchema = [3, n0, _RTou,
   0,
-  [_N, _Dest, _AIC, _RPo],
+  [_Na, _Dest, _AIC, _RPo],
   [0, () => DestinationList, () => RoutingTargetAsyncInferenceConfig$, 0], 2
 ];
 export var RoutingTargetAsyncInferenceClientConfig$: StaticStructureSchema = [3, n0, _RTAICC,
@@ -10660,7 +11394,7 @@ export var RoutingTargetAsyncInferenceClientConfig$: StaticStructureSchema = [3,
 ];
 export var RoutingTargetAsyncInferenceConfig$: StaticStructureSchema = [3, n0, _RTAIC,
   0,
-  [_OCu, _CC],
+  [_OCu, _CCl],
   [() => RoutingTargetAsyncInferenceOutputConfig$, () => RoutingTargetAsyncInferenceClientConfig$], 1
 ];
 export var RoutingTargetAsyncInferenceNotificationConfig$: StaticStructureSchema = [3, n0, _RTAINC,
@@ -10675,7 +11409,7 @@ export var RoutingTargetAsyncInferenceOutputConfig$: StaticStructureSchema = [3,
 ];
 export var RSessionAppSettings$: StaticStructureSchema = [3, n0, _RSAS,
   0,
-  [_DRS, _CI],
+  [_DRS, _CIu],
   [() => ResourceSpec$, () => CustomImages]
 ];
 export var RStudioServerProAppSettings$: StaticStructureSchema = [3, n0, _RSSPAS,
@@ -10723,9 +11457,14 @@ export var S3StorageConfig$: StaticStructureSchema = [3, n0, _SSC,
   [_SUr, _KKI, _ROSU],
   [0, 0, 0], 1
 ];
+export var SageMakerEndpointSource$: StaticStructureSchema = [3, n0, _SMES,
+  0,
+  [_ENn, _VN],
+  [0, 0], 1
+];
 export var ScalingPolicyMetric$: StaticStructureSchema = [3, n0, _SPM,
   0,
-  [_IPI, _ML],
+  [_IPI, _MLo],
   [1, 1]
 ];
 export var ScalingPolicyObjective$: StaticStructureSchema = [3, n0, _SPO,
@@ -10733,7 +11472,7 @@ export var ScalingPolicyObjective$: StaticStructureSchema = [3, n0, _SPO,
   [_MIPM, _MIPMa],
   [1, 1]
 ];
-export var ScheduleConfig$: StaticStructureSchema = [3, n0, _SCche,
+export var ScheduleConfig$: StaticStructureSchema = [3, n0, _SCch,
   0,
   [_SEc, _DAST, _DAET],
   [0, 0, 0], 1
@@ -10755,7 +11494,7 @@ export var SearchExpression$: StaticStructureSchema = [3, n0, _SEe,
 ];
 export var SearchRecord$: StaticStructureSchema = [3, n0, _SRe,
   0,
-  [_TJ, _Exp, _Tr, _TCr, _En, _MPo, _MPG, _Pi, _PE, _PVi, _FG, _FMe, _Proj, _HPTJ, _MCod, _Mode, _J, _HC],
+  [_TJ, _Exp, _Tr, _TCri, _En, _MPo, _MPG, _Pi, _PE, _PVi, _FG, _FMe, _Proj, _HPTJ, _MCod, _Mode, _J, _HC],
   [() => TrainingJob$, () => Experiment$, () => Trial$, () => TrialComponent$, () => Endpoint$, [() => ModelPackage$, 0], () => ModelPackageGroup$, () => Pipeline$, () => PipelineExecution$, () => PipelineVersion$, () => FeatureGroup$, () => FeatureMetadata$, () => Project$, () => HyperParameterTuningJobSearchEntity$, [() => ModelCard$, 0], () => ModelDashboardModel$, () => Job$, () => HubContent$]
 ];
 export var SearchRequest$: StaticStructureSchema = [3, n0, _SRea,
@@ -10780,7 +11519,7 @@ export var SearchTrainingPlanOfferingsResponse$: StaticStructureSchema = [3, n0,
 ];
 export var SecondaryStatusTransition$: StaticStructureSchema = [3, n0, _SSTe,
   0,
-  [_St, _STt, _ETn, _SM],
+  [_S, _STt, _ETn, _SM],
   [0, 4, 4, 0], 2
 ];
 export var SelectedStep$: StaticStructureSchema = [3, n0, _SSel,
@@ -10865,7 +11604,7 @@ export var ShuffleConfig$: StaticStructureSchema = [3, n0, _SCh,
 ];
 export var SlurmHealthMetadata$: StaticStructureSchema = [3, n0, _SHM,
   0,
-  [_Com, _St, _Rea],
+  [_Com, _S, _Rea],
   [0, 0, 0], 2
 ];
 export var SourceAlgorithm$: StaticStructureSchema = [3, n0, _SAo,
@@ -10895,10 +11634,10 @@ export var SpaceCodeEditorAppSettings$: StaticStructureSchema = [3, n0, _SCEAS,
 ];
 export var SpaceDetails$: StaticStructureSchema = [3, n0, _SDp,
   0,
-  [_DI, _SN, _St, _CT, _LMT, _SSSpa, _SSSS, _OSSw, _SDN],
+  [_DI, _SN, _S, _CT, _LMT, _SSSpa, _SSSS, _OSSw, _SDN],
   [0, 0, 0, 4, 4, () => SpaceSettingsSummary$, () => SpaceSharingSettingsSummary$, () => OwnershipSettingsSummary$, 0]
 ];
-export var SpaceIdleSettings$: StaticStructureSchema = [3, n0, _SIS,
+export var SpaceIdleSettings$: StaticStructureSchema = [3, n0, _SISp,
   0,
   [_ITIM],
   [1]
@@ -10945,7 +11684,7 @@ export var StartClusterHealthCheckRequest$: StaticStructureSchema = [3, n0, _SCH
 ];
 export var StartClusterHealthCheckResponse$: StaticStructureSchema = [3, n0, _SCHCRt,
   0,
-  [_CAl],
+  [_CA],
   [0], 1
 ];
 export var StartEdgeDeploymentStageRequest$: StaticStructureSchema = [3, n0, _SEDSR,
@@ -10955,7 +11694,7 @@ export var StartEdgeDeploymentStageRequest$: StaticStructureSchema = [3, n0, _SE
 ];
 export var StartInferenceExperimentRequest$: StaticStructureSchema = [3, n0, _SIER,
   0,
-  [_N],
+  [_Na],
   [0], 1
 ];
 export var StartInferenceExperimentResponse$: StaticStructureSchema = [3, n0, _SIERt,
@@ -11050,7 +11789,7 @@ export var StopHyperParameterTuningJobRequest$: StaticStructureSchema = [3, n0, 
 ];
 export var StopInferenceExperimentRequest$: StaticStructureSchema = [3, n0, _SIERto,
   0,
-  [_N, _MVA, _DMV, _DSes, _Rea],
+  [_Na, _MVA, _DMV, _DSes, _Rea],
   [0, 128 | 0, () => ModelVariantConfigList, 0, 0], 2
 ];
 export var StopInferenceExperimentResponse$: StaticStructureSchema = [3, n0, _SIERtop,
@@ -11150,8 +11889,8 @@ export var StudioLifecycleConfigDetails$: StaticStructureSchema = [3, n0, _SLCD,
 ];
 export var StudioWebPortalSettings$: StaticStructureSchema = [3, n0, _SWPS,
   0,
-  [_HMT, _HAT, _HIT, _HSMIVA, _ERSNM],
-  [64 | 0, 64 | 0, 64 | 0, () => HiddenSageMakerImageVersionAliasesList, 0]
+  [_HMT, _HAT, _HIT, _HSMIVA, _ERSNM, _HSF],
+  [64 | 0, 64 | 0, 64 | 0, () => HiddenSageMakerImageVersionAliasesList, 0, 64 | 0]
 ];
 export var SubscribedWorkteam$: StaticStructureSchema = [3, n0, _SW,
   0,
@@ -11245,7 +11984,7 @@ export var TimeSeriesForecastingJobConfig$: StaticStructureSchema = [3, n0, _TSF
 ];
 export var TimeSeriesForecastingSettings$: StaticStructureSchema = [3, n0, _TSFS,
   0,
-  [_St, _AFRA],
+  [_S, _AFRA],
   [0, 0]
 ];
 export var TimeSeriesTransformations$: StaticStructureSchema = [3, n0, _TSTi,
@@ -11257,6 +11996,11 @@ export var TotalHits$: StaticStructureSchema = [3, n0, _TH,
   0,
   [_Va, _Rel],
   [1, 0]
+];
+export var TracingConfig$: StaticStructureSchema = [3, n0, _TCr,
+  0,
+  [_ETna, _ISP, _LPDSU, _KKI],
+  [2, 1, 0, 0], 2
 ];
 export var TrackingServerSummary$: StaticStructureSchema = [3, n0, _TSSrac,
   0,
@@ -11280,7 +12024,7 @@ export var TrainingImageConfig$: StaticStructureSchema = [3, n0, _TIC,
 ];
 export var TrainingJob$: StaticStructureSchema = [3, n0, _TJ,
   0,
-  [_TJN, _TJA, _TJAu, _LJA, _AMLJAu, _MAo, _TJS, _SSe, _FR, _HP, _ASl, _RAo, _IDC, _ODC, _RCe, _WPS, _VC, _SCt, _CT, _TST, _TET, _LMT, _SST, _FMDL, _ENI, _EICTE, _EMST, _CCh, _TTIS, _BTIS, _DHC, _ECxp, _DRC, _TBOC, _DRESe, _OMPA, _MPC, _PCr, _E, _RSe, _Ta],
+  [_TJN, _TJA, _TJAu, _LJA, _AMLJAu, _MAo, _TJS, _SSe, _FR, _HP, _ASl, _RAo, _IDC, _ODC, _RCe, _WPS, _VC, _SCt, _CT, _TST, _TET, _LMT, _SST, _FMDL, _ENI, _EICTE, _EMST, _CCh, _TTIS, _BTIS, _DHC, _ECxp, _DRC, _TBOC, _DRESe, _OMPA, _MPC, _PCro, _E, _RSe, _Ta],
   [0, 0, 0, 0, 0, () => ModelArtifacts$, 0, 0, 0, 128 | 0, () => AlgorithmSpecification$, 0, () => InputDataConfig, () => OutputDataConfig$, () => ResourceConfig$, () => WarmPoolStatus$, () => VpcConfig$, () => StoppingCondition$, 4, 4, 4, 4, () => SecondaryStatusTransitions, () => FinalMetricDataList, 2, 2, 2, () => CheckpointConfig$, 1, 1, () => DebugHookConfig$, () => ExperimentConfig$, () => DebugRuleConfigurations, () => TensorBoardOutputConfig$, () => DebugRuleEvaluationStatuses, 0, () => ModelPackageConfig$, () => ProfilerConfig$, 128 | 0, () => RetryStrategy$, () => TagList]
 ];
 export var TrainingJobDefinition$: StaticStructureSchema = [3, n0, _TJD,
@@ -11295,7 +12039,7 @@ export var TrainingJobStatusCounters$: StaticStructureSchema = [3, n0, _TJSC,
 ];
 export var TrainingJobStepMetadata$: StaticStructureSchema = [3, n0, _TJSM,
   0,
-  [_Ar],
+  [_A],
   [0]
 ];
 export var TrainingJobSummary$: StaticStructureSchema = [3, n0, _TJSrai,
@@ -11305,7 +12049,7 @@ export var TrainingJobSummary$: StaticStructureSchema = [3, n0, _TJSrai,
 ];
 export var TrainingPlanExtension$: StaticStructureSchema = [3, n0, _TPEr,
   0,
-  [_TPEOI, _EAxt, _SDtar, _EDn, _St, _PSay, _AZv, _AZI, _DH, _UF, _CCur],
+  [_TPEOI, _EAxt, _SDtar, _EDn, _S, _PSay, _AZv, _AZI, _DH, _UF, _CCur],
   [0, 4, 4, 4, 0, 0, 0, 0, 1, 0, 0], 1
 ];
 export var TrainingPlanExtensionOffering$: StaticStructureSchema = [3, n0, _TPEOr,
@@ -11315,17 +12059,17 @@ export var TrainingPlanExtensionOffering$: StaticStructureSchema = [3, n0, _TPEO
 ];
 export var TrainingPlanFilter$: StaticStructureSchema = [3, n0, _TPF,
   0,
-  [_N, _Va],
+  [_Na, _Va],
   [0, 0], 2
 ];
 export var TrainingPlanOffering$: StaticStructureSchema = [3, n0, _TPOr,
   0,
-  [_TPOI, _TRa, _RSTA, _RETB, _DH, _DM, _UF, _CCur, _RCOe],
-  [0, 64 | 0, 4, 4, 1, 1, 0, 0, () => ReservedCapacityOfferings], 2
+  [_TPOI, _TRa, _ERl, _RSTA, _RETB, _DH, _DMu, _UF, _CCur, _RCOe],
+  [0, 64 | 0, 64 | 0, 4, 4, 1, 1, 0, 0, () => ReservedCapacityOfferings], 2
 ];
 export var TrainingPlanSummary$: StaticStructureSchema = [3, n0, _TPSra,
   0,
-  [_TPA, _TPN, _St, _SM, _DH, _DM, _STt, _ETn, _UF, _CCur, _TICo, _AICv, _IUIC, _TUSC, _TRa, _RCS],
+  [_TPA, _TPN, _S, _SM, _DH, _DMu, _STt, _ETn, _UF, _CCur, _TICo, _AICv, _IUIC, _TUSC, _TRa, _RCS],
   [0, 0, 0, 0, 1, 1, 4, 4, 0, 0, 1, 1, 1, 1, 64 | 0, () => ReservedCapacitySummaries], 3
 ];
 export var TrainingProgressInfo$: StaticStructureSchema = [3, n0, _TPI,
@@ -11390,7 +12134,7 @@ export var TransformJobDefinition$: StaticStructureSchema = [3, n0, _TJDr,
 ];
 export var TransformJobStepMetadata$: StaticStructureSchema = [3, n0, _TJSMr,
   0,
-  [_Ar],
+  [_A],
   [0]
 ];
 export var TransformJobSummary$: StaticStructureSchema = [3, n0, _TJSrans,
@@ -11415,12 +12159,12 @@ export var TransformS3DataSource$: StaticStructureSchema = [3, n0, _TSDS,
 ];
 export var Trial$: StaticStructureSchema = [3, n0, _Tr,
   0,
-  [_TN, _TA, _DNi, _ENx, _S, _CT, _CB, _LMT, _LMB, _MPe, _Ta, _TCS],
+  [_TN, _TA, _DN, _ENx, _So, _CT, _CB, _LMT, _LMB, _MPe, _Ta, _TCS],
   [0, 0, 0, 0, () => TrialSource$, 4, () => UserContext$, 4, () => UserContext$, () => MetadataProperties$, () => TagList, () => TrialComponentSimpleSummaries]
 ];
-export var TrialComponent$: StaticStructureSchema = [3, n0, _TCr,
+export var TrialComponent$: StaticStructureSchema = [3, n0, _TCri,
   0,
-  [_TCN, _DNi, _TCA, _S, _St, _STt, _ETn, _CT, _CB, _LMT, _LMB, _P, _IAn, _OA, _Met, _MPe, _SDo, _LGAi, _Ta, _Paren, _RNu],
+  [_TCN, _DN, _TCA, _So, _S, _STt, _ETn, _CT, _CB, _LMT, _LMB, _P, _IAn, _OA, _Met, _MPe, _SDo, _LGAi, _Ta, _Paren, _RNu],
   [0, 0, 0, () => TrialComponentSource$, () => TrialComponentStatus$, 4, 4, 4, () => UserContext$, 4, () => UserContext$, () => TrialComponentParameters, () => TrialComponentArtifacts, () => TrialComponentArtifacts, () => TrialComponentMetricSummaries, () => MetadataProperties$, () => TrialComponentSourceDetail$, 0, () => TagList, () => Parents, 0]
 ];
 export var TrialComponentArtifact$: StaticStructureSchema = [3, n0, _TCAr,
@@ -11455,22 +12199,22 @@ export var TrialComponentStatus$: StaticStructureSchema = [3, n0, _TCSri,
 ];
 export var TrialComponentSummary$: StaticStructureSchema = [3, n0, _TCSria,
   0,
-  [_TCN, _TCA, _DNi, _TCSr, _St, _STt, _ETn, _CT, _CB, _LMT, _LMB],
+  [_TCN, _TCA, _DN, _TCSr, _S, _STt, _ETn, _CT, _CB, _LMT, _LMB],
   [0, 0, 0, () => TrialComponentSource$, () => TrialComponentStatus$, 4, 4, 4, () => UserContext$, 4, () => UserContext$]
 ];
-export var TrialSource$: StaticStructureSchema = [3, n0, _TSri,
+export var TrialSource$: StaticStructureSchema = [3, n0, _TSria,
   0,
   [_SA, _ST],
   [0, 0], 1
 ];
-export var TrialSummary$: StaticStructureSchema = [3, n0, _TSria,
+export var TrialSummary$: StaticStructureSchema = [3, n0, _TSrial,
   0,
-  [_TA, _TN, _DNi, _TSri, _CT, _LMT],
+  [_TA, _TN, _DN, _TSria, _CT, _LMT],
   [0, 0, 0, () => TrialSource$, 4, 4]
 ];
 export var TrustedIdentityPropagationSettings$: StaticStructureSchema = [3, n0, _TIPS,
   0,
-  [_St],
+  [_S],
   [0], 1
 ];
 export var TtlDuration$: StaticStructureSchema = [3, n0, _TDt,
@@ -11485,7 +12229,7 @@ export var TuningJobCompletionCriteria$: StaticStructureSchema = [3, n0, _TJCC,
 ];
 export var TuningJobStepMetaData$: StaticStructureSchema = [3, n0, _TJSMD,
   0,
-  [_Ar],
+  [_A],
   [0]
 ];
 export var UiConfig$: StaticStructureSchema = [3, n0, _UC,
@@ -11525,7 +12269,7 @@ export var UnifiedStudioSettings$: StaticStructureSchema = [3, n0, _USSn,
 ];
 export var UpdateActionRequest$: StaticStructureSchema = [3, n0, _UAR,
   0,
-  [_AN, _D, _St, _Pr, _PTRr],
+  [_AN, _D, _S, _Pr, _PTRr],
   [0, 0, 0, 128 | 0, 64 | 0], 1
 ];
 export var UpdateActionResponse$: StaticStructureSchema = [3, n0, _UARp,
@@ -11555,7 +12299,7 @@ export var UpdateArtifactResponse$: StaticStructureSchema = [3, n0, _UARpda,
 ];
 export var UpdateClusterExtensionRequest$: StaticStructureSchema = [3, n0, _UCER,
   0,
-  [_CAl, _EA, _EVx, _CV, _CTl],
+  [_CA, _EA, _EVx, _CV, _CTl],
   [0, 0, 0, 0, [0, 4]], 2
 ];
 export var UpdateClusterExtensionResponse$: StaticStructureSchema = [3, n0, _UCERp,
@@ -11565,12 +12309,12 @@ export var UpdateClusterExtensionResponse$: StaticStructureSchema = [3, n0, _UCE
 ];
 export var UpdateClusterRequest$: StaticStructureSchema = [3, n0, _UCR,
   0,
-  [_CNl, _IG, _RIG, _RIGC, _TSCi, _NR, _IGTD, _NPM, _CRl, _ASu, _Or],
+  [_CNl, _IG, _RIG, _RIGC, _TSCi, _NR, _IGTD, _NPM, _CRl, _ASu, _Orc],
   [0, () => ClusterInstanceGroupSpecifications, () => ClusterRestrictedInstanceGroupSpecifications, () => ClusterRestrictedInstanceGroupsConfig$, () => ClusterTieredStorageConfig$, 0, 64 | 0, 0, 0, () => ClusterAutoScalingConfig$, () => ClusterOrchestrator$], 1
 ];
 export var UpdateClusterResponse$: StaticStructureSchema = [3, n0, _UCRp,
   0,
-  [_CAl],
+  [_CA],
   [0], 1
 ];
 export var UpdateClusterSchedulerConfigRequest$: StaticStructureSchema = [3, n0, _UCSCR,
@@ -11595,7 +12339,7 @@ export var UpdateClusterSoftwareRequest$: StaticStructureSchema = [3, n0, _UCSR,
 ];
 export var UpdateClusterSoftwareResponse$: StaticStructureSchema = [3, n0, _UCSRp,
   0,
-  [_CAl],
+  [_CA],
   [0], 1
 ];
 export var UpdateCodeRepositoryInput$: StaticStructureSchema = [3, n0, _UCRI,
@@ -11625,7 +12369,7 @@ export var UpdateContextRequest$: StaticStructureSchema = [3, n0, _UCRpd,
 ];
 export var UpdateContextResponse$: StaticStructureSchema = [3, n0, _UCRpda,
   0,
-  [_CAo],
+  [_CAon],
   [0]
 ];
 export var UpdateDeviceFleetRequest$: StaticStructureSchema = [3, n0, _UDFR,
@@ -11670,7 +12414,7 @@ export var UpdateEndpointWeightsAndCapacitiesOutput$: StaticStructureSchema = [3
 ];
 export var UpdateExperimentRequest$: StaticStructureSchema = [3, n0, _UER,
   0,
-  [_ENx, _DNi, _D],
+  [_ENx, _DN, _D],
   [0, 0, 0], 1
 ];
 export var UpdateExperimentResponse$: StaticStructureSchema = [3, n0, _UERp,
@@ -11692,6 +12436,16 @@ export var UpdateFeatureMetadataRequest$: StaticStructureSchema = [3, n0, _UFMR,
   0,
   [_FGN, _FN, _D, _PAa, _PRara],
   [0, 0, 0, () => FeatureParameterAdditions, 64 | 0], 2
+];
+export var UpdateGlobalInferenceGatewayRequest$: StaticStructureSchema = [3, n0, _UGIGR,
+  0,
+  [_I, _Ro],
+  [0, () => GlobalInferenceGatewayRouting$], 2
+];
+export var UpdateGlobalInferenceGatewayResponse$: StaticStructureSchema = [3, n0, _UGIGRp,
+  0,
+  [_A, _Id, _Na, _S, _Ro],
+  [0, 0, 0, 0, () => GlobalInferenceGatewayRouting$], 4
 ];
 export var UpdateHubContentReferenceRequest$: StaticStructureSchema = [3, n0, _UHCRR,
   0,
@@ -11725,7 +12479,7 @@ export var UpdateHubResponse$: StaticStructureSchema = [3, n0, _UHRp,
 ];
 export var UpdateImageRequest$: StaticStructureSchema = [3, n0, _UIR,
   0,
-  [_IN, _DPe, _D, _DNi, _RAo],
+  [_IN, _DPe, _D, _DN, _RAo],
   [0, 64 | 0, 0, 0, 0], 1
 ];
 export var UpdateImageResponse$: StaticStructureSchema = [3, n0, _UIRp,
@@ -11765,7 +12519,7 @@ export var UpdateInferenceComponentRuntimeConfigOutput$: StaticStructureSchema =
 ];
 export var UpdateInferenceExperimentRequest$: StaticStructureSchema = [3, n0, _UIER,
   0,
-  [_N, _Sc, _D, _MVod, _DSCa, _SMC],
+  [_Na, _Sc, _D, _MVod, _DSCa, _SMC],
   [0, () => InferenceExperimentSchedule$, 0, () => ModelVariantConfigList, () => InferenceExperimentDataStorageConfig$, () => ShadowModeConfig$], 1
 ];
 export var UpdateInferenceExperimentResponse$: StaticStructureSchema = [3, n0, _UIERp,
@@ -11785,12 +12539,12 @@ export var UpdateInferenceRouterOutput$: StaticStructureSchema = [3, n0, _UIRO,
 ];
 export var UpdateMlflowAppRequest$: StaticStructureSchema = [3, n0, _UMAR,
   0,
-  [_Ar, _N, _ASU, _MRM, _WMWS, _DDIL, _ADS],
-  [0, 0, 0, 0, 0, 64 | 0, 0], 1
+  [_A, _Na, _ASU, _MRM, _WMWS, _DDIL, _ADS, _ACC],
+  [0, 0, 0, 0, 0, 64 | 0, 0, () => AccessControlConfiguration$], 1
 ];
 export var UpdateMlflowAppResponse$: StaticStructureSchema = [3, n0, _UMARp,
   0,
-  [_Ar],
+  [_A],
   [0]
 ];
 export var UpdateMlflowTrackingServerRequest$: StaticStructureSchema = [3, n0, _UMTSR,
@@ -11812,6 +12566,16 @@ export var UpdateModelCardResponse$: StaticStructureSchema = [3, n0, _UMCRp,
   0,
   [_MCA],
   [0], 1
+];
+export var UpdateModelMonitorConfigRequest$: StaticStructureSchema = [3, n0, _UMMCR,
+  0,
+  [_MMCNOA, _ECv, _SCch, _RAo, _Ena, _CTl],
+  [0, () => EvaluationConfig$, () => ModelMonitorScheduleConfig$, 0, 2, [0, 4]], 1
+];
+export var UpdateModelMonitorConfigResponse$: StaticStructureSchema = [3, n0, _UMMCRp,
+  0,
+  [_MMCA, _V, _S],
+  [0, 1, 0], 1
 ];
 export var UpdateModelPackageInput$: StaticStructureSchema = [3, n0, _UMPI,
   0,
@@ -11845,7 +12609,7 @@ export var UpdateMonitoringScheduleResponse$: StaticStructureSchema = [3, n0, _U
 ];
 export var UpdateNotebookInstanceInput$: StaticStructureSchema = [3, n0, _UNII,
   0,
-  [_NIN, _ITn, _IAT, _PIl, _RAo, _LCN, _DLC, _VSIGB, _DCR, _ACR, _ATc, _DAT, _DDCR, _DACR, _RAoo, _IMSC],
+  [_NIN, _ITn, _IAT, _PIl, _RAo, _LCN, _DLC, _VSIGB, _DCR, _ACRdd, _ATc, _DAT, _DDCR, _DACR, _RAoo, _IMSC],
   [0, 0, 0, 0, 0, 0, 2, 1, 0, 64 | 0, 64 | 0, 2, 2, 2, 0, () => InstanceMetadataServiceConfiguration$], 1
 ];
 export var UpdateNotebookInstanceLifecycleConfigInput$: StaticStructureSchema = [3, n0, _UNILCI,
@@ -11865,12 +12629,12 @@ export var UpdateNotebookInstanceOutput$: StaticStructureSchema = [3, n0, _UNIO,
 ];
 export var UpdatePartnerAppRequest$: StaticStructureSchema = [3, n0, _UPAR,
   0,
-  [_Ar, _MCai, _Ti, _ACp, _ICd, _ATu, _EISBI, _EAMVU, _AVp, _CTl, _Ta],
+  [_A, _MCai, _Ti, _ACp, _ICd, _ATu, _EISBI, _EAMVU, _AVp, _CTl, _Ta],
   [0, () => PartnerAppMaintenanceConfig$, 0, () => PartnerAppConfig$, () => IdcConfigInput$, 0, 2, 2, 0, [0, 4], () => TagList], 1
 ];
 export var UpdatePartnerAppResponse$: StaticStructureSchema = [3, n0, _UPARp,
   0,
-  [_Ar],
+  [_A],
   [0]
 ];
 export var UpdatePipelineExecutionRequest$: StaticStructureSchema = [3, n0, _UPER,
@@ -11930,7 +12694,7 @@ export var UpdateTemplateProvider$: StaticStructureSchema = [3, n0, _UTP,
 ];
 export var UpdateTrainingJobRequest$: StaticStructureSchema = [3, n0, _UTJR,
   0,
-  [_TJN, _PCr, _PRC, _RCe, _RDC],
+  [_TJN, _PCro, _PRC, _RCe, _RDC],
   [0, () => ProfilerConfigForUpdate$, () => ProfilerRuleConfigurations, () => ResourceConfigForUpdate$, () => RemoteDebugConfigForUpdate$], 1
 ];
 export var UpdateTrainingJobResponse$: StaticStructureSchema = [3, n0, _UTJRp,
@@ -11938,9 +12702,19 @@ export var UpdateTrainingJobResponse$: StaticStructureSchema = [3, n0, _UTJRp,
   [_TJA],
   [0], 1
 ];
+export var UpdateTrainingPlanRequest$: StaticStructureSchema = [3, n0, _UTPR,
+  0,
+  [_TPA, _TRa],
+  [0, 64 | 0], 2
+];
+export var UpdateTrainingPlanResponse$: StaticStructureSchema = [3, n0, _UTPRp,
+  0,
+  [_TPA, _S, _TRa, _RAes],
+  [0, 0, 64 | 0, () => ResourceAssociations], 2
+];
 export var UpdateTrialComponentRequest$: StaticStructureSchema = [3, n0, _UTCR,
   0,
-  [_TCN, _DNi, _St, _STt, _ETn, _P, _PTRa, _IAn, _IATR, _OA, _OATR],
+  [_TCN, _DN, _S, _STt, _ETn, _P, _PTRa, _IAn, _IATR, _OA, _OATR],
   [0, 0, () => TrialComponentStatus$, 4, 4, () => TrialComponentParameters, 64 | 0, () => TrialComponentArtifacts, 64 | 0, () => TrialComponentArtifacts, 64 | 0], 1
 ];
 export var UpdateTrialComponentResponse$: StaticStructureSchema = [3, n0, _UTCRp,
@@ -11950,7 +12724,7 @@ export var UpdateTrialComponentResponse$: StaticStructureSchema = [3, n0, _UTCRp
 ];
 export var UpdateTrialRequest$: StaticStructureSchema = [3, n0, _UTR,
   0,
-  [_TN, _DNi],
+  [_TN, _DN],
   [0, 0], 1
 ];
 export var UpdateTrialResponse$: StaticStructureSchema = [3, n0, _UTRp,
@@ -12000,7 +12774,7 @@ export var UserContext$: StaticStructureSchema = [3, n0, _UCs,
 ];
 export var UserProfileDetails$: StaticStructureSchema = [3, n0, _UPD,
   0,
-  [_DI, _UPN, _St, _CT, _LMT],
+  [_DI, _UPN, _S, _CT, _LMT],
   [0, 0, 0, 4, 4]
 ];
 export var UserSettings$: StaticStructureSchema = [3, n0, _US,
@@ -12020,8 +12794,13 @@ export var VectorConfig$: StaticStructureSchema = [3, n0, _VCe,
 ];
 export var Vertex$: StaticStructureSchema = [3, n0, _Ver,
   0,
-  [_Ar, _T, _LTin],
-  [0, 0, 0]
+  [_A, _T, _LTin, _So],
+  [0, 0, 0, () => VertexSource$]
+];
+export var VertexSource$: StaticStructureSchema = [3, n0, _VSe,
+  0,
+  [_SU],
+  [0]
 ];
 export var VisibilityConditions$: StaticStructureSchema = [3, n0, _VCi,
   0,
@@ -12035,7 +12814,7 @@ export var VpcConfig$: StaticStructureSchema = [3, n0, _VC,
 ];
 export var WarmPoolStatus$: StaticStructureSchema = [3, n0, _WPS,
   0,
-  [_St, _RRBTIS, _RBJ],
+  [_S, _RRBTIS, _RBJ],
   [0, 1, 0], 1
 ];
 export var WorkerAccessConfiguration$: StaticStructureSchema = [3, n0, _WAC,
@@ -12045,7 +12824,7 @@ export var WorkerAccessConfiguration$: StaticStructureSchema = [3, n0, _WAC,
 ];
 export var Workforce$: StaticStructureSchema = [3, n0, _W,
   0,
-  [_WN, _WA, _LUD, _SIC, _SDu, _CCog, _OCi, _CDr, _WVC, _St, _FR, _IAT],
+  [_WN, _WA, _LUD, _SIC, _SDu, _CCog, _OCi, _CDr, _WVC, _S, _FR, _IAT],
   [0, 0, 4, () => SourceIpConfig$, 0, () => CognitoConfig$, () => OidcConfigForResponse$, 4, () => WorkforceVpcConfigResponse$, 0, 0, 0], 2
 ];
 export var WorkforceVpcConfigRequest$: StaticStructureSchema = [3, n0, _WVCR,
@@ -12222,6 +13001,22 @@ var BatchReplaceClusterNodesErrors: StaticListSchema = [1, n0, _BRCNEatc,
 var CandidateSteps: StaticListSchema = [1, n0, _CSa,
   0, () => AutoMLCandidateStep$
 ];
+var CapacityReservationFilters: StaticListSchema = [1, n0, _CRFa,
+  0, () => CapacityReservationFilter$
+];
+var CapacityReservationFilterValues = 64 | 0;
+var CapacityReservationInstanceUsageSet: StaticListSchema = [1, n0, _CRIUS,
+  0, () => CapacityReservationInstanceUsage$
+];
+var CapacityReservationResourceAssociations: StaticListSchema = [1, n0, _CRRA,
+  0, () => CapacityReservationResourceAssociation$
+];
+var CapacityReservationResourceUsageSet: StaticListSchema = [1, n0, _CRRUS,
+  0, () => CapacityReservationResourceUsage$
+];
+var CapacityReservationSummaries: StaticListSchema = [1, n0, _CRSa,
+  0, () => CapacityReservationSummary$
+];
 var CaptureOptionList: StaticListSchema = [1, n0, _COL,
   0, () => CaptureOption$
 ];
@@ -12342,7 +13137,7 @@ var CustomFileSystems: StaticListSchema = [1, n0, _CFS,
 ];
 var CustomImageContainerArguments = 64 | 0;
 var CustomImageContainerEntrypoint = 64 | 0;
-var CustomImages: StaticListSchema = [1, n0, _CI,
+var CustomImages: StaticListSchema = [1, n0, _CIu,
   0, () => CustomImage$
 ];
 var DebugRuleConfigurations: StaticListSchema = [1, n0, _DRC,
@@ -12432,6 +13227,9 @@ var EndpointSummaryList: StaticListSchema = [1, n0, _ESL,
 var EnvironmentParameters: StaticListSchema = [1, n0, _EPnvi,
   0, () => EnvironmentParameter$
 ];
+var EvalCriteriaConfigList: StaticListSchema = [1, n0, _ECCL,
+  0, () => EvalCriteriaConfig$
+];
 var ExecutionRoleArns = 64 | 0;
 var ExpectedPerformanceList: StaticListSchema = [1, n0, _EPL,
   0, () => AIRecommendationPerformanceMetric$
@@ -12475,6 +13273,21 @@ var FlowDefinitionSummaries: StaticListSchema = [1, n0, _FDSlo,
 ];
 var FlowDefinitionTaskKeywords = 64 | 0;
 var ForecastQuantiles = 64 | 0;
+var GlobalInferenceGatewayFilters: StaticListSchema = [1, n0, _GIGFl,
+  0, () => GlobalInferenceGatewayFilter$
+];
+var GlobalInferenceGatewayMemberFilters: StaticListSchema = [1, n0, _GIGMFl,
+  0, () => GlobalInferenceGatewayMemberFilter$
+];
+var GlobalInferenceGatewayMembers: StaticListSchema = [1, n0, _GIGMl,
+  0, () => GlobalInferenceGatewayMember$
+];
+var GlobalInferenceGatewayMemberSummaries: StaticListSchema = [1, n0, _GIGMSl,
+  0, () => GlobalInferenceGatewayMemberSummary$
+];
+var GlobalInferenceGatewaySummaries: StaticListSchema = [1, n0, _GIGSl,
+  0, () => GlobalInferenceGatewaySummary$
+];
 var GroupingAttributeNames = 64 | 0;
 var GroupPatternsList = 64 | 0;
 var Groups = 64 | 0;
@@ -12484,6 +13297,7 @@ var HiddenMlToolsList = 64 | 0;
 var HiddenSageMakerImageVersionAliasesList: StaticListSchema = [1, n0, _HSMIVAL,
   0, () => HiddenSageMakerImage$
 ];
+var HiddenSpaceFeaturesList = 64 | 0;
 var HolidayConfig: StaticListSchema = [1, n0, _HCo,
   0, () => HolidayConfigAttributes$
 ];
@@ -12599,6 +13413,25 @@ var LabelingJobForWorkteamSummaryList: StaticListSchema = [1, n0, _LJFWSL,
 var LabelingJobSummaryList: StaticListSchema = [1, n0, _LJSL,
   0, () => LabelingJobSummary$
 ];
+var LeaderboardCandidateDimensionList: StaticListSchema = [1, n0, _LCDL,
+  0, () => LeaderboardCandidateDimension$
+];
+var LeaderboardCandidateEvaluationResultList: StaticListSchema = [1, n0, _LCERL,
+  0, () => LeaderboardCandidateEvaluationResult$
+];
+var LeaderboardCandidateSummaryList: StaticListSchema = [1, n0, _LCSL,
+  0, () => LeaderboardCandidateSummary$
+];
+var LeaderboardEvaluationResultList: StaticListSchema = [1, n0, _LERL,
+  0, () => LeaderboardEvaluationResult$
+];
+var LeaderboardMetricNameList = 64 | 0;
+var LeaderboardRequiredMetricList: StaticListSchema = [1, n0, _LRML,
+  0, () => LeaderboardRequiredMetric$
+];
+var LeaderboardSummaryList: StaticListSchema = [1, n0, _LSL,
+  0, () => LeaderboardSummary$
+];
 var LifecycleConfigArns = 64 | 0;
 var LineageGroupSummaries: StaticListSchema = [1, n0, _LGSi,
   0, () => LineageGroupSummary$
@@ -12643,6 +13476,15 @@ var ModelMetadataFilters: StaticListSchema = [1, n0, _MMFo,
 ];
 var ModelMetadataSummaries: StaticListSchema = [1, n0, _MMS,
   0, () => ModelMetadataSummary$
+];
+var ModelMonitorConfigSummaryList: StaticListSchema = [1, n0, _MMCSL,
+  0, () => ModelMonitorConfigSummary$
+];
+var ModelMonitorExecutionSummaryList: StaticListSchema = [1, n0, _MMESL,
+  0, () => ModelMonitorExecutionSummary$
+];
+var ModelMonitorScorerStatList: StaticListSchema = [1, n0, _MMSSL,
+  0, () => ModelMonitorScorerStat$
 ];
 var ModelPackageArnList = 64 | 0;
 var ModelPackageContainerDefinitionList: StaticListSchema = [1, n0, _MPCDL,
@@ -12693,6 +13535,14 @@ var MonitoringScheduleList: StaticListSchema = [1, n0, _MSLo,
 ];
 var MonitoringScheduleSummaryList: StaticListSchema = [1, n0, _MSSL,
   0, () => MonitoringScheduleSummary$
+];
+var MoveClusterNodeIds = 64 | 0;
+var MoveClusterNodeLogicalIds = 64 | 0;
+var MoveClusterNodeLogicalIdsErrorList: StaticListSchema = [1, n0, _MCNLIEL,
+  0, () => MoveClusterNodeLogicalIdsError$
+];
+var MoveClusterNodesErrorList: StaticListSchema = [1, n0, _MCNEL,
+  0, () => MoveClusterNodesError$
 ];
 var NeoVpcSecurityGroupIds = 64 | 0;
 var NeoVpcSubnets = 64 | 0;
@@ -12824,6 +13674,9 @@ var ReservedCapacityOfferings: StaticListSchema = [1, n0, _RCOe,
 var ReservedCapacitySummaries: StaticListSchema = [1, n0, _RCS,
   0, () => ReservedCapacitySummary$
 ];
+var ResourceAssociations: StaticListSchema = [1, n0, _RAes,
+  0, () => ResourceAssociation$
+];
 var ResourceCatalogList: StaticListSchema = [1, n0, _RCL,
   0, () => ResourceCatalog$
 ];
@@ -12922,7 +13775,7 @@ var TrialComponentSources: StaticListSchema = [1, n0, _TCSrial,
 var TrialComponentSummaries: StaticListSchema = [1, n0, _TCS,
   0, () => TrialComponentSummary$
 ];
-var TrialSummaries: StaticListSchema = [1, n0, _TSr,
+var TrialSummaries: StaticListSchema = [1, n0, _TSri,
   0, () => TrialSummary$
 ];
 var UltraServers: StaticListSchema = [1, n0, _USl,
@@ -12968,6 +13821,7 @@ var AutoMLInferenceContainerDefinitions: StaticMapSchema = [2, n0, _AMLICD,
 var BatchDescribeModelPackageErrorMap: StaticMapSchema = [2, n0, _BDMPEM,
   0, 0, () => BatchDescribeModelPackageError$
 ];
+var BedrockRequestMetadata = 128 | 0;
 var ClusterKubernetesLabels = 128 | 0;
 var CollectionParameters = 128 | 0;
 var CustomerMetadataMap = 128 | 0;
@@ -12980,6 +13834,9 @@ var FillingTransformations: StaticMapSchema = [2, n0, _FTi,
 var HookParameters = 128 | 0;
 var HyperParameters = 128 | 0;
 var HyperParameterTrainingJobEnvironmentMap = 128 | 0;
+var LeaderboardLabelMap = 128 | 0;
+var LeaderboardMetricMap = 128 | 1;
+var LeaderboardReferenceMap = 128 | 0;
 var LineageEntityParameters = 128 | 0;
 var MapString2048 = 128 | 0;
 var ModelPackageSummaries: StaticMapSchema = [2, n0, _MPS,
@@ -13033,6 +13890,11 @@ export var AutoMLProblemTypeResolvedAttributes$: StaticUnionSchema = [4, n0, _AM
   [_TRA, _TGRA],
   [() => TabularResolvedAttributes$, () => TextGenerationResolvedAttributes$]
 ];
+export var CapacityReservationResourceAssociation$: StaticUnionSchema = [4, n0, _CRRAa,
+  0,
+  [_HPC, _End],
+  [() => CapacityReservationHyperPodClustersAssociation$, () => CapacityReservationEndpointsAssociation$]
+];
 export var ClusterInstanceStorageConfig$: StaticUnionSchema = [4, n0, _CISCl,
   0,
   [_EVC, _FLC, _FOZC],
@@ -13053,15 +13915,25 @@ export var CustomFileSystemConfig$: StaticUnionSchema = [4, n0, _CFSCu,
   [_EFSFSC, _FSLFSC, _SFSC],
   [() => EFSFileSystemConfig$, () => FSxLustreFileSystemConfig$, () => S3FileSystemConfig$]
 ];
+export var EvaluationConfig$: StaticUnionSchema = [4, n0, _ECv,
+  0,
+  [_ECva, _ECL],
+  [() => EvalCriteriaConfig$, () => EvalCriteriaConfigList]
+];
 export var EventMetadata$: StaticUnionSchema = [4, n0, _EMv,
   0,
-  [_Clu, _IGn, _IGS, _Ins, _DCat, _SH],
+  [_Clu, _IGn, _IGSn, _Ins, _DCat, _SH],
   [() => ClusterMetadata$, () => InstanceGroupMetadata$, () => InstanceGroupScalingMetadata$, () => InstanceMetadata$, () => DatabaseConfigurationMetadata$, () => SlurmHealthMetadata$]
 ];
 export var MetricSpecification$: StaticUnionSchema = [4, n0, _MSet,
   0,
   [_Pre, _Cu],
   [() => PredefinedMetricSpecification$, () => CustomizedMetricSpecification$]
+];
+export var MonitoringSource$: StaticUnionSchema = [4, n0, _MSo,
+  0,
+  [_SME, _BMe],
+  [() => SageMakerEndpointSource$, () => BedrockModelSource$]
 ];
 export var OptimizationConfig$: StaticUnionSchema = [4, n0, _OC,
   0,
@@ -13070,7 +13942,7 @@ export var OptimizationConfig$: StaticUnionSchema = [4, n0, _OC,
 ];
 export var ScalingPolicy$: StaticUnionSchema = [4, n0, _SPc,
   0,
-  [_TTa],
+  [_TTar],
   [() => TargetTrackingScalingPolicyConfiguration$]
 ];
 export var TrialComponentParameterValue$: StaticUnionSchema = [4, n0, _TCPV,
@@ -13085,6 +13957,12 @@ export var WorkloadSpec$: StaticUnionSchema = [4, n0, _WS,
 ];
 export var AddAssociation$: StaticOperationSchema = [9, n0, _AAd,
   0, () => AddAssociationRequest$, () => AddAssociationResponse$
+];
+export var AddCandidate$: StaticOperationSchema = [9, n0, _ACd,
+  0, () => AddCandidateRequest$, () => AddCandidateResponse$
+];
+export var AddInferenceGateway$: StaticOperationSchema = [9, n0, _AIG,
+  2, () => AddInferenceGatewayRequest$, () => AddInferenceGatewayResponse$
 ];
 export var AddTags$: StaticOperationSchema = [9, n0, _ATd,
   0, () => AddTagsInput$, () => AddTagsOutput$
@@ -13197,6 +14075,9 @@ export var CreateFeatureGroup$: StaticOperationSchema = [9, n0, _CFG,
 export var CreateFlowDefinition$: StaticOperationSchema = [9, n0, _CFD,
   0, () => CreateFlowDefinitionRequest$, () => CreateFlowDefinitionResponse$
 ];
+export var CreateGlobalInferenceGateway$: StaticOperationSchema = [9, n0, _CGIG,
+  0, () => CreateGlobalInferenceGatewayRequest$, () => CreateGlobalInferenceGatewayResponse$
+];
 export var CreateHub$: StaticOperationSchema = [9, n0, _CHr,
   0, () => CreateHubRequest$, () => CreateHubResponse$
 ];
@@ -13236,6 +14117,9 @@ export var CreateJob$: StaticOperationSchema = [9, n0, _CJ,
 export var CreateLabelingJob$: StaticOperationSchema = [9, n0, _CLJ,
   0, () => CreateLabelingJobRequest$, () => CreateLabelingJobResponse$
 ];
+export var CreateLeaderboard$: StaticOperationSchema = [9, n0, _CLr,
+  0, () => CreateLeaderboardRequest$, () => CreateLeaderboardResponse$
+];
 export var CreateMlflowApp$: StaticOperationSchema = [9, n0, _CMA,
   0, () => CreateMlflowAppRequest$, () => CreateMlflowAppResponse$
 ];
@@ -13256,6 +14140,9 @@ export var CreateModelCardExportJob$: StaticOperationSchema = [9, n0, _CMCEJ,
 ];
 export var CreateModelExplainabilityJobDefinition$: StaticOperationSchema = [9, n0, _CMEJD,
   0, () => CreateModelExplainabilityJobDefinitionRequest$, () => CreateModelExplainabilityJobDefinitionResponse$
+];
+export var CreateModelMonitorConfig$: StaticOperationSchema = [9, n0, _CMMC,
+  0, () => CreateModelMonitorConfigRequest$, () => CreateModelMonitorConfigResponse$
 ];
 export var CreateModelPackage$: StaticOperationSchema = [9, n0, _CMPr,
   0, () => CreateModelPackageInput$, () => CreateModelPackageOutput$
@@ -13365,7 +14252,10 @@ export var DeleteArtifact$: StaticOperationSchema = [9, n0, _DAelete,
 export var DeleteAssociation$: StaticOperationSchema = [9, n0, _DAeletes,
   0, () => DeleteAssociationRequest$, () => DeleteAssociationResponse$
 ];
-export var DeleteCluster$: StaticOperationSchema = [9, n0, _DCel,
+export var DeleteCandidate$: StaticOperationSchema = [9, n0, _DCel,
+  0, () => DeleteCandidateRequest$, () => DeleteCandidateResponse$
+];
+export var DeleteCluster$: StaticOperationSchema = [9, n0, _DCele,
   0, () => DeleteClusterRequest$, () => DeleteClusterResponse$
 ];
 export var DeleteClusterExtension$: StaticOperationSchema = [9, n0, _DCEe,
@@ -13374,7 +14264,7 @@ export var DeleteClusterExtension$: StaticOperationSchema = [9, n0, _DCEe,
 export var DeleteClusterSchedulerConfig$: StaticOperationSchema = [9, n0, _DCSC,
   0, () => DeleteClusterSchedulerConfigRequest$, () => __Unit
 ];
-export var DeleteCodeRepository$: StaticOperationSchema = [9, n0, _DCRelete,
+export var DeleteCodeRepository$: StaticOperationSchema = [9, n0, _DCReleteod,
   0, () => DeleteCodeRepositoryInput$, () => __Unit
 ];
 export var DeleteCompilationJob$: StaticOperationSchema = [9, n0, _DCJ,
@@ -13383,7 +14273,7 @@ export var DeleteCompilationJob$: StaticOperationSchema = [9, n0, _DCJ,
 export var DeleteComputeQuota$: StaticOperationSchema = [9, n0, _DCQ,
   0, () => DeleteComputeQuotaRequest$, () => __Unit
 ];
-export var DeleteContext$: StaticOperationSchema = [9, n0, _DCele,
+export var DeleteContext$: StaticOperationSchema = [9, n0, _DCelet,
   0, () => DeleteContextRequest$, () => DeleteContextResponse$
 ];
 export var DeleteDataQualityJobDefinition$: StaticOperationSchema = [9, n0, _DDQJD,
@@ -13419,6 +14309,9 @@ export var DeleteFeatureGroup$: StaticOperationSchema = [9, n0, _DFG,
 export var DeleteFlowDefinition$: StaticOperationSchema = [9, n0, _DFD,
   0, () => DeleteFlowDefinitionRequest$, () => DeleteFlowDefinitionResponse$
 ];
+export var DeleteGlobalInferenceGateway$: StaticOperationSchema = [9, n0, _DGIG,
+  2, () => DeleteGlobalInferenceGatewayRequest$, () => DeleteGlobalInferenceGatewayResponse$
+];
 export var DeleteHub$: StaticOperationSchema = [9, n0, _DHe,
   0, () => DeleteHubRequest$, () => __Unit
 ];
@@ -13452,6 +14345,9 @@ export var DeleteInferenceRouter$: StaticOperationSchema = [9, n0, _DIRel,
 export var DeleteJob$: StaticOperationSchema = [9, n0, _DJ,
   2, () => DeleteJobRequest$, () => DeleteJobResponse$
 ];
+export var DeleteLeaderboard$: StaticOperationSchema = [9, n0, _DLel,
+  0, () => DeleteLeaderboardRequest$, () => DeleteLeaderboardResponse$
+];
 export var DeleteMlflowApp$: StaticOperationSchema = [9, n0, _DMA,
   0, () => DeleteMlflowAppRequest$, () => DeleteMlflowAppResponse$
 ];
@@ -13469,6 +14365,9 @@ export var DeleteModelCard$: StaticOperationSchema = [9, n0, _DMC,
 ];
 export var DeleteModelExplainabilityJobDefinition$: StaticOperationSchema = [9, n0, _DMEJD,
   0, () => DeleteModelExplainabilityJobDefinitionRequest$, () => __Unit
+];
+export var DeleteModelMonitorConfig$: StaticOperationSchema = [9, n0, _DMMC,
+  2, () => DeleteModelMonitorConfigRequest$, () => DeleteModelMonitorConfigResponse$
 ];
 export var DeleteModelPackage$: StaticOperationSchema = [9, n0, _DMP,
   0, () => DeleteModelPackageInput$, () => __Unit
@@ -13569,6 +14468,9 @@ export var DescribeAutoMLJob$: StaticOperationSchema = [9, n0, _DAMLJ,
 export var DescribeAutoMLJobV2$: StaticOperationSchema = [9, n0, _DAMLJV,
   0, () => DescribeAutoMLJobV2Request$, () => DescribeAutoMLJobV2Response$
 ];
+export var DescribeCapacityReservation$: StaticOperationSchema = [9, n0, _DCRescrib,
+  0, () => DescribeCapacityReservationRequest$, () => DescribeCapacityReservationResponse$
+];
 export var DescribeCluster$: StaticOperationSchema = [9, n0, _DCes,
   0, () => DescribeClusterRequest$, () => DescribeClusterResponse$
 ];
@@ -13587,7 +14489,7 @@ export var DescribeClusterOperation$: StaticOperationSchema = [9, n0, _DCO,
 export var DescribeClusterSchedulerConfig$: StaticOperationSchema = [9, n0, _DCSCe,
   0, () => DescribeClusterSchedulerConfigRequest$, () => DescribeClusterSchedulerConfigResponse$
 ];
-export var DescribeCodeRepository$: StaticOperationSchema = [9, n0, _DCRescrib,
+export var DescribeCodeRepository$: StaticOperationSchema = [9, n0, _DCRescribe,
   0, () => DescribeCodeRepositoryInput$, () => DescribeCodeRepositoryOutput$
 ];
 export var DescribeCompilationJob$: StaticOperationSchema = [9, n0, _DCJe,
@@ -13634,6 +14536,9 @@ export var DescribeFeatureMetadata$: StaticOperationSchema = [9, n0, _DFM,
 ];
 export var DescribeFlowDefinition$: StaticOperationSchema = [9, n0, _DFDe,
   0, () => DescribeFlowDefinitionRequest$, () => DescribeFlowDefinitionResponse$
+];
+export var DescribeGlobalInferenceGateway$: StaticOperationSchema = [9, n0, _DGIGe,
+  0, () => DescribeGlobalInferenceGatewayRequest$, () => DescribeGlobalInferenceGatewayResponse$
 ];
 export var DescribeHub$: StaticOperationSchema = [9, n0, _DHes,
   0, () => DescribeHubRequest$, () => DescribeHubResponse$
@@ -13740,6 +14645,9 @@ export var DescribeProject$: StaticOperationSchema = [9, n0, _DPesc,
 export var DescribeReservedCapacity$: StaticOperationSchema = [9, n0, _DRCesc,
   0, () => DescribeReservedCapacityRequest$, () => DescribeReservedCapacityResponse$
 ];
+export var DescribeResourceAssociations$: StaticOperationSchema = [9, n0, _DRA,
+  0, () => DescribeResourceAssociationsRequest$, () => DescribeResourceAssociationsResponse$
+];
 export var DescribeSpace$: StaticOperationSchema = [9, n0, _DSesc,
   0, () => DescribeSpaceRequest$, () => DescribeSpaceResponse$
 ];
@@ -13794,14 +14702,29 @@ export var EnableSagemakerServicecatalogPortfolio$: StaticOperationSchema = [9, 
 export var ExtendTrainingPlan$: StaticOperationSchema = [9, n0, _ETP,
   0, () => ExtendTrainingPlanRequest$, () => ExtendTrainingPlanResponse$
 ];
+export var GetCandidate$: StaticOperationSchema = [9, n0, _GCe,
+  0, () => GetCandidateRequest$, () => GetCandidateResponse$
+];
+export var GetCapacityReservationUsage$: StaticOperationSchema = [9, n0, _GCRU,
+  0, () => GetCapacityReservationUsageRequest$, () => GetCapacityReservationUsageResponse$
+];
 export var GetDeviceFleetReport$: StaticOperationSchema = [9, n0, _GDFR,
   0, () => GetDeviceFleetReportRequest$, () => GetDeviceFleetReportResponse$
 ];
 export var GetEndpointPolicy$: StaticOperationSchema = [9, n0, _GEP,
   0, () => GetEndpointPolicyRequest$, () => GetEndpointPolicyResponse$
 ];
+export var GetLeaderboard$: StaticOperationSchema = [9, n0, _GL,
+  0, () => GetLeaderboardRequest$, () => GetLeaderboardResponse$
+];
 export var GetLineageGroupPolicy$: StaticOperationSchema = [9, n0, _GLGP,
   0, () => GetLineageGroupPolicyRequest$, () => GetLineageGroupPolicyResponse$
+];
+export var GetModelMonitorConfig$: StaticOperationSchema = [9, n0, _GMMC,
+  0, () => GetModelMonitorConfigRequest$, () => GetModelMonitorConfigResponse$
+];
+export var GetModelMonitorExecution$: StaticOperationSchema = [9, n0, _GMME,
+  0, () => GetModelMonitorExecutionRequest$, () => GetModelMonitorExecutionResponse$
 ];
 export var GetModelPackageGroupPolicy$: StaticOperationSchema = [9, n0, _GMPGP,
   0, () => GetModelPackageGroupPolicyInput$, () => GetModelPackageGroupPolicyOutput$
@@ -13851,8 +14774,14 @@ export var ListAssociations$: StaticOperationSchema = [9, n0, _LAists,
 export var ListAutoMLJobs$: StaticOperationSchema = [9, n0, _LAMLJ,
   0, () => ListAutoMLJobsRequest$, () => ListAutoMLJobsResponse$
 ];
+export var ListCandidates$: StaticOperationSchema = [9, n0, _LCi,
+  0, () => ListCandidatesRequest$, () => ListCandidatesResponse$
+];
 export var ListCandidatesForAutoMLJob$: StaticOperationSchema = [9, n0, _LCFAMLJ,
   0, () => ListCandidatesForAutoMLJobRequest$, () => ListCandidatesForAutoMLJobResponse$
+];
+export var ListCapacityReservations$: StaticOperationSchema = [9, n0, _LCRista,
+  0, () => ListCapacityReservationsRequest$, () => ListCapacityReservationsResponse$
 ];
 export var ListClusterEvents$: StaticOperationSchema = [9, n0, _LCE,
   0, () => ListClusterEventsRequest$, () => ListClusterEventsResponse$
@@ -13869,13 +14798,13 @@ export var ListClusterNodes$: StaticOperationSchema = [9, n0, _LCNi,
 export var ListClusterOperations$: StaticOperationSchema = [9, n0, _LCO,
   0, () => ListClusterOperationsRequest$, () => ListClusterOperationsResponse$
 ];
-export var ListClusters$: StaticOperationSchema = [9, n0, _LCi,
+export var ListClusters$: StaticOperationSchema = [9, n0, _LCis,
   0, () => ListClustersRequest$, () => ListClustersResponse$
 ];
 export var ListClusterSchedulerConfigs$: StaticOperationSchema = [9, n0, _LCSC,
   0, () => ListClusterSchedulerConfigsRequest$, () => ListClusterSchedulerConfigsResponse$
 ];
-export var ListCodeRepositories$: StaticOperationSchema = [9, n0, _LCRisto,
+export var ListCodeRepositories$: StaticOperationSchema = [9, n0, _LCRistod,
   0, () => ListCodeRepositoriesInput$, () => ListCodeRepositoriesOutput$
 ];
 export var ListCompilationJobs$: StaticOperationSchema = [9, n0, _LCJ,
@@ -13884,7 +14813,7 @@ export var ListCompilationJobs$: StaticOperationSchema = [9, n0, _LCJ,
 export var ListComputeQuotas$: StaticOperationSchema = [9, n0, _LCQ,
   0, () => ListComputeQuotasRequest$, () => ListComputeQuotasResponse$
 ];
-export var ListContexts$: StaticOperationSchema = [9, n0, _LCis,
+export var ListContexts$: StaticOperationSchema = [9, n0, _LCist,
   0, () => ListContextsRequest$, () => ListContextsResponse$
 ];
 export var ListDataQualityJobDefinitions$: StaticOperationSchema = [9, n0, _LDQJD,
@@ -13920,6 +14849,9 @@ export var ListFeatureGroups$: StaticOperationSchema = [9, n0, _LFG,
 export var ListFlowDefinitions$: StaticOperationSchema = [9, n0, _LFD,
   0, () => ListFlowDefinitionsRequest$, () => ListFlowDefinitionsResponse$
 ];
+export var ListGlobalInferenceGateways$: StaticOperationSchema = [9, n0, _LGIG,
+  0, () => ListGlobalInferenceGatewaysRequest$, () => ListGlobalInferenceGatewaysResponse$
+];
 export var ListHubContents$: StaticOperationSchema = [9, n0, _LHC,
   0, () => ListHubContentsRequest$, () => ListHubContentsResponse$
 ];
@@ -13947,6 +14879,9 @@ export var ListInferenceComponents$: StaticOperationSchema = [9, n0, _LIC,
 export var ListInferenceExperiments$: StaticOperationSchema = [9, n0, _LIE,
   0, () => ListInferenceExperimentsRequest$, () => ListInferenceExperimentsResponse$
 ];
+export var ListInferenceGateways$: StaticOperationSchema = [9, n0, _LIG,
+  0, () => ListInferenceGatewaysRequest$, () => ListInferenceGatewaysResponse$
+];
 export var ListInferenceRecommendationsJobs$: StaticOperationSchema = [9, n0, _LIRJ,
   0, () => ListInferenceRecommendationsJobsRequest$, () => ListInferenceRecommendationsJobsResponse$
 ];
@@ -13967,6 +14902,9 @@ export var ListLabelingJobs$: StaticOperationSchema = [9, n0, _LLJ,
 ];
 export var ListLabelingJobsForWorkteam$: StaticOperationSchema = [9, n0, _LLJFW,
   0, () => ListLabelingJobsForWorkteamRequest$, () => ListLabelingJobsForWorkteamResponse$
+];
+export var ListLeaderboards$: StaticOperationSchema = [9, n0, _LL,
+  0, () => ListLeaderboardsRequest$, () => ListLeaderboardsResponse$
 ];
 export var ListLineageGroups$: StaticOperationSchema = [9, n0, _LLG,
   0, () => ListLineageGroupsRequest$, () => ListLineageGroupsResponse$
@@ -13994,6 +14932,12 @@ export var ListModelExplainabilityJobDefinitions$: StaticOperationSchema = [9, n
 ];
 export var ListModelMetadata$: StaticOperationSchema = [9, n0, _LMM,
   0, () => ListModelMetadataRequest$, () => ListModelMetadataResponse$
+];
+export var ListModelMonitorConfigs$: StaticOperationSchema = [9, n0, _LMMC,
+  0, () => ListModelMonitorConfigsRequest$, () => ListModelMonitorConfigsResponse$
+];
+export var ListModelMonitorExecutions$: StaticOperationSchema = [9, n0, _LMME,
+  0, () => ListModelMonitorExecutionsRequest$, () => ListModelMonitorExecutionsResponse$
 ];
 export var ListModelPackageGroups$: StaticOperationSchema = [9, n0, _LMPG,
   0, () => ListModelPackageGroupsInput$, () => ListModelPackageGroupsOutput$
@@ -14055,7 +14999,7 @@ export var ListProjects$: StaticOperationSchema = [9, n0, _LPis,
 export var ListResourceCatalogs$: StaticOperationSchema = [9, n0, _LRC,
   0, () => ListResourceCatalogsRequest$, () => ListResourceCatalogsResponse$
 ];
-export var ListSpaces$: StaticOperationSchema = [9, n0, _LS,
+export var ListSpaces$: StaticOperationSchema = [9, n0, _LSi,
   0, () => ListSpacesRequest$, () => ListSpacesResponse$
 ];
 export var ListStageDevices$: StaticOperationSchema = [9, n0, _LSD,
@@ -14103,6 +15047,9 @@ export var ListWorkforces$: StaticOperationSchema = [9, n0, _LW,
 export var ListWorkteams$: StaticOperationSchema = [9, n0, _LWi,
   0, () => ListWorkteamsRequest$, () => ListWorkteamsResponse$
 ];
+export var MoveClusterNodes$: StaticOperationSchema = [9, n0, _MCNo,
+  0, () => MoveClusterNodesRequest$, () => MoveClusterNodesResponse$
+];
 export var PutEndpointPolicy$: StaticOperationSchema = [9, n0, _PEP,
   0, () => PutEndpointPolicyRequest$, () => PutEndpointPolicyResponse$
 ];
@@ -14114,6 +15061,9 @@ export var QueryLineage$: StaticOperationSchema = [9, n0, _QL,
 ];
 export var RegisterDevices$: StaticOperationSchema = [9, n0, _RDe,
   0, () => RegisterDevicesRequest$, () => __Unit
+];
+export var RemoveInferenceGateway$: StaticOperationSchema = [9, n0, _RIGe,
+  2, () => RemoveInferenceGatewayRequest$, () => RemoveInferenceGatewayResponse$
 ];
 export var RenderUiTemplate$: StaticOperationSchema = [9, n0, _RUT,
   0, () => RenderUiTemplateRequest$, () => RenderUiTemplateResponse$
@@ -14217,13 +15167,13 @@ export var StopTrainingSession$: StaticOperationSchema = [9, n0, _STS,
 export var StopTransformJob$: StaticOperationSchema = [9, n0, _STJt,
   0, () => StopTransformJobRequest$, () => __Unit
 ];
-export var UpdateAction$: StaticOperationSchema = [9, n0, _UA,
+export var UpdateAction$: StaticOperationSchema = [9, n0, _UAp,
   0, () => UpdateActionRequest$, () => UpdateActionResponse$
 ];
 export var UpdateAppImageConfig$: StaticOperationSchema = [9, n0, _UAIC,
   0, () => UpdateAppImageConfigRequest$, () => UpdateAppImageConfigResponse$
 ];
-export var UpdateArtifact$: StaticOperationSchema = [9, n0, _UAp,
+export var UpdateArtifact$: StaticOperationSchema = [9, n0, _UApd,
   0, () => UpdateArtifactRequest$, () => UpdateArtifactResponse$
 ];
 export var UpdateCluster$: StaticOperationSchema = [9, n0, _UCp,
@@ -14271,6 +15221,9 @@ export var UpdateFeatureGroup$: StaticOperationSchema = [9, n0, _UFG,
 export var UpdateFeatureMetadata$: StaticOperationSchema = [9, n0, _UFM,
   0, () => UpdateFeatureMetadataRequest$, () => __Unit
 ];
+export var UpdateGlobalInferenceGateway$: StaticOperationSchema = [9, n0, _UGIG,
+  2, () => UpdateGlobalInferenceGatewayRequest$, () => UpdateGlobalInferenceGatewayResponse$
+];
 export var UpdateHub$: StaticOperationSchema = [9, n0, _UH,
   0, () => UpdateHubRequest$, () => UpdateHubResponse$
 ];
@@ -14307,6 +15260,9 @@ export var UpdateMlflowTrackingServer$: StaticOperationSchema = [9, n0, _UMTS,
 export var UpdateModelCard$: StaticOperationSchema = [9, n0, _UMC,
   0, () => UpdateModelCardRequest$, () => UpdateModelCardResponse$
 ];
+export var UpdateModelMonitorConfig$: StaticOperationSchema = [9, n0, _UMMC,
+  0, () => UpdateModelMonitorConfigRequest$, () => UpdateModelMonitorConfigResponse$
+];
 export var UpdateModelPackage$: StaticOperationSchema = [9, n0, _UMP,
   0, () => UpdateModelPackageInput$, () => UpdateModelPackageOutput$
 ];
@@ -14342,6 +15298,9 @@ export var UpdateSpace$: StaticOperationSchema = [9, n0, _USp,
 ];
 export var UpdateTrainingJob$: StaticOperationSchema = [9, n0, _UTJ,
   0, () => UpdateTrainingJobRequest$, () => UpdateTrainingJobResponse$
+];
+export var UpdateTrainingPlan$: StaticOperationSchema = [9, n0, _UTPp,
+  0, () => UpdateTrainingPlanRequest$, () => UpdateTrainingPlanResponse$
 ];
 export var UpdateTrial$: StaticOperationSchema = [9, n0, _UTp,
   0, () => UpdateTrialRequest$, () => UpdateTrialResponse$

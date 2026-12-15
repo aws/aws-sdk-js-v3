@@ -43,7 +43,7 @@ export interface ListVirtualClustersCommandOutput extends ListVirtualClustersRes
  *   createdAfter: new Date("TIMESTAMP"),
  *   createdBefore: new Date("TIMESTAMP"),
  *   states: [ // VirtualClusterStates
- *     "RUNNING" || "TERMINATING" || "TERMINATED" || "ARRESTED",
+ *     "RUNNING" || "TERMINATING" || "TERMINATED" || "ARRESTED" || "SUBMITTED" || "BOOTSTRAPPING" || "TERMINATED_WITH_ERRORS",
  *   ],
  *   maxResults: Number("int"),
  *   nextToken: "STRING_VALUE",
@@ -57,7 +57,7 @@ export interface ListVirtualClustersCommandOutput extends ListVirtualClustersRes
  * //       id: "STRING_VALUE",
  * //       name: "STRING_VALUE",
  * //       arn: "STRING_VALUE",
- * //       state: "RUNNING" || "TERMINATING" || "TERMINATED" || "ARRESTED",
+ * //       state: "RUNNING" || "TERMINATING" || "TERMINATED" || "ARRESTED" || "SUBMITTED" || "BOOTSTRAPPING" || "TERMINATED_WITH_ERRORS",
  * //       containerProvider: { // ContainerProvider
  * //         type: "EKS", // required
  * //         id: "STRING_VALUE", // required
@@ -82,6 +82,8 @@ export interface ListVirtualClustersCommandOutput extends ListVirtualClustersRes
  * //         currentInQueueJobRuns: Number("int"),
  * //         currentConcurrentJobRuns: Number("int"),
  * //       },
+ * //       stateDetails: "STRING_VALUE",
+ * //       failureReason: "INTERNAL_ERROR" || "USER_ERROR" || "VALIDATION_ERROR" || "CLUSTER_UNAVAILABLE",
  * //     },
  * //   ],
  * //   nextToken: "STRING_VALUE",

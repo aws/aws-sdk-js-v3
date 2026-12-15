@@ -230,6 +230,20 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
                     false
                 </hiddenByDefault>
             </operator>
+            <multiAvailabilityZoneStatusDetails>
+                <replicationDataState>
+                    __ReplicationDataState__
+                </replicationDataState>
+                <failoverReadiness>
+                    __FailoverReadiness__
+                </failoverReadiness>
+                <catchupProgress>
+                    0
+                </catchupProgress>
+                <catchupTotalBytes>
+                    0
+                </catchupTotalBytes>
+            </multiAvailabilityZoneStatusDetails>
         </item>
         <item>
             <actionsSet>
@@ -429,6 +443,20 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
                     false
                 </hiddenByDefault>
             </operator>
+            <multiAvailabilityZoneStatusDetails>
+                <replicationDataState>
+                    __ReplicationDataState__
+                </replicationDataState>
+                <failoverReadiness>
+                    __FailoverReadiness__
+                </failoverReadiness>
+                <catchupProgress>
+                    0
+                </catchupProgress>
+                <catchupTotalBytes>
+                    0
+                </catchupTotalBytes>
+            </multiAvailabilityZoneStatusDetails>
         </item>
         <item>
             <actionsSet>
@@ -628,6 +656,20 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
                     false
                 </hiddenByDefault>
             </operator>
+            <multiAvailabilityZoneStatusDetails>
+                <replicationDataState>
+                    __ReplicationDataState__
+                </replicationDataState>
+                <failoverReadiness>
+                    __FailoverReadiness__
+                </failoverReadiness>
+                <catchupProgress>
+                    0
+                </catchupProgress>
+                <catchupTotalBytes>
+                    0
+                </catchupTotalBytes>
+            </multiAvailabilityZoneStatusDetails>
         </item>
     </volumeStatusSet>
 </DescribeVolumeStatusResult>
@@ -728,6 +770,12 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
         Managed: (boolean) false,
         Principal: "__Principal__",
         HiddenByDefault: (boolean) false
+      },
+      MultiAvailabilityZoneStatusDetails: {
+        ReplicationDataState: "__ReplicationDataState__",
+        FailoverReadiness: "__FailoverReadiness__",
+        CatchupProgress: (number) 0,
+        CatchupTotalBytes: (number) 0
       }
     },
     {
@@ -821,6 +869,12 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
         Managed: (boolean) false,
         Principal: "__Principal__",
         HiddenByDefault: (boolean) false
+      },
+      MultiAvailabilityZoneStatusDetails: {
+        ReplicationDataState: "__ReplicationDataState__",
+        FailoverReadiness: "__FailoverReadiness__",
+        CatchupProgress: (number) 0,
+        CatchupTotalBytes: (number) 0
       }
     },
     {
@@ -914,6 +968,12 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
         Managed: (boolean) false,
         Principal: "__Principal__",
         HiddenByDefault: (boolean) false
+      },
+      MultiAvailabilityZoneStatusDetails: {
+        ReplicationDataState: "__ReplicationDataState__",
+        FailoverReadiness: "__FailoverReadiness__",
+        CatchupProgress: (number) 0,
+        CatchupTotalBytes: (number) 0
       }
     }
   ],

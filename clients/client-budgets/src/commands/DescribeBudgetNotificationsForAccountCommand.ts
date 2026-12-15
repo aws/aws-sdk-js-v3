@@ -39,6 +39,9 @@ export interface DescribeBudgetNotificationsForAccountCommandOutput extends Desc
  *   AccountId: "STRING_VALUE", // required
  *   MaxResults: Number("int"),
  *   NextToken: "STRING_VALUE",
+ *   Metrics: [ // MetricsFilter
+ *     "BlendedCost" || "UnblendedCost" || "AmortizedCost" || "NetUnblendedCost" || "NetAmortizedCost" || "UsageQuantity" || "NormalizedUsageAmount" || "Hours" || "PublicOnDemandCost" || "EstimatedContractedCost",
+ *   ],
  * };
  * const command = new DescribeBudgetNotificationsForAccountCommand(input);
  * const response = await client.send(command);
@@ -52,6 +55,7 @@ export interface DescribeBudgetNotificationsForAccountCommandOutput extends Desc
  * //           Threshold: Number("double"), // required
  * //           ThresholdType: "PERCENTAGE" || "ABSOLUTE_VALUE",
  * //           NotificationState: "OK" || "ALARM",
+ * //           InAlarmCount: Number("int"),
  * //         },
  * //       ],
  * //       BudgetName: "STRING_VALUE",

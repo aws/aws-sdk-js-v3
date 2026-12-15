@@ -16,6 +16,57 @@
 
 
 
+
+
+
+
+
+
+
+# 0.1.21 (2026-12-14)
+### Chores
+* **dynamic-client:** update dependencies.
+
+
+
+# 0.1.20 (2026-12-10)
+### Chores
+* **dynamic-client:** update dependencies.
+
+
+
+# 0.1.19 (2026-12-09)
+### Chores
+* **dynamic-client:** update dependencies.
+
+
+
+# 0.1.18 (2026-12-04)
+### Chores
+* **codegen:** sync for credential invalidation retry and imds ([#8459](https://github.com/aws/aws-sdk-js-v3/issues/8459)) ([4230a51](https://github.com/aws/aws-sdk-js-v3/commit/4230a51b8e438c0d04fae83a17853311031d2843))
+### Tests
+* **dynamic-client:** HTTP snapshot diffs and deferred import testing ([#8455](https://github.com/aws/aws-sdk-js-v3/issues/8455)) ([55d9cbd](https://github.com/aws/aws-sdk-js-v3/commit/55d9cbd66f6197228d010ede984477aa5bff57b5))
+
+
+
+# 0.1.17 (2026-12-01)
+### Chores
+* **dynamic-client:** update dependencies.
+
+
+
+# 0.1.16 (2026-11-23)
+### Chores
+* **codegen:** smithy-aws-typescript-codegen 0.56.0 ([#8437](https://github.com/aws/aws-sdk-js-v3/issues/8437)) ([31e0007](https://github.com/aws/aws-sdk-js-v3/commit/31e0007f8f2ab1d64ee41229a383f6916a02b6b2))
+
+
+
+# 0.1.15 (2026-11-21)
+### Chores
+* **dynamic-client:** update dependencies.
+
+
+
 # 0.1.14 (2026-11-11)
 ### Chores
 * **dynamic-client:** update dependencies.

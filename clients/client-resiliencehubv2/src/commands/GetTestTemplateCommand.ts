@@ -34,6 +34,7 @@ export interface GetTestTemplateCommandOutput extends GetTestTemplateResponse, _
  * const client = new Resiliencehubv2Client(config);
  * const input = { // GetTestTemplateRequest
  *   testTemplateArn: "STRING_VALUE", // required
+ *   testTemplateVersion: "STRING_VALUE",
  * };
  * const command = new GetTestTemplateCommand(input);
  * const response = await client.send(command);
@@ -41,7 +42,10 @@ export interface GetTestTemplateCommandOutput extends GetTestTemplateResponse, _
  * //   testTemplate: { // TestTemplate
  * //     testTemplateArn: "STRING_VALUE", // required
  * //     name: "STRING_VALUE", // required
+ * //     testBoundary: "MULTI_REGION" || "AVAILABILITY_ZONE" || "REGION",
+ * //     evaluationCriteria: "RTO" || "SUSTAINED_HEALTH",
  * //     description: "STRING_VALUE",
+ * //     versionDescription: "STRING_VALUE",
  * //     parameters: [ // TestTemplateParameterList
  * //       { // TestTemplateParameter
  * //         name: "STRING_VALUE", // required
@@ -57,8 +61,25 @@ export interface GetTestTemplateCommandOutput extends GetTestTemplateResponse, _
  * //         actionId: "STRING_VALUE", // required
  * //         description: "STRING_VALUE",
  * //         resourceType: "STRING_VALUE", // required
+ * //         actionName: "STRING_VALUE",
+ * //         parameters: { // TestTemplateActionParameters
+ * //           "<keys>": "STRING_VALUE",
+ * //         },
+ * //         startAfter: [ // TestTemplateActionStartAfterList
+ * //           "STRING_VALUE",
+ * //         ],
  * //       },
  * //     ],
+ * //     maxDurationInMinutes: Number("int"),
+ * //     version: "STRING_VALUE",
+ * //     createdAt: new Date("TIMESTAMP"),
+ * //     updatedAt: new Date("TIMESTAMP"),
+ * //     versionCreatedAt: new Date("TIMESTAMP"),
+ * //     tags: { // TagMap
+ * //       "<keys>": "STRING_VALUE",
+ * //     },
+ * //     sharingEnabled: true || false,
+ * //     organizationId: "STRING_VALUE",
  * //   },
  * // };
  *
@@ -78,6 +99,9 @@ export interface GetTestTemplateCommandOutput extends GetTestTemplateResponse, _
  *
  * @throws {@link ResourceNotFoundException} (client fault)
  *  <p>Resource not found.</p>
+ *
+ * @throws {@link ThrottlingException} (client fault)
+ *  <p>Too many requests — rate limit exceeded.</p>
  *
  * @throws {@link ValidationException} (client fault)
  *  <p>Validation error — invalid input parameters.</p>

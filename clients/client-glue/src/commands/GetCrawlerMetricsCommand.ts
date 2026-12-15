@@ -2,7 +2,7 @@
 import type { MetadataBearer as __MetadataBearer } from "@smithy/types";
 
 import { _ep0, _mw0, command } from "../commandBuilder";
-import type { GetCrawlerMetricsRequest, GetCrawlerMetricsResponse } from "../models/models_1";
+import type { GetCrawlerMetricsRequest, GetCrawlerMetricsResponse } from "../models/models_2";
 import { GetCrawlerMetrics$ } from "../schemas/schemas_0";
 
 /**
@@ -52,6 +52,9 @@ export interface GetCrawlerMetricsCommandOutput extends GetCrawlerMetricsRespons
  * //       TablesCreated: Number("int"),
  * //       TablesUpdated: Number("int"),
  * //       TablesDeleted: Number("int"),
+ * //       AssetsCreated: Number("int"),
+ * //       AssetsUpdated: Number("int"),
+ * //       AssetsDeleted: Number("int"),
  * //     },
  * //   ],
  * //   NextToken: "STRING_VALUE",

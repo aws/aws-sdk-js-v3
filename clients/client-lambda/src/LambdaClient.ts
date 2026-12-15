@@ -87,6 +87,7 @@ import type {
   CreateFunctionUrlConfigCommandInput,
   CreateFunctionUrlConfigCommandOutput,
 } from "./commands/CreateFunctionUrlConfigCommand";
+import type { CreateLayerCommandInput, CreateLayerCommandOutput } from "./commands/CreateLayerCommand";
 import type { DeleteAliasCommandInput, DeleteAliasCommandOutput } from "./commands/DeleteAliasCommand";
 import type {
   DeleteCapacityProviderCommandInput,
@@ -121,6 +122,7 @@ import type {
   DeleteFunctionUrlConfigCommandInput,
   DeleteFunctionUrlConfigCommandOutput,
 } from "./commands/DeleteFunctionUrlConfigCommand";
+import type { DeleteLayerCommandInput, DeleteLayerCommandOutput } from "./commands/DeleteLayerCommand";
 import type {
   DeleteLayerVersionCommandInput,
   DeleteLayerVersionCommandOutput,
@@ -191,6 +193,7 @@ import type {
   GetFunctionUrlConfigCommandInput,
   GetFunctionUrlConfigCommandOutput,
 } from "./commands/GetFunctionUrlConfigCommand";
+import type { GetLayerCommandInput, GetLayerCommandOutput } from "./commands/GetLayerCommand";
 import type {
   GetLayerVersionByArnCommandInput,
   GetLayerVersionByArnCommandOutput,
@@ -364,6 +367,7 @@ import type {
   UpdateFunctionUrlConfigCommandInput,
   UpdateFunctionUrlConfigCommandOutput,
 } from "./commands/UpdateFunctionUrlConfigCommand";
+import type { UpdateLayerCommandInput, UpdateLayerCommandOutput } from "./commands/UpdateLayerCommand";
 import {
   type ClientInputEndpointParameters,
   type ClientResolvedEndpointParameters,
@@ -388,6 +392,7 @@ export type ServiceInputTypes =
   | CreateEventSourceMappingCommandInput
   | CreateFunctionCommandInput
   | CreateFunctionUrlConfigCommandInput
+  | CreateLayerCommandInput
   | DeleteAliasCommandInput
   | DeleteCapacityProviderCommandInput
   | DeleteCodeSigningConfigCommandInput
@@ -398,6 +403,7 @@ export type ServiceInputTypes =
   | DeleteFunctionConcurrencyCommandInput
   | DeleteFunctionEventInvokeConfigCommandInput
   | DeleteFunctionUrlConfigCommandInput
+  | DeleteLayerCommandInput
   | DeleteLayerVersionCommandInput
   | DeleteProvisionedConcurrencyConfigCommandInput
   | DeleteResourcePolicyCommandInput
@@ -417,6 +423,7 @@ export type ServiceInputTypes =
   | GetFunctionRecursionConfigCommandInput
   | GetFunctionScalingConfigCommandInput
   | GetFunctionUrlConfigCommandInput
+  | GetLayerCommandInput
   | GetLayerVersionByArnCommandInput
   | GetLayerVersionCommandInput
   | GetLayerVersionPolicyCommandInput
@@ -469,7 +476,8 @@ export type ServiceInputTypes =
   | UpdateFunctionCodeCommandInput
   | UpdateFunctionConfigurationCommandInput
   | UpdateFunctionEventInvokeConfigCommandInput
-  | UpdateFunctionUrlConfigCommandInput;
+  | UpdateFunctionUrlConfigCommandInput
+  | UpdateLayerCommandInput;
 
 /**
  * @public
@@ -484,6 +492,7 @@ export type ServiceOutputTypes =
   | CreateEventSourceMappingCommandOutput
   | CreateFunctionCommandOutput
   | CreateFunctionUrlConfigCommandOutput
+  | CreateLayerCommandOutput
   | DeleteAliasCommandOutput
   | DeleteCapacityProviderCommandOutput
   | DeleteCodeSigningConfigCommandOutput
@@ -494,6 +503,7 @@ export type ServiceOutputTypes =
   | DeleteFunctionConcurrencyCommandOutput
   | DeleteFunctionEventInvokeConfigCommandOutput
   | DeleteFunctionUrlConfigCommandOutput
+  | DeleteLayerCommandOutput
   | DeleteLayerVersionCommandOutput
   | DeleteProvisionedConcurrencyConfigCommandOutput
   | DeleteResourcePolicyCommandOutput
@@ -513,6 +523,7 @@ export type ServiceOutputTypes =
   | GetFunctionRecursionConfigCommandOutput
   | GetFunctionScalingConfigCommandOutput
   | GetFunctionUrlConfigCommandOutput
+  | GetLayerCommandOutput
   | GetLayerVersionByArnCommandOutput
   | GetLayerVersionCommandOutput
   | GetLayerVersionPolicyCommandOutput
@@ -565,7 +576,8 @@ export type ServiceOutputTypes =
   | UpdateFunctionCodeCommandOutput
   | UpdateFunctionConfigurationCommandOutput
   | UpdateFunctionEventInvokeConfigCommandOutput
-  | UpdateFunctionUrlConfigCommandOutput;
+  | UpdateFunctionUrlConfigCommandOutput
+  | UpdateLayerCommandOutput;
 
 /**
  * @public

@@ -66,6 +66,7 @@ export interface UpdateWorkflowCommandOutput extends UpdateWorkflowResponse, __M
  *     },
  *   },
  *   TriggerMode: "STRING_VALUE",
+ *   OnBehalfOf: "EXECUTION_ROLE" || "ORIGIN_IDENTITY",
  * };
  * const command = new UpdateWorkflowCommand(input);
  * const response = await client.send(command);

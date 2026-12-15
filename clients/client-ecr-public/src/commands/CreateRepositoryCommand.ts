@@ -23,8 +23,8 @@ export interface CreateRepositoryCommandInput extends CreateRepositoryRequest {}
 export interface CreateRepositoryCommandOutput extends CreateRepositoryResponse, __MetadataBearer {}
 
 /**
- * <p>Creates a repository in a public registry. For more information, see <a href="https://docs.aws.amazon.com/AmazonECR/latest/userguide/Repositories.html">Amazon ECR
- *             repositories</a> in the <i>Amazon Elastic Container Registry User Guide</i>.</p>
+ * <p>Creates a repository in a public registry. For more information, see <a href="https://docs.aws.amazon.com/AmazonECR/latest/public/public-repositories.html">Public
+ *             repositories</a> in the <i>Amazon Elastic Container Registry Public User Guide</i>.</p>
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -46,6 +46,9 @@ export interface CreateRepositoryCommandOutput extends CreateRepositoryResponse,
  *     logoImageBlob: new Uint8Array(), // e.g. Buffer.from("") or new TextEncoder().encode("")
  *     aboutText: "STRING_VALUE",
  *     usageText: "STRING_VALUE",
+ *     categories: [ // CategoryList
+ *       "BASE_IMAGES" || "APPLICATION_RUNTIMES" || "DATABASES" || "AI_ML" || "NETWORKING" || "SECURITY" || "MONITORING" || "CI_CD_TOOLS" || "KUBERNETES_EXTENSIONS" || "WEB_SERVERS" || "STREAMING",
+ *     ],
  *   },
  *   tags: [ // TagList
  *     { // Tag
@@ -63,6 +66,12 @@ export interface CreateRepositoryCommandOutput extends CreateRepositoryResponse,
  * //     repositoryName: "STRING_VALUE",
  * //     repositoryUri: "STRING_VALUE",
  * //     createdAt: new Date("TIMESTAMP"),
+ * //     associatedRepositories: [ // AssociatedRepositoryList
+ * //       { // AssociatedRepository
+ * //         repositoryName: "STRING_VALUE",
+ * //         repositoryType: "FREE" || "PREMIUM",
+ * //       },
+ * //     ],
  * //   },
  * //   catalogData: { // RepositoryCatalogData
  * //     description: "STRING_VALUE",
@@ -76,6 +85,15 @@ export interface CreateRepositoryCommandOutput extends CreateRepositoryResponse,
  * //     aboutText: "STRING_VALUE",
  * //     usageText: "STRING_VALUE",
  * //     marketplaceCertified: true || false,
+ * //     categories: [ // CategoryList
+ * //       "BASE_IMAGES" || "APPLICATION_RUNTIMES" || "DATABASES" || "AI_ML" || "NETWORKING" || "SECURITY" || "MONITORING" || "CI_CD_TOOLS" || "KUBERNETES_EXTENSIONS" || "WEB_SERVERS" || "STREAMING",
+ * //     ],
+ * //     badges: [ // BadgeList
+ * //       "FIPS" || "STIG" || "SIGNED" || "SBOM" || "CIS",
+ * //     ],
+ * //     artifactTypes: [ // RepositoryArtifactTypeList
+ * //       "IMAGE" || "HELM",
+ * //     ],
  * //   },
  * // };
  *
@@ -96,21 +114,25 @@ export interface CreateRepositoryCommandOutput extends CreateRepositoryResponse,
  *
  * @throws {@link LimitExceededException} (client fault)
  *  <p>The operation didn't succeed because it would have exceeded a service limit for your
- *          account. For more information, see <a href="https://docs.aws.amazon.com/AmazonECR/latest/userguide/service-quotas.html">Amazon ECR Service Quotas</a> in the
- *          Amazon Elastic Container Registry User Guide.</p>
+ *          account. For more information, see <a href="https://docs.aws.amazon.com/AmazonECR/latest/public/public-service-quotas.html">Amazon ECR Public service
+ *             quotas</a> in the Amazon Elastic Container Registry Public User Guide.</p>
  *
  * @throws {@link RepositoryAlreadyExistsException} (client fault)
- *  <p>The specified repository already exists in the specified registry.</p>
+ *  <p>The specified repository already exists in the specified registry. Choose a different
+ *          repository name, or use the existing repository.</p>
  *
  * @throws {@link ServerException} (server fault)
- *  <p>These errors are usually caused by a server-side issue.</p>
+ *  <p>These errors are usually caused by a server-side issue. Retry the request. If it
+ *          continues to fail, contact Amazon Web Services Support.</p>
  *
  * @throws {@link TooManyTagsException} (client fault)
- *  <p>The list of tags on the repository is over the limit. The maximum number of tags that
- *          can be applied to a repository is 50.</p>
+ *  <p>The list of tags on the repository is over the limit. A repository can have up to
+ *          50 tags. Remove tags with <code>UntagResource</code>, or specify fewer tags, then
+ *          try again.</p>
  *
  * @throws {@link UnsupportedCommandException} (client fault)
- *  <p>The action isn't supported in this Region.</p>
+ *  <p>The action isn't supported in this Region. Check that the action is available in the
+ *          Amazon Web Services Region that you're using, and try again in a supported Region.</p>
  *
  * @throws {@link ECRPUBLICServiceException}
  * <p>Base exception class for all service exceptions from ECRPUBLIC service.</p>

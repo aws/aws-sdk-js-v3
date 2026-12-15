@@ -148,11 +148,14 @@ export interface IssueCertificateCommandOutput extends IssueCertificateResponse,
  *     Type: "END_DATE" || "ABSOLUTE" || "DAYS" || "MONTHS" || "YEARS", // required
  *   },
  *   IdempotencyToken: "STRING_VALUE",
+ *   ReturnValues: "ARN" || "CERTIFICATE",
  * };
  * const command = new IssueCertificateCommand(input);
  * const response = await client.send(command);
  * // { // IssueCertificateResponse
  * //   CertificateArn: "STRING_VALUE",
+ * //   Certificate: "STRING_VALUE",
+ * //   CertificateChain: "STRING_VALUE",
  * // };
  *
  * ```
@@ -162,6 +165,9 @@ export interface IssueCertificateCommandOutput extends IssueCertificateResponse,
  * @see {@link IssueCertificateCommandInput} for command's `input` shape.
  * @see {@link IssueCertificateCommandOutput} for command's `response` shape.
  * @see {@link ACMPCAClientResolvedConfig | config} for ACMPCAClient's `config` shape.
+ *
+ * @throws {@link ConflictException} (client fault)
+ *  <p>The request was rejected because it conflicts with the current state of the specified resource.</p>
  *
  * @throws {@link InvalidArgsException} (client fault)
  *  <p>One or more of the specified arguments was not valid.</p>
@@ -177,6 +183,12 @@ export interface IssueCertificateCommandOutput extends IssueCertificateResponse,
  *
  * @throws {@link MalformedCSRException} (client fault)
  *  <p>The certificate signing request is invalid.</p>
+ *
+ * @throws {@link RequestFailedException} (client fault)
+ *  <p>The request has failed for an unspecified reason.</p>
+ *
+ * @throws {@link RequestInProgressException} (client fault)
+ *  <p>Your request is already in progress.</p>
  *
  * @throws {@link ResourceNotFoundException} (client fault)
  *  <p>A resource such as a private CA, S3 bucket, certificate, audit report, or policy cannot be found.</p>

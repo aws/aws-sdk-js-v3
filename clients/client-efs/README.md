@@ -202,6 +202,13 @@ CreateFileSystem
 </details>
 <details>
 <summary>
+CreateMountSession
+</summary>
+
+[Command API Reference](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/client/efs/command/CreateMountSessionCommand/) / [Input](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-efs/Interface/CreateMountSessionCommandInput/) / [Output](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-efs/Interface/CreateMountSessionCommandOutput/)
+</details>
+<details>
+<summary>
 CreateMountTarget
 </summary>
 

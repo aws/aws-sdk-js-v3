@@ -41,6 +41,7 @@ export interface PutImageCommandOutput extends PutImageResponse, __MetadataBeare
  * const input = { // PutImageRequest
  *   registryId: "STRING_VALUE",
  *   repositoryName: "STRING_VALUE", // required
+ *   repositoryType: "FREE" || "PREMIUM",
  *   imageManifest: "STRING_VALUE", // required
  *   imageManifestMediaType: "STRING_VALUE",
  *   imageTag: "STRING_VALUE",
@@ -52,12 +53,14 @@ export interface PutImageCommandOutput extends PutImageResponse, __MetadataBeare
  * //   image: { // Image
  * //     registryId: "STRING_VALUE",
  * //     repositoryName: "STRING_VALUE",
+ * //     repositoryType: "FREE" || "PREMIUM",
  * //     imageId: { // ImageIdentifier
  * //       imageDigest: "STRING_VALUE",
  * //       imageTag: "STRING_VALUE",
  * //     },
  * //     imageManifest: "STRING_VALUE",
  * //     imageManifestMediaType: "STRING_VALUE",
+ * //     subjectManifestDigest: "STRING_VALUE",
  * //   },
  * // };
  *
@@ -68,6 +71,10 @@ export interface PutImageCommandOutput extends PutImageResponse, __MetadataBeare
  * @see {@link PutImageCommandInput} for command's `input` shape.
  * @see {@link PutImageCommandOutput} for command's `response` shape.
  * @see {@link ECRPUBLICClientResolvedConfig | config} for ECRPUBLICClient's `config` shape.
+ *
+ * @throws {@link ConflictException} (client fault)
+ *  <p>Another operation is in progress on the same resource. Wait and then retry the
+ *          request.</p>
  *
  * @throws {@link ImageAlreadyExistsException} (client fault)
  *  <p>The specified image has already been pushed, and there were no changes to the manifest
@@ -91,8 +98,8 @@ export interface PutImageCommandOutput extends PutImageResponse, __MetadataBeare
  *
  * @throws {@link LimitExceededException} (client fault)
  *  <p>The operation didn't succeed because it would have exceeded a service limit for your
- *          account. For more information, see <a href="https://docs.aws.amazon.com/AmazonECR/latest/userguide/service-quotas.html">Amazon ECR Service Quotas</a> in the
- *          Amazon Elastic Container Registry User Guide.</p>
+ *          account. For more information, see <a href="https://docs.aws.amazon.com/AmazonECR/latest/public/public-service-quotas.html">Amazon ECR Public service
+ *             quotas</a> in the Amazon Elastic Container Registry Public User Guide.</p>
  *
  * @throws {@link ReferencedImagesNotFoundException} (client fault)
  *  <p>The manifest list is referencing an image that doesn't exist.</p>
@@ -105,10 +112,16 @@ export interface PutImageCommandOutput extends PutImageResponse, __MetadataBeare
  *          and ensure that you're performing operations on the correct registry.</p>
  *
  * @throws {@link ServerException} (server fault)
- *  <p>These errors are usually caused by a server-side issue.</p>
+ *  <p>These errors are usually caused by a server-side issue. Retry the request. If it
+ *          continues to fail, contact Amazon Web Services Support.</p>
  *
  * @throws {@link UnsupportedCommandException} (client fault)
- *  <p>The action isn't supported in this Region.</p>
+ *  <p>The action isn't supported in this Region. Check that the action is available in the
+ *          Amazon Web Services Region that you're using, and try again in a supported Region.</p>
+ *
+ * @throws {@link ValidationException} (client fault)
+ *  <p>There was an error validating the request. Check the request parameters and try
+ *          again.</p>
  *
  * @throws {@link ECRPUBLICServiceException}
  * <p>Base exception class for all service exceptions from ECRPUBLIC service.</p>

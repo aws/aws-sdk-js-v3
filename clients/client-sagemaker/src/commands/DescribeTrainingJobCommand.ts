@@ -324,6 +324,20 @@ export interface DescribeTrainingJobCommandOutput extends DescribeTrainingJobRes
  * //     MaxEpoch: Number("long"),
  * //   },
  * //   OutputModelPackageArn: "STRING_VALUE",
+ * //   DetailedObservabilityConfig: { // DetailedObservabilityConfig
+ * //     DcgmMetrics: { // DcgmMetrics
+ * //       MetricLevel: "DISABLED" || "BASIC" || "ADVANCED", // required
+ * //     },
+ * //     HostMetrics: { // HostMetrics
+ * //       MetricLevel: "DISABLED" || "BASIC" || "ADVANCED", // required
+ * //     },
+ * //     NcclMetrics: { // NcclMetrics
+ * //       MetricLevel: "DISABLED" || "ENABLED", // required
+ * //     },
+ * //     NetworkMetrics: { // NetworkMetrics
+ * //       MetricLevel: "DISABLED" || "ENABLED", // required
+ * //     },
+ * //   },
  * // };
  *
  * ```

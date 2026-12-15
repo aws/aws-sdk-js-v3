@@ -40,7 +40,7 @@ export interface GetPaymentCredentialProviderCommandOutput extends GetPaymentCre
  * // { // GetPaymentCredentialProviderResponse
  * //   name: "STRING_VALUE", // required
  * //   credentialProviderArn: "STRING_VALUE", // required
- * //   credentialProviderVendor: "CoinbaseCDP" || "StripePrivy", // required
+ * //   credentialProviderVendor: "CoinbaseCDP" || "StripePrivy" || "Stripe" || "PayPal" || "AmazonPay", // required
  * //   providerConfigurationOutput: { // PaymentProviderConfigurationOutput Union: only one key present
  * //     coinbaseCdpConfiguration: { // CoinbaseCdpConfigurationOutput
  * //       apiKeyId: "STRING_VALUE", // required
@@ -68,6 +68,31 @@ export interface GetPaymentCredentialProviderCommandOutput extends GetPaymentCre
  * //       authorizationPrivateKeyJsonKey: "STRING_VALUE",
  * //       authorizationPrivateKeySource: "MANAGED" || "EXTERNAL",
  * //       authorizationId: "STRING_VALUE", // required
+ * //     },
+ * //     stripeConfiguration: { // StripeConfigurationOutput
+ * //       restrictedKeyArn: {
+ * //         secretArn: "STRING_VALUE", // required
+ * //       },
+ * //       restrictedKeyJsonKey: "STRING_VALUE",
+ * //       restrictedKeySource: "MANAGED" || "EXTERNAL",
+ * //       connectedAccountId: "STRING_VALUE",
+ * //       publishableKey: "STRING_VALUE",
+ * //     },
+ * //     payPalConfiguration: { // PayPalConfigurationOutput
+ * //       clientId: "STRING_VALUE", // required
+ * //       clientSecretArn: "<Secret>", // required
+ * //       clientSecretJsonKey: "STRING_VALUE",
+ * //       clientSecretSource: "MANAGED" || "EXTERNAL",
+ * //       environment: "LIVE" || "SANDBOX", // required
+ * //     },
+ * //     amazonPayConfiguration: { // AmazonPayConfigurationOutput
+ * //       merchantId: "STRING_VALUE", // required
+ * //       storeId: "STRING_VALUE", // required
+ * //       authorizationTokenArn: "<Secret>", // required
+ * //       authorizationTokenJsonKey: "STRING_VALUE",
+ * //       authorizationTokenSource: "MANAGED" || "EXTERNAL",
+ * //       environment: "LIVE" || "SANDBOX", // required
+ * //       amazonPayRegion: "NA" || "EU",
  * //     },
  * //   },
  * //   createdTime: new Date("TIMESTAMP"), // required

@@ -1,5 +1,9 @@
 // smithy-typescript generated code
+import type { DocumentType as __DocumentType } from "@smithy/types";
+
 import type {
+  AmazonPayEnvironmentType,
+  AmazonPayRegionType,
   CoinbaseCdpSecret,
   DescriptorType,
   EnforcementMode,
@@ -12,8 +16,10 @@ import type {
   PaymentCredentialProviderVendorType,
   PaymentManagerStatus,
   PaymentsAuthorizerType,
+  PayPalEnvironmentType,
   PolicyEngineStatus,
   PolicyGenerationStatus,
+  PolicyInformationProviderParameterTypeName,
   PolicyStatus,
   PolicyValidationMode,
   RegistryAuthorizerType,
@@ -61,6 +67,293 @@ import type {
   S3Configuration,
   UpdatedAuthorizerConfiguration,
 } from "./models_1";
+
+/**
+ * @public
+ */
+export interface CreateOnlineEvaluationConfigRequest {
+  /**
+   * <p>A unique, case-sensitive identifier to ensure that the API request completes no more than one time. If you don't specify this field, a value is randomly generated for you. If this token matches a previous request, the service ignores the request, but doesn't return an error. For more information, see <a href="https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Run_Instance_Idempotency.html">Ensuring idempotency</a>.</p>
+   * @public
+   */
+  clientToken?: string | undefined;
+
+  /**
+   * <p> The name of the online evaluation configuration. Must be unique within your account. </p>
+   * @public
+   */
+  onlineEvaluationConfigName: string | undefined;
+
+  /**
+   * <p> The description of the online evaluation configuration that explains its monitoring purpose and scope. </p>
+   * @public
+   */
+  description?: string | undefined;
+
+  /**
+   * <p> The evaluation rule that defines sampling configuration, filters, and session detection settings for the online evaluation. </p>
+   * @public
+   */
+  rule: Rule | undefined;
+
+  /**
+   * <p> The data source configuration that specifies CloudWatch log groups and service names to monitor for agent traces. </p>
+   * @public
+   */
+  dataSourceConfig: DataSourceConfig | undefined;
+
+  /**
+   * <p> The list of evaluators to apply during online evaluation. Can include both built-in evaluators and custom evaluators created with <code>CreateEvaluator</code>. </p>
+   * @public
+   */
+  evaluators?: EvaluatorReference[] | undefined;
+
+  /**
+   * <p>The list of insight types to run against agent sessions.</p>
+   * @public
+   */
+  insights?: Insight[] | undefined;
+
+  /**
+   * <p>Configuration for periodic batch evaluation clustering of insight results.</p>
+   * @public
+   */
+  clusteringConfig?: ClusteringConfig | undefined;
+
+  /**
+   * <p> The configuration that specifies where evaluation results should be written for monitoring and analysis. </p>
+   * @public
+   */
+  outputConfig?: OutputConfig | undefined;
+
+  /**
+   * <p> The Amazon Resource Name (ARN) of the IAM role that grants permissions to read from CloudWatch logs, write evaluation results, and invoke Amazon Bedrock models for evaluation. If the configuration references evaluators encrypted with a customer managed KMS key, this role must also have <code>kms:Decrypt</code> permission on the KMS key. The service validates this permission at configuration creation time. For more information, see <a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/evaluations-encryption.html">Encryption at rest for AgentCore Evaluations</a>. </p>
+   * @public
+   */
+  evaluationExecutionRoleArn: string | undefined;
+
+  /**
+   * <p> Whether to enable the online evaluation configuration immediately upon creation. If true, evaluation begins automatically. </p>
+   * @public
+   */
+  enableOnCreate: boolean | undefined;
+
+  /**
+   * <p>A map of tag keys and values to assign to an AgentCore Online Evaluation Config. Tags enable you to categorize your resources in different ways, for example, by purpose, owner, or environment.</p>
+   * @public
+   */
+  tags?: Record<string, string> | undefined;
+}
+
+/**
+ * @public
+ */
+export interface CreateOnlineEvaluationConfigResponse {
+  /**
+   * <p> The Amazon Resource Name (ARN) of the created online evaluation configuration. </p>
+   * @public
+   */
+  onlineEvaluationConfigArn: string | undefined;
+
+  /**
+   * <p> The unique identifier of the created online evaluation configuration. </p>
+   * @public
+   */
+  onlineEvaluationConfigId: string | undefined;
+
+  /**
+   * <p> The timestamp when the online evaluation configuration was created. </p>
+   * @public
+   */
+  createdAt: Date | undefined;
+
+  /**
+   * <p> The configuration that specifies where evaluation results should be written for monitoring and analysis. </p>
+   * @public
+   */
+  outputConfig?: OutputConfig | undefined;
+
+  /**
+   * <p> The status of the online evaluation configuration. </p>
+   * @public
+   */
+  status: OnlineEvaluationConfigStatus | undefined;
+
+  /**
+   * <p> The execution status indicating whether the online evaluation is currently running. </p>
+   * @public
+   */
+  executionStatus: OnlineEvaluationExecutionStatus | undefined;
+
+  /**
+   * <p> The reason for failure if the online evaluation configuration creation or execution failed. </p>
+   * @public
+   */
+  failureReason?: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface DeleteOnlineEvaluationConfigRequest {
+  /**
+   * <p> The unique identifier of the online evaluation configuration to delete. </p>
+   * @public
+   */
+  onlineEvaluationConfigId: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface DeleteOnlineEvaluationConfigResponse {
+  /**
+   * <p> The Amazon Resource Name (ARN) of the deleted online evaluation configuration. </p>
+   * @public
+   */
+  onlineEvaluationConfigArn: string | undefined;
+
+  /**
+   * <p> The unique identifier of the deleted online evaluation configuration. </p>
+   * @public
+   */
+  onlineEvaluationConfigId: string | undefined;
+
+  /**
+   * <p> The status of the online evaluation configuration deletion operation. </p>
+   * @public
+   */
+  status: OnlineEvaluationConfigStatus | undefined;
+}
+
+/**
+ * @public
+ */
+export interface GetOnlineEvaluationConfigRequest {
+  /**
+   * <p> The unique identifier of the online evaluation configuration to retrieve. </p>
+   * @public
+   */
+  onlineEvaluationConfigId: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface GetOnlineEvaluationConfigResponse {
+  /**
+   * <p> The Amazon Resource Name (ARN) of the online evaluation configuration. </p>
+   * @public
+   */
+  onlineEvaluationConfigArn: string | undefined;
+
+  /**
+   * <p> The unique identifier of the online evaluation configuration. </p>
+   * @public
+   */
+  onlineEvaluationConfigId: string | undefined;
+
+  /**
+   * <p> The name of the online evaluation configuration. </p>
+   * @public
+   */
+  onlineEvaluationConfigName: string | undefined;
+
+  /**
+   * <p> The description of the online evaluation configuration. </p>
+   * @public
+   */
+  description?: string | undefined;
+
+  /**
+   * <p> The evaluation rule containing sampling configuration, filters, and session settings. </p>
+   * @public
+   */
+  rule: Rule | undefined;
+
+  /**
+   * <p> The data source configuration specifying CloudWatch log groups and service names to monitor. </p>
+   * @public
+   */
+  dataSourceConfig: DataSourceConfig | undefined;
+
+  /**
+   * <p> The list of evaluators applied during online evaluation. </p>
+   * @public
+   */
+  evaluators?: EvaluatorReference[] | undefined;
+
+  /**
+   * <p>The list of insight types configured for this evaluation.</p>
+   * @public
+   */
+  insights?: Insight[] | undefined;
+
+  /**
+   * <p>The clustering configuration for periodic batch evaluation.</p>
+   * @public
+   */
+  clusteringConfig?: ClusteringConfig | undefined;
+
+  /**
+   * <p> The output configuration specifying where evaluation results are written. </p>
+   * @public
+   */
+  outputConfig?: OutputConfig | undefined;
+
+  /**
+   * <p> The Amazon Resource Name (ARN) of the IAM role used for evaluation execution. </p>
+   * @public
+   */
+  evaluationExecutionRoleArn?: string | undefined;
+
+  /**
+   * <p> The status of the online evaluation configuration. </p>
+   * @public
+   */
+  status: OnlineEvaluationConfigStatus | undefined;
+
+  /**
+   * <p> The execution status indicating whether the online evaluation is currently running. </p>
+   * @public
+   */
+  executionStatus: OnlineEvaluationExecutionStatus | undefined;
+
+  /**
+   * <p> The timestamp when the online evaluation configuration was created. </p>
+   * @public
+   */
+  createdAt: Date | undefined;
+
+  /**
+   * <p> The timestamp when the online evaluation configuration was last updated. </p>
+   * @public
+   */
+  updatedAt: Date | undefined;
+
+  /**
+   * <p> The reason for failure if the online evaluation configuration execution failed. </p>
+   * @public
+   */
+  failureReason?: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface ListOnlineEvaluationConfigsRequest {
+  /**
+   * <p> The pagination token from a previous request to retrieve the next page of results. </p>
+   * @public
+   */
+  nextToken?: string | undefined;
+
+  /**
+   * <p> The maximum number of online evaluation configurations to return in a single response. </p>
+   * @public
+   */
+  maxResults?: number | undefined;
+}
 
 /**
  * <p> The summary information about an online evaluation configuration, including basic metadata and execution status. </p>
@@ -264,6 +557,63 @@ export interface UpdateOnlineEvaluationConfigResponse {
 }
 
 /**
+ * Amazon Pay configuration - AgentCore is a hosted Solution Provider (SP). The merchant grants SP
+ * access in Seller Central out of band, then shares merchantId, storeId, and authorizationToken:
+ * either the MWSAuthToken (amzn.mws.) from the grant, or the delegated token from the V2
+ * authorization-token exchange. The vend exchanges an MWSAuthToken with the AgentCore Payments
+ * live SP key, signs each call (AMZN-PAY-RSASSA-PSS-V2) with the SP KMS key named on the vend
+ * request, and sends the delegated token in the X-Amz-Pay-AuthToken header.
+ * https://developer.amazon.com/docs/amazon-pay-registration/token-exchange.html
+ * @public
+ */
+export interface AmazonPayConfigurationInput {
+  /**
+   * Amazon Pay merchant ID (Seller ID) of the merchant account.
+   * @public
+   */
+  merchantId: string | undefined;
+
+  /**
+   * Amazon Pay client store ID of the merchant's store.
+   * @public
+   */
+  storeId: string | undefined;
+
+  /**
+   * Inline MWSAuthToken or delegated authorization token (MANAGED). Mutually exclusive with
+   * authorizationTokenConfig. AgentCore stores it as given and exchanges an MWSAuthToken at vend.
+   * @public
+   */
+  authorizationToken?: string | undefined;
+
+  /**
+   * Where the authorization token is stored: MANAGED by AgentCore or EXTERNAL in your Secrets Manager secret.
+   * @public
+   */
+  authorizationTokenSource?: SecretSourceType | undefined;
+
+  /**
+   * Reference to your Secrets Manager secret that holds the authorization token (EXTERNAL). Mutually
+   * exclusive with authorizationToken.
+   * @public
+   */
+  authorizationTokenConfig?: SecretReference | undefined;
+
+  /**
+   * Amazon Pay environment: LIVE or SANDBOX.
+   * @public
+   */
+  environment: AmazonPayEnvironmentType | undefined;
+
+  /**
+   * The Amazon Pay region the merchant's authorization token belongs to (NA or EU). AgentCore
+   * uses it to pick the Amazon Pay API host and the x-amz-pay-region value.
+   * @public
+   */
+  amazonPayRegion: AmazonPayRegionType | undefined;
+}
+
+/**
  * <p>Coinbase CDP configuration — credentials provided by Coinbase Developer Platform.</p>
  * @public
  */
@@ -309,6 +659,89 @@ export interface CoinbaseCdpConfigurationInput {
    * @public
    */
   walletSecretConfig?: SecretReference | undefined;
+}
+
+/**
+ * PayPal configuration - the merchant's own PayPal REST app (clientId/clientSecret created in the
+ * PayPal Developer Dashboard). AgentCore mints a short-lived OAuth2 access token from these
+ * credentials when you request a token. https://developer.paypal.com/api/rest/
+ * @public
+ */
+export interface PayPalConfigurationInput {
+  /**
+   * PayPal REST app client ID.
+   * @public
+   */
+  clientId: string | undefined;
+
+  /**
+   * Inline client secret. AgentCore stores it for you (clientSecretSource MANAGED). Mutually
+   * exclusive with clientSecretConfig.
+   * @public
+   */
+  clientSecret?: string | undefined;
+
+  /**
+   * Where the client secret is stored: MANAGED (inline) or EXTERNAL (Secrets Manager reference).
+   * @public
+   */
+  clientSecretSource?: SecretSourceType | undefined;
+
+  /**
+   * Reference to your Secrets Manager secret that holds the client secret (EXTERNAL). Mutually
+   * exclusive with clientSecret.
+   * @public
+   */
+  clientSecretConfig?: SecretReference | undefined;
+
+  /**
+   * PayPal environment: LIVE or SANDBOX.
+   * @public
+   */
+  environment: PayPalEnvironmentType | undefined;
+}
+
+/**
+ * Stripe configuration - a restricted key the merchant creates in the Stripe Dashboard.
+ * Stripe documents these as restricted API keys: https://docs.stripe.com/keys/restricted-api-keys
+ *
+ * The key is supplied only as a Secrets Manager reference. AgentCore accepts a restricted key
+ * (`rk_live_*` or `rk_test_*`) and rejects a secret key (`sk_*`) or a publishable key (`pk_*`).
+ * Rotate by pointing restrictedKeyConfig at a new secret version.
+ * @public
+ */
+export interface StripeConfigurationInput {
+  /**
+   * The restricted key value, supplied inline. Use this when AgentCore should own the secret
+   * (MANAGED): the service stores the value in a service-linked Secrets Manager secret.
+   * Mutually exclusive with restrictedKeyConfig.
+   * @public
+   */
+  restrictedKey?: string | undefined;
+
+  /**
+   * Who owns the Secrets Manager secret: MANAGED for AgentCore, EXTERNAL for the merchant.
+   * Optional — supply restrictedKey inline and MANAGED is implied, matching CoinbaseCDP
+   * and StripePrivy.
+   * @public
+   */
+  restrictedKeySource?: SecretSourceType | undefined;
+
+  /**
+   * Secrets Manager reference to a restricted key the merchant owns (EXTERNAL). Preferred over
+   * restrictedKey: the value never travels through this API, so it stays out of the CloudTrail
+   * request body and out of shell history. Mutually exclusive with restrictedKey.
+   * @public
+   */
+  restrictedKeyConfig?: SecretReference | undefined;
+
+  /**
+   * Stripe publishable key (pk_live_* or pk_test_*). Optional. Public by Stripe's design, so it
+   * is stored as a plain attribute on the provider record, never in Secrets Manager. Its mode
+   * must match the restricted key's (pk_test_ with rk_test_, pk_live_ with rk_live_).
+   * @public
+   */
+  publishableKey?: string | undefined;
 }
 
 /**
@@ -370,7 +803,10 @@ export interface StripePrivyConfigurationInput {
  * @public
  */
 export type PaymentProviderConfigurationInput =
+  | PaymentProviderConfigurationInput.AmazonPayConfigurationMember
   | PaymentProviderConfigurationInput.CoinbaseCdpConfigurationMember
+  | PaymentProviderConfigurationInput.PayPalConfigurationMember
+  | PaymentProviderConfigurationInput.StripeConfigurationMember
   | PaymentProviderConfigurationInput.StripePrivyConfigurationMember
   | PaymentProviderConfigurationInput.$UnknownMember;
 
@@ -385,6 +821,9 @@ export namespace PaymentProviderConfigurationInput {
   export interface CoinbaseCdpConfigurationMember {
     coinbaseCdpConfiguration: CoinbaseCdpConfigurationInput;
     stripePrivyConfiguration?: never;
+    stripeConfiguration?: never;
+    payPalConfiguration?: never;
+    amazonPayConfiguration?: never;
     $unknown?: never;
   }
 
@@ -395,6 +834,48 @@ export namespace PaymentProviderConfigurationInput {
   export interface StripePrivyConfigurationMember {
     coinbaseCdpConfiguration?: never;
     stripePrivyConfiguration: StripePrivyConfigurationInput;
+    stripeConfiguration?: never;
+    payPalConfiguration?: never;
+    amazonPayConfiguration?: never;
+    $unknown?: never;
+  }
+
+  /**
+   * Configuration for a Stripe payment credential provider.
+   * @public
+   */
+  export interface StripeConfigurationMember {
+    coinbaseCdpConfiguration?: never;
+    stripePrivyConfiguration?: never;
+    stripeConfiguration: StripeConfigurationInput;
+    payPalConfiguration?: never;
+    amazonPayConfiguration?: never;
+    $unknown?: never;
+  }
+
+  /**
+   * Configuration for a PayPal payment credential provider.
+   * @public
+   */
+  export interface PayPalConfigurationMember {
+    coinbaseCdpConfiguration?: never;
+    stripePrivyConfiguration?: never;
+    stripeConfiguration?: never;
+    payPalConfiguration: PayPalConfigurationInput;
+    amazonPayConfiguration?: never;
+    $unknown?: never;
+  }
+
+  /**
+   * Configuration for an Amazon Pay payment credential provider.
+   * @public
+   */
+  export interface AmazonPayConfigurationMember {
+    coinbaseCdpConfiguration?: never;
+    stripePrivyConfiguration?: never;
+    stripeConfiguration?: never;
+    payPalConfiguration?: never;
+    amazonPayConfiguration: AmazonPayConfigurationInput;
     $unknown?: never;
   }
 
@@ -404,6 +885,9 @@ export namespace PaymentProviderConfigurationInput {
   export interface $UnknownMember {
     coinbaseCdpConfiguration?: never;
     stripePrivyConfiguration?: never;
+    stripeConfiguration?: never;
+    payPalConfiguration?: never;
+    amazonPayConfiguration?: never;
     $unknown: [string, any];
   }
 
@@ -414,6 +898,9 @@ export namespace PaymentProviderConfigurationInput {
   export interface Visitor<T> {
     coinbaseCdpConfiguration: (value: CoinbaseCdpConfigurationInput) => T;
     stripePrivyConfiguration: (value: StripePrivyConfigurationInput) => T;
+    stripeConfiguration: (value: StripeConfigurationInput) => T;
+    payPalConfiguration: (value: PayPalConfigurationInput) => T;
+    amazonPayConfiguration: (value: AmazonPayConfigurationInput) => T;
     _: (name: string, value: any) => T;
   }
 }
@@ -445,6 +932,55 @@ export interface CreatePaymentCredentialProviderRequest {
    * @public
    */
   tags?: Record<string, string> | undefined;
+}
+
+/**
+ * Amazon Pay configuration output with secret ARNs. No SP key pair (service-owned) and no raw
+ * token value.
+ * @public
+ */
+export interface AmazonPayConfigurationOutput {
+  /**
+   * Amazon Pay merchant ID (Seller ID) of the merchant account.
+   * @public
+   */
+  merchantId: string | undefined;
+
+  /**
+   * Amazon Pay client store ID of the merchant's store.
+   * @public
+   */
+  storeId: string | undefined;
+
+  /**
+   * ARN of the secret that holds the authorization token.
+   * @public
+   */
+  authorizationTokenArn: Secret | undefined;
+
+  /**
+   * JSON key of the authorization token inside the secret value, for an EXTERNAL secret.
+   * @public
+   */
+  authorizationTokenJsonKey?: string | undefined;
+
+  /**
+   * Where the authorization token is stored: MANAGED by AgentCore or EXTERNAL in your Secrets Manager secret.
+   * @public
+   */
+  authorizationTokenSource?: SecretSourceType | undefined;
+
+  /**
+   * Amazon Pay environment: LIVE or SANDBOX.
+   * @public
+   */
+  environment: AmazonPayEnvironmentType | undefined;
+
+  /**
+   * The Amazon Pay region the merchant's authorization token belongs to (NA or EU).
+   * @public
+   */
+  amazonPayRegion?: AmazonPayRegionType | undefined;
 }
 
 /**
@@ -493,6 +1029,93 @@ export interface CoinbaseCdpConfigurationOutput {
    * @public
    */
   walletSecretSource?: SecretSourceType | undefined;
+}
+
+/**
+ * PayPal configuration output with secret ARNs
+ * @public
+ */
+export interface PayPalConfigurationOutput {
+  /**
+   * PayPal REST app client ID.
+   * @public
+   */
+  clientId: string | undefined;
+
+  /**
+   * ARN of the secret that holds the client secret.
+   * @public
+   */
+  clientSecretArn: Secret | undefined;
+
+  /**
+   * The key within the Secrets Manager secret's JSON payload that holds the client secret.
+   * Present only when the secret stores the value under a named key rather than as the whole payload.
+   * @public
+   */
+  clientSecretJsonKey?: string | undefined;
+
+  /**
+   * Where the client secret is stored: MANAGED (inline) or EXTERNAL (Secrets Manager reference).
+   * @public
+   */
+  clientSecretSource?: SecretSourceType | undefined;
+
+  /**
+   * PayPal environment: LIVE or SANDBOX.
+   * @public
+   */
+  environment: PayPalEnvironmentType | undefined;
+}
+
+/**
+ * Stripe configuration output with secret ARNs
+ * Stripe configuration output for a MANUAL provider.
+ *
+ * Scoped to MANUAL on purpose. A QUICK_CREATE provider holds an OAuth access and refresh token and
+ * no restricted key, so it needs its own output shape rather than reusing this one — sharing it
+ * would leave a caller unable to tell which credential members to expect, since neither shape
+ * carries a mode discriminator.
+ * @public
+ */
+export interface StripeConfigurationOutput {
+  /**
+   * Secrets Manager ARN of the restricted key. Always present: a MANUAL provider either points at
+   * the merchant's own secret (EXTERNAL) or at the service-linked secret AgentCore wrote (MANAGED).
+   * @public
+   */
+  restrictedKeyArn: Secret | undefined;
+
+  /**
+   * The key within the Secrets Manager secret's JSON payload that holds the restricted key.
+   * Present only when the secret stores the value under a named key rather than as the whole payload.
+   * @public
+   */
+  restrictedKeyJsonKey?: string | undefined;
+
+  /**
+   * Where the restricted key is stored: MANAGED (inline) or EXTERNAL (Secrets Manager reference).
+   * @public
+   */
+  restrictedKeySource?: SecretSourceType | undefined;
+
+  /**
+   * The Stripe account the restricted key belongs to.
+   *
+   * Reserved, and not populated yet: resolving it needs a Stripe GET /v1/account call the service
+   * does not make. Treat it as server-written and immutable — no request member sets it, and an
+   * update carries the stored value forward untouched. The check that a rotated key still belongs
+   * to the same Stripe account is NOT implemented, so do not rely on this field as a control.
+   * @public
+   */
+  connectedAccountId?: string | undefined;
+
+  /**
+   * Stripe publishable key stored on the provider record. Present only when the merchant supplied
+   * one at create/update. Public by design, so it is echoed in plaintext, not as a secret ARN.
+   * @public
+   */
+  publishableKey?: string | undefined;
 }
 
 /**
@@ -554,7 +1177,10 @@ export interface StripePrivyConfigurationOutput {
  * @public
  */
 export type PaymentProviderConfigurationOutput =
+  | PaymentProviderConfigurationOutput.AmazonPayConfigurationMember
   | PaymentProviderConfigurationOutput.CoinbaseCdpConfigurationMember
+  | PaymentProviderConfigurationOutput.PayPalConfigurationMember
+  | PaymentProviderConfigurationOutput.StripeConfigurationMember
   | PaymentProviderConfigurationOutput.StripePrivyConfigurationMember
   | PaymentProviderConfigurationOutput.$UnknownMember;
 
@@ -569,6 +1195,9 @@ export namespace PaymentProviderConfigurationOutput {
   export interface CoinbaseCdpConfigurationMember {
     coinbaseCdpConfiguration: CoinbaseCdpConfigurationOutput;
     stripePrivyConfiguration?: never;
+    stripeConfiguration?: never;
+    payPalConfiguration?: never;
+    amazonPayConfiguration?: never;
     $unknown?: never;
   }
 
@@ -579,6 +1208,48 @@ export namespace PaymentProviderConfigurationOutput {
   export interface StripePrivyConfigurationMember {
     coinbaseCdpConfiguration?: never;
     stripePrivyConfiguration: StripePrivyConfigurationOutput;
+    stripeConfiguration?: never;
+    payPalConfiguration?: never;
+    amazonPayConfiguration?: never;
+    $unknown?: never;
+  }
+
+  /**
+   * Configuration of a Stripe payment credential provider.
+   * @public
+   */
+  export interface StripeConfigurationMember {
+    coinbaseCdpConfiguration?: never;
+    stripePrivyConfiguration?: never;
+    stripeConfiguration: StripeConfigurationOutput;
+    payPalConfiguration?: never;
+    amazonPayConfiguration?: never;
+    $unknown?: never;
+  }
+
+  /**
+   * Configuration of a PayPal payment credential provider.
+   * @public
+   */
+  export interface PayPalConfigurationMember {
+    coinbaseCdpConfiguration?: never;
+    stripePrivyConfiguration?: never;
+    stripeConfiguration?: never;
+    payPalConfiguration: PayPalConfigurationOutput;
+    amazonPayConfiguration?: never;
+    $unknown?: never;
+  }
+
+  /**
+   * Configuration of an Amazon Pay payment credential provider.
+   * @public
+   */
+  export interface AmazonPayConfigurationMember {
+    coinbaseCdpConfiguration?: never;
+    stripePrivyConfiguration?: never;
+    stripeConfiguration?: never;
+    payPalConfiguration?: never;
+    amazonPayConfiguration: AmazonPayConfigurationOutput;
     $unknown?: never;
   }
 
@@ -588,6 +1259,9 @@ export namespace PaymentProviderConfigurationOutput {
   export interface $UnknownMember {
     coinbaseCdpConfiguration?: never;
     stripePrivyConfiguration?: never;
+    stripeConfiguration?: never;
+    payPalConfiguration?: never;
+    amazonPayConfiguration?: never;
     $unknown: [string, any];
   }
 
@@ -598,6 +1272,9 @@ export namespace PaymentProviderConfigurationOutput {
   export interface Visitor<T> {
     coinbaseCdpConfiguration: (value: CoinbaseCdpConfigurationOutput) => T;
     stripePrivyConfiguration: (value: StripePrivyConfigurationOutput) => T;
+    stripeConfiguration: (value: StripeConfigurationOutput) => T;
+    payPalConfiguration: (value: PayPalConfigurationOutput) => T;
+    amazonPayConfiguration: (value: AmazonPayConfigurationOutput) => T;
     _: (name: string, value: any) => T;
   }
 }
@@ -1204,11 +1881,27 @@ export interface PaymentCredentialProviderConfiguration {
 }
 
 /**
- * <p>The credential provider configuration for a payment connector. Specifies the payment provider type and its associated credential provider.</p>
+ * <p>The configuration for an Amazon Web Services Billing payment connector. Payments made through an Amazon Web Services Billing payment connector are charged to the Amazon Web Services account that owns the payment manager, and appear on that account's Amazon Web Services bill as Amazon Web Services Marketplace charges.</p>
+ * @public
+ */
+export interface AwsBillingConnectorConfiguration {
+  /**
+   * <p>The Amazon Resource Name (ARN) of the Amazon Web Services Marketplace service-linked role in the account that owns the payment manager. The service sets this value when it creates the connector.</p>
+   * @public
+   */
+  iamRoleArn: string | undefined;
+}
+
+/**
+ * <p>The configuration for a payment connector. Specifies the payment provider type and either its associated credential provider or, for an Amazon Web Services Billing payment connector, its billing configuration.</p>
  * @public
  */
 export type CredentialsProviderConfiguration =
+  | CredentialsProviderConfiguration.AmazonPayMember
+  | CredentialsProviderConfiguration.AwsBillingMember
   | CredentialsProviderConfiguration.CoinbaseCDPMember
+  | CredentialsProviderConfiguration.PayPalMember
+  | CredentialsProviderConfiguration.StripeMember
   | CredentialsProviderConfiguration.StripePrivyMember
   | CredentialsProviderConfiguration.$UnknownMember;
 
@@ -1223,6 +1916,10 @@ export namespace CredentialsProviderConfiguration {
   export interface CoinbaseCDPMember {
     coinbaseCDP: PaymentCredentialProviderConfiguration;
     stripePrivy?: never;
+    stripe?: never;
+    payPal?: never;
+    amazonPay?: never;
+    awsBilling?: never;
     $unknown?: never;
   }
 
@@ -1233,6 +1930,66 @@ export namespace CredentialsProviderConfiguration {
   export interface StripePrivyMember {
     coinbaseCDP?: never;
     stripePrivy: PaymentCredentialProviderConfiguration;
+    stripe?: never;
+    payPal?: never;
+    amazonPay?: never;
+    awsBilling?: never;
+    $unknown?: never;
+  }
+
+  /**
+   * <p>Configuration for a payment credential provider that stores authentication credentials for a payment provider.</p>
+   * @public
+   */
+  export interface StripeMember {
+    coinbaseCDP?: never;
+    stripePrivy?: never;
+    stripe: PaymentCredentialProviderConfiguration;
+    payPal?: never;
+    amazonPay?: never;
+    awsBilling?: never;
+    $unknown?: never;
+  }
+
+  /**
+   * <p>Configuration for a payment credential provider that stores authentication credentials for a payment provider.</p>
+   * @public
+   */
+  export interface PayPalMember {
+    coinbaseCDP?: never;
+    stripePrivy?: never;
+    stripe?: never;
+    payPal: PaymentCredentialProviderConfiguration;
+    amazonPay?: never;
+    awsBilling?: never;
+    $unknown?: never;
+  }
+
+  /**
+   * <p>Configuration for a payment credential provider that stores authentication credentials for a payment provider.</p>
+   * @public
+   */
+  export interface AmazonPayMember {
+    coinbaseCDP?: never;
+    stripePrivy?: never;
+    stripe?: never;
+    payPal?: never;
+    amazonPay: PaymentCredentialProviderConfiguration;
+    awsBilling?: never;
+    $unknown?: never;
+  }
+
+  /**
+   * <p>The configuration for an Amazon Web Services Billing payment connector. The service sets this configuration when it creates the connector and returns it in responses. Don't specify it when you create an Amazon Web Services Billing payment connector.</p>
+   * @public
+   */
+  export interface AwsBillingMember {
+    coinbaseCDP?: never;
+    stripePrivy?: never;
+    stripe?: never;
+    payPal?: never;
+    amazonPay?: never;
+    awsBilling: AwsBillingConnectorConfiguration;
     $unknown?: never;
   }
 
@@ -1242,6 +1999,10 @@ export namespace CredentialsProviderConfiguration {
   export interface $UnknownMember {
     coinbaseCDP?: never;
     stripePrivy?: never;
+    stripe?: never;
+    payPal?: never;
+    amazonPay?: never;
+    awsBilling?: never;
     $unknown: [string, any];
   }
 
@@ -1252,6 +2013,10 @@ export namespace CredentialsProviderConfiguration {
   export interface Visitor<T> {
     coinbaseCDP: (value: PaymentCredentialProviderConfiguration) => T;
     stripePrivy: (value: PaymentCredentialProviderConfiguration) => T;
+    stripe: (value: PaymentCredentialProviderConfiguration) => T;
+    payPal: (value: PaymentCredentialProviderConfiguration) => T;
+    amazonPay: (value: PaymentCredentialProviderConfiguration) => T;
+    awsBilling: (value: AwsBillingConnectorConfiguration) => T;
     _: (name: string, value: any) => T;
   }
 }
@@ -1285,10 +2050,10 @@ export interface CreatePaymentConnectorRequest {
   type: PaymentConnectorType | undefined;
 
   /**
-   * <p>The credential provider configurations for the payment connector. These configurations specify how the connector authenticates with the payment provider.</p>
+   * <p>The credential provider configurations for the payment connector. These configurations specify how the connector authenticates with the payment provider.</p> <p>For an <code>AwsBilling</code> payment connector, omit this parameter or specify an empty list. The service uses the Amazon Web Services Marketplace service-linked role in your account, which must exist before you create the connector, and you must have permission to call <code>iam:GetRole</code> on it.</p>
    * @public
    */
-  credentialProviderConfigurations: CredentialsProviderConfiguration[] | undefined;
+  credentialProviderConfigurations?: CredentialsProviderConfiguration[] | undefined;
 
   /**
    * <p>The provision mode for creating the payment connector. If you don't specify a value, the default is <code>MANUAL</code>.</p> <ul> <li> <p> <code>MANUAL</code> - You provide the credential provider configurations directly.</p> </li> <li> <p> <code>QUICK_CREATE</code> - The service orchestrates OAuth consent and provisions the credential provider for you.</p> </li> </ul>
@@ -1876,6 +2641,95 @@ export interface UpdatePaymentManagerResponse {
 }
 
 /**
+ * <p>Identifies the API key credential provider in AgentCore Identity that stores the API key for a third-party guardrail provider.</p>
+ * @public
+ */
+export interface PolicyInformationProviderApiKeyCredentialProvider {
+  /**
+   * <p>The Amazon Resource Name (ARN) of the API key credential provider in AgentCore Identity that stores your provider API key.</p>
+   * @public
+   */
+  arn: string | undefined;
+}
+
+/**
+ * <p>Represents the IAM credential type, which only the built-in <code>BedrockGuardrails</code> provider uses. The structure has no fields because the policy engine calls the provider with Amazon Web Services credentials instead of a credential provider.</p>
+ * @public
+ */
+export interface PolicyInformationProviderIamCredentials {}
+
+/**
+ * <p>Specifies the credential provider that a policy engine uses to call a guardrail provider.</p>
+ * @public
+ */
+export type PolicyInformationProviderCredentialProvider =
+  | PolicyInformationProviderCredentialProvider.ApiKeyMember
+  | PolicyInformationProviderCredentialProvider.IamMember
+  | PolicyInformationProviderCredentialProvider.$UnknownMember;
+
+/**
+ * @public
+ */
+export namespace PolicyInformationProviderCredentialProvider {
+  /**
+   * <p>An API key credential provider in AgentCore Identity that stores your provider API key. Use it for every third-party provider.</p>
+   * @public
+   */
+  export interface ApiKeyMember {
+    apiKey: PolicyInformationProviderApiKeyCredentialProvider;
+    iam?: never;
+    $unknown?: never;
+  }
+
+  /**
+   * <p>The policy engine calls the provider with Amazon Web Services credentials instead of a credential provider. Only the built-in <code>BedrockGuardrails</code> provider reports this value, and you can't specify it in a request.</p>
+   * @public
+   */
+  export interface IamMember {
+    apiKey?: never;
+    iam: PolicyInformationProviderIamCredentials;
+    $unknown?: never;
+  }
+
+  /**
+   * @public
+   */
+  export interface $UnknownMember {
+    apiKey?: never;
+    iam?: never;
+    $unknown: [string, any];
+  }
+
+  /**
+   * @deprecated unused in schema-serde mode.
+   *
+   */
+  export interface Visitor<T> {
+    apiKey: (value: PolicyInformationProviderApiKeyCredentialProvider) => T;
+    iam: (value: PolicyInformationProviderIamCredentials) => T;
+    _: (name: string, value: any) => T;
+  }
+}
+
+/**
+ * <p>Specifies a third-party guardrail provider to register when you create a policy engine. It includes the API key credential provider that stores your provider API key and, optionally, the URL of your provider endpoint.</p>
+ * @public
+ */
+export interface CreatePolicyInformationProviderConfiguration {
+  /**
+   * <p>The credential provider that the policy engine uses to call the provider. Specify the API key credential provider in AgentCore Identity that stores your provider API key.</p>
+   * @public
+   */
+  credentialProvider: PolicyInformationProviderCredentialProvider | undefined;
+
+  /**
+   * <p>The URL of your provider endpoint. If you omit it, <code>CheckPoint</code>, <code>PromptSecurity</code>, and <code>Zscaler</code> use their default URL. Netskope and Rubrik have no default URL, so you must specify it. The URL must use HTTPS and must not include a port. Its host name must match the provider:</p> <dl> <dt>CheckPoint</dt> <dd> <p> <code>https://api.lakera.ai</code>, which is also the default.</p> </dd> <dt>Netskope</dt> <dd> <p>The API URL of your Netskope tenant, <code>https://<i>tenant</i>.goskope.com/api/v2</code>. Required.</p> </dd> <dt>PromptSecurity</dt> <dd> <p>The regional host name of your Prompt Security tenant, <code>https://<i>region</i>.prompt.security</code>. The default is <code>https://useast.prompt.security</code>.</p> </dd> <dt>Rubrik</dt> <dd> <p>The moderation webhook URL of your Rubrik Agent Cloud tenant, on a host name such as <code>webhooks.air-prod.predibase.com</code>. Required.</p> </dd> <dt>Zscaler</dt> <dd> <p> <code>https://api.zseclipse.net</code>, which is the default, or a regional host name such as <code>https://api.us1.zseclipse.net</code>.</p> </dd> </dl>
+   * @public
+   */
+  url?: string | undefined;
+}
+
+/**
  * @public
  */
 export interface CreatePolicyEngineRequest {
@@ -1908,65 +2762,12 @@ export interface CreatePolicyEngineRequest {
    * @public
    */
   tags?: Record<string, string> | undefined;
-}
-
-/**
- * @public
- */
-export interface CreatePolicyEngineResponse {
-  /**
-   * <p>The unique identifier for the created policy engine. This system-generated identifier consists of the user name plus a 10-character generated suffix and is used for all subsequent policy engine operations.</p>
-   * @public
-   */
-  policyEngineId: string | undefined;
 
   /**
-   * <p>The customer-assigned name of the created policy engine. This matches the name provided in the request and serves as the human-readable identifier.</p>
+   * <p>The third-party guardrail providers to register on the policy engine, keyed by provider ID. After you register a provider, the policies in the policy engine can call its checks in a guardrails condition block (<code>when guardrails</code> or <code>unless guardrails</code>). Valid provider IDs:</p> <dl> <dt>CheckPoint</dt> <dd> <p>Check Point AI Guardrails</p> </dd> <dt>Netskope</dt> <dd> <p>Netskope AI Guardrails</p> </dd> <dt>PromptSecurity</dt> <dd> <p>Prompt Security</p> </dd> <dt>Rubrik</dt> <dd> <p>Rubrik Agent Cloud</p> </dd> <dt>Zscaler</dt> <dd> <p>Zscaler AI Guard</p> </dd> </dl> <p>For more information about each provider, see <a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/policy-third-party-guardrails.html#policy-3p-supported-providers">Supported providers</a>. Amazon Bedrock Guardrails (<code>BedrockGuardrails</code>) is a built-in provider on every policy engine. You can't include it in this map.</p>
    * @public
    */
-  name: string | undefined;
-
-  /**
-   * <p>The timestamp when the policy engine was created. This is automatically set by the service and used for auditing and lifecycle management.</p>
-   * @public
-   */
-  createdAt: Date | undefined;
-
-  /**
-   * <p>The timestamp when the policy engine was last updated. For newly created policy engines, this matches the <code>createdAt</code> timestamp.</p>
-   * @public
-   */
-  updatedAt: Date | undefined;
-
-  /**
-   * <p>The Amazon Resource Name (ARN) of the created policy engine. This globally unique identifier can be used for cross-service references and IAM policy statements.</p>
-   * @public
-   */
-  policyEngineArn: string | undefined;
-
-  /**
-   * <p>The current status of the policy engine. A status of <code>ACTIVE</code> indicates the policy engine is ready for use.</p>
-   * @public
-   */
-  status: PolicyEngineStatus | undefined;
-
-  /**
-   * <p>The Amazon Resource Name (ARN) of the KMS key used to encrypt the policy engine data.</p>
-   * @public
-   */
-  encryptionKeyArn?: string | undefined;
-
-  /**
-   * <p>A human-readable description of the policy engine's purpose.</p>
-   * @public
-   */
-  description?: string | undefined;
-
-  /**
-   * <p>Additional information about the policy engine status. This provides details about any failures or the current state of the policy engine creation process.</p>
-   * @public
-   */
-  statusReasons: string[] | undefined;
+  policyInformationProviderConfiguration?: Record<string, CreatePolicyInformationProviderConfiguration> | undefined;
 }
 
 /**
@@ -1983,130 +2784,12 @@ export interface DeletePolicyEngineRequest {
 /**
  * @public
  */
-export interface DeletePolicyEngineResponse {
-  /**
-   * <p>The unique identifier of the policy engine being deleted. This confirms which policy engine the deletion operation targets.</p>
-   * @public
-   */
-  policyEngineId: string | undefined;
-
-  /**
-   * <p>The customer-assigned name of the deleted policy engine.</p>
-   * @public
-   */
-  name: string | undefined;
-
-  /**
-   * <p>The timestamp when the deleted policy engine was originally created.</p>
-   * @public
-   */
-  createdAt: Date | undefined;
-
-  /**
-   * <p>The timestamp when the deleted policy engine was last modified before deletion. This tracks the final state of the policy engine before it was removed from the system.</p>
-   * @public
-   */
-  updatedAt: Date | undefined;
-
-  /**
-   * <p>The Amazon Resource Name (ARN) of the deleted policy engine. This globally unique identifier confirms which policy engine resource was successfully removed.</p>
-   * @public
-   */
-  policyEngineArn: string | undefined;
-
-  /**
-   * <p>The status of the policy engine deletion operation. This provides status about any issues that occurred during the deletion process.</p>
-   * @public
-   */
-  status: PolicyEngineStatus | undefined;
-
-  /**
-   * <p>The Amazon Resource Name (ARN) of the KMS key used to encrypt the policy engine data.</p>
-   * @public
-   */
-  encryptionKeyArn?: string | undefined;
-
-  /**
-   * <p>The human-readable description of the deleted policy engine.</p>
-   * @public
-   */
-  description?: string | undefined;
-
-  /**
-   * <p>Additional information about the deletion status. This provides details about the deletion process or any issues that may have occurred.</p>
-   * @public
-   */
-  statusReasons: string[] | undefined;
-}
-
-/**
- * @public
- */
 export interface GetPolicyEngineRequest {
   /**
    * <p>The unique identifier of the policy engine to be retrieved. This must be a valid policy engine ID that exists within the account.</p>
    * @public
    */
   policyEngineId: string | undefined;
-}
-
-/**
- * @public
- */
-export interface GetPolicyEngineResponse {
-  /**
-   * <p>The unique identifier of the retrieved policy engine. This matches the policy engine ID provided in the request and serves as the system identifier.</p>
-   * @public
-   */
-  policyEngineId: string | undefined;
-
-  /**
-   * <p>The customer-assigned name of the policy engine. This is the human-readable identifier that was specified when the policy engine was created.</p>
-   * @public
-   */
-  name: string | undefined;
-
-  /**
-   * <p>The timestamp when the policy engine was originally created.</p>
-   * @public
-   */
-  createdAt: Date | undefined;
-
-  /**
-   * <p>The timestamp when the policy engine was last modified. This tracks the most recent changes to the policy engine configuration.</p>
-   * @public
-   */
-  updatedAt: Date | undefined;
-
-  /**
-   * <p>The Amazon Resource Name (ARN) of the policy engine. This globally unique identifier can be used for cross-service references and IAM policy statements.</p>
-   * @public
-   */
-  policyEngineArn: string | undefined;
-
-  /**
-   * <p>The current status of the policy engine.</p>
-   * @public
-   */
-  status: PolicyEngineStatus | undefined;
-
-  /**
-   * <p>The Amazon Resource Name (ARN) of the KMS key used to encrypt the policy engine data.</p>
-   * @public
-   */
-  encryptionKeyArn?: string | undefined;
-
-  /**
-   * <p>The human-readable description of the policy engine's purpose and scope. This helps administrators understand the policy engine's role in governance.</p>
-   * @public
-   */
-  description?: string | undefined;
-
-  /**
-   * <p>Additional information about the policy engine status. This provides details about any failures or the current state of the policy engine.</p>
-   * @public
-   */
-  statusReasons: string[] | undefined;
 }
 
 /**
@@ -2182,83 +2865,6 @@ export interface ListPolicyEnginesRequest {
    * @public
    */
   maxResults?: number | undefined;
-}
-
-/**
- * <p>Represents a policy engine resource within the AgentCore Policy system. Policy engines serve as containers for grouping related policies and provide the execution context for policy evaluation and management. Each policy engine can be associated with one Gateway (one engine per Gateway), where it intercepts all agent tool calls and evaluates them against the contained policies before allowing tools to execute. The policy engine maintains the Cedar schema generated from the Gateway's tool manifest, ensuring that policies are validated against the actual tools and parameters available. Policy engines support two enforcement modes that can be configured when associating with a Gateway: log-only mode for testing (evaluates decisions without blocking) and enforce mode for production (actively allows or denies based on policy evaluation).</p>
- * @public
- */
-export interface PolicyEngine {
-  /**
-   * <p>The unique identifier for the policy engine. This system-generated identifier consists of the user name plus a 10-character generated suffix and serves as the primary key for policy engine operations.</p>
-   * @public
-   */
-  policyEngineId: string | undefined;
-
-  /**
-   * <p>The customer-assigned immutable name for the policy engine. This human-readable identifier must be unique within the account and cannot exceed 48 characters.</p>
-   * @public
-   */
-  name: string | undefined;
-
-  /**
-   * <p>The timestamp when the policy engine was originally created. This is automatically set by the service and used for auditing and lifecycle management.</p>
-   * @public
-   */
-  createdAt: Date | undefined;
-
-  /**
-   * <p>The timestamp when the policy engine was last modified. This tracks the most recent changes to the policy engine configuration or metadata.</p>
-   * @public
-   */
-  updatedAt: Date | undefined;
-
-  /**
-   * <p>The Amazon Resource Name (ARN) of the policy engine. This globally unique identifier can be used for cross-service references and IAM policy statements.</p>
-   * @public
-   */
-  policyEngineArn: string | undefined;
-
-  /**
-   * <p>The current status of the policy engine.</p>
-   * @public
-   */
-  status: PolicyEngineStatus | undefined;
-
-  /**
-   * <p>The Amazon Resource Name (ARN) of the KMS key used to encrypt the policy engine data.</p>
-   * @public
-   */
-  encryptionKeyArn?: string | undefined;
-
-  /**
-   * <p>A human-readable description of the policy engine's purpose and scope. Limited to 4,096 characters, this helps administrators understand the policy engine's role in the overall governance strategy.</p>
-   * @public
-   */
-  description?: string | undefined;
-
-  /**
-   * <p>Additional information about the policy engine status. This provides details about any failures or the current state of the policy engine lifecycle.</p>
-   * @public
-   */
-  statusReasons: string[] | undefined;
-}
-
-/**
- * @public
- */
-export interface ListPolicyEnginesResponse {
-  /**
-   * <p>An array of policy engine objects that exist in the account. Each policy engine object contains the engine metadata, status, and key identifiers for further operations.</p>
-   * @public
-   */
-  policyEngines: PolicyEngine[] | undefined;
-
-  /**
-   * <p>A pagination token that can be used in subsequent <a href="https://docs.aws.amazon.com/bedrock-agentcore-control/latest/APIReference/API_ListPolicyEngines.html">ListPolicyEngines</a> calls to retrieve additional results. This token is only present when there are more results available. </p>
-   * @public
-   */
-  nextToken?: string | undefined;
 }
 
 /**
@@ -2344,6 +2950,48 @@ export interface ListPolicyEngineSummariesResponse {
 }
 
 /**
+ * <p>A new URL for a third-party guardrail provider. For a provider with a default URL (<code>CheckPoint</code>, <code>PromptSecurity</code>, or <code>Zscaler</code>), send an empty object to return to the default URL.</p>
+ * @public
+ */
+export interface UpdatedPolicyInformationProviderUrl {
+  /**
+   * <p>The URL of your provider endpoint. For a provider with a default URL (<code>CheckPoint</code>, <code>PromptSecurity</code>, or <code>Zscaler</code>), omit this field to return to the default URL. The URL must use HTTPS and must not include a port, and its host name must match the provider:</p> <dl> <dt>CheckPoint</dt> <dd> <p> <code>api.lakera.ai</code> </p> </dd> <dt>Netskope</dt> <dd> <p>A subdomain of <code>goskope.com</code> </p> </dd> <dt>PromptSecurity</dt> <dd> <p>A subdomain of <code>prompt.security</code> </p> </dd> <dt>Rubrik</dt> <dd> <p>A Rubrik Agent Cloud webhook host name, such as <code>webhooks.air-prod.predibase.com</code> </p> </dd> <dt>Zscaler</dt> <dd> <p> <code>api.zseclipse.net</code> or a regional host name such as <code>api.us1.zseclipse.net</code> </p> </dd> </dl>
+   * @public
+   */
+  optionalValue?: string | undefined;
+}
+
+/**
+ * <p>Specifies the configuration fields to change for a third-party guardrail provider. Fields that you omit keep their current values. To register a provider that isn't on the policy engine yet, specify <code>credentialProvider</code> in this object.</p>
+ * @public
+ */
+export interface UpdatePolicyInformationProviderConfiguration {
+  /**
+   * <p>The credential provider that the policy engine uses to call the provider. Specify the API key credential provider in AgentCore Identity that stores your provider API key.</p>
+   * @public
+   */
+  credentialProvider?: PolicyInformationProviderCredentialProvider | undefined;
+
+  /**
+   * <p>The provider URL to set. For a provider with a default URL (<code>CheckPoint</code>, <code>PromptSecurity</code>, or <code>Zscaler</code>), send an empty object to return to the default URL.</p>
+   * @public
+   */
+  url?: UpdatedPolicyInformationProviderUrl | undefined;
+}
+
+/**
+ * <p>An update to one third-party guardrail provider on a policy engine. To register the provider or change its configuration, set the <code>providerConfiguration</code> field of this object. To remove the provider from the policy engine, send an empty object.</p>
+ * @public
+ */
+export interface UpdatedPolicyInformationProviderConfiguration {
+  /**
+   * <p>The configuration fields to set for the provider. Omit this field to remove the provider from the policy engine.</p>
+   * @public
+   */
+  providerConfiguration?: UpdatePolicyInformationProviderConfiguration | undefined;
+}
+
+/**
  * @public
  */
 export interface UpdatePolicyEngineRequest {
@@ -2358,65 +3006,12 @@ export interface UpdatePolicyEngineRequest {
    * @public
    */
   description?: UpdatedDescription | undefined;
-}
-
-/**
- * @public
- */
-export interface UpdatePolicyEngineResponse {
-  /**
-   * <p>The unique identifier of the updated policy engine.</p>
-   * @public
-   */
-  policyEngineId: string | undefined;
 
   /**
-   * <p>The name of the updated policy engine.</p>
+   * <p>Specifies the changes to make to the third-party guardrail providers registered on the policy engine, keyed by provider ID. Only the providers and fields that you include change. For each provider ID, do one of the following:</p> <ul> <li> <p>To register the provider or change its configuration, set the <code>providerConfiguration</code> field of the entry.</p> </li> <li> <p>To remove the provider from the policy engine, send an empty object as the entry. You can't remove a provider while a policy in the policy engine depends on it.</p> </li> </ul> <p>Valid provider IDs are <code>CheckPoint</code>, <code>Netskope</code>, <code>PromptSecurity</code>, <code>Rubrik</code>, and <code>Zscaler</code>. You can't include the built-in <code>BedrockGuardrails</code> provider in this map.</p>
    * @public
    */
-  name: string | undefined;
-
-  /**
-   * <p>The original creation timestamp of the policy engine.</p>
-   * @public
-   */
-  createdAt: Date | undefined;
-
-  /**
-   * <p>The timestamp when the policy engine was last updated.</p>
-   * @public
-   */
-  updatedAt: Date | undefined;
-
-  /**
-   * <p>The ARN of the updated policy engine.</p>
-   * @public
-   */
-  policyEngineArn: string | undefined;
-
-  /**
-   * <p>The current status of the updated policy engine.</p>
-   * @public
-   */
-  status: PolicyEngineStatus | undefined;
-
-  /**
-   * <p>The Amazon Resource Name (ARN) of the KMS key used to encrypt the policy engine data.</p>
-   * @public
-   */
-  encryptionKeyArn?: string | undefined;
-
-  /**
-   * <p>The updated description of the policy engine.</p>
-   * @public
-   */
-  description?: string | undefined;
-
-  /**
-   * <p>Additional information about the update status.</p>
-   * @public
-   */
-  statusReasons: string[] | undefined;
+  policyInformationProviderConfiguration?: Record<string, UpdatedPolicyInformationProviderConfiguration> | undefined;
 }
 
 /**
@@ -5664,6 +6259,36 @@ export interface UpdateWorkloadIdentityResponse {
 }
 
 /**
+ * <p>Describes the type of an argument or result of a guardrail check or method.</p>
+ * @public
+ */
+export interface PolicyInformationProviderParameterType {
+  /**
+   * <p>The kind of value. Valid values:</p> <dl> <dt>string</dt> <dd> <p>A string.</p> </dd> <dt>integer</dt> <dd> <p>An integer.</p> </dd> <dt>long</dt> <dd> <p>A long integer.</p> </dd> <dt>bool</dt> <dd> <p>A Boolean value.</p> </dd> <dt>decimal</dt> <dd> <p>A decimal number.</p> </dd> <dt>set</dt> <dd> <p>A set of values of the type in <code>items</code>.</p> </dd> <dt>record</dt> <dd> <p>A record with the fields in <code>fields</code>.</p> </dd> </dl>
+   * @public
+   */
+  parameterType: PolicyInformationProviderParameterTypeName | undefined;
+
+  /**
+   * <p>The type of the elements, when <code>parameterType</code> is <code>set</code>.</p>
+   * @public
+   */
+  items?: PolicyInformationProviderParameterType | undefined;
+
+  /**
+   * <p>The fields and their types, keyed by field name, when <code>parameterType</code> is <code>record</code>.</p>
+   * @public
+   */
+  fields?: Record<string, PolicyInformationProviderParameterType> | undefined;
+
+  /**
+   * <p>The names of the fields that are always present, when <code>parameterType</code> is <code>record</code>.</p>
+   * @public
+   */
+  required?: string[] | undefined;
+}
+
+/**
  * <p>A schema definition for a gateway target. This structure defines the structure of the API that the target exposes.</p>
  * @public
  */
@@ -5727,6 +6352,30 @@ export interface ToolDefinition {
    * @public
    */
   outputSchema?: SchemaDefinition | undefined;
+}
+
+/**
+ * <p>Describes a method that you can call on the result of a guardrail check. Methods include <code>allowed</code>, which reports whether a profile check allows the content, and the aggregations <code>maxConfidenceScore</code>, <code>minConfidenceScore</code>, <code>count</code>, and <code>categories</code>. For more information, see <a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/policy-third-party-guardrails-policies.html#policy-3p-aggregations">Aggregations</a>.</p>
+ * @public
+ */
+export interface PolicyInformationProviderMethod {
+  /**
+   * <p>The type of the value that the method is called on.</p>
+   * @public
+   */
+  inputType: PolicyInformationProviderParameterType | undefined;
+
+  /**
+   * <p>The types of the arguments that the method takes, in order. The list is empty when the method takes no arguments.</p>
+   * @public
+   */
+  argumentTypes: PolicyInformationProviderParameterType[] | undefined;
+
+  /**
+   * <p>The type of the value that the method returns.</p>
+   * @public
+   */
+  outputType: PolicyInformationProviderParameterType | undefined;
 }
 
 /**
@@ -6546,6 +7195,30 @@ export interface UpdateGatewayTargetResponse {
 }
 
 /**
+ * <p>Describes a check that a guardrail provider offers: the arguments that it takes, the type of its result, and the methods that you can call on the result.</p>
+ * @public
+ */
+export interface PolicyInformationProviderCapability {
+  /**
+   * <p>The types of the arguments that the check takes, in order. For example, <code>CheckPoint::Custom</code> takes a profile name as a string, followed by the content to assess as a set.</p>
+   * @public
+   */
+  argumentTypes: PolicyInformationProviderParameterType[] | undefined;
+
+  /**
+   * <p>The type of the result that the check returns.</p>
+   * @public
+   */
+  outputType: PolicyInformationProviderParameterType | undefined;
+
+  /**
+   * <p>The methods that you can call on the result of the check, keyed by method name. For example, <code>CheckPoint::Custom</code> offers <code>allowed</code>, and checks with categories offer aggregations such as <code>maxConfidenceScore</code> and <code>count</code>.</p>
+   * @public
+   */
+  availableMethods?: Record<string, PolicyInformationProviderMethod> | undefined;
+}
+
+/**
  * @public
  */
 export interface SynchronizeGatewayTargetsResponse {
@@ -6554,4 +7227,377 @@ export interface SynchronizeGatewayTargetsResponse {
    * @public
    */
   targets?: GatewayTarget[] | undefined;
+}
+
+/**
+ * <p>Describes a guardrail provider registered on a policy engine. It includes the credential provider, the URL through which the policy engine calls the provider, the provider settings, and the checks that the provider offers.</p>
+ * @public
+ */
+export interface PolicyInformationProviderConfiguration {
+  /**
+   * <p>The credential provider that the policy engine uses to call the provider. It is one of the following:</p> <ul> <li> <p>For a third-party provider, the API key credential provider that stores your provider API key.</p> </li> <li> <p>For the built-in <code>BedrockGuardrails</code> provider, IAM. The policy engine calls Amazon Bedrock Guardrails with Amazon Web Services credentials instead of a credential provider.</p> </li> </ul>
+   * @public
+   */
+  credentialProvider: PolicyInformationProviderCredentialProvider | undefined;
+
+  /**
+   * <p>The URL through which the policy engine calls the provider. If you didn't specify a URL, the policy engine uses the provider's default URL.</p>
+   * @public
+   */
+  url: string | undefined;
+
+  /**
+   * <p>The provider settings, keyed by setting name, including <code>windowSize</code>. You can't change these settings.</p>
+   * @public
+   */
+  settings: Record<string, __DocumentType> | undefined;
+
+  /**
+   * <p>The checks that the provider offers, keyed by check name, such as <code>CheckPoint::PromptAttack</code>. Policies call these checks in a guardrails condition block.</p>
+   * @public
+   */
+  providerCapabilities: Record<string, PolicyInformationProviderCapability> | undefined;
+}
+
+/**
+ * @public
+ */
+export interface CreatePolicyEngineResponse {
+  /**
+   * <p>The unique identifier for the created policy engine. This system-generated identifier consists of the user name plus a 10-character generated suffix and is used for all subsequent policy engine operations.</p>
+   * @public
+   */
+  policyEngineId: string | undefined;
+
+  /**
+   * <p>The customer-assigned name of the created policy engine. This matches the name provided in the request and serves as the human-readable identifier.</p>
+   * @public
+   */
+  name: string | undefined;
+
+  /**
+   * <p>The timestamp when the policy engine was created. This is automatically set by the service and used for auditing and lifecycle management.</p>
+   * @public
+   */
+  createdAt: Date | undefined;
+
+  /**
+   * <p>The timestamp when the policy engine was last updated. For newly created policy engines, this matches the <code>createdAt</code> timestamp.</p>
+   * @public
+   */
+  updatedAt: Date | undefined;
+
+  /**
+   * <p>The Amazon Resource Name (ARN) of the created policy engine. This globally unique identifier can be used for cross-service references and IAM policy statements.</p>
+   * @public
+   */
+  policyEngineArn: string | undefined;
+
+  /**
+   * <p>The current status of the policy engine. A status of <code>ACTIVE</code> indicates the policy engine is ready for use.</p>
+   * @public
+   */
+  status: PolicyEngineStatus | undefined;
+
+  /**
+   * <p>The Amazon Resource Name (ARN) of the KMS key used to encrypt the policy engine data.</p>
+   * @public
+   */
+  encryptionKeyArn?: string | undefined;
+
+  /**
+   * <p>A human-readable description of the policy engine's purpose.</p>
+   * @public
+   */
+  description?: string | undefined;
+
+  /**
+   * <p>Additional information about the policy engine status. This provides details about any failures or the current state of the policy engine creation process.</p>
+   * @public
+   */
+  statusReasons: string[] | undefined;
+
+  /**
+   * <p>The guardrail providers registered on the new policy engine, keyed by provider ID. They include the third-party providers from the request and the built-in <code>BedrockGuardrails</code> provider.</p>
+   * @public
+   */
+  policyInformationProviderConfiguration?: Record<string, PolicyInformationProviderConfiguration> | undefined;
+}
+
+/**
+ * @public
+ */
+export interface DeletePolicyEngineResponse {
+  /**
+   * <p>The unique identifier of the policy engine being deleted. This confirms which policy engine the deletion operation targets.</p>
+   * @public
+   */
+  policyEngineId: string | undefined;
+
+  /**
+   * <p>The customer-assigned name of the deleted policy engine.</p>
+   * @public
+   */
+  name: string | undefined;
+
+  /**
+   * <p>The timestamp when the deleted policy engine was originally created.</p>
+   * @public
+   */
+  createdAt: Date | undefined;
+
+  /**
+   * <p>The timestamp when the deleted policy engine was last modified before deletion. This tracks the final state of the policy engine before it was removed from the system.</p>
+   * @public
+   */
+  updatedAt: Date | undefined;
+
+  /**
+   * <p>The Amazon Resource Name (ARN) of the deleted policy engine. This globally unique identifier confirms which policy engine resource was successfully removed.</p>
+   * @public
+   */
+  policyEngineArn: string | undefined;
+
+  /**
+   * <p>The status of the policy engine deletion operation. This provides status about any issues that occurred during the deletion process.</p>
+   * @public
+   */
+  status: PolicyEngineStatus | undefined;
+
+  /**
+   * <p>The Amazon Resource Name (ARN) of the KMS key used to encrypt the policy engine data.</p>
+   * @public
+   */
+  encryptionKeyArn?: string | undefined;
+
+  /**
+   * <p>The human-readable description of the deleted policy engine.</p>
+   * @public
+   */
+  description?: string | undefined;
+
+  /**
+   * <p>Additional information about the deletion status. This provides details about the deletion process or any issues that may have occurred.</p>
+   * @public
+   */
+  statusReasons: string[] | undefined;
+
+  /**
+   * <p>The guardrail providers that were registered on the deleted policy engine, keyed by provider ID.</p>
+   * @public
+   */
+  policyInformationProviderConfiguration?: Record<string, PolicyInformationProviderConfiguration> | undefined;
+}
+
+/**
+ * @public
+ */
+export interface GetPolicyEngineResponse {
+  /**
+   * <p>The unique identifier of the retrieved policy engine. This matches the policy engine ID provided in the request and serves as the system identifier.</p>
+   * @public
+   */
+  policyEngineId: string | undefined;
+
+  /**
+   * <p>The customer-assigned name of the policy engine. This is the human-readable identifier that was specified when the policy engine was created.</p>
+   * @public
+   */
+  name: string | undefined;
+
+  /**
+   * <p>The timestamp when the policy engine was originally created.</p>
+   * @public
+   */
+  createdAt: Date | undefined;
+
+  /**
+   * <p>The timestamp when the policy engine was last modified. This tracks the most recent changes to the policy engine configuration.</p>
+   * @public
+   */
+  updatedAt: Date | undefined;
+
+  /**
+   * <p>The Amazon Resource Name (ARN) of the policy engine. This globally unique identifier can be used for cross-service references and IAM policy statements.</p>
+   * @public
+   */
+  policyEngineArn: string | undefined;
+
+  /**
+   * <p>The current status of the policy engine.</p>
+   * @public
+   */
+  status: PolicyEngineStatus | undefined;
+
+  /**
+   * <p>The Amazon Resource Name (ARN) of the KMS key used to encrypt the policy engine data.</p>
+   * @public
+   */
+  encryptionKeyArn?: string | undefined;
+
+  /**
+   * <p>The human-readable description of the policy engine's purpose and scope. This helps administrators understand the policy engine's role in governance.</p>
+   * @public
+   */
+  description?: string | undefined;
+
+  /**
+   * <p>Additional information about the policy engine status. This provides details about any failures or the current state of the policy engine.</p>
+   * @public
+   */
+  statusReasons: string[] | undefined;
+
+  /**
+   * <p>The guardrail providers registered on the policy engine, keyed by provider ID, including the built-in <code>BedrockGuardrails</code> provider. For each provider, the entry shows the credential provider, the URL through which the policy engine calls the provider, the provider settings, and the checks that the provider offers.</p>
+   * @public
+   */
+  policyInformationProviderConfiguration?: Record<string, PolicyInformationProviderConfiguration> | undefined;
+}
+
+/**
+ * <p>Represents a policy engine resource within the AgentCore Policy system. Policy engines serve as containers for grouping related policies and provide the execution context for policy evaluation and management. Each policy engine can be associated with one Gateway (one engine per Gateway), where it intercepts all agent tool calls and evaluates them against the contained policies before allowing tools to execute. The policy engine maintains the Cedar schema generated from the Gateway's tool manifest, ensuring that policies are validated against the actual tools and parameters available. Policy engines support two enforcement modes that can be configured when associating with a Gateway: log-only mode for testing (evaluates decisions without blocking) and enforce mode for production (actively allows or denies based on policy evaluation).</p>
+ * @public
+ */
+export interface PolicyEngine {
+  /**
+   * <p>The unique identifier for the policy engine. This system-generated identifier consists of the user name plus a 10-character generated suffix and serves as the primary key for policy engine operations.</p>
+   * @public
+   */
+  policyEngineId: string | undefined;
+
+  /**
+   * <p>The customer-assigned immutable name for the policy engine. This human-readable identifier must be unique within the account and cannot exceed 48 characters.</p>
+   * @public
+   */
+  name: string | undefined;
+
+  /**
+   * <p>The timestamp when the policy engine was originally created. This is automatically set by the service and used for auditing and lifecycle management.</p>
+   * @public
+   */
+  createdAt: Date | undefined;
+
+  /**
+   * <p>The timestamp when the policy engine was last modified. This tracks the most recent changes to the policy engine configuration or metadata.</p>
+   * @public
+   */
+  updatedAt: Date | undefined;
+
+  /**
+   * <p>The Amazon Resource Name (ARN) of the policy engine. This globally unique identifier can be used for cross-service references and IAM policy statements.</p>
+   * @public
+   */
+  policyEngineArn: string | undefined;
+
+  /**
+   * <p>The current status of the policy engine.</p>
+   * @public
+   */
+  status: PolicyEngineStatus | undefined;
+
+  /**
+   * <p>The Amazon Resource Name (ARN) of the KMS key used to encrypt the policy engine data.</p>
+   * @public
+   */
+  encryptionKeyArn?: string | undefined;
+
+  /**
+   * <p>A human-readable description of the policy engine's purpose and scope. Limited to 4,096 characters, this helps administrators understand the policy engine's role in the overall governance strategy.</p>
+   * @public
+   */
+  description?: string | undefined;
+
+  /**
+   * <p>Additional information about the policy engine status. This provides details about any failures or the current state of the policy engine lifecycle.</p>
+   * @public
+   */
+  statusReasons: string[] | undefined;
+
+  /**
+   * <p>The guardrail providers registered on this policy engine, keyed by provider ID, including the built-in <code>BedrockGuardrails</code> provider.</p>
+   * @public
+   */
+  policyInformationProviderConfiguration?: Record<string, PolicyInformationProviderConfiguration> | undefined;
+}
+
+/**
+ * @public
+ */
+export interface UpdatePolicyEngineResponse {
+  /**
+   * <p>The unique identifier of the updated policy engine.</p>
+   * @public
+   */
+  policyEngineId: string | undefined;
+
+  /**
+   * <p>The name of the updated policy engine.</p>
+   * @public
+   */
+  name: string | undefined;
+
+  /**
+   * <p>The original creation timestamp of the policy engine.</p>
+   * @public
+   */
+  createdAt: Date | undefined;
+
+  /**
+   * <p>The timestamp when the policy engine was last updated.</p>
+   * @public
+   */
+  updatedAt: Date | undefined;
+
+  /**
+   * <p>The ARN of the updated policy engine.</p>
+   * @public
+   */
+  policyEngineArn: string | undefined;
+
+  /**
+   * <p>The current status of the updated policy engine.</p>
+   * @public
+   */
+  status: PolicyEngineStatus | undefined;
+
+  /**
+   * <p>The Amazon Resource Name (ARN) of the KMS key used to encrypt the policy engine data.</p>
+   * @public
+   */
+  encryptionKeyArn?: string | undefined;
+
+  /**
+   * <p>The updated description of the policy engine.</p>
+   * @public
+   */
+  description?: string | undefined;
+
+  /**
+   * <p>Additional information about the update status.</p>
+   * @public
+   */
+  statusReasons: string[] | undefined;
+
+  /**
+   * <p>The guardrail providers registered on the policy engine after the update, keyed by provider ID, including the built-in <code>BedrockGuardrails</code> provider.</p>
+   * @public
+   */
+  policyInformationProviderConfiguration?: Record<string, PolicyInformationProviderConfiguration> | undefined;
+}
+
+/**
+ * @public
+ */
+export interface ListPolicyEnginesResponse {
+  /**
+   * <p>An array of policy engine objects that exist in the account. Each policy engine object contains the engine metadata, status, and key identifiers for further operations.</p>
+   * @public
+   */
+  policyEngines: PolicyEngine[] | undefined;
+
+  /**
+   * <p>A pagination token that can be used in subsequent <a href="https://docs.aws.amazon.com/bedrock-agentcore-control/latest/APIReference/API_ListPolicyEngines.html">ListPolicyEngines</a> calls to retrieve additional results. This token is only present when there are more results available. </p>
+   * @public
+   */
+  nextToken?: string | undefined;
 }

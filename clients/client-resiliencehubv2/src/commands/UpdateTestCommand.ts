@@ -2,7 +2,7 @@
 import type { MetadataBearer as __MetadataBearer } from "@smithy/types";
 
 import { _ep0, _mw0, command } from "../commandBuilder";
-import type { UpdateTestRequest, UpdateTestResponse } from "../models/models_0";
+import type { UpdateTestRequest, UpdateTestResponse } from "../models/models_1";
 import { UpdateTest$ } from "../schemas/schemas_0";
 
 /**
@@ -52,6 +52,7 @@ export interface UpdateTestCommandOutput extends UpdateTestResponse, __MetadataB
  *       "STRING_VALUE",
  *     ],
  *   },
+ *   testTemplateVersion: "STRING_VALUE",
  * };
  * const command = new UpdateTestCommand(input);
  * const response = await client.send(command);
@@ -59,6 +60,7 @@ export interface UpdateTestCommandOutput extends UpdateTestResponse, __MetadataB
  * //   test: { // Test
  * //     testId: "STRING_VALUE", // required
  * //     testTemplateArn: "STRING_VALUE", // required
+ * //     testTemplateVersion: "STRING_VALUE",
  * //     serviceArn: "STRING_VALUE", // required
  * //     name: "STRING_VALUE", // required
  * //     actions: [ // TestActionList
@@ -66,6 +68,13 @@ export interface UpdateTestCommandOutput extends UpdateTestResponse, __MetadataB
  * //         actionId: "STRING_VALUE", // required
  * //         description: "STRING_VALUE",
  * //         resourceType: "STRING_VALUE", // required
+ * //         actionName: "STRING_VALUE",
+ * //         parameters: { // TestTemplateActionParameters
+ * //           "<keys>": "STRING_VALUE",
+ * //         },
+ * //         startAfter: [ // TestTemplateActionStartAfterList
+ * //           "STRING_VALUE",
+ * //         ],
  * //       },
  * //     ],
  * //     loggingConfiguration: { // LoggingConfiguration
@@ -85,6 +94,9 @@ export interface UpdateTestCommandOutput extends UpdateTestResponse, __MetadataB
  * //         "STRING_VALUE",
  * //       ],
  * //     },
+ * //     evaluationCriteria: "RTO" || "SUSTAINED_HEALTH",
+ * //     testBoundary: "MULTI_REGION" || "AVAILABILITY_ZONE" || "REGION",
+ * //     maxDurationInMinutes: Number("int"),
  * //     totalTestRuns: Number("int"), // required
  * //     successfulTestRuns: Number("int"), // required
  * //     creationTime: new Date("TIMESTAMP"), // required
