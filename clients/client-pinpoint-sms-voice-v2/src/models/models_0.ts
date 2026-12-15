@@ -119,7 +119,7 @@ export interface AssociateOriginationIdentityRequest {
   PoolId: string | undefined;
 
   /**
-   * <p>The origination identity to use, such as PhoneNumberId, PhoneNumberArn, SenderId, or SenderIdArn. You can use <a>DescribePhoneNumbers</a> to find the values for PhoneNumberId and PhoneNumberArn, while <a>DescribeSenderIds</a> can be used to get the values for SenderId and SenderIdArn.</p> <important> <p>If you are using a shared End User Messaging SMS resource then you must use the full Amazon Resource Name(ARN).</p> </important>
+   * <p>The origination identity to use, such as PhoneNumberId, PhoneNumberArn, SenderId, SenderIdArn, or an Amazon Web Services RCS Agent ARN. You can use <a>DescribePhoneNumbers</a> to find the values for PhoneNumberId and PhoneNumberArn, <a>DescribeSenderIds</a> to get the values for SenderId and SenderIdArn, and <a>DescribeRcsAgents</a> to get the Amazon Web Services RCS Agent ARN.</p> <important> <p>If you are using a shared End User Messaging SMS resource then you must use the full Amazon Resource Name(ARN).</p> </important>
    * @public
    */
   OriginationIdentity: string | undefined;

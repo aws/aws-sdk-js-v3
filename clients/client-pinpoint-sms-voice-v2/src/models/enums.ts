@@ -508,6 +508,7 @@ export type RcsAgentStatus = (typeof RcsAgentStatus)[keyof typeof RcsAgentStatus
  * @enum
  */
 export const RegistrationStatus = {
+  ARCHIVED: "ARCHIVED",
   AWS_REVIEWING: "AWS_REVIEWING",
   CLOSED: "CLOSED",
   COMPLETE: "COMPLETE",
@@ -535,6 +536,7 @@ export const RegistrationVersionStatus = {
   DENIED: "DENIED",
   DISCARDED: "DISCARDED",
   DRAFT: "DRAFT",
+  PARTIALLY_APPROVED: "PARTIALLY_APPROVED",
   REQUIRES_AUTHENTICATION: "REQUIRES_AUTHENTICATION",
   REQUIRES_OFFLINE_REVIEW: "REQUIRES_OFFLINE_REVIEW",
   REVIEWING: "REVIEWING",
