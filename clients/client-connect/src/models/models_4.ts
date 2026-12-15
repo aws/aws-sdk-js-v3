@@ -64,6 +64,8 @@ import type {
   EvaluationFormTargetConfiguration,
   EvaluationFormTextQuestionProperties,
   EvaluationReviewConfiguration,
+  ExtractionConfiguration,
+  ExtractionDefinitionDisplay,
   FlowModule,
   GranularAccessControlConfiguration,
   HoursOfOperationConfig,
@@ -124,7 +126,7 @@ import type {
   WisdomInfo,
   WorkspaceTheme,
 } from "./models_1";
-import type { SignInConfig, TelephonyConfig } from "./models_2";
+import type { ChannelsConfig, SignInConfig, TelephonyConfig } from "./models_2";
 import type {
   BooleanCondition,
   ChatMessage,
@@ -172,6 +174,72 @@ import type {
   WorkspaceAssociationSearchFilter,
   WorkspaceSearchFilter,
 } from "./models_3";
+
+/**
+ * @public
+ */
+export interface UpdateEvaluationFormResponse {
+  /**
+   * <p>The unique identifier for the evaluation form.</p>
+   * @public
+   */
+  EvaluationFormId: string | undefined;
+
+  /**
+   * <p>The Amazon Resource Name (ARN) for the contact evaluation resource.</p>
+   * @public
+   */
+  EvaluationFormArn: string | undefined;
+
+  /**
+   * <p>The version of the updated evaluation form resource.</p>
+   * @public
+   */
+  EvaluationFormVersion: number | undefined;
+}
+
+/**
+ * @public
+ */
+export interface UpdateExtractionDefinitionRequest {
+  /**
+   * <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the
+   *    request. If not provided, the Amazon Web Services SDK populates this field.</p>
+   * @public
+   */
+  ClientToken?: string | undefined;
+
+  /**
+   * <p>The identifier of the extraction definition to update.</p>
+   * @public
+   */
+  ExtractionDefinitionId: string | undefined;
+
+  /**
+   * <p>The identifier of the Connect Customer instance. You can <a href="https://docs.aws.amazon.com/connect/latest/adminguide/find-instance-arn.html">find the instance ID</a> in the Amazon Resource Name (ARN) of the instance.</p>
+   * @public
+   */
+  InstanceId: string | undefined;
+
+  /**
+   * <p>The name of the extraction definition.</p>
+   * @public
+   */
+  Name: string | undefined;
+
+  /**
+   * <p>The configuration that defines how data is extracted, including the prompt hint and
+   *    not-found behavior.</p>
+   * @public
+   */
+  ExtractionConfiguration: ExtractionConfiguration | undefined;
+
+  /**
+   * <p>The display settings for the extraction definition.</p>
+   * @public
+   */
+  Display?: ExtractionDefinitionDisplay | undefined;
+}
 
 /**
  * @public
@@ -1666,6 +1734,18 @@ export interface UpdateTrafficDistributionRequest {
    * @public
    */
   AgentConfig?: AgentConfig | undefined;
+
+  /**
+   * <p>Specifies the distribution of every channel, including queued callbacks, in one request. If you also include
+   *    <code>TelephonyConfig</code>, <code>AgentConfig</code>, or <code>SignInConfig</code>, Amazon Connect uses that
+   *    distribution for its channel and applies <code>ChannelsConfig</code> to the remaining channels.</p>
+   *          <p>Use <code>ChannelsConfig</code> to shift customer first callbacks between Regions. It doesn't affect agent
+   *    first callbacks. You can use it only on a default <code>TrafficDistributionGroup</code>. If you call
+   *    <code>UpdateTrafficDistribution</code> with <code>ChannelsConfig</code> on a non-default
+   *    <code>TrafficDistributionGroup</code>, you get an <code>InvalidRequestException</code>.</p>
+   * @public
+   */
+  ChannelsConfig?: ChannelsConfig | undefined;
 }
 
 /**

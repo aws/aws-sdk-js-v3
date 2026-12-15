@@ -68,7 +68,6 @@ import type {
   Statistic,
   TaskTemplateStatus,
   TestCaseExecutionStatus,
-  TestCaseStatus,
   Unit,
   VocabularyLanguageCode,
 } from "./enums";
@@ -5007,6 +5006,55 @@ export interface GetTrafficDistributionRequest {
 }
 
 /**
+ * <p>Specifies whether an Amazon Web Services Region receives traffic for all channels, including queued
+ *    callbacks.</p>
+ * @public
+ */
+export interface ChannelsDistribution {
+  /**
+   * <p>The Amazon Web Services Region that this channels distribution applies to.</p>
+   * @public
+   */
+  Region: string | undefined;
+
+  /**
+   * <p>Specifies whether the Region is enabled. At least one Region must be enabled. The result depends on how many
+   *    Regions you enable:</p>
+   *          <ul>
+   *             <li>
+   *                <p>If you enable only one Region, that Region receives all telephony and agent traffic, and agent sign-in uses
+   *      only that Region. That Region also handles customer first callbacks that haven't been dialed yet, and new
+   *      ones.</p>
+   *             </li>
+   *             <li>
+   *                <p>If you enable both Regions, telephony and agent traffic are split evenly, and agent sign-in uses both
+   *      Regions. Queued callbacks don't shift. Each one stays in the Region that's handling it.</p>
+   *             </li>
+   *          </ul>
+   * @public
+   */
+  Enabled: boolean | undefined;
+}
+
+/**
+ * <p>The distribution of all channels, including queued callbacks, across the Amazon Web Services Regions of the
+ *    default traffic distribution group. Each Region is marked enabled or disabled.</p>
+ *          <note>
+ *             <p>The <code>ChannelsConfig</code> distribution is available only on a default
+ *     <code>TrafficDistributionGroup</code>.</p>
+ *          </note>
+ * @public
+ */
+export interface ChannelsConfig {
+  /**
+   * <p>The two Amazon Web Services Regions of the traffic distribution group and whether each one is enabled. The list must include each
+   *    Region exactly once, and at least one Region must be enabled.</p>
+   * @public
+   */
+  Distributions: ChannelsDistribution[] | undefined;
+}
+
+/**
  * <p>The distribution of sign in traffic between the instance and its replica(s).</p>
  * @public
  */
@@ -5085,6 +5133,12 @@ export interface GetTrafficDistributionResponse {
    * @public
    */
   AgentConfig?: AgentConfig | undefined;
+
+  /**
+   * <p>The Amazon Web Services Regions that are enabled for all channels, including queued callbacks.</p>
+   * @public
+   */
+  ChannelsConfig?: ChannelsConfig | undefined;
 
   /**
    * <p>The timestamp of the most recent failover for the traffic distribution group. This value is
@@ -11626,63 +11680,4 @@ export interface ListTestCasesRequest {
    * @public
    */
   MaxResults?: number | undefined;
-}
-
-/**
- * <p>Contains summary information about a test case.</p>
- * @public
- */
-export interface TestCaseSummary {
-  /**
-   * <p>The identifier of the test case.</p>
-   * @public
-   */
-  Id?: string | undefined;
-
-  /**
-   * <p>The Amazon Resource Name (ARN) of the test case.</p>
-   * @public
-   */
-  Arn?: string | undefined;
-
-  /**
-   * <p>The name of the test case.</p>
-   * @public
-   */
-  Name?: string | undefined;
-
-  /**
-   * <p>The status of the test case.</p>
-   * @public
-   */
-  Status?: TestCaseStatus | undefined;
-
-  /**
-   * <p>The time at which the test case was last modified.</p>
-   * @public
-   */
-  LastModifiedTime?: Date | undefined;
-
-  /**
-   * <p>The region in which the test case was last modified.</p>
-   * @public
-   */
-  LastModifiedRegion?: string | undefined;
-}
-
-/**
- * @public
- */
-export interface ListTestCasesResponse {
-  /**
-   * <p>Information about the tests.</p>
-   * @public
-   */
-  TestCaseSummaryList?: TestCaseSummary[] | undefined;
-
-  /**
-   * <p>If there are additional results, this is the token for the next set of results.</p>
-   * @public
-   */
-  NextToken?: string | undefined;
 }

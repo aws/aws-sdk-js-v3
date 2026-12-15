@@ -2,8 +2,7 @@
 import type { MetadataBearer as __MetadataBearer } from "@smithy/types";
 
 import { _ep0, _mw0, command } from "../commandBuilder";
-import type { UpdateExtractionDefinitionRequest } from "../models/models_3";
-import type { UpdateExtractionDefinitionResponse } from "../models/models_4";
+import type { UpdateExtractionDefinitionRequest, UpdateExtractionDefinitionResponse } from "../models/models_4";
 import { UpdateExtractionDefinition$ } from "../schemas/schemas_0";
 
 /**

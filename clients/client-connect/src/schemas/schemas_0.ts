@@ -384,12 +384,14 @@ const _CCRr = "CreateContactResponse";
 const _CCTIM = "ConversationCloseTimeInMillis";
 const _CCWB = "CrossChannelWorkloadBehavior";
 const _CCa = "CalculationComponents";
-const _CCh = "ChannelConfiguration";
+const _CCh = "ChannelsConfig";
+const _CCha = "ChannelConfiguration";
 const _CCo = "ConnectionCredentials";
 const _CCon = "ContactConfiguration";
 const _CCr = "CreateContact";
-const _CD = "ConnectionData";
+const _CD = "ChannelsDistribution";
 const _CDIM = "ChatDurationInMinutes";
+const _CDL = "ChannelsDistributionList";
 const _CDR = "ContactDataRequest";
 const _CDRL = "ContactDataRequestList";
 const _CDT = "CreateDataTable";
@@ -398,7 +400,8 @@ const _CDTAR = "CreateDataTableAttributeRequest";
 const _CDTARr = "CreateDataTableAttributeResponse";
 const _CDTR = "CreateDataTableRequest";
 const _CDTRr = "CreateDataTableResponse";
-const _CDo = "ContactDetails";
+const _CDo = "ConnectionData";
+const _CDon = "ContactDetails";
 const _CE = "ConflictException";
 const _CEA = "CcEmailAddresses";
 const _CEAAC = "ContactEvaluationAttributeAndCondition";
@@ -562,6 +565,7 @@ const _CQM = "CustomerQualityMetrics";
 const _CQR = "CreateQueueRequest";
 const _CQRr = "CreateQueueResponse";
 const _CR = "ContactReferences";
+const _CRI = "CaseReferenceId";
 const _CRN = "CaseReferenceNumber";
 const _CRP = "CreateRoutingProfile";
 const _CRPR = "CreateRoutingProfileRequest";
@@ -4041,8 +4045,8 @@ export var Campaign$: StaticStructureSchema = [3, n0, _Cam,
 ];
 export var CaseEntry$: StaticStructureSchema = [3, n0, _CEa,
   0,
-  [_CIas, _CRN],
-  [0, 0]
+  [_CIas, _CRN, _CRI],
+  [0, 0, 0]
 ];
 export var CaseSlaConfiguration$: StaticStructureSchema = [3, n0, _CSC,
   0,
@@ -4058,6 +4062,16 @@ export var CategoriesAttributeFilter$: StaticStructureSchema = [3, n0, _CAF,
   0,
   [_OC, _ACnd, _TCa],
   [() => CategoriesAttributeOrConditionList, () => CategoriesAttributeAndCondition$, () => TagCondition$]
+];
+export var ChannelsConfig$: StaticStructureSchema = [3, n0, _CCh,
+  0,
+  [_Di],
+  [() => ChannelsDistributionList], 1
+];
+export var ChannelsDistribution$: StaticStructureSchema = [3, n0, _CD,
+  0,
+  [_Re, _En],
+  [0, 2], 2
 ];
 export var ChatContactMetrics$: StaticStructureSchema = [3, n0, _CCM,
   0,
@@ -4134,14 +4148,14 @@ export var ConnectionCredentials$: StaticStructureSchema = [3, n0, _CCo,
   [_CTonn, _Exp],
   [0, 0]
 ];
-export var ConnectionData$: StaticStructureSchema = [3, n0, _CD,
+export var ConnectionData$: StaticStructureSchema = [3, n0, _CDo,
   0,
   [_At, _Me],
   [[() => Attendee$, 0], () => Meeting$]
 ];
 export var Contact$: StaticStructureSchema = [3, n0, _Cont,
   0,
-  [_A, _I, _ICI, _PCI, _CAI, _IM, _N, _D, _C, _QIu, _AI, _IT, _DT, _LUT, _LPT, _LRT, _RST, _TPC, _TPDIS, _STc, _RCI, _WIi, _CIu, _CEu, _SE, _QTAS, _QP, _Ta, _CTST, _RCo, _Cu, _Cam, _AMDS, _CVA, _QM, _CMh, _DD, _AER, _SAe, _Rec, _DR, _CEo, _TTI, _Cas, _CDo, _OSu, _Attr, _NCe, _GRM, _CLo, _VIo],
+  [_A, _I, _ICI, _PCI, _CAI, _IM, _N, _D, _C, _QIu, _AI, _IT, _DT, _LUT, _LPT, _LRT, _RST, _TPC, _TPDIS, _STc, _RCI, _WIi, _CIu, _CEu, _SE, _QTAS, _QP, _Ta, _CTST, _RCo, _Cu, _Cam, _AMDS, _CVA, _QM, _CMh, _DD, _AER, _SAe, _Rec, _DR, _CEo, _TTI, _Cas, _CDon, _OSu, _Attr, _NCe, _GRM, _CLo, _VIo],
   [0, 0, 0, 0, 0, 0, [() => Name, 0], [() => Description, 0], 0, () => QueueInfo$, () => AgentInfo$, 4, 4, 4, 4, 4, 4, 1, 1, 4, 0, () => WisdomInfo$, 0, () => EndpointInfo$, () => EndpointInfo$, 1, 1, 128 | 0, 4, () => RoutingCriteria$, () => Customer$, () => Campaign$, 0, () => CustomerVoiceActivity$, () => QualityMetrics$, () => ChatMetrics$, () => DisconnectDetails$, () => AdditionalEmailRecipients$, () => SegmentAttributes, () => Recordings, 0, () => ContactEvaluations, () => TaskTemplateInfoV2$, () => CaseEntries, () => ContactDetails$, () => OutboundStrategy$, 128 | 0, () => NextContacts, () => GlobalResiliencyMetadata$, () => ContactLens$, () => VoicemailInfo$]
 ];
 export var ContactAnalysis$: StaticStructureSchema = [3, n0, _CAo,
@@ -4169,7 +4183,7 @@ export var ContactDataRequest$: StaticStructureSchema = [3, n0, _CDR,
   [_SE, _CEu, _RIeq, _QI, _Attr, _Cam, _OSu],
   [() => Endpoint$, () => Endpoint$, 0, 0, 128 | 0, () => Campaign$, () => OutboundStrategy$]
 ];
-export var ContactDetails$: StaticStructureSchema = [3, n0, _CDo,
+export var ContactDetails$: StaticStructureSchema = [3, n0, _CDon,
   0,
   [_N, _D],
   [0, 0]
@@ -4376,7 +4390,7 @@ export var ConversationalAnalytics$: StaticStructureSchema = [3, n0, _CAon,
 ];
 export var ConversationalAnalyticsConfiguration$: StaticStructureSchema = [3, n0, _CAC,
   0,
-  [_En, _LL, _LLa, _CCh, _RC, _SCu, _SCe],
+  [_En, _LL, _LLa, _CCha, _RC, _SCu, _SCe],
   [2, 0, 64 | 0, () => ContactLensChannelConfiguration$, () => ContactLensRedactionConfiguration$, () => ContactLensSummaryConfiguration$, () => ContactLensSentimentConfiguration$]
 ];
 export var CreateAgentStatusRequest$: StaticStructureSchema = [3, n0, _CASR,
@@ -6501,8 +6515,8 @@ export var GetTrafficDistributionRequest$: StaticStructureSchema = [3, n0, _GTDR
 ];
 export var GetTrafficDistributionResponse$: StaticStructureSchema = [3, n0, _GTDRe,
   0,
-  [_TCel, _I, _A, _SIC, _ACg, _LFT],
-  [() => TelephonyConfig$, 0, 0, () => SignInConfig$, () => AgentConfig$, 4]
+  [_TCel, _I, _A, _SIC, _ACg, _CCh, _LFT],
+  [() => TelephonyConfig$, 0, 0, () => SignInConfig$, () => AgentConfig$, () => ChannelsConfig$, 4]
 ];
 export var GlobalResiliencyMetadata$: StaticStructureSchema = [3, n0, _GRM,
   0,
@@ -8986,7 +9000,7 @@ export var StartWebRTCContactRequest$: StaticStructureSchema = [3, n0, _SWRTCCR,
 ];
 export var StartWebRTCContactResponse$: StaticStructureSchema = [3, n0, _SWRTCCRt,
   0,
-  [_CD, _CI, _PIa, _PTa],
+  [_CDo, _CI, _PIa, _PTa],
   [[() => ConnectionData$, 0], 0, 0, 0]
 ];
 export var StateTransition$: StaticStructureSchema = [3, n0, _STtat,
@@ -9606,7 +9620,7 @@ export var UpdateParticipantAuthenticationResponse$: StaticStructureSchema = [3,
 ];
 export var UpdateParticipantRoleConfigRequest$: StaticStructureSchema = [3, n0, _UPRCR,
   0,
-  [_II, _CI, _CCh],
+  [_II, _CI, _CCha],
   [[0, 1], [0, 1], () => UpdateParticipantRoleConfigChannelInfo$], 3
 ];
 export var UpdateParticipantRoleConfigResponse$: StaticStructureSchema = [3, n0, _UPRCRp,
@@ -9741,8 +9755,8 @@ export var UpdateTestCaseResponse$: StaticStructureSchema = [3, n0, _UTCRp,
 ];
 export var UpdateTrafficDistributionRequest$: StaticStructureSchema = [3, n0, _UTDR,
   0,
-  [_I, _TCel, _SIC, _ACg],
-  [[0, 1], () => TelephonyConfig$, () => SignInConfig$, () => AgentConfig$], 1
+  [_I, _TCel, _SIC, _ACg, _CCh],
+  [[0, 1], () => TelephonyConfig$, () => SignInConfig$, () => AgentConfig$, () => ChannelsConfig$], 1
 ];
 export var UpdateTrafficDistributionResponse$: StaticStructureSchema = [3, n0, _UTDRp,
   0,
@@ -10285,6 +10299,9 @@ var CategoriesAttributeOrConditionList: StaticListSchema = [1, n0, _CAOCL,
 ];
 var ChannelList = 64 | 0;
 var Channels = 64 | 0;
+var ChannelsDistributionList: StaticListSchema = [1, n0, _CDL,
+  0, () => ChannelsDistribution$
+];
 var ChildHoursOfOperationsList: StaticListSchema = [1, n0, _CHOOL,
   0, () => HoursOfOperationsIdentifier$
 ];

@@ -65,6 +65,7 @@ import type {
   SummaryMode,
   TargetListType,
   TestCaseExecutionStatus,
+  TestCaseStatus,
   TrafficDistributionGroupStatus,
   TrafficType,
   UseCaseType,
@@ -86,8 +87,6 @@ import type {
   ControlPlaneAttributeFilter,
   CreatedByInfo,
   DataTableLockVersion,
-  ExtractionConfiguration,
-  ExtractionDefinitionDisplay,
   OutboundStrategy,
   PreEvaluationFilters,
   PrimaryValue,
@@ -124,6 +123,65 @@ import type {
   View,
   VoiceEnhancementConfig,
 } from "./models_1";
+
+/**
+ * <p>Contains summary information about a test case.</p>
+ * @public
+ */
+export interface TestCaseSummary {
+  /**
+   * <p>The identifier of the test case.</p>
+   * @public
+   */
+  Id?: string | undefined;
+
+  /**
+   * <p>The Amazon Resource Name (ARN) of the test case.</p>
+   * @public
+   */
+  Arn?: string | undefined;
+
+  /**
+   * <p>The name of the test case.</p>
+   * @public
+   */
+  Name?: string | undefined;
+
+  /**
+   * <p>The status of the test case.</p>
+   * @public
+   */
+  Status?: TestCaseStatus | undefined;
+
+  /**
+   * <p>The time at which the test case was last modified.</p>
+   * @public
+   */
+  LastModifiedTime?: Date | undefined;
+
+  /**
+   * <p>The region in which the test case was last modified.</p>
+   * @public
+   */
+  LastModifiedRegion?: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface ListTestCasesResponse {
+  /**
+   * <p>Information about the tests.</p>
+   * @public
+   */
+  TestCaseSummaryList?: TestCaseSummary[] | undefined;
+
+  /**
+   * <p>If there are additional results, this is the token for the next set of results.</p>
+   * @public
+   */
+  NextToken?: string | undefined;
+}
 
 /**
  * @public
@@ -7764,70 +7822,4 @@ export interface UpdateEmailAddressMetadataResponse {
    * @public
    */
   EmailAddressArn?: string | undefined;
-}
-
-/**
- * @public
- */
-export interface UpdateEvaluationFormResponse {
-  /**
-   * <p>The unique identifier for the evaluation form.</p>
-   * @public
-   */
-  EvaluationFormId: string | undefined;
-
-  /**
-   * <p>The Amazon Resource Name (ARN) for the contact evaluation resource.</p>
-   * @public
-   */
-  EvaluationFormArn: string | undefined;
-
-  /**
-   * <p>The version of the updated evaluation form resource.</p>
-   * @public
-   */
-  EvaluationFormVersion: number | undefined;
-}
-
-/**
- * @public
- */
-export interface UpdateExtractionDefinitionRequest {
-  /**
-   * <p>A unique, case-sensitive identifier that you provide to ensure the idempotency of the
-   *    request. If not provided, the Amazon Web Services SDK populates this field.</p>
-   * @public
-   */
-  ClientToken?: string | undefined;
-
-  /**
-   * <p>The identifier of the extraction definition to update.</p>
-   * @public
-   */
-  ExtractionDefinitionId: string | undefined;
-
-  /**
-   * <p>The identifier of the Connect Customer instance. You can <a href="https://docs.aws.amazon.com/connect/latest/adminguide/find-instance-arn.html">find the instance ID</a> in the Amazon Resource Name (ARN) of the instance.</p>
-   * @public
-   */
-  InstanceId: string | undefined;
-
-  /**
-   * <p>The name of the extraction definition.</p>
-   * @public
-   */
-  Name: string | undefined;
-
-  /**
-   * <p>The configuration that defines how data is extracted, including the prompt hint and
-   *    not-found behavior.</p>
-   * @public
-   */
-  ExtractionConfiguration: ExtractionConfiguration | undefined;
-
-  /**
-   * <p>The display settings for the extraction definition.</p>
-   * @public
-   */
-  Display?: ExtractionDefinitionDisplay | undefined;
 }

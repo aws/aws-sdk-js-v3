@@ -1559,6 +1559,8 @@ export type {
   CaseSlaConfiguration,
   CategoriesAttributeAndCondition,
   CategoriesAttributeFilter,
+  ChannelsConfig,
+  ChannelsDistribution,
   ChatContactMetrics,
   ChatEntryPointParameters,
   ChatEvent,

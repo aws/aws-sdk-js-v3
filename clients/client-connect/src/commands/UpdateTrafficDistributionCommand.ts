@@ -82,6 +82,14 @@ export interface UpdateTrafficDistributionCommandOutput extends UpdateTrafficDis
  *       },
  *     ],
  *   },
+ *   ChannelsConfig: { // ChannelsConfig
+ *     Distributions: [ // ChannelsDistributionList // required
+ *       { // ChannelsDistribution
+ *         Region: "STRING_VALUE", // required
+ *         Enabled: true || false, // required
+ *       },
+ *     ],
+ *   },
  * };
  * const command = new UpdateTrafficDistributionCommand(input);
  * const response = await client.send(command);

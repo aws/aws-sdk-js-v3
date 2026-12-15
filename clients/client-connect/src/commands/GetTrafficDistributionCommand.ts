@@ -64,6 +64,14 @@ export interface GetTrafficDistributionCommandOutput extends GetTrafficDistribut
  * //       },
  * //     ],
  * //   },
+ * //   ChannelsConfig: { // ChannelsConfig
+ * //     Distributions: [ // ChannelsDistributionList // required
+ * //       { // ChannelsDistribution
+ * //         Region: "STRING_VALUE", // required
+ * //         Enabled: true || false, // required
+ * //       },
+ * //     ],
+ * //   },
  * //   LastFailoverTime: new Date("TIMESTAMP"),
  * // };
  *

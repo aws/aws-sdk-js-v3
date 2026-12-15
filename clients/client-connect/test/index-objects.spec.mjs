@@ -205,6 +205,8 @@ import {
   CategoriesAttributeAndCondition$,
   CategoriesAttributeFilter$,
   Channel,
+  ChannelsConfig$,
+  ChannelsDistribution$,
   ChannelWorkloadBehaviorType,
   ChatContactMetrics$,
   ChatEntryPointParameters$,
@@ -3482,6 +3484,8 @@ assert(typeof CaseEntry$ === "object");
 assert(typeof CaseSlaConfiguration$ === "object");
 assert(typeof CategoriesAttributeAndCondition$ === "object");
 assert(typeof CategoriesAttributeFilter$ === "object");
+assert(typeof ChannelsConfig$ === "object");
+assert(typeof ChannelsDistribution$ === "object");
 assert(typeof ChatContactMetrics$ === "object");
 assert(typeof ChatEntryPointParameters$ === "object");
 assert(typeof ChatEvent$ === "object");

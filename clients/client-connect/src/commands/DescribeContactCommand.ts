@@ -416,6 +416,7 @@ export interface DescribeContactCommandOutput extends DescribeContactResponse, _
  * //       { // CaseEntry
  * //         CaseId: "STRING_VALUE",
  * //         CaseReferenceNumber: "STRING_VALUE",
+ * //         CaseReferenceId: "STRING_VALUE",
  * //       },
  * //     ],
  * //     ContactDetails: { // ContactDetails

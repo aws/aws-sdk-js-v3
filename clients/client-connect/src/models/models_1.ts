@@ -3068,6 +3068,12 @@ export interface CaseEntry {
    * @public
    */
   CaseReferenceNumber?: string | undefined;
+
+  /**
+   * <p>The unique identifier of the case. Use this field to reference the case; it is stable and unique.</p>
+   * @public
+   */
+  CaseReferenceId?: string | undefined;
 }
 
 /**
