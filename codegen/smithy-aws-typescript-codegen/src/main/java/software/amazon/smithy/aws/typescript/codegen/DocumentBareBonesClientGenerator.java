@@ -61,7 +61,7 @@ final class DocumentBareBonesClientGenerator implements Runnable {
         String serviceOutputTypes = "ServiceOutputTypes";
 
         // Add required imports.
-        // Note: using addImport would register these dependencies on the dynamodb client, which must be avoided.
+        // Written as raw text so the generator does not add the dynamodb client to the generated dependencies.
         writer.write("""
                      import {
                        DynamoDBClient,
@@ -164,26 +164,35 @@ final class DocumentBareBonesClientGenerator implements Runnable {
     private void generateDestroy() {
         writer.pushState(CLIENT_DESTROY_SECTION);
         writer.openBlock("destroy(): void {", "}", () -> {
-            writer.write("// A no-op, since client is passed in constructor");
+            writer.write("this.ownedClient?.destroy();");
         });
         writer.popState();
     }
 
     private void generateStaticFactoryFrom() {
         writer.openBlock(
-            "static from(client: $L, translateConfig?: $L) {",
+            "public static from(clientOrConfig: $L | $LConfig = {}, translateConfig?: $L): $L {",
             "}",
             serviceName,
+            serviceName,
             DocumentClientUtils.CLIENT_TRANSLATE_CONFIG_TYPE,
+            DocumentClientUtils.CLIENT_NAME,
             () -> {
-                writer.write("return new $L(client, translateConfig);", DocumentClientUtils.CLIENT_NAME);
+                writer.write("// Duck-typed so a client from another package copy still takes the client path.");
+                writer.openBlock("if (typeof ($L as $L).send === \"function\") {", "}", "clientOrConfig", serviceName,
+                    () -> writer.write("return new $L(clientOrConfig as $L, translateConfig);", DocumentClientUtils.CLIENT_NAME, serviceName));
+                writer.write("const client = new $L(clientOrConfig as $LConfig);", serviceName, serviceName);
+                writer.write("const doc = new $L(client, translateConfig);", DocumentClientUtils.CLIENT_NAME);
+                writer.write("doc.ownedClient = client;");
+                writer.write("return doc;");
             }
         );
     }
 
     private void generateClientProperties() {
         writer.pushState(CLIENT_PROPERTIES_SECTION);
-        writer.write("readonly config: $L;\n", DocumentClientUtils.CLIENT_CONFIG_NAME);
+        writer.write("readonly config: $L;", DocumentClientUtils.CLIENT_CONFIG_NAME);
+        writer.write("protected ownedClient?: $L;\n", symbol.getName());
         writer.popState();
     }
 

@@ -3,7 +3,11 @@
     "lib": ["dom"],
     "outDir": "dist-es",
     "rootDir": "src",
-    "noCheck": true
+    "noCheck": true,
+    "paths": {
+      "@aws-sdk/lib-storage/client-s3": ["./src/submodules/client-s3/index.ts"],
+      "@aws-sdk/lib-storage/client": ["./src/submodules/client/index.ts"]
+    }
   },
   "extends": "../../tsconfig.es.json",
   "include": ["src/"]

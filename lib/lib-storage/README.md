@@ -3,6 +3,28 @@
 [![NPM version](https://img.shields.io/npm/v/@aws-sdk/lib-storage/latest.svg)](https://www.npmjs.com/package/@aws-sdk/lib-storage)
 [![NPM downloads](https://img.shields.io/npm/dm/@aws-sdk/lib-storage.svg)](https://www.npmjs.com/package/@aws-sdk/lib-storage)
 
+### Creating the client from config
+
+Pass a config as `client` to let this package create the S3 client from its own copy of `@aws-sdk/client-s3`. This avoids version mismatches when the app and this package resolve different copies of the client, for example with a Lambda layer.
+
+```js
+import { Upload } from "@aws-sdk/lib-storage";
+
+const upload = new Upload({
+  client: { region: "us-west-2" },
+  params: { Bucket, Key, Body },
+});
+await upload.done();
+```
+
+The client is destroyed after the upload has settled. Each `Upload` creates its own client, so to upload many objects, pass one shared `client` instead.
+
+Everything exported by `@aws-sdk/client-s3` is also exported by `@aws-sdk/lib-storage/client-s3`, so you don't need a direct dependency on the client:
+
+```js
+import { S3Client, NoSuchKey } from "@aws-sdk/lib-storage/client-s3";
+```
+
 ### Upload
 
 Upload allows for easy and efficient uploading of buffers, blobs, or streams, using a configurable amount of concurrency to perform multipart uploads where possible. This abstraction enables uploading large files or streams of unknown size due to the use of multipart uploads under the hood.
