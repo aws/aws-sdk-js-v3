@@ -51,7 +51,7 @@ export interface StartProtectedJobCommandOutput extends StartProtectedJobOutput,
  *   },
  *   computeConfiguration: { // ProtectedJobComputeConfiguration Union: only one key present
  *     worker: { // ProtectedJobWorkerComputeConfiguration
- *       type: "CR.1X" || "CR.4X", // required
+ *       type: "CR.1X" || "CR.4X" || "CR.8X", // required
  *       number: Number("int"), // required
  *       properties: { // WorkerComputeConfigurationProperties Union: only one key present
  *         spark: { // SparkProperties
@@ -120,7 +120,7 @@ export interface StartProtectedJobCommandOutput extends StartProtectedJobOutput,
  * //     },
  * //     computeConfiguration: { // ProtectedJobComputeConfiguration Union: only one key present
  * //       worker: { // ProtectedJobWorkerComputeConfiguration
- * //         type: "CR.1X" || "CR.4X", // required
+ * //         type: "CR.1X" || "CR.4X" || "CR.8X", // required
  * //         number: Number("int"), // required
  * //         properties: { // WorkerComputeConfigurationProperties Union: only one key present
  * //           spark: { // SparkProperties
