@@ -3712,6 +3712,11 @@ import {
   ModifyRouteServerCommand,
 } from "./commands/ModifyRouteServerCommand";
 import {
+  type ModifySecurityGroupAttributeCommandInput,
+  type ModifySecurityGroupAttributeCommandOutput,
+  ModifySecurityGroupAttributeCommand,
+} from "./commands/ModifySecurityGroupAttributeCommand";
+import {
   type ModifySecurityGroupRulesCommandInput,
   type ModifySecurityGroupRulesCommandOutput,
   ModifySecurityGroupRulesCommand,
@@ -4151,6 +4156,11 @@ import {
   type ResetNetworkInterfaceAttributeCommandOutput,
   ResetNetworkInterfaceAttributeCommand,
 } from "./commands/ResetNetworkInterfaceAttributeCommand";
+import {
+  type ResetSecurityGroupAttributeCommandInput,
+  type ResetSecurityGroupAttributeCommandOutput,
+  ResetSecurityGroupAttributeCommand,
+} from "./commands/ResetSecurityGroupAttributeCommand";
 import {
   type ResetSnapshotAttributeCommandInput,
   type ResetSnapshotAttributeCommandOutput,
@@ -5431,6 +5441,7 @@ const commands = {
   ModifyPublicIpDnsNameOptionsCommand,
   ModifyReservedInstancesCommand,
   ModifyRouteServerCommand,
+  ModifySecurityGroupAttributeCommand,
   ModifySecurityGroupRulesCommand,
   ModifySnapshotAttributeCommand,
   ModifySnapshotTierCommand,
@@ -5519,6 +5530,7 @@ const commands = {
   ResetImageAttributeCommand,
   ResetInstanceAttributeCommand,
   ResetNetworkInterfaceAttributeCommand,
+  ResetSecurityGroupAttributeCommand,
   ResetSnapshotAttributeCommand,
   RestoreAddressToClassicCommand,
   RestoreImageFromRecycleBinCommand,
@@ -18692,6 +18704,23 @@ export interface EC2 {
   ): void;
 
   /**
+   * @see {@link ModifySecurityGroupAttributeCommand}
+   */
+  modifySecurityGroupAttribute(
+    args: ModifySecurityGroupAttributeCommandInput,
+    options?: EC2RequestOptions
+  ): Promise<ModifySecurityGroupAttributeCommandOutput>;
+  modifySecurityGroupAttribute(
+    args: ModifySecurityGroupAttributeCommandInput,
+    cb: (err: any, data?: ModifySecurityGroupAttributeCommandOutput) => void
+  ): void;
+  modifySecurityGroupAttribute(
+    args: ModifySecurityGroupAttributeCommandInput,
+    options: EC2RequestOptions,
+    cb: (err: any, data?: ModifySecurityGroupAttributeCommandOutput) => void
+  ): void;
+
+  /**
    * @see {@link ModifySecurityGroupRulesCommand}
    */
   modifySecurityGroupRules(
@@ -20190,6 +20219,23 @@ export interface EC2 {
     args: ResetNetworkInterfaceAttributeCommandInput,
     options: EC2RequestOptions,
     cb: (err: any, data?: ResetNetworkInterfaceAttributeCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link ResetSecurityGroupAttributeCommand}
+   */
+  resetSecurityGroupAttribute(
+    args: ResetSecurityGroupAttributeCommandInput,
+    options?: EC2RequestOptions
+  ): Promise<ResetSecurityGroupAttributeCommandOutput>;
+  resetSecurityGroupAttribute(
+    args: ResetSecurityGroupAttributeCommandInput,
+    cb: (err: any, data?: ResetSecurityGroupAttributeCommandOutput) => void
+  ): void;
+  resetSecurityGroupAttribute(
+    args: ResetSecurityGroupAttributeCommandInput,
+    options: EC2RequestOptions,
+    cb: (err: any, data?: ResetSecurityGroupAttributeCommandOutput) => void
   ): void;
 
   /**

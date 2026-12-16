@@ -5187,6 +5187,15 @@ export interface CreateSecurityGroupRequest {
   TagSpecifications?: TagSpecification[] | undefined;
 
   /**
+   * The maximum number of inbound or outbound rules for the security group. Use this parameter to set a limit that differs from your quota
+   * for inbound or outbound rules per security group. The value applies separately to IPv4 inbound, IPv4 outbound, IPv6 inbound, and IPv6
+   * outbound rules. The value must be at least 1 and can't exceed your quota for security group rules per network interface.
+   *
+   * @public
+   */
+  MaxRules?: number | undefined;
+
+  /**
    * Checks whether you have the required permissions for the action, without actually making the request, and provides an error response.
    * If you have the required permissions, the error response is `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
    *
@@ -5219,6 +5228,13 @@ export interface CreateSecurityGroupResult {
    * @public
    */
   SecurityGroupArn?: string | undefined;
+
+  /**
+   * The maximum number of inbound or outbound rules for the security group.
+   *
+   * @public
+   */
+  MaxRules?: number | undefined;
 }
 
 /**

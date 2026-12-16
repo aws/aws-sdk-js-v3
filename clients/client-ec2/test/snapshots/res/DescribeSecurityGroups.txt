@@ -550,6 +550,20 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
             <securityGroupArn>
                 __SecurityGroupArn__
             </securityGroupArn>
+            <maxRules>
+                0
+            </maxRules>
+            <maxRulesUpdate>
+                <value>
+                    0
+                </value>
+                <status>
+                    __Status__
+                </status>
+                <message>
+                    __Message__
+                </message>
+            </maxRulesUpdate>
             <ownerId>
                 __OwnerId__
             </ownerId>
@@ -1560,6 +1574,20 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
             <securityGroupArn>
                 __SecurityGroupArn__
             </securityGroupArn>
+            <maxRules>
+                0
+            </maxRules>
+            <maxRulesUpdate>
+                <value>
+                    0
+                </value>
+                <status>
+                    __Status__
+                </status>
+                <message>
+                    __Message__
+                </message>
+            </maxRulesUpdate>
             <ownerId>
                 __OwnerId__
             </ownerId>
@@ -2570,6 +2598,20 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
             <securityGroupArn>
                 __SecurityGroupArn__
             </securityGroupArn>
+            <maxRules>
+                0
+            </maxRules>
+            <maxRulesUpdate>
+                <value>
+                    0
+                </value>
+                <status>
+                    __Status__
+                </status>
+                <message>
+                    __Message__
+                </message>
+            </maxRulesUpdate>
             <ownerId>
                 __OwnerId__
             </ownerId>
@@ -3318,6 +3360,12 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
       ],
       VpcId: "__VpcId__",
       SecurityGroupArn: "__SecurityGroupArn__",
+      MaxRules: (number) 0,
+      MaxRulesUpdate: {
+        Value: (number) 0,
+        Status: "__Status__",
+        Message: "__Message__"
+      },
       OwnerId: "__OwnerId__",
       GroupName: "__GroupName__",
       Description: "__Description__",
@@ -3800,6 +3848,12 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
       ],
       VpcId: "__VpcId__",
       SecurityGroupArn: "__SecurityGroupArn__",
+      MaxRules: (number) 0,
+      MaxRulesUpdate: {
+        Value: (number) 0,
+        Status: "__Status__",
+        Message: "__Message__"
+      },
       OwnerId: "__OwnerId__",
       GroupName: "__GroupName__",
       Description: "__Description__",
@@ -4282,6 +4336,12 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
       ],
       VpcId: "__VpcId__",
       SecurityGroupArn: "__SecurityGroupArn__",
+      MaxRules: (number) 0,
+      MaxRulesUpdate: {
+        Value: (number) 0,
+        Status: "__Status__",
+        Message: "__Message__"
+      },
       OwnerId: "__OwnerId__",
       GroupName: "__GroupName__",
       Description: "__Description__",

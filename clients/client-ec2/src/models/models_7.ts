@@ -135,7 +135,6 @@ import type {
   IpamPrefixListResolver,
   IpamPrefixListResolverRuleRequest,
   IpamPrefixListResolverTarget,
-  IpamResourceDiscovery,
   IpamResourceTag,
   Placement,
   RequestIpamResourceTag,
@@ -170,6 +169,18 @@ import type {
   InstanceRequirementsWithMetadataRequest,
   RouteServerPropagation,
 } from "./models_6";
+
+/**
+ * @public
+ */
+export interface GetDefaultCreditSpecificationResult {
+  /**
+   * The default credit option for CPU usage of the instance family.
+   *
+   * @public
+   */
+  InstanceFamilyCreditSpecification?: InstanceFamilyCreditSpecification | undefined;
+}
 
 /**
  * @public
@@ -4762,6 +4773,13 @@ export interface SecurityGroupForVpc {
    * @public
    */
   PrimaryVpcId?: string | undefined;
+
+  /**
+   * The maximum number of inbound or outbound rules for the security group.
+   *
+   * @public
+   */
+  MaxRules?: number | undefined;
 }
 
 /**
@@ -10859,16 +10877,4 @@ export interface ModifyIpamResourceDiscoveryRequest {
    * @public
    */
   RemoveOrganizationalUnitExclusions?: RemoveIpamOrganizationalUnitExclusion[] | undefined;
-}
-
-/**
- * @public
- */
-export interface ModifyIpamResourceDiscoveryResult {
-  /**
-   * A resource discovery.
-   *
-   * @public
-   */
-  IpamResourceDiscovery?: IpamResourceDiscovery | undefined;
 }

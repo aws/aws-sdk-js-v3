@@ -2,7 +2,8 @@
 import type { MetadataBearer as __MetadataBearer } from "@smithy/types";
 
 import { _ep0, _mw0, command } from "../commandBuilder";
-import type { ModifyIpamResourceDiscoveryRequest, ModifyIpamResourceDiscoveryResult } from "../models/models_7";
+import type { ModifyIpamResourceDiscoveryRequest } from "../models/models_7";
+import type { ModifyIpamResourceDiscoveryResult } from "../models/models_8";
 import { ModifyIpamResourceDiscovery$ } from "../schemas/schemas_0";
 
 /**

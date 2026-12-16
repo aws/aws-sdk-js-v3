@@ -8145,6 +8145,20 @@ export type ReservedInstanceState = (typeof ReservedInstanceState)[keyof typeof 
  * @public
  * @enum
  */
+export const MaxRulesUpdateStatusCode = {
+  modify_complete: "modify-complete",
+  modify_failed: "modify-failed",
+  modify_in_progress: "modify-in-progress",
+} as const;
+/**
+ * @public
+ */
+export type MaxRulesUpdateStatusCode = (typeof MaxRulesUpdateStatusCode)[keyof typeof MaxRulesUpdateStatusCode];
+
+/**
+ * @public
+ * @enum
+ */
 export const ServiceLinkVirtualInterfaceConfigurationState = {
   available: "available",
   deleted: "deleted",
@@ -9651,6 +9665,18 @@ export const ResetImageAttributeName = {
  * @public
  */
 export type ResetImageAttributeName = (typeof ResetImageAttributeName)[keyof typeof ResetImageAttributeName];
+
+/**
+ * @public
+ * @enum
+ */
+export const SecurityGroupAttributeName = {
+  maxRules: "maxRules",
+} as const;
+/**
+ * @public
+ */
+export type SecurityGroupAttributeName = (typeof SecurityGroupAttributeName)[keyof typeof SecurityGroupAttributeName];
 
 /**
  * @public

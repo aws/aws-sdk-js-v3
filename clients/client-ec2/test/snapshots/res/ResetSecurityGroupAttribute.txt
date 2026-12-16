@@ -1,0 +1,65 @@
+======================== minimal response ========================
+[status] 200
+  
+content-type: application/xml
+x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
+
+[Uint8Array (xml)]
+<ResetSecurityGroupAttributeResult xmlns="https://placeholder.amazonaws.com"/>
+
+
+--- [output object] ---
+{
+  $metadata: {
+    httpStatusCode: (number) 200,
+    requestId: "1111amzn-requ-stid-uuid-000000001111",
+    extendedRequestId: (undefined),
+    cfId: (undefined),
+    attempts: (number) 1,
+    totalRetryDelay: (number) 0
+  }
+}
+
+======================== w/ optional fields ========================
+[status] 200
+  
+content-type: application/xml
+x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
+
+[Uint8Array (xml)]
+<ResetSecurityGroupAttributeResult xmlns="https://placeholder.amazonaws.com">
+    <groupId>
+        __GroupId__
+    </groupId>
+    <maxRulesUpdate>
+        <value>
+            0
+        </value>
+        <status>
+            __Status__
+        </status>
+        <message>
+            __Message__
+        </message>
+    </maxRulesUpdate>
+</ResetSecurityGroupAttributeResult>
+
+
+--- [output object] ---
+{
+  GroupId: "__GroupId__",
+  MaxRulesUpdate: {
+    Value: (number) 0,
+    Status: "__Status__",
+    Message: "__Message__"
+  },
+  $metadata: {
+    httpStatusCode: (number) 200,
+    requestId: "1111amzn-requ-stid-uuid-000000001111",
+    extendedRequestId: (undefined),
+    cfId: (undefined),
+    attempts: (number) 1,
+    totalRetryDelay: (number) 0
+  }
+}
+

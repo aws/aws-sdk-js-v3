@@ -48,6 +48,7 @@ import type {
   RuleAction,
   SecondaryInterfaceType,
   SecondaryInterfaceVlanMode,
+  SecurityGroupAttributeName,
   SecurityGroupReferencingSupportValue,
   SeverityLabel,
   ShutdownBehavior,
@@ -112,6 +113,7 @@ import type {
   ElasticGpuSpecification,
   ExternalAuthorityConfiguration,
   InstanceIpv6Address,
+  IpamResourceDiscovery,
   IpamScope,
   LaunchTemplate,
   LocalGatewayRoute,
@@ -166,7 +168,6 @@ import type {
   AttributeBooleanValue,
   CapacityBlock,
   CapacityBlockExtension,
-  ClientVpnConnectionStatus,
   InstanceState,
   Monitoring,
 } from "./models_4";
@@ -174,6 +175,7 @@ import type {
   CreateVolumePermission,
   InstanceNetworkInterfaceSpecification,
   LaunchTemplateConfig,
+  MaxRulesUpdate,
   NetworkInsightsAccessScopeAnalysis,
   NetworkInsightsAnalysis,
   PublicIpv4PoolRange,
@@ -193,6 +195,18 @@ import type {
   Purchase,
   TransitGatewayNatRule,
 } from "./models_7";
+
+/**
+ * @public
+ */
+export interface ModifyIpamResourceDiscoveryResult {
+  /**
+   * A resource discovery.
+   *
+   * @public
+   */
+  IpamResourceDiscovery?: IpamResourceDiscovery | undefined;
+}
 
 /**
  * @public
@@ -1064,6 +1078,53 @@ export interface ModifyRouteServerResult {
    * @public
    */
   RouteServer?: RouteServer | undefined;
+}
+
+/**
+ * @public
+ */
+export interface ModifySecurityGroupAttributeRequest {
+  /**
+   * The ID of the security group.
+   *
+   * @public
+   */
+  GroupId: string | undefined;
+
+  /**
+   * The maximum number of inbound or outbound rules for the security group. The value must be at least 1 and can't exceed your quota for
+   * security group rules per network interface. If the security group has a `MaxRules` value, the new value must differ from it.
+   *
+   * @public
+   */
+  MaxRules?: number | undefined;
+
+  /**
+   * Checks whether you have the required permissions for the action, without actually making the request, and provides an error response.
+   * If you have the required permissions, the error response is `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
+   *
+   * @public
+   */
+  DryRun?: boolean | undefined;
+}
+
+/**
+ * @public
+ */
+export interface ModifySecurityGroupAttributeResult {
+  /**
+   * The ID of the security group.
+   *
+   * @public
+   */
+  GroupId?: string | undefined;
+
+  /**
+   * The status and requested value of the update.
+   *
+   * @public
+   */
+  MaxRulesUpdate?: MaxRulesUpdate | undefined;
 }
 
 /**
@@ -7884,6 +7945,52 @@ export interface ResetNetworkInterfaceAttributeRequest {
 /**
  * @public
  */
+export interface ResetSecurityGroupAttributeRequest {
+  /**
+   * The ID of the security group.
+   *
+   * @public
+   */
+  GroupId: string | undefined;
+
+  /**
+   * The name of the attribute to reset. Specify `maxRules`.
+   *
+   * @public
+   */
+  Attribute: SecurityGroupAttributeName | undefined;
+
+  /**
+   * Checks whether you have the required permissions for the action, without actually making the request, and provides an error response.
+   * If you have the required permissions, the error response is `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
+   *
+   * @public
+   */
+  DryRun?: boolean | undefined;
+}
+
+/**
+ * @public
+ */
+export interface ResetSecurityGroupAttributeResult {
+  /**
+   * The ID of the security group.
+   *
+   * @public
+   */
+  GroupId?: string | undefined;
+
+  /**
+   * The status of the update.
+   *
+   * @public
+   */
+  MaxRulesUpdate?: MaxRulesUpdate | undefined;
+}
+
+/**
+ * @public
+ */
 export interface ResetSnapshotAttributeRequest {
   /**
    * The attribute to reset. Currently, only the attribute for permission to create volumes can be reset.
@@ -10562,163 +10669,4 @@ export interface StartVpcEndpointServicePrivateDnsVerificationResult {
    * @public
    */
   ReturnValue?: boolean | undefined;
-}
-
-/**
- * @public
- */
-export interface StopInstancesRequest {
-  /**
-   * The IDs of the instances.
-   *
-   * @public
-   */
-  InstanceIds: string[] | undefined;
-
-  /**
-   * Hibernates the instance if the instance was enabled for hibernation at launch. If the instance cannot hibernate successfully, a normal
-   * shutdown occurs. For more information, see [Hibernate your Amazon EC2
-   * instance](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/Hibernate.html) in the *Amazon EC2 User Guide*.
-   *
-   * Default: `false`
-   *
-   * @public
-   */
-  Hibernate?: boolean | undefined;
-
-  /**
-   * Specifies whether to bypass the graceful OS shutdown process when the instance is stopped.
-   *
-   * > **Important:** Bypassing the graceful OS shutdown might result in data loss or corruption (for example, memory contents not flushed
-   * > to disk or loss of in-flight IOs) or skipped shutdown scripts.
-   *
-   * Default: `false`
-   *
-   * @public
-   */
-  SkipOsShutdown?: boolean | undefined;
-
-  /**
-   * Checks whether you have the required permissions for the operation, without actually making the request, and provides an error
-   * response. If you have the required permissions, the error response is `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
-   *
-   * @public
-   */
-  DryRun?: boolean | undefined;
-
-  /**
-   * Forces the instance to stop. The instance will first attempt a graceful shutdown, which includes flushing file system caches and
-   * metadata. If the graceful shutdown fails to complete within the timeout period, the instance shuts down forcibly without flushing the
-   * file system caches and metadata.
-   *
-   * After using this option, you must perform file system check and repair procedures. This option is not recommended for Windows
-   * instances. For more information, see [Troubleshoot Amazon EC2 instance stop
-   * issues](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/TroubleshootingInstancesStopping.html) in the *Amazon EC2 User Guide*.
-   *
-   * Default: `false`
-   *
-   * @public
-   */
-  Force?: boolean | undefined;
-}
-
-/**
- * @public
- */
-export interface StopInstancesResult {
-  /**
-   * Information about the stopped instances.
-   *
-   * @public
-   */
-  StoppingInstances?: InstanceStateChange[] | undefined;
-}
-
-/**
- * @public
- */
-export interface TerminateClientVpnConnectionsRequest {
-  /**
-   * The ID of the Client VPN endpoint to which the client is connected.
-   *
-   * @public
-   */
-  ClientVpnEndpointId: string | undefined;
-
-  /**
-   * The ID of the client connection to be terminated.
-   *
-   * @public
-   */
-  ConnectionId?: string | undefined;
-
-  /**
-   * The name of the user who initiated the connection. Use this option to terminate all active connections for the specified user. This
-   * option can only be used if the user has established up to five connections.
-   *
-   * @public
-   */
-  Username?: string | undefined;
-
-  /**
-   * Checks whether you have the required permissions for the action, without actually making the request, and provides an error response.
-   * If you have the required permissions, the error response is `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
-   *
-   * @public
-   */
-  DryRun?: boolean | undefined;
-}
-
-/**
- * Information about a terminated Client VPN endpoint client connection.
- *
- * @public
- */
-export interface TerminateConnectionStatus {
-  /**
-   * The ID of the client connection.
-   *
-   * @public
-   */
-  ConnectionId?: string | undefined;
-
-  /**
-   * The state of the client connection.
-   *
-   * @public
-   */
-  PreviousStatus?: ClientVpnConnectionStatus | undefined;
-
-  /**
-   * A message about the status of the client connection, if applicable.
-   *
-   * @public
-   */
-  CurrentStatus?: ClientVpnConnectionStatus | undefined;
-}
-
-/**
- * @public
- */
-export interface TerminateClientVpnConnectionsResult {
-  /**
-   * The ID of the Client VPN endpoint.
-   *
-   * @public
-   */
-  ClientVpnEndpointId?: string | undefined;
-
-  /**
-   * The user who established the terminated client connections.
-   *
-   * @public
-   */
-  Username?: string | undefined;
-
-  /**
-   * The current state of the client connections.
-   *
-   * @public
-   */
-  ConnectionStatuses?: TerminateConnectionStatus[] | undefined;
 }

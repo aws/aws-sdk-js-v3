@@ -74,6 +74,9 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
             <primaryVpcId>
                 __PrimaryVpcId__
             </primaryVpcId>
+            <maxRules>
+                0
+            </maxRules>
         </item>
         <item>
             <description>
@@ -117,6 +120,9 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
             <primaryVpcId>
                 __PrimaryVpcId__
             </primaryVpcId>
+            <maxRules>
+                0
+            </maxRules>
         </item>
         <item>
             <description>
@@ -160,6 +166,9 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
             <primaryVpcId>
                 __PrimaryVpcId__
             </primaryVpcId>
+            <maxRules>
+                0
+            </maxRules>
         </item>
     </securityGroupForVpcSet>
 </GetSecurityGroupsForVpcResult>
@@ -188,7 +197,8 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
           Value: "__Value__"
         }
       ],
-      PrimaryVpcId: "__PrimaryVpcId__"
+      PrimaryVpcId: "__PrimaryVpcId__",
+      MaxRules: (number) 0
     },
     {
       Description: "__Description__",
@@ -209,7 +219,8 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
           Value: "__Value__"
         }
       ],
-      PrimaryVpcId: "__PrimaryVpcId__"
+      PrimaryVpcId: "__PrimaryVpcId__",
+      MaxRules: (number) 0
     },
     {
       Description: "__Description__",
@@ -230,7 +241,8 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
           Value: "__Value__"
         }
       ],
-      PrimaryVpcId: "__PrimaryVpcId__"
+      PrimaryVpcId: "__PrimaryVpcId__",
+      MaxRules: (number) 0
     }
   ],
   $metadata: {

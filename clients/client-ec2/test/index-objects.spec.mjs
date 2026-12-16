@@ -3609,6 +3609,8 @@ import {
   ManagedResourceDefaultVisibility,
   ManagedResourceVisibilitySettings$,
   MarketType,
+  MaxRulesUpdate$,
+  MaxRulesUpdateStatusCode,
   MediaAcceleratorInfo$,
   MediaDeviceInfo$,
   MediaDeviceMemoryInfo$,
@@ -3820,6 +3822,10 @@ import {
   ModifyRouteServerCommand,
   ModifyRouteServerRequest$,
   ModifyRouteServerResult$,
+  ModifySecurityGroupAttribute$,
+  ModifySecurityGroupAttributeCommand,
+  ModifySecurityGroupAttributeRequest$,
+  ModifySecurityGroupAttributeResult$,
   ModifySecurityGroupRules$,
   ModifySecurityGroupRulesCommand,
   ModifySecurityGroupRulesRequest$,
@@ -4557,6 +4563,10 @@ import {
   ResetNetworkInterfaceAttribute$,
   ResetNetworkInterfaceAttributeCommand,
   ResetNetworkInterfaceAttributeRequest$,
+  ResetSecurityGroupAttribute$,
+  ResetSecurityGroupAttributeCommand,
+  ResetSecurityGroupAttributeRequest$,
+  ResetSecurityGroupAttributeResult$,
   ResetSnapshotAttribute$,
   ResetSnapshotAttributeCommand,
   ResetSnapshotAttributeRequest$,
@@ -4717,6 +4727,7 @@ import {
   SecondarySubnetState,
   SecureBlobAttributeValue$,
   SecurityGroup$,
+  SecurityGroupAttributeName,
   SecurityGroupForVpc$,
   SecurityGroupIdentifier$,
   SecurityGroupReference$,
@@ -6788,6 +6799,8 @@ assert(typeof ModifyReservedInstancesCommand === "function");
 assert(typeof ModifyReservedInstances$ === "object");
 assert(typeof ModifyRouteServerCommand === "function");
 assert(typeof ModifyRouteServer$ === "object");
+assert(typeof ModifySecurityGroupAttributeCommand === "function");
+assert(typeof ModifySecurityGroupAttribute$ === "object");
 assert(typeof ModifySecurityGroupRulesCommand === "function");
 assert(typeof ModifySecurityGroupRules$ === "object");
 assert(typeof ModifySnapshotAttributeCommand === "function");
@@ -6964,6 +6977,8 @@ assert(typeof ResetInstanceAttributeCommand === "function");
 assert(typeof ResetInstanceAttribute$ === "object");
 assert(typeof ResetNetworkInterfaceAttributeCommand === "function");
 assert(typeof ResetNetworkInterfaceAttribute$ === "object");
+assert(typeof ResetSecurityGroupAttributeCommand === "function");
+assert(typeof ResetSecurityGroupAttribute$ === "object");
 assert(typeof ResetSnapshotAttributeCommand === "function");
 assert(typeof ResetSnapshotAttribute$ === "object");
 assert(typeof RestoreAddressToClassicCommand === "function");
@@ -8962,6 +8977,7 @@ assert(typeof MacSystemIntegrityProtectionConfigurationRequest$ === "object");
 assert(typeof MaintenanceDetails$ === "object");
 assert(typeof ManagedPrefixList$ === "object");
 assert(typeof ManagedResourceVisibilitySettings$ === "object");
+assert(typeof MaxRulesUpdate$ === "object");
 assert(typeof MediaAcceleratorInfo$ === "object");
 assert(typeof MediaDeviceInfo$ === "object");
 assert(typeof MediaDeviceMemoryInfo$ === "object");
@@ -9070,6 +9086,8 @@ assert(typeof ModifyReservedInstancesRequest$ === "object");
 assert(typeof ModifyReservedInstancesResult$ === "object");
 assert(typeof ModifyRouteServerRequest$ === "object");
 assert(typeof ModifyRouteServerResult$ === "object");
+assert(typeof ModifySecurityGroupAttributeRequest$ === "object");
+assert(typeof ModifySecurityGroupAttributeResult$ === "object");
 assert(typeof ModifySecurityGroupRulesRequest$ === "object");
 assert(typeof ModifySecurityGroupRulesResult$ === "object");
 assert(typeof ModifySnapshotAttributeRequest$ === "object");
@@ -9383,6 +9401,8 @@ assert(typeof ResetFpgaImageAttributeResult$ === "object");
 assert(typeof ResetImageAttributeRequest$ === "object");
 assert(typeof ResetInstanceAttributeRequest$ === "object");
 assert(typeof ResetNetworkInterfaceAttributeRequest$ === "object");
+assert(typeof ResetSecurityGroupAttributeRequest$ === "object");
+assert(typeof ResetSecurityGroupAttributeResult$ === "object");
 assert(typeof ResetSnapshotAttributeRequest$ === "object");
 assert(typeof ResourceStatement$ === "object");
 assert(typeof ResourceStatementRequest$ === "object");
@@ -10058,6 +10078,7 @@ assert(typeof MacSystemIntegrityProtectionSettingStatus === "object");
 assert(typeof ManagedBy === "object");
 assert(typeof ManagedResourceDefaultVisibility === "object");
 assert(typeof MarketType === "object");
+assert(typeof MaxRulesUpdateStatusCode === "object");
 assert(typeof MembershipType === "object");
 assert(typeof MetadataDefaultHttpTokensState === "object");
 assert(typeof Metric === "object");
@@ -10161,6 +10182,7 @@ assert(typeof SecondaryNetworkType === "object");
 assert(typeof SecondaryNetworkVlanMode === "object");
 assert(typeof SecondarySubnetCidrBlockAssociationState === "object");
 assert(typeof SecondarySubnetState === "object");
+assert(typeof SecurityGroupAttributeName === "object");
 assert(typeof SecurityGroupReferencingSupportValue === "object");
 assert(typeof SecurityGroupVpcAssociationState === "object");
 assert(typeof SelfServicePortal === "object");

@@ -6,8 +6,168 @@ import type {
   ZeroSizePreference,
 } from "./enums";
 import type { ByoipCidr, IpPermission, NatGatewayAddress } from "./models_0";
+import type { ClientVpnConnectionStatus } from "./models_4";
 import type { CapacityManagerMonitoredTagKey } from "./models_6";
 import type { InstanceMonitoring, InstanceStateChange } from "./models_8";
+
+/**
+ * @public
+ */
+export interface StopInstancesRequest {
+  /**
+   * The IDs of the instances.
+   *
+   * @public
+   */
+  InstanceIds: string[] | undefined;
+
+  /**
+   * Hibernates the instance if the instance was enabled for hibernation at launch. If the instance cannot hibernate successfully, a normal
+   * shutdown occurs. For more information, see [Hibernate your Amazon EC2
+   * instance](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/Hibernate.html) in the *Amazon EC2 User Guide*.
+   *
+   * Default: `false`
+   *
+   * @public
+   */
+  Hibernate?: boolean | undefined;
+
+  /**
+   * Specifies whether to bypass the graceful OS shutdown process when the instance is stopped.
+   *
+   * > **Important:** Bypassing the graceful OS shutdown might result in data loss or corruption (for example, memory contents not flushed
+   * > to disk or loss of in-flight IOs) or skipped shutdown scripts.
+   *
+   * Default: `false`
+   *
+   * @public
+   */
+  SkipOsShutdown?: boolean | undefined;
+
+  /**
+   * Checks whether you have the required permissions for the operation, without actually making the request, and provides an error
+   * response. If you have the required permissions, the error response is `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
+   *
+   * @public
+   */
+  DryRun?: boolean | undefined;
+
+  /**
+   * Forces the instance to stop. The instance will first attempt a graceful shutdown, which includes flushing file system caches and
+   * metadata. If the graceful shutdown fails to complete within the timeout period, the instance shuts down forcibly without flushing the
+   * file system caches and metadata.
+   *
+   * After using this option, you must perform file system check and repair procedures. This option is not recommended for Windows
+   * instances. For more information, see [Troubleshoot Amazon EC2 instance stop
+   * issues](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/TroubleshootingInstancesStopping.html) in the *Amazon EC2 User Guide*.
+   *
+   * Default: `false`
+   *
+   * @public
+   */
+  Force?: boolean | undefined;
+}
+
+/**
+ * @public
+ */
+export interface StopInstancesResult {
+  /**
+   * Information about the stopped instances.
+   *
+   * @public
+   */
+  StoppingInstances?: InstanceStateChange[] | undefined;
+}
+
+/**
+ * @public
+ */
+export interface TerminateClientVpnConnectionsRequest {
+  /**
+   * The ID of the Client VPN endpoint to which the client is connected.
+   *
+   * @public
+   */
+  ClientVpnEndpointId: string | undefined;
+
+  /**
+   * The ID of the client connection to be terminated.
+   *
+   * @public
+   */
+  ConnectionId?: string | undefined;
+
+  /**
+   * The name of the user who initiated the connection. Use this option to terminate all active connections for the specified user. This
+   * option can only be used if the user has established up to five connections.
+   *
+   * @public
+   */
+  Username?: string | undefined;
+
+  /**
+   * Checks whether you have the required permissions for the action, without actually making the request, and provides an error response.
+   * If you have the required permissions, the error response is `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
+   *
+   * @public
+   */
+  DryRun?: boolean | undefined;
+}
+
+/**
+ * Information about a terminated Client VPN endpoint client connection.
+ *
+ * @public
+ */
+export interface TerminateConnectionStatus {
+  /**
+   * The ID of the client connection.
+   *
+   * @public
+   */
+  ConnectionId?: string | undefined;
+
+  /**
+   * The state of the client connection.
+   *
+   * @public
+   */
+  PreviousStatus?: ClientVpnConnectionStatus | undefined;
+
+  /**
+   * A message about the status of the client connection, if applicable.
+   *
+   * @public
+   */
+  CurrentStatus?: ClientVpnConnectionStatus | undefined;
+}
+
+/**
+ * @public
+ */
+export interface TerminateClientVpnConnectionsResult {
+  /**
+   * The ID of the Client VPN endpoint.
+   *
+   * @public
+   */
+  ClientVpnEndpointId?: string | undefined;
+
+  /**
+   * The user who established the terminated client connections.
+   *
+   * @public
+   */
+  Username?: string | undefined;
+
+  /**
+   * The current state of the client connections.
+   *
+   * @public
+   */
+  ConnectionStatuses?: TerminateConnectionStatus[] | undefined;
+}
 
 /**
  * @public

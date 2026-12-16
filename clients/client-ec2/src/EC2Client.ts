@@ -2736,6 +2736,10 @@ import type {
   ModifyRouteServerCommandOutput,
 } from "./commands/ModifyRouteServerCommand";
 import type {
+  ModifySecurityGroupAttributeCommandInput,
+  ModifySecurityGroupAttributeCommandOutput,
+} from "./commands/ModifySecurityGroupAttributeCommand";
+import type {
   ModifySecurityGroupRulesCommandInput,
   ModifySecurityGroupRulesCommandOutput,
 } from "./commands/ModifySecurityGroupRulesCommand";
@@ -3054,6 +3058,10 @@ import type {
   ResetNetworkInterfaceAttributeCommandInput,
   ResetNetworkInterfaceAttributeCommandOutput,
 } from "./commands/ResetNetworkInterfaceAttributeCommand";
+import type {
+  ResetSecurityGroupAttributeCommandInput,
+  ResetSecurityGroupAttributeCommandOutput,
+} from "./commands/ResetSecurityGroupAttributeCommand";
 import type {
   ResetSnapshotAttributeCommandInput,
   ResetSnapshotAttributeCommandOutput,
@@ -3944,6 +3952,7 @@ export type ServiceInputTypes =
   | ModifyPublicIpDnsNameOptionsCommandInput
   | ModifyReservedInstancesCommandInput
   | ModifyRouteServerCommandInput
+  | ModifySecurityGroupAttributeCommandInput
   | ModifySecurityGroupRulesCommandInput
   | ModifySnapshotAttributeCommandInput
   | ModifySnapshotTierCommandInput
@@ -4032,6 +4041,7 @@ export type ServiceInputTypes =
   | ResetImageAttributeCommandInput
   | ResetInstanceAttributeCommandInput
   | ResetNetworkInterfaceAttributeCommandInput
+  | ResetSecurityGroupAttributeCommandInput
   | ResetSnapshotAttributeCommandInput
   | RestoreAddressToClassicCommandInput
   | RestoreImageFromRecycleBinCommandInput
@@ -4816,6 +4826,7 @@ export type ServiceOutputTypes =
   | ModifyPublicIpDnsNameOptionsCommandOutput
   | ModifyReservedInstancesCommandOutput
   | ModifyRouteServerCommandOutput
+  | ModifySecurityGroupAttributeCommandOutput
   | ModifySecurityGroupRulesCommandOutput
   | ModifySnapshotAttributeCommandOutput
   | ModifySnapshotTierCommandOutput
@@ -4904,6 +4915,7 @@ export type ServiceOutputTypes =
   | ResetImageAttributeCommandOutput
   | ResetInstanceAttributeCommandOutput
   | ResetNetworkInterfaceAttributeCommandOutput
+  | ResetSecurityGroupAttributeCommandOutput
   | ResetSnapshotAttributeCommandOutput
   | RestoreAddressToClassicCommandOutput
   | RestoreImageFromRecycleBinCommandOutput

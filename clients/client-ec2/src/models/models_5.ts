@@ -16,6 +16,7 @@ import type {
   KeyType,
   LockState,
   ManagedBy,
+  MaxRulesUpdateStatusCode,
   MoveStatus,
   NetworkInterfaceAttribute,
   OfferingClassType,
@@ -6817,6 +6818,40 @@ export interface DescribeSecurityGroupsRequest {
 }
 
 /**
+ * Describes the status and requested value of an update to the maximum number of inbound or outbound rules (`MaxRules`) for a security
+ * group.
+ *
+ * @public
+ */
+export interface MaxRulesUpdate {
+  /**
+   * The requested `MaxRules` value. This value isn't present if the update removes `MaxRules` from the security group, or if you set
+   * `MaxRules` when you created the security group.
+   *
+   * @public
+   */
+  Value?: number | undefined;
+
+  /**
+   * The status of the update can be one of the following:
+   *
+   * - `modify-in-progress`: The update is in progress.
+   * - `modify-complete`: The update succeeded.
+   * - `modify-failed`: The update failed. For the reason, see `message`.
+   *
+   * @public
+   */
+  Status?: MaxRulesUpdateStatusCode | undefined;
+
+  /**
+   * The reason that the update failed. This value is present only if the status is `modify-failed`.
+   *
+   * @public
+   */
+  Message?: string | undefined;
+}
+
+/**
  * Describes a security group.
  *
  * @public
@@ -6856,6 +6891,22 @@ export interface SecurityGroup {
    * @public
    */
   SecurityGroupArn?: string | undefined;
+
+  /**
+   * The maximum number of inbound or outbound rules for the security group.
+   *
+   * @public
+   */
+  MaxRules?: number | undefined;
+
+  /**
+   * The status of the most recent update to `MaxRules` for the security group. This information is present while an update is in progress
+   * and for a limited time after it completes or fails. Setting `MaxRules` when you create a security group also counts as an update. To
+   * find the current value, check `maxRules`.
+   *
+   * @public
+   */
+  MaxRulesUpdate?: MaxRulesUpdate | undefined;
 
   /**
    * The Amazon Web Services account ID of the owner of the security group.
@@ -12472,80 +12523,4 @@ export interface DescribeVolumeAttributeResult {
    * @public
    */
   VolumeId?: string | undefined;
-}
-
-/**
- * @public
- */
-export interface DescribeVolumesRequest {
-  /**
-   * The volume IDs. If not specified, then all volumes are included in the response.
-   *
-   * @public
-   */
-  VolumeIds?: string[] | undefined;
-
-  /**
-   * Indicates whether to include managed resources in the output. If this parameter is set to `true`, the output includes resources that
-   * are managed by Amazon Web Services services, even if managed resource visibility is set to hidden.
-   *
-   * @public
-   */
-  IncludeManagedResources?: boolean | undefined;
-
-  /**
-   * Checks whether you have the required permissions for the action, without actually making the request, and provides an error response.
-   * If you have the required permissions, the error response is `DryRunOperation`. Otherwise, it is `UnauthorizedOperation`.
-   *
-   * @public
-   */
-  DryRun?: boolean | undefined;
-
-  /**
-   * The filters.
-   *
-   * - `attachment.attach-time` - The time stamp when the attachment initiated.
-   * - `attachment.delete-on-termination` - Whether the volume is deleted on instance termination.
-   * - `attachment.device` - The device name specified in the block device mapping (for example, `/dev/sda1`).
-   * - `attachment.instance-id` - The ID of the instance the volume is attached to.
-   * - `attachment.status` - The attachment state (`attaching` | `attached` | `detaching`).
-   * - `availability-zone` - The Availability Zone in which the volume was created.
-   * - `availability-zone-id` - The ID of the Availability Zone in which the volume was created.
-   * - `create-time` - The time stamp when the volume was created.
-   * - `encrypted` - Indicates whether the volume is encrypted (`true` | `false`)
-   * - `fast-restored` - Indicates whether the volume was created from a snapshot that is enabled for fast snapshot restore (`true` |
-   *   `false`).
-   * - `multi-attach-enabled` - Indicates whether the volume is enabled for Multi-Attach (`true` | `false`)
-   * - `operator.managed` - A Boolean that indicates whether this is a managed volume.
-   * - `operator.principal` - The principal that manages the volume. Only valid for managed volumes, where `managed` is `true`.
-   * - `size` - The size of the volume, in GiB.
-   * - `snapshot-id` - The snapshot from which the volume was created.
-   * - `status` - The state of the volume (`creating` | `available` | `in-use` | `deleting` | `deleted` | `error`).
-   * - `tag`:&lt;key&gt; - The key/value combination of a tag assigned to the resource. Use the tag key in the filter name and the tag value
-   *   as the filter value. For example, to find all resources that have a tag with the key `Owner` and the value `TeamA`, specify
-   *   `tag:Owner` for the filter name and `TeamA` for the filter value.
-   * - `tag-key` - The key of a tag assigned to the resource. Use this filter to find all resources assigned a tag with a specific key,
-   *   regardless of the tag value.
-   * - `volume-id` - The volume ID.
-   * - `volume-type` - The Amazon EBS volume type (`gp2` | `gp3` | `gp3a` | `io1` | `io2` | `io2a` | `st1` | `sc1`| `standard`)
-   *
-   * @public
-   */
-  Filters?: Filter[] | undefined;
-
-  /**
-   * The token returned from a previous paginated request. Pagination continues from the end of the items returned by the previous request.
-   *
-   * @public
-   */
-  NextToken?: string | undefined;
-
-  /**
-   * The maximum number of items to return for this request. To get the next page of items, make another request with the token returned in
-   * the output. For more information, see
-   * [Pagination](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Query-Requests.html#api-pagination).
-   *
-   * @public
-   */
-  MaxResults?: number | undefined;
 }

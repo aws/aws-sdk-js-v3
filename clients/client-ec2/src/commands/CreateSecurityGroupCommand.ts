@@ -66,6 +66,7 @@ export interface CreateSecurityGroupCommandOutput extends CreateSecurityGroupRes
  *       ],
  *     },
  *   ],
+ *   MaxRules: Number("int"),
  *   DryRun: true || false,
  * };
  * const command = new CreateSecurityGroupCommand(input);
@@ -79,6 +80,7 @@ export interface CreateSecurityGroupCommandOutput extends CreateSecurityGroupRes
  * //     },
  * //   ],
  * //   SecurityGroupArn: "STRING_VALUE",
+ * //   MaxRules: Number("int"),
  * // };
  *
  * ```

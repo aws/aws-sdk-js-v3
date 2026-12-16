@@ -4564,7 +4564,7 @@ const _MPax = "MaxPrice";
 const _MPe = "MetricPoints";
 const _MPet = "MetricPoint";
 const _MQCC = "ModificationQuoteCurrentConfiguration";
-const _MR = "MaxResults";
+const _MR = "MaxRules";
 const _MRI = "ModifyReservedInstances";
 const _MRIR = "ModifyReservedInstancesRequest";
 const _MRIRo = "ModifyReservedInstancesResult";
@@ -4573,8 +4573,10 @@ const _MRS = "MultipathResilienceStatus";
 const _MRSR = "ModifyRouteServerRequest";
 const _MRSRo = "ModifyRouteServerResult";
 const _MRSo = "ModifyRouteServer";
-const _MRU = "ModificationReservationUpdate";
+const _MRU = "MaxRulesUpdate";
+const _MRUo = "ModificationReservationUpdate";
 const _MRVS = "ManagedResourceVisibilitySettings";
+const _MRa = "MaxResults";
 const _MRo = "ModificationResults";
 const _MRu = "MultiRegion";
 const _MS = "ManagementState";
@@ -4588,6 +4590,9 @@ const _MSDIHi = "MinSlotDurationInHours";
 const _MSFR = "ModifySpotFleetRequest";
 const _MSFRR = "ModifySpotFleetRequestRequest";
 const _MSFRRo = "ModifySpotFleetRequestResponse";
+const _MSGA = "ModifySecurityGroupAttribute";
+const _MSGAR = "ModifySecurityGroupAttributeRequest";
+const _MSGARo = "ModifySecurityGroupAttributeResult";
 const _MSGR = "ModifySecurityGroupRules";
 const _MSGRR = "ModifySecurityGroupRulesRequest";
 const _MSGRRo = "ModifySecurityGroupRulesResult";
@@ -5615,6 +5620,9 @@ const _RSFRBR = "RestoreSnapshotFromRecycleBinRequest";
 const _RSFRBRe = "RestoreSnapshotFromRecycleBinResult";
 const _RSFRe = "RequestSpotFleetResponse";
 const _RSG = "ReferencedSecurityGroup";
+const _RSGA = "ResetSecurityGroupAttribute";
+const _RSGAR = "ResetSecurityGroupAttributeRequest";
+const _RSGARe = "ResetSecurityGroupAttributeResult";
 const _RSGE = "RevokeSecurityGroupEgress";
 const _RSGER = "RevokeSecurityGroupEgressRequest";
 const _RSGERe = "RevokeSecurityGroupEgressResult";
@@ -8220,10 +8228,12 @@ const _mPLa = "maxPrefixLength";
 const _mPR = "meteringPolicyRule";
 const _mPS = "metricPointSet";
 const _mPSa = "matchPathSet";
-const _mR = "maxResults";
+const _mR = "maxRules";
 const _mRM = "multipathResilienceMode";
 const _mRS = "modificationResultSet";
 const _mRSu = "multipathResilienceStatus";
+const _mRU = "maxRulesUpdate";
+const _mRa = "maxResults";
 const _mS = "messageSet";
 const _mSC = "matchSourceCidr";
 const _mSIPC = "macSystemIntegrityProtectionConfig";
@@ -12549,17 +12559,18 @@ export var CreateSecondarySubnetResult$: StaticStructureSchema = [3, n0, _CSSRr,
 ];
 export var CreateSecurityGroupRequest$: StaticStructureSchema = [3, n0, _CSGR,
   0,
-  [_De, _GN, _VI, _TS, _DR],
-  [[0, { [_xN]: _GD }], 0, 0, [() => TagSpecificationList, { [_xN]: _TSa }], [2, { [_eQN]: `DryRun`
+  [_De, _GN, _VI, _TS, _MR, _DR],
+  [[0, { [_xN]: _GD }], 0, 0, [() => TagSpecificationList, { [_xN]: _TSa }], 1, [2, { [_eQN]: `DryRun`
   , [_xN]: _dR }]], 2
 ];
 export var CreateSecurityGroupResult$: StaticStructureSchema = [3, n0, _CSGRr,
   0,
-  [_GIr, _T, _SGA],
+  [_GIr, _T, _SGA, _MR],
   [[0, { [_eQN]: `GroupId`
   , [_xN]: _gIr }], [() => TagList, { [_eQN]: `TagSet`
   , [_xN]: _tS }], [0, { [_eQN]: `SecurityGroupArn`
-  , [_xN]: _sGA }]]
+  , [_xN]: _sGA }], [1, { [_eQN]: `MaxRules`
+  , [_xN]: _mR }]]
 ];
 export var CreateSnapshotRequest$: StaticStructureSchema = [3, n0, _CSRr,
   0,
@@ -14588,7 +14599,7 @@ export var DescribeAccountVpcEncryptionControlResult$: StaticStructureSchema = [
 ];
 export var DescribeAddressesAttributeRequest$: StaticStructureSchema = [3, n0, _DAARes,
   0,
-  [_AIll, _At, _NTe, _MR, _DR],
+  [_AIll, _At, _NTe, _MRa, _DR],
   [[() => AllocationIds, { [_xN]: _AIl }], 0, 0, 1, 2]
 ];
 export var DescribeAddressesAttributeResult$: StaticStructureSchema = [3, n0, _DAAResc,
@@ -14612,7 +14623,7 @@ export var DescribeAddressesResult$: StaticStructureSchema = [3, n0, _DARe,
 ];
 export var DescribeAddressTransfersRequest$: StaticStructureSchema = [3, n0, _DATR,
   0,
-  [_AIll, _NTe, _MR, _DR],
+  [_AIll, _NTe, _MRa, _DR],
   [[() => AllocationIdList, { [_xN]: _AIl }], 0, 1, 2]
 ];
 export var DescribeAddressTransfersResult$: StaticStructureSchema = [3, n0, _DATRe,
@@ -14636,7 +14647,7 @@ export var DescribeAggregateIdFormatResult$: StaticStructureSchema = [3, n0, _DA
 ];
 export var DescribeApplicationStatusCheckAssociationsRequest$: StaticStructureSchema = [3, n0, _DASCAR,
   0,
-  [_ASCIp, _Fi, _MR, _NTe, _DR],
+  [_ASCIp, _Fi, _MRa, _NTe, _DR],
   [[() => ApplicationStatusCheckIdList, { [_xN]: _ASCI }], [() => FilterList, { [_xN]: _Fil }], 1, 0, 2]
 ];
 export var DescribeApplicationStatusCheckAssociationsResult$: StaticStructureSchema = [3, n0, _DASCARe,
@@ -14649,7 +14660,7 @@ export var DescribeApplicationStatusCheckAssociationsResult$: StaticStructureSch
 ];
 export var DescribeApplicationStatusChecksRequest$: StaticStructureSchema = [3, n0, _DASCRes,
   0,
-  [_ASCIp, _Fi, _MR, _NTe, _IAnc, _DR],
+  [_ASCIp, _Fi, _MRa, _NTe, _IAnc, _DR],
   [[() => ApplicationStatusCheckIdList, { [_xN]: _ASCI }], [() => FilterList, { [_xN]: _Fil }], 1, 0, 2, 2]
 ];
 export var DescribeApplicationStatusChecksResult$: StaticStructureSchema = [3, n0, _DASCResc,
@@ -14661,7 +14672,7 @@ export var DescribeApplicationStatusChecksResult$: StaticStructureSchema = [3, n
 ];
 export var DescribeApplicationStatusRequest$: StaticStructureSchema = [3, n0, _DASR,
   0,
-  [_IIn, _Fi, _MR, _NTe, _DR],
+  [_IIn, _Fi, _MRa, _NTe, _DR],
   [[() => InstanceIdList, { [_xN]: _II }], [() => FilterList, { [_xN]: _Fil }], 1, 0, 2]
 ];
 export var DescribeApplicationStatusResult$: StaticStructureSchema = [3, n0, _DASRe,
@@ -14685,7 +14696,7 @@ export var DescribeAvailabilityZonesResult$: StaticStructureSchema = [3, n0, _DA
 ];
 export var DescribeAwsNetworkPerformanceMetricSubscriptionsRequest$: StaticStructureSchema = [3, n0, _DANPMSR,
   0,
-  [_MR, _NTe, _Fi, _DR],
+  [_MRa, _NTe, _Fi, _DR],
   [1, 0, [() => FilterList, { [_xN]: _Fil }], 2]
 ];
 export var DescribeAwsNetworkPerformanceMetricSubscriptionsResult$: StaticStructureSchema = [3, n0, _DANPMSRe,
@@ -14709,7 +14720,7 @@ export var DescribeBundleTasksResult$: StaticStructureSchema = [3, n0, _DBTRe,
 ];
 export var DescribeByoipCidrsRequest$: StaticStructureSchema = [3, n0, _DBCRes,
   0,
-  [_MR, _DR, _NTe],
+  [_MRa, _DR, _NTe],
   [1, 2, 0], 1
 ];
 export var DescribeByoipCidrsResult$: StaticStructureSchema = [3, n0, _DBCResc,
@@ -14721,7 +14732,7 @@ export var DescribeByoipCidrsResult$: StaticStructureSchema = [3, n0, _DBCResc,
 ];
 export var DescribeCapacityBlockExtensionHistoryRequest$: StaticStructureSchema = [3, n0, _DCBEHR,
   0,
-  [_CRIa, _NTe, _MR, _Fi, _DR],
+  [_CRIa, _NTe, _MRa, _Fi, _DR],
   [[() => CapacityReservationIdSet, { [_xN]: _CRI }], 0, 1, [() => FilterList, { [_xN]: _Fil }], 2]
 ];
 export var DescribeCapacityBlockExtensionHistoryResult$: StaticStructureSchema = [3, n0, _DCBEHRe,
@@ -14733,7 +14744,7 @@ export var DescribeCapacityBlockExtensionHistoryResult$: StaticStructureSchema =
 ];
 export var DescribeCapacityBlockExtensionOfferingsRequest$: StaticStructureSchema = [3, n0, _DCBEOR,
   0,
-  [_CBEDH, _CRI, _DR, _NTe, _MR],
+  [_CBEDH, _CRI, _DR, _NTe, _MRa],
   [1, 0, 2, 0, 1], 2
 ];
 export var DescribeCapacityBlockExtensionOfferingsResult$: StaticStructureSchema = [3, n0, _DCBEORe,
@@ -14745,7 +14756,7 @@ export var DescribeCapacityBlockExtensionOfferingsResult$: StaticStructureSchema
 ];
 export var DescribeCapacityBlockOfferingsRequest$: StaticStructureSchema = [3, n0, _DCBOR,
   0,
-  [_CDH, _DR, _IT, _IC, _SDR, _EDR, _NTe, _MR, _UTl, _UC, _AAZ, _ITP],
+  [_CDH, _DR, _IT, _IC, _SDR, _EDR, _NTe, _MRa, _UTl, _UC, _AAZ, _ITP],
   [1, 2, 0, 1, 4, 4, 0, 1, 0, 1, 2, [() => CapacityBlockInstanceTypePreferenceSet, { [_xN]: _ITPn }]], 1
 ];
 export var DescribeCapacityBlockOfferingsResult$: StaticStructureSchema = [3, n0, _DCBORe,
@@ -14757,7 +14768,7 @@ export var DescribeCapacityBlockOfferingsResult$: StaticStructureSchema = [3, n0
 ];
 export var DescribeCapacityBlocksRequest$: StaticStructureSchema = [3, n0, _DCBR,
   0,
-  [_CBIa, _NTe, _MR, _Fi, _DR],
+  [_CBIa, _NTe, _MRa, _Fi, _DR],
   [[() => CapacityBlockIds, { [_xN]: _CBI }], 0, 1, [() => FilterList, { [_xN]: _Fil }], 2]
 ];
 export var DescribeCapacityBlocksResult$: StaticStructureSchema = [3, n0, _DCBRe,
@@ -14769,7 +14780,7 @@ export var DescribeCapacityBlocksResult$: StaticStructureSchema = [3, n0, _DCBRe
 ];
 export var DescribeCapacityBlockStatusRequest$: StaticStructureSchema = [3, n0, _DCBSR,
   0,
-  [_CBIa, _NTe, _MR, _Fi, _DR],
+  [_CBIa, _NTe, _MRa, _Fi, _DR],
   [[() => CapacityBlockIds, { [_xN]: _CBI }], 0, 1, [() => FilterList, { [_xN]: _Fil }], 2]
 ];
 export var DescribeCapacityBlockStatusResult$: StaticStructureSchema = [3, n0, _DCBSRe,
@@ -14781,7 +14792,7 @@ export var DescribeCapacityBlockStatusResult$: StaticStructureSchema = [3, n0, _
 ];
 export var DescribeCapacityManagerDataExportsRequest$: StaticStructureSchema = [3, n0, _DCMDERes,
   0,
-  [_CMDEIa, _MR, _NTe, _DR, _Fi],
+  [_CMDEIa, _MRa, _NTe, _DR, _Fi],
   [[() => CapacityManagerDataExportIdSet, { [_xN]: _CMDEI }], 1, 0, 2, [() => FilterList, { [_xN]: _Fil }]]
 ];
 export var DescribeCapacityManagerDataExportsResult$: StaticStructureSchema = [3, n0, _DCMDEResc,
@@ -14793,7 +14804,7 @@ export var DescribeCapacityManagerDataExportsResult$: StaticStructureSchema = [3
 ];
 export var DescribeCapacityReservationBillingRequestsRequest$: StaticStructureSchema = [3, n0, _DCRBRR,
   0,
-  [_Rol, _CRIa, _NTe, _MR, _Fi, _DR],
+  [_Rol, _CRIa, _NTe, _MRa, _Fi, _DR],
   [0, [() => CapacityReservationIdSet, { [_xN]: _CRI }], 0, 1, [() => FilterList, { [_xN]: _Fil }], 2], 1
 ];
 export var DescribeCapacityReservationBillingRequestsResult$: StaticStructureSchema = [3, n0, _DCRBRRe,
@@ -14805,7 +14816,7 @@ export var DescribeCapacityReservationBillingRequestsResult$: StaticStructureSch
 ];
 export var DescribeCapacityReservationCancellationQuotesRequest$: StaticStructureSchema = [3, n0, _DCRCQR,
   0,
-  [_CRCQIa, _MR, _NTe, _DR, _Fi],
+  [_CRCQIa, _MRa, _NTe, _DR, _Fi],
   [[() => CapacityReservationCancellationQuoteIdSet, { [_xN]: _CRCQI }], 1, 0, 2, [() => FilterList, { [_xN]: _Fil }]]
 ];
 export var DescribeCapacityReservationCancellationQuotesResult$: StaticStructureSchema = [3, n0, _DCRCQRe,
@@ -14817,7 +14828,7 @@ export var DescribeCapacityReservationCancellationQuotesResult$: StaticStructure
 ];
 export var DescribeCapacityReservationDateChangeQuotesRequest$: StaticStructureSchema = [3, n0, _DCRDCQR,
   0,
-  [_CRMQIa, _MR, _NTe, _DR, _Fi],
+  [_CRMQIa, _MRa, _NTe, _DR, _Fi],
   [[() => CapacityReservationModificationQuoteIdSet, { [_xN]: _CRMQI }], 1, 0, 2, [() => FilterList, { [_xN]: _Fil }]]
 ];
 export var DescribeCapacityReservationDateChangeQuotesResult$: StaticStructureSchema = [3, n0, _DCRDCQRe,
@@ -14829,7 +14840,7 @@ export var DescribeCapacityReservationDateChangeQuotesResult$: StaticStructureSc
 ];
 export var DescribeCapacityReservationFleetsRequest$: StaticStructureSchema = [3, n0, _DCRFR,
   0,
-  [_CRFI, _NTe, _MR, _Fi, _DR],
+  [_CRFI, _NTe, _MRa, _Fi, _DR],
   [[() => CapacityReservationFleetIdSet, { [_xN]: _CRFIa }], 0, 1, [() => FilterList, { [_xN]: _Fil }], 2]
 ];
 export var DescribeCapacityReservationFleetsResult$: StaticStructureSchema = [3, n0, _DCRFRe,
@@ -14841,7 +14852,7 @@ export var DescribeCapacityReservationFleetsResult$: StaticStructureSchema = [3,
 ];
 export var DescribeCapacityReservationsRequest$: StaticStructureSchema = [3, n0, _DCRR,
   0,
-  [_CRIa, _NTe, _MR, _Fi, _DR],
+  [_CRIa, _NTe, _MRa, _Fi, _DR],
   [[() => CapacityReservationIdSet, { [_xN]: _CRI }], 0, 1, [() => FilterList, { [_xN]: _Fil }], 2]
 ];
 export var DescribeCapacityReservationsResult$: StaticStructureSchema = [3, n0, _DCRRe,
@@ -14853,7 +14864,7 @@ export var DescribeCapacityReservationsResult$: StaticStructureSchema = [3, n0, 
 ];
 export var DescribeCapacityReservationTopologyRequest$: StaticStructureSchema = [3, n0, _DCRTR,
   0,
-  [_DR, _NTe, _MR, _CRIa, _Fi],
+  [_DR, _NTe, _MRa, _CRIa, _Fi],
   [2, 0, 1, [() => CapacityReservationIdSet, { [_xN]: _CRI }], [() => FilterList, { [_xN]: _Fil }]]
 ];
 export var DescribeCapacityReservationTopologyResult$: StaticStructureSchema = [3, n0, _DCRTRe,
@@ -14865,7 +14876,7 @@ export var DescribeCapacityReservationTopologyResult$: StaticStructureSchema = [
 ];
 export var DescribeCarrierGatewaysRequest$: StaticStructureSchema = [3, n0, _DCGRes,
   0,
-  [_CGIa, _Fi, _MR, _NTe, _DR],
+  [_CGIa, _Fi, _MRa, _NTe, _DR],
   [[64 | 0, { [_xN]: _CGI }], [() => FilterList, { [_xN]: _Fil }], 1, 0, 2]
 ];
 export var DescribeCarrierGatewaysResult$: StaticStructureSchema = [3, n0, _DCGResc,
@@ -14877,11 +14888,11 @@ export var DescribeCarrierGatewaysResult$: StaticStructureSchema = [3, n0, _DCGR
 ];
 export var DescribeClassicLinkInstancesRequest$: StaticStructureSchema = [3, n0, _DCLIR,
   0,
-  [_DR, _IIn, _Fi, _NTe, _MR],
+  [_DR, _IIn, _Fi, _NTe, _MRa],
   [[2, { [_eQN]: `DryRun`
   , [_xN]: _dR }], [() => InstanceIdStringList, { [_xN]: _II }], [() => FilterList, { [_xN]: _Fil }], [0, { [_eQN]: `NextToken`
   , [_xN]: _nTe }], [1, { [_eQN]: `MaxResults`
-  , [_xN]: _mR }]]
+  , [_xN]: _mRa }]]
 ];
 export var DescribeClassicLinkInstancesResult$: StaticStructureSchema = [3, n0, _DCLIRe,
   0,
@@ -14892,7 +14903,7 @@ export var DescribeClassicLinkInstancesResult$: StaticStructureSchema = [3, n0, 
 ];
 export var DescribeClientVpnAuthorizationRulesRequest$: StaticStructureSchema = [3, n0, _DCVARR,
   0,
-  [_CVEI, _DR, _NTe, _Fi, _MR],
+  [_CVEI, _DR, _NTe, _Fi, _MRa],
   [0, 2, 0, [() => FilterList, { [_xN]: _Fil }], 1], 1
 ];
 export var DescribeClientVpnAuthorizationRulesResult$: StaticStructureSchema = [3, n0, _DCVARRe,
@@ -14904,7 +14915,7 @@ export var DescribeClientVpnAuthorizationRulesResult$: StaticStructureSchema = [
 ];
 export var DescribeClientVpnConnectionsRequest$: StaticStructureSchema = [3, n0, _DCVCR,
   0,
-  [_CVEI, _Fi, _NTe, _MR, _DR],
+  [_CVEI, _Fi, _NTe, _MRa, _DR],
   [0, [() => FilterList, { [_xN]: _Fil }], 0, 1, 2], 1
 ];
 export var DescribeClientVpnConnectionsResult$: StaticStructureSchema = [3, n0, _DCVCRe,
@@ -14916,7 +14927,7 @@ export var DescribeClientVpnConnectionsResult$: StaticStructureSchema = [3, n0, 
 ];
 export var DescribeClientVpnEndpointsRequest$: StaticStructureSchema = [3, n0, _DCVERes,
   0,
-  [_CVEIl, _MR, _NTe, _Fi, _DR],
+  [_CVEIl, _MRa, _NTe, _Fi, _DR],
   [[() => ClientVpnEndpointIdList, { [_xN]: _CVEI }], 1, 0, [() => FilterList, { [_xN]: _Fil }], 2]
 ];
 export var DescribeClientVpnEndpointsResult$: StaticStructureSchema = [3, n0, _DCVEResc,
@@ -14928,7 +14939,7 @@ export var DescribeClientVpnEndpointsResult$: StaticStructureSchema = [3, n0, _D
 ];
 export var DescribeClientVpnRoutesRequest$: StaticStructureSchema = [3, n0, _DCVRRes,
   0,
-  [_CVEI, _Fi, _MR, _NTe, _DR],
+  [_CVEI, _Fi, _MRa, _NTe, _DR],
   [0, [() => FilterList, { [_xN]: _Fil }], 1, 0, 2], 1
 ];
 export var DescribeClientVpnRoutesResult$: StaticStructureSchema = [3, n0, _DCVRResc,
@@ -14940,7 +14951,7 @@ export var DescribeClientVpnRoutesResult$: StaticStructureSchema = [3, n0, _DCVR
 ];
 export var DescribeClientVpnTargetNetworksRequest$: StaticStructureSchema = [3, n0, _DCVTNR,
   0,
-  [_CVEI, _AIsso, _MR, _NTe, _Fi, _DR],
+  [_CVEI, _AIsso, _MRa, _NTe, _Fi, _DR],
   [0, [() => ValueStringList, 0], 1, 0, [() => FilterList, { [_xN]: _Fil }], 2], 1
 ];
 export var DescribeClientVpnTargetNetworksResult$: StaticStructureSchema = [3, n0, _DCVTNRe,
@@ -14952,7 +14963,7 @@ export var DescribeClientVpnTargetNetworksResult$: StaticStructureSchema = [3, n
 ];
 export var DescribeCoipPoolsRequest$: StaticStructureSchema = [3, n0, _DCPRes,
   0,
-  [_PIoo, _Fi, _MR, _NTe, _DR],
+  [_PIoo, _Fi, _MRa, _NTe, _DR],
   [[() => CoipPoolIdSet, { [_xN]: _PIo }], [() => FilterList, { [_xN]: _Fil }], 1, 0, 2]
 ];
 export var DescribeCoipPoolsResult$: StaticStructureSchema = [3, n0, _DCPResc,
@@ -14989,7 +15000,7 @@ export var DescribeCustomerGatewaysResult$: StaticStructureSchema = [3, n0, _DCG
 ];
 export var DescribeDeclarativePoliciesReportsRequest$: StaticStructureSchema = [3, n0, _DDPRR,
   0,
-  [_DR, _NTe, _MR, _RIep],
+  [_DR, _NTe, _MRa, _RIep],
   [2, 0, 1, [() => ValueStringList, { [_xN]: _RI }]]
 ];
 export var DescribeDeclarativePoliciesReportsResult$: StaticStructureSchema = [3, n0, _DDPRRe,
@@ -15001,7 +15012,7 @@ export var DescribeDeclarativePoliciesReportsResult$: StaticStructureSchema = [3
 ];
 export var DescribeDhcpOptionsRequest$: StaticStructureSchema = [3, n0, _DDORe,
   0,
-  [_DOIh, _NTe, _MR, _DR, _Fi],
+  [_DOIh, _NTe, _MRa, _DR, _Fi],
   [[() => DhcpOptionsIdStringList, { [_xN]: _DOI }], 0, 1, [2, { [_eQN]: `DryRun`
   , [_xN]: _dR }], [() => FilterList, { [_xN]: _Fil }]]
 ];
@@ -15014,7 +15025,7 @@ export var DescribeDhcpOptionsResult$: StaticStructureSchema = [3, n0, _DDORes,
 ];
 export var DescribeEgressOnlyInternetGatewaysRequest$: StaticStructureSchema = [3, n0, _DEOIGRes,
   0,
-  [_DR, _EOIGIg, _MR, _NTe, _Fi],
+  [_DR, _EOIGIg, _MRa, _NTe, _Fi],
   [2, [() => EgressOnlyInternetGatewayIdList, { [_xN]: _EOIGI }], 1, 0, [() => FilterList, { [_xN]: _Fil }]]
 ];
 export var DescribeEgressOnlyInternetGatewaysResult$: StaticStructureSchema = [3, n0, _DEOIGResc,
@@ -15026,20 +15037,20 @@ export var DescribeEgressOnlyInternetGatewaysResult$: StaticStructureSchema = [3
 ];
 export var DescribeElasticGpusRequest$: StaticStructureSchema = [3, n0, _DEGR,
   0,
-  [_EGI, _DR, _Fi, _MR, _NTe],
+  [_EGI, _DR, _Fi, _MRa, _NTe],
   [[() => ElasticGpuIdSet, { [_xN]: _EGIl }], 2, [() => FilterList, { [_xN]: _Fil }], 1, 0]
 ];
 export var DescribeElasticGpusResult$: StaticStructureSchema = [3, n0, _DEGRe,
   0,
-  [_EGS, _MR, _NTe],
+  [_EGS, _MRa, _NTe],
   [[() => ElasticGpuSet, { [_eQN]: `ElasticGpuSet`
   , [_xN]: _eGS }], [1, { [_eQN]: `MaxResults`
-  , [_xN]: _mR }], [0, { [_eQN]: `NextToken`
+  , [_xN]: _mRa }], [0, { [_eQN]: `NextToken`
   , [_xN]: _nTe }]]
 ];
 export var DescribeExportImageTasksRequest$: StaticStructureSchema = [3, n0, _DEITR,
   0,
-  [_DR, _Fi, _EITI, _MR, _NTe],
+  [_DR, _Fi, _EITI, _MRa, _NTe],
   [2, [() => FilterList, { [_xN]: _Fil }], [() => ExportImageTaskIdList, { [_xN]: _EITIx }], 1, 0]
 ];
 export var DescribeExportImageTasksResult$: StaticStructureSchema = [3, n0, _DEITRe,
@@ -15063,7 +15074,7 @@ export var DescribeExportTasksResult$: StaticStructureSchema = [3, n0, _DETRe,
 ];
 export var DescribeFastLaunchImagesRequest$: StaticStructureSchema = [3, n0, _DFLIR,
   0,
-  [_IIma, _Fi, _MR, _NTe, _DR],
+  [_IIma, _Fi, _MRa, _NTe, _DR],
   [[() => FastLaunchImageIdList, { [_xN]: _IIm }], [() => FilterList, { [_xN]: _Fil }], 1, 0, 2]
 ];
 export var DescribeFastLaunchImagesResult$: StaticStructureSchema = [3, n0, _DFLIRe,
@@ -15089,7 +15100,7 @@ export var DescribeFastLaunchImagesSuccessItem$: StaticStructureSchema = [3, n0,
 ];
 export var DescribeFastSnapshotRestoresRequest$: StaticStructureSchema = [3, n0, _DFSRR,
   0,
-  [_Fi, _MR, _NTe, _DR],
+  [_Fi, _MRa, _NTe, _DR],
   [[() => FilterList, { [_xN]: _Fil }], 1, 0, 2]
 ];
 export var DescribeFastSnapshotRestoresResult$: StaticStructureSchema = [3, n0, _DFSRRe,
@@ -15127,7 +15138,7 @@ export var DescribeFleetError$: StaticStructureSchema = [3, n0, _DFEe,
 ];
 export var DescribeFleetHistoryRequest$: StaticStructureSchema = [3, n0, _DFHR,
   0,
-  [_FIl, _STt, _DR, _ETv, _MR, _NTe],
+  [_FIl, _STt, _DR, _ETv, _MRa, _NTe],
   [0, 4, 2, 0, 1, 0], 2
 ];
 export var DescribeFleetHistoryResult$: StaticStructureSchema = [3, n0, _DFHRe,
@@ -15142,7 +15153,7 @@ export var DescribeFleetHistoryResult$: StaticStructureSchema = [3, n0, _DFHRe,
 ];
 export var DescribeFleetInstancesRequest$: StaticStructureSchema = [3, n0, _DFIRes,
   0,
-  [_FIl, _DR, _MR, _NTe, _Fi],
+  [_FIl, _DR, _MRa, _NTe, _Fi],
   [0, 2, 1, 0, [() => FilterList, { [_xN]: _Fil }]], 1
 ];
 export var DescribeFleetInstancesResult$: StaticStructureSchema = [3, n0, _DFIResc,
@@ -15165,7 +15176,7 @@ export var DescribeFleetsInstances$: StaticStructureSchema = [3, n0, _DFI,
 ];
 export var DescribeFleetsRequest$: StaticStructureSchema = [3, n0, _DFRes,
   0,
-  [_DR, _MR, _NTe, _FIle, _Fi],
+  [_DR, _MRa, _NTe, _FIle, _Fi],
   [2, 1, 0, [64 | 0, { [_xN]: _FIl }], [() => FilterList, { [_xN]: _Fil }]]
 ];
 export var DescribeFleetsResult$: StaticStructureSchema = [3, n0, _DFResc,
@@ -15177,7 +15188,7 @@ export var DescribeFleetsResult$: StaticStructureSchema = [3, n0, _DFResc,
 ];
 export var DescribeFlowLogsRequest$: StaticStructureSchema = [3, n0, _DFLRes,
   0,
-  [_DR, _Fil, _FLI, _MR, _NTe],
+  [_DR, _Fil, _FLI, _MRa, _NTe],
   [2, [() => FilterList, 0], [() => FlowLogIdList, { [_xN]: _FLIl }], 1, 0]
 ];
 export var DescribeFlowLogsResult$: StaticStructureSchema = [3, n0, _DFLResc,
@@ -15200,7 +15211,7 @@ export var DescribeFpgaImageAttributeResult$: StaticStructureSchema = [3, n0, _D
 ];
 export var DescribeFpgaImagesRequest$: StaticStructureSchema = [3, n0, _DFIRescr,
   0,
-  [_DR, _FIIp, _Ow, _Fi, _NTe, _MR],
+  [_DR, _FIIp, _Ow, _Fi, _NTe, _MRa],
   [2, [() => FpgaImageIdList, { [_xN]: _FII }], [() => OwnerStringList, { [_xN]: _Own }], [() => FilterList, { [_xN]: _Fil }], 0, 1]
 ];
 export var DescribeFpgaImagesResult$: StaticStructureSchema = [3, n0, _DFIRescri,
@@ -15212,7 +15223,7 @@ export var DescribeFpgaImagesResult$: StaticStructureSchema = [3, n0, _DFIRescri
 ];
 export var DescribeHostReservationOfferingsRequest$: StaticStructureSchema = [3, n0, _DHROR,
   0,
-  [_Fil, _MD, _MR, _MDi, _NTe, _OIf],
+  [_Fil, _MD, _MRa, _MDi, _NTe, _OIf],
   [[() => FilterList, 0], 1, 1, 1, 0, 0]
 ];
 export var DescribeHostReservationOfferingsResult$: StaticStructureSchema = [3, n0, _DHRORe,
@@ -15224,7 +15235,7 @@ export var DescribeHostReservationOfferingsResult$: StaticStructureSchema = [3, 
 ];
 export var DescribeHostReservationsRequest$: StaticStructureSchema = [3, n0, _DHRR,
   0,
-  [_Fil, _HRIS, _MR, _NTe],
+  [_Fil, _HRIS, _MRa, _NTe],
   [[() => FilterList, 0], [() => HostReservationIdSet, 0], 1, 0]
 ];
 export var DescribeHostReservationsResult$: StaticStructureSchema = [3, n0, _DHRRe,
@@ -15236,11 +15247,11 @@ export var DescribeHostReservationsResult$: StaticStructureSchema = [3, n0, _DHR
 ];
 export var DescribeHostsRequest$: StaticStructureSchema = [3, n0, _DHR,
   0,
-  [_HI, _NTe, _MR, _Fil],
+  [_HI, _NTe, _MRa, _Fil],
   [[() => RequestHostIdList, { [_eQN]: `HostId`
   , [_xN]: _hI }], [0, { [_eQN]: `NextToken`
   , [_xN]: _nTe }], [1, { [_eQN]: `MaxResults`
-  , [_xN]: _mR }], [() => FilterList, { [_eQN]: `Filter`
+  , [_xN]: _mRa }], [() => FilterList, { [_eQN]: `Filter`
   , [_xN]: _fi }]]
 ];
 export var DescribeHostsResult$: StaticStructureSchema = [3, n0, _DHRe,
@@ -15252,7 +15263,7 @@ export var DescribeHostsResult$: StaticStructureSchema = [3, n0, _DHRe,
 ];
 export var DescribeIamInstanceProfileAssociationsRequest$: StaticStructureSchema = [3, n0, _DIIPAR,
   0,
-  [_AIsso, _Fi, _MR, _NTe],
+  [_AIsso, _Fi, _MRa, _NTe],
   [[() => AssociationIdList, { [_xN]: _AIs }], [() => FilterList, { [_xN]: _Fil }], 1, 0]
 ];
 export var DescribeIamInstanceProfileAssociationsResult$: StaticStructureSchema = [3, n0, _DIIPARe,
@@ -15294,7 +15305,7 @@ export var DescribeImageAttributeRequest$: StaticStructureSchema = [3, n0, _DIAR
 ];
 export var DescribeImageReferencesRequest$: StaticStructureSchema = [3, n0, _DIRR,
   0,
-  [_IIma, _IART, _RTes, _NTe, _DR, _MR],
+  [_IIma, _IART, _RTes, _NTe, _DR, _MRa],
   [[64 | 0, { [_xN]: _IIm }], 2, [() => ResourceTypeRequestList, { [_xN]: _RTe }], 0, 2, 1], 1
 ];
 export var DescribeImageReferencesResult$: StaticStructureSchema = [3, n0, _DIRRe,
@@ -15306,7 +15317,7 @@ export var DescribeImageReferencesResult$: StaticStructureSchema = [3, n0, _DIRR
 ];
 export var DescribeImagesRequest$: StaticStructureSchema = [3, n0, _DIRes,
   0,
-  [_EU, _IIma, _Ow, _ID, _IDn, _MR, _NTe, _DR, _Fi],
+  [_EU, _IIma, _Ow, _ID, _IDn, _MRa, _NTe, _DR, _Fi],
   [[() => ExecutableByStringList, { [_xN]: _EBx }], [() => ImageIdStringList, { [_xN]: _IIm }], [() => OwnerStringList, { [_xN]: _Own }], 2, 2, 1, 0, [2, { [_eQN]: `DryRun`
   , [_xN]: _dR }], [() => FilterList, { [_xN]: _Fil }]]
 ];
@@ -15319,7 +15330,7 @@ export var DescribeImagesResult$: StaticStructureSchema = [3, n0, _DIResc,
 ];
 export var DescribeImageUsageReportEntriesRequest$: StaticStructureSchema = [3, n0, _DIURER,
   0,
-  [_IIma, _RIep, _NTe, _Fi, _DR, _MR],
+  [_IIma, _RIep, _NTe, _Fi, _DR, _MRa],
   [[64 | 0, { [_xN]: _IIm }], [64 | 0, { [_xN]: _RI }], 0, [() => FilterList, { [_xN]: _Fil }], 2, 1]
 ];
 export var DescribeImageUsageReportEntriesResult$: StaticStructureSchema = [3, n0, _DIURERe,
@@ -15331,7 +15342,7 @@ export var DescribeImageUsageReportEntriesResult$: StaticStructureSchema = [3, n
 ];
 export var DescribeImageUsageReportsRequest$: StaticStructureSchema = [3, n0, _DIURRes,
   0,
-  [_IIma, _RIep, _NTe, _Fi, _DR, _MR],
+  [_IIma, _RIep, _NTe, _Fi, _DR, _MRa],
   [[64 | 0, { [_xN]: _IIm }], [64 | 0, { [_xN]: _RI }], 0, [() => FilterList, { [_xN]: _Fil }], 2, 1]
 ];
 export var DescribeImageUsageReportsResult$: StaticStructureSchema = [3, n0, _DIURResc,
@@ -15343,7 +15354,7 @@ export var DescribeImageUsageReportsResult$: StaticStructureSchema = [3, n0, _DI
 ];
 export var DescribeImportImageTasksRequest$: StaticStructureSchema = [3, n0, _DIITR,
   0,
-  [_DR, _Fi, _ITIm, _MR, _NTe],
+  [_DR, _Fi, _ITIm, _MRa, _NTe],
   [2, [() => FilterList, { [_xN]: _Fi }], [() => ImportTaskIdList, { [_xN]: _ITI }], 1, 0]
 ];
 export var DescribeImportImageTasksResult$: StaticStructureSchema = [3, n0, _DIITRe,
@@ -15355,7 +15366,7 @@ export var DescribeImportImageTasksResult$: StaticStructureSchema = [3, n0, _DII
 ];
 export var DescribeImportSnapshotTasksRequest$: StaticStructureSchema = [3, n0, _DISTR,
   0,
-  [_DR, _Fi, _ITIm, _MR, _NTe],
+  [_DR, _Fi, _ITIm, _MRa, _NTe],
   [2, [() => FilterList, { [_xN]: _Fi }], [() => ImportSnapshotTaskIdList, { [_xN]: _ITI }], 1, 0]
 ];
 export var DescribeImportSnapshotTasksResult$: StaticStructureSchema = [3, n0, _DISTRe,
@@ -15375,7 +15386,7 @@ export var DescribeInstanceAttributeRequest$: StaticStructureSchema = [3, n0, _D
 ];
 export var DescribeInstanceConnectEndpointsRequest$: StaticStructureSchema = [3, n0, _DICERes,
   0,
-  [_DR, _MR, _NTe, _Fi, _ICEIn],
+  [_DR, _MRa, _NTe, _Fi, _ICEIn],
   [2, 1, 0, [() => FilterList, { [_xN]: _Fil }], [() => ValueStringList, { [_xN]: _ICEI }]]
 ];
 export var DescribeInstanceConnectEndpointsResult$: StaticStructureSchema = [3, n0, _DICEResc,
@@ -15387,7 +15398,7 @@ export var DescribeInstanceConnectEndpointsResult$: StaticStructureSchema = [3, 
 ];
 export var DescribeInstanceCreditSpecificationsRequest$: StaticStructureSchema = [3, n0, _DICSR,
   0,
-  [_DR, _Fi, _IIn, _MR, _NTe],
+  [_DR, _Fi, _IIn, _MRa, _NTe],
   [2, [() => FilterList, { [_xN]: _Fil }], [() => InstanceIdStringList, { [_xN]: _II }], 1, 0]
 ];
 export var DescribeInstanceCreditSpecificationsResult$: StaticStructureSchema = [3, n0, _DICSRe,
@@ -15410,7 +15421,7 @@ export var DescribeInstanceEventNotificationAttributesResult$: StaticStructureSc
 ];
 export var DescribeInstanceEventWindowsRequest$: StaticStructureSchema = [3, n0, _DIEWRes,
   0,
-  [_DR, _IEWIn, _Fi, _MR, _NTe],
+  [_DR, _IEWIn, _Fi, _MRa, _NTe],
   [2, [() => InstanceEventWindowIdSet, { [_xN]: _IEWI }], [() => FilterList, { [_xN]: _Fil }], 1, 0]
 ];
 export var DescribeInstanceEventWindowsResult$: StaticStructureSchema = [3, n0, _DIEWResc,
@@ -15422,7 +15433,7 @@ export var DescribeInstanceEventWindowsResult$: StaticStructureSchema = [3, n0, 
 ];
 export var DescribeInstanceImageMetadataRequest$: StaticStructureSchema = [3, n0, _DIIMR,
   0,
-  [_Fi, _IIn, _MR, _NTe, _DR],
+  [_Fi, _IIn, _MRa, _NTe, _DR],
   [[() => FilterList, { [_xN]: _Fil }], [() => InstanceIdStringList, { [_xN]: _II }], 1, 0, 2]
 ];
 export var DescribeInstanceImageMetadataResult$: StaticStructureSchema = [3, n0, _DIIMRe,
@@ -15434,7 +15445,7 @@ export var DescribeInstanceImageMetadataResult$: StaticStructureSchema = [3, n0,
 ];
 export var DescribeInstanceSqlHaHistoryStatesRequest$: StaticStructureSchema = [3, n0, _DISHHSR,
   0,
-  [_IIn, _STt, _ETnd, _NTe, _MR, _Fi, _DR],
+  [_IIn, _STt, _ETnd, _NTe, _MRa, _Fi, _DR],
   [[() => InstanceIdStringList, { [_xN]: _II }], 4, 4, 0, 1, [() => FilterList, { [_xN]: _Fil }], 2]
 ];
 export var DescribeInstanceSqlHaHistoryStatesResult$: StaticStructureSchema = [3, n0, _DISHHSRe,
@@ -15446,7 +15457,7 @@ export var DescribeInstanceSqlHaHistoryStatesResult$: StaticStructureSchema = [3
 ];
 export var DescribeInstanceSqlHaStatesRequest$: StaticStructureSchema = [3, n0, _DISHSR,
   0,
-  [_IIn, _NTe, _MR, _Fi, _DR],
+  [_IIn, _NTe, _MRa, _Fi, _DR],
   [[() => InstanceIdStringList, { [_xN]: _II }], 0, 1, [() => FilterList, { [_xN]: _Fil }], 2]
 ];
 export var DescribeInstanceSqlHaStatesResult$: StaticStructureSchema = [3, n0, _DISHSRe,
@@ -15458,11 +15469,11 @@ export var DescribeInstanceSqlHaStatesResult$: StaticStructureSchema = [3, n0, _
 ];
 export var DescribeInstancesRequest$: StaticStructureSchema = [3, n0, _DIRescr,
   0,
-  [_IIn, _IMR, _DR, _Fi, _NTe, _MR],
+  [_IIn, _IMR, _DR, _Fi, _NTe, _MRa],
   [[() => InstanceIdStringList, { [_xN]: _II }], 2, [2, { [_eQN]: `DryRun`
   , [_xN]: _dR }], [() => FilterList, { [_xN]: _Fil }], [0, { [_eQN]: `NextToken`
   , [_xN]: _nTe }], [1, { [_eQN]: `MaxResults`
-  , [_xN]: _mR }]]
+  , [_xN]: _mRa }]]
 ];
 export var DescribeInstancesResult$: StaticStructureSchema = [3, n0, _DIRescri,
   0,
@@ -15473,7 +15484,7 @@ export var DescribeInstancesResult$: StaticStructureSchema = [3, n0, _DIRescri,
 ];
 export var DescribeInstanceStatusRequest$: StaticStructureSchema = [3, n0, _DISRes,
   0,
-  [_IIn, _MR, _NTe, _IMR, _DR, _Fi, _IAI],
+  [_IIn, _MRa, _NTe, _IMR, _DR, _Fi, _IAI],
   [[() => InstanceIdStringList, { [_xN]: _II }], 1, 0, 2, [2, { [_eQN]: `DryRun`
   , [_xN]: _dR }], [() => FilterList, { [_xN]: _Fil }], [2, { [_eQN]: `IncludeAllInstances`
   , [_xN]: _iAI }]]
@@ -15487,7 +15498,7 @@ export var DescribeInstanceStatusResult$: StaticStructureSchema = [3, n0, _DISRe
 ];
 export var DescribeInstanceTopologyRequest$: StaticStructureSchema = [3, n0, _DITR,
   0,
-  [_DR, _NTe, _MR, _IIn, _GNr, _Fi],
+  [_DR, _NTe, _MRa, _IIn, _GNr, _Fi],
   [2, 0, 1, [64 | 0, { [_xN]: _II }], [64 | 0, { [_xN]: _GN }], [() => FilterList, { [_xN]: _Fil }]]
 ];
 export var DescribeInstanceTopologyResult$: StaticStructureSchema = [3, n0, _DITRe,
@@ -15499,7 +15510,7 @@ export var DescribeInstanceTopologyResult$: StaticStructureSchema = [3, n0, _DIT
 ];
 export var DescribeInstanceTypeOfferingsRequest$: StaticStructureSchema = [3, n0, _DITOR,
   0,
-  [_DR, _LTo, _Fi, _MR, _NTe],
+  [_DR, _LTo, _Fi, _MRa, _NTe],
   [2, 0, [() => FilterList, { [_xN]: _Fil }], 1, 0]
 ];
 export var DescribeInstanceTypeOfferingsResult$: StaticStructureSchema = [3, n0, _DITORe,
@@ -15511,7 +15522,7 @@ export var DescribeInstanceTypeOfferingsResult$: StaticStructureSchema = [3, n0,
 ];
 export var DescribeInstanceTypesRequest$: StaticStructureSchema = [3, n0, _DITRes,
   0,
-  [_DR, _ITnst, _Fi, _MR, _NTe, _IUIR],
+  [_DR, _ITnst, _Fi, _MRa, _NTe, _IUIR],
   [2, [64 | 0, { [_xN]: _IT }], [() => FilterList, { [_xN]: _Fil }], 1, 0, 2]
 ];
 export var DescribeInstanceTypesResult$: StaticStructureSchema = [3, n0, _DITResc,
@@ -15523,7 +15534,7 @@ export var DescribeInstanceTypesResult$: StaticStructureSchema = [3, n0, _DITRes
 ];
 export var DescribeInternetGatewaysRequest$: StaticStructureSchema = [3, n0, _DIGRe,
   0,
-  [_NTe, _MR, _DR, _IGIn, _Fi],
+  [_NTe, _MRa, _DR, _IGIn, _Fi],
   [0, 1, [2, { [_eQN]: `DryRun`
   , [_xN]: _dR }], [() => InternetGatewayIdList, { [_eQN]: `InternetGatewayId`
   , [_xN]: _iGI }], [() => FilterList, { [_xN]: _Fil }]]
@@ -15537,7 +15548,7 @@ export var DescribeInternetGatewaysResult$: StaticStructureSchema = [3, n0, _DIG
 ];
 export var DescribeIpamByoasnRequest$: StaticStructureSchema = [3, n0, _DIBRes,
   0,
-  [_DR, _MR, _NTe],
+  [_DR, _MRa, _NTe],
   [2, 1, 0]
 ];
 export var DescribeIpamByoasnResult$: StaticStructureSchema = [3, n0, _DIBResc,
@@ -15549,7 +15560,7 @@ export var DescribeIpamByoasnResult$: StaticStructureSchema = [3, n0, _DIBResc,
 ];
 export var DescribeIpamExternalResourceVerificationTokensRequest$: StaticStructureSchema = [3, n0, _DIERVTRes,
   0,
-  [_DR, _Fi, _NTe, _MR, _IERVTIp],
+  [_DR, _Fi, _NTe, _MRa, _IERVTIp],
   [2, [() => FilterList, { [_xN]: _Fil }], 0, 1, [() => ValueStringList, { [_xN]: _IERVTI }]]
 ];
 export var DescribeIpamExternalResourceVerificationTokensResult$: StaticStructureSchema = [3, n0, _DIERVTResc,
@@ -15561,7 +15572,7 @@ export var DescribeIpamExternalResourceVerificationTokensResult$: StaticStructur
 ];
 export var DescribeIpamInternetRegistryAssociationsRequest$: StaticStructureSchema = [3, n0, _DIIRARes,
   0,
-  [_DR, _IIRAIp, _MR, _NTe, _Fi],
+  [_DR, _IIRAIp, _MRa, _NTe, _Fi],
   [2, [() => ValueStringList, { [_xN]: _IIRAI }], 1, 0, [() => FilterList, { [_xN]: _Fil }]]
 ];
 export var DescribeIpamInternetRegistryAssociationsResult$: StaticStructureSchema = [3, n0, _DIIRAResc,
@@ -15573,7 +15584,7 @@ export var DescribeIpamInternetRegistryAssociationsResult$: StaticStructureSchem
 ];
 export var DescribeIpamPoliciesRequest$: StaticStructureSchema = [3, n0, _DIPRes,
   0,
-  [_DR, _Fi, _MR, _NTe, _IPIpa],
+  [_DR, _Fi, _MRa, _NTe, _IPIpa],
   [2, [() => FilterList, { [_xN]: _Fil }], 1, 0, [() => ValueStringList, { [_xN]: _IPIp }]]
 ];
 export var DescribeIpamPoliciesResult$: StaticStructureSchema = [3, n0, _DIPResc,
@@ -15585,7 +15596,7 @@ export var DescribeIpamPoliciesResult$: StaticStructureSchema = [3, n0, _DIPResc
 ];
 export var DescribeIpamPoolAllocationsRequest$: StaticStructureSchema = [3, n0, _DIPAR,
   0,
-  [_DR, _IPAI, _Fi, _MR, _NTe],
+  [_DR, _IPAI, _Fi, _MRa, _NTe],
   [2, [() => ValueStringList, { [_xN]: _IPAIp }], [() => FilterList, { [_xN]: _Fil }], 1, 0]
 ];
 export var DescribeIpamPoolAllocationsResult$: StaticStructureSchema = [3, n0, _DIPARe,
@@ -15597,7 +15608,7 @@ export var DescribeIpamPoolAllocationsResult$: StaticStructureSchema = [3, n0, _
 ];
 export var DescribeIpamPoolsRequest$: StaticStructureSchema = [3, n0, _DIPRescr,
   0,
-  [_DR, _Fi, _MR, _NTe, _IPIpam],
+  [_DR, _Fi, _MRa, _NTe, _IPIpam],
   [2, [() => FilterList, { [_xN]: _Fil }], 1, 0, [() => ValueStringList, { [_xN]: _IPI }]]
 ];
 export var DescribeIpamPoolsResult$: StaticStructureSchema = [3, n0, _DIPRescri,
@@ -15609,7 +15620,7 @@ export var DescribeIpamPoolsResult$: StaticStructureSchema = [3, n0, _DIPRescri,
 ];
 export var DescribeIpamPrefixListResolversRequest$: StaticStructureSchema = [3, n0, _DIPLRRes,
   0,
-  [_DR, _Fi, _MR, _NTe, _IPLRIp],
+  [_DR, _Fi, _MRa, _NTe, _IPLRIp],
   [2, [() => FilterList, { [_xN]: _Fil }], 1, 0, [() => ValueStringList, { [_xN]: _IPLRI }]]
 ];
 export var DescribeIpamPrefixListResolversResult$: StaticStructureSchema = [3, n0, _DIPLRResc,
@@ -15621,7 +15632,7 @@ export var DescribeIpamPrefixListResolversResult$: StaticStructureSchema = [3, n
 ];
 export var DescribeIpamPrefixListResolverTargetsRequest$: StaticStructureSchema = [3, n0, _DIPLRTRes,
   0,
-  [_DR, _Fi, _MR, _NTe, _IPLRTIp, _IPLRI],
+  [_DR, _Fi, _MRa, _NTe, _IPLRTIp, _IPLRI],
   [2, [() => FilterList, { [_xN]: _Fil }], 1, 0, [() => ValueStringList, { [_xN]: _IPLRTI }], 0]
 ];
 export var DescribeIpamPrefixListResolverTargetsResult$: StaticStructureSchema = [3, n0, _DIPLRTResc,
@@ -15633,7 +15644,7 @@ export var DescribeIpamPrefixListResolverTargetsResult$: StaticStructureSchema =
 ];
 export var DescribeIpamResourceDiscoveriesRequest$: StaticStructureSchema = [3, n0, _DIRDRes,
   0,
-  [_DR, _IRDIp, _NTe, _MR, _Fi],
+  [_DR, _IRDIp, _NTe, _MRa, _Fi],
   [2, [() => ValueStringList, { [_xN]: _IRDI }], 0, 1, [() => FilterList, { [_xN]: _Fil }]]
 ];
 export var DescribeIpamResourceDiscoveriesResult$: StaticStructureSchema = [3, n0, _DIRDResc,
@@ -15645,7 +15656,7 @@ export var DescribeIpamResourceDiscoveriesResult$: StaticStructureSchema = [3, n
 ];
 export var DescribeIpamResourceDiscoveryAssociationsRequest$: StaticStructureSchema = [3, n0, _DIRDAR,
   0,
-  [_DR, _IRDAI, _NTe, _MR, _Fi],
+  [_DR, _IRDAI, _NTe, _MRa, _Fi],
   [2, [() => ValueStringList, { [_xN]: _IRDAIp }], 0, 1, [() => FilterList, { [_xN]: _Fil }]]
 ];
 export var DescribeIpamResourceDiscoveryAssociationsResult$: StaticStructureSchema = [3, n0, _DIRDARe,
@@ -15657,7 +15668,7 @@ export var DescribeIpamResourceDiscoveryAssociationsResult$: StaticStructureSche
 ];
 export var DescribeIpamScopesRequest$: StaticStructureSchema = [3, n0, _DISRescr,
   0,
-  [_DR, _Fi, _MR, _NTe, _ISIp],
+  [_DR, _Fi, _MRa, _NTe, _ISIp],
   [2, [() => FilterList, { [_xN]: _Fil }], 1, 0, [() => ValueStringList, { [_xN]: _ISI }]]
 ];
 export var DescribeIpamScopesResult$: StaticStructureSchema = [3, n0, _DISRescri,
@@ -15669,7 +15680,7 @@ export var DescribeIpamScopesResult$: StaticStructureSchema = [3, n0, _DISRescri
 ];
 export var DescribeIpamsRequest$: StaticStructureSchema = [3, n0, _DIRescrib,
   0,
-  [_DR, _Fi, _MR, _NTe, _IIpa],
+  [_DR, _Fi, _MRa, _NTe, _IIpa],
   [2, [() => FilterList, { [_xN]: _Fil }], 1, 0, [() => ValueStringList, { [_xN]: _IIp }]]
 ];
 export var DescribeIpamsResult$: StaticStructureSchema = [3, n0, _DIRescribe,
@@ -15681,7 +15692,7 @@ export var DescribeIpamsResult$: StaticStructureSchema = [3, n0, _DIRescribe,
 ];
 export var DescribeIpv6PoolsRequest$: StaticStructureSchema = [3, n0, _DIPRescrib,
   0,
-  [_PIoo, _NTe, _MR, _DR, _Fi],
+  [_PIoo, _NTe, _MRa, _DR, _Fi],
   [[() => Ipv6PoolIdList, { [_xN]: _PIo }], 0, 1, 2, [() => FilterList, { [_xN]: _Fil }]]
 ];
 export var DescribeIpv6PoolsResult$: StaticStructureSchema = [3, n0, _DIPRescribe,
@@ -15705,7 +15716,7 @@ export var DescribeKeyPairsResult$: StaticStructureSchema = [3, n0, _DKPResc,
 ];
 export var DescribeLaunchTemplatesRequest$: StaticStructureSchema = [3, n0, _DLTRes,
   0,
-  [_DR, _LTIa, _LTNa, _Fi, _NTe, _MR, _IMR],
+  [_DR, _LTIa, _LTNa, _Fi, _NTe, _MRa, _IMR],
   [2, [() => LaunchTemplateIdStringList, { [_xN]: _LTI }], [() => LaunchTemplateNameStringList, { [_xN]: _LTN }], [() => FilterList, { [_xN]: _Fil }], 0, 1, 2]
 ];
 export var DescribeLaunchTemplatesResult$: StaticStructureSchema = [3, n0, _DLTResc,
@@ -15717,7 +15728,7 @@ export var DescribeLaunchTemplatesResult$: StaticStructureSchema = [3, n0, _DLTR
 ];
 export var DescribeLaunchTemplateVersionsRequest$: StaticStructureSchema = [3, n0, _DLTVRes,
   0,
-  [_DR, _LTI, _LTN, _Ve, _MV, _MVa, _NTe, _MR, _Fi, _RAeso, _IMR],
+  [_DR, _LTI, _LTN, _Ve, _MV, _MVa, _NTe, _MRa, _Fi, _RAeso, _IMR],
   [2, 0, 0, [() => VersionStringList, { [_xN]: _LTV }], 0, 0, 0, 1, [() => FilterList, { [_xN]: _Fil }], 2, 2]
 ];
 export var DescribeLaunchTemplateVersionsResult$: StaticStructureSchema = [3, n0, _DLTVResc,
@@ -15729,7 +15740,7 @@ export var DescribeLaunchTemplateVersionsResult$: StaticStructureSchema = [3, n0
 ];
 export var DescribeLocalGatewayRouteTablesRequest$: StaticStructureSchema = [3, n0, _DLGRTRes,
   0,
-  [_LGRTIo, _Fi, _MR, _NTe, _DR],
+  [_LGRTIo, _Fi, _MRa, _NTe, _DR],
   [[() => LocalGatewayRouteTableIdSet, { [_xN]: _LGRTI }], [() => FilterList, { [_xN]: _Fil }], 1, 0, 2]
 ];
 export var DescribeLocalGatewayRouteTablesResult$: StaticStructureSchema = [3, n0, _DLGRTResc,
@@ -15741,7 +15752,7 @@ export var DescribeLocalGatewayRouteTablesResult$: StaticStructureSchema = [3, n
 ];
 export var DescribeLocalGatewayRouteTableVirtualInterfaceGroupAssociationsRequest$: StaticStructureSchema = [3, n0, _DLGRTVIGARes,
   0,
-  [_LGRTVIGAIo, _Fi, _MR, _NTe, _DR],
+  [_LGRTVIGAIo, _Fi, _MRa, _NTe, _DR],
   [[() => LocalGatewayRouteTableVirtualInterfaceGroupAssociationIdSet, { [_xN]: _LGRTVIGAI }], [() => FilterList, { [_xN]: _Fil }], 1, 0, 2]
 ];
 export var DescribeLocalGatewayRouteTableVirtualInterfaceGroupAssociationsResult$: StaticStructureSchema = [3, n0, _DLGRTVIGAResc,
@@ -15753,7 +15764,7 @@ export var DescribeLocalGatewayRouteTableVirtualInterfaceGroupAssociationsResult
 ];
 export var DescribeLocalGatewayRouteTableVpcAssociationsRequest$: StaticStructureSchema = [3, n0, _DLGRTVARes,
   0,
-  [_LGRTVAIo, _Fi, _MR, _NTe, _DR],
+  [_LGRTVAIo, _Fi, _MRa, _NTe, _DR],
   [[() => LocalGatewayRouteTableVpcAssociationIdSet, { [_xN]: _LGRTVAI }], [() => FilterList, { [_xN]: _Fil }], 1, 0, 2]
 ];
 export var DescribeLocalGatewayRouteTableVpcAssociationsResult$: StaticStructureSchema = [3, n0, _DLGRTVAResc,
@@ -15765,7 +15776,7 @@ export var DescribeLocalGatewayRouteTableVpcAssociationsResult$: StaticStructure
 ];
 export var DescribeLocalGatewaysRequest$: StaticStructureSchema = [3, n0, _DLGR,
   0,
-  [_LGIo, _Fi, _MR, _NTe, _DR],
+  [_LGIo, _Fi, _MRa, _NTe, _DR],
   [[() => LocalGatewayIdSet, { [_xN]: _LGI }], [() => FilterList, { [_xN]: _Fil }], 1, 0, 2]
 ];
 export var DescribeLocalGatewaysResult$: StaticStructureSchema = [3, n0, _DLGRe,
@@ -15777,7 +15788,7 @@ export var DescribeLocalGatewaysResult$: StaticStructureSchema = [3, n0, _DLGRe,
 ];
 export var DescribeLocalGatewayVirtualInterfaceGroupsRequest$: StaticStructureSchema = [3, n0, _DLGVIGRes,
   0,
-  [_LGVIGIo, _Fi, _MR, _NTe, _DR],
+  [_LGVIGIo, _Fi, _MRa, _NTe, _DR],
   [[() => LocalGatewayVirtualInterfaceGroupIdSet, { [_xN]: _LGVIGI }], [() => FilterList, { [_xN]: _Fil }], 1, 0, 2]
 ];
 export var DescribeLocalGatewayVirtualInterfaceGroupsResult$: StaticStructureSchema = [3, n0, _DLGVIGResc,
@@ -15789,7 +15800,7 @@ export var DescribeLocalGatewayVirtualInterfaceGroupsResult$: StaticStructureSch
 ];
 export var DescribeLocalGatewayVirtualInterfacesRequest$: StaticStructureSchema = [3, n0, _DLGVIRes,
   0,
-  [_LGVIIo, _Fi, _MR, _NTe, _DR],
+  [_LGVIIo, _Fi, _MRa, _NTe, _DR],
   [[() => LocalGatewayVirtualInterfaceIdSet, { [_xN]: _LGVII }], [() => FilterList, { [_xN]: _Fil }], 1, 0, 2]
 ];
 export var DescribeLocalGatewayVirtualInterfacesResult$: StaticStructureSchema = [3, n0, _DLGVIResc,
@@ -15801,7 +15812,7 @@ export var DescribeLocalGatewayVirtualInterfacesResult$: StaticStructureSchema =
 ];
 export var DescribeLockedSnapshotsRequest$: StaticStructureSchema = [3, n0, _DLSR,
   0,
-  [_Fi, _MR, _NTe, _SIna, _DR],
+  [_Fi, _MRa, _NTe, _SIna, _DR],
   [[() => FilterList, { [_xN]: _Fil }], 1, 0, [() => SnapshotIdStringList, { [_xN]: _SIn }], 2]
 ];
 export var DescribeLockedSnapshotsResult$: StaticStructureSchema = [3, n0, _DLSRe,
@@ -15813,7 +15824,7 @@ export var DescribeLockedSnapshotsResult$: StaticStructureSchema = [3, n0, _DLSR
 ];
 export var DescribeMacHostsRequest$: StaticStructureSchema = [3, n0, _DMHR,
   0,
-  [_Fi, _HI, _MR, _NTe],
+  [_Fi, _HI, _MRa, _NTe],
   [[() => FilterList, { [_xN]: _Fil }], [() => RequestHostIdList, { [_xN]: _HIo }], 1, 0]
 ];
 export var DescribeMacHostsResult$: StaticStructureSchema = [3, n0, _DMHRe,
@@ -15825,7 +15836,7 @@ export var DescribeMacHostsResult$: StaticStructureSchema = [3, n0, _DMHRe,
 ];
 export var DescribeMacModificationTasksRequest$: StaticStructureSchema = [3, n0, _DMMTR,
   0,
-  [_DR, _Fi, _MMTI, _MR, _NTe],
+  [_DR, _Fi, _MMTI, _MRa, _NTe],
   [2, [() => FilterList, { [_xN]: _Fil }], [() => MacModificationTaskIdList, { [_xN]: _MMTIa }], 1, 0]
 ];
 export var DescribeMacModificationTasksResult$: StaticStructureSchema = [3, n0, _DMMTRe,
@@ -15837,7 +15848,7 @@ export var DescribeMacModificationTasksResult$: StaticStructureSchema = [3, n0, 
 ];
 export var DescribeManagedPrefixListsRequest$: StaticStructureSchema = [3, n0, _DMPLRes,
   0,
-  [_DR, _Fi, _MR, _NTe, _PLIr],
+  [_DR, _Fi, _MRa, _NTe, _PLIr],
   [2, [() => FilterList, { [_xN]: _Fil }], 1, 0, [() => ValueStringList, { [_xN]: _PLI }]]
 ];
 export var DescribeManagedPrefixListsResult$: StaticStructureSchema = [3, n0, _DMPLResc,
@@ -15849,7 +15860,7 @@ export var DescribeManagedPrefixListsResult$: StaticStructureSchema = [3, n0, _D
 ];
 export var DescribeMetricCategoriesRequest$: StaticStructureSchema = [3, n0, _DMCRes,
   0,
-  [_MCIe, _Fi, _MR, _NTe, _DR],
+  [_MCIe, _Fi, _MRa, _NTe, _DR],
   [[() => MetricCategoryIdList, { [_xN]: _MCI }], [() => FilterList, { [_xN]: _Fil }], 1, 0, 2]
 ];
 export var DescribeMetricCategoriesResult$: StaticStructureSchema = [3, n0, _DMCResc,
@@ -15861,13 +15872,13 @@ export var DescribeMetricCategoriesResult$: StaticStructureSchema = [3, n0, _DMC
 ];
 export var DescribeMovingAddressesRequest$: StaticStructureSchema = [3, n0, _DMAR,
   0,
-  [_DR, _PIu, _NTe, _Fi, _MR],
+  [_DR, _PIu, _NTe, _Fi, _MRa],
   [[2, { [_eQN]: `DryRun`
   , [_xN]: _dR }], [() => ValueStringList, { [_eQN]: `PublicIp`
   , [_xN]: _pI }], [0, { [_eQN]: `NextToken`
   , [_xN]: _nTe }], [() => FilterList, { [_eQN]: `Filter`
   , [_xN]: _fi }], [1, { [_eQN]: `MaxResults`
-  , [_xN]: _mR }]]
+  , [_xN]: _mRa }]]
 ];
 export var DescribeMovingAddressesResult$: StaticStructureSchema = [3, n0, _DMARe,
   0,
@@ -15878,7 +15889,7 @@ export var DescribeMovingAddressesResult$: StaticStructureSchema = [3, n0, _DMAR
 ];
 export var DescribeNatGatewaysRequest$: StaticStructureSchema = [3, n0, _DNGRes,
   0,
-  [_DR, _Fil, _MR, _NGIa, _NTe],
+  [_DR, _Fil, _MRa, _NGIa, _NTe],
   [2, [() => FilterList, 0], 1, [() => NatGatewayIdStringList, { [_xN]: _NGI }], 0]
 ];
 export var DescribeNatGatewaysResult$: StaticStructureSchema = [3, n0, _DNGResc,
@@ -15890,7 +15901,7 @@ export var DescribeNatGatewaysResult$: StaticStructureSchema = [3, n0, _DNGResc,
 ];
 export var DescribeNetworkAclsRequest$: StaticStructureSchema = [3, n0, _DNARe,
   0,
-  [_NTe, _MR, _DR, _NAIe, _Fi],
+  [_NTe, _MRa, _DR, _NAIe, _Fi],
   [0, 1, [2, { [_eQN]: `DryRun`
   , [_xN]: _dR }], [() => NetworkAclIdStringList, { [_xN]: _NAI }], [() => FilterList, { [_xN]: _Fil }]]
 ];
@@ -15903,7 +15914,7 @@ export var DescribeNetworkAclsResult$: StaticStructureSchema = [3, n0, _DNARes,
 ];
 export var DescribeNetworkingFlexCostAllocationPoliciesRequest$: StaticStructureSchema = [3, n0, _DNFCAPRes,
   0,
-  [_FPIc, _MR, _Fi, _NTe, _DR],
+  [_FPIc, _MRa, _Fi, _NTe, _DR],
   [[() => FlexCostAllocationPolicyIdSet, 0], 1, [() => FilterList, 0], 0, 2]
 ];
 export var DescribeNetworkingFlexCostAllocationPoliciesResult$: StaticStructureSchema = [3, n0, _DNFCAPResc,
@@ -15915,7 +15926,7 @@ export var DescribeNetworkingFlexCostAllocationPoliciesResult$: StaticStructureS
 ];
 export var DescribeNetworkingFlexCostAllocationPolicyAssociationsRequest$: StaticStructureSchema = [3, n0, _DNFCAPAR,
   0,
-  [_FPAI, _MR, _Fi, _NTe, _DR],
+  [_FPAI, _MRa, _Fi, _NTe, _DR],
   [[() => FlexCostAllocationPolicyAssociationIdList, 0], 1, [() => FilterList, 0], 0, 2]
 ];
 export var DescribeNetworkingFlexCostAllocationPolicyAssociationsResult$: StaticStructureSchema = [3, n0, _DNFCAPARe,
@@ -15927,7 +15938,7 @@ export var DescribeNetworkingFlexCostAllocationPolicyAssociationsResult$: Static
 ];
 export var DescribeNetworkInsightsAccessScopeAnalysesRequest$: StaticStructureSchema = [3, n0, _DNIASARes,
   0,
-  [_NIASAIe, _NIASI, _ASTB, _ASTE, _Fi, _MR, _DR, _NTe],
+  [_NIASAIe, _NIASI, _ASTB, _ASTE, _Fi, _MRa, _DR, _NTe],
   [[() => NetworkInsightsAccessScopeAnalysisIdList, { [_xN]: _NIASAI }], 0, 4, 4, [() => FilterList, { [_xN]: _Fil }], 1, 2, 0]
 ];
 export var DescribeNetworkInsightsAccessScopeAnalysesResult$: StaticStructureSchema = [3, n0, _DNIASAResc,
@@ -15939,7 +15950,7 @@ export var DescribeNetworkInsightsAccessScopeAnalysesResult$: StaticStructureSch
 ];
 export var DescribeNetworkInsightsAccessScopesRequest$: StaticStructureSchema = [3, n0, _DNIASRes,
   0,
-  [_NIASIe, _Fi, _MR, _DR, _NTe],
+  [_NIASIe, _Fi, _MRa, _DR, _NTe],
   [[() => NetworkInsightsAccessScopeIdList, { [_xN]: _NIASI }], [() => FilterList, { [_xN]: _Fil }], 1, 2, 0]
 ];
 export var DescribeNetworkInsightsAccessScopesResult$: StaticStructureSchema = [3, n0, _DNIASResc,
@@ -15951,7 +15962,7 @@ export var DescribeNetworkInsightsAccessScopesResult$: StaticStructureSchema = [
 ];
 export var DescribeNetworkInsightsAnalysesRequest$: StaticStructureSchema = [3, n0, _DNIARes,
   0,
-  [_NIAIe, _NIPI, _AST, _AET, _Fi, _MR, _DR, _NTe],
+  [_NIAIe, _NIPI, _AST, _AET, _Fi, _MRa, _DR, _NTe],
   [[() => NetworkInsightsAnalysisIdList, { [_xN]: _NIAI }], 0, 4, 4, [() => FilterList, { [_xN]: _Fil }], 1, 2, 0]
 ];
 export var DescribeNetworkInsightsAnalysesResult$: StaticStructureSchema = [3, n0, _DNIAResc,
@@ -15963,7 +15974,7 @@ export var DescribeNetworkInsightsAnalysesResult$: StaticStructureSchema = [3, n
 ];
 export var DescribeNetworkInsightsPathsRequest$: StaticStructureSchema = [3, n0, _DNIPRes,
   0,
-  [_NIPIet, _Fi, _MR, _DR, _NTe],
+  [_NIPIet, _Fi, _MRa, _DR, _NTe],
   [[() => NetworkInsightsPathIdList, { [_xN]: _NIPI }], [() => FilterList, { [_xN]: _Fil }], 1, 2, 0]
 ];
 export var DescribeNetworkInsightsPathsResult$: StaticStructureSchema = [3, n0, _DNIPResc,
@@ -15994,7 +16005,7 @@ export var DescribeNetworkInterfaceAttributeResult$: StaticStructureSchema = [3,
 ];
 export var DescribeNetworkInterfacePermissionsRequest$: StaticStructureSchema = [3, n0, _DNIPRescr,
   0,
-  [_NIPIetw, _Fi, _NTe, _MR],
+  [_NIPIetw, _Fi, _NTe, _MRa],
   [[64 | 0, { [_xN]: _NIPIe }], [() => FilterList, { [_xN]: _Fil }], 0, 1]
 ];
 export var DescribeNetworkInterfacePermissionsResult$: StaticStructureSchema = [3, n0, _DNIPRescri,
@@ -16006,7 +16017,7 @@ export var DescribeNetworkInterfacePermissionsResult$: StaticStructureSchema = [
 ];
 export var DescribeNetworkInterfacesRequest$: StaticStructureSchema = [3, n0, _DNIRe,
   0,
-  [_NTe, _MR, _IMR, _DR, _NIIe, _Fi],
+  [_NTe, _MRa, _IMR, _DR, _NIIe, _Fi],
   [0, 1, 2, [2, { [_eQN]: `DryRun`
   , [_xN]: _dR }], [() => NetworkInterfaceIdList, { [_xN]: _NII }], [() => FilterList, { [_eQN]: `Filter`
   , [_xN]: _fi }]]
@@ -16020,7 +16031,7 @@ export var DescribeNetworkInterfacesResult$: StaticStructureSchema = [3, n0, _DN
 ];
 export var DescribeOutpostLagsRequest$: StaticStructureSchema = [3, n0, _DOLR,
   0,
-  [_OLIu, _Fi, _MR, _NTe, _DR],
+  [_OLIu, _Fi, _MRa, _NTe, _DR],
   [[() => OutpostLagIdSet, { [_xN]: _OLI }], [() => FilterList, { [_xN]: _Fil }], 1, 0, 2]
 ];
 export var DescribeOutpostLagsResult$: StaticStructureSchema = [3, n0, _DOLRe,
@@ -16045,7 +16056,7 @@ export var DescribePlacementGroupsResult$: StaticStructureSchema = [3, n0, _DPGR
 ];
 export var DescribePrefixListsRequest$: StaticStructureSchema = [3, n0, _DPLR,
   0,
-  [_DR, _Fi, _MR, _NTe, _PLIr],
+  [_DR, _Fi, _MRa, _NTe, _PLIr],
   [2, [() => FilterList, { [_xN]: _Fil }], 1, 0, [() => PrefixListResourceIdStringList, { [_xN]: _PLI }]]
 ];
 export var DescribePrefixListsResult$: StaticStructureSchema = [3, n0, _DPLRe,
@@ -16057,7 +16068,7 @@ export var DescribePrefixListsResult$: StaticStructureSchema = [3, n0, _DPLRe,
 ];
 export var DescribePrincipalIdFormatRequest$: StaticStructureSchema = [3, n0, _DPIFR,
   0,
-  [_DR, _Res, _MR, _NTe],
+  [_DR, _Res, _MRa, _NTe],
   [2, [() => ResourceList, { [_xN]: _Reso }], 1, 0]
 ];
 export var DescribePrincipalIdFormatResult$: StaticStructureSchema = [3, n0, _DPIFRe,
@@ -16069,7 +16080,7 @@ export var DescribePrincipalIdFormatResult$: StaticStructureSchema = [3, n0, _DP
 ];
 export var DescribePublicIpv4PoolsRequest$: StaticStructureSchema = [3, n0, _DPIPRes,
   0,
-  [_PIoo, _NTe, _MR, _Fi],
+  [_PIoo, _NTe, _MRa, _Fi],
   [[() => PublicIpv4PoolIdStringList, { [_xN]: _PIo }], 0, 1, [() => FilterList, { [_xN]: _Fil }]]
 ];
 export var DescribePublicIpv4PoolsResult$: StaticStructureSchema = [3, n0, _DPIPResc,
@@ -16093,7 +16104,7 @@ export var DescribeRegionsResult$: StaticStructureSchema = [3, n0, _DRRes,
 ];
 export var DescribeReplaceRootVolumeTasksRequest$: StaticStructureSchema = [3, n0, _DRRVTR,
   0,
-  [_RRVTI, _Fi, _MR, _NTe, _DR],
+  [_RRVTI, _Fi, _MRa, _NTe, _DR],
   [[() => ReplaceRootVolumeTaskIds, { [_xN]: _RRVTIe }], [() => FilterList, { [_xN]: _Fil }], 1, 0, 2]
 ];
 export var DescribeReplaceRootVolumeTasksResult$: StaticStructureSchema = [3, n0, _DRRVTRe,
@@ -16131,13 +16142,13 @@ export var DescribeReservedInstancesModificationsResult$: StaticStructureSchema 
 ];
 export var DescribeReservedInstancesOfferingsRequest$: StaticStructureSchema = [3, n0, _DRIOR,
   0,
-  [_AZ, _IM, _IT, _MD, _MIC, _MDi, _OC, _PDr, _RIOI, _AZI, _DR, _Fi, _ITns, _OTf, _NTe, _MR],
+  [_AZ, _IM, _IT, _MD, _MIC, _MDi, _OC, _PDr, _RIOI, _AZI, _DR, _Fi, _ITns, _OTf, _NTe, _MRa],
   [0, 2, 0, 1, 1, 1, 0, 0, [64 | 0, { [_xN]: _RIOIe }], 0, [2, { [_eQN]: `DryRun`
   , [_xN]: _dR }], [() => FilterList, { [_xN]: _Fil }], [0, { [_eQN]: `InstanceTenancy`
   , [_xN]: _iTns }], [0, { [_eQN]: `OfferingType`
   , [_xN]: _oTf }], [0, { [_eQN]: `NextToken`
   , [_xN]: _nTe }], [1, { [_eQN]: `MaxResults`
-  , [_xN]: _mR }]]
+  , [_xN]: _mRa }]]
 ];
 export var DescribeReservedInstancesOfferingsResult$: StaticStructureSchema = [3, n0, _DRIORe,
   0,
@@ -16161,7 +16172,7 @@ export var DescribeReservedInstancesResult$: StaticStructureSchema = [3, n0, _DR
 ];
 export var DescribeRouteServerEndpointsRequest$: StaticStructureSchema = [3, n0, _DRSERes,
   0,
-  [_RSEIo, _NTe, _MR, _Fi, _DR],
+  [_RSEIo, _NTe, _MRa, _Fi, _DR],
   [[64 | 0, { [_xN]: _RSEI }], 0, 1, [() => FilterList, { [_xN]: _Fil }], 2]
 ];
 export var DescribeRouteServerEndpointsResult$: StaticStructureSchema = [3, n0, _DRSEResc,
@@ -16173,7 +16184,7 @@ export var DescribeRouteServerEndpointsResult$: StaticStructureSchema = [3, n0, 
 ];
 export var DescribeRouteServerPeersRequest$: StaticStructureSchema = [3, n0, _DRSPRes,
   0,
-  [_RSPIo, _NTe, _MR, _Fi, _DR],
+  [_RSPIo, _NTe, _MRa, _Fi, _DR],
   [[64 | 0, { [_xN]: _RSPI }], 0, 1, [() => FilterList, { [_xN]: _Fil }], 2]
 ];
 export var DescribeRouteServerPeersResult$: StaticStructureSchema = [3, n0, _DRSPResc,
@@ -16185,7 +16196,7 @@ export var DescribeRouteServerPeersResult$: StaticStructureSchema = [3, n0, _DRS
 ];
 export var DescribeRouteServersRequest$: StaticStructureSchema = [3, n0, _DRSRes,
   0,
-  [_RSIo, _NTe, _MR, _Fi, _DR],
+  [_RSIo, _NTe, _MRa, _Fi, _DR],
   [[64 | 0, { [_xN]: _RSI }], 0, 1, [() => FilterList, { [_xN]: _Fil }], 2]
 ];
 export var DescribeRouteServersResult$: StaticStructureSchema = [3, n0, _DRSResc,
@@ -16197,7 +16208,7 @@ export var DescribeRouteServersResult$: StaticStructureSchema = [3, n0, _DRSResc
 ];
 export var DescribeRouteTablesRequest$: StaticStructureSchema = [3, n0, _DRTRe,
   0,
-  [_NTe, _MR, _DR, _RTIo, _Fi],
+  [_NTe, _MRa, _DR, _RTIo, _Fi],
   [0, 1, [2, { [_eQN]: `DryRun`
   , [_xN]: _dR }], [() => RouteTableIdStringList, { [_xN]: _RTI }], [() => FilterList, { [_xN]: _Fil }]]
 ];
@@ -16210,7 +16221,7 @@ export var DescribeRouteTablesResult$: StaticStructureSchema = [3, n0, _DRTRes,
 ];
 export var DescribeScheduledInstanceAvailabilityRequest$: StaticStructureSchema = [3, n0, _DSIAR,
   0,
-  [_FSSTR, _Rec, _DR, _Fi, _MR, _MSDIH, _MSDIHi, _NTe],
+  [_FSSTR, _Rec, _DR, _Fi, _MRa, _MSDIH, _MSDIHi, _NTe],
   [() => SlotDateTimeRangeRequest$, [() => ScheduledInstanceRecurrenceRequest$, 0], 2, [() => FilterList, { [_xN]: _Fil }], 1, 1, 1, 0], 2
 ];
 export var DescribeScheduledInstanceAvailabilityResult$: StaticStructureSchema = [3, n0, _DSIARe,
@@ -16222,7 +16233,7 @@ export var DescribeScheduledInstanceAvailabilityResult$: StaticStructureSchema =
 ];
 export var DescribeScheduledInstancesRequest$: StaticStructureSchema = [3, n0, _DSIR,
   0,
-  [_DR, _Fi, _MR, _NTe, _SIIc, _SSTR],
+  [_DR, _Fi, _MRa, _NTe, _SIIc, _SSTR],
   [2, [() => FilterList, { [_xN]: _Fil }], 1, 0, [() => ScheduledInstanceIdRequestSet, { [_xN]: _SIIch }], () => SlotStartTimeRangeRequest$]
 ];
 export var DescribeScheduledInstancesResult$: StaticStructureSchema = [3, n0, _DSIRe,
@@ -16234,7 +16245,7 @@ export var DescribeScheduledInstancesResult$: StaticStructureSchema = [3, n0, _D
 ];
 export var DescribeSecondaryInterfacesRequest$: StaticStructureSchema = [3, n0, _DSIRes,
   0,
-  [_DR, _Fi, _MR, _NTe, _SIIe],
+  [_DR, _Fi, _MRa, _NTe, _SIIe],
   [2, [() => FilterList, { [_xN]: _Fil }], 1, 0, [() => SecondaryInterfaceIdList, { [_xN]: _SIIec }]]
 ];
 export var DescribeSecondaryInterfacesResult$: StaticStructureSchema = [3, n0, _DSIResc,
@@ -16246,7 +16257,7 @@ export var DescribeSecondaryInterfacesResult$: StaticStructureSchema = [3, n0, _
 ];
 export var DescribeSecondaryNetworkAclAssociationsRequest$: StaticStructureSchema = [3, n0, _DSNAARes,
   0,
-  [_DR, _Fi, _MR, _NTe, _SNAAIe],
+  [_DR, _Fi, _MRa, _NTe, _SNAAIe],
   [2, [() => FilterList, { [_xN]: _Fil }], 1, 0, [() => SecondaryNetworkAclAssociationIdList, { [_xN]: _SNAAI }]]
 ];
 export var DescribeSecondaryNetworkAclAssociationsResult$: StaticStructureSchema = [3, n0, _DSNAAResc,
@@ -16258,7 +16269,7 @@ export var DescribeSecondaryNetworkAclAssociationsResult$: StaticStructureSchema
 ];
 export var DescribeSecondaryNetworkAclEntriesRequest$: StaticStructureSchema = [3, n0, _DSNAERes,
   0,
-  [_DR, _Fi, _MR, _NTe],
+  [_DR, _Fi, _MRa, _NTe],
   [2, [() => FilterList, { [_xN]: _Fil }], 1, 0]
 ];
 export var DescribeSecondaryNetworkAclEntriesResult$: StaticStructureSchema = [3, n0, _DSNAEResc,
@@ -16270,7 +16281,7 @@ export var DescribeSecondaryNetworkAclEntriesResult$: StaticStructureSchema = [3
 ];
 export var DescribeSecondaryNetworkAclsRequest$: StaticStructureSchema = [3, n0, _DSNARes,
   0,
-  [_DR, _Fi, _MR, _NTe, _SNAIe],
+  [_DR, _Fi, _MRa, _NTe, _SNAIe],
   [2, [() => FilterList, { [_xN]: _Fil }], 1, 0, [() => SecondaryNetworkAclIdList, { [_xN]: _SNAI }]]
 ];
 export var DescribeSecondaryNetworkAclsResult$: StaticStructureSchema = [3, n0, _DSNAResc,
@@ -16282,7 +16293,7 @@ export var DescribeSecondaryNetworkAclsResult$: StaticStructureSchema = [3, n0, 
 ];
 export var DescribeSecondaryNetworksRequest$: StaticStructureSchema = [3, n0, _DSNRes,
   0,
-  [_DR, _Fi, _MR, _NTe, _SNIe],
+  [_DR, _Fi, _MRa, _NTe, _SNIe],
   [2, [() => FilterList, { [_xN]: _Fil }], 1, 0, [() => SecondaryNetworkIdList, { [_xN]: _SNI }]]
 ];
 export var DescribeSecondaryNetworksResult$: StaticStructureSchema = [3, n0, _DSNResc,
@@ -16294,7 +16305,7 @@ export var DescribeSecondaryNetworksResult$: StaticStructureSchema = [3, n0, _DS
 ];
 export var DescribeSecondarySubnetsRequest$: StaticStructureSchema = [3, n0, _DSSRes,
   0,
-  [_DR, _Fi, _MR, _NTe, _SSIec],
+  [_DR, _Fi, _MRa, _NTe, _SSIec],
   [2, [() => FilterList, { [_xN]: _Fil }], 1, 0, [() => SecondarySubnetIdList, { [_xN]: _SSIe }]]
 ];
 export var DescribeSecondarySubnetsResult$: StaticStructureSchema = [3, n0, _DSSResc,
@@ -16317,7 +16328,7 @@ export var DescribeSecurityGroupReferencesResult$: StaticStructureSchema = [3, n
 ];
 export var DescribeSecurityGroupRulesRequest$: StaticStructureSchema = [3, n0, _DSGRRes,
   0,
-  [_Fi, _SGRI, _DR, _NTe, _MR],
+  [_Fi, _SGRI, _DR, _NTe, _MRa],
   [[() => FilterList, { [_xN]: _Fil }], [() => SecurityGroupRuleIdList, { [_xN]: _SGRIe }], 2, 0, 1]
 ];
 export var DescribeSecurityGroupRulesResult$: StaticStructureSchema = [3, n0, _DSGRResc,
@@ -16329,7 +16340,7 @@ export var DescribeSecurityGroupRulesResult$: StaticStructureSchema = [3, n0, _D
 ];
 export var DescribeSecurityGroupsRequest$: StaticStructureSchema = [3, n0, _DSGRes,
   0,
-  [_GIro, _GNr, _NTe, _MR, _DR, _Fi],
+  [_GIro, _GNr, _NTe, _MRa, _DR, _Fi],
   [[() => GroupIdStringList, { [_xN]: _GIr }], [() => GroupNameStringList, { [_xN]: _GN }], 0, 1, [2, { [_eQN]: `DryRun`
   , [_xN]: _dR }], [() => FilterList, { [_xN]: _Fil }]]
 ];
@@ -16342,7 +16353,7 @@ export var DescribeSecurityGroupsResult$: StaticStructureSchema = [3, n0, _DSGRe
 ];
 export var DescribeSecurityGroupVpcAssociationsRequest$: StaticStructureSchema = [3, n0, _DSGVAR,
   0,
-  [_Fi, _NTe, _MR, _DR],
+  [_Fi, _NTe, _MRa, _DR],
   [[() => FilterList, { [_xN]: _Fil }], 0, 1, 2]
 ];
 export var DescribeSecurityGroupVpcAssociationsResult$: StaticStructureSchema = [3, n0, _DSGVARe,
@@ -16354,7 +16365,7 @@ export var DescribeSecurityGroupVpcAssociationsResult$: StaticStructureSchema = 
 ];
 export var DescribeServiceLinkVirtualInterfacesRequest$: StaticStructureSchema = [3, n0, _DSLVIR,
   0,
-  [_SLVII, _Fi, _MR, _NTe, _DR],
+  [_SLVII, _Fi, _MRa, _NTe, _DR],
   [[() => ServiceLinkVirtualInterfaceIdSet, { [_xN]: _SLVIIe }], [() => FilterList, { [_xN]: _Fil }], 1, 0, 2]
 ];
 export var DescribeServiceLinkVirtualInterfacesResult$: StaticStructureSchema = [3, n0, _DSLVIRe,
@@ -16380,7 +16391,7 @@ export var DescribeSnapshotAttributeResult$: StaticStructureSchema = [3, n0, _DS
 ];
 export var DescribeSnapshotsRequest$: StaticStructureSchema = [3, n0, _DSRes,
   0,
-  [_MR, _NTe, _OIw, _RBUI, _SIna, _DR, _Fi],
+  [_MRa, _NTe, _OIw, _RBUI, _SIna, _DR, _Fi],
   [1, 0, [() => OwnerStringList, { [_xN]: _Own }], [64 | 0, { [_xN]: _RBe }], [() => SnapshotIdStringList, { [_xN]: _SIn }], [2, { [_eQN]: `DryRun`
   , [_xN]: _dR }], [() => FilterList, { [_xN]: _Fil }]]
 ];
@@ -16393,7 +16404,7 @@ export var DescribeSnapshotsResult$: StaticStructureSchema = [3, n0, _DSResc,
 ];
 export var DescribeSnapshotTierStatusRequest$: StaticStructureSchema = [3, n0, _DSTSR,
   0,
-  [_Fi, _DR, _NTe, _MR],
+  [_Fi, _DR, _NTe, _MRa],
   [[() => FilterList, { [_xN]: _Fil }], 2, 0, 1]
 ];
 export var DescribeSnapshotTierStatusResult$: StaticStructureSchema = [3, n0, _DSTSRe,
@@ -16417,12 +16428,12 @@ export var DescribeSpotDatafeedSubscriptionResult$: StaticStructureSchema = [3, 
 ];
 export var DescribeSpotFleetInstancesRequest$: StaticStructureSchema = [3, n0, _DSFIR,
   0,
-  [_SFRI, _DR, _NTe, _MR],
+  [_SFRI, _DR, _NTe, _MRa],
   [[0, { [_eQN]: `SpotFleetRequestId`
   , [_xN]: _sFRI }], [2, { [_eQN]: `DryRun`
   , [_xN]: _dR }], [0, { [_eQN]: `NextToken`
   , [_xN]: _nTe }], [1, { [_eQN]: `MaxResults`
-  , [_xN]: _mR }]], 1
+  , [_xN]: _mRa }]], 1
 ];
 export var DescribeSpotFleetInstancesResponse$: StaticStructureSchema = [3, n0, _DSFIRe,
   0,
@@ -16434,14 +16445,14 @@ export var DescribeSpotFleetInstancesResponse$: StaticStructureSchema = [3, n0, 
 ];
 export var DescribeSpotFleetRequestHistoryRequest$: StaticStructureSchema = [3, n0, _DSFRHR,
   0,
-  [_SFRI, _STt, _DR, _ETv, _NTe, _MR],
+  [_SFRI, _STt, _DR, _ETv, _NTe, _MRa],
   [[0, { [_eQN]: `SpotFleetRequestId`
   , [_xN]: _sFRI }], [4, { [_eQN]: `StartTime`
   , [_xN]: _sTt }], [2, { [_eQN]: `DryRun`
   , [_xN]: _dR }], [0, { [_eQN]: `EventType`
   , [_xN]: _eTv }], [0, { [_eQN]: `NextToken`
   , [_xN]: _nTe }], [1, { [_eQN]: `MaxResults`
-  , [_xN]: _mR }]], 2
+  , [_xN]: _mRa }]], 2
 ];
 export var DescribeSpotFleetRequestHistoryResponse$: StaticStructureSchema = [3, n0, _DSFRHRe,
   0,
@@ -16455,12 +16466,12 @@ export var DescribeSpotFleetRequestHistoryResponse$: StaticStructureSchema = [3,
 ];
 export var DescribeSpotFleetRequestsRequest$: StaticStructureSchema = [3, n0, _DSFRR,
   0,
-  [_DR, _SFRIp, _NTe, _MR],
+  [_DR, _SFRIp, _NTe, _MRa],
   [[2, { [_eQN]: `DryRun`
   , [_xN]: _dR }], [() => SpotFleetRequestIdList, { [_eQN]: `SpotFleetRequestId`
   , [_xN]: _sFRI }], [0, { [_eQN]: `NextToken`
   , [_xN]: _nTe }], [1, { [_eQN]: `MaxResults`
-  , [_xN]: _mR }]]
+  , [_xN]: _mRa }]]
 ];
 export var DescribeSpotFleetRequestsResponse$: StaticStructureSchema = [3, n0, _DSFRRe,
   0,
@@ -16471,7 +16482,7 @@ export var DescribeSpotFleetRequestsResponse$: StaticStructureSchema = [3, n0, _
 ];
 export var DescribeSpotInstanceRequestsRequest$: StaticStructureSchema = [3, n0, _DSIRR,
   0,
-  [_NTe, _MR, _DR, _SIRIp, _Fi],
+  [_NTe, _MRa, _DR, _SIRIp, _Fi],
   [0, 1, [2, { [_eQN]: `DryRun`
   , [_xN]: _dR }], [() => SpotInstanceRequestIdList, { [_xN]: _SIRI }], [() => FilterList, { [_xN]: _Fil }]]
 ];
@@ -16484,13 +16495,13 @@ export var DescribeSpotInstanceRequestsResult$: StaticStructureSchema = [3, n0, 
 ];
 export var DescribeSpotPriceHistoryRequest$: StaticStructureSchema = [3, n0, _DSPHR,
   0,
-  [_AZI, _DR, _STt, _ETnd, _ITnst, _PDro, _Fi, _AZ, _MR, _NTe],
+  [_AZI, _DR, _STt, _ETnd, _ITnst, _PDro, _Fi, _AZ, _MRa, _NTe],
   [0, [2, { [_eQN]: `DryRun`
   , [_xN]: _dR }], [4, { [_eQN]: `StartTime`
   , [_xN]: _sTt }], [4, { [_eQN]: `EndTime`
   , [_xN]: _eTn }], [64 | 0, { [_xN]: _IT }], [64 | 0, { [_xN]: _PDr }], [() => FilterList, { [_xN]: _Fil }], [0, { [_eQN]: `AvailabilityZone`
   , [_xN]: _aZ }], [1, { [_eQN]: `MaxResults`
-  , [_xN]: _mR }], [0, { [_eQN]: `NextToken`
+  , [_xN]: _mRa }], [0, { [_eQN]: `NextToken`
   , [_xN]: _nTe }]]
 ];
 export var DescribeSpotPriceHistoryResult$: StaticStructureSchema = [3, n0, _DSPHRe,
@@ -16502,7 +16513,7 @@ export var DescribeSpotPriceHistoryResult$: StaticStructureSchema = [3, n0, _DSP
 ];
 export var DescribeStaleSecurityGroupsRequest$: StaticStructureSchema = [3, n0, _DSSGR,
   0,
-  [_VI, _DR, _MR, _NTe],
+  [_VI, _DR, _MRa, _NTe],
   [0, 2, 1, 0], 1
 ];
 export var DescribeStaleSecurityGroupsResult$: StaticStructureSchema = [3, n0, _DSSGRe,
@@ -16514,7 +16525,7 @@ export var DescribeStaleSecurityGroupsResult$: StaticStructureSchema = [3, n0, _
 ];
 export var DescribeStoreImageTasksRequest$: StaticStructureSchema = [3, n0, _DSITR,
   0,
-  [_IIma, _DR, _Fi, _NTe, _MR],
+  [_IIma, _DR, _Fi, _NTe, _MRa],
   [[() => ImageIdList, { [_xN]: _IIm }], 2, [() => FilterList, { [_xN]: _Fil }], 0, 1]
 ];
 export var DescribeStoreImageTasksResult$: StaticStructureSchema = [3, n0, _DSITRe,
@@ -16526,7 +16537,7 @@ export var DescribeStoreImageTasksResult$: StaticStructureSchema = [3, n0, _DSIT
 ];
 export var DescribeSubnetsRequest$: StaticStructureSchema = [3, n0, _DSRescr,
   0,
-  [_Fi, _SI, _NTe, _MR, _DR],
+  [_Fi, _SI, _NTe, _MRa, _DR],
   [[() => FilterList, { [_xN]: _Fil }], [() => SubnetIdStringList, { [_xN]: _SIu }], 0, 1, [2, { [_eQN]: `DryRun`
   , [_xN]: _dR }]]
 ];
@@ -16539,10 +16550,10 @@ export var DescribeSubnetsResult$: StaticStructureSchema = [3, n0, _DSRescri,
 ];
 export var DescribeTagsRequest$: StaticStructureSchema = [3, n0, _DTRe,
   0,
-  [_DR, _Fi, _MR, _NTe],
+  [_DR, _Fi, _MRa, _NTe],
   [[2, { [_eQN]: `DryRun`
   , [_xN]: _dR }], [() => FilterList, { [_xN]: _Fil }], [1, { [_eQN]: `MaxResults`
-  , [_xN]: _mR }], [0, { [_eQN]: `NextToken`
+  , [_xN]: _mRa }], [0, { [_eQN]: `NextToken`
   , [_xN]: _nTe }]]
 ];
 export var DescribeTagsResult$: StaticStructureSchema = [3, n0, _DTRes,
@@ -16554,7 +16565,7 @@ export var DescribeTagsResult$: StaticStructureSchema = [3, n0, _DTRes,
 ];
 export var DescribeTrafficMirrorFilterRulesRequest$: StaticStructureSchema = [3, n0, _DTMFRRes,
   0,
-  [_TMFRIr, _TMFI, _DR, _Fi, _MR, _NTe],
+  [_TMFRIr, _TMFI, _DR, _Fi, _MRa, _NTe],
   [[() => TrafficMirrorFilterRuleIdList, { [_xN]: _TMFRI }], 0, 2, [() => FilterList, { [_xN]: _Fil }], 1, 0]
 ];
 export var DescribeTrafficMirrorFilterRulesResult$: StaticStructureSchema = [3, n0, _DTMFRResc,
@@ -16566,7 +16577,7 @@ export var DescribeTrafficMirrorFilterRulesResult$: StaticStructureSchema = [3, 
 ];
 export var DescribeTrafficMirrorFiltersRequest$: StaticStructureSchema = [3, n0, _DTMFRes,
   0,
-  [_TMFIr, _DR, _Fi, _MR, _NTe],
+  [_TMFIr, _DR, _Fi, _MRa, _NTe],
   [[() => TrafficMirrorFilterIdList, { [_xN]: _TMFI }], 2, [() => FilterList, { [_xN]: _Fil }], 1, 0]
 ];
 export var DescribeTrafficMirrorFiltersResult$: StaticStructureSchema = [3, n0, _DTMFResc,
@@ -16578,7 +16589,7 @@ export var DescribeTrafficMirrorFiltersResult$: StaticStructureSchema = [3, n0, 
 ];
 export var DescribeTrafficMirrorSessionsRequest$: StaticStructureSchema = [3, n0, _DTMSRes,
   0,
-  [_TMSIr, _DR, _Fi, _MR, _NTe],
+  [_TMSIr, _DR, _Fi, _MRa, _NTe],
   [[() => TrafficMirrorSessionIdList, { [_xN]: _TMSI }], 2, [() => FilterList, { [_xN]: _Fil }], 1, 0]
 ];
 export var DescribeTrafficMirrorSessionsResult$: StaticStructureSchema = [3, n0, _DTMSResc,
@@ -16590,7 +16601,7 @@ export var DescribeTrafficMirrorSessionsResult$: StaticStructureSchema = [3, n0,
 ];
 export var DescribeTrafficMirrorTargetsRequest$: StaticStructureSchema = [3, n0, _DTMTRes,
   0,
-  [_TMTIr, _DR, _Fi, _MR, _NTe],
+  [_TMTIr, _DR, _Fi, _MRa, _NTe],
   [[() => TrafficMirrorTargetIdList, { [_xN]: _TMTI }], 2, [() => FilterList, { [_xN]: _Fil }], 1, 0]
 ];
 export var DescribeTrafficMirrorTargetsResult$: StaticStructureSchema = [3, n0, _DTMTResc,
@@ -16602,7 +16613,7 @@ export var DescribeTrafficMirrorTargetsResult$: StaticStructureSchema = [3, n0, 
 ];
 export var DescribeTransitGatewayAttachmentsRequest$: StaticStructureSchema = [3, n0, _DTGAR,
   0,
-  [_TGAIr, _Fi, _MR, _NTe, _DR],
+  [_TGAIr, _Fi, _MRa, _NTe, _DR],
   [64 | 0, [() => FilterList, { [_xN]: _Fil }], 1, 0, 2]
 ];
 export var DescribeTransitGatewayAttachmentsResult$: StaticStructureSchema = [3, n0, _DTGARe,
@@ -16614,7 +16625,7 @@ export var DescribeTransitGatewayAttachmentsResult$: StaticStructureSchema = [3,
 ];
 export var DescribeTransitGatewayConnectPeersRequest$: StaticStructureSchema = [3, n0, _DTGCPRes,
   0,
-  [_TGCPIr, _Fi, _MR, _NTe, _DR],
+  [_TGCPIr, _Fi, _MRa, _NTe, _DR],
   [[() => TransitGatewayConnectPeerIdStringList, 0], [() => FilterList, { [_xN]: _Fil }], 1, 0, 2]
 ];
 export var DescribeTransitGatewayConnectPeersResult$: StaticStructureSchema = [3, n0, _DTGCPResc,
@@ -16626,7 +16637,7 @@ export var DescribeTransitGatewayConnectPeersResult$: StaticStructureSchema = [3
 ];
 export var DescribeTransitGatewayConnectsRequest$: StaticStructureSchema = [3, n0, _DTGCRes,
   0,
-  [_TGAIr, _Fi, _MR, _NTe, _DR],
+  [_TGAIr, _Fi, _MRa, _NTe, _DR],
   [64 | 0, [() => FilterList, { [_xN]: _Fil }], 1, 0, 2]
 ];
 export var DescribeTransitGatewayConnectsResult$: StaticStructureSchema = [3, n0, _DTGCResc,
@@ -16638,7 +16649,7 @@ export var DescribeTransitGatewayConnectsResult$: StaticStructureSchema = [3, n0
 ];
 export var DescribeTransitGatewayMeteringPoliciesRequest$: StaticStructureSchema = [3, n0, _DTGMPRes,
   0,
-  [_TGMPIr, _Fi, _MR, _NTe, _DR],
+  [_TGMPIr, _Fi, _MRa, _NTe, _DR],
   [[() => TransitGatewayMeteringPolicyIdStringList, 0], [() => FilterList, { [_xN]: _Fil }], 1, 0, 2]
 ];
 export var DescribeTransitGatewayMeteringPoliciesResult$: StaticStructureSchema = [3, n0, _DTGMPResc,
@@ -16650,7 +16661,7 @@ export var DescribeTransitGatewayMeteringPoliciesResult$: StaticStructureSchema 
 ];
 export var DescribeTransitGatewayMulticastDomainsRequest$: StaticStructureSchema = [3, n0, _DTGMDRes,
   0,
-  [_TGMDIr, _Fi, _MR, _NTe, _DR],
+  [_TGMDIr, _Fi, _MRa, _NTe, _DR],
   [[() => TransitGatewayMulticastDomainIdStringList, 0], [() => FilterList, { [_xN]: _Fil }], 1, 0, 2]
 ];
 export var DescribeTransitGatewayMulticastDomainsResult$: StaticStructureSchema = [3, n0, _DTGMDResc,
@@ -16662,7 +16673,7 @@ export var DescribeTransitGatewayMulticastDomainsResult$: StaticStructureSchema 
 ];
 export var DescribeTransitGatewayNetworkFunctionAttachmentsRequest$: StaticStructureSchema = [3, n0, _DTGNFARes,
   0,
-  [_TGAIr, _Fi, _MR, _NTe, _DR],
+  [_TGAIr, _Fi, _MRa, _NTe, _DR],
   [[() => TransitGatewayNetworkFunctionAttachmentIdList, { [_xN]: _TGAI }], [() => FilterList, { [_xN]: _Fil }], 1, 0, 2]
 ];
 export var DescribeTransitGatewayNetworkFunctionAttachmentsResult$: StaticStructureSchema = [3, n0, _DTGNFAResc,
@@ -16674,7 +16685,7 @@ export var DescribeTransitGatewayNetworkFunctionAttachmentsResult$: StaticStruct
 ];
 export var DescribeTransitGatewayPeeringAttachmentsRequest$: StaticStructureSchema = [3, n0, _DTGPARes,
   0,
-  [_TGAIr, _Fi, _MR, _NTe, _DR],
+  [_TGAIr, _Fi, _MRa, _NTe, _DR],
   [64 | 0, [() => FilterList, { [_xN]: _Fil }], 1, 0, 2]
 ];
 export var DescribeTransitGatewayPeeringAttachmentsResult$: StaticStructureSchema = [3, n0, _DTGPAResc,
@@ -16686,7 +16697,7 @@ export var DescribeTransitGatewayPeeringAttachmentsResult$: StaticStructureSchem
 ];
 export var DescribeTransitGatewayPolicyTablesRequest$: StaticStructureSchema = [3, n0, _DTGPTRes,
   0,
-  [_TGPTIr, _Fi, _MR, _NTe, _DR],
+  [_TGPTIr, _Fi, _MRa, _NTe, _DR],
   [[() => TransitGatewayPolicyTableIdStringList, 0], [() => FilterList, { [_xN]: _Fil }], 1, 0, 2]
 ];
 export var DescribeTransitGatewayPolicyTablesResult$: StaticStructureSchema = [3, n0, _DTGPTResc,
@@ -16698,7 +16709,7 @@ export var DescribeTransitGatewayPolicyTablesResult$: StaticStructureSchema = [3
 ];
 export var DescribeTransitGatewayRouteTableAnnouncementsRequest$: StaticStructureSchema = [3, n0, _DTGRTARes,
   0,
-  [_TGRTAIr, _Fi, _MR, _NTe, _DR],
+  [_TGRTAIr, _Fi, _MRa, _NTe, _DR],
   [[() => TransitGatewayRouteTableAnnouncementIdStringList, 0], [() => FilterList, { [_xN]: _Fil }], 1, 0, 2]
 ];
 export var DescribeTransitGatewayRouteTableAnnouncementsResult$: StaticStructureSchema = [3, n0, _DTGRTAResc,
@@ -16710,7 +16721,7 @@ export var DescribeTransitGatewayRouteTableAnnouncementsResult$: StaticStructure
 ];
 export var DescribeTransitGatewayRouteTablesRequest$: StaticStructureSchema = [3, n0, _DTGRTRes,
   0,
-  [_TGRTIr, _Fi, _MR, _NTe, _DR],
+  [_TGRTIr, _Fi, _MRa, _NTe, _DR],
   [[() => TransitGatewayRouteTableIdStringList, 0], [() => FilterList, { [_xN]: _Fil }], 1, 0, 2]
 ];
 export var DescribeTransitGatewayRouteTablesResult$: StaticStructureSchema = [3, n0, _DTGRTResc,
@@ -16722,7 +16733,7 @@ export var DescribeTransitGatewayRouteTablesResult$: StaticStructureSchema = [3,
 ];
 export var DescribeTransitGatewaysRequest$: StaticStructureSchema = [3, n0, _DTGRes,
   0,
-  [_TGIr, _Fi, _MR, _NTe, _DR],
+  [_TGIr, _Fi, _MRa, _NTe, _DR],
   [[() => TransitGatewayIdStringList, 0], [() => FilterList, { [_xN]: _Fil }], 1, 0, 2]
 ];
 export var DescribeTransitGatewaysResult$: StaticStructureSchema = [3, n0, _DTGResc,
@@ -16734,7 +16745,7 @@ export var DescribeTransitGatewaysResult$: StaticStructureSchema = [3, n0, _DTGR
 ];
 export var DescribeTransitGatewayVpcAttachmentsRequest$: StaticStructureSchema = [3, n0, _DTGVARes,
   0,
-  [_TGAIr, _Fi, _MR, _NTe, _DR],
+  [_TGAIr, _Fi, _MRa, _NTe, _DR],
   [64 | 0, [() => FilterList, { [_xN]: _Fil }], 1, 0, 2]
 ];
 export var DescribeTransitGatewayVpcAttachmentsResult$: StaticStructureSchema = [3, n0, _DTGVAResc,
@@ -16746,7 +16757,7 @@ export var DescribeTransitGatewayVpcAttachmentsResult$: StaticStructureSchema = 
 ];
 export var DescribeTrunkInterfaceAssociationsRequest$: StaticStructureSchema = [3, n0, _DTIAR,
   0,
-  [_AIsso, _DR, _Fi, _NTe, _MR],
+  [_AIsso, _DR, _Fi, _NTe, _MRa],
   [[() => TrunkInterfaceAssociationIdList, { [_xN]: _AIs }], 2, [() => FilterList, { [_xN]: _Fil }], 0, 1]
 ];
 export var DescribeTrunkInterfaceAssociationsResult$: StaticStructureSchema = [3, n0, _DTIARe,
@@ -16758,7 +16769,7 @@ export var DescribeTrunkInterfaceAssociationsResult$: StaticStructureSchema = [3
 ];
 export var DescribeVerifiedAccessEndpointsRequest$: StaticStructureSchema = [3, n0, _DVAERes,
   0,
-  [_VAEIe, _VAII, _VAGI, _MR, _NTe, _Fi, _DR],
+  [_VAEIe, _VAII, _VAGI, _MRa, _NTe, _Fi, _DR],
   [[() => VerifiedAccessEndpointIdList, { [_xN]: _VAEI }], 0, 0, 1, 0, [() => FilterList, { [_xN]: _Fil }], 2]
 ];
 export var DescribeVerifiedAccessEndpointsResult$: StaticStructureSchema = [3, n0, _DVAEResc,
@@ -16770,7 +16781,7 @@ export var DescribeVerifiedAccessEndpointsResult$: StaticStructureSchema = [3, n
 ];
 export var DescribeVerifiedAccessGroupsRequest$: StaticStructureSchema = [3, n0, _DVAGRes,
   0,
-  [_VAGIe, _VAII, _MR, _NTe, _Fi, _DR],
+  [_VAGIe, _VAII, _MRa, _NTe, _Fi, _DR],
   [[() => VerifiedAccessGroupIdList, { [_xN]: _VAGI }], 0, 1, 0, [() => FilterList, { [_xN]: _Fil }], 2]
 ];
 export var DescribeVerifiedAccessGroupsResult$: StaticStructureSchema = [3, n0, _DVAGResc,
@@ -16782,7 +16793,7 @@ export var DescribeVerifiedAccessGroupsResult$: StaticStructureSchema = [3, n0, 
 ];
 export var DescribeVerifiedAccessInstanceLoggingConfigurationsRequest$: StaticStructureSchema = [3, n0, _DVAILCR,
   0,
-  [_VAIIe, _MR, _NTe, _Fi, _DR],
+  [_VAIIe, _MRa, _NTe, _Fi, _DR],
   [[() => VerifiedAccessInstanceIdList, { [_xN]: _VAII }], 1, 0, [() => FilterList, { [_xN]: _Fil }], 2]
 ];
 export var DescribeVerifiedAccessInstanceLoggingConfigurationsResult$: StaticStructureSchema = [3, n0, _DVAILCRe,
@@ -16794,7 +16805,7 @@ export var DescribeVerifiedAccessInstanceLoggingConfigurationsResult$: StaticStr
 ];
 export var DescribeVerifiedAccessInstancesRequest$: StaticStructureSchema = [3, n0, _DVAIRes,
   0,
-  [_VAIIe, _MR, _NTe, _Fi, _DR],
+  [_VAIIe, _MRa, _NTe, _Fi, _DR],
   [[() => VerifiedAccessInstanceIdList, { [_xN]: _VAII }], 1, 0, [() => FilterList, { [_xN]: _Fil }], 2]
 ];
 export var DescribeVerifiedAccessInstancesResult$: StaticStructureSchema = [3, n0, _DVAIResc,
@@ -16806,7 +16817,7 @@ export var DescribeVerifiedAccessInstancesResult$: StaticStructureSchema = [3, n
 ];
 export var DescribeVerifiedAccessTrustProvidersRequest$: StaticStructureSchema = [3, n0, _DVATPRes,
   0,
-  [_VATPIe, _MR, _NTe, _Fi, _DR],
+  [_VATPIe, _MRa, _NTe, _Fi, _DR],
   [[() => VerifiedAccessTrustProviderIdList, { [_xN]: _VATPI }], 1, 0, [() => FilterList, { [_xN]: _Fil }], 2]
 ];
 export var DescribeVerifiedAccessTrustProvidersResult$: StaticStructureSchema = [3, n0, _DVATPResc,
@@ -16818,7 +16829,7 @@ export var DescribeVerifiedAccessTrustProvidersResult$: StaticStructureSchema = 
 ];
 export var DescribeVirtualEdgeNetworkGatewayAllowedAdvertisementsRequest$: StaticStructureSchema = [3, n0, _DVENGAARes,
   0,
-  [_DR, _Fi, _MR, _NTe],
+  [_DR, _Fi, _MRa, _NTe],
   [2, [() => FilterList, { [_xN]: _Fil }], 1, 0]
 ];
 export var DescribeVirtualEdgeNetworkGatewayAllowedAdvertisementsResult$: StaticStructureSchema = [3, n0, _DVENGAAResc,
@@ -16830,7 +16841,7 @@ export var DescribeVirtualEdgeNetworkGatewayAllowedAdvertisementsResult$: Static
 ];
 export var DescribeVirtualEdgeNetworkGatewayRoutesRequest$: StaticStructureSchema = [3, n0, _DVENGRRes,
   0,
-  [_DR, _Fi, _MR, _NTe],
+  [_DR, _Fi, _MRa, _NTe],
   [2, [() => FilterList, { [_xN]: _Fil }], 1, 0]
 ];
 export var DescribeVirtualEdgeNetworkGatewayRoutesResult$: StaticStructureSchema = [3, n0, _DVENGRResc,
@@ -16842,7 +16853,7 @@ export var DescribeVirtualEdgeNetworkGatewayRoutesResult$: StaticStructureSchema
 ];
 export var DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsRequest$: StaticStructureSchema = [3, n0, _DVENGRTARes,
   0,
-  [_VENGRTAIi, _DR, _Fi, _MR, _NTe],
+  [_VENGRTAIi, _DR, _Fi, _MRa, _NTe],
   [[() => VirtualEdgeNetworkGatewayRouteTableAssociationIdList, { [_xN]: _VENGRTAI }], 2, [() => FilterList, { [_xN]: _Fil }], 1, 0]
 ];
 export var DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsResult$: StaticStructureSchema = [3, n0, _DVENGRTAResc,
@@ -16854,7 +16865,7 @@ export var DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsResult$: Stati
 ];
 export var DescribeVirtualEdgeNetworkGatewayRouteTableFibRequest$: StaticStructureSchema = [3, n0, _DVENGRTFR,
   0,
-  [_VENGRTI, _DR, _Fi, _MR, _NTe],
+  [_VENGRTI, _DR, _Fi, _MRa, _NTe],
   [0, 2, [() => FilterList, { [_xN]: _Fil }], 1, 0], 1
 ];
 export var DescribeVirtualEdgeNetworkGatewayRouteTableFibResult$: StaticStructureSchema = [3, n0, _DVENGRTFRe,
@@ -16866,7 +16877,7 @@ export var DescribeVirtualEdgeNetworkGatewayRouteTableFibResult$: StaticStructur
 ];
 export var DescribeVirtualEdgeNetworkGatewayRouteTableRibRequest$: StaticStructureSchema = [3, n0, _DVENGRTRR,
   0,
-  [_VENGRTI, _DR, _Fi, _MR, _NTe],
+  [_VENGRTI, _DR, _Fi, _MRa, _NTe],
   [0, 2, [() => FilterList, { [_xN]: _Fil }], 1, 0], 1
 ];
 export var DescribeVirtualEdgeNetworkGatewayRouteTableRibResult$: StaticStructureSchema = [3, n0, _DVENGRTRRe,
@@ -16878,7 +16889,7 @@ export var DescribeVirtualEdgeNetworkGatewayRouteTableRibResult$: StaticStructur
 ];
 export var DescribeVirtualEdgeNetworkGatewayRouteTablesRequest$: StaticStructureSchema = [3, n0, _DVENGRTRes,
   0,
-  [_VENGRTIi, _DR, _Fi, _MR, _NTe],
+  [_VENGRTIi, _DR, _Fi, _MRa, _NTe],
   [[() => VirtualEdgeNetworkGatewayRouteTableIdList, { [_xN]: _VENGRTI }], 2, [() => FilterList, { [_xN]: _Fil }], 1, 0]
 ];
 export var DescribeVirtualEdgeNetworkGatewayRouteTablesResult$: StaticStructureSchema = [3, n0, _DVENGRTResc,
@@ -16890,7 +16901,7 @@ export var DescribeVirtualEdgeNetworkGatewayRouteTablesResult$: StaticStructureS
 ];
 export var DescribeVirtualEdgeNetworkGatewaysRequest$: StaticStructureSchema = [3, n0, _DVENGRes,
   0,
-  [_VENGIi, _DR, _Fi, _MR, _NTe],
+  [_VENGIi, _DR, _Fi, _MRa, _NTe],
   [[() => VirtualEdgeNetworkGatewayIdList, { [_xN]: _VENGI }], 2, [() => FilterList, { [_xN]: _Fil }], 1, 0]
 ];
 export var DescribeVirtualEdgeNetworkGatewaysResult$: StaticStructureSchema = [3, n0, _DVENGResc,
@@ -16902,7 +16913,7 @@ export var DescribeVirtualEdgeNetworkGatewaysResult$: StaticStructureSchema = [3
 ];
 export var DescribeVirtualEdgeNetworkRouteServerPeersRequest$: StaticStructureSchema = [3, n0, _DVENRSPRes,
   0,
-  [_VENRSPIi, _DR, _Fi, _MR, _NTe],
+  [_VENRSPIi, _DR, _Fi, _MRa, _NTe],
   [[() => VirtualEdgeNetworkRouteServerPeerIdList, { [_xN]: _VENRSPI }], 2, [() => FilterList, { [_xN]: _Fil }], 1, 0]
 ];
 export var DescribeVirtualEdgeNetworkRouteServerPeersResult$: StaticStructureSchema = [3, n0, _DVENRSPResc,
@@ -16928,7 +16939,7 @@ export var DescribeVolumeAttributeResult$: StaticStructureSchema = [3, n0, _DVAR
 ];
 export var DescribeVolumesModificationsRequest$: StaticStructureSchema = [3, n0, _DVMR,
   0,
-  [_DR, _VIol, _Fi, _NTe, _MR, _IMR],
+  [_DR, _VIol, _Fi, _NTe, _MRa, _IMR],
   [2, [() => VolumeIdStringList, { [_xN]: _VIo }], [() => FilterList, { [_xN]: _Fil }], 0, 1, 2]
 ];
 export var DescribeVolumesModificationsResult$: StaticStructureSchema = [3, n0, _DVMRe,
@@ -16940,11 +16951,11 @@ export var DescribeVolumesModificationsResult$: StaticStructureSchema = [3, n0, 
 ];
 export var DescribeVolumesRequest$: StaticStructureSchema = [3, n0, _DVRes,
   0,
-  [_VIol, _IMR, _DR, _Fi, _NTe, _MR],
+  [_VIol, _IMR, _DR, _Fi, _NTe, _MRa],
   [[() => VolumeIdStringList, { [_xN]: _VIo }], 2, [2, { [_eQN]: `DryRun`
   , [_xN]: _dR }], [() => FilterList, { [_xN]: _Fil }], [0, { [_eQN]: `NextToken`
   , [_xN]: _nTe }], [1, { [_eQN]: `MaxResults`
-  , [_xN]: _mR }]]
+  , [_xN]: _mRa }]]
 ];
 export var DescribeVolumesResult$: StaticStructureSchema = [3, n0, _DVResc,
   0,
@@ -16955,7 +16966,7 @@ export var DescribeVolumesResult$: StaticStructureSchema = [3, n0, _DVResc,
 ];
 export var DescribeVolumeStatusRequest$: StaticStructureSchema = [3, n0, _DVSR,
   0,
-  [_MR, _NTe, _VIol, _IMR, _DR, _Fi],
+  [_MRa, _NTe, _VIol, _IMR, _DR, _Fi],
   [1, 0, [() => VolumeIdStringList, { [_xN]: _VIo }], 2, [2, { [_eQN]: `DryRun`
   , [_xN]: _dR }], [() => FilterList, { [_xN]: _Fil }]]
 ];
@@ -16983,7 +16994,7 @@ export var DescribeVpcAttributeResult$: StaticStructureSchema = [3, n0, _DVAResc
 ];
 export var DescribeVpcBlockPublicAccessExclusionsRequest$: StaticStructureSchema = [3, n0, _DVBPAERes,
   0,
-  [_DR, _Fi, _EIxc, _NTe, _MR],
+  [_DR, _Fi, _EIxc, _NTe, _MRa],
   [2, [() => FilterList, { [_xN]: _Fil }], [() => VpcBlockPublicAccessExclusionIdList, { [_xN]: _EIx }], 0, 1]
 ];
 export var DescribeVpcBlockPublicAccessExclusionsResult$: StaticStructureSchema = [3, n0, _DVBPAEResc,
@@ -17006,9 +17017,9 @@ export var DescribeVpcBlockPublicAccessOptionsResult$: StaticStructureSchema = [
 ];
 export var DescribeVpcClassicLinkDnsSupportRequest$: StaticStructureSchema = [3, n0, _DVCLDSR,
   0,
-  [_VIp, _MR, _NTe],
+  [_VIp, _MRa, _NTe],
   [[() => VpcClassicLinkIdList, { [_xN]: _VIp }], [1, { [_eQN]: `MaxResults`
-  , [_xN]: _mR }], [0, { [_eQN]: `NextToken`
+  , [_xN]: _mRa }], [0, { [_eQN]: `NextToken`
   , [_xN]: _nTe }]]
 ];
 export var DescribeVpcClassicLinkDnsSupportResult$: StaticStructureSchema = [3, n0, _DVCLDSRe,
@@ -17032,7 +17043,7 @@ export var DescribeVpcClassicLinkResult$: StaticStructureSchema = [3, n0, _DVCLR
 ];
 export var DescribeVpcEncryptionControlsRequest$: StaticStructureSchema = [3, n0, _DVECRes,
   0,
-  [_DR, _Fi, _VECIp, _VIp, _NTe, _MR],
+  [_DR, _Fi, _VECIp, _VIp, _NTe, _MRa],
   [2, [() => FilterList, { [_xN]: _Fil }], [() => VpcEncryptionControlIdList, { [_xN]: _VECI }], [() => VpcIdStringList, { [_xN]: _VI }], 0, 1]
 ];
 export var DescribeVpcEncryptionControlsResult$: StaticStructureSchema = [3, n0, _DVECResc,
@@ -17044,7 +17055,7 @@ export var DescribeVpcEncryptionControlsResult$: StaticStructureSchema = [3, n0,
 ];
 export var DescribeVpcEndpointAssociationsRequest$: StaticStructureSchema = [3, n0, _DVEAR,
   0,
-  [_DR, _VEI, _Fi, _MR, _NTe],
+  [_DR, _VEI, _Fi, _MRa, _NTe],
   [2, [() => VpcEndpointIdList, { [_xN]: _VEIp }], [() => FilterList, { [_xN]: _Fil }], 1, 0]
 ];
 export var DescribeVpcEndpointAssociationsResult$: StaticStructureSchema = [3, n0, _DVEARe,
@@ -17056,7 +17067,7 @@ export var DescribeVpcEndpointAssociationsResult$: StaticStructureSchema = [3, n
 ];
 export var DescribeVpcEndpointConnectionNotificationsRequest$: StaticStructureSchema = [3, n0, _DVECNRes,
   0,
-  [_DR, _CNI, _Fi, _MR, _NTe],
+  [_DR, _CNI, _Fi, _MRa, _NTe],
   [2, 0, [() => FilterList, { [_xN]: _Fil }], 1, 0]
 ];
 export var DescribeVpcEndpointConnectionNotificationsResult$: StaticStructureSchema = [3, n0, _DVECNResc,
@@ -17068,7 +17079,7 @@ export var DescribeVpcEndpointConnectionNotificationsResult$: StaticStructureSch
 ];
 export var DescribeVpcEndpointConnectionsRequest$: StaticStructureSchema = [3, n0, _DVECRescr,
   0,
-  [_DR, _Fi, _MR, _NTe],
+  [_DR, _Fi, _MRa, _NTe],
   [2, [() => FilterList, { [_xN]: _Fil }], 1, 0]
 ];
 export var DescribeVpcEndpointConnectionsResult$: StaticStructureSchema = [3, n0, _DVECRescri,
@@ -17080,7 +17091,7 @@ export var DescribeVpcEndpointConnectionsResult$: StaticStructureSchema = [3, n0
 ];
 export var DescribeVpcEndpointServiceConfigurationsRequest$: StaticStructureSchema = [3, n0, _DVESCRes,
   0,
-  [_DR, _SIer, _Fi, _MR, _NTe],
+  [_DR, _SIer, _Fi, _MRa, _NTe],
   [2, [() => VpcEndpointServiceIdList, { [_xN]: _SIe }], [() => FilterList, { [_xN]: _Fil }], 1, 0]
 ];
 export var DescribeVpcEndpointServiceConfigurationsResult$: StaticStructureSchema = [3, n0, _DVESCResc,
@@ -17092,7 +17103,7 @@ export var DescribeVpcEndpointServiceConfigurationsResult$: StaticStructureSchem
 ];
 export var DescribeVpcEndpointServicePermissionsRequest$: StaticStructureSchema = [3, n0, _DVESPR,
   0,
-  [_SIe, _DR, _Fi, _MR, _NTe],
+  [_SIe, _DR, _Fi, _MRa, _NTe],
   [0, 2, [() => FilterList, { [_xN]: _Fil }], 1, 0], 1
 ];
 export var DescribeVpcEndpointServicePermissionsResult$: StaticStructureSchema = [3, n0, _DVESPRe,
@@ -17104,7 +17115,7 @@ export var DescribeVpcEndpointServicePermissionsResult$: StaticStructureSchema =
 ];
 export var DescribeVpcEndpointServicesRequest$: StaticStructureSchema = [3, n0, _DVESR,
   0,
-  [_DR, _SNer, _Fi, _MR, _NTe, _SRer],
+  [_DR, _SNer, _Fi, _MRa, _NTe, _SRer],
   [2, [() => ValueStringList, { [_xN]: _SN }], [() => FilterList, { [_xN]: _Fil }], 1, 0, [() => ValueStringList, { [_xN]: _SRe }]]
 ];
 export var DescribeVpcEndpointServicesResult$: StaticStructureSchema = [3, n0, _DVESRe,
@@ -17117,7 +17128,7 @@ export var DescribeVpcEndpointServicesResult$: StaticStructureSchema = [3, n0, _
 ];
 export var DescribeVpcEndpointsRequest$: StaticStructureSchema = [3, n0, _DVERes,
   0,
-  [_DR, _VEI, _Fi, _MR, _NTe],
+  [_DR, _VEI, _Fi, _MRa, _NTe],
   [2, [() => VpcEndpointIdList, { [_xN]: _VEIp }], [() => FilterList, { [_xN]: _Fil }], 1, 0]
 ];
 export var DescribeVpcEndpointsResult$: StaticStructureSchema = [3, n0, _DVEResc,
@@ -17129,7 +17140,7 @@ export var DescribeVpcEndpointsResult$: StaticStructureSchema = [3, n0, _DVEResc
 ];
 export var DescribeVpcPeeringConnectionsRequest$: StaticStructureSchema = [3, n0, _DVPCRes,
   0,
-  [_NTe, _MR, _DR, _VPCIp, _Fi],
+  [_NTe, _MRa, _DR, _VPCIp, _Fi],
   [0, 1, [2, { [_eQN]: `DryRun`
   , [_xN]: _dR }], [() => VpcPeeringConnectionIdList, { [_xN]: _VPCI }], [() => FilterList, { [_xN]: _Fil }]]
 ];
@@ -17142,7 +17153,7 @@ export var DescribeVpcPeeringConnectionsResult$: StaticStructureSchema = [3, n0,
 ];
 export var DescribeVpcsRequest$: StaticStructureSchema = [3, n0, _DVRescr,
   0,
-  [_Fi, _VIp, _NTe, _MR, _DR],
+  [_Fi, _VIp, _NTe, _MRa, _DR],
   [[() => FilterList, { [_xN]: _Fil }], [() => VpcIdStringList, { [_xN]: _VI }], 0, 1, [2, { [_eQN]: `DryRun`
   , [_xN]: _dR }]]
 ];
@@ -17155,7 +17166,7 @@ export var DescribeVpcsResult$: StaticStructureSchema = [3, n0, _DVRescri,
 ];
 export var DescribeVpnConcentratorsRequest$: StaticStructureSchema = [3, n0, _DVCRes,
   0,
-  [_VCIpn, _Fi, _MR, _NTe, _DR],
+  [_VCIpn, _Fi, _MRa, _NTe, _DR],
   [[() => VpnConcentratorIdStringList, { [_xN]: _VCI }], [() => FilterList, { [_xN]: _Fil }], 1, 0, 2]
 ];
 export var DescribeVpnConcentratorsResult$: StaticStructureSchema = [3, n0, _DVCResc,
@@ -19123,7 +19134,7 @@ export var GetAssociatedEnclaveCertificateIamRolesResult$: StaticStructureSchema
 ];
 export var GetAssociatedIpv6PoolCidrsRequest$: StaticStructureSchema = [3, n0, _GAIPCR,
   0,
-  [_PIo, _NTe, _MR, _DR],
+  [_PIo, _NTe, _MRa, _DR],
   [0, 0, 1, 2], 1
 ];
 export var GetAssociatedIpv6PoolCidrsResult$: StaticStructureSchema = [3, n0, _GAIPCRe,
@@ -19135,7 +19146,7 @@ export var GetAssociatedIpv6PoolCidrsResult$: StaticStructureSchema = [3, n0, _G
 ];
 export var GetAwsNetworkPerformanceDataRequest$: StaticStructureSchema = [3, n0, _GANPDR,
   0,
-  [_DQa, _STt, _ETnd, _MR, _NTe, _DR],
+  [_DQa, _STt, _ETnd, _MRa, _NTe, _DR],
   [[() => DataQueries, { [_xN]: _DQ }], 4, 4, 1, 0, 2]
 ];
 export var GetAwsNetworkPerformanceDataResult$: StaticStructureSchema = [3, n0, _GANPDRe,
@@ -19176,7 +19187,7 @@ export var GetCapacityManagerAttributesResult$: StaticStructureSchema = [3, n0, 
 ];
 export var GetCapacityManagerMetricDataRequest$: StaticStructureSchema = [3, n0, _GCMMDR,
   0,
-  [_MN, _STt, _ETnd, _Per, _GB, _FB, _MR, _NTe, _DR],
+  [_MN, _STt, _ETnd, _Per, _GB, _FB, _MRa, _NTe, _DR],
   [[() => MetricSet, { [_xN]: _MNe }], 4, 4, 1, [() => GroupBySet, { [_xN]: _GB }], [() => CapacityManagerConditionSet, 0], 1, 0, 2], 4
 ];
 export var GetCapacityManagerMetricDataResult$: StaticStructureSchema = [3, n0, _GCMMDRe,
@@ -19188,7 +19199,7 @@ export var GetCapacityManagerMetricDataResult$: StaticStructureSchema = [3, n0, 
 ];
 export var GetCapacityManagerMetricDimensionsRequest$: StaticStructureSchema = [3, n0, _GCMMDRet,
   0,
-  [_GB, _STt, _ETnd, _MN, _FB, _MR, _NTe, _DR],
+  [_GB, _STt, _ETnd, _MN, _FB, _MRa, _NTe, _DR],
   [[() => GroupBySet, { [_xN]: _GB }], 4, 4, [() => MetricSet, { [_xN]: _MNe }], [() => CapacityManagerConditionSet, 0], 1, 0, 2], 4
 ];
 export var GetCapacityManagerMetricDimensionsResult$: StaticStructureSchema = [3, n0, _GCMMDReta,
@@ -19200,7 +19211,7 @@ export var GetCapacityManagerMetricDimensionsResult$: StaticStructureSchema = [3
 ];
 export var GetCapacityManagerMonitoredTagKeysRequest$: StaticStructureSchema = [3, n0, _GCMMTKR,
   0,
-  [_MR, _NTe, _DR],
+  [_MRa, _NTe, _DR],
   [1, 0, 2]
 ];
 export var GetCapacityManagerMonitoredTagKeysResult$: StaticStructureSchema = [3, n0, _GCMMTKRe,
@@ -19224,7 +19235,7 @@ export var GetCapacityManagerSupportabilityScoresResult$: StaticStructureSchema 
 ];
 export var GetCapacityReservationUsageRequest$: StaticStructureSchema = [3, n0, _GCRUR,
   0,
-  [_CRI, _NTe, _MR, _DR],
+  [_CRI, _NTe, _MRa, _DR],
   [0, 0, 1, 2], 1
 ];
 export var GetCapacityReservationUsageResult$: StaticStructureSchema = [3, n0, _GCRURe,
@@ -19259,7 +19270,7 @@ export var GetClientVpnEndpointAuthorizationPolicyResult$: StaticStructureSchema
 ];
 export var GetCoipPoolUsageRequest$: StaticStructureSchema = [3, n0, _GCPUR,
   0,
-  [_PIo, _Fi, _MR, _NTe, _DR],
+  [_PIo, _Fi, _MRa, _NTe, _DR],
   [0, [() => FilterList, { [_xN]: _Fil }], 1, 0, 2], 1
 ];
 export var GetCoipPoolUsageResult$: StaticStructureSchema = [3, n0, _GCPURe,
@@ -19376,7 +19387,7 @@ export var GetFlowLogsIntegrationTemplateResult$: StaticStructureSchema = [3, n0
 ];
 export var GetGroupsForCapacityReservationRequest$: StaticStructureSchema = [3, n0, _GGFCRR,
   0,
-  [_CRI, _NTe, _MR, _DR],
+  [_CRI, _NTe, _MRa, _DR],
   [0, 0, 1, 2], 1
 ];
 export var GetGroupsForCapacityReservationResult$: StaticStructureSchema = [3, n0, _GGFCRRe,
@@ -19425,7 +19436,7 @@ export var GetImageBlockPublicAccessStateResult$: StaticStructureSchema = [3, n0
 ];
 export var GetImageFindingsRequest$: StaticStructureSchema = [3, n0, _GIFR,
   0,
-  [_IIm, _MR, _NTe, _DR],
+  [_IIm, _MRa, _NTe, _DR],
   [0, 1, 0, 2], 1
 ];
 export var GetImageFindingsResult$: StaticStructureSchema = [3, n0, _GIFRe,
@@ -19462,7 +19473,7 @@ export var GetInstanceTpmEkPubResult$: StaticStructureSchema = [3, n0, _GITEPRe,
 ];
 export var GetInstanceTypesFromInstanceRequirementsRequest$: StaticStructureSchema = [3, n0, _GITFIRR,
   0,
-  [_ATr, _VTi, _IR, _DR, _MR, _NTe, _Con],
+  [_ATr, _VTi, _IR, _DR, _MRa, _NTe, _Con],
   [[() => ArchitectureTypeSet, { [_xN]: _ATrc }], [() => VirtualizationTypeSet, { [_xN]: _VTir }], [() => InstanceRequirementsRequest$, 0], 2, 1, 0, 0], 3
 ];
 export var GetInstanceTypesFromInstanceRequirementsResult$: StaticStructureSchema = [3, n0, _GITFIRRe,
@@ -19486,7 +19497,7 @@ export var GetInstanceUefiDataResult$: StaticStructureSchema = [3, n0, _GIUDRe,
 ];
 export var GetIpamAddressHistoryRequest$: StaticStructureSchema = [3, n0, _GIAHR,
   0,
-  [_Ci, _ISI, _DR, _VI, _STt, _ETnd, _MR, _NTe],
+  [_Ci, _ISI, _DR, _VI, _STt, _ETnd, _MRa, _NTe],
   [0, 0, 2, 0, 4, 4, 1, 0], 2
 ];
 export var GetIpamAddressHistoryResult$: StaticStructureSchema = [3, n0, _GIAHRe,
@@ -19498,7 +19509,7 @@ export var GetIpamAddressHistoryResult$: StaticStructureSchema = [3, n0, _GIAHRe
 ];
 export var GetIpamDiscoveredAccountsRequest$: StaticStructureSchema = [3, n0, _GIDAR,
   0,
-  [_IRDI, _DRi, _DR, _Fi, _NTe, _MR],
+  [_IRDI, _DRi, _DR, _Fi, _NTe, _MRa],
   [0, 0, 2, [() => FilterList, { [_xN]: _Fil }], 0, 1], 2
 ];
 export var GetIpamDiscoveredAccountsResult$: StaticStructureSchema = [3, n0, _GIDARe,
@@ -19510,7 +19521,7 @@ export var GetIpamDiscoveredAccountsResult$: StaticStructureSchema = [3, n0, _GI
 ];
 export var GetIpamDiscoveredPublicAddressesRequest$: StaticStructureSchema = [3, n0, _GIDPAR,
   0,
-  [_IRDI, _ARd, _DR, _Fi, _NTe, _MR],
+  [_IRDI, _ARd, _DR, _Fi, _NTe, _MRa],
   [0, 0, 2, [() => FilterList, { [_xN]: _Fil }], 0, 1], 2
 ];
 export var GetIpamDiscoveredPublicAddressesResult$: StaticStructureSchema = [3, n0, _GIDPARe,
@@ -19523,7 +19534,7 @@ export var GetIpamDiscoveredPublicAddressesResult$: StaticStructureSchema = [3, 
 ];
 export var GetIpamDiscoveredResourceCidrsRequest$: StaticStructureSchema = [3, n0, _GIDRCR,
   0,
-  [_IRDI, _RR, _DR, _Fi, _NTe, _MR],
+  [_IRDI, _RR, _DR, _Fi, _NTe, _MRa],
   [0, 0, 2, [() => FilterList, { [_xN]: _Fil }], 0, 1], 2
 ];
 export var GetIpamDiscoveredResourceCidrsResult$: StaticStructureSchema = [3, n0, _GIDRCRe,
@@ -19535,7 +19546,7 @@ export var GetIpamDiscoveredResourceCidrsResult$: StaticStructureSchema = [3, n0
 ];
 export var GetIpamDiscoveredRoutesRequest$: StaticStructureSchema = [3, n0, _GIDRR,
   0,
-  [_IRDI, _RR, _DR, _Fi, _NTe, _MR],
+  [_IRDI, _RR, _DR, _Fi, _NTe, _MRa],
   [0, 0, 2, [() => FilterList, { [_xN]: _Fil }], 0, 1], 2
 ];
 export var GetIpamDiscoveredRoutesResult$: StaticStructureSchema = [3, n0, _GIDRRe,
@@ -19547,7 +19558,7 @@ export var GetIpamDiscoveredRoutesResult$: StaticStructureSchema = [3, n0, _GIDR
 ];
 export var GetIpamInternetRegistryAssociationAsnsRequest$: StaticStructureSchema = [3, n0, _GIIRAAR,
   0,
-  [_IIRAI, _DR, _MR, _NTe, _Fi],
+  [_IIRAI, _DR, _MRa, _NTe, _Fi],
   [0, 2, 1, 0, [() => FilterList, { [_xN]: _Fil }]], 1
 ];
 export var GetIpamInternetRegistryAssociationAsnsResult$: StaticStructureSchema = [3, n0, _GIIRAARe,
@@ -19559,7 +19570,7 @@ export var GetIpamInternetRegistryAssociationAsnsResult$: StaticStructureSchema 
 ];
 export var GetIpamInternetRegistryAssociationCidrsRequest$: StaticStructureSchema = [3, n0, _GIIRACR,
   0,
-  [_IIRAI, _DR, _MR, _NTe, _Fi],
+  [_IIRAI, _DR, _MRa, _NTe, _Fi],
   [0, 2, 1, 0, [() => FilterList, { [_xN]: _Fil }]], 1
 ];
 export var GetIpamInternetRegistryAssociationCidrsResult$: StaticStructureSchema = [3, n0, _GIIRACRe,
@@ -19571,7 +19582,7 @@ export var GetIpamInternetRegistryAssociationCidrsResult$: StaticStructureSchema
 ];
 export var GetIpamPolicyAllocationRulesRequest$: StaticStructureSchema = [3, n0, _GIPARR,
   0,
-  [_IPIp, _DR, _Fi, _Lo, _RTe, _MR, _NTe],
+  [_IPIp, _DR, _Fi, _Lo, _RTe, _MRa, _NTe],
   [0, 2, [() => FilterList, { [_xN]: _Fil }], 0, 0, 1, 0], 1
 ];
 export var GetIpamPolicyAllocationRulesResult$: StaticStructureSchema = [3, n0, _GIPARRe,
@@ -19583,7 +19594,7 @@ export var GetIpamPolicyAllocationRulesResult$: StaticStructureSchema = [3, n0, 
 ];
 export var GetIpamPolicyOrganizationTargetsRequest$: StaticStructureSchema = [3, n0, _GIPOTR,
   0,
-  [_IPIp, _DR, _MR, _NTe, _Fi],
+  [_IPIp, _DR, _MRa, _NTe, _Fi],
   [0, 2, 1, 0, [() => FilterList, { [_xN]: _Fil }]], 1
 ];
 export var GetIpamPolicyOrganizationTargetsResult$: StaticStructureSchema = [3, n0, _GIPOTRe,
@@ -19595,7 +19606,7 @@ export var GetIpamPolicyOrganizationTargetsResult$: StaticStructureSchema = [3, 
 ];
 export var GetIpamPoolAllocationsRequest$: StaticStructureSchema = [3, n0, _GIPAR,
   0,
-  [_IPI, _DR, _IPAIp, _Fi, _MR, _NTe],
+  [_IPI, _DR, _IPAIp, _Fi, _MRa, _NTe],
   [0, 2, 0, [() => FilterList, { [_xN]: _Fil }], 1, 0], 1
 ];
 export var GetIpamPoolAllocationsResult$: StaticStructureSchema = [3, n0, _GIPARe,
@@ -19607,7 +19618,7 @@ export var GetIpamPoolAllocationsResult$: StaticStructureSchema = [3, n0, _GIPAR
 ];
 export var GetIpamPoolCidrsRequest$: StaticStructureSchema = [3, n0, _GIPCR,
   0,
-  [_IPI, _DR, _Fi, _MR, _NTe],
+  [_IPI, _DR, _Fi, _MRa, _NTe],
   [0, 2, [() => FilterList, { [_xN]: _Fil }], 1, 0], 1
 ];
 export var GetIpamPoolCidrsResult$: StaticStructureSchema = [3, n0, _GIPCRe,
@@ -19619,7 +19630,7 @@ export var GetIpamPoolCidrsResult$: StaticStructureSchema = [3, n0, _GIPCRe,
 ];
 export var GetIpamPrefixListResolverRulesRequest$: StaticStructureSchema = [3, n0, _GIPLRRR,
   0,
-  [_IPLRI, _DR, _Fi, _MR, _NTe],
+  [_IPLRI, _DR, _Fi, _MRa, _NTe],
   [0, 2, [() => FilterList, { [_xN]: _Fil }], 1, 0], 1
 ];
 export var GetIpamPrefixListResolverRulesResult$: StaticStructureSchema = [3, n0, _GIPLRRRe,
@@ -19631,7 +19642,7 @@ export var GetIpamPrefixListResolverRulesResult$: StaticStructureSchema = [3, n0
 ];
 export var GetIpamPrefixListResolverVersionEntriesRequest$: StaticStructureSchema = [3, n0, _GIPLRVER,
   0,
-  [_IPLRI, _IPLRV, _DR, _MR, _NTe],
+  [_IPLRI, _IPLRV, _DR, _MRa, _NTe],
   [0, 1, 2, 1, 0], 2
 ];
 export var GetIpamPrefixListResolverVersionEntriesResult$: StaticStructureSchema = [3, n0, _GIPLRVERe,
@@ -19643,7 +19654,7 @@ export var GetIpamPrefixListResolverVersionEntriesResult$: StaticStructureSchema
 ];
 export var GetIpamPrefixListResolverVersionsRequest$: StaticStructureSchema = [3, n0, _GIPLRVR,
   0,
-  [_IPLRI, _DR, _IPLRVp, _MR, _Fi, _NTe],
+  [_IPLRI, _DR, _IPLRVp, _MRa, _Fi, _NTe],
   [0, 2, [() => IpamPrefixListResolverVersionNumberSet, { [_xN]: _IPLRV }], 1, [() => FilterList, { [_xN]: _Fil }], 0], 1
 ];
 export var GetIpamPrefixListResolverVersionsResult$: StaticStructureSchema = [3, n0, _GIPLRVRe,
@@ -19655,7 +19666,7 @@ export var GetIpamPrefixListResolverVersionsResult$: StaticStructureSchema = [3,
 ];
 export var GetIpamResourceCidrsRequest$: StaticStructureSchema = [3, n0, _GIRCR,
   0,
-  [_ISI, _DR, _Fi, _MR, _NTe, _IPI, _RIeso, _RTe, _RTeso, _ROe],
+  [_ISI, _DR, _Fi, _MRa, _NTe, _IPI, _RIeso, _RTe, _RTeso, _ROe],
   [0, 2, [() => FilterList, { [_xN]: _Fil }], 1, 0, 0, 0, 0, () => RequestIpamResourceTag$, 0], 1
 ];
 export var GetIpamResourceCidrsResult$: StaticStructureSchema = [3, n0, _GIRCRe,
@@ -19667,7 +19678,7 @@ export var GetIpamResourceCidrsResult$: StaticStructureSchema = [3, n0, _GIRCRe,
 ];
 export var GetIpamRouteOriginAuthorizationsRequest$: StaticStructureSchema = [3, n0, _GIROAR,
   0,
-  [_IIRAI, _DR, _Ci, _MR, _NTe],
+  [_IIRAI, _DR, _Ci, _MRa, _NTe],
   [0, 2, 0, 1, 0], 1
 ];
 export var GetIpamRouteOriginAuthorizationsResult$: StaticStructureSchema = [3, n0, _GIROARe,
@@ -19679,7 +19690,7 @@ export var GetIpamRouteOriginAuthorizationsResult$: StaticStructureSchema = [3, 
 ];
 export var GetIpamRouteProtectionFindingsRequest$: StaticStructureSchema = [3, n0, _GIRPFR,
   0,
-  [_IIp, _DR, _Fi, _NTe, _MR],
+  [_IIp, _DR, _Fi, _NTe, _MRa],
   [0, 2, [() => FilterList, { [_xN]: _Fil }], 0, 1], 1
 ];
 export var GetIpamRouteProtectionFindingsResult$: StaticStructureSchema = [3, n0, _GIRPFRe,
@@ -19692,7 +19703,7 @@ export var GetIpamRouteProtectionFindingsResult$: StaticStructureSchema = [3, n0
 ];
 export var GetIpamRoutingPolicyRegistrationDeltasRequest$: StaticStructureSchema = [3, n0, _GIRPRDR,
   0,
-  [_IIRAI, _DR, _DIel, _STt, _ETnd, _COh, _MR, _NTe],
+  [_IIRAI, _DR, _DIel, _STt, _ETnd, _COh, _MRa, _NTe],
   [0, 2, 0, 4, 4, 0, 1, 0], 1
 ];
 export var GetIpamRoutingPolicyRegistrationDeltasResult$: StaticStructureSchema = [3, n0, _GIRPRDRe,
@@ -19704,7 +19715,7 @@ export var GetIpamRoutingPolicyRegistrationDeltasResult$: StaticStructureSchema 
 ];
 export var GetIpamRoutingPolicyRegistrationsRequest$: StaticStructureSchema = [3, n0, _GIRPRR,
   0,
-  [_IIRAI, _DR, _Ci, _MR, _NTe],
+  [_IIRAI, _DR, _Ci, _MRa, _NTe],
   [0, 2, 0, 1, 0], 1
 ];
 export var GetIpamRoutingPolicyRegistrationsResult$: StaticStructureSchema = [3, n0, _GIRPRRe,
@@ -19727,7 +19738,7 @@ export var GetLaunchTemplateDataResult$: StaticStructureSchema = [3, n0, _GLTDRe
 ];
 export var GetManagedPrefixListAssociationsRequest$: StaticStructureSchema = [3, n0, _GMPLAR,
   0,
-  [_PLI, _DR, _MR, _NTe],
+  [_PLI, _DR, _MRa, _NTe],
   [0, 2, 1, 0], 1
 ];
 export var GetManagedPrefixListAssociationsResult$: StaticStructureSchema = [3, n0, _GMPLARe,
@@ -19739,7 +19750,7 @@ export var GetManagedPrefixListAssociationsResult$: StaticStructureSchema = [3, 
 ];
 export var GetManagedPrefixListEntriesRequest$: StaticStructureSchema = [3, n0, _GMPLER,
   0,
-  [_PLI, _DR, _TV, _MR, _NTe],
+  [_PLI, _DR, _TV, _MRa, _NTe],
   [0, 2, 1, 1, 0], 1
 ];
 export var GetManagedPrefixListEntriesResult$: StaticStructureSchema = [3, n0, _GMPLERe,
@@ -19773,7 +19784,7 @@ export var GetNetworkingFlexCostAllocationPolicyVersionsResult$: StaticStructure
 ];
 export var GetNetworkInsightsAccessScopeAnalysisFindingsRequest$: StaticStructureSchema = [3, n0, _GNIASAFR,
   0,
-  [_NIASAI, _MR, _NTe, _DR],
+  [_NIASAI, _MRa, _NTe, _DR],
   [0, 1, 0, 2], 1
 ];
 export var GetNetworkInsightsAccessScopeAnalysisFindingsResult$: StaticStructureSchema = [3, n0, _GNIASAFRe,
@@ -19853,7 +19864,7 @@ export var GetRouteServerPropagationsResult$: StaticStructureSchema = [3, n0, _G
 ];
 export var GetRouteServerRoutingDatabaseRequest$: StaticStructureSchema = [3, n0, _GRSRDR,
   0,
-  [_RSI, _NTe, _MR, _DR, _Fi],
+  [_RSI, _NTe, _MRa, _DR, _Fi],
   [0, 0, 1, 2, [() => FilterList, { [_xN]: _Fil }]], 1
 ];
 export var GetRouteServerRoutingDatabaseResult$: StaticStructureSchema = [3, n0, _GRSRDRe,
@@ -19866,7 +19877,7 @@ export var GetRouteServerRoutingDatabaseResult$: StaticStructureSchema = [3, n0,
 ];
 export var GetSecurityGroupsForVpcRequest$: StaticStructureSchema = [3, n0, _GSGFVR,
   0,
-  [_VI, _NTe, _MR, _Fi, _DR],
+  [_VI, _NTe, _MRa, _Fi, _DR],
   [0, 0, 1, [() => FilterList, { [_xN]: _Fil }], 2], 1
 ];
 export var GetSecurityGroupsForVpcResult$: StaticStructureSchema = [3, n0, _GSGFVRe,
@@ -19902,7 +19913,7 @@ export var GetSnapshotBlockPublicAccessStateResult$: StaticStructureSchema = [3,
 ];
 export var GetSpotPlacementScoresRequest$: StaticStructureSchema = [3, n0, _GSPSR,
   0,
-  [_TCar, _ITnst, _TCUT, _SAZ, _RNe, _IRWM, _DR, _MR, _NTe, _ILZ],
+  [_TCar, _ITnst, _TCUT, _SAZ, _RNe, _IRWM, _DR, _MRa, _NTe, _ILZ],
   [1, [64 | 0, { [_xN]: _IT }], 0, 2, [64 | 0, { [_xN]: _RN }], [() => InstanceRequirementsWithMetadataRequest$, 0], 2, 1, 0, 2], 1
 ];
 export var GetSpotPlacementScoresResult$: StaticStructureSchema = [3, n0, _GSPSRe,
@@ -19914,7 +19925,7 @@ export var GetSpotPlacementScoresResult$: StaticStructureSchema = [3, n0, _GSPSR
 ];
 export var GetSubnetCidrReservationsRequest$: StaticStructureSchema = [3, n0, _GSCRR,
   0,
-  [_SIu, _Fi, _DR, _NTe, _MR],
+  [_SIu, _Fi, _DR, _NTe, _MRa],
   [0, [() => FilterList, { [_xN]: _Fil }], 2, 0, 1], 1
 ];
 export var GetSubnetCidrReservationsResult$: StaticStructureSchema = [3, n0, _GSCRRe,
@@ -19941,7 +19952,7 @@ export var GetTransitGatewayAttachmentNatConfigurationResult$: StaticStructureSc
 ];
 export var GetTransitGatewayAttachmentPropagationsRequest$: StaticStructureSchema = [3, n0, _GTGAPR,
   0,
-  [_TGAI, _Fi, _MR, _NTe, _DR],
+  [_TGAI, _Fi, _MRa, _NTe, _DR],
   [0, [() => FilterList, { [_xN]: _Fil }], 1, 0, 2], 1
 ];
 export var GetTransitGatewayAttachmentPropagationsResult$: StaticStructureSchema = [3, n0, _GTGAPRe,
@@ -19953,7 +19964,7 @@ export var GetTransitGatewayAttachmentPropagationsResult$: StaticStructureSchema
 ];
 export var GetTransitGatewayMeteringPolicyEntriesRequest$: StaticStructureSchema = [3, n0, _GTGMPER,
   0,
-  [_TGMPI, _Fi, _MR, _NTe, _DR],
+  [_TGMPI, _Fi, _MRa, _NTe, _DR],
   [0, [() => FilterList, { [_xN]: _Fil }], 1, 0, 2], 1
 ];
 export var GetTransitGatewayMeteringPolicyEntriesResult$: StaticStructureSchema = [3, n0, _GTGMPERe,
@@ -19965,7 +19976,7 @@ export var GetTransitGatewayMeteringPolicyEntriesResult$: StaticStructureSchema 
 ];
 export var GetTransitGatewayMulticastDomainAssociationsRequest$: StaticStructureSchema = [3, n0, _GTGMDAR,
   0,
-  [_TGMDI, _Fi, _MR, _NTe, _DR],
+  [_TGMDI, _Fi, _MRa, _NTe, _DR],
   [0, [() => FilterList, { [_xN]: _Fil }], 1, 0, 2], 1
 ];
 export var GetTransitGatewayMulticastDomainAssociationsResult$: StaticStructureSchema = [3, n0, _GTGMDARe,
@@ -19977,7 +19988,7 @@ export var GetTransitGatewayMulticastDomainAssociationsResult$: StaticStructureS
 ];
 export var GetTransitGatewayPolicyTableAssociationsRequest$: StaticStructureSchema = [3, n0, _GTGPTAR,
   0,
-  [_TGPTI, _Fi, _MR, _NTe, _DR],
+  [_TGPTI, _Fi, _MRa, _NTe, _DR],
   [0, [() => FilterList, { [_xN]: _Fil }], 1, 0, 2], 1
 ];
 export var GetTransitGatewayPolicyTableAssociationsResult$: StaticStructureSchema = [3, n0, _GTGPTARe,
@@ -19989,7 +20000,7 @@ export var GetTransitGatewayPolicyTableAssociationsResult$: StaticStructureSchem
 ];
 export var GetTransitGatewayPolicyTableEntriesRequest$: StaticStructureSchema = [3, n0, _GTGPTER,
   0,
-  [_TGPTI, _Fi, _MR, _NTe, _DR],
+  [_TGPTI, _Fi, _MRa, _NTe, _DR],
   [0, [() => FilterList, { [_xN]: _Fil }], 1, 0, 2], 1
 ];
 export var GetTransitGatewayPolicyTableEntriesResult$: StaticStructureSchema = [3, n0, _GTGPTERe,
@@ -20001,7 +20012,7 @@ export var GetTransitGatewayPolicyTableEntriesResult$: StaticStructureSchema = [
 ];
 export var GetTransitGatewayPrefixListReferencesRequest$: StaticStructureSchema = [3, n0, _GTGPLRR,
   0,
-  [_TGRTI, _Fi, _MR, _NTe, _DR],
+  [_TGRTI, _Fi, _MRa, _NTe, _DR],
   [0, [() => FilterList, { [_xN]: _Fil }], 1, 0, 2], 1
 ];
 export var GetTransitGatewayPrefixListReferencesResult$: StaticStructureSchema = [3, n0, _GTGPLRRe,
@@ -20013,7 +20024,7 @@ export var GetTransitGatewayPrefixListReferencesResult$: StaticStructureSchema =
 ];
 export var GetTransitGatewayRouteTableAssociationsRequest$: StaticStructureSchema = [3, n0, _GTGRTAR,
   0,
-  [_TGRTI, _Fi, _MR, _NTe, _DR],
+  [_TGRTI, _Fi, _MRa, _NTe, _DR],
   [0, [() => FilterList, { [_xN]: _Fil }], 1, 0, 2], 1
 ];
 export var GetTransitGatewayRouteTableAssociationsResult$: StaticStructureSchema = [3, n0, _GTGRTARe,
@@ -20025,7 +20036,7 @@ export var GetTransitGatewayRouteTableAssociationsResult$: StaticStructureSchema
 ];
 export var GetTransitGatewayRouteTablePropagationsRequest$: StaticStructureSchema = [3, n0, _GTGRTPR,
   0,
-  [_TGRTI, _Fi, _MR, _NTe, _DR],
+  [_TGRTI, _Fi, _MRa, _NTe, _DR],
   [0, [() => FilterList, { [_xN]: _Fil }], 1, 0, 2], 1
 ];
 export var GetTransitGatewayRouteTablePropagationsResult$: StaticStructureSchema = [3, n0, _GTGRTPRe,
@@ -20049,7 +20060,7 @@ export var GetVerifiedAccessEndpointPolicyResult$: StaticStructureSchema = [3, n
 ];
 export var GetVerifiedAccessEndpointTargetsRequest$: StaticStructureSchema = [3, n0, _GVAETR,
   0,
-  [_VAEI, _MR, _NTe, _DR],
+  [_VAEI, _MRa, _NTe, _DR],
   [[0, { [_xN]: _VAEI }], 1, 0, 2], 1
 ];
 export var GetVerifiedAccessEndpointTargetsResult$: StaticStructureSchema = [3, n0, _GVAETRe,
@@ -20073,7 +20084,7 @@ export var GetVerifiedAccessGroupPolicyResult$: StaticStructureSchema = [3, n0, 
 ];
 export var GetVpcResourcesBlockingEncryptionEnforcementRequest$: StaticStructureSchema = [3, n0, _GVRBEER,
   0,
-  [_VI, _MR, _NTe, _DR],
+  [_VI, _MRa, _NTe, _DR],
   [0, 1, 0, 2], 1
 ];
 export var GetVpcResourcesBlockingEncryptionEnforcementResult$: StaticStructureSchema = [3, n0, _GVRBEERe,
@@ -20096,7 +20107,7 @@ export var GetVpnConnectionDeviceSampleConfigurationResult$: StaticStructureSche
 ];
 export var GetVpnConnectionDeviceTypesRequest$: StaticStructureSchema = [3, n0, _GVCDTR,
   0,
-  [_MR, _NTe, _DR],
+  [_MRa, _NTe, _DR],
   [1, 0, 2]
 ];
 export var GetVpnConnectionDeviceTypesResult$: StaticStructureSchema = [3, n0, _GVCDTRe,
@@ -22586,7 +22597,7 @@ export var LicenseConfigurationRequest$: StaticStructureSchema = [3, n0, _LCR,
 ];
 export var ListImagesInRecycleBinRequest$: StaticStructureSchema = [3, n0, _LIIRBR,
   0,
-  [_IIma, _NTe, _MR, _DR],
+  [_IIma, _NTe, _MRa, _DR],
   [[() => ImageIdStringList, { [_xN]: _IIm }], 0, 1, 2]
 ];
 export var ListImagesInRecycleBinResult$: StaticStructureSchema = [3, n0, _LIIRBRi,
@@ -22598,7 +22609,7 @@ export var ListImagesInRecycleBinResult$: StaticStructureSchema = [3, n0, _LIIRB
 ];
 export var ListSnapshotsInRecycleBinRequest$: StaticStructureSchema = [3, n0, _LSIRBR,
   0,
-  [_MR, _NTe, _SIna, _DR],
+  [_MRa, _NTe, _SIna, _DR],
   [1, 0, [() => SnapshotIdStringList, { [_xN]: _SIn }], 2]
 ];
 export var ListSnapshotsInRecycleBinResult$: StaticStructureSchema = [3, n0, _LSIRBRi,
@@ -22610,7 +22621,7 @@ export var ListSnapshotsInRecycleBinResult$: StaticStructureSchema = [3, n0, _LS
 ];
 export var ListVolumesInRecycleBinRequest$: StaticStructureSchema = [3, n0, _LVIRBR,
   0,
-  [_VIol, _DR, _MR, _NTe],
+  [_VIol, _DR, _MRa, _NTe],
   [[() => VolumeIdStringList, { [_xN]: _VIo }], 2, 1, 0]
 ];
 export var ListVolumesInRecycleBinResult$: StaticStructureSchema = [3, n0, _LVIRBRi,
@@ -22843,6 +22854,14 @@ export var ManagedResourceVisibilitySettings$: StaticStructureSchema = [3, n0, _
   [[0, { [_eQN]: `DefaultVisibility`
   , [_xN]: _dVefa }]]
 ];
+export var MaxRulesUpdate$: StaticStructureSchema = [3, n0, _MRU,
+  0,
+  [_V, _Sta, _Me],
+  [[1, { [_eQN]: `Value`
+  , [_xN]: _v }], [0, { [_eQN]: `Status`
+  , [_xN]: _sta }], [0, { [_eQN]: `Message`
+  , [_xN]: _me }]]
+];
 export var MediaAcceleratorInfo$: StaticStructureSchema = [3, n0, _MAIe,
   0,
   [_Acc, _TMMIMB],
@@ -22936,7 +22955,7 @@ export var ModificationQuoteCurrentConfiguration$: StaticStructureSchema = [3, n
   , [_xN]: _sD }], [4, { [_eQN]: `OriginalStartDate`
   , [_xN]: _oSD }]]
 ];
-export var ModificationReservationUpdate$: StaticStructureSchema = [3, n0, _MRU,
+export var ModificationReservationUpdate$: StaticStructureSchema = [3, n0, _MRUo,
   0,
   [_NCED, _NSD, _NCD],
   [[4, { [_eQN]: `NewCommitmentEndDate`
@@ -23502,6 +23521,18 @@ export var ModifyRouteServerResult$: StaticStructureSchema = [3, n0, _MRSRo,
   [_RSo],
   [[() => RouteServer$, { [_eQN]: `RouteServer`
   , [_xN]: _rSo }]]
+];
+export var ModifySecurityGroupAttributeRequest$: StaticStructureSchema = [3, n0, _MSGAR,
+  0,
+  [_GIr, _MR, _DR],
+  [0, 1, 2], 1
+];
+export var ModifySecurityGroupAttributeResult$: StaticStructureSchema = [3, n0, _MSGARo,
+  0,
+  [_GIr, _MRU],
+  [[0, { [_eQN]: `GroupId`
+  , [_xN]: _gIr }], [() => MaxRulesUpdate$, { [_eQN]: `MaxRulesUpdate`
+  , [_xN]: _mRU }]]
 ];
 export var ModifySecurityGroupRulesRequest$: StaticStructureSchema = [3, n0, _MSGRR,
   0,
@@ -25778,6 +25809,18 @@ export var ResetNetworkInterfaceAttributeRequest$: StaticStructureSchema = [3, n
   , [_xN]: _dR }], [0, { [_eQN]: `SourceDestCheck`
   , [_xN]: _sDC }]], 1
 ];
+export var ResetSecurityGroupAttributeRequest$: StaticStructureSchema = [3, n0, _RSGAR,
+  0,
+  [_GIr, _At, _DR],
+  [0, 0, 2], 2
+];
+export var ResetSecurityGroupAttributeResult$: StaticStructureSchema = [3, n0, _RSGARe,
+  0,
+  [_GIr, _MRU],
+  [[0, { [_eQN]: `GroupId`
+  , [_xN]: _gIr }], [() => MaxRulesUpdate$, { [_eQN]: `MaxRulesUpdate`
+  , [_xN]: _mRU }]]
+];
 export var ResetSnapshotAttributeRequest$: StaticStructureSchema = [3, n0, _RSAR,
   0,
   [_At, _SIn, _DR],
@@ -26354,7 +26397,7 @@ export var ScheduledInstancesPrivateIpAddressConfig$: StaticStructureSchema = [3
 ];
 export var SearchLocalGatewayRoutesRequest$: StaticStructureSchema = [3, n0, _SLGRR,
   0,
-  [_LGRTI, _Fi, _MR, _NTe, _DR],
+  [_LGRTI, _Fi, _MRa, _NTe, _DR],
   [0, [() => FilterList, { [_xN]: _Fil }], 1, 0, 2], 1
 ];
 export var SearchLocalGatewayRoutesResult$: StaticStructureSchema = [3, n0, _SLGRRe,
@@ -26366,7 +26409,7 @@ export var SearchLocalGatewayRoutesResult$: StaticStructureSchema = [3, n0, _SLG
 ];
 export var SearchTransitGatewayMulticastGroupsRequest$: StaticStructureSchema = [3, n0, _STGMGR,
   0,
-  [_TGMDI, _Fi, _MR, _NTe, _DR],
+  [_TGMDI, _Fi, _MRa, _NTe, _DR],
   [0, [() => FilterList, { [_xN]: _Fil }], 1, 0, 2], 1
 ];
 export var SearchTransitGatewayMulticastGroupsResult$: StaticStructureSchema = [3, n0, _STGMGRe,
@@ -26378,7 +26421,7 @@ export var SearchTransitGatewayMulticastGroupsResult$: StaticStructureSchema = [
 ];
 export var SearchTransitGatewayRoutesRequest$: StaticStructureSchema = [3, n0, _STGRR,
   0,
-  [_TGRTI, _Fi, _MR, _DR, _NTe],
+  [_TGRTI, _Fi, _MRa, _DR, _NTe],
   [0, [() => FilterList, { [_xN]: _Fil }], 1, 2, 0], 2
 ];
 export var SearchTransitGatewayRoutesResult$: StaticStructureSchema = [3, n0, _STGRRe,
@@ -26596,13 +26639,15 @@ export var SecureBlobAttributeValue$: StaticStructureSchema = [3, n0, _SBAV,
 ];
 export var SecurityGroup$: StaticStructureSchema = [3, n0, _SGec,
   0,
-  [_GIr, _IPEp, _T, _VI, _SGA, _OI, _GN, _De, _IPpe],
+  [_GIr, _IPEp, _T, _VI, _SGA, _MR, _MRU, _OI, _GN, _De, _IPpe],
   [[0, { [_eQN]: `GroupId`
   , [_xN]: _gIr }], [() => IpPermissionList, { [_eQN]: `IpPermissionsEgress`
   , [_xN]: _iPEp }], [() => TagList, { [_eQN]: `TagSet`
   , [_xN]: _tS }], [0, { [_eQN]: `VpcId`
   , [_xN]: _vI }], [0, { [_eQN]: `SecurityGroupArn`
-  , [_xN]: _sGA }], [0, { [_eQN]: `OwnerId`
+  , [_xN]: _sGA }], [1, { [_eQN]: `MaxRules`
+  , [_xN]: _mR }], [() => MaxRulesUpdate$, { [_eQN]: `MaxRulesUpdate`
+  , [_xN]: _mRU }], [0, { [_eQN]: `OwnerId`
   , [_xN]: _oI }], [0, { [_eQN]: `GroupName`
   , [_xN]: _gN }], [0, { [_eQN]: `GroupDescription`
   , [_xN]: _gD }], [() => IpPermissionList, { [_eQN]: `IpPermissions`
@@ -26610,14 +26655,15 @@ export var SecurityGroup$: StaticStructureSchema = [3, n0, _SGec,
 ];
 export var SecurityGroupForVpc$: StaticStructureSchema = [3, n0, _SGFVe,
   0,
-  [_De, _GN, _OI, _GIr, _T, _PVIr],
+  [_De, _GN, _OI, _GIr, _T, _PVIr, _MR],
   [[0, { [_eQN]: `Description`
   , [_xN]: _de }], [0, { [_eQN]: `GroupName`
   , [_xN]: _gN }], [0, { [_eQN]: `OwnerId`
   , [_xN]: _oI }], [0, { [_eQN]: `GroupId`
   , [_xN]: _gIr }], [() => TagList, { [_eQN]: `TagSet`
   , [_xN]: _tS }], [0, { [_eQN]: `PrimaryVpcId`
-  , [_xN]: _pVIr }]]
+  , [_xN]: _pVIr }], [1, { [_eQN]: `MaxRules`
+  , [_xN]: _mR }]]
 ];
 export var SecurityGroupIdentifier$: StaticStructureSchema = [3, n0, _SGIec,
   0,
@@ -34938,6 +34984,9 @@ export var ModifyReservedInstances$: StaticOperationSchema = [9, n0, _MRI,
 export var ModifyRouteServer$: StaticOperationSchema = [9, n0, _MRSo,
   0, () => ModifyRouteServerRequest$, () => ModifyRouteServerResult$
 ];
+export var ModifySecurityGroupAttribute$: StaticOperationSchema = [9, n0, _MSGA,
+  0, () => ModifySecurityGroupAttributeRequest$, () => ModifySecurityGroupAttributeResult$
+];
 export var ModifySecurityGroupRules$: StaticOperationSchema = [9, n0, _MSGR,
   0, () => ModifySecurityGroupRulesRequest$, () => ModifySecurityGroupRulesResult$
 ];
@@ -35201,6 +35250,9 @@ export var ResetInstanceAttribute$: StaticOperationSchema = [9, n0, _RIAe,
 ];
 export var ResetNetworkInterfaceAttribute$: StaticOperationSchema = [9, n0, _RNIA,
   0, () => ResetNetworkInterfaceAttributeRequest$, () => __Unit
+];
+export var ResetSecurityGroupAttribute$: StaticOperationSchema = [9, n0, _RSGA,
+  0, () => ResetSecurityGroupAttributeRequest$, () => ResetSecurityGroupAttributeResult$
 ];
 export var ResetSnapshotAttribute$: StaticOperationSchema = [9, n0, _RSAe,
   0, () => ResetSnapshotAttributeRequest$, () => __Unit

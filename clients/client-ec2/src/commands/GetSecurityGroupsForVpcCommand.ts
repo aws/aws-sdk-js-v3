@@ -65,6 +65,7 @@ export interface GetSecurityGroupsForVpcCommandOutput extends GetSecurityGroupsF
  * //         },
  * //       ],
  * //       PrimaryVpcId: "STRING_VALUE",
+ * //       MaxRules: Number("int"),
  * //     },
  * //   ],
  * // };

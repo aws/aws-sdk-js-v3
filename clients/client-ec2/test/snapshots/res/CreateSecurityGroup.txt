@@ -60,6 +60,9 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
     <securityGroupArn>
         __SecurityGroupArn__
     </securityGroupArn>
+    <maxRules>
+        0
+    </maxRules>
 </CreateSecurityGroupResult>
 
 
@@ -81,6 +84,7 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
     }
   ],
   SecurityGroupArn: "__SecurityGroupArn__",
+  MaxRules: (number) 0,
   $metadata: {
     httpStatusCode: (number) 200,
     requestId: "1111amzn-requ-stid-uuid-000000001111",

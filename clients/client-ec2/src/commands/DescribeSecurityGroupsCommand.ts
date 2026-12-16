@@ -103,6 +103,12 @@ export interface DescribeSecurityGroupsCommandOutput extends DescribeSecurityGro
  * //       ],
  * //       VpcId: "STRING_VALUE",
  * //       SecurityGroupArn: "STRING_VALUE",
+ * //       MaxRules: Number("int"),
+ * //       MaxRulesUpdate: { // MaxRulesUpdate
+ * //         Value: Number("int"),
+ * //         Status: "modify-in-progress" || "modify-complete" || "modify-failed",
+ * //         Message: "STRING_VALUE",
+ * //       },
  * //       OwnerId: "STRING_VALUE",
  * //       GroupName: "STRING_VALUE",
  * //       Description: "STRING_VALUE",
