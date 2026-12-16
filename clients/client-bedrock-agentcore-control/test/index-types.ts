@@ -1363,6 +1363,7 @@ export type {
   TokenBasedTrigger,
   TokenBasedTriggerInput,
   TokenExchangeGrantTypeConfigType,
+  TokenRefreshConfigType,
   ToolDefinition,
   ToolSchema,
   ToolsDefinition,

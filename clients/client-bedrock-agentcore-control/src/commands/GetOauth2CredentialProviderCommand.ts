@@ -77,6 +77,9 @@ export interface GetOauth2CredentialProviderCommandOutput extends GetOauth2Crede
  * //           clientAuthenticationMethod: "NO_CLIENT", // required
  * //         },
  * //       },
+ * //       tokenRefreshConfig: { // TokenRefreshConfigType
+ * //         refreshBeforeExpirySeconds: Number("int"), // required
+ * //       },
  * //       clientAuthenticationMethod: "CLIENT_SECRET_BASIC" || "CLIENT_SECRET_POST" || "AWS_IAM_ID_TOKEN_JWT" || "PRIVATE_KEY_JWT",
  * //       privateEndpoint: { // PrivateEndpoint Union: only one key present
  * //         selfManagedLatticeResource: { // SelfManagedLatticeResource Union: only one key present

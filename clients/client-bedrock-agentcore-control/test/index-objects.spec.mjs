@@ -1196,6 +1196,7 @@ import {
   TokenBasedTrigger$,
   TokenBasedTriggerInput$,
   TokenExchangeGrantTypeConfigType$,
+  TokenRefreshConfigType$,
   ToolDefinition$,
   ToolSchema$,
   ToolsDefinition$,
@@ -2444,6 +2445,7 @@ assert(typeof TimeBasedTriggerInput$ === "object");
 assert(typeof TokenBasedTrigger$ === "object");
 assert(typeof TokenBasedTriggerInput$ === "object");
 assert(typeof TokenExchangeGrantTypeConfigType$ === "object");
+assert(typeof TokenRefreshConfigType$ === "object");
 assert(typeof ToolDefinition$ === "object");
 assert(typeof ToolSchema$ === "object");
 assert(typeof ToolsDefinition$ === "object");

@@ -1014,6 +1014,7 @@ const _TFSC = "ToolsFileSystemConfigurations";
 const _TFSCo = "ToolsFileSystemConfiguration";
 const _TN = "TargetName";
 const _TR = "TagResource";
+const _TRCT = "TokenRefreshConfigType";
 const _TRR = "TagResourceRequest";
 const _TRRa = "TagResourceResponse";
 const _TS = "TargetSummary";
@@ -1747,6 +1748,7 @@ const _rAI = "restApiId";
 const _rAe = "recordArn";
 const _rAeg = "registryArn";
 const _rAes = "resourceArn";
+const _rBES = "refreshBeforeExpirySeconds";
 const _rC = "resourceConfigurations";
 const _rCI = "resourceConfigurationIdentifier";
 const _rCe = "reflectionConfiguration";
@@ -1915,6 +1917,7 @@ const _tN = "targetName";
 const _tO = "toolOverrides";
 const _tOr = "triggerOn";
 const _tP = "topP";
+const _tRC = "tokenRefreshConfig";
 const _tRS = "targetResourceScope";
 const _tS = "timeoutSeconds";
 const _tSo = "toolSchema";
@@ -2814,13 +2817,13 @@ export var CustomMemoryStrategyInput$: StaticStructureSchema = [3, n0, _CMSI,
 ];
 export var CustomOauth2ProviderConfigInput$: StaticStructureSchema = [3, n0, _COPCI,
   0,
-  [_oD, _cI, _cS, _cSC, _cSS, _oBOTEC, _cAM, _pKJC, _pE, _pEO, _cCe],
-  [() => Oauth2Discovery$, 0, [() => DefaultClientSecretType, 0], () => SecretReference$, 0, () => OnBehalfOfTokenExchangeConfigType$, 0, [() => PrivateKeyJwtConfig$, 0], () => PrivateEndpoint$, () => PrivateEndpointOverrides, () => CertificateConfigurationList], 1
+  [_oD, _cI, _cS, _cSC, _cSS, _oBOTEC, _tRC, _cAM, _pKJC, _pE, _pEO, _cCe],
+  [() => Oauth2Discovery$, 0, [() => DefaultClientSecretType, 0], () => SecretReference$, 0, () => OnBehalfOfTokenExchangeConfigType$, () => TokenRefreshConfigType$, 0, [() => PrivateKeyJwtConfig$, 0], () => PrivateEndpoint$, () => PrivateEndpointOverrides, () => CertificateConfigurationList], 1
 ];
 export var CustomOauth2ProviderConfigOutput$: StaticStructureSchema = [3, n0, _COPCO,
   0,
-  [_oD, _cI, _oBOTEC, _cAM, _pE, _pEO, _cCe, _pKJC],
-  [() => Oauth2Discovery$, 0, () => OnBehalfOfTokenExchangeConfigType$, 0, () => PrivateEndpoint$, () => PrivateEndpointOverrides, () => CertificateConfigurationList, [() => PrivateKeyJwtConfig$, 0]], 1
+  [_oD, _cI, _oBOTEC, _tRC, _cAM, _pE, _pEO, _cCe, _pKJC],
+  [() => Oauth2Discovery$, 0, () => OnBehalfOfTokenExchangeConfigType$, () => TokenRefreshConfigType$, 0, () => PrivateEndpoint$, () => PrivateEndpointOverrides, () => CertificateConfigurationList, [() => PrivateKeyJwtConfig$, 0]], 1
 ];
 export var CustomTransformConfiguration$: StaticStructureSchema = [3, n0, _CTCu,
   0,
@@ -5281,6 +5284,11 @@ export var TokenExchangeGrantTypeConfigType$: StaticStructureSchema = [3, n0, _T
   0,
   [_aTCc, _aTSc],
   [0, 64 | 0], 1
+];
+export var TokenRefreshConfigType$: StaticStructureSchema = [3, n0, _TRCT,
+  0,
+  [_rBES],
+  [1], 1
 ];
 export var ToolDefinition$: StaticStructureSchema = [3, n0, _TDo,
   8,

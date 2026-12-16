@@ -55,6 +55,7 @@ import type {
   CredentialProviderConfiguration,
   DataSourceConfig,
   EvaluatorReference,
+  Filter,
   HttpTargetConfiguration,
   InferenceTargetConfiguration,
   Insight,
@@ -63,10 +64,39 @@ import type {
   McpServerTargetConfiguration,
   MetadataConfiguration,
   OutputConfig,
-  Rule,
   S3Configuration,
+  SamplingConfig,
+  SessionConfig,
   UpdatedAuthorizerConfiguration,
 } from "./models_1";
+
+/**
+ * The evaluation rule that defines sampling configuration, filtering criteria, and session detection settings for online evaluation.
+ *
+ * @public
+ */
+export interface Rule {
+  /**
+   * The sampling configuration that determines what percentage of agent traces to evaluate.
+   *
+   * @public
+   */
+  samplingConfig: SamplingConfig | undefined;
+
+  /**
+   * The list of filters that determine which agent traces should be included in the evaluation based on trace properties.
+   *
+   * @public
+   */
+  filters?: Filter[] | undefined;
+
+  /**
+   * The session configuration that defines timeout settings for detecting when agent sessions are complete and ready for evaluation.
+   *
+   * @public
+   */
+  sessionConfig?: SessionConfig | undefined;
+}
 
 /**
  * @public

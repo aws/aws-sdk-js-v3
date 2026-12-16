@@ -9855,6 +9855,22 @@ export interface PrivateKeyJwtConfig {
 }
 
 /**
+ * Configuration for access token refresh.
+ *
+ * @public
+ */
+export interface TokenRefreshConfigType {
+  /**
+   * The number of seconds before the access token expires at which AgentCore Identity attempts to obtain a new access token. When the
+   * remaining lifetime of a stored access token is at or below this value, AgentCore Identity no longer returns the stored access token
+   * from the token vault. Instead, AgentCore Identity will attempt to obtain a new access token. Valid values are 0 to 3600.
+   *
+   * @public
+   */
+  refreshBeforeExpirySeconds: number | undefined;
+}
+
+/**
  * Input configuration for a custom OAuth2 provider.
  *
  * @public
@@ -9904,6 +9920,14 @@ export interface CustomOauth2ProviderConfigInput {
    * @public
    */
   onBehalfOfTokenExchangeConfig?: OnBehalfOfTokenExchangeConfigType | undefined;
+
+  /**
+   * The configuration for access token refresh. This controls how long before an access token expires AgentCore Identity will attempt to
+   * obtain a new access token.
+   *
+   * @public
+   */
+  tokenRefreshConfig?: TokenRefreshConfigType | undefined;
 
   /**
    * The client authentication method to use when authenticating with the token endpoint.
@@ -10538,6 +10562,14 @@ export interface CustomOauth2ProviderConfigOutput {
    * @public
    */
   onBehalfOfTokenExchangeConfig?: OnBehalfOfTokenExchangeConfigType | undefined;
+
+  /**
+   * The configuration for access token refresh. This controls how long before an access token expires AgentCore Identity will attempt to
+   * obtain a new access token.
+   *
+   * @public
+   */
+  tokenRefreshConfig?: TokenRefreshConfigType | undefined;
 
   /**
    * The client authentication method used when authenticating with the token endpoint.
@@ -11634,32 +11666,4 @@ export interface SessionConfig {
    * @public
    */
   sessionTimeoutMinutes: number | undefined;
-}
-
-/**
- * The evaluation rule that defines sampling configuration, filtering criteria, and session detection settings for online evaluation.
- *
- * @public
- */
-export interface Rule {
-  /**
-   * The sampling configuration that determines what percentage of agent traces to evaluate.
-   *
-   * @public
-   */
-  samplingConfig: SamplingConfig | undefined;
-
-  /**
-   * The list of filters that determine which agent traces should be included in the evaluation based on trace properties.
-   *
-   * @public
-   */
-  filters?: Filter[] | undefined;
-
-  /**
-   * The session configuration that defines timeout settings for detecting when agent sessions are complete and ready for evaluation.
-   *
-   * @public
-   */
-  sessionConfig?: SessionConfig | undefined;
 }

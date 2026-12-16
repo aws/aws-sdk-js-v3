@@ -71,6 +71,9 @@ export interface UpdateOauth2CredentialProviderCommandOutput extends UpdateOauth
  *           clientAuthenticationMethod: "NO_CLIENT", // required
  *         },
  *       },
+ *       tokenRefreshConfig: { // TokenRefreshConfigType
+ *         refreshBeforeExpirySeconds: Number("int"), // required
+ *       },
  *       clientAuthenticationMethod: "CLIENT_SECRET_BASIC" || "CLIENT_SECRET_POST" || "AWS_IAM_ID_TOKEN_JWT" || "PRIVATE_KEY_JWT",
  *       privateKeyJwtConfig: { // PrivateKeyJwtConfig
  *         privateKeySource: { // PrivateKeySource Union: only one key present
@@ -247,6 +250,9 @@ export interface UpdateOauth2CredentialProviderCommandOutput extends UpdateOauth
  * //         onBehalfOfAuthenticationConfig: { // OnBehalfOfAuthenticationConfig
  * //           clientAuthenticationMethod: "NO_CLIENT", // required
  * //         },
+ * //       },
+ * //       tokenRefreshConfig: { // TokenRefreshConfigType
+ * //         refreshBeforeExpirySeconds: Number("int"), // required
  * //       },
  * //       clientAuthenticationMethod: "CLIENT_SECRET_BASIC" || "CLIENT_SECRET_POST" || "AWS_IAM_ID_TOKEN_JWT" || "PRIVATE_KEY_JWT",
  * //       privateEndpoint: { // PrivateEndpoint Union: only one key present
