@@ -14,6 +14,7 @@ export * from "./ListEmailTemplatesPaginator";
 export * from "./ListExportJobsPaginator";
 export * from "./ListImportJobsPaginator";
 export * from "./ListMultiRegionEndpointsPaginator";
+export * from "./ListRecommendationEventsPaginator";
 export * from "./ListRecommendationsPaginator";
 export * from "./ListReputationEntitiesPaginator";
 export * from "./ListResourceTenantsPaginator";

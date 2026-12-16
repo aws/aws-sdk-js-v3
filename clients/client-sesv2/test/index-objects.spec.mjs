@@ -40,13 +40,32 @@ import {
   ConcurrentModificationException$,
   ConfigurationOverrides$,
   ConfigurationSetFilterKey,
+  ConfigurationSetListManagementOptions$,
   ConflictException,
   ConflictException$,
   Contact$,
+  ContactAttributeBooleanExpression$,
+  ContactAttributeBooleanOperator,
+  ContactAttributeDateExpression$,
+  ContactAttributeDateOperator,
+  ContactAttributeExistenceExpression$,
+  ContactAttributeExistenceOperator,
+  ContactAttributeExpression$,
+  ContactAttributeFilter$,
+  ContactAttributeFilterGroup$,
+  ContactAttributeLogicalOperator,
+  ContactAttributeNumberExpression$,
+  ContactAttributeNumberOperator,
+  ContactAttributesSchemaDetail$,
+  ContactAttributesSchemaStatus,
+  ContactAttributeStringExpression$,
+  ContactAttributeStringOperator,
+  ContactAttributeType,
   ContactLanguage,
   ContactList$,
   ContactListDestination$,
   ContactListImportAction,
+  ContactListOptions$,
   Content$,
   CreateConfigurationSet$,
   CreateConfigurationSetCommand,
@@ -76,6 +95,10 @@ import {
   CreateDeliverabilityTestReportCommand,
   CreateDeliverabilityTestReportRequest$,
   CreateDeliverabilityTestReportResponse$,
+  CreateDnsSetupUrl$,
+  CreateDnsSetupUrlCommand,
+  CreateDnsSetupUrlRequest$,
+  CreateDnsSetupUrlResponse$,
   CreateEmailIdentity$,
   CreateEmailIdentityCommand,
   CreateEmailIdentityPolicy$,
@@ -115,6 +138,7 @@ import {
   DataFormat,
   DedicatedIp$,
   DedicatedIpPool$,
+  DefaultContactSubscriptionStatus,
   DefaultSigningScheme$,
   DeleteConfigurationSet$,
   DeleteConfigurationSetCommand,
@@ -186,12 +210,25 @@ import {
   DkimSigningAttributesOrigin,
   DkimSigningKeyLength,
   DkimStatus,
+  DnsSetupBimi$,
+  DnsSetupDkim$,
+  DnsSetupDmarc$,
+  DnsSetupMailFrom$,
+  DnsSetupNotSupportedException,
+  DnsSetupNotSupportedException$,
+  DnsSetupRecords$,
+  DnsSetupRecordsOutcome,
+  DnsSetupRecordsResult$,
+  DnsSetupSkipReason,
+  DnsSetupTracking$,
   DomainDeliverabilityCampaign$,
   DomainDeliverabilityTrackingOption$,
   DomainIspPlacement$,
   EmailAddressInsightsConfidenceVerdict,
   EmailAddressInsightsMailboxEvaluations$,
   EmailAddressInsightsVerdict$,
+  EmailAddressValidation$,
+  EmailAddressValidationConfidenceVerdictThreshold,
   EmailContent$,
   EmailInsights$,
   EmailTemplateContent$,
@@ -286,6 +323,10 @@ import {
   GetExportJobCommand,
   GetExportJobRequest$,
   GetExportJobResponse$,
+  GetHealth$,
+  GetHealthCommand,
+  GetHealthRequest$,
+  GetHealthResponse$,
   GetImportJob$,
   GetImportJobCommand,
   GetImportJobRequest$,
@@ -298,6 +339,10 @@ import {
   GetMultiRegionEndpointCommand,
   GetMultiRegionEndpointRequest$,
   GetMultiRegionEndpointResponse$,
+  GetRecommendation$,
+  GetRecommendationCommand,
+  GetRecommendationRequest$,
+  GetRecommendationResponse$,
   GetReputationEntity$,
   GetReputationEntityCommand,
   GetReputationEntityRequest$,
@@ -312,6 +357,11 @@ import {
   GetTenantResponse$,
   GuardianAttributes$,
   GuardianOptions$,
+  HealthIssue$,
+  HealthStatus,
+  HealthStatusReason,
+  HealthVital$,
+  HealthVitalName,
   HttpsPolicy,
   IdentityCertificate$,
   IdentityCertificateStatus,
@@ -387,6 +437,10 @@ import {
   ListMultiRegionEndpointsCommand,
   ListMultiRegionEndpointsRequest$,
   ListMultiRegionEndpointsResponse$,
+  ListRecommendationEvents$,
+  ListRecommendationEventsCommand,
+  ListRecommendationEventsRequest$,
+  ListRecommendationEventsResponse$,
   ListRecommendations$,
   ListRecommendationsCommand,
   ListRecommendationsFilterKey,
@@ -441,6 +495,7 @@ import {
   MetricNamespace,
   MetricsDataSource$,
   MultiRegionEndpoint$,
+  NoContactListOptions$,
   NotFoundException,
   NotFoundException$,
   OverallVolume$,
@@ -458,6 +513,7 @@ import {
   paginateListExportJobs,
   paginateListImportJobs,
   paginateListMultiRegionEndpoints,
+  paginateListRecommendationEvents,
   paginateListRecommendations,
   paginateListReputationEntities,
   paginateListResourceTenants,
@@ -571,6 +627,15 @@ import {
   QueryErrorCode,
   RawMessage$,
   Recommendation$,
+  RecommendationAction$,
+  RecommendationActionMode,
+  RecommendationActionReversibility,
+  RecommendationActionStatus,
+  RecommendationActionType,
+  RecommendationDecision,
+  RecommendationDetails$,
+  RecommendationEvent$,
+  RecommendationEventType,
   RecommendationImpact,
   RecommendationStatus,
   RecommendationType,
@@ -613,6 +678,7 @@ import {
   SmimeSigningScheme$,
   SnsDestination$,
   SOARecord$,
+  SortOrder,
   Status,
   StatusRecord$,
   SubscriptionStatus,
@@ -684,6 +750,10 @@ import {
   UpdateEmailTemplateCommand,
   UpdateEmailTemplateRequest$,
   UpdateEmailTemplateResponse$,
+  UpdateRecommendation$,
+  UpdateRecommendationCommand,
+  UpdateRecommendationRequest$,
+  UpdateRecommendationResponse$,
   UpdateReputationEntityCustomerManagedStatus$,
   UpdateReputationEntityCustomerManagedStatusCommand,
   UpdateReputationEntityCustomerManagedStatusRequest$,
@@ -725,6 +795,8 @@ assert(typeof CreateDedicatedIpPoolCommand === "function");
 assert(typeof CreateDedicatedIpPool$ === "object");
 assert(typeof CreateDeliverabilityTestReportCommand === "function");
 assert(typeof CreateDeliverabilityTestReport$ === "object");
+assert(typeof CreateDnsSetupUrlCommand === "function");
+assert(typeof CreateDnsSetupUrl$ === "object");
 assert(typeof CreateEmailIdentityCommand === "function");
 assert(typeof CreateEmailIdentity$ === "object");
 assert(typeof CreateEmailIdentityPolicyCommand === "function");
@@ -807,12 +879,16 @@ assert(typeof GetEmailTemplateCommand === "function");
 assert(typeof GetEmailTemplate$ === "object");
 assert(typeof GetExportJobCommand === "function");
 assert(typeof GetExportJob$ === "object");
+assert(typeof GetHealthCommand === "function");
+assert(typeof GetHealth$ === "object");
 assert(typeof GetImportJobCommand === "function");
 assert(typeof GetImportJob$ === "object");
 assert(typeof GetMessageInsightsCommand === "function");
 assert(typeof GetMessageInsights$ === "object");
 assert(typeof GetMultiRegionEndpointCommand === "function");
 assert(typeof GetMultiRegionEndpoint$ === "object");
+assert(typeof GetRecommendationCommand === "function");
+assert(typeof GetRecommendation$ === "object");
 assert(typeof GetReputationEntityCommand === "function");
 assert(typeof GetReputationEntity$ === "object");
 assert(typeof GetSuppressedDestinationCommand === "function");
@@ -845,6 +921,8 @@ assert(typeof ListImportJobsCommand === "function");
 assert(typeof ListImportJobs$ === "object");
 assert(typeof ListMultiRegionEndpointsCommand === "function");
 assert(typeof ListMultiRegionEndpoints$ === "object");
+assert(typeof ListRecommendationEventsCommand === "function");
+assert(typeof ListRecommendationEvents$ === "object");
 assert(typeof ListRecommendationsCommand === "function");
 assert(typeof ListRecommendations$ === "object");
 assert(typeof ListReputationEntitiesCommand === "function");
@@ -935,6 +1013,8 @@ assert(typeof UpdateEmailIdentityPolicyCommand === "function");
 assert(typeof UpdateEmailIdentityPolicy$ === "object");
 assert(typeof UpdateEmailTemplateCommand === "function");
 assert(typeof UpdateEmailTemplate$ === "object");
+assert(typeof UpdateRecommendationCommand === "function");
+assert(typeof UpdateRecommendation$ === "object");
 assert(typeof UpdateReputationEntityCustomerManagedStatusCommand === "function");
 assert(typeof UpdateReputationEntityCustomerManagedStatus$ === "object");
 assert(typeof UpdateReputationEntityPolicyCommand === "function");
@@ -960,9 +1040,20 @@ assert(typeof CloudWatchDestination$ === "object");
 assert(typeof CloudWatchDimensionConfiguration$ === "object");
 assert(typeof Complaint$ === "object");
 assert(typeof ConfigurationOverrides$ === "object");
+assert(typeof ConfigurationSetListManagementOptions$ === "object");
 assert(typeof Contact$ === "object");
+assert(typeof ContactAttributeBooleanExpression$ === "object");
+assert(typeof ContactAttributeDateExpression$ === "object");
+assert(typeof ContactAttributeExistenceExpression$ === "object");
+assert(typeof ContactAttributeExpression$ === "object");
+assert(typeof ContactAttributeFilter$ === "object");
+assert(typeof ContactAttributeFilterGroup$ === "object");
+assert(typeof ContactAttributeNumberExpression$ === "object");
+assert(typeof ContactAttributesSchemaDetail$ === "object");
+assert(typeof ContactAttributeStringExpression$ === "object");
 assert(typeof ContactList$ === "object");
 assert(typeof ContactListDestination$ === "object");
+assert(typeof ContactListOptions$ === "object");
 assert(typeof Content$ === "object");
 assert(typeof CreateConfigurationSetEventDestinationRequest$ === "object");
 assert(typeof CreateConfigurationSetEventDestinationResponse$ === "object");
@@ -978,6 +1069,8 @@ assert(typeof CreateDedicatedIpPoolRequest$ === "object");
 assert(typeof CreateDedicatedIpPoolResponse$ === "object");
 assert(typeof CreateDeliverabilityTestReportRequest$ === "object");
 assert(typeof CreateDeliverabilityTestReportResponse$ === "object");
+assert(typeof CreateDnsSetupUrlRequest$ === "object");
+assert(typeof CreateDnsSetupUrlResponse$ === "object");
 assert(typeof CreateEmailIdentityPolicyRequest$ === "object");
 assert(typeof CreateEmailIdentityPolicyResponse$ === "object");
 assert(typeof CreateEmailIdentityRequest$ === "object");
@@ -1036,11 +1129,19 @@ assert(typeof DisassociateEmailIdentityCertificateRequest$ === "object");
 assert(typeof DisassociateEmailIdentityCertificateResponse$ === "object");
 assert(typeof DkimAttributes$ === "object");
 assert(typeof DkimSigningAttributes$ === "object");
+assert(typeof DnsSetupBimi$ === "object");
+assert(typeof DnsSetupDkim$ === "object");
+assert(typeof DnsSetupDmarc$ === "object");
+assert(typeof DnsSetupMailFrom$ === "object");
+assert(typeof DnsSetupRecords$ === "object");
+assert(typeof DnsSetupRecordsResult$ === "object");
+assert(typeof DnsSetupTracking$ === "object");
 assert(typeof DomainDeliverabilityCampaign$ === "object");
 assert(typeof DomainDeliverabilityTrackingOption$ === "object");
 assert(typeof DomainIspPlacement$ === "object");
 assert(typeof EmailAddressInsightsMailboxEvaluations$ === "object");
 assert(typeof EmailAddressInsightsVerdict$ === "object");
+assert(typeof EmailAddressValidation$ === "object");
 assert(typeof EmailContent$ === "object");
 assert(typeof EmailInsights$ === "object");
 assert(typeof EmailTemplateContent$ === "object");
@@ -1093,12 +1194,16 @@ assert(typeof GetEmailTemplateRequest$ === "object");
 assert(typeof GetEmailTemplateResponse$ === "object");
 assert(typeof GetExportJobRequest$ === "object");
 assert(typeof GetExportJobResponse$ === "object");
+assert(typeof GetHealthRequest$ === "object");
+assert(typeof GetHealthResponse$ === "object");
 assert(typeof GetImportJobRequest$ === "object");
 assert(typeof GetImportJobResponse$ === "object");
 assert(typeof GetMessageInsightsRequest$ === "object");
 assert(typeof GetMessageInsightsResponse$ === "object");
 assert(typeof GetMultiRegionEndpointRequest$ === "object");
 assert(typeof GetMultiRegionEndpointResponse$ === "object");
+assert(typeof GetRecommendationRequest$ === "object");
+assert(typeof GetRecommendationResponse$ === "object");
 assert(typeof GetReputationEntityRequest$ === "object");
 assert(typeof GetReputationEntityResponse$ === "object");
 assert(typeof GetSuppressedDestinationRequest$ === "object");
@@ -1107,6 +1212,8 @@ assert(typeof GetTenantRequest$ === "object");
 assert(typeof GetTenantResponse$ === "object");
 assert(typeof GuardianAttributes$ === "object");
 assert(typeof GuardianOptions$ === "object");
+assert(typeof HealthIssue$ === "object");
+assert(typeof HealthVital$ === "object");
 assert(typeof IdentityCertificate$ === "object");
 assert(typeof IdentityInfo$ === "object");
 assert(typeof ImportDataSource$ === "object");
@@ -1144,6 +1251,8 @@ assert(typeof ListImportJobsResponse$ === "object");
 assert(typeof ListManagementOptions$ === "object");
 assert(typeof ListMultiRegionEndpointsRequest$ === "object");
 assert(typeof ListMultiRegionEndpointsResponse$ === "object");
+assert(typeof ListRecommendationEventsRequest$ === "object");
+assert(typeof ListRecommendationEventsResponse$ === "object");
 assert(typeof ListRecommendationsRequest$ === "object");
 assert(typeof ListRecommendationsResponse$ === "object");
 assert(typeof ListReputationEntitiesRequest$ === "object");
@@ -1171,6 +1280,7 @@ assert(typeof MetricDataError$ === "object");
 assert(typeof MetricDataResult$ === "object");
 assert(typeof MetricsDataSource$ === "object");
 assert(typeof MultiRegionEndpoint$ === "object");
+assert(typeof NoContactListOptions$ === "object");
 assert(typeof OverallVolume$ === "object");
 assert(typeof PinpointDestination$ === "object");
 assert(typeof PlacementStatistics$ === "object");
@@ -1227,6 +1337,9 @@ assert(typeof PutTenantSuppressionAttributesRequest$ === "object");
 assert(typeof PutTenantSuppressionAttributesResponse$ === "object");
 assert(typeof RawMessage$ === "object");
 assert(typeof Recommendation$ === "object");
+assert(typeof RecommendationAction$ === "object");
+assert(typeof RecommendationDetails$ === "object");
+assert(typeof RecommendationEvent$ === "object");
 assert(typeof ReplacementEmailContent$ === "object");
 assert(typeof ReplacementTemplate$ === "object");
 assert(typeof ReputationEntity$ === "object");
@@ -1289,6 +1402,8 @@ assert(typeof UpdateEmailIdentityPolicyRequest$ === "object");
 assert(typeof UpdateEmailIdentityPolicyResponse$ === "object");
 assert(typeof UpdateEmailTemplateRequest$ === "object");
 assert(typeof UpdateEmailTemplateResponse$ === "object");
+assert(typeof UpdateRecommendationRequest$ === "object");
+assert(typeof UpdateRecommendationResponse$ === "object");
 assert(typeof UpdateReputationEntityCustomerManagedStatusRequest$ === "object");
 assert(typeof UpdateReputationEntityCustomerManagedStatusResponse$ === "object");
 assert(typeof UpdateReputationEntityPolicyRequest$ === "object");
@@ -1305,9 +1420,18 @@ assert(typeof BehaviorOnMxFailure === "object");
 assert(typeof BounceType === "object");
 assert(typeof BulkEmailStatus === "object");
 assert(typeof ConfigurationSetFilterKey === "object");
+assert(typeof ContactAttributeBooleanOperator === "object");
+assert(typeof ContactAttributeDateOperator === "object");
+assert(typeof ContactAttributeExistenceOperator === "object");
+assert(typeof ContactAttributeLogicalOperator === "object");
+assert(typeof ContactAttributeNumberOperator === "object");
+assert(typeof ContactAttributesSchemaStatus === "object");
+assert(typeof ContactAttributeStringOperator === "object");
+assert(typeof ContactAttributeType === "object");
 assert(typeof ContactLanguage === "object");
 assert(typeof ContactListImportAction === "object");
 assert(typeof DataFormat === "object");
+assert(typeof DefaultContactSubscriptionStatus === "object");
 assert(typeof DeliverabilityDashboardAccountStatus === "object");
 assert(typeof DeliverabilityTestStatus === "object");
 assert(typeof DeliveryEventType === "object");
@@ -1315,11 +1439,17 @@ assert(typeof DimensionValueSource === "object");
 assert(typeof DkimSigningAttributesOrigin === "object");
 assert(typeof DkimSigningKeyLength === "object");
 assert(typeof DkimStatus === "object");
+assert(typeof DnsSetupRecordsOutcome === "object");
+assert(typeof DnsSetupSkipReason === "object");
 assert(typeof EmailAddressInsightsConfidenceVerdict === "object");
+assert(typeof EmailAddressValidationConfidenceVerdictThreshold === "object");
 assert(typeof EngagementEventType === "object");
 assert(typeof EventType === "object");
 assert(typeof ExportSourceType === "object");
 assert(typeof FeatureStatus === "object");
+assert(typeof HealthStatus === "object");
+assert(typeof HealthStatusReason === "object");
+assert(typeof HealthVitalName === "object");
 assert(typeof HttpsPolicy === "object");
 assert(typeof IdentityCertificateStatus === "object");
 assert(typeof IdentityFilterKey === "object");
@@ -1337,6 +1467,12 @@ assert(typeof MetricDimensionName === "object");
 assert(typeof MetricNamespace === "object");
 assert(typeof PricingPlan === "object");
 assert(typeof QueryErrorCode === "object");
+assert(typeof RecommendationActionMode === "object");
+assert(typeof RecommendationActionReversibility === "object");
+assert(typeof RecommendationActionStatus === "object");
+assert(typeof RecommendationActionType === "object");
+assert(typeof RecommendationDecision === "object");
+assert(typeof RecommendationEventType === "object");
 assert(typeof RecommendationImpact === "object");
 assert(typeof RecommendationStatus === "object");
 assert(typeof RecommendationType === "object");
@@ -1348,6 +1484,7 @@ assert(typeof ScalingMode === "object");
 assert(typeof SendingStatus === "object");
 assert(typeof SharedPoolDeliveryMode === "object");
 assert(typeof SignatureFormat === "object");
+assert(typeof SortOrder === "object");
 assert(typeof Status === "object");
 assert(typeof SubscriptionStatus === "object");
 assert(typeof SuppressionConfidenceVerdictThreshold === "object");
@@ -1369,6 +1506,8 @@ assert(ConcurrentModificationException.prototype instanceof SESv2ServiceExceptio
 assert(typeof ConcurrentModificationException$ === "object");
 assert(ConflictException.prototype instanceof SESv2ServiceException);
 assert(typeof ConflictException$ === "object");
+assert(DnsSetupNotSupportedException.prototype instanceof SESv2ServiceException);
+assert(typeof DnsSetupNotSupportedException$ === "object");
 assert(InternalServiceErrorException.prototype instanceof SESv2ServiceException);
 assert(typeof InternalServiceErrorException$ === "object");
 assert(InvalidNextTokenException.prototype instanceof SESv2ServiceException);
@@ -1401,6 +1540,7 @@ assert(typeof paginateListEmailTemplates === "function");
 assert(typeof paginateListExportJobs === "function");
 assert(typeof paginateListImportJobs === "function");
 assert(typeof paginateListMultiRegionEndpoints === "function");
+assert(typeof paginateListRecommendationEvents === "function");
 assert(typeof paginateListRecommendations === "function");
 assert(typeof paginateListReputationEntities === "function");
 assert(typeof paginateListResourceTenants === "function");

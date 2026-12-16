@@ -89,6 +89,10 @@ import type {
   CreateDeliverabilityTestReportCommandOutput,
 } from "./commands/CreateDeliverabilityTestReportCommand";
 import type {
+  CreateDnsSetupUrlCommandInput,
+  CreateDnsSetupUrlCommandOutput,
+} from "./commands/CreateDnsSetupUrlCommand";
+import type {
   CreateEmailIdentityCommandInput,
   CreateEmailIdentityCommandOutput,
 } from "./commands/CreateEmailIdentityCommand";
@@ -213,6 +217,7 @@ import type {
 } from "./commands/GetEmailIdentityPoliciesCommand";
 import type { GetEmailTemplateCommandInput, GetEmailTemplateCommandOutput } from "./commands/GetEmailTemplateCommand";
 import type { GetExportJobCommandInput, GetExportJobCommandOutput } from "./commands/GetExportJobCommand";
+import type { GetHealthCommandInput, GetHealthCommandOutput } from "./commands/GetHealthCommand";
 import type { GetImportJobCommandInput, GetImportJobCommandOutput } from "./commands/GetImportJobCommand";
 import type {
   GetMessageInsightsCommandInput,
@@ -222,6 +227,10 @@ import type {
   GetMultiRegionEndpointCommandInput,
   GetMultiRegionEndpointCommandOutput,
 } from "./commands/GetMultiRegionEndpointCommand";
+import type {
+  GetRecommendationCommandInput,
+  GetRecommendationCommandOutput,
+} from "./commands/GetRecommendationCommand";
 import type {
   GetReputationEntityCommandInput,
   GetReputationEntityCommandOutput,
@@ -271,6 +280,10 @@ import type {
   ListMultiRegionEndpointsCommandInput,
   ListMultiRegionEndpointsCommandOutput,
 } from "./commands/ListMultiRegionEndpointsCommand";
+import type {
+  ListRecommendationEventsCommandInput,
+  ListRecommendationEventsCommandOutput,
+} from "./commands/ListRecommendationEventsCommand";
 import type {
   ListRecommendationsCommandInput,
   ListRecommendationsCommandOutput,
@@ -434,6 +447,10 @@ import type {
   UpdateEmailTemplateCommandOutput,
 } from "./commands/UpdateEmailTemplateCommand";
 import type {
+  UpdateRecommendationCommandInput,
+  UpdateRecommendationCommandOutput,
+} from "./commands/UpdateRecommendationCommand";
+import type {
   UpdateReputationEntityCustomerManagedStatusCommandInput,
   UpdateReputationEntityCustomerManagedStatusCommandOutput,
 } from "./commands/UpdateReputationEntityCustomerManagedStatusCommand";
@@ -466,6 +483,7 @@ export type ServiceInputTypes =
   | CreateCustomVerificationEmailTemplateCommandInput
   | CreateDedicatedIpPoolCommandInput
   | CreateDeliverabilityTestReportCommandInput
+  | CreateDnsSetupUrlCommandInput
   | CreateEmailIdentityCommandInput
   | CreateEmailIdentityPolicyCommandInput
   | CreateEmailTemplateCommandInput
@@ -507,9 +525,11 @@ export type ServiceInputTypes =
   | GetEmailIdentityPoliciesCommandInput
   | GetEmailTemplateCommandInput
   | GetExportJobCommandInput
+  | GetHealthCommandInput
   | GetImportJobCommandInput
   | GetMessageInsightsCommandInput
   | GetMultiRegionEndpointCommandInput
+  | GetRecommendationCommandInput
   | GetReputationEntityCommandInput
   | GetSuppressedDestinationCommandInput
   | GetTenantCommandInput
@@ -526,6 +546,7 @@ export type ServiceInputTypes =
   | ListExportJobsCommandInput
   | ListImportJobsCommandInput
   | ListMultiRegionEndpointsCommandInput
+  | ListRecommendationEventsCommandInput
   | ListRecommendationsCommandInput
   | ListReputationEntitiesCommandInput
   | ListResourceTenantsCommandInput
@@ -571,6 +592,7 @@ export type ServiceInputTypes =
   | UpdateCustomVerificationEmailTemplateCommandInput
   | UpdateEmailIdentityPolicyCommandInput
   | UpdateEmailTemplateCommandInput
+  | UpdateRecommendationCommandInput
   | UpdateReputationEntityCustomerManagedStatusCommandInput
   | UpdateReputationEntityPolicyCommandInput;
 
@@ -588,6 +610,7 @@ export type ServiceOutputTypes =
   | CreateCustomVerificationEmailTemplateCommandOutput
   | CreateDedicatedIpPoolCommandOutput
   | CreateDeliverabilityTestReportCommandOutput
+  | CreateDnsSetupUrlCommandOutput
   | CreateEmailIdentityCommandOutput
   | CreateEmailIdentityPolicyCommandOutput
   | CreateEmailTemplateCommandOutput
@@ -629,9 +652,11 @@ export type ServiceOutputTypes =
   | GetEmailIdentityPoliciesCommandOutput
   | GetEmailTemplateCommandOutput
   | GetExportJobCommandOutput
+  | GetHealthCommandOutput
   | GetImportJobCommandOutput
   | GetMessageInsightsCommandOutput
   | GetMultiRegionEndpointCommandOutput
+  | GetRecommendationCommandOutput
   | GetReputationEntityCommandOutput
   | GetSuppressedDestinationCommandOutput
   | GetTenantCommandOutput
@@ -648,6 +673,7 @@ export type ServiceOutputTypes =
   | ListExportJobsCommandOutput
   | ListImportJobsCommandOutput
   | ListMultiRegionEndpointsCommandOutput
+  | ListRecommendationEventsCommandOutput
   | ListRecommendationsCommandOutput
   | ListReputationEntitiesCommandOutput
   | ListResourceTenantsCommandOutput
@@ -693,6 +719,7 @@ export type ServiceOutputTypes =
   | UpdateCustomVerificationEmailTemplateCommandOutput
   | UpdateEmailIdentityPolicyCommandOutput
   | UpdateEmailTemplateCommandOutput
+  | UpdateRecommendationCommandOutput
   | UpdateReputationEntityCustomerManagedStatusCommandOutput
   | UpdateReputationEntityPolicyCommandOutput;
 

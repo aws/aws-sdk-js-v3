@@ -25,6 +25,8 @@ export interface DeleteContactListCommandOutput extends DeleteContactListRespons
 /**
  * Deletes a contact list and all of the contacts on that list.
  *
+ * While a configuration set uses the contact list in its `ContactListOptions`, the request fails.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript

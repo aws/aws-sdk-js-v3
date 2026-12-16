@@ -63,7 +63,7 @@ export interface ListReputationEntitiesCommandOutput extends ListReputationEntit
  * //         LastUpdatedTimestamp: new Date("TIMESTAMP"),
  * //       },
  * //       SendingStatusAggregate: "ENABLED" || "REINSTATED" || "DISABLED",
- * //       ReputationImpact: "LOW" || "HIGH",
+ * //       ReputationImpact: "LOW" || "HIGH" || "NONE" || "MEDIUM" || "CRITICAL",
  * //     },
  * //   ],
  * //   NextToken: "STRING_VALUE",

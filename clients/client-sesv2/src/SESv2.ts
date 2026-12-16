@@ -58,6 +58,11 @@ import {
   CreateDeliverabilityTestReportCommand,
 } from "./commands/CreateDeliverabilityTestReportCommand";
 import {
+  type CreateDnsSetupUrlCommandInput,
+  type CreateDnsSetupUrlCommandOutput,
+  CreateDnsSetupUrlCommand,
+} from "./commands/CreateDnsSetupUrlCommand";
+import {
   type CreateEmailIdentityCommandInput,
   type CreateEmailIdentityCommandOutput,
   CreateEmailIdentityCommand,
@@ -262,6 +267,7 @@ import {
   type GetExportJobCommandOutput,
   GetExportJobCommand,
 } from "./commands/GetExportJobCommand";
+import { type GetHealthCommandInput, type GetHealthCommandOutput, GetHealthCommand } from "./commands/GetHealthCommand";
 import {
   type GetImportJobCommandInput,
   type GetImportJobCommandOutput,
@@ -277,6 +283,11 @@ import {
   type GetMultiRegionEndpointCommandOutput,
   GetMultiRegionEndpointCommand,
 } from "./commands/GetMultiRegionEndpointCommand";
+import {
+  type GetRecommendationCommandInput,
+  type GetRecommendationCommandOutput,
+  GetRecommendationCommand,
+} from "./commands/GetRecommendationCommand";
 import {
   type GetReputationEntityCommandInput,
   type GetReputationEntityCommandOutput,
@@ -353,6 +364,11 @@ import {
   type ListMultiRegionEndpointsCommandOutput,
   ListMultiRegionEndpointsCommand,
 } from "./commands/ListMultiRegionEndpointsCommand";
+import {
+  type ListRecommendationEventsCommandInput,
+  type ListRecommendationEventsCommandOutput,
+  ListRecommendationEventsCommand,
+} from "./commands/ListRecommendationEventsCommand";
 import {
   type ListRecommendationsCommandInput,
   type ListRecommendationsCommandOutput,
@@ -575,6 +591,11 @@ import {
   UpdateEmailTemplateCommand,
 } from "./commands/UpdateEmailTemplateCommand";
 import {
+  type UpdateRecommendationCommandInput,
+  type UpdateRecommendationCommandOutput,
+  UpdateRecommendationCommand,
+} from "./commands/UpdateRecommendationCommand";
+import {
   type UpdateReputationEntityCustomerManagedStatusCommandInput,
   type UpdateReputationEntityCustomerManagedStatusCommandOutput,
   UpdateReputationEntityCustomerManagedStatusCommand,
@@ -600,6 +621,7 @@ import { paginateListEmailTemplates } from "./pagination/ListEmailTemplatesPagin
 import { paginateListExportJobs } from "./pagination/ListExportJobsPaginator";
 import { paginateListImportJobs } from "./pagination/ListImportJobsPaginator";
 import { paginateListMultiRegionEndpoints } from "./pagination/ListMultiRegionEndpointsPaginator";
+import { paginateListRecommendationEvents } from "./pagination/ListRecommendationEventsPaginator";
 import { paginateListRecommendations } from "./pagination/ListRecommendationsPaginator";
 import { paginateListReputationEntities } from "./pagination/ListReputationEntitiesPaginator";
 import { paginateListResourceTenants } from "./pagination/ListResourceTenantsPaginator";
@@ -619,6 +641,7 @@ const commands = {
   CreateCustomVerificationEmailTemplateCommand,
   CreateDedicatedIpPoolCommand,
   CreateDeliverabilityTestReportCommand,
+  CreateDnsSetupUrlCommand,
   CreateEmailIdentityCommand,
   CreateEmailIdentityPolicyCommand,
   CreateEmailTemplateCommand,
@@ -660,9 +683,11 @@ const commands = {
   GetEmailIdentityPoliciesCommand,
   GetEmailTemplateCommand,
   GetExportJobCommand,
+  GetHealthCommand,
   GetImportJobCommand,
   GetMessageInsightsCommand,
   GetMultiRegionEndpointCommand,
+  GetRecommendationCommand,
   GetReputationEntityCommand,
   GetSuppressedDestinationCommand,
   GetTenantCommand,
@@ -679,6 +704,7 @@ const commands = {
   ListExportJobsCommand,
   ListImportJobsCommand,
   ListMultiRegionEndpointsCommand,
+  ListRecommendationEventsCommand,
   ListRecommendationsCommand,
   ListReputationEntitiesCommand,
   ListResourceTenantsCommand,
@@ -724,6 +750,7 @@ const commands = {
   UpdateCustomVerificationEmailTemplateCommand,
   UpdateEmailIdentityPolicyCommand,
   UpdateEmailTemplateCommand,
+  UpdateRecommendationCommand,
   UpdateReputationEntityCustomerManagedStatusCommand,
   UpdateReputationEntityPolicyCommand,
 };
@@ -742,6 +769,7 @@ const paginators = {
   paginateListExportJobs,
   paginateListImportJobs,
   paginateListMultiRegionEndpoints,
+  paginateListRecommendationEvents,
   paginateListRecommendations,
   paginateListReputationEntities,
   paginateListResourceTenants,
@@ -926,6 +954,23 @@ export interface SESv2 {
     args: CreateDeliverabilityTestReportCommandInput,
     options: SESv2RequestOptions,
     cb: (err: any, data?: CreateDeliverabilityTestReportCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link CreateDnsSetupUrlCommand}
+   */
+  createDnsSetupUrl(
+    args: CreateDnsSetupUrlCommandInput,
+    options?: SESv2RequestOptions
+  ): Promise<CreateDnsSetupUrlCommandOutput>;
+  createDnsSetupUrl(
+    args: CreateDnsSetupUrlCommandInput,
+    cb: (err: any, data?: CreateDnsSetupUrlCommandOutput) => void
+  ): void;
+  createDnsSetupUrl(
+    args: CreateDnsSetupUrlCommandInput,
+    options: SESv2RequestOptions,
+    cb: (err: any, data?: CreateDnsSetupUrlCommandOutput) => void
   ): void;
 
   /**
@@ -1629,6 +1674,24 @@ export interface SESv2 {
   ): void;
 
   /**
+   * @see {@link GetHealthCommand}
+   */
+  getHealth(): Promise<GetHealthCommandOutput>;
+  getHealth(
+    args: GetHealthCommandInput,
+    options?: SESv2RequestOptions
+  ): Promise<GetHealthCommandOutput>;
+  getHealth(
+    args: GetHealthCommandInput,
+    cb: (err: any, data?: GetHealthCommandOutput) => void
+  ): void;
+  getHealth(
+    args: GetHealthCommandInput,
+    options: SESv2RequestOptions,
+    cb: (err: any, data?: GetHealthCommandOutput) => void
+  ): void;
+
+  /**
    * @see {@link GetImportJobCommand}
    */
   getImportJob(
@@ -1677,6 +1740,23 @@ export interface SESv2 {
     args: GetMultiRegionEndpointCommandInput,
     options: SESv2RequestOptions,
     cb: (err: any, data?: GetMultiRegionEndpointCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link GetRecommendationCommand}
+   */
+  getRecommendation(
+    args: GetRecommendationCommandInput,
+    options?: SESv2RequestOptions
+  ): Promise<GetRecommendationCommandOutput>;
+  getRecommendation(
+    args: GetRecommendationCommandInput,
+    cb: (err: any, data?: GetRecommendationCommandOutput) => void
+  ): void;
+  getRecommendation(
+    args: GetRecommendationCommandInput,
+    options: SESv2RequestOptions,
+    cb: (err: any, data?: GetRecommendationCommandOutput) => void
   ): void;
 
   /**
@@ -1959,6 +2039,23 @@ export interface SESv2 {
     args: ListMultiRegionEndpointsCommandInput,
     options: SESv2RequestOptions,
     cb: (err: any, data?: ListMultiRegionEndpointsCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link ListRecommendationEventsCommand}
+   */
+  listRecommendationEvents(
+    args: ListRecommendationEventsCommandInput,
+    options?: SESv2RequestOptions
+  ): Promise<ListRecommendationEventsCommandOutput>;
+  listRecommendationEvents(
+    args: ListRecommendationEventsCommandInput,
+    cb: (err: any, data?: ListRecommendationEventsCommandOutput) => void
+  ): void;
+  listRecommendationEvents(
+    args: ListRecommendationEventsCommandInput,
+    options: SESv2RequestOptions,
+    cb: (err: any, data?: ListRecommendationEventsCommandOutput) => void
   ): void;
 
   /**
@@ -2734,6 +2831,23 @@ export interface SESv2 {
   ): void;
 
   /**
+   * @see {@link UpdateRecommendationCommand}
+   */
+  updateRecommendation(
+    args: UpdateRecommendationCommandInput,
+    options?: SESv2RequestOptions
+  ): Promise<UpdateRecommendationCommandOutput>;
+  updateRecommendation(
+    args: UpdateRecommendationCommandInput,
+    cb: (err: any, data?: UpdateRecommendationCommandOutput) => void
+  ): void;
+  updateRecommendation(
+    args: UpdateRecommendationCommandInput,
+    options: SESv2RequestOptions,
+    cb: (err: any, data?: UpdateRecommendationCommandOutput) => void
+  ): void;
+
+  /**
    * @see {@link UpdateReputationEntityCustomerManagedStatusCommand}
    */
   updateReputationEntityCustomerManagedStatus(
@@ -2920,6 +3034,17 @@ export interface SESv2 {
     args?: ListMultiRegionEndpointsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
   ): Paginator<ListMultiRegionEndpointsCommandOutput>;
+
+  /**
+   * @see {@link ListRecommendationEventsCommand}
+   * @param args - command input.
+   * @param paginationConfig - optional pagination config.
+   * @returns AsyncIterable of {@link ListRecommendationEventsCommandOutput}.
+   */
+  paginateListRecommendationEvents(
+    args: ListRecommendationEventsCommandInput,
+    paginationConfig?: Omit<PaginationConfiguration, "client">
+  ): Paginator<ListRecommendationEventsCommandOutput>;
 
   /**
    * @see {@link ListRecommendationsCommand}

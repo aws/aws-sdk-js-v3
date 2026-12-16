@@ -5,7 +5,7 @@ import { _ep0, _mw0, command } from "../commandBuilder";
 import type {
   PutConfigurationSetDeliveryOptionsRequest,
   PutConfigurationSetDeliveryOptionsResponse,
-} from "../models/models_0";
+} from "../models/models_1";
 import { PutConfigurationSetDeliveryOptions$ } from "../schemas/schemas_0";
 
 /**
@@ -26,8 +26,8 @@ export interface PutConfigurationSetDeliveryOptionsCommandInput extends PutConfi
 export interface PutConfigurationSetDeliveryOptionsCommandOutput extends PutConfigurationSetDeliveryOptionsResponse, __MetadataBearer {}
 
 /**
- * Associate a configuration set with a dedicated IP pool. You can use dedicated IP pools to create groups of dedicated IP addresses for
- * sending specific types of email.
+ * Specify the delivery options for a configuration set. You can associate the configuration set with a dedicated IP pool, and set its TLS
+ * policy, maximum delivery time, and shared pool delivery mode.
  *
  * @example
  * Use a bare-bones client and the command you need to make an API call.

@@ -80,6 +80,7 @@ export interface GetAccountCommandOutput extends GetAccountResponse, __MetadataB
  * //     },
  * //     GuardianAttributes: { // GuardianAttributes
  * //       OptimizedSharedDelivery: "ENABLED" || "DISABLED",
+ * //       ActionMode: "MANUAL" || "AUTO",
  * //     },
  * //   },
  * //   PricingAttributes: { // PricingAttributes

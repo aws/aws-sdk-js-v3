@@ -46,6 +46,7 @@ export interface GetContactListCommandOutput extends GetContactListResponse, __M
  * //       DisplayName: "STRING_VALUE", // required
  * //       Description: "STRING_VALUE",
  * //       DefaultSubscriptionStatus: "OPT_IN" || "OPT_OUT", // required
+ * //       SubscriptionManagement: "ENABLED" || "DISABLED",
  * //     },
  * //   ],
  * //   Description: "STRING_VALUE",
@@ -57,6 +58,12 @@ export interface GetContactListCommandOutput extends GetContactListResponse, __M
  * //       Value: "STRING_VALUE", // required
  * //     },
  * //   ],
+ * //   AttributesSchemaDetails: { // ContactAttributesSchemaDetailsMap
+ * //     "<keys>": { // ContactAttributesSchemaDetail
+ * //       Type: "STRING" || "NUMBER" || "BOOLEAN" || "DATE", // required
+ * //       Status: "PENDING" || "ACTIVE", // required
+ * //     },
+ * //   },
  * // };
  *
  * ```

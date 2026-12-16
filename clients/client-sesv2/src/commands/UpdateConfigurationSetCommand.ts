@@ -56,6 +56,13 @@ export interface UpdateConfigurationSetCommandOutput extends UpdateConfiguration
  *       ReplyRuleSetArn: "STRING_VALUE",
  *     },
  *   },
+ *   ContactListOptions: { // ContactListOptions Union: only one key present
+ *     NoContactListOptions: {},
+ *     ListManagementOptions: { // ConfigurationSetListManagementOptions
+ *       ContactListName: "STRING_VALUE", // required
+ *       TopicName: "STRING_VALUE",
+ *     },
+ *   },
  * };
  * const command = new UpdateConfigurationSetCommand(input);
  * const response = await client.send(command);

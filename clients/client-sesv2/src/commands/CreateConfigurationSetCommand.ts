@@ -99,6 +99,13 @@ export interface CreateConfigurationSetCommandOutput extends CreateConfiguration
  *       },
  *     },
  *   },
+ *   ContactListOptions: { // ContactListOptions Union: only one key present
+ *     NoContactListOptions: {},
+ *     ListManagementOptions: { // ConfigurationSetListManagementOptions
+ *       ContactListName: "STRING_VALUE", // required
+ *       TopicName: "STRING_VALUE",
+ *     },
+ *   },
  * };
  * const command = new CreateConfigurationSetCommand(input);
  * const response = await client.send(command);

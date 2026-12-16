@@ -47,6 +47,7 @@ export interface UpdateContactCommandOutput extends UpdateContactResponse, __Met
  *   ],
  *   UnsubscribeAll: true || false,
  *   AttributesData: "STRING_VALUE",
+ *   DefaultSubscriptionStatus: "INHERIT" || "OPT_OUT",
  * };
  * const command = new UpdateContactCommand(input);
  * const response = await client.send(command);

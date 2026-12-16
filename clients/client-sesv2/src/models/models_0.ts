@@ -7,9 +7,18 @@ import type {
   BounceType,
   BulkEmailStatus,
   ConfigurationSetFilterKey,
+  ContactAttributeBooleanOperator,
+  ContactAttributeDateOperator,
+  ContactAttributeExistenceOperator,
+  ContactAttributeLogicalOperator,
+  ContactAttributeNumberOperator,
+  ContactAttributesSchemaStatus,
+  ContactAttributeStringOperator,
+  ContactAttributeType,
   ContactLanguage,
   ContactListImportAction,
   DataFormat,
+  DefaultContactSubscriptionStatus,
   DeliverabilityDashboardAccountStatus,
   DeliverabilityTestStatus,
   DeliveryEventType,
@@ -17,11 +26,17 @@ import type {
   DkimSigningAttributesOrigin,
   DkimSigningKeyLength,
   DkimStatus,
+  DnsSetupRecordsOutcome,
+  DnsSetupSkipReason,
   EmailAddressInsightsConfidenceVerdict,
+  EmailAddressValidationConfidenceVerdictThreshold,
   EngagementEventType,
   EventType,
   ExportSourceType,
   FeatureStatus,
+  HealthStatus,
+  HealthStatusReason,
+  HealthVitalName,
   HttpsPolicy,
   IdentityCertificateStatus,
   IdentityFilterKey,
@@ -29,8 +44,6 @@ import type {
   ImportDestinationType,
   JobStatus,
   ListRecommendationsFilterKey,
-  ListTenantResourcesFilterKey,
-  ListTenantsFilterKey,
   MailFromDomainStatus,
   MailType,
   Metric,
@@ -39,17 +52,22 @@ import type {
   MetricNamespace,
   PricingPlan,
   QueryErrorCode,
+  RecommendationActionMode,
+  RecommendationActionReversibility,
+  RecommendationActionStatus,
+  RecommendationActionType,
+  RecommendationEventType,
   RecommendationImpact,
   RecommendationStatus,
   RecommendationType,
   ReputationEntityFilterKey,
   ReputationEntityType,
-  ResourceType,
   ReviewStatus,
   ScalingMode,
   SendingStatus,
   SharedPoolDeliveryMode,
   SignatureFormat,
+  SortOrder,
   Status,
   SubscriptionStatus,
   SuppressionConfidenceVerdictThreshold,
@@ -1003,6 +1021,28 @@ export interface ConfigurationOverrides {
 }
 
 /**
+ * An object that contains the contact list, and optionally the topic, that Amazon SES applies to emails that you send using a
+ * configuration set. It has the same members as the `ListManagementOptions` of a send request.
+ *
+ * @public
+ */
+export interface ConfigurationSetListManagementOptions {
+  /**
+   * The name of the contact list.
+   *
+   * @public
+   */
+  ContactListName: string | undefined;
+
+  /**
+   * The name of the topic.
+   *
+   * @public
+   */
+  TopicName?: string | undefined;
+}
+
+/**
  * The contact's preference for being opted-in to or opted-out of a topic.
  *
  * @public
@@ -1037,14 +1077,15 @@ export interface Contact {
   EmailAddress?: string | undefined;
 
   /**
-   * The contact's preference for being opted-in to or opted-out of a topic.
+   * The contact's preference for being opted-in to or opted-out of a topic. This list doesn't include topics whose `SubscriptionManagement`
+   * is `DISABLED`.
    *
    * @public
    */
   TopicPreferences?: TopicPreference[] | undefined;
 
   /**
-   * The default topic preferences applied to the contact.
+   * The default topic preferences applied to the contact. This list doesn't include topics whose `SubscriptionManagement` is `DISABLED`.
    *
    * @public
    */
@@ -1058,11 +1099,389 @@ export interface Contact {
   UnsubscribeAll?: boolean | undefined;
 
   /**
+   * The attribute data attached to the contact. In a `ListContacts` response, this value contains only the attributes that the request
+   * names in `AttributesToGet`. Without `AttributesToGet`, `ListContacts` doesn't return attribute data, even if the request contains an
+   * `AttributeFilter`.
+   *
+   * @public
+   */
+  AttributesData?: string | undefined;
+
+  /**
    * A timestamp noting the last time the contact's information was updated.
    *
    * @public
    */
   LastUpdatedTimestamp?: Date | undefined;
+
+  /**
+   * The time at or after which Amazon SES deletes the contact, unless the contact opts in to a topic or you set `DefaultSubscriptionStatus`
+   * to `INHERIT`. `ListContacts` can omit this value, so a missing value doesn't mean that Amazon SES keeps the contact. To check, call
+   * `GetContact`.
+   *
+   * @public
+   */
+  ContactExpiryTime?: Date | undefined;
+
+  /**
+   * The default subscription status of the contact. `ListContacts` can omit this value. A missing value means that the value isn't known.
+   * It doesn't mean `INHERIT`.
+   *
+   * @public
+   */
+  DefaultSubscriptionStatus?: DefaultContactSubscriptionStatus | undefined;
+}
+
+/**
+ * An expression that tests the value of a boolean attribute.
+ *
+ * @public
+ */
+export interface ContactAttributeBooleanExpression {
+  /**
+   * The name of the attribute.
+   *
+   * @public
+   */
+  AttributeName: string | undefined;
+
+  /**
+   * The operator to apply. `IS_TRUE` matches contacts whose attribute is true. `IS_FALSE` matches contacts that have the attribute and
+   * whose attribute is false.
+   *
+   * @public
+   */
+  Operator: ContactAttributeBooleanOperator | undefined;
+}
+
+/**
+ * An expression that compares a date attribute with a timestamp.
+ *
+ * @public
+ */
+export interface ContactAttributeDateExpression {
+  /**
+   * The name of the attribute.
+   *
+   * @public
+   */
+  AttributeName: string | undefined;
+
+  /**
+   * The operator to apply. `BEFORE` matches contacts whose attribute is before `Value`. `AFTER` matches contacts whose attribute is after
+   * `Value`.
+   *
+   * @public
+   */
+  Operator: ContactAttributeDateOperator | undefined;
+
+  /**
+   * The timestamp to compare the attribute with.
+   *
+   * @public
+   */
+  Value: Date | undefined;
+}
+
+/**
+ * An expression that tests whether a contact has an attribute.
+ *
+ * @public
+ */
+export interface ContactAttributeExistenceExpression {
+  /**
+   * The name of the attribute.
+   *
+   * @public
+   */
+  AttributeName: string | undefined;
+
+  /**
+   * The operator to apply. `EXISTS` matches contacts that have the attribute. `NOT_EXISTS` matches contacts that don't have the attribute.
+   *
+   * @public
+   */
+  Operator: ContactAttributeExistenceOperator | undefined;
+}
+
+/**
+ * An expression that compares a number attribute with one or more values.
+ *
+ * For the `EQUALS` and `NOT_EQUALS` operators, specify `Values` and not `Value`. For the other operators, specify `Value` and not
+ * `Values`. Amazon SES API v2 rejects any other combination with a `BadRequestException`.
+ *
+ * @public
+ */
+export interface ContactAttributeNumberExpression {
+  /**
+   * The name of the attribute.
+   *
+   * @public
+   */
+  AttributeName: string | undefined;
+
+  /**
+   * The operator to apply. The following are the possible values:
+   *
+   * - `EQUALS` – The attribute equals at least one of the `Values`.
+   * - `NOT_EQUALS` – The contact has the attribute, and the attribute equals none of the `Values`.
+   * - `GREATER_THAN`, `GREATER_THAN_OR_EQUAL`, `LESS_THAN`, and `LESS_THAN_OR_EQUAL` – The attribute is greater than, greater than or equal
+   *   to, less than, or less than or equal to `Value`, respectively.
+   *
+   * @public
+   */
+  Operator: ContactAttributeNumberOperator | undefined;
+
+  /**
+   * The values to compare the attribute with, for the `EQUALS` and `NOT_EQUALS` operators. You can specify from 1 to 10 values.
+   *
+   * @public
+   */
+  Values?: number[] | undefined;
+
+  /**
+   * The value to compare the attribute with, for the `GREATER_THAN`, `GREATER_THAN_OR_EQUAL`, `LESS_THAN`, and `LESS_THAN_OR_EQUAL`
+   * operators.
+   *
+   * @public
+   */
+  Value?: number | undefined;
+}
+
+/**
+ * An expression that compares a string attribute with one or more values.
+ *
+ * @public
+ */
+export interface ContactAttributeStringExpression {
+  /**
+   * The name of the attribute.
+   *
+   * @public
+   */
+  AttributeName: string | undefined;
+
+  /**
+   * The operator to apply. The following are the possible values:
+   *
+   * - `EQUALS` – The attribute equals at least one of the values.
+   * - `NOT_EQUALS` – The contact has the attribute, and the attribute equals none of the values.
+   * - `CONTAINS` – The attribute contains at least one of the values. Each value must have at least 3 characters, or Amazon SES API v2
+   *   rejects the request with a `BadRequestException`.
+   * - `NOT_CONTAINS` – The contact has the attribute, and the attribute contains none of the values.
+   *
+   * @public
+   */
+  Operator: ContactAttributeStringOperator | undefined;
+
+  /**
+   * The values to compare the attribute with. You can specify from 1 to 10 values, and each value can have from 1 to 256 characters.
+   *
+   * @public
+   */
+  Values: string[] | undefined;
+}
+
+/**
+ * An expression on one contact attribute. This is a union type, so you specify exactly one of its members.
+ *
+ * Every `Operator` value except `NOT_EXISTS` matches only contacts that have the attribute. This includes `NOT_EQUALS`, `NOT_CONTAINS`,
+ * and `IS_FALSE`. To also match contacts that don't have the attribute, add an `ExistenceExpression` whose `Operator` is `NOT_EXISTS` to
+ * the same filter group, and set the `LogicalOperator` of the filter group to `OR`.
+ *
+ * Amazon SES API v2 rejects the request with a `BadRequestException`, and returns no contacts, if an expression names one of the
+ * following attributes:
+ *
+ * - An attribute that isn't in the contact attributes schema of the contact list. If the contact list has no schema, this applies to
+ *   every attribute.
+ * - An attribute whose status is `PENDING`.
+ * - An attribute whose type in the schema doesn't match the type of the expression. An `ExistenceExpression` accepts an attribute of any
+ *   type.
+ *
+ * An attribute name that starts with `ses:` is an Amazon SES attribute, and the preceding schema rules don't apply to it. The name must
+ * be a supported Amazon SES attribute, the expression must match the type of that attribute unless it is an `ExistenceExpression`, and
+ * the attribute must support the `Operator` value. Otherwise, Amazon SES API v2 rejects the request with a `BadRequestException`.
+ *
+ * @public
+ */
+export type ContactAttributeExpression =
+  | ContactAttributeExpression.BooleanExpressionMember
+  | ContactAttributeExpression.DateExpressionMember
+  | ContactAttributeExpression.ExistenceExpressionMember
+  | ContactAttributeExpression.NumberExpressionMember
+  | ContactAttributeExpression.StringExpressionMember
+  | ContactAttributeExpression.$UnknownMember;
+
+/**
+ * @public
+ */
+export namespace ContactAttributeExpression {
+  /**
+   * An expression on an attribute of type `STRING`.
+   *
+   * @public
+   */
+  export interface StringExpressionMember {
+    StringExpression: ContactAttributeStringExpression;
+    NumberExpression?: never;
+    BooleanExpression?: never;
+    DateExpression?: never;
+    ExistenceExpression?: never;
+    $unknown?: never;
+  }
+
+  /**
+   * An expression on an attribute of type `NUMBER`.
+   *
+   * @public
+   */
+  export interface NumberExpressionMember {
+    StringExpression?: never;
+    NumberExpression: ContactAttributeNumberExpression;
+    BooleanExpression?: never;
+    DateExpression?: never;
+    ExistenceExpression?: never;
+    $unknown?: never;
+  }
+
+  /**
+   * An expression on an attribute of type `BOOLEAN`.
+   *
+   * @public
+   */
+  export interface BooleanExpressionMember {
+    StringExpression?: never;
+    NumberExpression?: never;
+    BooleanExpression: ContactAttributeBooleanExpression;
+    DateExpression?: never;
+    ExistenceExpression?: never;
+    $unknown?: never;
+  }
+
+  /**
+   * An expression on an attribute of type `DATE`.
+   *
+   * @public
+   */
+  export interface DateExpressionMember {
+    StringExpression?: never;
+    NumberExpression?: never;
+    BooleanExpression?: never;
+    DateExpression: ContactAttributeDateExpression;
+    ExistenceExpression?: never;
+    $unknown?: never;
+  }
+
+  /**
+   * An expression that tests whether a contact has an attribute, for an attribute of any type.
+   *
+   * @public
+   */
+  export interface ExistenceExpressionMember {
+    StringExpression?: never;
+    NumberExpression?: never;
+    BooleanExpression?: never;
+    DateExpression?: never;
+    ExistenceExpression: ContactAttributeExistenceExpression;
+    $unknown?: never;
+  }
+
+  /**
+   * @public
+   */
+  export interface $UnknownMember {
+    StringExpression?: never;
+    NumberExpression?: never;
+    BooleanExpression?: never;
+    DateExpression?: never;
+    ExistenceExpression?: never;
+    $unknown: [string, any];
+  }
+
+  /**
+   * @deprecated unused in schema-serde mode.
+   *
+   */
+  export interface Visitor<T> {
+    StringExpression: (value: ContactAttributeStringExpression) => T;
+    NumberExpression: (value: ContactAttributeNumberExpression) => T;
+    BooleanExpression: (value: ContactAttributeBooleanExpression) => T;
+    DateExpression: (value: ContactAttributeDateExpression) => T;
+    ExistenceExpression: (value: ContactAttributeExistenceExpression) => T;
+    _: (name: string, value: any) => T;
+  }
+}
+
+/**
+ * A group of expressions on contact attributes.
+ *
+ * @public
+ */
+export interface ContactAttributeFilterGroup {
+  /**
+   * The operator that combines the expressions of the filter group. If the value is `AND`, a contact must match every expression. If the
+   * value is `OR`, a contact must match at least one expression.
+   *
+   * @public
+   */
+  LogicalOperator: ContactAttributeLogicalOperator | undefined;
+
+  /**
+   * The expressions of the filter group. You can specify from 1 to 30 expressions. The filter can have at most 30 expressions across all of
+   * its filter groups.
+   *
+   * @public
+   */
+  Expressions: ContactAttributeExpression[] | undefined;
+}
+
+/**
+ * A filter that selects contacts by the values of their contact attributes. The filter contains from 1 to 5 filter groups, and each
+ * filter group contains from 1 to 30 expressions. If the filter contains more than 30 expressions in total across all of its filter
+ * groups, or more than 30 `CONTAINS` values in total, Amazon SES API v2 rejects the request with a `BadRequestException`.
+ *
+ * @public
+ */
+export interface ContactAttributeFilter {
+  /**
+   * The operator that combines the filter groups. If the value is `AND`, a contact must match every filter group. If the value is `OR`, a
+   * contact must match at least one filter group.
+   *
+   * @public
+   */
+  LogicalOperator: ContactAttributeLogicalOperator | undefined;
+
+  /**
+   * The filter groups of the filter. You can specify from 1 to 5 filter groups.
+   *
+   * @public
+   */
+  FilterGroups: ContactAttributeFilterGroup[] | undefined;
+}
+
+/**
+ * The details of an attribute in the contact attributes schema of a contact list.
+ *
+ * @public
+ */
+export interface ContactAttributesSchemaDetail {
+  /**
+   * The type of the attribute: `STRING`, `NUMBER`, `BOOLEAN`, or `DATE`.
+   *
+   * @public
+   */
+  Type: ContactAttributeType | undefined;
+
+  /**
+   * The status of the attribute. The following are the possible values:
+   *
+   * - `PENDING` – Amazon SES API v2 is indexing the existing contacts of the contact list for this attribute. You can't filter contacts by
+   *   the attribute yet.
+   * - `ACTIVE` – You can filter contacts by the attribute.
+   *
+   * @public
+   */
+  Status: ContactAttributesSchemaStatus | undefined;
 }
 
 /**
@@ -1087,6 +1506,37 @@ export interface ContactList {
 }
 
 /**
+ * An object that defines the email address validation options for a contact list import job.
+ *
+ * When validation is enabled, Amazon SES doesn't import a contact whose email address is on the account-level suppression list, or whose
+ * email address validation confidence is below `ConfidenceVerdictThreshold`. Each contact that isn't imported is counted in
+ * `FailedRecordsCount` and listed, with the reason, in the failed records file of the import job.
+ *
+ * To create an import job with validation enabled, you need permission for `ses:GetEmailAddressInsights` and
+ * `ses:GetSuppressedDestination`, in addition to `ses:CreateImportJob`.
+ *
+ * @public
+ */
+export interface EmailAddressValidation {
+  /**
+   * Specifies whether Amazon SES validates the email addresses of the import job. If the value is `ENABLED`, Amazon SES validates each
+   * email address before it imports the contact. If the value is `DISABLED`, Amazon SES imports the contacts without validation and ignores
+   * `ConfidenceVerdictThreshold`.
+   *
+   * @public
+   */
+  Status: FeatureStatus | undefined;
+
+  /**
+   * The lowest email address validation confidence for which Amazon SES imports a contact. If you don't specify a value, Amazon SES uses
+   * `MANAGED`.
+   *
+   * @public
+   */
+  ConfidenceVerdictThreshold?: EmailAddressValidationConfidenceVerdictThreshold | undefined;
+}
+
+/**
  * An object that contains details about the action of a contact list.
  *
  * @public
@@ -1108,10 +1558,92 @@ export interface ContactListDestination {
    * @public
    */
   ContactListImportAction: ContactListImportAction | undefined;
+
+  /**
+   * The email address validation options for the import job. Use these options to import only the contacts whose email addresses meet a
+   * confidence threshold. You can specify these options only when `ContactListImportAction` is `PUT`. Otherwise, Amazon SES API v2 rejects
+   * the request with a `BadRequestException`.
+   *
+   * @public
+   */
+  EmailAddressValidation?: EmailAddressValidation | undefined;
 }
 
 /**
- * Used to associate a configuration set with a dedicated IP pool.
+ * Specifies that Amazon SES applies no contact list or topic to emails that you send using a configuration set.
+ *
+ * @public
+ */
+export interface NoContactListOptions {}
+
+/**
+ * Specifies the contact list, and optionally the topic, that Amazon SES applies to emails that you send using a configuration set. This
+ * is a union type, so you specify exactly one of its members.
+ *
+ * For each email that you send, the `SubscriptionManagement` setting of the topic determines whether Amazon SES manages subscriptions for
+ * the email.
+ *
+ * While a configuration set uses a contact list, a `DeleteContactList` request for that list fails with a `BadRequestException`. While a
+ * configuration set uses a topic, an `UpdateContactList` request that removes that topic fails with a `BadRequestException`. To release
+ * the list, set each configuration set that uses it to `NoContactListOptions`, or delete the configuration set. To release the topic, set
+ * each configuration set that uses it to `NoContactListOptions` or to a different topic, or delete the configuration set.
+ *
+ * @public
+ */
+export type ContactListOptions =
+  | ContactListOptions.ListManagementOptionsMember
+  | ContactListOptions.NoContactListOptionsMember
+  | ContactListOptions.$UnknownMember;
+
+/**
+ * @public
+ */
+export namespace ContactListOptions {
+  /**
+   * Specifies that Amazon SES applies no contact list or topic to emails that you send using the configuration set.
+   *
+   * @public
+   */
+  export interface NoContactListOptionsMember {
+    NoContactListOptions: NoContactListOptions;
+    ListManagementOptions?: never;
+    $unknown?: never;
+  }
+
+  /**
+   * The contact list, and optionally the topic, to apply to emails that you send using the configuration set.
+   *
+   * @public
+   */
+  export interface ListManagementOptionsMember {
+    NoContactListOptions?: never;
+    ListManagementOptions: ConfigurationSetListManagementOptions;
+    $unknown?: never;
+  }
+
+  /**
+   * @public
+   */
+  export interface $UnknownMember {
+    NoContactListOptions?: never;
+    ListManagementOptions?: never;
+    $unknown: [string, any];
+  }
+
+  /**
+   * @deprecated unused in schema-serde mode.
+   *
+   */
+  export interface Visitor<T> {
+    NoContactListOptions: (value: NoContactListOptions) => T;
+    ListManagementOptions: (value: ConfigurationSetListManagementOptions) => T;
+    _: (name: string, value: any) => T;
+  }
+}
+
+/**
+ * The delivery options that apply to email that you send with a configuration set. They include the dedicated IP pool, the TLS policy,
+ * the maximum delivery time, and the shared pool delivery mode.
  *
  * @public
  */
@@ -1655,6 +2187,20 @@ export interface CreateConfigurationSetRequest {
    * @public
    */
   MessageSecurityOptions?: MessageSecurityOptions | undefined;
+
+  /**
+   * An object that contains the contact list, and optionally the topic, that Amazon SES applies to emails that you send using the
+   * configuration set.
+   *
+   * If the contact list or the topic that you specify doesn't exist, the request fails with a `NotFoundException`.
+   *
+   * When you specify a contact list, Amazon SES API v2 authorizes the request against both the configuration set and the contact list. Your
+   * IAM policy must allow `ses:CreateConfigurationSet` on the contact list's ARN as well as on the configuration set's ARN. Otherwise, the
+   * request fails with an `AccessDeniedException`.
+   *
+   * @public
+   */
+  ContactListOptions?: ContactListOptions | undefined;
 }
 
 /**
@@ -1872,11 +2418,30 @@ export interface CreateContactRequest {
   UnsubscribeAll?: boolean | undefined;
 
   /**
-   * The attribute data attached to a contact.
+   * The attribute data attached to a contact. The value can have a maximum of 1,000 characters.
+   *
+   * If the contact list has a non-empty contact attributes schema, Amazon SES API v2 rejects the request with a `BadRequestException` and
+   * doesn't create the contact in any of the following cases:
+   *
+   * - The attribute data isn't a single JSON object. Amazon SES API v2 rejects duplicate keys.
+   * - The attribute data has a key, at any nesting level, that isn't in the schema.
+   * - A schema attribute's value isn't of its declared type. Attribute values can't be arrays. To store several values, use separate
+   *   attributes.
+   * - A nested schema attribute is sent as one dotted key, such as `\{"address.city": "Seattle"\}` instead of
+   *   `\{"address": \{"city": "Seattle"\}\}`.
+   *
+   * Schema attributes are optional, and a null value counts as an absent attribute.
    *
    * @public
    */
   AttributesData?: string | undefined;
+
+  /**
+   * The default subscription status of the contact. If you don't specify a value, the contact uses `INHERIT`.
+   *
+   * @public
+   */
+  DefaultSubscriptionStatus?: DefaultContactSubscriptionStatus | undefined;
 }
 
 /**
@@ -1917,6 +2482,21 @@ export interface Topic {
    * @public
    */
   DefaultSubscriptionStatus: SubscriptionStatus | undefined;
+
+  /**
+   * Specifies whether Amazon SES manages subscriptions for the topic. If the value is `DISABLED`, Amazon SES doesn't add an unsubscribe
+   * link or unsubscribe headers for the topic to your emails, and doesn't check subscriptions to the topic before it sends. If you don't
+   * specify a value, the topic uses `ENABLED`.
+   *
+   * You set this value when you create the topic. An `UpdateContactList` request that specifies a different value for an existing topic
+   * fails. If you don't specify a value, or you specify the stored value, the stored value doesn't change.
+   *
+   * A topic whose value is `DISABLED` isn't in `TopicDefaultPreferences`, and isn't in the `TopicPreferences` of a `GetContact` or
+   * `ListContacts` response, even when the contact has an explicit preference for it. Amazon SES still stores that preference.
+   *
+   * @public
+   */
+  SubscriptionManagement?: FeatureStatus | undefined;
 }
 
 /**
@@ -1950,6 +2530,25 @@ export interface CreateContactListRequest {
    * @public
    */
   Tags?: Tag[] | undefined;
+
+  /**
+   * The contact attributes schema of the contact list. The schema maps each attribute name to its type. If you don't specify a schema, or
+   * you specify an empty map, the contact list has no schema. Each attribute that you declare is `ACTIVE` as soon as the contact list is
+   * created.
+   *
+   * The schema can have a maximum of 20 attributes. An attribute name can have from 1 to 64 characters. It can't contain spaces or other
+   * separator characters, control or format characters, private-use or unassigned characters, or a dollar sign ($). It can't start with
+   * `ses:`. An attribute can't be named `*`, because `ListContacts` reserves that name in `AttributesToGet`. Each type must be `STRING`,
+   * `NUMBER`, `BOOLEAN`, or `DATE`. Amazon SES API v2 rejects a schema that doesn't meet these requirements with a `BadRequestException`.
+   *
+   * In an attribute name, a period (.) separates nesting levels. For example, `address.city` names the `city` value inside `address`,
+   * written as `\{"address": \{"city": ...\}\}`. A name can have at most 5 levels, a level can't be empty or contain `[`, `]`, or `\`, and
+   * a level can't have whitespace at its start or end. In a schema, a name can't also be the parent of another name, such as `address`
+   * together with `address.city`.
+   *
+   * @public
+   */
+  AttributesSchema?: Record<string, ContactAttributeType> | undefined;
 }
 
 /**
@@ -2221,6 +2820,235 @@ export interface CreateDeliverabilityTestReportResponse {
    * @public
    */
   DeliverabilityTestStatus: DeliverabilityTestStatus | undefined;
+}
+
+/**
+ * Requests a BIMI record for the identity, that Amazon SES recommends at `default._bimi` below the domain identity.
+ *
+ * @public
+ */
+export interface DnsSetupBimi {
+  /**
+   * The HTTPS URL of the brand logo to reference in the BIMI record. This value is required when you request a BIMI record.
+   *
+   * @public
+   */
+  LogoUrl: string | undefined;
+
+  /**
+   * The HTTPS URL of the Verified Mark Certificate (VMC) to reference in the BIMI record. This value is optional.
+   *
+   * @public
+   */
+  CertificateUrl?: string | undefined;
+}
+
+/**
+ * Requests the Easy DKIM CNAME records for the identity. To request these records, include this empty structure in the request.
+ *
+ * @public
+ */
+export interface DnsSetupDkim {}
+
+/**
+ * Requests a DMARC record for the identity. To request this record, include this empty structure in the request.
+ *
+ * @public
+ */
+export interface DnsSetupDmarc {}
+
+/**
+ * Requests the MX and SPF records for the identity's custom MAIL FROM domain. To request these records, include this empty structure in
+ * the request.
+ *
+ * @public
+ */
+export interface DnsSetupMailFrom {}
+
+/**
+ * Requests the open and click tracking CNAME record for the identity. Amazon SES recommends this record at `SubdomainPrefix` below the
+ * domain identity.
+ *
+ * @public
+ */
+export interface DnsSetupTracking {
+  /**
+   * The subdomain where the open and click tracking record is published, below the domain identity.
+   *
+   * @public
+   */
+  SubdomainPrefix: string | undefined;
+}
+
+/**
+ * A request to create a DNS setup URL for a domain identity. Supply one block for each Domain Name System (DNS) record set that you want
+ * to request. You must supply at least one of `Dkim`, `MailFrom`, `Dmarc`, `Tracking`, or `Bimi`. If you don't, the request returns a
+ * `BadRequestException`. Every record uses a name at or below the domain identity.
+ *
+ * @public
+ */
+export interface CreateDnsSetupUrlRequest {
+  /**
+   * The domain identity that the DNS records apply to. This must be a domain identity in your account.
+   *
+   * @public
+   */
+  EmailIdentity: string | undefined;
+
+  /**
+   * Include this block to request the Easy DKIM CNAME records for the identity.
+   *
+   * @public
+   */
+  Dkim?: DnsSetupDkim | undefined;
+
+  /**
+   * Include this block to request the MX and Sender Policy Framework (SPF) records for the identity's custom MAIL FROM domain.
+   *
+   * @public
+   */
+  MailFrom?: DnsSetupMailFrom | undefined;
+
+  /**
+   * Include this block to request a Domain-based Message Authentication, Reporting, and Conformance (DMARC) record for the identity. Amazon
+   * SES leaves this record out when a DMARC record already exists at the identity, or at a parent domain whose DMARC policy a receiver
+   * would apply.
+   *
+   * @public
+   */
+  Dmarc?: DnsSetupDmarc | undefined;
+
+  /**
+   * Include this block to request the open and click tracking CNAME record for the identity, at the subdomain that you specify.
+   *
+   * @public
+   */
+  Tracking?: DnsSetupTracking | undefined;
+
+  /**
+   * Include this block to request a Brand Indicators for Message Identification (BIMI) record for the identity, at `default._bimi` below
+   * the domain identity. Amazon SES leaves this record out when a BIMI record already exists there, or is inherited from the identity's
+   * organizational domain.
+   *
+   * @public
+   */
+  Bimi?: DnsSetupBimi | undefined;
+}
+
+/**
+ * The outcome for a single requested record set. The `Reason` field is present only when `Outcome` is `SKIPPED`.
+ *
+ * @public
+ */
+export interface DnsSetupRecordsResult {
+  /**
+   * Specifies whether the records for this set are included in the URL.
+   *
+   * @public
+   */
+  Outcome: DnsSetupRecordsOutcome | undefined;
+
+  /**
+   * The reason the record set was skipped. This field is present only when `Outcome` is `SKIPPED`.
+   *
+   * @public
+   */
+  Reason?: DnsSetupSkipReason | undefined;
+}
+
+/**
+ * The outcome for each requested record set. There is one entry for each block supplied in the request.
+ *
+ * @public
+ */
+export interface DnsSetupRecords {
+  /**
+   * The outcome for the Easy DKIM record set. This entry is present only when you request DKIM. The value can be one of the following:
+   *
+   * - `INCLUDED` – The identity uses Easy DKIM.
+   * - `SKIPPED` with the reason `EXTERNAL_KEY` – The identity doesn't use Easy DKIM for signing.
+   * - `SKIPPED` with the reason `NOT_CONFIGURED` – The identity has no DKIM configured.
+   *
+   * @public
+   */
+  Dkim?: DnsSetupRecordsResult | undefined;
+
+  /**
+   * The outcome for the custom MAIL FROM record set. This entry is present only when you request MAIL FROM. The value can be one of the
+   * following:
+   *
+   * - `INCLUDED` – The identity has a custom MAIL FROM domain below the identity.
+   * - `SKIPPED` with the reason `NOT_CONFIGURED` – The identity has no custom MAIL FROM domain.
+   * - `SKIPPED` with the reason `CONFLICT` – The custom MAIL FROM domain isn't below the identity.
+   *
+   * @public
+   */
+  MailFrom?: DnsSetupRecordsResult | undefined;
+
+  /**
+   * The outcome for the DMARC record set. This entry is present only when you request DMARC. The value can be one of the following:
+   *
+   * - `INCLUDED` – No DMARC record exists at the identity, or at a parent domain whose DMARC policy a receiver would apply.
+   * - `SKIPPED` with the reason `EXISTING_RECORD` – A DMARC record already exists there.
+   * - `SKIPPED` with the reason `CONFLICT` – Amazon SES can't resolve the DNS name.
+   *
+   * @public
+   */
+  Dmarc?: DnsSetupRecordsResult | undefined;
+
+  /**
+   * The outcome for the open and click tracking record set. This entry is present only when you request tracking. The value can be one of
+   * the following:
+   *
+   * - `INCLUDED` – The tracking subdomain holds no record.
+   * - `SKIPPED` with the reason `EXISTING_RECORD` – The tracking subdomain already holds a record.
+   * - `SKIPPED` with the reason `CONFLICT` – The tracking subdomain is the same as the custom MAIL FROM domain, or Amazon SES can't resolve
+   *   the DNS name.
+   *
+   * @public
+   */
+  Tracking?: DnsSetupRecordsResult | undefined;
+
+  /**
+   * The outcome for the BIMI record set. This entry is present only when you request BIMI. The value can be one of the following:
+   *
+   * - `INCLUDED` – No BIMI record exists at `default._bimi` below the identity or inherited from its organizational domain.
+   * - `SKIPPED` with the reason `EXISTING_RECORD` – A BIMI record already exists there.
+   * - `SKIPPED` with the reason `CONFLICT` – Amazon SES can't resolve the DNS name.
+   *
+   * @public
+   */
+  Bimi?: DnsSetupRecordsResult | undefined;
+}
+
+/**
+ * The result of a `CreateDnsSetupUrl` request. The `SetupRecords` field reports the outcome for each requested record set. The `SetupUrl`
+ * field is present only when at least one record set is `INCLUDED`.
+ *
+ * @public
+ */
+export interface CreateDnsSetupUrlResponse {
+  /**
+   * The setup URL to open at the DNS provider to approve the record updates. This field is present only when at least one requested record
+   * set is `INCLUDED`.
+   *
+   * @public
+   */
+  SetupUrl?: string | undefined;
+
+  /**
+   * The outcome for each requested record set. There is one entry for each block that you supplied in the request.
+   *
+   * @public
+   */
+  SetupRecords: DnsSetupRecords | undefined;
+
+  /**
+   * This field contains the name of the DNS provider that Amazon SES identified for the domain.
+   *
+   * @public
+   */
+  DnsProvider?: string | undefined;
 }
 
 /**
@@ -4450,6 +5278,18 @@ export interface GuardianAttributes {
    * @public
    */
   OptimizedSharedDelivery?: FeatureStatus | undefined;
+
+  /**
+   * Eligible accounts can set the action mode for recommendations.
+   *
+   * - `MANUAL` – Every change waits for you to accept it.
+   * - `AUTO` – Amazon SES applies eligible changes itself.
+   *
+   * The default for eligible accounts is `MANUAL`.
+   *
+   * @public
+   */
+  ActionMode?: RecommendationActionMode | undefined;
 }
 
 /**
@@ -4694,6 +5534,14 @@ export interface GetConfigurationSetResponse {
    * @public
    */
   MessageSecurityOptions?: MessageSecurityOptions | undefined;
+
+  /**
+   * An object that contains the contact list, and optionally the topic, that Amazon SES applies to emails that you send using the
+   * configuration set.
+   *
+   * @public
+   */
+  ContactListOptions?: ContactListOptions | undefined;
 }
 
 /**
@@ -4762,14 +5610,15 @@ export interface GetContactResponse {
   EmailAddress?: string | undefined;
 
   /**
-   * The contact's preference for being opted-in to or opted-out of a topic.&gt;
+   * The contact's preference for being opted-in to or opted-out of a topic. This list doesn't include topics whose `SubscriptionManagement`
+   * is `DISABLED`.
    *
    * @public
    */
   TopicPreferences?: TopicPreference[] | undefined;
 
   /**
-   * The default topic preferences applied to the contact.
+   * The default topic preferences applied to the contact. This list doesn't include topics whose `SubscriptionManagement` is `DISABLED`.
    *
    * @public
    */
@@ -4802,6 +5651,21 @@ export interface GetContactResponse {
    * @public
    */
   LastUpdatedTimestamp?: Date | undefined;
+
+  /**
+   * The time at or after which Amazon SES deletes the contact, unless the contact opts in to a topic or you set `DefaultSubscriptionStatus`
+   * to `INHERIT`. If this value is absent, Amazon SES doesn't delete the contact.
+   *
+   * @public
+   */
+  ContactExpiryTime?: Date | undefined;
+
+  /**
+   * The default subscription status of the contact.
+   *
+   * @public
+   */
+  DefaultSubscriptionStatus?: DefaultContactSubscriptionStatus | undefined;
 }
 
 /**
@@ -4861,6 +5725,13 @@ export interface GetContactListResponse {
    * @public
    */
   Tags?: Tag[] | undefined;
+
+  /**
+   * The contact attributes schema of the contact list. The map contains the type and the status of each attribute, keyed by attribute name.
+   *
+   * @public
+   */
+  AttributesSchemaDetails?: Record<string, ContactAttributesSchemaDetail> | undefined;
 }
 
 /**
@@ -5763,6 +6634,129 @@ export interface GetExportJobResponse {
 }
 
 /**
+ * A request to retrieve the health of your account in the current Amazon Web Services Region.
+ *
+ * @public
+ */
+export interface GetHealthRequest {}
+
+/**
+ * One problem that lowers a vital.
+ *
+ * @public
+ */
+export interface HealthIssue {
+  /**
+   * The problem, in one line.
+   *
+   * @public
+   */
+  Title: string | undefined;
+
+  /**
+   * The number of points this issue deducts from the vital's score.
+   *
+   * @public
+   */
+  Points: number | undefined;
+
+  /**
+   * Up to 100 IDs of the recommendations that address this problem, one for each affected resource. `ListRecommendations` with the `VITAL`
+   * and `STATUS` filters returns all matching recommendations for the vital, including recommendations for other issues.
+   *
+   * @public
+   */
+  RecommendationIds: string[] | undefined;
+}
+
+/**
+ * An assessment of one aspect of email deliverability. `READINESS` covers your sending setup, `DELIVERY` covers whether messages reach
+ * recipients' mail servers, and `ENGAGEMENT` covers how recipients respond to your messages.
+ *
+ * @public
+ */
+export interface HealthVital {
+  /**
+   * The name of the vital: `READINESS`, `DELIVERY`, or `ENGAGEMENT`.
+   *
+   * @public
+   */
+  VitalName: HealthVitalName | undefined;
+
+  /**
+   * The status of the vital. Amazon SES returns `HEALTHY`, `WARNING`, or `INSUFFICIENT_DATA`.
+   *
+   * @public
+   */
+  Status: HealthStatus | undefined;
+
+  /**
+   * When present, explains why the vital has the status `INSUFFICIENT_DATA`.
+   *
+   * @public
+   */
+  Reason?: HealthStatusReason | undefined;
+
+  /**
+   * The current score for this vital. Absent when `Status` is `INSUFFICIENT_DATA`.
+   *
+   * @public
+   */
+  Score?: number | undefined;
+
+  /**
+   * The maximum possible score for this vital. For a scored vital, the difference between `MaxScore` and `Score` is the total points
+   * deducted by its issues.
+   *
+   * @public
+   */
+  MaxScore?: number | undefined;
+
+  /**
+   * The issues that lower the vital, one entry for each problem.
+   *
+   * @public
+   */
+  Issues: HealthIssue[] | undefined;
+}
+
+/**
+ * The health of your account.
+ *
+ * @public
+ */
+export interface GetHealthResponse {
+  /**
+   * The health score, out of 100. It is the sum of the vitals' scores, and the vitals' `MaxScore` values add up to 100 when fully scored.
+   * Absent when Amazon SES has no account health score to report.
+   *
+   * @public
+   */
+  Score?: number | undefined;
+
+  /**
+   * The account health status. Amazon SES returns `HEALTHY`, `INFO`, `WARNING`, or `INSUFFICIENT_DATA`.
+   *
+   * @public
+   */
+  Status: HealthStatus | undefined;
+
+  /**
+   * The time when Amazon SES last updated the health of the account.
+   *
+   * @public
+   */
+  LastUpdatedTimestamp?: Date | undefined;
+
+  /**
+   * The deliverability categories that make up your account health score.
+   *
+   * @public
+   */
+  Vitals: HealthVital[] | undefined;
+}
+
+/**
  * Represents a request for information about an import job using the import job ID.
  *
  * @public
@@ -5983,6 +6977,162 @@ export interface GetMultiRegionEndpointResponse {
    * @public
    */
   LastUpdatedTimestamp?: Date | undefined;
+}
+
+/**
+ * A request to retrieve a recommendation.
+ *
+ * @public
+ */
+export interface GetRecommendationRequest {
+  /**
+   * The ID of the recommendation to retrieve.
+   *
+   * @public
+   */
+  RecommendationId: string | undefined;
+}
+
+/**
+ * The change that Amazon SES proposes to fix a recommendation.
+ *
+ * @public
+ */
+export interface RecommendationAction {
+  /**
+   * A description of the proposed change.
+   *
+   * @public
+   */
+  Description: string | undefined;
+
+  /**
+   * Amazon SES returns `SES_MANAGED` for changes it can make. `CUSTOMER_MANAGED` is reserved.
+   *
+   * @public
+   */
+  ActionType: RecommendationActionType | undefined;
+
+  /**
+   * The execution status of the action. Amazon SES returns `PENDING`, `IN_PROGRESS`, or `SUCCESS`. `FAILED` is reserved. `SUCCESS` means
+   * the action completed. The recommendation becomes `FIXED` when its success condition is met. The recommendation's status reflects its
+   * lifecycle, including any decision you record.
+   *
+   * @public
+   */
+  Status: RecommendationActionStatus | undefined;
+
+  /**
+   * Whether the change itself is reversible. Undo through `UpdateRecommendation` is unavailable, including for actions marked `REVERSIBLE`.
+   *
+   * @public
+   */
+  Reversibility?: RecommendationActionReversibility | undefined;
+}
+
+/**
+ * Details about a recommendation, including its deliverability category, success condition, and proposed action.
+ *
+ * @public
+ */
+export interface RecommendationDetails {
+  /**
+   * The ID of the recommendation.
+   *
+   * @public
+   */
+  RecommendationId: string | undefined;
+
+  /**
+   * A one-line summary of the recommendation.
+   *
+   * @public
+   */
+  Title?: string | undefined;
+
+  /**
+   * The optional `ARN` of the resource affected by the recommendation.
+   *
+   * @public
+   */
+  ResourceArn?: string | undefined;
+
+  /**
+   * The recommendation type.
+   *
+   * @public
+   */
+  Type?: RecommendationType | undefined;
+
+  /**
+   * A description of the problem and how to address it.
+   *
+   * @public
+   */
+  Description?: string | undefined;
+
+  /**
+   * The status of the recommendation.
+   *
+   * @public
+   */
+  Status: RecommendationStatus | undefined;
+
+  /**
+   * How much the problem affects your sending: `NONE`, `LOW`, `MEDIUM`, `HIGH`, or `CRITICAL`.
+   *
+   * @public
+   */
+  Impact?: RecommendationImpact | undefined;
+
+  /**
+   * The aspect of email deliverability that the recommendation concerns: `READINESS`, `DELIVERY`, or `ENGAGEMENT`.
+   *
+   * @public
+   */
+  Vital?: HealthVitalName | undefined;
+
+  /**
+   * The condition that must be met for Amazon SES to mark the recommendation `FIXED`.
+   *
+   * @public
+   */
+  SuccessCondition?: string | undefined;
+
+  /**
+   * The time when Amazon SES first found the problem.
+   *
+   * @public
+   */
+  CreatedTimestamp?: Date | undefined;
+
+  /**
+   * The time when the recommendation last changed.
+   *
+   * @public
+   */
+  LastUpdatedTimestamp?: Date | undefined;
+
+  /**
+   * The optional change that Amazon SES proposes to fix the recommendation.
+   *
+   * @public
+   */
+  Action?: RecommendationAction | undefined;
+}
+
+/**
+ * The recommendation that you requested.
+ *
+ * @public
+ */
+export interface GetRecommendationResponse {
+  /**
+   * The details of the requested recommendation.
+   *
+   * @public
+   */
+  Recommendation: RecommendationDetails | undefined;
 }
 
 /**
@@ -6577,6 +7727,20 @@ export interface ListContactsFilter {
    * @public
    */
   TopicFilter?: TopicFilter | undefined;
+
+  /**
+   * The filter that selects contacts by the values of their contact attributes. You can't use this filter together with `FilteredStatus` or
+   * `TopicFilter`. If you do, Amazon SES API v2 rejects the request with a `BadRequestException`.
+   *
+   * This filter selects contacts by their attribute values, so the contacts that it returns reveal those values. A `ListContacts` request
+   * that contains this filter therefore also requires permission for `ses:GetContact` on the contact list, in addition to
+   * `ses:ListContacts`. Without that permission, the request fails with an `AccessDeniedException`.
+   *
+   * This filter doesn't return attribute data. To return attributes, use `AttributesToGet`.
+   *
+   * @public
+   */
+  AttributeFilter?: ContactAttributeFilter | undefined;
 }
 
 /**
@@ -6613,6 +7777,30 @@ export interface ListContactsRequest {
    * @public
    */
   NextToken?: string | undefined;
+
+  /**
+   * The names of the contact attributes to return in the `AttributesData` of each contact. You can specify up to 20 names. You can use this
+   * parameter with any filter, or with no filter. If you don't specify this parameter, or if you specify an empty list, `ListContacts`
+   * doesn't return attribute data.
+   *
+   * To return every attribute in the contact attributes schema of the contact list, specify `*` as the only name in the list. If the list
+   * contains `*` and any other name, Amazon SES API v2 rejects the request with a `BadRequestException`.
+   *
+   * If the contact list has a contact attributes schema, each name other than `*` must be an attribute in the schema. Otherwise, Amazon SES
+   * API v2 rejects the request with a `BadRequestException`.
+   *
+   * If the contact list has no schema, each name other than `*` must still be a valid attribute path, or Amazon SES API v2 rejects the
+   * request with a `BadRequestException`. A period (.) separates nesting levels, so `address.city` names the `city` value inside `address`,
+   * never a key that contains a period. A name can have at most 5 levels, and a level can't be empty, contain `[`, `]`, or `\`, or have
+   * whitespace at its start or end. Amazon SES API v2 returns the value at each listed path, nested the same way in `AttributesData`, and
+   * `*` returns every top-level key of each contact. A stored key that itself contains a period can be returned only with `*`.
+   *
+   * A request that specifies one or more names also requires permission for `ses:GetContact` on the contact list, in addition to
+   * `ses:ListContacts`. Without that permission, the request fails with an `AccessDeniedException`.
+   *
+   * @public
+   */
+  AttributesToGet?: string[] | undefined;
 }
 
 /**
@@ -7235,14 +8423,126 @@ export interface ListMultiRegionEndpointsResponse {
 }
 
 /**
+ * A request to list the history of a recommendation.
+ *
+ * @public
+ */
+export interface ListRecommendationEventsRequest {
+  /**
+   * The ID of the recommendation whose history you want to list.
+   *
+   * @public
+   */
+  RecommendationId: string | undefined;
+
+  /**
+   * Lists only the events of this type. Without it, the list has every type.
+   *
+   * @public
+   */
+  Type?: RecommendationEventType | undefined;
+
+  /**
+   * The order of the events by `Timestamp`. The default is `DESCENDING`, which lists the newest event first.
+   *
+   * @public
+   */
+  SortOrder?: SortOrder | undefined;
+
+  /**
+   * A token returned from a previous call to `ListRecommendationEvents` to indicate the position in the list of events.
+   *
+   * @public
+   */
+  NextToken?: string | undefined;
+
+  /**
+   * The maximum number of events to return in one call. Specify a value between 1 and 100. If the response includes a `NextToken`, use it
+   * to continue listing events.
+   *
+   * @public
+   */
+  PageSize?: number | undefined;
+}
+
+/**
+ * An event in the history of a recommendation.
+ *
+ * @public
+ */
+export interface RecommendationEvent {
+  /**
+   * The ID of the event.
+   *
+   * @public
+   */
+  EventId: string | undefined;
+
+  /**
+   * The type of the event: `EVIDENCE`, `ACTION`, or `OUTCOME`.
+   *
+   * @public
+   */
+  Type: RecommendationEventType | undefined;
+
+  /**
+   * The time when the event occurred.
+   *
+   * @public
+   */
+  Timestamp: Date | undefined;
+
+  /**
+   * A sentence that describes the event.
+   *
+   * @public
+   */
+  Description: string | undefined;
+
+  /**
+   * Data about the event that depends on the recommendation type, such as the email addresses or message IDs in the evidence. Each name has
+   * one or more values.
+   *
+   * @public
+   */
+  Metadata?: Record<string, string[]> | undefined;
+}
+
+/**
+ * A page of events from the history of a recommendation.
+ *
+ * @public
+ */
+export interface ListRecommendationEventsResponse {
+  /**
+   * The events on this page. An empty page can still include a `NextToken`.
+   *
+   * @public
+   */
+  Events: RecommendationEvent[] | undefined;
+
+  /**
+   * A token that indicates that there are additional events to list. To view additional events, issue another request to
+   * `ListRecommendationEvents`, and pass this token in the `NextToken` parameter. A page can contain fewer events than the page size, or
+   * none, and still include a token. The last page has no token.
+   *
+   * @public
+   */
+  NextToken?: string | undefined;
+}
+
+/**
  * Represents a request to list the existing recommendations for your account.
  *
  * @public
  */
 export interface ListRecommendationsRequest {
   /**
-   * Filters applied when retrieving recommendations. Can eiter be an individual filter, or combinations of `STATUS` and `IMPACT` or
-   * `STATUS` and `TYPE`
+   * Use a single filter, or combine `STATUS` with `IMPACT` or `TYPE`. See `ListRecommendationsFilterKey` for the filter keys and their
+   * values.
+   *
+   * Eligible accounts can combine the listed filter keys and use comma-separated `STATUS` values to match any of the specified statuses.
+   * The filter `\{"VITAL":"DELIVERY","STATUS":"OPEN,PENDING_REVIEW"\}` matches delivery recommendations with either status.
    *
    * @public
    */
@@ -7269,11 +8569,14 @@ export interface ListRecommendationsRequest {
 /**
  * A recommendation generated for your account.
  *
+ * `RecommendationId`, `Title`, and `Vital` are optional fields.
+ *
  * @public
  */
 export interface Recommendation {
   /**
-   * The resource affected by the recommendation, with values like `arn:aws:ses:us-east-1:123456789012:identity/example.com`.
+   * The optional `ARN` of the resource affected by the recommendation, for example
+   * `arn:aws:ses:us-east-1:123456789012:identity/example.com`.
    *
    * @public
    */
@@ -7287,14 +8590,14 @@ export interface Recommendation {
   Type?: RecommendationType | undefined;
 
   /**
-   * The recommendation description / disambiguator - e.g. `DKIM1` and `DKIM2` are different recommendations about your DKIM setup.
+   * A description of the problem or a code identifying the specific issue, such as `DKIM1` or `DKIM2`.
    *
    * @public
    */
   Description?: string | undefined;
 
   /**
-   * The recommendation status, with values like `OPEN` or `FIXED`.
+   * The status of the recommendation. See `RecommendationStatus` for possible values.
    *
    * @public
    */
@@ -7315,11 +8618,34 @@ export interface Recommendation {
   LastUpdatedTimestamp?: Date | undefined;
 
   /**
-   * The recommendation impact, with values like `HIGH` or `LOW`.
+   * How much the recommendation affects your sending. Possible values are `NONE`, `LOW`, `MEDIUM`, `HIGH`, and `CRITICAL`.
    *
    * @public
    */
   Impact?: RecommendationImpact | undefined;
+
+  /**
+   * The ID of the recommendation, when available. Use an ID returned by Amazon SES to call `GetRecommendation`, `UpdateRecommendation`, and
+   * `ListRecommendationEvents`. `GetHealth` also returns IDs for recommendations associated with a health issue. The recommendation ID is
+   * the only identifier these operations accept.
+   *
+   * @public
+   */
+  RecommendationId?: string | undefined;
+
+  /**
+   * A one-line summary of the recommendation.
+   *
+   * @public
+   */
+  Title?: string | undefined;
+
+  /**
+   * The aspect of email deliverability that the recommendation concerns: `READINESS`, `DELIVERY`, or `ENGAGEMENT`.
+   *
+   * @public
+   */
+  Vital?: HealthVitalName | undefined;
 }
 
 /**
@@ -7535,664 +8861,4 @@ export interface ListSuppressedDestinationsRequest {
    * @public
    */
   PageSize?: number | undefined;
-}
-
-/**
- * A summary that describes the suppressed email address.
- *
- * @public
- */
-export interface SuppressedDestinationSummary {
-  /**
-   * The email address that's on the suppression list for your account or for a specific tenant.
-   *
-   * @public
-   */
-  EmailAddress: string | undefined;
-
-  /**
-   * The reason that the address was added to the suppression list for your account or for a specific tenant.
-   *
-   * @public
-   */
-  Reason: SuppressionListReason | undefined;
-
-  /**
-   * The date and time when the suppressed destination was last updated, shown in Unix time format.
-   *
-   * @public
-   */
-  LastUpdateTime: Date | undefined;
-}
-
-/**
- * A list of suppressed email addresses.
- *
- * @public
- */
-export interface ListSuppressedDestinationsResponse {
-  /**
-   * A list of summaries, each containing a summary for a suppressed email destination.
-   *
-   * @public
-   */
-  SuppressedDestinationSummaries?: SuppressedDestinationSummary[] | undefined;
-
-  /**
-   * A token that indicates that there are additional email addresses on the suppression list for your account or for the specified tenant.
-   * To view additional suppressed addresses, issue another request to `ListSuppressedDestinations`, and pass this token in the `NextToken`
-   * parameter.
-   *
-   * @public
-   */
-  NextToken?: string | undefined;
-}
-
-/**
- * @public
- */
-export interface ListTagsForResourceRequest {
-  /**
-   * The Amazon Resource Name (ARN) of the resource that you want to retrieve tag information for.
-   *
-   * @public
-   */
-  ResourceArn: string | undefined;
-}
-
-/**
- * @public
- */
-export interface ListTagsForResourceResponse {
-  /**
-   * An array that lists all the tags that are associated with the resource. Each tag consists of a required tag key (`Key`) and an
-   * associated tag value (`Value`)
-   *
-   * @public
-   */
-  Tags: Tag[] | undefined;
-}
-
-/**
- * Represents a request to list resources associated with a specific tenant.
- *
- * @public
- */
-export interface ListTenantResourcesRequest {
-  /**
-   * The name of the tenant to list resources for.
-   *
-   * @public
-   */
-  TenantName: string | undefined;
-
-  /**
-   * A map of filter keys and values for filtering the list of tenant resources. Currently, the only supported filter key is
-   * `RESOURCE_TYPE`.
-   *
-   * @public
-   */
-  Filter?: Partial<Record<ListTenantResourcesFilterKey, string>> | undefined;
-
-  /**
-   * The number of results to show in a single call to `ListTenantResources`. If the number of results is larger than the number you
-   * specified in this parameter, then the response includes a `NextToken` element, which you can use to obtain additional results.
-   *
-   * @public
-   */
-  PageSize?: number | undefined;
-
-  /**
-   * A token returned from a previous call to `ListTenantResources` to indicate the position in the list of tenant resources.
-   *
-   * @public
-   */
-  NextToken?: string | undefined;
-}
-
-/**
- * A structure that contains information about a resource associated with a tenant.
- *
- * @public
- */
-export interface TenantResource {
-  /**
-   * The type of resource associated with the tenant. Valid values are `EMAIL_IDENTITY`, `CONFIGURATION_SET`, or `EMAIL_TEMPLATE`.
-   *
-   * @public
-   */
-  ResourceType?: ResourceType | undefined;
-
-  /**
-   * The Amazon Resource Name (ARN) of the resource associated with the tenant.
-   *
-   * @public
-   */
-  ResourceArn?: string | undefined;
-}
-
-/**
- * Information about resources associated with a specific tenant.
- *
- * @public
- */
-export interface ListTenantResourcesResponse {
-  /**
-   * An array that contains information about each resource associated with the tenant.
-   *
-   * @public
-   */
-  TenantResources?: TenantResource[] | undefined;
-
-  /**
-   * A token that indicates that there are additional resources to list. To view additional resources, issue another request to
-   * `ListTenantResources`, and pass this token in the `NextToken` parameter.
-   *
-   * @public
-   */
-  NextToken?: string | undefined;
-}
-
-/**
- * Represents a request to list all tenants associated with your account in the current Amazon Web Services Region.
- *
- * @public
- */
-export interface ListTenantsRequest {
-  /**
-   * An object that contains filters to apply when listing tenants. You can filter by a substring of the tenant name or by sending status.
-   *
-   * @public
-   */
-  Filter?: Partial<Record<ListTenantsFilterKey, string>> | undefined;
-
-  /**
-   * A token returned from a previous call to `ListTenants` to indicate the position in the list of tenants.
-   *
-   * @public
-   */
-  NextToken?: string | undefined;
-
-  /**
-   * The number of results to show in a single call to `ListTenants`. If the number of results is larger than the number you specified in
-   * this parameter, then the response includes a `NextToken` element, which you can use to obtain additional results.
-   *
-   * @public
-   */
-  PageSize?: number | undefined;
-}
-
-/**
- * A structure that contains basic information about a tenant.
- *
- * @public
- */
-export interface TenantInfo {
-  /**
-   * The name of the tenant.
-   *
-   * @public
-   */
-  TenantName?: string | undefined;
-
-  /**
-   * A unique identifier for the tenant.
-   *
-   * @public
-   */
-  TenantId?: string | undefined;
-
-  /**
-   * The Amazon Resource Name (ARN) of the tenant.
-   *
-   * @public
-   */
-  TenantArn?: string | undefined;
-
-  /**
-   * The date and time when the tenant was created.
-   *
-   * @public
-   */
-  CreatedTimestamp?: Date | undefined;
-
-  /**
-   * The status of sending capability for the tenant:
-   *
-   * - `ENABLED` – Sending is allowed for the tenant.
-   * - `DISABLED` – Sending is prevented for the tenant.
-   * - `REINSTATED` – Sending is allowed even if there are active reputation findings.
-   *
-   * @public
-   */
-  SendingStatus?: SendingStatus | undefined;
-}
-
-/**
- * Information about tenants associated with your account.
- *
- * @public
- */
-export interface ListTenantsResponse {
-  /**
-   * An array that contains basic information about each tenant.
-   *
-   * @public
-   */
-  Tenants?: TenantInfo[] | undefined;
-
-  /**
-   * A token that indicates that there are additional tenants to list. To view additional tenants, issue another request to `ListTenants`,
-   * and pass this token in the `NextToken` parameter.
-   *
-   * @public
-   */
-  NextToken?: string | undefined;
-}
-
-/**
- * A request to enable or disable the automatic IP address warm-up feature.
- *
- * @public
- */
-export interface PutAccountDedicatedIpWarmupAttributesRequest {
-  /**
-   * Enables or disables the automatic warm-up feature for dedicated IP addresses that are associated with your Amazon SES account in the
-   * current Amazon Web Services Region. Set to `true` to enable the automatic warm-up feature, or set to `false` to disable it.
-   *
-   * @public
-   */
-  AutoWarmupEnabled?: boolean | undefined;
-}
-
-/**
- * An HTTP 200 response if the request succeeds, or an error message if the request fails.
- *
- * @public
- */
-export interface PutAccountDedicatedIpWarmupAttributesResponse {}
-
-/**
- * A request to set the shared pool delivery mode for your Amazon SES account.
- *
- * @public
- */
-export interface PutAccountDeliveryAttributesRequest {
-  /**
-   * The shared pool delivery mode for your Amazon SES account in the current Amazon Web Services Region. This mode applies to email that
-   * you send from shared IP addresses. Can be one of the following:
-   *
-   * - `GLOBAL` – Amazon SES delivers from your sending Region first and, when it improves your deliverability, also uses Amazon SES shared
-   *   IP addresses with established sending history in other Amazon Web Services Regions within the same Amazon Web Services partition.
-   * - `REGIONAL` – Amazon SES delivers your email only from shared IP addresses in your sending Region.
-   *
-   * @public
-   */
-  SharedPoolDeliveryMode: AccountSharedPoolDeliveryMode | undefined;
-}
-
-/**
- * An HTTP 200 response if the request succeeds, or an error response if the request fails.
- *
- * @public
- */
-export interface PutAccountDeliveryAttributesResponse {}
-
-/**
- * A request to submit new account details.
- *
- * @public
- */
-export interface PutAccountDetailsRequest {
-  /**
-   * The type of email your account will send.
-   *
-   * @public
-   */
-  MailType: MailType | undefined;
-
-  /**
-   * The URL of your website. This information helps us better understand the type of content that you plan to send.
-   *
-   * @public
-   */
-  WebsiteURL: string | undefined;
-
-  /**
-   * The language you would prefer to be contacted with. The contact language can be one of `EN` or `JA`.
-   *
-   * @public
-   */
-  ContactLanguage?: ContactLanguage | undefined;
-
-  /**
-   * A description of the types of email that you plan to send.
-   *
-   * @deprecated Use case description is optional and deprecated.
-   * @public
-   */
-  UseCaseDescription?: string | undefined;
-
-  /**
-   * Additional email addresses that you would like to be notified regarding Amazon SES matters.
-   *
-   * @public
-   */
-  AdditionalContactEmailAddresses?: string[] | undefined;
-
-  /**
-   * Indicates whether or not your account should have production access in the current Amazon Web Services Region.
-   *
-   * If the value is `false`, then your account is in the *sandbox*. When your account is in the sandbox, you can only send email to
-   * verified identities.
-   *
-   * If the value is `true`, then your account has production access. When your account has production access, you can send email to any
-   * address. The sending quota and maximum sending rate for your account vary based on your specific use case.
-   *
-   * @public
-   */
-  ProductionAccessEnabled?: boolean | undefined;
-}
-
-/**
- * An HTTP 200 response if the request succeeds, or an error message if the request fails.
- *
- * @public
- */
-export interface PutAccountDetailsResponse {}
-
-/**
- * A request to set the pricing plan for your Amazon SES account.
- *
- * @public
- */
-export interface PutAccountPricingAttributesRequest {
-  /**
-   * The pricing plan to apply to your Amazon SES account. For details about each plan, see [Amazon SES
-   * Pricing](http://aws.amazon.com/ses/pricing/). Can be one of the following:
-   *
-   * - `NONE`
-   * - `ESSENTIALS`
-   * - `PRO`
-   * - `ENTERPRISE`
-   *
-   * @public
-   */
-  Plan: PricingPlan | undefined;
-}
-
-/**
- * An HTTP 200 response if the request succeeds, or an error response if the request fails.
- *
- * @public
- */
-export interface PutAccountPricingAttributesResponse {}
-
-/**
- * A request to change the ability of your account to send email.
- *
- * @public
- */
-export interface PutAccountSendingAttributesRequest {
-  /**
-   * Enables or disables your account's ability to send email. Set to `true` to enable email sending, or set to `false` to disable email
-   * sending.
-   *
-   * > **Note:** If Amazon Web Services paused your account's ability to send email, you can't use this operation to resume your account's
-   * > ability to send email.
-   *
-   * @public
-   */
-  SendingEnabled?: boolean | undefined;
-}
-
-/**
- * An HTTP 200 response if the request succeeds, or an error message if the request fails.
- *
- * @public
- */
-export interface PutAccountSendingAttributesResponse {}
-
-/**
- * A request to change your account's suppression preferences.
- *
- * @public
- */
-export interface PutAccountSuppressionAttributesRequest {
-  /**
-   * A list that contains the reasons that email addresses will be automatically added to the suppression list for your account. This list
-   * can contain any or all of the following:
-   *
-   * - `COMPLAINT` – Amazon SES adds an email address to the suppression list for your account when a message sent to that address results
-   *   in a complaint.
-   * - `BOUNCE` – Amazon SES adds an email address to the suppression list for your account when a message sent to that address results in a
-   *   hard bounce.
-   *
-   * @public
-   */
-  SuppressedReasons?: SuppressionListReason[] | undefined;
-
-  /**
-   * An object that contains additional suppression attributes for your account.
-   *
-   * @public
-   */
-  ValidationAttributes?: SuppressionValidationAttributes | undefined;
-}
-
-/**
- * An HTTP 200 response if the request succeeds, or an error message if the request fails.
- *
- * @public
- */
-export interface PutAccountSuppressionAttributesResponse {}
-
-/**
- * A request to submit new account VDM attributes.
- *
- * @public
- */
-export interface PutAccountVdmAttributesRequest {
-  /**
-   * The VDM attributes that you wish to apply to your Amazon SES account.
-   *
-   * @public
-   */
-  VdmAttributes: VdmAttributes | undefined;
-}
-
-/**
- * @public
- */
-export interface PutAccountVdmAttributesResponse {}
-
-/**
- * A request to associate a configuration set with a MailManager archive.
- *
- * @public
- */
-export interface PutConfigurationSetArchivingOptionsRequest {
-  /**
-   * The name of the configuration set to associate with a MailManager archive.
-   *
-   * @public
-   */
-  ConfigurationSetName: string | undefined;
-
-  /**
-   * The Amazon Resource Name (ARN) of the MailManager archive that the Amazon SES API v2 sends email to.
-   *
-   * @public
-   */
-  ArchiveArn?: string | undefined;
-}
-
-/**
- * An HTTP 200 response if the request succeeds, or an error message if the request fails.
- *
- * @public
- */
-export interface PutConfigurationSetArchivingOptionsResponse {}
-
-/**
- * A request to associate a configuration set with a dedicated IP pool.
- *
- * @public
- */
-export interface PutConfigurationSetDeliveryOptionsRequest {
-  /**
-   * The name of the configuration set to associate with a dedicated IP pool.
-   *
-   * @public
-   */
-  ConfigurationSetName: string | undefined;
-
-  /**
-   * Specifies whether messages that use the configuration set are required to use Transport Layer Security (TLS). If the value is
-   * `REQUIRE`, messages are only delivered if a TLS connection can be established. If the value is `OPTIONAL`, messages can be delivered in
-   * plain text if a TLS connection can't be established.
-   *
-   * @public
-   */
-  TlsPolicy?: TlsPolicy | undefined;
-
-  /**
-   * The name of the dedicated IP pool to associate with the configuration set.
-   *
-   * @public
-   */
-  SendingPoolName?: string | undefined;
-
-  /**
-   * The maximum amount of time, in seconds, that Amazon SES API v2 will attempt delivery of email. If specified, the value must greater
-   * than or equal to 300 seconds (5 minutes) and less than or equal to 50400 seconds (840 minutes).
-   *
-   * @public
-   */
-  MaxDeliverySeconds?: number | undefined;
-
-  /**
-   * The shared pool delivery mode for email that you send with the configuration set from shared IP addresses. This setting overrides the
-   * shared pool delivery mode of your account. Can be one of the following:
-   *
-   * - `GLOBAL` – Amazon SES delivers from your sending Region first and, when it improves your deliverability, also uses Amazon SES shared
-   *   IP addresses with established sending history in other Amazon Web Services Regions within the same Amazon Web Services partition.
-   * - `REGIONAL` – Amazon SES delivers your email only from shared IP addresses in your sending Region.
-   * - `ACCOUNT` – The configuration set uses the shared pool delivery mode of your account.
-   *
-   * If you don't specify a value, the current value doesn't change.
-   *
-   * @public
-   */
-  SharedPoolDeliveryMode?: SharedPoolDeliveryMode | undefined;
-}
-
-/**
- * An HTTP 200 response if the request succeeds, or an error message if the request fails.
- *
- * @public
- */
-export interface PutConfigurationSetDeliveryOptionsResponse {}
-
-/**
- * A request to enable or disable tracking of reputation metrics for a configuration set.
- *
- * @public
- */
-export interface PutConfigurationSetReputationOptionsRequest {
-  /**
-   * The name of the configuration set.
-   *
-   * @public
-   */
-  ConfigurationSetName: string | undefined;
-
-  /**
-   * If `true`, tracking of reputation metrics is enabled for the configuration set. If `false`, tracking of reputation metrics is disabled
-   * for the configuration set.
-   *
-   * @public
-   */
-  ReputationMetricsEnabled?: boolean | undefined;
-}
-
-/**
- * An HTTP 200 response if the request succeeds, or an error message if the request fails.
- *
- * @public
- */
-export interface PutConfigurationSetReputationOptionsResponse {}
-
-/**
- * A request to enable or disable the ability of Amazon SES to send emails that use a specific configuration set.
- *
- * @public
- */
-export interface PutConfigurationSetSendingOptionsRequest {
-  /**
-   * The name of the configuration set to enable or disable email sending for.
-   *
-   * @public
-   */
-  ConfigurationSetName: string | undefined;
-
-  /**
-   * If `true`, email sending is enabled for the configuration set. If `false`, email sending is disabled for the configuration set.
-   *
-   * @public
-   */
-  SendingEnabled?: boolean | undefined;
-}
-
-/**
- * An HTTP 200 response if the request succeeds, or an error message if the request fails.
- *
- * @public
- */
-export interface PutConfigurationSetSendingOptionsResponse {}
-
-/**
- * A request to change the suppression list preferences for a specific configuration set.
- *
- * @public
- */
-export interface PutConfigurationSetSuppressionOptionsRequest {
-  /**
-   * The name of the configuration set to change the suppression list preferences for.
-   *
-   * @public
-   */
-  ConfigurationSetName: string | undefined;
-
-  /**
-   * The suppression scope for the configuration set. This overrides the tenant or account suppression scope for emails sent using this
-   * configuration set. Can be one of the following:
-   *
-   * - `TENANT` – Use the tenant's suppression list.
-   * - `ACCOUNT` – Use the account-level suppression list.
-   *
-   * @public
-   */
-  SuppressionScope?: SuppressionListScope | undefined;
-
-  /**
-   * A list that contains the reasons that email addresses are automatically added to the suppression list for your account or for a
-   * specific tenant. This list can contain any or all of the following:
-   *
-   * - `COMPLAINT` – Amazon SES adds an email address to the suppression list for your account or for a specific tenant when a message sent
-   *   to that address results in a complaint.
-   * - `BOUNCE` – Amazon SES adds an email address to the suppression list for your account or for a specific tenant when a message sent to
-   *   that address results in a hard bounce.
-   *
-   * @public
-   */
-  SuppressedReasons?: SuppressionListReason[] | undefined;
-
-  /**
-   * An object that contains information about the email address suppression preferences for the configuration set in the current Amazon Web
-   * Services Region.
-   *
-   * @public
-   */
-  ValidationOptions?: SuppressionValidationOptions | undefined;
 }

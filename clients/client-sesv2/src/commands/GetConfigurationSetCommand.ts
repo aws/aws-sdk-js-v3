@@ -107,6 +107,13 @@ export interface GetConfigurationSetCommandOutput extends GetConfigurationSetRes
  * //       },
  * //     },
  * //   },
+ * //   ContactListOptions: { // ContactListOptions Union: only one key present
+ * //     NoContactListOptions: {},
+ * //     ListManagementOptions: { // ConfigurationSetListManagementOptions
+ * //       ContactListName: "STRING_VALUE", // required
+ * //       TopicName: "STRING_VALUE",
+ * //     },
+ * //   },
  * // };
  *
  * ```

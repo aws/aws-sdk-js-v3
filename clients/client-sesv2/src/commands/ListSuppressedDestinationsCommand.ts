@@ -2,7 +2,8 @@
 import type { MetadataBearer as __MetadataBearer } from "@smithy/types";
 
 import { _ep0, _mw0, command } from "../commandBuilder";
-import type { ListSuppressedDestinationsRequest, ListSuppressedDestinationsResponse } from "../models/models_0";
+import type { ListSuppressedDestinationsRequest } from "../models/models_0";
+import type { ListSuppressedDestinationsResponse } from "../models/models_1";
 import { ListSuppressedDestinations$ } from "../schemas/schemas_0";
 
 /**

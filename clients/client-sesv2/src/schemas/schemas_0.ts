@@ -3,21 +3,29 @@ const _AA = "ArchiveArn";
 const _AAp = "ApplicationArn";
 const _ACEA = "AdditionalContactEmailAddress";
 const _ACEAd = "AdditionalContactEmailAddresses";
-const _AD = "AccountDetails";
-const _ADt = "AttributesData";
+const _AD = "AttributesData";
+const _ADc = "AccountDetails";
 const _AE = "AdminEmail";
 const _AEE = "AlreadyExistsException";
 const _AEIC = "AssociateEmailIdentityCertificate";
 const _AEICR = "AssociateEmailIdentityCertificateRequest";
 const _AEICRs = "AssociateEmailIdentityCertificateResponse";
+const _AF = "AttributeFilter";
 const _AL = "AttachmentList";
+const _AM = "ActionMode";
+const _AN = "AttributeName";
 const _AO = "ArchivingOptions";
-const _AS = "AccountStatus";
-const _ASD = "ActiveSubscribedDomains";
+const _AS = "AttributesSchema";
+const _ASD = "AttributesSchemaDetails";
+const _ASDc = "ActiveSubscribedDomains";
 const _ASE = "AccountSuspendedException";
 const _ASMS = "AwsSesManagedStatus";
-const _AT = "AssociatedTimestamp";
+const _ASc = "AccountStatus";
+const _AT = "ActionType";
+const _ATG = "AttributesToGet";
+const _ATs = "AssociatedTimestamp";
 const _AWE = "AutoWarmupEnabled";
+const _Ac = "Action";
 const _Ag = "Aggregation";
 const _At = "Attachments";
 const _Att = "Attributes";
@@ -32,6 +40,7 @@ const _BEERL = "BulkEmailEntryResultList";
 const _BEERu = "BulkEmailEntryResults";
 const _BEEu = "BulkEmailEntries";
 const _BEl = "BlacklistEntries";
+const _BEo = "BooleanExpression";
 const _BGMD = "BatchGetMetricData";
 const _BGMDQ = "BatchGetMetricDataQuery";
 const _BGMDQa = "BatchGetMetricDataQueries";
@@ -43,9 +52,27 @@ const _BR = "BlacklistReport";
 const _BRE = "BadRequestException";
 const _BST = "BounceSubType";
 const _BT = "BounceType";
+const _Bi = "Bimi";
 const _Bo = "Bounce";
 const _C = "Complaint";
 const _CA = "CertificateArn";
+const _CABE = "ContactAttributeBooleanExpression";
+const _CADE = "ContactAttributeDateExpression";
+const _CADV = "ContactAttributeDateValue";
+const _CAE = "ContactAttributeExpressions";
+const _CAEE = "ContactAttributeExistenceExpression";
+const _CAEo = "ContactAttributeExpression";
+const _CAF = "ContactAttributeFilter";
+const _CAFG = "ContactAttributeFilterGroup";
+const _CAFGo = "ContactAttributeFilterGroups";
+const _CANE = "ContactAttributeNumberExpression";
+const _CANV = "ContactAttributeNumberValue";
+const _CANVo = "ContactAttributeNumberValues";
+const _CASD = "ContactAttributesSchemaDetail";
+const _CASDM = "ContactAttributesSchemaDetailsMap";
+const _CASE = "ContactAttributeStringExpression";
+const _CASV = "ContactAttributeStringValue";
+const _CASVo = "ContactAttributeStringValues";
 const _CAc = "CcAddresses";
 const _CC = "CreateContact";
 const _CCL = "CreateContactList";
@@ -66,6 +93,9 @@ const _CD = "ContentDisposition";
 const _CDIP = "CreateDedicatedIpPool";
 const _CDIPR = "CreateDedicatedIpPoolRequest";
 const _CDIPRr = "CreateDedicatedIpPoolResponse";
+const _CDSU = "CreateDnsSetupUrl";
+const _CDSUR = "CreateDnsSetupUrlRequest";
+const _CDSURr = "CreateDnsSetupUrlResponse";
 const _CDTR = "CreateDeliverabilityTestReport";
 const _CDTRR = "CreateDeliverabilityTestReportRequest";
 const _CDTRRr = "CreateDeliverabilityTestReportResponse";
@@ -84,9 +114,10 @@ const _CEJRa = "CancelExportJobResponse";
 const _CEJRr = "CreateExportJobRequest";
 const _CEJRre = "CreateExportJobResponse";
 const _CEJr = "CreateExportJob";
-const _CET = "CertificateExpiryTime";
+const _CET = "ContactExpiryTime";
 const _CETR = "CreateEmailTemplateRequest";
 const _CETRr = "CreateEmailTemplateResponse";
+const _CETe = "CertificateExpiryTime";
 const _CETr = "CreateEmailTemplate";
 const _CFT = "ComplaintFeedbackType";
 const _CI = "ContentId";
@@ -99,6 +130,7 @@ const _CL = "ContactLanguage";
 const _CLD = "ContactListDestination";
 const _CLIA = "ContactListImportAction";
 const _CLN = "ContactListName";
+const _CLO = "ContactListOptions";
 const _CLo = "ContactList";
 const _CLon = "ContactLists";
 const _CME = "ConcurrentModificationException";
@@ -111,6 +143,7 @@ const _CP = "CurrentPlan";
 const _CRD = "CustomRedirectDomain";
 const _CS = "ConfigurationSets";
 const _CSKL = "CurrentSigningKeyLength";
+const _CSLMO = "ConfigurationSetListManagementOptions";
 const _CSN = "ConfigurationSetName";
 const _CST = "ComplaintSubType";
 const _CT = "ContentType";
@@ -126,6 +159,7 @@ const _CTo = "CompletedTimestamp";
 const _CTon = "ConditionThreshold";
 const _CTr = "CreatedTimestamp";
 const _CTre = "CreateTenant";
+const _CU = "CertificateUrl";
 const _CV = "ConfidenceVerdict";
 const _CVET = "CustomVerificationEmailTemplates";
 const _CVETL = "CustomVerificationEmailTemplatesList";
@@ -186,6 +220,7 @@ const _DET = "DefaultEmailTags";
 const _DETR = "DeleteEmailTemplateRequest";
 const _DETRe = "DeleteEmailTemplateResponse";
 const _DETe = "DeleteEmailTemplate";
+const _DEa = "DateExpression";
 const _DF = "DataFormat";
 const _DI = "DedicatedIp";
 const _DIAWE = "DedicatedIpAutoWarmupEnabled";
@@ -202,20 +237,30 @@ const _DN = "DimensionName";
 const _DNi = "DisplayName";
 const _DO = "DeliveryOptions";
 const _DOa = "DashboardOptions";
-const _DP = "DkimPercentage";
+const _DP = "DnsProvider";
 const _DPN = "DestinationPoolName";
+const _DPk = "DkimPercentage";
 const _DR = "DeleteRate";
 const _DS = "DkimStatus";
 const _DSA = "DkimSigningAttributes";
 const _DSAO = "DomainSigningAttributesOrigin";
 const _DSAe = "DeliveryStreamArn";
-const _DSD = "DeleteSuppressedDestination";
+const _DSB = "DnsSetupBimi";
+const _DSD = "DnsSetupDkim";
 const _DSDR = "DeleteSuppressedDestinationRequest";
 const _DSDRe = "DeleteSuppressedDestinationResponse";
+const _DSDe = "DeleteSuppressedDestination";
+const _DSDn = "DnsSetupDmarc";
+const _DSMF = "DnsSetupMailFrom";
+const _DSNSE = "DnsSetupNotSupportedException";
 const _DSPK = "DomainSigningPrivateKey";
-const _DSS = "DefaultSigningScheme";
-const _DSSe = "DefaultSubscriptionStatus";
+const _DSR = "DnsSetupRecords";
+const _DSRR = "DnsSetupRecordsResult";
+const _DSS = "DefaultSubscriptionStatus";
+const _DSSe = "DefaultSigningScheme";
 const _DSSo = "DomainSigningSelector";
+const _DST = "DnsSetupTracking";
+const _DSU = "DnsSetupUrl";
 const _DSe = "DefaultScheme";
 const _DT = "DkimTokens";
 const _DTR = "DeleteTenantRequest";
@@ -234,12 +279,15 @@ const _Da = "Data";
 const _De = "Description";
 const _Des = "Destination";
 const _Det = "Details";
+const _Dk = "Dkim";
+const _Dm = "Dmarc";
 const _Do = "Domain";
 const _E = "Errors";
 const _EA = "EmailAddress";
 const _EAFL = "EmailAddressFilterList";
 const _EAIME = "EmailAddressInsightsMailboxEvaluations";
 const _EAIV = "EmailAddressInsightsVerdict";
+const _EAV = "EmailAddressValidation";
 const _EBA = "EventBusArn";
 const _EBD = "EventBridgeDestination";
 const _EC = "EmailContent";
@@ -252,12 +300,14 @@ const _EDve = "EventDetails";
 const _EDven = "EventDestinations";
 const _EDx = "ExportDestination";
 const _EDxp = "ExportDimensions";
+const _EE = "ExistenceExpression";
 const _EFE = "EmailForwardingEnabled";
 const _EI = "EmailIdentity";
 const _EIL = "EmailInsightsList";
 const _EIm = "EmailInsights";
 const _EIma = "EmailIdentities";
 const _EIn = "EndpointId";
+const _EIv = "EventId";
 const _EJ = "ExportJobs";
 const _EJS = "ExportJobSummary";
 const _EJSL = "ExportJobSummaryList";
@@ -282,7 +332,8 @@ const _Er = "Error";
 const _Es = "Esps";
 const _Ev = "Events";
 const _Eva = "Evaluations";
-const _Ex = "Exclude";
+const _Ex = "Expressions";
+const _Exc = "Exclude";
 const _F = "Filter";
 const _FA = "FromAddress";
 const _FEA = "FromEmailAddress";
@@ -290,6 +341,7 @@ const _FEAIA = "FromEmailAddressIdentityArn";
 const _FFEA = "FeedbackForwardingEmailAddress";
 const _FFEAIA = "FeedbackForwardingEmailAddressIdentityArn";
 const _FFS = "FeedbackForwardingStatus";
+const _FG = "FilterGroups";
 const _FI = "FailureInfo";
 const _FIe = "FeedbackId";
 const _FN = "FileName";
@@ -357,6 +409,9 @@ const _GEJRe = "GetExportJobResponse";
 const _GET = "GetEmailTemplate";
 const _GETR = "GetEmailTemplateRequest";
 const _GETRe = "GetEmailTemplateResponse";
+const _GH = "GetHealth";
+const _GHR = "GetHealthRequest";
+const _GHRe = "GetHealthResponse";
 const _GIJ = "GetImportJob";
 const _GIJR = "GetImportJobRequest";
 const _GIJRe = "GetImportJobResponse";
@@ -367,9 +422,12 @@ const _GMRE = "GetMultiRegionEndpoint";
 const _GMRER = "GetMultiRegionEndpointRequest";
 const _GMRERe = "GetMultiRegionEndpointResponse";
 const _GO = "GuardianOptions";
+const _GR = "GetRecommendation";
 const _GRE = "GetReputationEntity";
 const _GRER = "GetReputationEntityRequest";
 const _GRERe = "GetReputationEntityResponse";
+const _GRR = "GetRecommendationRequest";
+const _GRRe = "GetRecommendationResponse";
 const _GSD = "GetSuppressedDestination";
 const _GSDR = "GetSuppressedDestinationRequest";
 const _GSDRe = "GetSuppressedDestinationResponse";
@@ -377,8 +435,12 @@ const _GT = "GetTenant";
 const _GTR = "GetTenantRequest";
 const _GTRe = "GetTenantResponse";
 const _H = "Html";
+const _HI = "HealthIssue";
+const _HIL = "HealthIssueList";
 const _HP = "HttpsPolicy";
+const _HV = "HealthVital";
 const _HVDR = "HasValidDnsRecords";
+const _HVL = "HealthVitalList";
 const _HVS = "HasValidSyntax";
 const _He = "Headers";
 const _I = "Id";
@@ -417,6 +479,7 @@ const _In = "Insights";
 const _Inc = "Include";
 const _Ip = "Ip";
 const _Is = "Isp";
+const _Iss = "Issues";
 const _JI = "JobId";
 const _JS = "JobStatus";
 const _K = "Key";
@@ -468,12 +531,16 @@ const _LMO = "ListManagementOptions";
 const _LMRE = "ListMultiRegionEndpoints";
 const _LMRER = "ListMultiRegionEndpointsRequest";
 const _LMRERi = "ListMultiRegionEndpointsResponse";
+const _LO = "LogicalOperator";
 const _LOC = "ListOfContacts";
 const _LOCL = "ListOfContactLists";
 const _LR = "ListRecommendations";
-const _LRE = "ListReputationEntities";
-const _LRER = "ListReputationEntitiesRequest";
-const _LRERi = "ListReputationEntitiesResponse";
+const _LRE = "ListRecommendationEvents";
+const _LRER = "ListRecommendationEventsRequest";
+const _LRERi = "ListRecommendationEventsResponse";
+const _LRERis = "ListReputationEntitiesRequest";
+const _LRERist = "ListReputationEntitiesResponse";
+const _LREi = "ListReputationEntities";
 const _LRR = "ListRecommendationsRequest";
 const _LRRi = "ListRecommendationsResponse";
 const _LRT = "ListResourceTenants";
@@ -494,6 +561,7 @@ const _LTRRi = "ListTenantResourcesResponse";
 const _LTRi = "ListTenantsResponse";
 const _LTRis = "ListTenantResources";
 const _LTi = "ListTenants";
+const _LU = "LogoUrl";
 const _LUT = "LastUpdatedTimestamp";
 const _LUTa = "LastUpdateTime";
 const _M = "Metric";
@@ -505,6 +573,7 @@ const _MDS = "MaxDeliverySeconds";
 const _MDSe = "MetricsDataSource";
 const _ME = "MailboxExists";
 const _MET = "MatchingEventTypes";
+const _MF = "MailFrom";
 const _MFA = "MailFromAttributes";
 const _MFD = "MailFromDomain";
 const _MFDNVE = "MailFromDomainNotVerifiedException";
@@ -520,6 +589,7 @@ const _MR = "MessageRejected";
 const _MRE = "MultiRegionEndpoints";
 const _MREu = "MultiRegionEndpoint";
 const _MRa = "MaxResults";
+const _MS = "MaxScore";
 const _MSO = "MessageSecurityOptions";
 const _MSR = "MaxSendRate";
 const _MT = "MailType";
@@ -529,17 +599,22 @@ const _MTes = "MessageThreading";
 const _MV = "MailboxValidation";
 const _Me = "Message";
 const _Met = "Metrics";
+const _Meta = "Metadata";
 const _N = "Namespace";
+const _NCLO = "NoContactListOptions";
+const _NE = "NumberExpression";
 const _NFE = "NotFoundException";
 const _NP = "NextPlan";
 const _NSKL = "NextSigningKeyLength";
 const _NT = "NextToken";
 const _Na = "Name";
+const _O = "Operator";
 const _OCT = "OverallConfidenceThreshold";
 const _OP = "OverallPlacement";
 const _OSD = "OptimizedSharedDelivery";
 const _OTE = "OpenTrackingEnabled";
 const _OV = "OverallVolume";
+const _Ou = "Outcome";
 const _P = "Policy";
 const _PA = "PricingAttributes";
 const _PAD = "PutAccountDetails";
@@ -632,24 +707,34 @@ const _PTSARu = "PutTenantSuppressionAttributesResponse";
 const _PV = "ProjectedVolume";
 const _Pl = "Plan";
 const _Po = "Policies";
+const _Poi = "Points";
 const _Q = "Queries";
 const _R = "Results";
 const _RA = "ResourceArn";
+const _RAe = "RecommendationAction";
 const _RC = "RawContent";
 const _RD = "ReviewDetails";
 const _RDR = "ReadDeleteRate";
+const _RDe = "RecommendationDetails";
 const _RDo = "RoutesDetails";
 const _RDou = "RouteDetails";
 const _RE = "ReputationEntity";
 const _REC = "ReplacementEmailContent";
-const _REL = "ReputationEntitiesList";
+const _REL = "RecommendationEventList";
+const _RELe = "ReputationEntitiesList";
+const _REM = "RecommendationEventMetadata";
+const _REMV = "RecommendationEventMetadataValue";
+const _REMVe = "RecommendationEventMetadataValues";
 const _REP = "ReputationEntityPolicy";
 const _RER = "ReputationEntityReference";
 const _RET = "ReputationEntityType";
 const _REe = "ReputationEntities";
+const _REec = "RecommendationEvent";
 const _RH = "ReplacementHeaders";
 const _RI = "ReportId";
-const _RIe = "ReputationImpact";
+const _RIe = "RecommendationId";
+const _RIec = "RecommendationIds";
+const _RIep = "ReputationImpact";
 const _RL = "RecommendationsList";
 const _RM = "RawMessage";
 const _RME = "ReputationMetricsEnabled";
@@ -672,12 +757,13 @@ const _RTen = "RenderedTemplate";
 const _RTep = "ReplacementTemplate";
 const _RTes = "ResourceType";
 const _Ra = "Raw";
-const _Re = "Recommendations";
+const _Re = "Reason";
 const _Rea = "Reasons";
-const _Reas = "Reason";
 const _Rec = "Recommendation";
+const _Reco = "Recommendations";
 const _Reg = "Regions";
 const _Regi = "Region";
+const _Rev = "Reversibility";
 const _Ro = "Routes";
 const _Rou = "Route";
 const _S = "Status";
@@ -693,6 +779,7 @@ const _SCTu = "SuppressionConfidenceThreshold";
 const _SCVE = "SendCustomVerificationEmail";
 const _SCVER = "SendCustomVerificationEmailRequest";
 const _SCVERe = "SendCustomVerificationEmailResponse";
+const _SCu = "SuccessCondition";
 const _SD = "StartDate";
 const _SDA = "SuppressedDestinationAttributes";
 const _SDS = "SuppressedDestinationSummaries";
@@ -707,6 +794,7 @@ const _SER = "SendEmailRequest";
 const _SERe = "SendEmailResponse";
 const _SEe = "SendingEnabled";
 const _SEen = "SendEmail";
+const _SEt = "StringExpression";
 const _SF = "SignatureFormat";
 const _SHZ = "SigningHostedZone";
 const _SI = "SendingIps";
@@ -714,20 +802,24 @@ const _SLD = "SuppressionListDestination";
 const _SLH = "SentLast24Hours";
 const _SLIA = "SuppressionListImportAction";
 const _SM = "ScalingMode";
+const _SMu = "SubscriptionManagement";
 const _SN = "SerialNumber";
 const _SO = "SendingOptions";
 const _SOAR = "SOARecord";
+const _SOo = "SortOrder";
 const _SOu = "SuppressionOptions";
-const _SP = "SpamPercentage";
+const _SP = "SubdomainPrefix";
 const _SPDM = "SharedPoolDeliveryMode";
 const _SPE = "SendingPausedException";
 const _SPN = "SendingPoolName";
-const _SPp = "SpfPercentage";
+const _SPp = "SpamPercentage";
+const _SPpf = "SpfPercentage";
 const _SQ = "SendQuota";
-const _SR = "SuppressedReasons";
+const _SR = "SetupRecords";
 const _SRC = "SpamRawCount";
 const _SRURL = "SuccessRedirectionURL";
 const _SRt = "StatusRecord";
+const _SRu = "SuppressedReasons";
 const _SS = "SendingStatus";
 const _SSA = "SendingStatusAggregate";
 const _SSD = "SubscriptionStartDate";
@@ -736,9 +828,11 @@ const _SSi = "SigningScheme";
 const _SSm = "SmimeScheme";
 const _SSu = "SuppressionScope";
 const _SSub = "SubscriptionStatus";
-const _SU = "S3Url";
+const _SU = "SetupUrl";
+const _SUr = "S3Url";
 const _SVA = "SuppressionValidationAttributes";
 const _SVO = "SuppressionValidationOptions";
+const _Sc = "Score";
 const _Si = "Simple";
 const _St = "Statistics";
 const _Su = "Subject";
@@ -760,9 +854,9 @@ const _TK = "TagKeys";
 const _TL = "TagList";
 const _TM = "TemplatesMetadata";
 const _TMRE = "TooManyRequestsException";
-const _TN = "TemplateName";
-const _TNe = "TenantName";
-const _TNo = "TopicName";
+const _TN = "TopicName";
+const _TNe = "TemplateName";
+const _TNen = "TenantName";
 const _TO = "TrackingOptions";
 const _TP = "TopicPreferences";
 const _TPL = "TopicPreferenceList";
@@ -784,8 +878,9 @@ const _Tag = "Tag";
 const _Te = "Template";
 const _Ten = "Tenant";
 const _Tena = "Tenants";
-const _Ti = "Timestamp";
-const _Tim = "Timestamps";
+const _Ti = "Title";
+const _Tim = "Timestamp";
+const _Time = "Timestamps";
 const _To = "Topics";
 const _Tok = "Tokens";
 const _Top = "Topic";
@@ -824,17 +919,23 @@ const _UREPR = "UpdateReputationEntityPolicyRequest";
 const _UREPRp = "UpdateReputationEntityPolicyResponse";
 const _URR = "UntagResourceRequest";
 const _URRn = "UntagResourceResponse";
+const _URRp = "UpdateRecommendationRequest";
+const _URRpd = "UpdateRecommendationResponse";
+const _URp = "UpdateRecommendation";
 const _V = "Value";
 const _VA = "VdmAttributes";
 const _VAa = "ValidationAttributes";
 const _VE = "VdmEnabled";
 const _VFSS = "VerifiedForSendingStatus";
 const _VI = "VerificationInfo";
+const _VN = "VitalName";
 const _VO = "VdmOptions";
 const _VOa = "ValidationOptions";
 const _VS = "VolumeStatistics";
 const _VSe = "VerificationStatus";
 const _Va = "Values";
+const _Vi = "Vitals";
+const _Vit = "Vital";
 const _WP = "WarmupPercentage";
 const _WS = "WarmupStatus";
 const _WURL = "WebsiteURL";
@@ -866,6 +967,7 @@ import {
   BadRequestException,
   ConcurrentModificationException,
   ConflictException,
+  DnsSetupNotSupportedException,
   InternalServiceErrorException,
   InvalidNextTokenException,
   LimitExceededException,
@@ -912,6 +1014,12 @@ export var ConflictException$: StaticErrorSchema = [-3, n0, _CE,
   [0]
 ];
 n0_registry.registerError(ConflictException$, ConflictException);
+export var DnsSetupNotSupportedException$: StaticErrorSchema = [-3, n0, _DSNSE,
+  { [_e]: _c, [_hE]: 400 },
+  [_m],
+  [0]
+];
+n0_registry.registerError(DnsSetupNotSupportedException$, DnsSetupNotSupportedException);
 export var InternalServiceErrorException$: StaticErrorSchema = [-3, n0, _ISEE,
   { [_e]: _se, [_hE]: 500 },
   [_m],
@@ -970,12 +1078,18 @@ export const errorTypeRegistries = [
   n0_registry,
 ]
 var AdditionalContactEmailAddress: StaticSimpleSchema = [0, n0, _ACEA, 8, 0];
+var AttributesData: StaticSimpleSchema = [0, n0, _AD, 8, 0];
+var ContactAttributeDateValue: StaticSimpleSchema = [0, n0, _CADV, 8, 4];
+var ContactAttributeNumberValue: StaticSimpleSchema = [0, n0, _CANV, 8, 1];
+var ContactAttributeStringValue: StaticSimpleSchema = [0, n0, _CASV, 8, 0];
+var DnsSetupUrl: StaticSimpleSchema = [0, n0, _DSU, 8, 0];
 var EmailSubject: StaticSimpleSchema = [0, n0, _ES, 8, 0];
 var InsightsEmailAddress: StaticSimpleSchema = [0, n0, _IEA, 8, 0];
 var PrivateKey: StaticSimpleSchema = [0, n0, _PK, 8, 0];
+var RecommendationEventMetadataValue: StaticSimpleSchema = [0, n0, _REMV, 8, 0];
 var UseCaseDescription: StaticSimpleSchema = [0, n0, _UCD, 8, 0];
 var WebsiteURL: StaticSimpleSchema = [0, n0, _WURL, 8, 0];
-export var AccountDetails$: StaticStructureSchema = [3, n0, _AD,
+export var AccountDetails$: StaticStructureSchema = [3, n0, _ADc,
   0,
   [_MT, _WURL, _CL, _UCD, _ACEAd, _RD],
   [0, [() => WebsiteURL, 0], 0, [() => UseCaseDescription, 0], [() => AdditionalContactEmailAddresses, 0], () => ReviewDetails$]
@@ -1075,10 +1189,55 @@ export var ConfigurationOverrides$: StaticStructureSchema = [3, n0, _CO,
   [_Tr],
   [() => TrackingConfigurationOverrides$]
 ];
+export var ConfigurationSetListManagementOptions$: StaticStructureSchema = [3, n0, _CSLMO,
+  0,
+  [_CLN, _TN],
+  [0, 0], 1
+];
 export var Contact$: StaticStructureSchema = [3, n0, _Co,
   0,
-  [_EA, _TP, _TDP, _UA, _LUT],
-  [0, () => TopicPreferenceList, () => TopicPreferenceList, 2, 4]
+  [_EA, _TP, _TDP, _UA, _AD, _LUT, _CET, _DSS],
+  [0, () => TopicPreferenceList, () => TopicPreferenceList, 2, [() => AttributesData, 0], 4, 4, 0]
+];
+export var ContactAttributeBooleanExpression$: StaticStructureSchema = [3, n0, _CABE,
+  0,
+  [_AN, _O],
+  [0, 0], 2
+];
+export var ContactAttributeDateExpression$: StaticStructureSchema = [3, n0, _CADE,
+  0,
+  [_AN, _O, _V],
+  [0, 0, [() => ContactAttributeDateValue, 0]], 3
+];
+export var ContactAttributeExistenceExpression$: StaticStructureSchema = [3, n0, _CAEE,
+  0,
+  [_AN, _O],
+  [0, 0], 2
+];
+export var ContactAttributeFilter$: StaticStructureSchema = [3, n0, _CAF,
+  0,
+  [_LO, _FG],
+  [0, [() => ContactAttributeFilterGroups, 0]], 2
+];
+export var ContactAttributeFilterGroup$: StaticStructureSchema = [3, n0, _CAFG,
+  0,
+  [_LO, _Ex],
+  [0, [() => ContactAttributeExpressions, 0]], 2
+];
+export var ContactAttributeNumberExpression$: StaticStructureSchema = [3, n0, _CANE,
+  0,
+  [_AN, _O, _Va, _V],
+  [0, 0, [() => ContactAttributeNumberValues, 0], [() => ContactAttributeNumberValue, 0]], 2
+];
+export var ContactAttributesSchemaDetail$: StaticStructureSchema = [3, n0, _CASD,
+  0,
+  [_Ty, _S],
+  [0, 0], 2
+];
+export var ContactAttributeStringExpression$: StaticStructureSchema = [3, n0, _CASE,
+  0,
+  [_AN, _O, _Va],
+  [0, 0, [() => ContactAttributeStringValues, 0]], 3
 ];
 export var ContactList$: StaticStructureSchema = [3, n0, _CLo,
   0,
@@ -1087,8 +1246,8 @@ export var ContactList$: StaticStructureSchema = [3, n0, _CLo,
 ];
 export var ContactListDestination$: StaticStructureSchema = [3, n0, _CLD,
   0,
-  [_CLN, _CLIA],
-  [0, 0], 2
+  [_CLN, _CLIA, _EAV],
+  [0, 0, () => EmailAddressValidation$], 2
 ];
 export var Content$: StaticStructureSchema = [3, n0, _Con,
   0,
@@ -1107,8 +1266,8 @@ export var CreateConfigurationSetEventDestinationResponse$: StaticStructureSchem
 ];
 export var CreateConfigurationSetRequest$: StaticStructureSchema = [3, n0, _CCSR,
   0,
-  [_CSN, _TO, _DO, _RO, _SO, _Ta, _SOu, _VO, _AO, _MSO],
-  [0, () => TrackingOptions$, () => DeliveryOptions$, () => ReputationOptions$, () => SendingOptions$, () => TagList, () => SuppressionOptions$, () => VdmOptions$, () => ArchivingOptions$, () => MessageSecurityOptions$], 1
+  [_CSN, _TO, _DO, _RO, _SO, _Ta, _SOu, _VO, _AO, _MSO, _CLO],
+  [0, () => TrackingOptions$, () => DeliveryOptions$, () => ReputationOptions$, () => SendingOptions$, () => TagList, () => SuppressionOptions$, () => VdmOptions$, () => ArchivingOptions$, () => MessageSecurityOptions$, () => ContactListOptions$], 1
 ];
 export var CreateConfigurationSetResponse$: StaticStructureSchema = [3, n0, _CCSRr,
   0,
@@ -1117,8 +1276,8 @@ export var CreateConfigurationSetResponse$: StaticStructureSchema = [3, n0, _CCS
 ];
 export var CreateContactListRequest$: StaticStructureSchema = [3, n0, _CCLR,
   0,
-  [_CLN, _To, _De, _Ta],
-  [0, () => Topics, 0, () => TagList], 1
+  [_CLN, _To, _De, _Ta, _AS],
+  [0, () => Topics, 0, () => TagList, 128 | 0], 1
 ];
 export var CreateContactListResponse$: StaticStructureSchema = [3, n0, _CCLRr,
   0,
@@ -1127,8 +1286,8 @@ export var CreateContactListResponse$: StaticStructureSchema = [3, n0, _CCLRr,
 ];
 export var CreateContactRequest$: StaticStructureSchema = [3, n0, _CCR,
   0,
-  [_CLN, _EA, _TP, _UA, _ADt],
-  [[0, 1], 0, () => TopicPreferenceList, 2, 0], 2
+  [_CLN, _EA, _TP, _UA, _AD, _DSS],
+  [[0, 1], 0, () => TopicPreferenceList, 2, [() => AttributesData, 0], 0], 2
 ];
 export var CreateContactResponse$: StaticStructureSchema = [3, n0, _CCRr,
   0,
@@ -1137,7 +1296,7 @@ export var CreateContactResponse$: StaticStructureSchema = [3, n0, _CCRr,
 ];
 export var CreateCustomVerificationEmailTemplateRequest$: StaticStructureSchema = [3, n0, _CCVETR,
   0,
-  [_TN, _FEA, _TS, _TC, _SRURL, _FRURL, _Ta],
+  [_TNe, _FEA, _TS, _TC, _SRURL, _FRURL, _Ta],
   [0, 0, 0, 0, 0, 0, () => TagList], 6
 ];
 export var CreateCustomVerificationEmailTemplateResponse$: StaticStructureSchema = [3, n0, _CCVETRr,
@@ -1165,6 +1324,16 @@ export var CreateDeliverabilityTestReportResponse$: StaticStructureSchema = [3, 
   [_RI, _DTS],
   [0, 0], 2
 ];
+export var CreateDnsSetupUrlRequest$: StaticStructureSchema = [3, n0, _CDSUR,
+  0,
+  [_EI, _Dk, _MF, _Dm, _Tr, _Bi],
+  [[0, 1], () => DnsSetupDkim$, () => DnsSetupMailFrom$, () => DnsSetupDmarc$, () => DnsSetupTracking$, () => DnsSetupBimi$], 1
+];
+export var CreateDnsSetupUrlResponse$: StaticStructureSchema = [3, n0, _CDSURr,
+  0,
+  [_SR, _SU, _DP],
+  [() => DnsSetupRecords$, [() => DnsSetupUrl, 0], 0], 1
+];
 export var CreateEmailIdentityPolicyRequest$: StaticStructureSchema = [3, n0, _CEIPR,
   0,
   [_EI, _PNo, _P],
@@ -1187,7 +1356,7 @@ export var CreateEmailIdentityResponse$: StaticStructureSchema = [3, n0, _CEIRr,
 ];
 export var CreateEmailTemplateRequest$: StaticStructureSchema = [3, n0, _CETR,
   0,
-  [_TN, _TC, _Ta],
+  [_TNe, _TC, _Ta],
   [0, () => EmailTemplateContent$, () => TagList], 2
 ];
 export var CreateEmailTemplateResponse$: StaticStructureSchema = [3, n0, _CETRr,
@@ -1227,12 +1396,12 @@ export var CreateMultiRegionEndpointResponse$: StaticStructureSchema = [3, n0, _
 ];
 export var CreateTenantRequest$: StaticStructureSchema = [3, n0, _CTR,
   0,
-  [_TNe, _Ta, _SA],
+  [_TNen, _Ta, _SA],
   [0, () => TagList, () => TenantSuppressionAttributes$], 1
 ];
 export var CreateTenantResourceAssociationRequest$: StaticStructureSchema = [3, n0, _CTRAR,
   0,
-  [_TNe, _RA],
+  [_TNen, _RA],
   [0, 0], 2
 ];
 export var CreateTenantResourceAssociationResponse$: StaticStructureSchema = [3, n0, _CTRARr,
@@ -1242,12 +1411,12 @@ export var CreateTenantResourceAssociationResponse$: StaticStructureSchema = [3,
 ];
 export var CreateTenantResponse$: StaticStructureSchema = [3, n0, _CTRr,
   0,
-  [_TNe, _TI, _TA, _CTr, _Ta, _SS, _SA],
+  [_TNen, _TI, _TA, _CTr, _Ta, _SS, _SA],
   [0, 0, 0, 4, () => TagList, 0, () => TenantSuppressionAttributes$]
 ];
 export var CustomVerificationEmailTemplateMetadata$: StaticStructureSchema = [3, n0, _CVETM,
   0,
-  [_TN, _FEA, _TS, _SRURL, _FRURL],
+  [_TNe, _FEA, _TS, _SRURL, _FRURL],
   [0, 0, 0, 0, 0]
 ];
 export var DailyVolume$: StaticStructureSchema = [3, n0, _DV,
@@ -1275,7 +1444,7 @@ export var DedicatedIpPool$: StaticStructureSchema = [3, n0, _DIPe,
   [_PN, _SM],
   [0, 0], 2
 ];
-export var DefaultSigningScheme$: StaticStructureSchema = [3, n0, _DSS,
+export var DefaultSigningScheme$: StaticStructureSchema = [3, n0, _DSSe,
   0,
   [],
   []
@@ -1322,7 +1491,7 @@ export var DeleteContactResponse$: StaticStructureSchema = [3, n0, _DCRe,
 ];
 export var DeleteCustomVerificationEmailTemplateRequest$: StaticStructureSchema = [3, n0, _DCVETR,
   0,
-  [_TN],
+  [_TNe],
   [[0, 1]], 1
 ];
 export var DeleteCustomVerificationEmailTemplateResponse$: StaticStructureSchema = [3, n0, _DCVETRe,
@@ -1362,7 +1531,7 @@ export var DeleteEmailIdentityResponse$: StaticStructureSchema = [3, n0, _DEIRe,
 ];
 export var DeleteEmailTemplateRequest$: StaticStructureSchema = [3, n0, _DETR,
   0,
-  [_TN],
+  [_TNe],
   [[0, 1]], 1
 ];
 export var DeleteEmailTemplateResponse$: StaticStructureSchema = [3, n0, _DETRe,
@@ -1382,8 +1551,8 @@ export var DeleteMultiRegionEndpointResponse$: StaticStructureSchema = [3, n0, _
 ];
 export var DeleteSuppressedDestinationRequest$: StaticStructureSchema = [3, n0, _DSDR,
   0,
-  [_EA, _TNe],
-  [[0, 1], [0, { [_hQ]: _TNe }]], 1
+  [_EA, _TNen],
+  [[0, 1], [0, { [_hQ]: _TNen }]], 1
 ];
 export var DeleteSuppressedDestinationResponse$: StaticStructureSchema = [3, n0, _DSDRe,
   0,
@@ -1392,12 +1561,12 @@ export var DeleteSuppressedDestinationResponse$: StaticStructureSchema = [3, n0,
 ];
 export var DeleteTenantRequest$: StaticStructureSchema = [3, n0, _DTR,
   0,
-  [_TNe],
+  [_TNen],
   [0], 1
 ];
 export var DeleteTenantResourceAssociationRequest$: StaticStructureSchema = [3, n0, _DTRAR,
   0,
-  [_TNe, _RA],
+  [_TNen, _RA],
   [0, 0], 2
 ];
 export var DeleteTenantResourceAssociationResponse$: StaticStructureSchema = [3, n0, _DTRARe,
@@ -1455,6 +1624,41 @@ export var DkimSigningAttributes$: StaticStructureSchema = [3, n0, _DSA,
   [_DSSo, _DSPK, _NSKL, _DSAO],
   [0, [() => PrivateKey, 0], 0, 0]
 ];
+export var DnsSetupBimi$: StaticStructureSchema = [3, n0, _DSB,
+  0,
+  [_LU, _CU],
+  [0, 0], 1
+];
+export var DnsSetupDkim$: StaticStructureSchema = [3, n0, _DSD,
+  0,
+  [],
+  []
+];
+export var DnsSetupDmarc$: StaticStructureSchema = [3, n0, _DSDn,
+  0,
+  [],
+  []
+];
+export var DnsSetupMailFrom$: StaticStructureSchema = [3, n0, _DSMF,
+  0,
+  [],
+  []
+];
+export var DnsSetupRecords$: StaticStructureSchema = [3, n0, _DSR,
+  0,
+  [_Dk, _MF, _Dm, _Tr, _Bi],
+  [() => DnsSetupRecordsResult$, () => DnsSetupRecordsResult$, () => DnsSetupRecordsResult$, () => DnsSetupRecordsResult$, () => DnsSetupRecordsResult$]
+];
+export var DnsSetupRecordsResult$: StaticStructureSchema = [3, n0, _DSRR,
+  0,
+  [_Ou, _Re],
+  [0, 0], 1
+];
+export var DnsSetupTracking$: StaticStructureSchema = [3, n0, _DST,
+  0,
+  [_SP],
+  [0], 1
+];
 export var DomainDeliverabilityCampaign$: StaticStructureSchema = [3, n0, _DDC,
   0,
   [_CIa, _IU, _Su, _FA, _SI, _FSDT, _LSDT, _IC, _SC, _RR, _DR, _RDR, _PV, _Es],
@@ -1467,7 +1671,7 @@ export var DomainDeliverabilityTrackingOption$: StaticStructureSchema = [3, n0, 
 ];
 export var DomainIspPlacement$: StaticStructureSchema = [3, n0, _DIPo,
   0,
-  [_IN, _IRC, _SRC, _IP, _SP],
+  [_IN, _IRC, _SRC, _IP, _SPp],
   [0, 1, 1, 1, 1]
 ];
 export var EmailAddressInsightsMailboxEvaluations$: StaticStructureSchema = [3, n0, _EAIME,
@@ -1479,6 +1683,11 @@ export var EmailAddressInsightsVerdict$: StaticStructureSchema = [3, n0, _EAIV,
   0,
   [_CV],
   [0]
+];
+export var EmailAddressValidation$: StaticStructureSchema = [3, n0, _EAV,
+  0,
+  [_S, _CVT],
+  [0, 0], 1
 ];
 export var EmailContent$: StaticStructureSchema = [3, n0, _EC,
   0,
@@ -1497,7 +1706,7 @@ export var EmailTemplateContent$: StaticStructureSchema = [3, n0, _ETC,
 ];
 export var EmailTemplateMetadata$: StaticStructureSchema = [3, n0, _ETM,
   0,
-  [_TN, _CTr],
+  [_TNe, _CTr],
   [0, 4]
 ];
 export var EventBridgeDestination$: StaticStructureSchema = [3, n0, _EBD,
@@ -1527,7 +1736,7 @@ export var ExportDataSource$: StaticStructureSchema = [3, n0, _EDS,
 ];
 export var ExportDestination$: StaticStructureSchema = [3, n0, _EDx,
   0,
-  [_DF, _SU],
+  [_DF, _SUr],
   [0, 0], 1
 ];
 export var ExportJobSummary$: StaticStructureSchema = [3, n0, _EJS,
@@ -1587,8 +1796,8 @@ export var GetConfigurationSetRequest$: StaticStructureSchema = [3, n0, _GCSR,
 ];
 export var GetConfigurationSetResponse$: StaticStructureSchema = [3, n0, _GCSRe,
   0,
-  [_CSN, _TO, _DO, _RO, _SO, _Ta, _SOu, _VO, _AO, _MSO],
-  [0, () => TrackingOptions$, () => DeliveryOptions$, () => ReputationOptions$, () => SendingOptions$, () => TagList, () => SuppressionOptions$, () => VdmOptions$, () => ArchivingOptions$, () => MessageSecurityOptions$]
+  [_CSN, _TO, _DO, _RO, _SO, _Ta, _SOu, _VO, _AO, _MSO, _CLO],
+  [0, () => TrackingOptions$, () => DeliveryOptions$, () => ReputationOptions$, () => SendingOptions$, () => TagList, () => SuppressionOptions$, () => VdmOptions$, () => ArchivingOptions$, () => MessageSecurityOptions$, () => ContactListOptions$]
 ];
 export var GetContactListRequest$: StaticStructureSchema = [3, n0, _GCLR,
   0,
@@ -1597,8 +1806,8 @@ export var GetContactListRequest$: StaticStructureSchema = [3, n0, _GCLR,
 ];
 export var GetContactListResponse$: StaticStructureSchema = [3, n0, _GCLRe,
   0,
-  [_CLN, _To, _De, _CTr, _LUT, _Ta],
-  [0, () => Topics, 0, 4, 4, () => TagList]
+  [_CLN, _To, _De, _CTr, _LUT, _Ta, _ASD],
+  [0, () => Topics, 0, 4, 4, () => TagList, () => ContactAttributesSchemaDetailsMap]
 ];
 export var GetContactRequest$: StaticStructureSchema = [3, n0, _GCR,
   0,
@@ -1607,17 +1816,17 @@ export var GetContactRequest$: StaticStructureSchema = [3, n0, _GCR,
 ];
 export var GetContactResponse$: StaticStructureSchema = [3, n0, _GCRe,
   0,
-  [_CLN, _EA, _TP, _TDP, _UA, _ADt, _CTr, _LUT],
-  [0, 0, () => TopicPreferenceList, () => TopicPreferenceList, 2, 0, 4, 4]
+  [_CLN, _EA, _TP, _TDP, _UA, _AD, _CTr, _LUT, _CET, _DSS],
+  [0, 0, () => TopicPreferenceList, () => TopicPreferenceList, 2, [() => AttributesData, 0], 4, 4, 4, 0]
 ];
 export var GetCustomVerificationEmailTemplateRequest$: StaticStructureSchema = [3, n0, _GCVETR,
   0,
-  [_TN],
+  [_TNe],
   [[0, 1]], 1
 ];
 export var GetCustomVerificationEmailTemplateResponse$: StaticStructureSchema = [3, n0, _GCVETRe,
   0,
-  [_TN, _FEA, _TS, _TC, _Ta, _SRURL, _FRURL],
+  [_TNe, _FEA, _TS, _TC, _Ta, _SRURL, _FRURL],
   [0, 0, 0, 0, () => TagList, 0, 0]
 ];
 export var GetDedicatedIpPoolRequest$: StaticStructureSchema = [3, n0, _GDIPR,
@@ -1657,7 +1866,7 @@ export var GetDeliverabilityDashboardOptionsRequest$: StaticStructureSchema = [3
 ];
 export var GetDeliverabilityDashboardOptionsResponse$: StaticStructureSchema = [3, n0, _GDDORe,
   0,
-  [_DE, _SED, _AS, _ASD, _PESD],
+  [_DE, _SED, _ASc, _ASDc, _PESD],
   [2, 4, 0, () => DomainDeliverabilityTrackingOptions, () => DomainDeliverabilityTrackingOptions], 1
 ];
 export var GetDeliverabilityTestReportRequest$: StaticStructureSchema = [3, n0, _GDTRR,
@@ -1722,12 +1931,12 @@ export var GetEmailIdentityResponse$: StaticStructureSchema = [3, n0, _GEIRe,
 ];
 export var GetEmailTemplateRequest$: StaticStructureSchema = [3, n0, _GETR,
   0,
-  [_TN],
+  [_TNe],
   [[0, 1]], 1
 ];
 export var GetEmailTemplateResponse$: StaticStructureSchema = [3, n0, _GETRe,
   0,
-  [_TN, _TC, _Ta],
+  [_TNe, _TC, _Ta],
   [0, () => EmailTemplateContent$, () => TagList], 2
 ];
 export var GetExportJobRequest$: StaticStructureSchema = [3, n0, _GEJR,
@@ -1739,6 +1948,16 @@ export var GetExportJobResponse$: StaticStructureSchema = [3, n0, _GEJRe,
   0,
   [_JI, _EST, _JS, _EDx, _EDS, _CTr, _CTo, _FI, _St],
   [0, 0, 0, () => ExportDestination$, [() => ExportDataSource$, 0], 4, 4, () => FailureInfo$, () => ExportStatistics$]
+];
+export var GetHealthRequest$: StaticStructureSchema = [3, n0, _GHR,
+  0,
+  [],
+  []
+];
+export var GetHealthResponse$: StaticStructureSchema = [3, n0, _GHRe,
+  0,
+  [_S, _Vi, _Sc, _LUT],
+  [0, () => HealthVitalList, 1, 4], 2
 ];
 export var GetImportJobRequest$: StaticStructureSchema = [3, n0, _GIJR,
   0,
@@ -1770,6 +1989,16 @@ export var GetMultiRegionEndpointResponse$: StaticStructureSchema = [3, n0, _GMR
   [_EN, _EIn, _Ro, _S, _CTr, _LUT],
   [0, 0, () => Routes, 0, 4, 4]
 ];
+export var GetRecommendationRequest$: StaticStructureSchema = [3, n0, _GRR,
+  0,
+  [_RIe],
+  [[0, 1]], 1
+];
+export var GetRecommendationResponse$: StaticStructureSchema = [3, n0, _GRRe,
+  0,
+  [_Rec],
+  [() => RecommendationDetails$], 1
+];
 export var GetReputationEntityRequest$: StaticStructureSchema = [3, n0, _GRER,
   0,
   [_RER, _RET],
@@ -1782,8 +2011,8 @@ export var GetReputationEntityResponse$: StaticStructureSchema = [3, n0, _GRERe,
 ];
 export var GetSuppressedDestinationRequest$: StaticStructureSchema = [3, n0, _GSDR,
   0,
-  [_EA, _TNe],
-  [[0, 1], [0, { [_hQ]: _TNe }]], 1
+  [_EA, _TNen],
+  [[0, 1], [0, { [_hQ]: _TNen }]], 1
 ];
 export var GetSuppressedDestinationResponse$: StaticStructureSchema = [3, n0, _GSDRe,
   0,
@@ -1792,7 +2021,7 @@ export var GetSuppressedDestinationResponse$: StaticStructureSchema = [3, n0, _G
 ];
 export var GetTenantRequest$: StaticStructureSchema = [3, n0, _GTR,
   0,
-  [_TNe],
+  [_TNen],
   [0], 1
 ];
 export var GetTenantResponse$: StaticStructureSchema = [3, n0, _GTRe,
@@ -1802,17 +2031,27 @@ export var GetTenantResponse$: StaticStructureSchema = [3, n0, _GTRe,
 ];
 export var GuardianAttributes$: StaticStructureSchema = [3, n0, _GA,
   0,
-  [_OSD],
-  [0]
+  [_OSD, _AM],
+  [0, 0]
 ];
 export var GuardianOptions$: StaticStructureSchema = [3, n0, _GO,
   0,
   [_OSD],
   [0]
 ];
+export var HealthIssue$: StaticStructureSchema = [3, n0, _HI,
+  0,
+  [_Ti, _Poi, _RIec],
+  [0, 1, 64 | 0], 3
+];
+export var HealthVital$: StaticStructureSchema = [3, n0, _HV,
+  0,
+  [_VN, _S, _Iss, _Re, _Sc, _MS],
+  [0, 0, () => HealthIssueList, 0, 1, 1], 3
+];
 export var IdentityCertificate$: StaticStructureSchema = [3, n0, _ICd,
   0,
-  [_FA, _S, _CA, _CET],
+  [_FA, _S, _CA, _CETe],
   [0, 0, 0, 4]
 ];
 export var IdentityInfo$: StaticStructureSchema = [3, n0, _II,
@@ -1822,7 +2061,7 @@ export var IdentityInfo$: StaticStructureSchema = [3, n0, _II,
 ];
 export var ImportDataSource$: StaticStructureSchema = [3, n0, _IDS,
   0,
-  [_SU, _DF],
+  [_SUr, _DF],
   [0, 0], 2
 ];
 export var ImportDestination$: StaticStructureSchema = [3, n0, _ID,
@@ -1842,7 +2081,7 @@ export var InboxPlacementTrackingOption$: StaticStructureSchema = [3, n0, _IPTO,
 ];
 export var InsightsEvent$: StaticStructureSchema = [3, n0, _IE,
   0,
-  [_Ti, _Ty, _Det],
+  [_Tim, _Ty, _Det],
   [4, 0, () => EventDetails$]
 ];
 export var IspPlacement$: StaticStructureSchema = [3, n0, _IPsp,
@@ -1877,18 +2116,18 @@ export var ListContactListsResponse$: StaticStructureSchema = [3, n0, _LCLRi,
 ];
 export var ListContactsFilter$: StaticStructureSchema = [3, n0, _LCF,
   0,
-  [_FS, _TF],
-  [0, () => TopicFilter$]
+  [_FS, _TF, _AF],
+  [0, () => TopicFilter$, [() => ContactAttributeFilter$, 0]]
 ];
 export var ListContactsRequest$: StaticStructureSchema = [3, n0, _LCR,
   0,
-  [_CLN, _F, _PS, _NT],
-  [[0, 1], () => ListContactsFilter$, 1, 0], 1
+  [_CLN, _F, _PS, _NT, _ATG],
+  [[0, 1], [() => ListContactsFilter$, 0], 1, 0, 64 | 0], 1
 ];
 export var ListContactsResponse$: StaticStructureSchema = [3, n0, _LCRi,
   0,
   [_Cont, _NT],
-  [() => ListOfContacts, 0]
+  [[() => ListOfContacts, 0], 0]
 ];
 export var ListCustomVerificationEmailTemplatesRequest$: StaticStructureSchema = [3, n0, _LCVETR,
   0,
@@ -1982,7 +2221,7 @@ export var ListImportJobsResponse$: StaticStructureSchema = [3, n0, _LIJRi,
 ];
 export var ListManagementOptions$: StaticStructureSchema = [3, n0, _LMO,
   0,
-  [_CLN, _TNo],
+  [_CLN, _TN],
   [0, 0], 1
 ];
 export var ListMultiRegionEndpointsRequest$: StaticStructureSchema = [3, n0, _LMRER,
@@ -1995,6 +2234,16 @@ export var ListMultiRegionEndpointsResponse$: StaticStructureSchema = [3, n0, _L
   [_MRE, _NT],
   [() => MultiRegionEndpoints, 0]
 ];
+export var ListRecommendationEventsRequest$: StaticStructureSchema = [3, n0, _LRER,
+  0,
+  [_RIe, _Ty, _SOo, _NT, _PS],
+  [[0, 1], 0, 0, 0, 1], 1
+];
+export var ListRecommendationEventsResponse$: StaticStructureSchema = [3, n0, _LRERi,
+  0,
+  [_Ev, _NT],
+  [[() => RecommendationEventList, 0], 0], 1
+];
 export var ListRecommendationsRequest$: StaticStructureSchema = [3, n0, _LRR,
   0,
   [_F, _NT, _PS],
@@ -2002,15 +2251,15 @@ export var ListRecommendationsRequest$: StaticStructureSchema = [3, n0, _LRR,
 ];
 export var ListRecommendationsResponse$: StaticStructureSchema = [3, n0, _LRRi,
   0,
-  [_Re, _NT],
+  [_Reco, _NT],
   [() => RecommendationsList, 0]
 ];
-export var ListReputationEntitiesRequest$: StaticStructureSchema = [3, n0, _LRER,
+export var ListReputationEntitiesRequest$: StaticStructureSchema = [3, n0, _LRERis,
   0,
   [_F, _NT, _PS],
   [128 | 0, 0, 1]
 ];
-export var ListReputationEntitiesResponse$: StaticStructureSchema = [3, n0, _LRERi,
+export var ListReputationEntitiesResponse$: StaticStructureSchema = [3, n0, _LRERist,
   0,
   [_REe, _NT],
   [() => ReputationEntitiesList, 0]
@@ -2027,8 +2276,8 @@ export var ListResourceTenantsResponse$: StaticStructureSchema = [3, n0, _LRTRi,
 ];
 export var ListSuppressedDestinationsRequest$: StaticStructureSchema = [3, n0, _LSDR,
   0,
-  [_TNe, _Rea, _SD, _ED, _NT, _PS],
-  [[0, { [_hQ]: _TNe }], [64 | 0, { [_hQ]: _Reas }], [4, { [_hQ]: _SD }], [4, { [_hQ]: _ED }], [0, { [_hQ]: _NT }], [1, { [_hQ]: _PS }]]
+  [_TNen, _Rea, _SD, _ED, _NT, _PS],
+  [[0, { [_hQ]: _TNen }], [64 | 0, { [_hQ]: _Re }], [4, { [_hQ]: _SD }], [4, { [_hQ]: _ED }], [0, { [_hQ]: _NT }], [1, { [_hQ]: _PS }]]
 ];
 export var ListSuppressedDestinationsResponse$: StaticStructureSchema = [3, n0, _LSDRi,
   0,
@@ -2047,7 +2296,7 @@ export var ListTagsForResourceResponse$: StaticStructureSchema = [3, n0, _LTFRRi
 ];
 export var ListTenantResourcesRequest$: StaticStructureSchema = [3, n0, _LTRR,
   0,
-  [_TNe, _F, _PS, _NT],
+  [_TNen, _F, _PS, _NT],
   [0, 128 | 0, 1, 0], 1
 ];
 export var ListTenantResourcesResponse$: StaticStructureSchema = [3, n0, _LTRRi,
@@ -2087,12 +2336,12 @@ export var MessageHeader$: StaticStructureSchema = [3, n0, _MH,
 ];
 export var MessageInsightsDataSource$: StaticStructureSchema = [3, n0, _MIDS,
   0,
-  [_SD, _ED, _Inc, _Ex, _MRa],
+  [_SD, _ED, _Inc, _Exc, _MRa],
   [4, 4, [() => MessageInsightsFilters$, 0], [() => MessageInsightsFilters$, 0], 1], 2
 ];
 export var MessageInsightsFilters$: StaticStructureSchema = [3, n0, _MIF,
   0,
-  [_FEA, _Des, _Su, _Is, _TNe, _LDE, _LEEa],
+  [_FEA, _Des, _Su, _Is, _TNen, _LDE, _LEEa],
   [[() => EmailAddressFilterList, 0], [() => EmailAddressFilterList, 0], [() => EmailSubjectFilterList, 0], 64 | 0, 64 | 0, 64 | 0, 64 | 0]
 ];
 export var MessageSecurityOptions$: StaticStructureSchema = [3, n0, _MSO,
@@ -2117,7 +2366,7 @@ export var MetricDataError$: StaticStructureSchema = [3, n0, _MDE,
 ];
 export var MetricDataResult$: StaticStructureSchema = [3, n0, _MDR,
   0,
-  [_I, _Tim, _Va],
+  [_I, _Time, _Va],
   [0, 64 | 4, 64 | 1]
 ];
 export var MetricsDataSource$: StaticStructureSchema = [3, n0, _MDSe,
@@ -2129,6 +2378,11 @@ export var MultiRegionEndpoint$: StaticStructureSchema = [3, n0, _MREu,
   0,
   [_EN, _S, _EIn, _Reg, _CTr, _LUT],
   [0, 0, 0, 64 | 0, 4, 4]
+];
+export var NoContactListOptions$: StaticStructureSchema = [3, n0, _NCLO,
+  0,
+  [],
+  []
 ];
 export var OverallVolume$: StaticStructureSchema = [3, n0, _OV,
   0,
@@ -2142,7 +2396,7 @@ export var PinpointDestination$: StaticStructureSchema = [3, n0, _PD,
 ];
 export var PlacementStatistics$: StaticStructureSchema = [3, n0, _PSl,
   0,
-  [_IP, _SP, _MP, _SPp, _DP],
+  [_IP, _SPp, _MP, _SPpf, _DPk],
   [1, 1, 1, 1, 1]
 ];
 export var PricingAttributes$: StaticStructureSchema = [3, n0, _PA,
@@ -2202,7 +2456,7 @@ export var PutAccountSendingAttributesResponse$: StaticStructureSchema = [3, n0,
 ];
 export var PutAccountSuppressionAttributesRequest$: StaticStructureSchema = [3, n0, _PASARut,
   0,
-  [_SR, _VAa],
+  [_SRu, _VAa],
   [64 | 0, () => SuppressionValidationAttributes$]
 ];
 export var PutAccountSuppressionAttributesResponse$: StaticStructureSchema = [3, n0, _PASARutc,
@@ -2262,7 +2516,7 @@ export var PutConfigurationSetSendingOptionsResponse$: StaticStructureSchema = [
 ];
 export var PutConfigurationSetSuppressionOptionsRequest$: StaticStructureSchema = [3, n0, _PCSSORut,
   0,
-  [_CSN, _SSu, _SR, _VOa],
+  [_CSN, _SSu, _SRu, _VOa],
   [[0, 1], 0, 64 | 0, () => SuppressionValidationOptions$], 1
 ];
 export var PutConfigurationSetSuppressionOptionsResponse$: StaticStructureSchema = [3, n0, _PCSSORuto,
@@ -2382,7 +2636,7 @@ export var PutEmailIdentityMailFromAttributesResponse$: StaticStructureSchema = 
 ];
 export var PutSuppressedDestinationRequest$: StaticStructureSchema = [3, n0, _PSDR,
   0,
-  [_EA, _Reas, _TNe],
+  [_EA, _Re, _TNen],
   [0, 0, 0], 2
 ];
 export var PutSuppressedDestinationResponse$: StaticStructureSchema = [3, n0, _PSDRu,
@@ -2392,7 +2646,7 @@ export var PutSuppressedDestinationResponse$: StaticStructureSchema = [3, n0, _P
 ];
 export var PutTenantSuppressionAttributesRequest$: StaticStructureSchema = [3, n0, _PTSAR,
   0,
-  [_TNe, _SR, _SSu],
+  [_TNen, _SRu, _SSu],
   [0, 64 | 0, 0], 1
 ];
 export var PutTenantSuppressionAttributesResponse$: StaticStructureSchema = [3, n0, _PTSARu,
@@ -2407,8 +2661,23 @@ export var RawMessage$: StaticStructureSchema = [3, n0, _RM,
 ];
 export var Recommendation$: StaticStructureSchema = [3, n0, _Rec,
   0,
-  [_RA, _Ty, _De, _S, _CTr, _LUT, _Im],
-  [0, 0, 0, 0, 4, 4, 0]
+  [_RA, _Ty, _De, _S, _CTr, _LUT, _Im, _RIe, _Ti, _Vit],
+  [0, 0, 0, 0, 4, 4, 0, 0, 0, 0]
+];
+export var RecommendationAction$: StaticStructureSchema = [3, n0, _RAe,
+  0,
+  [_De, _AT, _S, _Rev],
+  [0, 0, 0, 0], 3
+];
+export var RecommendationDetails$: StaticStructureSchema = [3, n0, _RDe,
+  0,
+  [_RIe, _S, _Ti, _RA, _Ty, _De, _Im, _Vit, _SCu, _CTr, _LUT, _Ac],
+  [0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 4, () => RecommendationAction$], 2
+];
+export var RecommendationEvent$: StaticStructureSchema = [3, n0, _REec,
+  0,
+  [_EIv, _Ty, _Tim, _De, _Meta],
+  [0, 0, 4, 0, [() => RecommendationEventMetadata, 0]], 4
 ];
 export var ReplacementEmailContent$: StaticStructureSchema = [3, n0, _REC,
   0,
@@ -2422,7 +2691,7 @@ export var ReplacementTemplate$: StaticStructureSchema = [3, n0, _RTep,
 ];
 export var ReputationEntity$: StaticStructureSchema = [3, n0, _RE,
   0,
-  [_RER, _RET, _RMP, _CMS, _ASMS, _SSA, _RIe],
+  [_RER, _RET, _RMP, _CMS, _ASMS, _SSA, _RIep],
   [0, 0, 0, () => StatusRecord$, () => StatusRecord$, 0, 0]
 ];
 export var ReputationOptions$: StaticStructureSchema = [3, n0, _RO,
@@ -2432,7 +2701,7 @@ export var ReputationOptions$: StaticStructureSchema = [3, n0, _RO,
 ];
 export var ResourceTenantMetadata$: StaticStructureSchema = [3, n0, _RTM,
   0,
-  [_TNe, _TI, _RA, _AT],
+  [_TNen, _TI, _RA, _ATs],
   [0, 0, 0, 4]
 ];
 export var ReviewDetails$: StaticStructureSchema = [3, n0, _RD,
@@ -2452,7 +2721,7 @@ export var RouteDetails$: StaticStructureSchema = [3, n0, _RDou,
 ];
 export var SendBulkEmailRequest$: StaticStructureSchema = [3, n0, _SBER,
   0,
-  [_DCe, _BEEu, _FEA, _FEAIA, _RTA, _FFEA, _FFEAIA, _DET, _CSN, _EIn, _TNe, _CO],
+  [_DCe, _BEEu, _FEA, _FEAIA, _RTA, _FFEA, _FFEAIA, _DET, _CSN, _EIn, _TNen, _CO],
   [() => BulkEmailContent$, () => BulkEmailEntryList, 0, 0, 64 | 0, 0, 0, () => MessageTagList, 0, 0, 0, () => ConfigurationOverrides$], 2
 ];
 export var SendBulkEmailResponse$: StaticStructureSchema = [3, n0, _SBERe,
@@ -2462,7 +2731,7 @@ export var SendBulkEmailResponse$: StaticStructureSchema = [3, n0, _SBERe,
 ];
 export var SendCustomVerificationEmailRequest$: StaticStructureSchema = [3, n0, _SCVER,
   0,
-  [_EA, _TN, _CSN],
+  [_EA, _TNe, _CSN],
   [0, 0, 0], 2
 ];
 export var SendCustomVerificationEmailResponse$: StaticStructureSchema = [3, n0, _SCVERe,
@@ -2472,7 +2741,7 @@ export var SendCustomVerificationEmailResponse$: StaticStructureSchema = [3, n0,
 ];
 export var SendEmailRequest$: StaticStructureSchema = [3, n0, _SER,
   0,
-  [_Con, _FEA, _FEAIA, _Des, _RTA, _FFEA, _FFEAIA, _ET, _CSN, _EIn, _TNe, _LMO, _CO],
+  [_Con, _FEA, _FEAIA, _Des, _RTA, _FFEA, _FFEAIA, _ET, _CSN, _EIn, _TNen, _LMO, _CO],
   [() => EmailContent$, 0, 0, () => Destination$, 64 | 0, 0, 0, () => MessageTagList, 0, 0, 0, () => ListManagementOptions$, () => ConfigurationOverrides$], 1
 ];
 export var SendEmailResponse$: StaticStructureSchema = [3, n0, _SERe,
@@ -2512,7 +2781,7 @@ export var StatusRecord$: StaticStructureSchema = [3, n0, _SRt,
 ];
 export var SuppressedDestination$: StaticStructureSchema = [3, n0, _SDu,
   0,
-  [_EA, _Reas, _LUTa, _Att, _TNe],
+  [_EA, _Re, _LUTa, _Att, _TNen],
   [0, 0, 4, () => SuppressedDestinationAttributes$, 0], 3
 ];
 export var SuppressedDestinationAttributes$: StaticStructureSchema = [3, n0, _SDA,
@@ -2522,12 +2791,12 @@ export var SuppressedDestinationAttributes$: StaticStructureSchema = [3, n0, _SD
 ];
 export var SuppressedDestinationSummary$: StaticStructureSchema = [3, n0, _SDSu,
   0,
-  [_EA, _Reas, _LUTa],
+  [_EA, _Re, _LUTa],
   [0, 0, 4], 3
 ];
 export var SuppressionAttributes$: StaticStructureSchema = [3, n0, _SA,
   0,
-  [_SR, _VAa],
+  [_SRu, _VAa],
   [64 | 0, () => SuppressionValidationAttributes$]
 ];
 export var SuppressionConditionThreshold$: StaticStructureSchema = [3, n0, _SCT,
@@ -2547,7 +2816,7 @@ export var SuppressionListDestination$: StaticStructureSchema = [3, n0, _SLD,
 ];
 export var SuppressionOptions$: StaticStructureSchema = [3, n0, _SOu,
   0,
-  [_SR, _SSu, _VOa],
+  [_SRu, _SSu, _VOa],
   [64 | 0, 0, () => SuppressionValidationOptions$]
 ];
 export var SuppressionValidationAttributes$: StaticStructureSchema = [3, n0, _SVA,
@@ -2577,17 +2846,17 @@ export var TagResourceResponse$: StaticStructureSchema = [3, n0, _TRRa,
 ];
 export var Template$: StaticStructureSchema = [3, n0, _Te,
   0,
-  [_TN, _TAe, _TC, _TD, _He, _At],
+  [_TNe, _TAe, _TC, _TD, _He, _At],
   [0, 0, () => EmailTemplateContent$, 0, () => MessageHeaderList, () => AttachmentList]
 ];
 export var Tenant$: StaticStructureSchema = [3, n0, _Ten,
   0,
-  [_TNe, _TI, _TA, _CTr, _Ta, _SS, _SA],
+  [_TNen, _TI, _TA, _CTr, _Ta, _SS, _SA],
   [0, 0, 0, 4, () => TagList, 0, () => TenantSuppressionAttributes$]
 ];
 export var TenantInfo$: StaticStructureSchema = [3, n0, _TIe,
   0,
-  [_TNe, _TI, _TA, _CTr, _SS],
+  [_TNen, _TI, _TA, _CTr, _SS],
   [0, 0, 0, 4, 0]
 ];
 export var TenantResource$: StaticStructureSchema = [3, n0, _TRe,
@@ -2597,12 +2866,12 @@ export var TenantResource$: StaticStructureSchema = [3, n0, _TRe,
 ];
 export var TenantSuppressionAttributes$: StaticStructureSchema = [3, n0, _TSA,
   0,
-  [_SR, _SSu],
+  [_SRu, _SSu],
   [64 | 0, 0]
 ];
 export var TestRenderEmailTemplateRequest$: StaticStructureSchema = [3, n0, _TRETR,
   0,
-  [_TN, _TD],
+  [_TNe, _TD],
   [[0, 1], 0], 2
 ];
 export var TestRenderEmailTemplateResponse$: StaticStructureSchema = [3, n0, _TRETRe,
@@ -2612,17 +2881,17 @@ export var TestRenderEmailTemplateResponse$: StaticStructureSchema = [3, n0, _TR
 ];
 export var Topic$: StaticStructureSchema = [3, n0, _Top,
   0,
-  [_TNo, _DNi, _DSSe, _De],
-  [0, 0, 0, 0], 3
+  [_TN, _DNi, _DSS, _De, _SMu],
+  [0, 0, 0, 0, 0], 3
 ];
 export var TopicFilter$: StaticStructureSchema = [3, n0, _TF,
   0,
-  [_TNo, _UDIPU],
+  [_TN, _UDIPU],
   [0, 2]
 ];
 export var TopicPreference$: StaticStructureSchema = [3, n0, _TPo,
   0,
-  [_TNo, _SSub],
+  [_TN, _SSub],
   [0, 0], 2
 ];
 export var TrackingConfigurationOverrides$: StaticStructureSchema = [3, n0, _TCO,
@@ -2657,8 +2926,8 @@ export var UpdateConfigurationSetEventDestinationResponse$: StaticStructureSchem
 ];
 export var UpdateConfigurationSetRequest$: StaticStructureSchema = [3, n0, _UCSR,
   0,
-  [_CSN, _MSO, _TO],
-  [0, () => MessageSecurityOptions$, () => TrackingOptions$], 1
+  [_CSN, _MSO, _TO, _CLO],
+  [0, () => MessageSecurityOptions$, () => TrackingOptions$, () => ContactListOptions$], 1
 ];
 export var UpdateConfigurationSetResponse$: StaticStructureSchema = [3, n0, _UCSRp,
   0,
@@ -2667,8 +2936,8 @@ export var UpdateConfigurationSetResponse$: StaticStructureSchema = [3, n0, _UCS
 ];
 export var UpdateContactListRequest$: StaticStructureSchema = [3, n0, _UCLR,
   0,
-  [_CLN, _To, _De],
-  [[0, 1], () => Topics, 0], 1
+  [_CLN, _To, _De, _AS],
+  [[0, 1], () => Topics, 0, 128 | 0], 1
 ];
 export var UpdateContactListResponse$: StaticStructureSchema = [3, n0, _UCLRp,
   0,
@@ -2677,8 +2946,8 @@ export var UpdateContactListResponse$: StaticStructureSchema = [3, n0, _UCLRp,
 ];
 export var UpdateContactRequest$: StaticStructureSchema = [3, n0, _UCR,
   0,
-  [_CLN, _EA, _TP, _UA, _ADt],
-  [[0, 1], [0, 1], () => TopicPreferenceList, 2, 0], 2
+  [_CLN, _EA, _TP, _UA, _AD, _DSS],
+  [[0, 1], [0, 1], () => TopicPreferenceList, 2, [() => AttributesData, 0], 0], 2
 ];
 export var UpdateContactResponse$: StaticStructureSchema = [3, n0, _UCRp,
   0,
@@ -2687,7 +2956,7 @@ export var UpdateContactResponse$: StaticStructureSchema = [3, n0, _UCRp,
 ];
 export var UpdateCustomVerificationEmailTemplateRequest$: StaticStructureSchema = [3, n0, _UCVETR,
   0,
-  [_TN, _FEA, _TS, _TC, _SRURL, _FRURL],
+  [_TNe, _FEA, _TS, _TC, _SRURL, _FRURL],
   [[0, 1], 0, 0, 0, 0, 0], 6
 ];
 export var UpdateCustomVerificationEmailTemplateResponse$: StaticStructureSchema = [3, n0, _UCVETRp,
@@ -2707,10 +2976,20 @@ export var UpdateEmailIdentityPolicyResponse$: StaticStructureSchema = [3, n0, _
 ];
 export var UpdateEmailTemplateRequest$: StaticStructureSchema = [3, n0, _UETR,
   0,
-  [_TN, _TC],
+  [_TNe, _TC],
   [[0, 1], () => EmailTemplateContent$], 2
 ];
 export var UpdateEmailTemplateResponse$: StaticStructureSchema = [3, n0, _UETRp,
+  0,
+  [],
+  []
+];
+export var UpdateRecommendationRequest$: StaticStructureSchema = [3, n0, _URRp,
+  0,
+  [_RIe, _S],
+  [[0, 1], 0], 1
+];
+export var UpdateRecommendationResponse$: StaticStructureSchema = [3, n0, _URRpd,
   0,
   [],
   []
@@ -2779,6 +3058,23 @@ var CloudWatchDimensionConfigurations: StaticListSchema = [1, n0, _CWDCl,
   0, () => CloudWatchDimensionConfiguration$
 ];
 var ConfigurationSetNameList = 64 | 0;
+var ContactAttributeExpressions: StaticListSchema = [1, n0, _CAE,
+  0, [() => ContactAttributeExpression$,
+    0]
+];
+var ContactAttributeFilterGroups: StaticListSchema = [1, n0, _CAFGo,
+  0, [() => ContactAttributeFilterGroup$,
+    0]
+];
+var ContactAttributeNumberValues: StaticListSchema = [1, n0, _CANVo,
+  0, [() => ContactAttributeNumberValue,
+    0]
+];
+var ContactAttributesToGet = 64 | 0;
+var ContactAttributeStringValues: StaticListSchema = [1, n0, _CASVo,
+  0, [() => ContactAttributeStringValue,
+    0]
+];
 var CustomVerificationEmailTemplatesList: StaticListSchema = [1, n0, _CVETL,
   0, () => CustomVerificationEmailTemplateMetadata$
 ];
@@ -2829,6 +3125,12 @@ var ExportJobSummaryList: StaticListSchema = [1, n0, _EJSL,
 var ExportMetrics: StaticListSchema = [1, n0, _EMxp,
   0, () => ExportMetric$
 ];
+var HealthIssueList: StaticListSchema = [1, n0, _HIL,
+  0, () => HealthIssue$
+];
+var HealthVitalList: StaticListSchema = [1, n0, _HVL,
+  0, () => HealthVital$
+];
 var IdentityCertificateList: StaticListSchema = [1, n0, _ICL,
   0, () => IdentityCertificate$
 ];
@@ -2853,7 +3155,8 @@ var ListOfContactLists: StaticListSchema = [1, n0, _LOCL,
   0, () => ContactList$
 ];
 var ListOfContacts: StaticListSchema = [1, n0, _LOC,
-  0, () => Contact$
+  0, [() => Contact$,
+    0]
 ];
 var ListOfDedicatedIpPools = 64 | 0;
 var MessageHeaderList: StaticListSchema = [1, n0, _MHL,
@@ -2872,11 +3175,20 @@ var MetricValueList = 64 | 1;
 var MultiRegionEndpoints: StaticListSchema = [1, n0, _MRE,
   0, () => MultiRegionEndpoint$
 ];
+var RecommendationEventList: StaticListSchema = [1, n0, _REL,
+  0, [() => RecommendationEvent$,
+    0]
+];
+var RecommendationEventMetadataValues: StaticListSchema = [1, n0, _REMVe,
+  0, [() => RecommendationEventMetadataValue,
+    0]
+];
+var RecommendationIdList = 64 | 0;
 var RecommendationsList: StaticListSchema = [1, n0, _RL,
   0, () => Recommendation$
 ];
 var Regions = 64 | 0;
-var ReputationEntitiesList: StaticListSchema = [1, n0, _REL,
+var ReputationEntitiesList: StaticListSchema = [1, n0, _RELe,
   0, () => ReputationEntity$
 ];
 var ResourceTenantMetadataList: StaticListSchema = [1, n0, _RTML,
@@ -2914,6 +3226,10 @@ var BlacklistReport: StaticMapSchema = [2, n0, _BR,
   0, 0, () => BlacklistEntries
 ];
 var ConfigurationSetFilter = 128 | 0;
+var ContactAttributesSchema = 128 | 0;
+var ContactAttributesSchemaDetailsMap: StaticMapSchema = [2, n0, _CASDM,
+  0, 0, () => ContactAttributesSchemaDetail$
+];
 var Dimensions = 128 | 0;
 var ExportDimensions: StaticMapSchema = [2, n0, _EDxp,
   0, 0, 64 | 0
@@ -2923,7 +3239,23 @@ var ListRecommendationsFilter = 128 | 0;
 var ListTenantResourcesFilter = 128 | 0;
 var ListTenantsFilter = 128 | 0;
 var PolicyMap = 128 | 0;
+var RecommendationEventMetadata: StaticMapSchema = [2, n0, _REM,
+  0, [0,
+    0]
+  , [() => RecommendationEventMetadataValues,
+    0]
+];
 var ReputationEntityFilter = 128 | 0;
+export var ContactAttributeExpression$: StaticUnionSchema = [4, n0, _CAEo,
+  0,
+  [_SEt, _NE, _BEo, _DEa, _EE],
+  [[() => ContactAttributeStringExpression$, 0], [() => ContactAttributeNumberExpression$, 0], () => ContactAttributeBooleanExpression$, [() => ContactAttributeDateExpression$, 0], () => ContactAttributeExistenceExpression$]
+];
+export var ContactListOptions$: StaticUnionSchema = [4, n0, _CLO,
+  0,
+  [_NCLO, _LMO],
+  [() => NoContactListOptions$, () => ConfigurationSetListManagementOptions$]
+];
 export var SigningScheme$: StaticUnionSchema = [4, n0, _SSi,
   0,
   [_DSe, _SSm],
@@ -2958,6 +3290,9 @@ export var CreateDedicatedIpPool$: StaticOperationSchema = [9, n0, _CDIP,
 ];
 export var CreateDeliverabilityTestReport$: StaticOperationSchema = [9, n0, _CDTR,
   { [_h]: ["POST", "/v2/email/deliverability-dashboard/test", 200] }, () => CreateDeliverabilityTestReportRequest$, () => CreateDeliverabilityTestReportResponse$
+];
+export var CreateDnsSetupUrl$: StaticOperationSchema = [9, n0, _CDSU,
+  { [_h]: ["POST", "/v2/email/identities/{EmailIdentity}/dns-setup-url", 200] }, () => CreateDnsSetupUrlRequest$, () => CreateDnsSetupUrlResponse$
 ];
 export var CreateEmailIdentity$: StaticOperationSchema = [9, n0, _CEI,
   { [_h]: ["POST", "/v2/email/identities", 200] }, () => CreateEmailIdentityRequest$, () => CreateEmailIdentityResponse$
@@ -3013,7 +3348,7 @@ export var DeleteEmailTemplate$: StaticOperationSchema = [9, n0, _DETe,
 export var DeleteMultiRegionEndpoint$: StaticOperationSchema = [9, n0, _DMRE,
   { [_h]: ["DELETE", "/v2/email/multi-region-endpoints/{EndpointName}", 200] }, () => DeleteMultiRegionEndpointRequest$, () => DeleteMultiRegionEndpointResponse$
 ];
-export var DeleteSuppressedDestination$: StaticOperationSchema = [9, n0, _DSD,
+export var DeleteSuppressedDestination$: StaticOperationSchema = [9, n0, _DSDe,
   { [_h]: ["DELETE", "/v2/email/suppression/addresses/{EmailAddress}", 200] }, () => DeleteSuppressedDestinationRequest$, () => DeleteSuppressedDestinationResponse$
 ];
 export var DeleteTenant$: StaticOperationSchema = [9, n0, _DTe,
@@ -3082,6 +3417,9 @@ export var GetEmailTemplate$: StaticOperationSchema = [9, n0, _GET,
 export var GetExportJob$: StaticOperationSchema = [9, n0, _GEJ,
   { [_h]: ["GET", "/v2/email/export-jobs/{JobId}", 200] }, () => GetExportJobRequest$, () => GetExportJobResponse$
 ];
+export var GetHealth$: StaticOperationSchema = [9, n0, _GH,
+  { [_h]: ["GET", "/v2/email/vdm/health", 200] }, () => GetHealthRequest$, () => GetHealthResponse$
+];
 export var GetImportJob$: StaticOperationSchema = [9, n0, _GIJ,
   { [_h]: ["GET", "/v2/email/import-jobs/{JobId}", 200] }, () => GetImportJobRequest$, () => GetImportJobResponse$
 ];
@@ -3090,6 +3428,9 @@ export var GetMessageInsights$: StaticOperationSchema = [9, n0, _GMI,
 ];
 export var GetMultiRegionEndpoint$: StaticOperationSchema = [9, n0, _GMRE,
   { [_h]: ["GET", "/v2/email/multi-region-endpoints/{EndpointName}", 200] }, () => GetMultiRegionEndpointRequest$, () => GetMultiRegionEndpointResponse$
+];
+export var GetRecommendation$: StaticOperationSchema = [9, n0, _GR,
+  { [_h]: ["GET", "/v2/email/vdm/recommendations/{RecommendationId}", 200] }, () => GetRecommendationRequest$, () => GetRecommendationResponse$
 ];
 export var GetReputationEntity$: StaticOperationSchema = [9, n0, _GRE,
   { [_h]: ["GET", "/v2/email/reputation/entities/{ReputationEntityType}/{ReputationEntityReference}", 200] }, () => GetReputationEntityRequest$, () => GetReputationEntityResponse$
@@ -3139,10 +3480,13 @@ export var ListImportJobs$: StaticOperationSchema = [9, n0, _LIJ,
 export var ListMultiRegionEndpoints$: StaticOperationSchema = [9, n0, _LMRE,
   { [_h]: ["GET", "/v2/email/multi-region-endpoints", 200] }, () => ListMultiRegionEndpointsRequest$, () => ListMultiRegionEndpointsResponse$
 ];
+export var ListRecommendationEvents$: StaticOperationSchema = [9, n0, _LRE,
+  { [_h]: ["POST", "/v2/email/vdm/recommendations/{RecommendationId}/events/list", 200] }, () => ListRecommendationEventsRequest$, () => ListRecommendationEventsResponse$
+];
 export var ListRecommendations$: StaticOperationSchema = [9, n0, _LR,
   { [_h]: ["POST", "/v2/email/vdm/recommendations", 200] }, () => ListRecommendationsRequest$, () => ListRecommendationsResponse$
 ];
-export var ListReputationEntities$: StaticOperationSchema = [9, n0, _LRE,
+export var ListReputationEntities$: StaticOperationSchema = [9, n0, _LREi,
   { [_h]: ["POST", "/v2/email/reputation/entities", 200] }, () => ListReputationEntitiesRequest$, () => ListReputationEntitiesResponse$
 ];
 export var ListResourceTenants$: StaticOperationSchema = [9, n0, _LRT,
@@ -3273,6 +3617,9 @@ export var UpdateEmailIdentityPolicy$: StaticOperationSchema = [9, n0, _UEIP,
 ];
 export var UpdateEmailTemplate$: StaticOperationSchema = [9, n0, _UET,
   { [_h]: ["PUT", "/v2/email/templates/{TemplateName}", 200] }, () => UpdateEmailTemplateRequest$, () => UpdateEmailTemplateResponse$
+];
+export var UpdateRecommendation$: StaticOperationSchema = [9, n0, _URp,
+  { [_h]: ["PUT", "/v2/email/vdm/recommendations/{RecommendationId}", 200] }, () => UpdateRecommendationRequest$, () => UpdateRecommendationResponse$
 ];
 export var UpdateReputationEntityCustomerManagedStatus$: StaticOperationSchema = [9, n0, _URECMS,
   { [_h]: ["PUT", "/v2/email/reputation/entities/{ReputationEntityType}/{ReputationEntityReference}/customer-managed-status", 200] }, () => UpdateReputationEntityCustomerManagedStatusRequest$, () => UpdateReputationEntityCustomerManagedStatusResponse$

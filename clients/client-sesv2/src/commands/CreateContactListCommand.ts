@@ -41,6 +41,7 @@ export interface CreateContactListCommandOutput extends CreateContactListRespons
  *       DisplayName: "STRING_VALUE", // required
  *       Description: "STRING_VALUE",
  *       DefaultSubscriptionStatus: "OPT_IN" || "OPT_OUT", // required
+ *       SubscriptionManagement: "ENABLED" || "DISABLED",
  *     },
  *   ],
  *   Description: "STRING_VALUE",
@@ -50,6 +51,9 @@ export interface CreateContactListCommandOutput extends CreateContactListRespons
  *       Value: "STRING_VALUE", // required
  *     },
  *   ],
+ *   AttributesSchema: { // ContactAttributesSchema
+ *     "<keys>": "STRING" || "NUMBER" || "BOOLEAN" || "DATE",
+ *   },
  * };
  * const command = new CreateContactListCommand(input);
  * const response = await client.send(command);

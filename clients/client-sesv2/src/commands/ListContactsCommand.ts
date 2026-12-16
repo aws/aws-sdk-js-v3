@@ -41,9 +41,52 @@ export interface ListContactsCommandOutput extends ListContactsResponse, __Metad
  *       TopicName: "STRING_VALUE",
  *       UseDefaultIfPreferenceUnavailable: true || false,
  *     },
+ *     AttributeFilter: { // ContactAttributeFilter
+ *       LogicalOperator: "AND" || "OR", // required
+ *       FilterGroups: [ // ContactAttributeFilterGroups // required
+ *         { // ContactAttributeFilterGroup
+ *           LogicalOperator: "AND" || "OR", // required
+ *           Expressions: [ // ContactAttributeExpressions // required
+ *             { // ContactAttributeExpression Union: only one key present
+ *               StringExpression: { // ContactAttributeStringExpression
+ *                 AttributeName: "STRING_VALUE", // required
+ *                 Operator: "EQUALS" || "NOT_EQUALS" || "CONTAINS" || "NOT_CONTAINS", // required
+ *                 Values: [ // ContactAttributeStringValues // required
+ *                   "STRING_VALUE",
+ *                 ],
+ *               },
+ *               NumberExpression: { // ContactAttributeNumberExpression
+ *                 AttributeName: "STRING_VALUE", // required
+ *                 Operator: "EQUALS" || "NOT_EQUALS" || "GREATER_THAN" || "GREATER_THAN_OR_EQUAL" || "LESS_THAN" || "LESS_THAN_OR_EQUAL", // required
+ *                 Values: [ // ContactAttributeNumberValues
+ *                   Number("double"),
+ *                 ],
+ *                 Value: Number("double"),
+ *               },
+ *               BooleanExpression: { // ContactAttributeBooleanExpression
+ *                 AttributeName: "STRING_VALUE", // required
+ *                 Operator: "IS_TRUE" || "IS_FALSE", // required
+ *               },
+ *               DateExpression: { // ContactAttributeDateExpression
+ *                 AttributeName: "STRING_VALUE", // required
+ *                 Operator: "BEFORE" || "AFTER", // required
+ *                 Value: new Date("TIMESTAMP"), // required
+ *               },
+ *               ExistenceExpression: { // ContactAttributeExistenceExpression
+ *                 AttributeName: "STRING_VALUE", // required
+ *                 Operator: "EXISTS" || "NOT_EXISTS", // required
+ *               },
+ *             },
+ *           ],
+ *         },
+ *       ],
+ *     },
  *   },
  *   PageSize: Number("int"),
  *   NextToken: "STRING_VALUE",
+ *   AttributesToGet: [ // ContactAttributesToGet
+ *     "STRING_VALUE",
+ *   ],
  * };
  * const command = new ListContactsCommand(input);
  * const response = await client.send(command);
@@ -64,7 +107,10 @@ export interface ListContactsCommandOutput extends ListContactsResponse, __Metad
  * //         },
  * //       ],
  * //       UnsubscribeAll: true || false,
+ * //       AttributesData: "STRING_VALUE",
  * //       LastUpdatedTimestamp: new Date("TIMESTAMP"),
+ * //       ContactExpiryTime: new Date("TIMESTAMP"),
+ * //       DefaultSubscriptionStatus: "INHERIT" || "OPT_OUT",
  * //     },
  * //   ],
  * //   NextToken: "STRING_VALUE",

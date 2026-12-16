@@ -239,6 +239,20 @@ export type ConfigurationSetFilterKey = (typeof ConfigurationSetFilterKey)[keyof
  * @public
  * @enum
  */
+export const DefaultContactSubscriptionStatus = {
+  INHERIT: "INHERIT",
+  OPT_OUT: "OPT_OUT",
+} as const;
+/**
+ * @public
+ */
+export type DefaultContactSubscriptionStatus =
+  (typeof DefaultContactSubscriptionStatus)[keyof typeof DefaultContactSubscriptionStatus];
+
+/**
+ * @public
+ * @enum
+ */
 export const SubscriptionStatus = {
   OPT_IN: "OPT_IN",
   OPT_OUT: "OPT_OUT",
@@ -252,6 +266,125 @@ export type SubscriptionStatus = (typeof SubscriptionStatus)[keyof typeof Subscr
  * @public
  * @enum
  */
+export const ContactAttributeBooleanOperator = {
+  IS_FALSE: "IS_FALSE",
+  IS_TRUE: "IS_TRUE",
+} as const;
+/**
+ * @public
+ */
+export type ContactAttributeBooleanOperator =
+  (typeof ContactAttributeBooleanOperator)[keyof typeof ContactAttributeBooleanOperator];
+
+/**
+ * @public
+ * @enum
+ */
+export const ContactAttributeDateOperator = {
+  AFTER: "AFTER",
+  BEFORE: "BEFORE",
+} as const;
+/**
+ * @public
+ */
+export type ContactAttributeDateOperator =
+  (typeof ContactAttributeDateOperator)[keyof typeof ContactAttributeDateOperator];
+
+/**
+ * @public
+ * @enum
+ */
+export const ContactAttributeExistenceOperator = {
+  EXISTS: "EXISTS",
+  NOT_EXISTS: "NOT_EXISTS",
+} as const;
+/**
+ * @public
+ */
+export type ContactAttributeExistenceOperator =
+  (typeof ContactAttributeExistenceOperator)[keyof typeof ContactAttributeExistenceOperator];
+
+/**
+ * @public
+ * @enum
+ */
+export const ContactAttributeNumberOperator = {
+  EQUALS: "EQUALS",
+  GREATER_THAN: "GREATER_THAN",
+  GREATER_THAN_OR_EQUAL: "GREATER_THAN_OR_EQUAL",
+  LESS_THAN: "LESS_THAN",
+  LESS_THAN_OR_EQUAL: "LESS_THAN_OR_EQUAL",
+  NOT_EQUALS: "NOT_EQUALS",
+} as const;
+/**
+ * @public
+ */
+export type ContactAttributeNumberOperator =
+  (typeof ContactAttributeNumberOperator)[keyof typeof ContactAttributeNumberOperator];
+
+/**
+ * @public
+ * @enum
+ */
+export const ContactAttributeStringOperator = {
+  CONTAINS: "CONTAINS",
+  EQUALS: "EQUALS",
+  NOT_CONTAINS: "NOT_CONTAINS",
+  NOT_EQUALS: "NOT_EQUALS",
+} as const;
+/**
+ * @public
+ */
+export type ContactAttributeStringOperator =
+  (typeof ContactAttributeStringOperator)[keyof typeof ContactAttributeStringOperator];
+
+/**
+ * @public
+ * @enum
+ */
+export const ContactAttributeLogicalOperator = {
+  AND: "AND",
+  OR: "OR",
+} as const;
+/**
+ * @public
+ */
+export type ContactAttributeLogicalOperator =
+  (typeof ContactAttributeLogicalOperator)[keyof typeof ContactAttributeLogicalOperator];
+
+/**
+ * @public
+ * @enum
+ */
+export const ContactAttributeType = {
+  BOOLEAN: "BOOLEAN",
+  DATE: "DATE",
+  NUMBER: "NUMBER",
+  STRING: "STRING",
+} as const;
+/**
+ * @public
+ */
+export type ContactAttributeType = (typeof ContactAttributeType)[keyof typeof ContactAttributeType];
+
+/**
+ * @public
+ * @enum
+ */
+export const ContactAttributesSchemaStatus = {
+  ACTIVE: "ACTIVE",
+  PENDING: "PENDING",
+} as const;
+/**
+ * @public
+ */
+export type ContactAttributesSchemaStatus =
+  (typeof ContactAttributesSchemaStatus)[keyof typeof ContactAttributesSchemaStatus];
+
+/**
+ * @public
+ * @enum
+ */
 export const ContactListImportAction = {
   DELETE: "DELETE",
   PUT: "PUT",
@@ -260,6 +393,21 @@ export const ContactListImportAction = {
  * @public
  */
 export type ContactListImportAction = (typeof ContactListImportAction)[keyof typeof ContactListImportAction];
+
+/**
+ * @public
+ * @enum
+ */
+export const EmailAddressValidationConfidenceVerdictThreshold = {
+  HIGH: "HIGH",
+  MANAGED: "MANAGED",
+  MEDIUM: "MEDIUM",
+} as const;
+/**
+ * @public
+ */
+export type EmailAddressValidationConfidenceVerdictThreshold =
+  (typeof EmailAddressValidationConfidenceVerdictThreshold)[keyof typeof EmailAddressValidationConfidenceVerdictThreshold];
 
 /**
  * @public
@@ -401,6 +549,34 @@ export const DeliverabilityTestStatus = {
  * @public
  */
 export type DeliverabilityTestStatus = (typeof DeliverabilityTestStatus)[keyof typeof DeliverabilityTestStatus];
+
+/**
+ * @public
+ * @enum
+ */
+export const DnsSetupRecordsOutcome = {
+  INCLUDED: "INCLUDED",
+  SKIPPED: "SKIPPED",
+} as const;
+/**
+ * @public
+ */
+export type DnsSetupRecordsOutcome = (typeof DnsSetupRecordsOutcome)[keyof typeof DnsSetupRecordsOutcome];
+
+/**
+ * @public
+ * @enum
+ */
+export const DnsSetupSkipReason = {
+  CONFLICT: "CONFLICT",
+  EXISTING_RECORD: "EXISTING_RECORD",
+  EXTERNAL_KEY: "EXTERNAL_KEY",
+  NOT_CONFIGURED: "NOT_CONFIGURED",
+} as const;
+/**
+ * @public
+ */
+export type DnsSetupSkipReason = (typeof DnsSetupSkipReason)[keyof typeof DnsSetupSkipReason];
 
 /**
  * @public
@@ -679,6 +855,19 @@ export type PricingPlan = (typeof PricingPlan)[keyof typeof PricingPlan];
  * @public
  * @enum
  */
+export const RecommendationActionMode = {
+  AUTO: "AUTO",
+  MANUAL: "MANUAL",
+} as const;
+/**
+ * @public
+ */
+export type RecommendationActionMode = (typeof RecommendationActionMode)[keyof typeof RecommendationActionMode];
+
+/**
+ * @public
+ * @enum
+ */
 export const MailFromDomainStatus = {
   FAILED: "FAILED",
   PENDING: "PENDING",
@@ -731,6 +920,147 @@ export type VerificationStatus = (typeof VerificationStatus)[keyof typeof Verifi
  * @public
  * @enum
  */
+export const HealthStatus = {
+  DISABLED: "DISABLED",
+  HEALTHY: "HEALTHY",
+  INFO: "INFO",
+  INSUFFICIENT_DATA: "INSUFFICIENT_DATA",
+  WARNING: "WARNING",
+} as const;
+/**
+ * @public
+ */
+export type HealthStatus = (typeof HealthStatus)[keyof typeof HealthStatus];
+
+/**
+ * @public
+ * @enum
+ */
+export const HealthStatusReason = {
+  NOT_APPLICABLE: "NOT_APPLICABLE",
+  PENDING: "PENDING",
+  PROBATION: "PROBATION",
+  SHUTDOWN: "SHUTDOWN",
+  STALE: "STALE",
+} as const;
+/**
+ * @public
+ */
+export type HealthStatusReason = (typeof HealthStatusReason)[keyof typeof HealthStatusReason];
+
+/**
+ * @public
+ * @enum
+ */
+export const HealthVitalName = {
+  DELIVERY: "DELIVERY",
+  ENGAGEMENT: "ENGAGEMENT",
+  READINESS: "READINESS",
+} as const;
+/**
+ * @public
+ */
+export type HealthVitalName = (typeof HealthVitalName)[keyof typeof HealthVitalName];
+
+/**
+ * @public
+ * @enum
+ */
+export const RecommendationActionType = {
+  CUSTOMER_MANAGED: "CUSTOMER_MANAGED",
+  SES_MANAGED: "SES_MANAGED",
+} as const;
+/**
+ * @public
+ */
+export type RecommendationActionType = (typeof RecommendationActionType)[keyof typeof RecommendationActionType];
+
+/**
+ * @public
+ * @enum
+ */
+export const RecommendationActionReversibility = {
+  NOT_REVERSIBLE: "NOT_REVERSIBLE",
+  REVERSIBLE: "REVERSIBLE",
+} as const;
+/**
+ * @public
+ */
+export type RecommendationActionReversibility =
+  (typeof RecommendationActionReversibility)[keyof typeof RecommendationActionReversibility];
+
+/**
+ * @public
+ * @enum
+ */
+export const RecommendationActionStatus = {
+  FAILED: "FAILED",
+  IN_PROGRESS: "IN_PROGRESS",
+  PENDING: "PENDING",
+  SUCCESS: "SUCCESS",
+} as const;
+/**
+ * @public
+ */
+export type RecommendationActionStatus = (typeof RecommendationActionStatus)[keyof typeof RecommendationActionStatus];
+
+/**
+ * @public
+ * @enum
+ */
+export const RecommendationImpact = {
+  CRITICAL: "CRITICAL",
+  HIGH: "HIGH",
+  LOW: "LOW",
+  MEDIUM: "MEDIUM",
+  NONE: "NONE",
+} as const;
+/**
+ * @public
+ */
+export type RecommendationImpact = (typeof RecommendationImpact)[keyof typeof RecommendationImpact];
+
+/**
+ * @public
+ * @enum
+ */
+export const RecommendationStatus = {
+  ACCEPTED: "ACCEPTED",
+  FIXED: "FIXED",
+  MONITORING: "MONITORING",
+  OPEN: "OPEN",
+  PENDING_REVIEW: "PENDING_REVIEW",
+  REJECTED: "REJECTED",
+  REVERTED: "REVERTED",
+} as const;
+/**
+ * @public
+ */
+export type RecommendationStatus = (typeof RecommendationStatus)[keyof typeof RecommendationStatus];
+
+/**
+ * @public
+ * @enum
+ */
+export const RecommendationType = {
+  BIMI: "BIMI",
+  BOUNCE: "BOUNCE",
+  COMPLAINT: "COMPLAINT",
+  DKIM: "DKIM",
+  DMARC: "DMARC",
+  FEEDBACK_3P: "FEEDBACK_3P",
+  IP_LISTING: "IP_LISTING",
+  SPF: "SPF",
+} as const;
+/**
+ * @public
+ */
+export type RecommendationType = (typeof RecommendationType)[keyof typeof RecommendationType];
+
+/**
+ * @public
+ * @enum
+ */
 export const ReputationEntityType = {
   RESOURCE: "RESOURCE",
 } as const;
@@ -738,19 +1068,6 @@ export const ReputationEntityType = {
  * @public
  */
 export type ReputationEntityType = (typeof ReputationEntityType)[keyof typeof ReputationEntityType];
-
-/**
- * @public
- * @enum
- */
-export const RecommendationImpact = {
-  HIGH: "HIGH",
-  LOW: "LOW",
-} as const;
-/**
- * @public
- */
-export type RecommendationImpact = (typeof RecommendationImpact)[keyof typeof RecommendationImpact];
 
 /**
  * @public
@@ -799,49 +1116,45 @@ export type ImportDestinationType = (typeof ImportDestinationType)[keyof typeof 
  * @public
  * @enum
  */
+export const SortOrder = {
+  ASCENDING: "ASCENDING",
+  DESCENDING: "DESCENDING",
+} as const;
+/**
+ * @public
+ */
+export type SortOrder = (typeof SortOrder)[keyof typeof SortOrder];
+
+/**
+ * @public
+ * @enum
+ */
+export const RecommendationEventType = {
+  ACTION: "ACTION",
+  EVIDENCE: "EVIDENCE",
+  OUTCOME: "OUTCOME",
+} as const;
+/**
+ * @public
+ */
+export type RecommendationEventType = (typeof RecommendationEventType)[keyof typeof RecommendationEventType];
+
+/**
+ * @public
+ * @enum
+ */
 export const ListRecommendationsFilterKey = {
   IMPACT: "IMPACT",
   RESOURCE_ARN: "RESOURCE_ARN",
   STATUS: "STATUS",
   TYPE: "TYPE",
+  VITAL: "VITAL",
 } as const;
 /**
  * @public
  */
 export type ListRecommendationsFilterKey =
   (typeof ListRecommendationsFilterKey)[keyof typeof ListRecommendationsFilterKey];
-
-/**
- * @public
- * @enum
- */
-export const RecommendationStatus = {
-  FIXED: "FIXED",
-  OPEN: "OPEN",
-} as const;
-/**
- * @public
- */
-export type RecommendationStatus = (typeof RecommendationStatus)[keyof typeof RecommendationStatus];
-
-/**
- * @public
- * @enum
- */
-export const RecommendationType = {
-  BIMI: "BIMI",
-  BOUNCE: "BOUNCE",
-  COMPLAINT: "COMPLAINT",
-  DKIM: "DKIM",
-  DMARC: "DMARC",
-  FEEDBACK_3P: "FEEDBACK_3P",
-  IP_LISTING: "IP_LISTING",
-  SPF: "SPF",
-} as const;
-/**
- * @public
- */
-export type RecommendationType = (typeof RecommendationType)[keyof typeof RecommendationType];
 
 /**
  * @public
@@ -897,3 +1210,17 @@ export const ListTenantsFilterKey = {
  * @public
  */
 export type ListTenantsFilterKey = (typeof ListTenantsFilterKey)[keyof typeof ListTenantsFilterKey];
+
+/**
+ * @public
+ * @enum
+ */
+export const RecommendationDecision = {
+  ACCEPTED: "ACCEPTED",
+  REJECTED: "REJECTED",
+  REVERTED: "REVERTED",
+} as const;
+/**
+ * @public
+ */
+export type RecommendationDecision = (typeof RecommendationDecision)[keyof typeof RecommendationDecision];

@@ -58,6 +58,8 @@ export interface GetContactCommandOutput extends GetContactResponse, __MetadataB
  * //   AttributesData: "STRING_VALUE",
  * //   CreatedTimestamp: new Date("TIMESTAMP"),
  * //   LastUpdatedTimestamp: new Date("TIMESTAMP"),
+ * //   ContactExpiryTime: new Date("TIMESTAMP"),
+ * //   DefaultSubscriptionStatus: "INHERIT" || "OPT_OUT",
  * // };
  *
  * ```

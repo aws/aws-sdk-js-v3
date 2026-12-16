@@ -268,6 +268,29 @@ export class SendingPausedException extends __BaseException {
 }
 
 /**
+ * The DNS provider of the domain doesn't support automatic setup. This can happen because Amazon SES couldn't identify a provider that
+ * offers automatic setup for the domain, or the provider it found isn't one Amazon SES supports.
+ *
+ * @public
+ */
+export class DnsSetupNotSupportedException extends __BaseException {
+  public static readonly shapeId: string = "com.amazonaws.sesv2#DnsSetupNotSupportedException";
+  readonly name = "DnsSetupNotSupportedException" as const;
+  readonly $fault = "client" as const;
+  /**
+   * @internal
+   */
+  constructor(opts: __ExceptionOptionType<DnsSetupNotSupportedException, __BaseException>) {
+    super({
+      name: "DnsSetupNotSupportedException",
+      $fault: "client",
+      ...opts,
+    });
+    Object.setPrototypeOf(this, DnsSetupNotSupportedException.prototype);
+  }
+}
+
+/**
  * The specified request includes an invalid or expired token.
  *
  * @public

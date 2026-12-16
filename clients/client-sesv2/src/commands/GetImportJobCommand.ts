@@ -47,6 +47,10 @@ export interface GetImportJobCommandOutput extends GetImportJobResponse, __Metad
  * //     ContactListDestination: { // ContactListDestination
  * //       ContactListName: "STRING_VALUE", // required
  * //       ContactListImportAction: "DELETE" || "PUT", // required
+ * //       EmailAddressValidation: { // EmailAddressValidation
+ * //         Status: "ENABLED" || "DISABLED", // required
+ * //         ConfidenceVerdictThreshold: "MEDIUM" || "HIGH" || "MANAGED",
+ * //       },
  * //     },
  * //   },
  * //   ImportDataSource: { // ImportDataSource

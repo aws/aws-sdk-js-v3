@@ -23,7 +23,12 @@ export interface UpdateContactListCommandInput extends UpdateContactListRequest 
 export interface UpdateContactListCommandOutput extends UpdateContactListResponse, __MetadataBearer {}
 
 /**
- * Updates contact list metadata. This operation does a complete replacement.
+ * Updates contact list metadata. The request replaces the description and the topics of the contact list. If you don't specify
+ * `Description` or `Topics`, Amazon SES API v2 removes it from the contact list. The contact attributes schema changes only if you
+ * specify `AttributesSchema`.
+ *
+ * The request fails if it removes a topic that a configuration set uses in its `ContactListOptions`, or if it specifies a different
+ * `SubscriptionManagement` value for an existing topic.
  *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
@@ -41,9 +46,13 @@ export interface UpdateContactListCommandOutput extends UpdateContactListRespons
  *       DisplayName: "STRING_VALUE", // required
  *       Description: "STRING_VALUE",
  *       DefaultSubscriptionStatus: "OPT_IN" || "OPT_OUT", // required
+ *       SubscriptionManagement: "ENABLED" || "DISABLED",
  *     },
  *   ],
  *   Description: "STRING_VALUE",
+ *   AttributesSchema: { // ContactAttributesSchema
+ *     "<keys>": "STRING" || "NUMBER" || "BOOLEAN" || "DATE",
+ *   },
  * };
  * const command = new UpdateContactListCommand(input);
  * const response = await client.send(command);

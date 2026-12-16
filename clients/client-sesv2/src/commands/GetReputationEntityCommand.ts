@@ -60,7 +60,7 @@ export interface GetReputationEntityCommandOutput extends GetReputationEntityRes
  * //       LastUpdatedTimestamp: new Date("TIMESTAMP"),
  * //     },
  * //     SendingStatusAggregate: "ENABLED" || "REINSTATED" || "DISABLED",
- * //     ReputationImpact: "LOW" || "HIGH",
+ * //     ReputationImpact: "LOW" || "HIGH" || "NONE" || "MEDIUM" || "CRITICAL",
  * //   },
  * // };
  *

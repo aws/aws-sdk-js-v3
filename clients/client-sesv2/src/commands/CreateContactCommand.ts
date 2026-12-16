@@ -44,6 +44,7 @@ export interface CreateContactCommandOutput extends CreateContactResponse, __Met
  *   ],
  *   UnsubscribeAll: true || false,
  *   AttributesData: "STRING_VALUE",
+ *   DefaultSubscriptionStatus: "INHERIT" || "OPT_OUT",
  * };
  * const command = new CreateContactCommand(input);
  * const response = await client.send(command);
