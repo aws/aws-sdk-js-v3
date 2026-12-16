@@ -53,11 +53,14 @@ import {
   AIModelSource$,
   AIModelSourceS3$,
   AIRecommendation$,
+  AIRecommendationAcceleratorLimit$,
   AIRecommendationAdapterDetails$,
   AIRecommendationComputeSpec$,
   AIRecommendationConstraint$,
+  AIRecommendationCurrency,
   AIRecommendationDeploymentConfiguration$,
   AIRecommendationDeploymentS3Channel$,
+  AIRecommendationEstimatedCost$,
   AIRecommendationInferenceFramework,
   AIRecommendationInferenceSpecification$,
   AIRecommendationInstanceDetail$,
@@ -66,12 +69,22 @@ import {
   AIRecommendationJobSummary$,
   AIRecommendationMetric,
   AIRecommendationModelDetails$,
+  AIRecommendationNodeSelector$,
   AIRecommendationOptimizationDetail$,
   AIRecommendationOptimizationType,
   AIRecommendationOutputConfig$,
   AIRecommendationOutputResult$,
   AIRecommendationPerformanceMetric$,
   AIRecommendationPerformanceTarget$,
+  AIRecommendationPriceFilter$,
+  AIRecommendationPriceSource$,
+  AIRecommendationResourceLimits$,
+  AIRecommendationRoutingConfig$,
+  AIRecommendationRoutingStrategy,
+  AIRecommendationStat,
+  AIRecommendationTargetEvaluation$,
+  AIRecommendationTargetEvaluationMetric,
+  AIRecommendationTargetResult,
   AIWorkloadConfigs$,
   AIWorkloadConfigSummary$,
   AIWorkloadDataSource$,
@@ -4151,20 +4164,28 @@ assert(typeof AIMlflowConfig$ === "object");
 assert(typeof AIModelSource$ === "object");
 assert(typeof AIModelSourceS3$ === "object");
 assert(typeof AIRecommendation$ === "object");
+assert(typeof AIRecommendationAcceleratorLimit$ === "object");
 assert(typeof AIRecommendationAdapterDetails$ === "object");
 assert(typeof AIRecommendationComputeSpec$ === "object");
 assert(typeof AIRecommendationConstraint$ === "object");
 assert(typeof AIRecommendationDeploymentConfiguration$ === "object");
 assert(typeof AIRecommendationDeploymentS3Channel$ === "object");
+assert(typeof AIRecommendationEstimatedCost$ === "object");
 assert(typeof AIRecommendationInferenceSpecification$ === "object");
 assert(typeof AIRecommendationInstanceDetail$ === "object");
 assert(typeof AIRecommendationJobSummary$ === "object");
 assert(typeof AIRecommendationModelDetails$ === "object");
+assert(typeof AIRecommendationNodeSelector$ === "object");
 assert(typeof AIRecommendationOptimizationDetail$ === "object");
 assert(typeof AIRecommendationOutputConfig$ === "object");
 assert(typeof AIRecommendationOutputResult$ === "object");
 assert(typeof AIRecommendationPerformanceMetric$ === "object");
 assert(typeof AIRecommendationPerformanceTarget$ === "object");
+assert(typeof AIRecommendationPriceFilter$ === "object");
+assert(typeof AIRecommendationPriceSource$ === "object");
+assert(typeof AIRecommendationResourceLimits$ === "object");
+assert(typeof AIRecommendationRoutingConfig$ === "object");
+assert(typeof AIRecommendationTargetEvaluation$ === "object");
 assert(typeof AIWorkloadConfigs$ === "object");
 assert(typeof AIWorkloadConfigSummary$ === "object");
 assert(typeof AIWorkloadDataSource$ === "object");
@@ -5863,11 +5884,16 @@ assert(typeof AdditionalS3DataSourceDataType === "object");
 assert(typeof AggregationTransformationValue === "object");
 assert(typeof AIBenchmarkJobStatus === "object");
 assert(typeof AICapacityReservationPreference === "object");
+assert(typeof AIRecommendationCurrency === "object");
 assert(typeof AIRecommendationInferenceFramework === "object");
 assert(typeof AIRecommendationInstanceType === "object");
 assert(typeof AIRecommendationJobStatus === "object");
 assert(typeof AIRecommendationMetric === "object");
 assert(typeof AIRecommendationOptimizationType === "object");
+assert(typeof AIRecommendationRoutingStrategy === "object");
+assert(typeof AIRecommendationStat === "object");
+assert(typeof AIRecommendationTargetEvaluationMetric === "object");
+assert(typeof AIRecommendationTargetResult === "object");
 assert(typeof AlgorithmSortBy === "object");
 assert(typeof AlgorithmStatus === "object");
 assert(typeof AppImageConfigSortKey === "object");

@@ -968,6 +968,38 @@ export type AIRecommendationInstanceType =
  * @public
  * @enum
  */
+export const AIRecommendationRoutingStrategy = {
+  /**
+   * Requests go to the copies that have the capacity to process them, by the requests each has outstanding.
+   */
+  LEAST_OUTSTANDING_REQUESTS: "LEAST_OUTSTANDING_REQUESTS",
+  /**
+   * Each request goes to a copy chosen at random. SageMaker AI's default.
+   */
+  RANDOM: "RANDOM",
+} as const;
+/**
+ * @public
+ */
+export type AIRecommendationRoutingStrategy =
+  (typeof AIRecommendationRoutingStrategy)[keyof typeof AIRecommendationRoutingStrategy];
+
+/**
+ * @public
+ * @enum
+ */
+export const AIRecommendationCurrency = {
+  USD: "USD",
+} as const;
+/**
+ * @public
+ */
+export type AIRecommendationCurrency = (typeof AIRecommendationCurrency)[keyof typeof AIRecommendationCurrency];
+
+/**
+ * @public
+ * @enum
+ */
 export const AIRecommendationOptimizationType = {
   KERNEL_TUNING: "KernelTuning",
   SPECULATIVE_DECODING: "SpeculativeDecoding",
@@ -982,8 +1014,80 @@ export type AIRecommendationOptimizationType =
  * @public
  * @enum
  */
+export const AIRecommendationTargetEvaluationMetric = {
+  /**
+   * The workload's required concurrency, reported when the `AIWorkloadConfig` states a `concurrency`, or a `concurrency_min` above 1
+   * without a `search_recipe`. `Target` is the larger of the two that count; `Value` is the concurrency the item's deployment carries
+   * (`InstanceCount` times `CopyCountPerInstance` times its per-copy `ClientSideConcurrency`). The `Result` is `MET` when `Value` is at
+   * least `Target`. Takes no statistic. Not a request metric: the service sets it from the `AIWorkloadConfig`.
+   */
+  CONCURRENCY: "concurrency",
+  COST: "cost",
+  COST_PER_MILLION_TOKENS: "cost-per-million-tokens",
+  REQUESTS_PER_SECOND: "requests-per-second",
+  REQUEST_LATENCY_MS: "request-latency-ms",
+  THROUGHPUT: "throughput",
+  TTFT_MS: "ttft-ms",
+} as const;
+/**
+ * @public
+ */
+export type AIRecommendationTargetEvaluationMetric =
+  (typeof AIRecommendationTargetEvaluationMetric)[keyof typeof AIRecommendationTargetEvaluationMetric];
+
+/**
+ * @public
+ * @enum
+ */
+export const AIRecommendationTargetResult = {
+  MET: "MET",
+  NOT_MET: "NOT_MET",
+} as const;
+/**
+ * @public
+ */
+export type AIRecommendationTargetResult =
+  (typeof AIRecommendationTargetResult)[keyof typeof AIRecommendationTargetResult];
+
+/**
+ * @public
+ * @enum
+ */
+export const AIRecommendationStat = {
+  AVERAGE: "average",
+  MAX: "max",
+  MIN: "min",
+  P50: "p50",
+  P90: "p90",
+  P95: "p95",
+  P99: "p99",
+} as const;
+/**
+ * @public
+ */
+export type AIRecommendationStat = (typeof AIRecommendationStat)[keyof typeof AIRecommendationStat];
+
+/**
+ * @public
+ * @enum
+ */
 export const AIRecommendationMetric = {
   COST: "cost",
+  /**
+   * `USD` per one million output tokens for the whole deployment, at the public on-demand price when the job runs. As a `Target`, a
+   * ceiling. Available where numeric performance targets are enabled.
+   */
+  COST_PER_MILLION_TOKENS: "cost-per-million-tokens",
+  /**
+   * Requests per second across the deployment. As a `Target`, a floor. Available where numeric performance targets are enabled.
+   */
+  REQUESTS_PER_SECOND: "requests-per-second",
+  /**
+   * End-to-end request latency, in milliseconds: from sending a request to receiving its last output token. As a `Target`, a ceiling. It
+   * bounds generation speed at the workload's output length, so set that length to your production `p90`. Available where numeric
+   * performance targets are enabled.
+   */
+  REQUEST_LATENCY_MS: "request-latency-ms",
   THROUGHPUT: "throughput",
   TTFT_MS: "ttft-ms",
 } as const;

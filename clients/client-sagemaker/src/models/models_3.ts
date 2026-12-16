@@ -241,7 +241,6 @@ import type {
   InferenceComponentComputeResourceRequirements,
   InferenceComponentSchedulingConfig,
   InferenceComponentStartupParameters,
-  InferenceExecutionConfig,
   InferenceExperimentDataStorageConfig,
   InferenceExperimentSchedule,
   InputConfig,
@@ -287,6 +286,7 @@ import type {
   DetailedObservabilityConfig,
   DriftCheckBaselines,
   ExperimentConfig,
+  InferenceExecutionConfig,
   InfraCheckConfig,
   InstanceGroupHealthCheckConfiguration,
   InstanceMetadataServiceConfiguration,
@@ -346,6 +346,102 @@ import type {
   TrialComponentStatus,
   WorkerAccessConfiguration,
 } from "./models_2";
+
+/**
+ * @public
+ */
+export interface DeleteTrialResponse {
+  /**
+   * The Amazon Resource Name (ARN) of the trial that is being deleted.
+   *
+   * @public
+   */
+  TrialArn?: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface DeleteTrialComponentRequest {
+  /**
+   * The name of the component to delete.
+   *
+   * @public
+   */
+  TrialComponentName: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface DeleteTrialComponentResponse {
+  /**
+   * The Amazon Resource Name (ARN) of the component is being deleted.
+   *
+   * @public
+   */
+  TrialComponentArn?: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface DeleteUserProfileRequest {
+  /**
+   * The domain ID.
+   *
+   * @public
+   */
+  DomainId: string | undefined;
+
+  /**
+   * The user profile name.
+   *
+   * @public
+   */
+  UserProfileName: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface DeleteWorkforceRequest {
+  /**
+   * The name of the workforce.
+   *
+   * @public
+   */
+  WorkforceName: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface DeleteWorkforceResponse {}
+
+/**
+ * @public
+ */
+export interface DeleteWorkteamRequest {
+  /**
+   * The name of the work team to delete.
+   *
+   * @public
+   */
+  WorkteamName: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface DeleteWorkteamResponse {
+  /**
+   * Returns `true` if the work team was successfully deleted; otherwise, returns `false`.
+   *
+   * @public
+   */
+  Success: boolean | undefined;
+}
 
 /**
  * Gets the Amazon EC2 Container Registry path of the docker image of the model that is hosted in this
@@ -14575,369 +14671,4 @@ export interface EndpointSummary {
    * @public
    */
   EndpointStatus: EndpointStatus | undefined;
-}
-
-/**
- * The properties of an experiment as returned by the [Search](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_Search.html)
- * API. For information about experiments, see the
- * [CreateExperiment](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_CreateExperiment.html) API.
- *
- * @public
- */
-export interface Experiment {
-  /**
-   * The name of the experiment.
-   *
-   * @public
-   */
-  ExperimentName?: string | undefined;
-
-  /**
-   * The Amazon Resource Name (ARN) of the experiment.
-   *
-   * @public
-   */
-  ExperimentArn?: string | undefined;
-
-  /**
-   * The name of the experiment as displayed. If `DisplayName` isn't specified, `ExperimentName` is displayed.
-   *
-   * @public
-   */
-  DisplayName?: string | undefined;
-
-  /**
-   * The source of the experiment.
-   *
-   * @public
-   */
-  Source?: ExperimentSource | undefined;
-
-  /**
-   * The description of the experiment.
-   *
-   * @public
-   */
-  Description?: string | undefined;
-
-  /**
-   * When the experiment was created.
-   *
-   * @public
-   */
-  CreationTime?: Date | undefined;
-
-  /**
-   * Who created the experiment.
-   *
-   * @public
-   */
-  CreatedBy?: UserContext | undefined;
-
-  /**
-   * When the experiment was last modified.
-   *
-   * @public
-   */
-  LastModifiedTime?: Date | undefined;
-
-  /**
-   * Information about the user who created or modified a SageMaker resource.
-   *
-   * @public
-   */
-  LastModifiedBy?: UserContext | undefined;
-
-  /**
-   * The list of tags that are associated with the experiment. You can use
-   * [Search](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_Search.html) API to search on the tags.
-   *
-   * @public
-   */
-  Tags?: Tag[] | undefined;
-}
-
-/**
- * A summary of the properties of an experiment. To get the complete set of properties, call the
- * [DescribeExperiment](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_DescribeExperiment.html) API and provide the
- * `ExperimentName`.
- *
- * @public
- */
-export interface ExperimentSummary {
-  /**
-   * The Amazon Resource Name (ARN) of the experiment.
-   *
-   * @public
-   */
-  ExperimentArn?: string | undefined;
-
-  /**
-   * The name of the experiment.
-   *
-   * @public
-   */
-  ExperimentName?: string | undefined;
-
-  /**
-   * The name of the experiment as displayed. If `DisplayName` isn't specified, `ExperimentName` is displayed.
-   *
-   * @public
-   */
-  DisplayName?: string | undefined;
-
-  /**
-   * The source of the experiment.
-   *
-   * @public
-   */
-  ExperimentSource?: ExperimentSource | undefined;
-
-  /**
-   * When the experiment was created.
-   *
-   * @public
-   */
-  CreationTime?: Date | undefined;
-
-  /**
-   * When the experiment was last modified.
-   *
-   * @public
-   */
-  LastModifiedTime?: Date | undefined;
-}
-
-/**
- * @public
- */
-export interface ExtendTrainingPlanRequest {
-  /**
-   * The unique identifier of the extension offering to purchase. You can retrieve this ID from the `TrainingPlanExtensionOfferings` in the
-   * response of the `SearchTrainingPlanOfferings` API.
-   *
-   * @public
-   */
-  TrainingPlanExtensionOfferingId: string | undefined;
-}
-
-/**
- * @public
- */
-export interface ExtendTrainingPlanResponse {
-  /**
-   * The list of extensions for the training plan, including the newly created extension.
-   *
-   * @public
-   */
-  TrainingPlanExtensions: TrainingPlanExtension[] | undefined;
-}
-
-/**
- * A summary of an extension installed on a SageMaker HyperPod cluster.
- *
- * @public
- */
-export interface ExtensionSummary {
-  /**
-   * The Amazon Resource Name (ARN) of the extension.
-   *
-   * @public
-   */
-  ExtensionArn: string | undefined;
-
-  /**
-   * The name of the extension.
-   *
-   * @public
-   */
-  ExtensionName: string | undefined;
-
-  /**
-   * The version of the extension.
-   *
-   * @public
-   */
-  ExtensionVersion: string | undefined;
-
-  /**
-   * The status of the extension. For the meaning of each status, see `ExtensionDetails`.
-   *
-   * @public
-   */
-  Status: ExtensionStatus | undefined;
-
-  /**
-   * The time when the extension was created.
-   *
-   * @public
-   */
-  CreationTime?: Date | undefined;
-}
-
-/**
- * A version of an extension that you can install on a SageMaker HyperPod cluster.
- *
- * @public
- */
-export interface ExtensionVersionSummary {
-  /**
-   * The version of the extension, in `MAJOR.MINOR.PATCH` format, for example `1.0.0`.
-   *
-   * @public
-   */
-  ExtensionVersion: string | undefined;
-}
-
-/**
- * The container for the metadata for Fail step.
- *
- * @public
- */
-export interface FailStepMetadata {
-  /**
-   * A message that you define and then is processed and rendered by the Fail step when the error occurs.
-   *
-   * @public
-   */
-  ErrorMessage?: string | undefined;
-}
-
-/**
- * Amazon SageMaker Feature Store stores features in a collection called Feature Group. A Feature Group can be visualized as a table which
- * has rows, with a unique identifier for each row where each column in the table is a feature. In principle, a Feature Group is composed
- * of features and values per features.
- *
- * @public
- */
-export interface FeatureGroup {
-  /**
-   * The Amazon Resource Name (ARN) of a `FeatureGroup`.
-   *
-   * @public
-   */
-  FeatureGroupArn?: string | undefined;
-
-  /**
-   * The name of the `FeatureGroup`.
-   *
-   * @public
-   */
-  FeatureGroupName?: string | undefined;
-
-  /**
-   * The name of the `Feature` whose value uniquely identifies a `Record` defined in the `FeatureGroup` `FeatureDefinitions`.
-   *
-   * @public
-   */
-  RecordIdentifierFeatureName?: string | undefined;
-
-  /**
-   * The name of the feature that stores the `EventTime` of a Record in a `FeatureGroup`.
-   *
-   * A `EventTime` is point in time when a new event occurs that corresponds to the creation or update of a `Record` in `FeatureGroup`. All
-   * `Records` in the `FeatureGroup` must have a corresponding `EventTime`.
-   *
-   * @public
-   */
-  EventTimeFeatureName?: string | undefined;
-
-  /**
-   * A list of `Feature`s. Each `Feature` must include a `FeatureName` and a `FeatureType`.
-   *
-   * Valid `FeatureType`s are `Integral`, `Fractional` and `String`.
-   *
-   * `FeatureName`s cannot be any of the following: `is_deleted`, `write_time`, `api_invocation_time`.
-   *
-   * You can create up to 2,500 `FeatureDefinition`s per `FeatureGroup`.
-   *
-   * @public
-   */
-  FeatureDefinitions?: FeatureDefinition[] | undefined;
-
-  /**
-   * The time a `FeatureGroup` was created.
-   *
-   * @public
-   */
-  CreationTime?: Date | undefined;
-
-  /**
-   * A timestamp indicating the last time you updated the feature group.
-   *
-   * @public
-   */
-  LastModifiedTime?: Date | undefined;
-
-  /**
-   * Use this to specify the Amazon Web Services Key Management Service (KMS) Key ID, or `KMSKeyId`, for at rest data encryption. You can
-   * turn `OnlineStore` on or off by specifying the `EnableOnlineStore` flag at General Assembly.
-   *
-   * The default value is `False`.
-   *
-   * @public
-   */
-  OnlineStoreConfig?: OnlineStoreConfig | undefined;
-
-  /**
-   * The configuration of an `OfflineStore`.
-   *
-   * Provide an `OfflineStoreConfig` in a request to `CreateFeatureGroup` to create an `OfflineStore`.
-   *
-   * To encrypt an `OfflineStore` using at rest data encryption, specify Amazon Web Services Key Management Service (KMS) key ID, or
-   * `KMSKeyId`, in `S3StorageConfig`.
-   *
-   * @public
-   */
-  OfflineStoreConfig?: OfflineStoreConfig | undefined;
-
-  /**
-   * The Amazon Resource Name (ARN) of the IAM execution role used to create the feature group.
-   *
-   * @public
-   */
-  RoleArn?: string | undefined;
-
-  /**
-   * A `FeatureGroup` status.
-   *
-   * @public
-   */
-  FeatureGroupStatus?: FeatureGroupStatus | undefined;
-
-  /**
-   * The status of `OfflineStore`.
-   *
-   * @public
-   */
-  OfflineStoreStatus?: OfflineStoreStatus | undefined;
-
-  /**
-   * A value that indicates whether the feature group was updated successfully.
-   *
-   * @public
-   */
-  LastUpdateStatus?: LastUpdateStatus | undefined;
-
-  /**
-   * The reason that the `FeatureGroup` failed to be replicated in the `OfflineStore`. This is failure may be due to a failure to create a
-   * `FeatureGroup` in or delete a `FeatureGroup` from the `OfflineStore`.
-   *
-   * @public
-   */
-  FailureReason?: string | undefined;
-
-  /**
-   * A free form description of a `FeatureGroup`.
-   *
-   * @public
-   */
-  Description?: string | undefined;
-
-  /**
-   * Tags used to define a `FeatureGroup`.
-   *
-   * @public
-   */
-  Tags?: Tag[] | undefined;
 }

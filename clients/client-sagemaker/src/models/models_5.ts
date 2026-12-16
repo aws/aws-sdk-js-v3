@@ -57,7 +57,10 @@ import type {
   SortOrder,
   SortTrialComponentsBy,
   SortTrialsBy,
+  SpaceStatus,
   StorageType,
+  StudioLifecycleConfigAppType,
+  StudioLifecycleConfigSortKey,
   TagPropagation,
   ThroughputMode,
   TrackingServerSize,
@@ -122,7 +125,6 @@ import type {
   GlobalInferenceGatewayRouting,
   InferenceComponentRuntimeConfig,
   InferenceComponentSpecification,
-  InferenceExecutionConfig,
   InferenceExperimentDataStorageConfig,
   InferenceExperimentSchedule,
   MetadataProperties,
@@ -144,6 +146,7 @@ import type {
   EvaluationConfig,
   ExperimentConfig,
   IdcConfigInput,
+  InferenceExecutionConfig,
   InstanceGroupHealthCheckConfiguration,
   InstanceMetadataServiceConfiguration,
   MemberDefinition,
@@ -187,11 +190,10 @@ import type {
   DeploymentRecommendation,
   DesiredWeightAndCapacity,
   Device,
+  DeviceDeploymentSummary,
   DomainSettingsForUpdate,
   Edge,
   Endpoint,
-  Experiment,
-  FeatureGroup,
   FeatureParameter,
   HyperParameterTrainingJobSummary,
   InferenceComponentDeploymentConfig,
@@ -216,6 +218,8 @@ import type {
   Workteam,
 } from "./models_3";
 import type {
+  Experiment,
+  FeatureGroup,
   FeatureMetadata,
   Filter,
   GitConfigForUpdate,
@@ -223,8 +227,326 @@ import type {
   HyperParameterTuningJobSearchEntity,
   Job,
   MonitoringAlertSummary,
+  OwnershipSettingsSummary,
   Parameter,
+  SpaceSettingsSummary,
+  SpaceSharingSettingsSummary,
 } from "./models_4";
+
+/**
+ * The space's details.
+ *
+ * @public
+ */
+export interface SpaceDetails {
+  /**
+   * The ID of the associated domain.
+   *
+   * @public
+   */
+  DomainId?: string | undefined;
+
+  /**
+   * The name of the space.
+   *
+   * @public
+   */
+  SpaceName?: string | undefined;
+
+  /**
+   * The status.
+   *
+   * @public
+   */
+  Status?: SpaceStatus | undefined;
+
+  /**
+   * The creation time.
+   *
+   * @public
+   */
+  CreationTime?: Date | undefined;
+
+  /**
+   * The last modified time.
+   *
+   * @public
+   */
+  LastModifiedTime?: Date | undefined;
+
+  /**
+   * Specifies summary information about the space settings.
+   *
+   * @public
+   */
+  SpaceSettingsSummary?: SpaceSettingsSummary | undefined;
+
+  /**
+   * Specifies summary information about the space sharing settings.
+   *
+   * @public
+   */
+  SpaceSharingSettingsSummary?: SpaceSharingSettingsSummary | undefined;
+
+  /**
+   * Specifies summary information about the ownership settings.
+   *
+   * @public
+   */
+  OwnershipSettingsSummary?: OwnershipSettingsSummary | undefined;
+
+  /**
+   * The name of the space that appears in the Studio UI.
+   *
+   * @public
+   */
+  SpaceDisplayName?: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface ListSpacesResponse {
+  /**
+   * The list of spaces.
+   *
+   * @public
+   */
+  Spaces?: SpaceDetails[] | undefined;
+
+  /**
+   * If the previous response was truncated, you will receive this token. Use it in your next request to receive the next set of results.
+   *
+   * @public
+   */
+  NextToken?: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface ListStageDevicesRequest {
+  /**
+   * The response from the last list when returning a list large enough to neeed tokening.
+   *
+   * @public
+   */
+  NextToken?: string | undefined;
+
+  /**
+   * The maximum number of requests to select.
+   *
+   * @public
+   */
+  MaxResults?: number | undefined;
+
+  /**
+   * The name of the edge deployment plan.
+   *
+   * @public
+   */
+  EdgeDeploymentPlanName: string | undefined;
+
+  /**
+   * Toggle for excluding devices deployed in other stages.
+   *
+   * @public
+   */
+  ExcludeDevicesDeployedInOtherStage?: boolean | undefined;
+
+  /**
+   * The name of the stage in the deployment.
+   *
+   * @public
+   */
+  StageName: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface ListStageDevicesResponse {
+  /**
+   * List of summaries of devices allocated to the stage.
+   *
+   * @public
+   */
+  DeviceDeploymentSummaries: DeviceDeploymentSummary[] | undefined;
+
+  /**
+   * The token to use when calling the next page of results.
+   *
+   * @public
+   */
+  NextToken?: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface ListStudioLifecycleConfigsRequest {
+  /**
+   * The total number of items to return in the response. If the total number of items available is more than the value specified, a
+   * `NextToken` is provided in the response. To resume pagination, provide the `NextToken` value in the as part of a subsequent call. The
+   * default value is 10.
+   *
+   * @public
+   */
+  MaxResults?: number | undefined;
+
+  /**
+   * If the previous call to ListStudioLifecycleConfigs didn't return the full set of Lifecycle Configurations, the call returns a token for
+   * getting the next set of Lifecycle Configurations.
+   *
+   * @public
+   */
+  NextToken?: string | undefined;
+
+  /**
+   * A string in the Lifecycle Configuration name. This filter returns only Lifecycle Configurations whose name contains the specified
+   * string.
+   *
+   * @public
+   */
+  NameContains?: string | undefined;
+
+  /**
+   * A parameter to search for the App Type to which the Lifecycle Configuration is attached.
+   *
+   * @public
+   */
+  AppTypeEquals?: StudioLifecycleConfigAppType | undefined;
+
+  /**
+   * A filter that returns only Lifecycle Configurations created on or before the specified time.
+   *
+   * @public
+   */
+  CreationTimeBefore?: Date | undefined;
+
+  /**
+   * A filter that returns only Lifecycle Configurations created on or after the specified time.
+   *
+   * @public
+   */
+  CreationTimeAfter?: Date | undefined;
+
+  /**
+   * A filter that returns only Lifecycle Configurations modified before the specified time.
+   *
+   * @public
+   */
+  ModifiedTimeBefore?: Date | undefined;
+
+  /**
+   * A filter that returns only Lifecycle Configurations modified after the specified time.
+   *
+   * @public
+   */
+  ModifiedTimeAfter?: Date | undefined;
+
+  /**
+   * The property used to sort results. The default value is CreationTime.
+   *
+   * @public
+   */
+  SortBy?: StudioLifecycleConfigSortKey | undefined;
+
+  /**
+   * The sort order. The default value is Descending.
+   *
+   * @public
+   */
+  SortOrder?: SortOrder | undefined;
+}
+
+/**
+ * Details of the Amazon SageMaker AI Studio Lifecycle Configuration.
+ *
+ * @public
+ */
+export interface StudioLifecycleConfigDetails {
+  /**
+   * The Amazon Resource Name (ARN) of the Lifecycle Configuration.
+   *
+   * @public
+   */
+  StudioLifecycleConfigArn?: string | undefined;
+
+  /**
+   * The name of the Amazon SageMaker AI Studio Lifecycle Configuration.
+   *
+   * @public
+   */
+  StudioLifecycleConfigName?: string | undefined;
+
+  /**
+   * The creation time of the Amazon SageMaker AI Studio Lifecycle Configuration.
+   *
+   * @public
+   */
+  CreationTime?: Date | undefined;
+
+  /**
+   * This value is equivalent to CreationTime because Amazon SageMaker AI Studio Lifecycle Configurations are immutable.
+   *
+   * @public
+   */
+  LastModifiedTime?: Date | undefined;
+
+  /**
+   * The App type to which the Lifecycle Configuration is attached.
+   *
+   * @public
+   */
+  StudioLifecycleConfigAppType?: StudioLifecycleConfigAppType | undefined;
+}
+
+/**
+ * @public
+ */
+export interface ListStudioLifecycleConfigsResponse {
+  /**
+   * If the previous response was truncated, you will receive this token. Use it in your next request to receive the next set of results.
+   *
+   * @public
+   */
+  NextToken?: string | undefined;
+
+  /**
+   * A list of Lifecycle Configurations and their properties.
+   *
+   * @public
+   */
+  StudioLifecycleConfigs?: StudioLifecycleConfigDetails[] | undefined;
+}
+
+/**
+ * @public
+ */
+export interface ListSubscribedWorkteamsRequest {
+  /**
+   * A string in the work team name. This filter returns only work teams whose name contains the specified string.
+   *
+   * @public
+   */
+  NameContains?: string | undefined;
+
+  /**
+   * If the result of the previous `ListSubscribedWorkteams` request was truncated, the response includes a `NextToken`. To retrieve the
+   * next set of labeling jobs, use the token in the next request.
+   *
+   * @public
+   */
+  NextToken?: string | undefined;
+
+  /**
+   * The maximum number of work teams to return in each page of the response.
+   *
+   * @public
+   */
+  MaxResults?: number | undefined;
+}
 
 /**
  * @public

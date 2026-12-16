@@ -2,7 +2,7 @@
 import type { MetadataBearer as __MetadataBearer } from "@smithy/types";
 
 import { _ep0, _mw0, command } from "../commandBuilder";
-import type { DeleteUserProfileRequest } from "../models/models_2";
+import type { DeleteUserProfileRequest } from "../models/models_3";
 import { DeleteUserProfile$ } from "../schemas/schemas_0";
 
 /**

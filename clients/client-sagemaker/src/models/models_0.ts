@@ -6,11 +6,16 @@ import type {
   AggregationTransformationValue,
   AIBenchmarkJobStatus,
   AICapacityReservationPreference,
+  AIRecommendationCurrency,
   AIRecommendationInferenceFramework,
   AIRecommendationInstanceType,
   AIRecommendationJobStatus,
   AIRecommendationMetric,
   AIRecommendationOptimizationType,
+  AIRecommendationRoutingStrategy,
+  AIRecommendationStat,
+  AIRecommendationTargetEvaluationMetric,
+  AIRecommendationTargetResult,
   AlgorithmStatus,
   AppInstanceType,
   AppStatus,
@@ -59,11 +64,8 @@ import type {
   ClusterEventResourceType,
   ClusterInstanceStatus,
   ClusterInstanceType,
-  ClusterInterfaceType,
-  ClusterKubernetesTaintEffect,
   ClusterOnDrainTimeout,
   ClusterPatchingStrategy,
-  ClusterSlurmNodeType,
   CompressionType,
   DatabaseConfigurationRollbackStatus,
   DataSourceName,
@@ -1851,6 +1853,20 @@ export interface AIRecommendationAdapterDetails {
 }
 
 /**
+ * Request routing for a deployment, as in `ProductionVariantRoutingConfig`.
+ *
+ * @public
+ */
+export interface AIRecommendationRoutingConfig {
+  /**
+   * The routing strategy. The service recommends `LEAST_OUTSTANDING_REQUESTS`.
+   *
+   * @public
+   */
+  RoutingStrategy: AIRecommendationRoutingStrategy | undefined;
+}
+
+/**
  * An Amazon S3 data channel for a recommended deployment configuration, containing model artifacts or optimized model outputs.
  *
  * @public
@@ -1926,6 +1942,101 @@ export interface AIRecommendationDeploymentConfiguration {
    * @public
    */
   MinCpuMemoryRequiredInMb?: number | undefined;
+
+  /**
+   * How to route requests across the deployment's model copies. On a SageMaker AI endpoint, set it as the production variant's
+   * `RoutingConfig` when you create the endpoint configuration. The service recommends `LEAST_OUTSTANDING_REQUESTS`. `ExpectedPerformance`
+   * is measured on one model copy, and least-outstanding-requests routing keeps the load on each copy even, so each copy runs at about the
+   * load measured. With random routing, SageMaker AI's default, some copies get more requests than others, and a deployment of several
+   * copies can have a tail latency many times the measured one. Absent on recommendations from jobs that finished before the service
+   * returned it.
+   *
+   * @public
+   */
+  RoutingConfig?: AIRecommendationRoutingConfig | undefined;
+}
+
+/**
+ * One Price List filter: products whose attribute `Field` equals `Value` (the `GetProducts` filter type `TERM_MATCH`).
+ *
+ * @public
+ */
+export interface AIRecommendationPriceFilter {
+  /**
+   * The product attribute, for example `regionCode` or `instanceName`.
+   *
+   * @public
+   */
+  Field: string | undefined;
+
+  /**
+   * The attribute's value, for example `us-west-2` or `ml.g6e.12xlarge`.
+   *
+   * @public
+   */
+  Value: string | undefined;
+}
+
+/**
+ * Where a price comes from: an Amazon Web Services Price List query, as the `ServiceCode` and `Filters` of a Price List `GetProducts`
+ * request. Run that request and it returns one product, whose on-demand price is the instance price used. For a SageMaker AI real-time
+ * hosting instance the query is `ServiceCode` `AmazonSageMaker` with the filters `regionCode` (the job's Region), `productFamily`
+ * (`ML Instance`), component (`Hosting`) and `instanceName` (for example `ml.g6e.12xlarge`). A price from another service or component
+ * arrives as other filter values in the same shape.
+ *
+ * @public
+ */
+export interface AIRecommendationPriceSource {
+  /**
+   * The Price List service code, for example `AmazonSageMaker`.
+   *
+   * @public
+   */
+  ServiceCode: string | undefined;
+
+  /**
+   * The query's filters. Every filter must match for a product to be returned.
+   *
+   * @public
+   */
+  Filters: AIRecommendationPriceFilter[] | undefined;
+}
+
+/**
+ * What a recommended deployment costs, and where its price comes from. Prices are the Amazon Web Services Price List's public on-demand
+ * prices when the job ran; `PriceSource` is the Price List query that returns the price. Only a Price List price is reported: when the
+ * Price List doesn't return the instance's price, the recommendation has no `EstimatedCost`. An estimate, not a bill.
+ *
+ * @public
+ */
+export interface AIRecommendationEstimatedCost {
+  /**
+   * The price of the whole deployment per hour: the instance price times `InstanceCount`.
+   *
+   * @public
+   */
+  HourlyPrice: number | undefined;
+
+  /**
+   * The cost of one million output tokens at the deployment's measured output token rate, at the load the recommendation was judged at.
+   *
+   * @public
+   */
+  CostPerMillionTokens: number | undefined;
+
+  /**
+   * `HourlyPrice` and `CostPerMillionTokens` are in this currency.
+   *
+   * @public
+   */
+  Currency: AIRecommendationCurrency | undefined;
+
+  /**
+   * The Amazon Web Services Price List query that returns the price used.
+   *
+   * @public
+   */
+  PriceSource: AIRecommendationPriceSource | undefined;
 }
 
 /**
@@ -2041,13 +2152,68 @@ export interface AIRecommendationOptimizationDetail {
 }
 
 /**
+ * One target's result at a recommendation. Latency targets are judged on one model copy; `requests-per-second`, `cost-per-million-tokens`
+ * and the `concurrency` entry on the whole deployment. A deployment of several copies meets a latency target judged on one copy when it
+ * routes requests as `DeploymentConfiguration.RoutingConfig` says.
+ *
+ * @public
+ */
+export interface AIRecommendationTargetEvaluation {
+  /**
+   * The metric this result is for: a numeric target's, or `concurrency`.
+   *
+   * @public
+   */
+  Metric: AIRecommendationTargetEvaluationMetric | undefined;
+
+  /**
+   * Absent for metrics that take no statistic.
+   *
+   * @public
+   */
+  Stat?: AIRecommendationStat | undefined;
+
+  /**
+   * The threshold, as requested; for the `concurrency` entry, the concurrency the workload requires.
+   *
+   * @public
+   */
+  Target: number | undefined;
+
+  /**
+   * The measured value, rounded; for the `concurrency` entry, the concurrency the deployment carries. With a stated concurrency, rates and
+   * cost are those at that load, or at the deployment's full capacity when it carries less. `Result` is judged on the unrounded value.
+   *
+   * @public
+   */
+  Value: number | undefined;
+
+  /**
+   * `MET` when the measured value is within `Target`: at or below it for a ceiling, and at or above it for a floor. Otherwise, `NOT_MET`.
+   * The result is judged on the unrounded value, so a `Value` that equals `Target` after rounding can be `NOT_MET`. For the `concurrency`
+   * entry, `Target` is the larger of the AIWorkloadConfig's `concurrency` and its `concurrency_min` floor, of those that apply, `Value` is
+   * the concurrency the deployment carries (`InstanceCount` times `CopyCountPerInstance` times the `ClientSideConcurrency` of each copy),
+   * and the result is `MET` when `Value` is at least `Target`. A recommendation meets the targets only when every result is `MET`.
+   *
+   * @public
+   */
+  Result: AIRecommendationTargetResult | undefined;
+}
+
+/**
  * An optimization recommendation generated by an AI recommendation job.
  *
  * @public
  */
 export interface AIRecommendation {
   /**
-   * A description of the recommendation.
+   * A description of the recommendation. When an `AcceleratorLimits` cap keeps the deployment from carrying the workload's concurrency, it
+   * names the accelerator devices the instance type needs and the cap. Such a deployment carries less than the workload needs. On a job
+   * with a numeric performance target, its `concurrency` target evaluation is `NOT_MET` and the service doesn't publish it. On a job
+   * without one, the service returns and publishes it like the other recommendations. On a job with a numeric performance target that names
+   * its instance types, the first recommendation's description also says, for each named instance type with no recommendation, what
+   * happened to it. For example, the instance type was benchmarked and its best values were further from the target, no capacity was
+   * available, or the model doesn't fit on it.
    *
    * @public
    */
@@ -2083,7 +2249,10 @@ export interface AIRecommendation {
   AIBenchmarkJobArn?: string | undefined;
 
   /**
-   * The expected performance metrics for this recommendation.
+   * The expected performance metrics for this recommendation, measured on one model copy at the load for each copy in its
+   * `ClientSideConcurrency` entry. Rates are for each copy. The deployment's rates at full capacity are these values times `InstanceCount`
+   * times `CopyCountPerInstance`, a projection. A deployment of several copies holds the measured latency when it routes requests as
+   * `DeploymentConfiguration` `RoutingConfig` says.
    *
    * @public
    */
@@ -2096,6 +2265,80 @@ export interface AIRecommendation {
    * @public
    */
   AdapterDetails?: AIRecommendationAdapterDetails | undefined;
+
+  /**
+   * How this recommendation did against each numeric target, one entry per constraint, plus, when the `AIWorkloadConfig` states a
+   * `concurrency`, or a `concurrency_min` above 1 without a `search_recipe`, a last `concurrency` entry for the concurrency the deployment
+   * must carry. It meets the targets when the list is non-empty and every `Result` is `MET`. Recommendations that meet every target are
+   * listed first, so the job met its targets exactly when the first item does. Present only for jobs with numeric performance targets. A
+   * job whose recommendations all fall short of the targets still completes, with no `FailureReason`. When an `AcceleratorLimits` cap is
+   * why a deployment can't carry the workload's concurrency, its `RecommendationDescription` names the accelerator devices it needs and the
+   * cap.
+   *
+   * @public
+   */
+  TargetEvaluations?: AIRecommendationTargetEvaluation[] | undefined;
+
+  /**
+   * What the whole deployment costs at the public on-demand price when the job ran. Present only for jobs with numeric performance targets,
+   * and only when the Amazon Web Services Price List returned the instance's price: a price from any other source is never reported, so an
+   * instance the Price List doesn't price in the job's Region has no `EstimatedCost`.
+   *
+   * @public
+   */
+  EstimatedCost?: AIRecommendationEstimatedCost | undefined;
+}
+
+/**
+ * Selects instances by instance type.
+ *
+ * @public
+ */
+export interface AIRecommendationNodeSelector {
+  /**
+   * The instance type the selection applies to.
+   *
+   * @public
+   */
+  InstanceType: AIRecommendationInstanceType | undefined;
+}
+
+/**
+ * A limit on the accelerator devices (GPUs) a recommended deployment may use on one instance type.
+ *
+ * @public
+ */
+export interface AIRecommendationAcceleratorLimit {
+  /**
+   * Which instances the limit applies to.
+   *
+   * @public
+   */
+  Selector: AIRecommendationNodeSelector | undefined;
+
+  /**
+   * The most accelerator devices (GPUs) a recommended deployment on the selected instance type may use in total, across all its instances
+   * and model copies. The service chooses how many devices each copy uses within it. At most 8000, the most devices any recommended
+   * deployment can use (1000 instances of an 8-device instance type).
+   *
+   * @public
+   */
+  MaxAcceleratorDevices: number | undefined;
+}
+
+/**
+ * Limits on the resources a recommended deployment may use. Each is a ceiling, not a reservation.
+ *
+ * @public
+ */
+export interface AIRecommendationResourceLimits {
+  /**
+   * The most accelerator devices a recommended deployment may use, per instance type. Each instance type may appear at most once and, when
+   * `InstanceTypes` is set, must be one of them. An instance type with no entry has no limit. Absent means no limit.
+   *
+   * @public
+   */
+  AcceleratorLimits?: AIRecommendationAcceleratorLimit[] | undefined;
 }
 
 /**
@@ -2105,7 +2348,7 @@ export interface AIRecommendation {
  */
 export interface AIRecommendationComputeSpec {
   /**
-   * The list of instance types to consider for recommendations. You can specify up to 3 instance types.
+   * The list of instance types to consider for recommendations. You can specify up to 3 instance types, each at most once.
    *
    * @public
    */
@@ -2117,20 +2360,76 @@ export interface AIRecommendationComputeSpec {
    * @public
    */
   CapacityReservationConfig?: AICapacityReservationConfig | undefined;
+
+  /**
+   * Limits on the resources a recommended deployment may use. The service chooses each candidate's layout within them. Available where
+   * numeric performance targets are enabled. Absent means no limit. These limits cap the recommended deployment.
+   *
+   * @public
+   */
+  ResourceLimits?: AIRecommendationResourceLimits | undefined;
 }
 
 /**
- * A performance constraint for an AI recommendation job.
+ * A performance constraint for an AI recommendation job. It sets the metric that the service ranks recommendations by or, for a numeric
+ * performance target, the `Target` that recommendations must meet (at its `Stat`, for a latency metric). Without a `Target`, the service
+ * ranks recommendations by `Metric`. With a numeric performance target, the service lists the recommendations that meet it first,
+ * cheapest first: by the deployment's price per hour when the AIWorkloadConfig states a `concurrency`, or a `concurrency_min` above 1
+ * without a `search_recipe`, and otherwise by the cost per million output tokens. At an equal price, deployments with fewer accelerator
+ * devices per model copy, and then fewer instances, are listed first. When the AIWorkloadConfig states a `concurrency`, or a
+ * `concurrency_min` above 1 without a `search_recipe`, each recommended deployment is sized to carry the larger of those stated.
  *
  * @public
  */
 export interface AIRecommendationConstraint {
   /**
-   * The performance metric. Valid values are `ttft-ms` (time to first token in milliseconds), `throughput`, and `cost`.
+   * The performance metric. Valid values are `ttft-ms` (time to first token in milliseconds), `throughput`, `cost`, `request-latency-ms`
+   * (end-to-end request latency in milliseconds), `requests-per-second`, and `cost-per-million-tokens`. You can use the last three where
+   * numeric performance targets are enabled, and you must set a `Target` on them. There, you can't set a `Target` on `throughput` or
+   * `cost`.
    *
    * @public
    */
   Metric: AIRecommendationMetric | undefined;
+
+  /**
+   * The statistic `Target` applies to. In a numeric performance target, it may be omitted for `ttft-ms` and `request-latency-ms`, where it
+   * defaults to `p50`, and is omitted for every other metric; the valid values are listed on `AIRecommendationStat`. Elsewhere, including
+   * on a job with `AdapterSource`, it is required whenever `Target` is set.
+   *
+   * @public
+   */
+  Stat?: AIRecommendationStat | undefined;
+
+  /**
+   * A threshold for `Metric` at `Stat`, in the metric's unit. Where numeric performance targets are enabled, on compute that supports them,
+   * and there is no `AdapterSource`, `Target` must be positive and makes the constraint a numeric performance target: a ceiling or a floor,
+   * as each metric's documentation states. A `Target` on `throughput` or `cost` is rejected there; use `requests-per-second` or
+   * `cost-per-million-tokens`. One numeric target is supported for now. With a `concurrency` value in the workload config, each
+   * configuration is judged at that load, on a deployment sized to carry it: latency per copy at each measured level, rates and cost at the
+   * stated load, or at the deployment's full capacity when it carries less. The measured levels are the stated value and the highest levels
+   * a copy holds, which are normally above it, so on a deployment with several copies latency can be judged at a higher per-copy load than
+   * each copy carries. To have a lower per-copy load measured, also set `concurrency_min` to it: it is always one of the measured levels.
+   * An instance type the service can tell up front can't carry the load within its `AcceleratorLimits` cap or 1000 instances is left out. A
+   * configuration whose measured deployment can't carry the load is never listed as meeting the targets; the closest such configurations
+   * are returned as near misses. See `AIRecommendation.TargetEvaluations`. Without a `concurrency` value, the service sweeps the
+   * concurrency levels and judges each configuration at each level; a `concurrency_min` above 1 without a `search_recipe` is then the load
+   * each deployment is sized to carry, rates and cost are judged at the deployment's full capacity, and a configuration that can't carry it
+   * is a near miss in the same way. Numeric targets can't be combined with `AdapterSource` (LoRA adapters) yet: such a request with a
+   * constraint on another metric is rejected, and a single constraint on `ttft-ms`, `throughput`, or `cost` keeps its `Target` unapplied,
+   * as before. A job with a numeric target can use up to 3 instance types; one whose capacity reservations resolve to more instance types
+   * is rejected. Where numeric performance targets aren't enabled, `Target` is not applied, and only `Metric` is used, as the direction
+   * recommendations are ranked in. A rejection is a 400 at create, except where the service can only decide it when the job starts: when it
+   * couldn't confirm at create that numeric performance targets are enabled for the account, when it couldn't read the `AIWorkloadConfig`
+   * at create, when the capacity reservations resolve to more than 3 instance types, and when no instance type is left that can carry the
+   * workload's concurrency within its `AcceleratorLimits` cap or 1000 instances. Then the job fails when it starts, before it uses any
+   * capacity; in the last case its `FailureReason` says why: when 1000 instances fall short, the highest concurrency the candidates can
+   * carry, with the advice to lower `concurrency` and `concurrency_min` to it; and, for each instance type an `AcceleratorLimits` cap holds
+   * back, the accelerator devices it needs and its `MaxAcceleratorDevices`.
+   *
+   * @public
+   */
+  Target?: number | undefined;
 }
 
 /**
@@ -2254,7 +2553,10 @@ export interface AIRecommendationOutputResult {
  */
 export interface AIRecommendationPerformanceTarget {
   /**
-   * An array of performance constraints that define the optimization objectives.
+   * An array with one performance constraint: the metric recommendations are ranked by or, where numeric performance targets are enabled, a
+   * `Target` they must meet. A job with a numeric performance target can use up to 3 instance types, including the instance types from your
+   * capacity reservations. With `AdapterSource`, a `Target` on `ttft-ms`, `throughput`, or `cost` isn't applied, and a `Target` on any
+   * other metric is rejected.
    *
    * @public
    */
@@ -10864,265 +11166,4 @@ export interface ClusterInstanceRequirementDetails {
    * @public
    */
   DesiredInstanceTypes?: ClusterInstanceType[] | undefined;
-}
-
-/**
- * Defines the configuration for attaching additional storage to the instances in the SageMaker HyperPod cluster instance group. To learn
- * more, see [SageMaker HyperPod release notes: June 20,
- * 2024](https://docs.aws.amazon.com/sagemaker/latest/dg/sagemaker-hyperpod-release-notes.html#sagemaker-hyperpod-release-notes-20240620).
- *
- * @public
- */
-export type ClusterInstanceStorageConfig =
-  | ClusterInstanceStorageConfig.EbsVolumeConfigMember
-  | ClusterInstanceStorageConfig.FsxLustreConfigMember
-  | ClusterInstanceStorageConfig.FsxOpenZfsConfigMember
-  | ClusterInstanceStorageConfig.$UnknownMember;
-
-/**
- * @public
- */
-export namespace ClusterInstanceStorageConfig {
-  /**
-   * Defines the configuration for attaching additional Amazon Elastic Block Store (EBS) volumes to the instances in the SageMaker HyperPod
-   * cluster instance group. The additional EBS volume is attached to each instance within the SageMaker HyperPod cluster instance group and
-   * mounted to `/opt/sagemaker`.
-   *
-   * @public
-   */
-  export interface EbsVolumeConfigMember {
-    EbsVolumeConfig: ClusterEbsVolumeConfig;
-    FsxLustreConfig?: never;
-    FsxOpenZfsConfig?: never;
-    $unknown?: never;
-  }
-
-  /**
-   * Defines the configuration for attaching an Amazon FSx for Lustre file system to the instances in the SageMaker HyperPod cluster
-   * instance group.
-   *
-   * @public
-   */
-  export interface FsxLustreConfigMember {
-    EbsVolumeConfig?: never;
-    FsxLustreConfig: ClusterFsxLustreConfig;
-    FsxOpenZfsConfig?: never;
-    $unknown?: never;
-  }
-
-  /**
-   * Defines the configuration for attaching an Amazon FSx for OpenZFS file system to the instances in the SageMaker HyperPod cluster
-   * instance group.
-   *
-   * @public
-   */
-  export interface FsxOpenZfsConfigMember {
-    EbsVolumeConfig?: never;
-    FsxLustreConfig?: never;
-    FsxOpenZfsConfig: ClusterFsxOpenZfsConfig;
-    $unknown?: never;
-  }
-
-  /**
-   * @public
-   */
-  export interface $UnknownMember {
-    EbsVolumeConfig?: never;
-    FsxLustreConfig?: never;
-    FsxOpenZfsConfig?: never;
-    $unknown: [string, any];
-  }
-
-  /**
-   * @deprecated unused in schema-serde mode.
-   *
-   */
-  export interface Visitor<T> {
-    EbsVolumeConfig: (value: ClusterEbsVolumeConfig) => T;
-    FsxLustreConfig: (value: ClusterFsxLustreConfig) => T;
-    FsxOpenZfsConfig: (value: ClusterFsxOpenZfsConfig) => T;
-    _: (name: string, value: any) => T;
-  }
-}
-
-/**
- * Details about a specific instance type within a flexible instance group, including the count and configuration.
- *
- * @public
- */
-export interface ClusterInstanceTypeDetail {
-  /**
-   * The instance type.
-   *
-   * @public
-   */
-  InstanceType?: ClusterInstanceType | undefined;
-
-  /**
-   * The number of instances of this type currently running in the instance group.
-   *
-   * @public
-   */
-  CurrentCount?: number | undefined;
-
-  /**
-   * The number of threads per CPU core for this instance type.
-   *
-   * @public
-   */
-  ThreadsPerCore?: number | undefined;
-}
-
-/**
- * A Kubernetes taint that can be applied to cluster nodes.
- *
- * @public
- */
-export interface ClusterKubernetesTaint {
-  /**
-   * The key of the taint.
-   *
-   * @public
-   */
-  Key: string | undefined;
-
-  /**
-   * The value of the taint.
-   *
-   * @public
-   */
-  Value?: string | undefined;
-
-  /**
-   * The effect of the taint. Valid values are `NoSchedule`, `PreferNoSchedule`, and `NoExecute`.
-   *
-   * @public
-   */
-  Effect: ClusterKubernetesTaintEffect | undefined;
-}
-
-/**
- * Detailed Kubernetes configuration showing both the current and desired state of labels and taints for cluster nodes.
- *
- * @public
- */
-export interface ClusterKubernetesConfigDetails {
-  /**
-   * The current labels applied to cluster nodes of an instance group.
-   *
-   * @public
-   */
-  CurrentLabels?: Record<string, string> | undefined;
-
-  /**
-   * The desired labels to be applied to cluster nodes of an instance group.
-   *
-   * @public
-   */
-  DesiredLabels?: Record<string, string> | undefined;
-
-  /**
-   * The current taints applied to cluster nodes of an instance group.
-   *
-   * @public
-   */
-  CurrentTaints?: ClusterKubernetesTaint[] | undefined;
-
-  /**
-   * The desired taints to be applied to cluster nodes of an instance group.
-   *
-   * @public
-   */
-  DesiredTaints?: ClusterKubernetesTaint[] | undefined;
-}
-
-/**
- * The lifecycle configuration for a SageMaker HyperPod cluster.
- *
- * @public
- */
-export interface ClusterLifeCycleConfig {
-  /**
-   * An Amazon S3 bucket path where your lifecycle scripts are stored.
-   *
-   * > **Important:** Make sure that the S3 bucket path starts with `s3://sagemaker-`. The [IAM role for SageMaker
-   * > HyperPod](https://docs.aws.amazon.com/sagemaker/latest/dg/sagemaker-hyperpod-prerequisites.html#sagemaker-hyperpod-prerequisites-iam-role-for-hyperpod)
-   * > has the managed
-   * > [`AmazonSageMakerClusterInstanceRolePolicy`](https://docs.aws.amazon.com/sagemaker/latest/dg/security-iam-awsmanpol-cluster.html)
-   * > attached, which allows access to S3 buckets with the specific prefix `sagemaker-`.
-   *
-   * @public
-   */
-  SourceS3Uri?: string | undefined;
-
-  /**
-   * The file name of the entrypoint script of lifecycle scripts under `SourceS3Uri`. This entrypoint script runs during cluster creation.
-   *
-   * @public
-   */
-  OnCreate?: string | undefined;
-
-  /**
-   * The file name of the entrypoint script of lifecycle scripts under `SourceS3Uri`. This script runs on the node after the AMI-based
-   * initialization is complete.
-   *
-   * @public
-   */
-  OnInitComplete?: string | undefined;
-}
-
-/**
- * The network interface configuration details for a Amazon SageMaker HyperPod cluster instance group.
- *
- * @public
- */
-export interface ClusterNetworkInterfaceDetails {
-  /**
-   * The type of network interface for the instance group. Valid values are `efa` and `efa-only`.
-   *
-   * @public
-   */
-  InterfaceType?: ClusterInterfaceType | undefined;
-}
-
-/**
- * The configuration object of the schedule that SageMaker follows when updating the AMI.
- *
- * @public
- */
-export interface ScheduledUpdateConfig {
-  /**
-   * A cron expression that specifies the schedule that SageMaker follows when updating the AMI.
-   *
-   * @public
-   */
-  ScheduleExpression: string | undefined;
-
-  /**
-   * The configuration to use when updating the AMI versions.
-   *
-   * @public
-   */
-  DeploymentConfig?: DeploymentConfiguration | undefined;
-}
-
-/**
- * The Slurm configuration details for an instance group in a SageMaker HyperPod cluster.
- *
- * @public
- */
-export interface ClusterSlurmConfigDetails {
-  /**
-   * The type of Slurm node for the instance group. Valid values are `Controller`, `Worker`, and `Login`.
-   *
-   * @public
-   */
-  NodeType: ClusterSlurmNodeType | undefined;
-
-  /**
-   * The list of Slurm partition names that the instance group belongs to.
-   *
-   * @public
-   */
-  PartitionNames?: string[] | undefined;
 }

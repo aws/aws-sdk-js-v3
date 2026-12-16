@@ -28,13 +28,19 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
   "PerformanceTarget": {
     "Constraints": [
       {
-        "Metric": "__Metric__"
+        "Metric": "__Metric__",
+        "Stat": "__Stat__",
+        "Target": 0
       },
       {
-        "Metric": "__Metric__"
+        "Metric": "__Metric__",
+        "Stat": "__Stat__",
+        "Target": 0
       },
       {
-        "Metric": "__Metric__"
+        "Metric": "__Metric__",
+        "Stat": "__Stat__",
+        "Target": 0
       }
     ]
   },
@@ -88,13 +94,19 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
   PerformanceTarget: {
     Constraints: [
       {
-        Metric: "__Metric__"
+        Metric: "__Metric__",
+        Stat: "__Stat__",
+        Target: (number) 0
       },
       {
-        Metric: "__Metric__"
+        Metric: "__Metric__",
+        Stat: "__Stat__",
+        Target: (number) 0
       },
       {
-        Metric: "__Metric__"
+        Metric: "__Metric__",
+        Stat: "__Stat__",
+        Target: (number) 0
       }
     ]
   },
@@ -167,13 +179,19 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
   "PerformanceTarget": {
     "Constraints": [
       {
-        "Metric": "__Metric__"
+        "Metric": "__Metric__",
+        "Stat": "__Stat__",
+        "Target": 0
       },
       {
-        "Metric": "__Metric__"
+        "Metric": "__Metric__",
+        "Stat": "__Stat__",
+        "Target": 0
       },
       {
-        "Metric": "__Metric__"
+        "Metric": "__Metric__",
+        "Stat": "__Stat__",
+        "Target": 0
       }
     ]
   },
@@ -251,7 +269,10 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
           "key2": "__value__",
           "key3": "__value__"
         },
-        "MinCpuMemoryRequiredInMb": 0
+        "MinCpuMemoryRequiredInMb": 0,
+        "RoutingConfig": {
+          "RoutingStrategy": "__RoutingStrategy__"
+        }
       },
       "AIBenchmarkJobArn": "__AIBenchmarkJobArn__",
       "ExpectedPerformance": [
@@ -303,6 +324,51 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
             "S3Uri": "__S3Uri__"
           }
         ]
+      },
+      "TargetEvaluations": [
+        {
+          "Metric": "__Metric__",
+          "Target": 0,
+          "Value": 0,
+          "Result": "__Result__",
+          "Stat": "__Stat__"
+        },
+        {
+          "Metric": "__Metric__",
+          "Target": 0,
+          "Value": 0,
+          "Result": "__Result__",
+          "Stat": "__Stat__"
+        },
+        {
+          "Metric": "__Metric__",
+          "Target": 0,
+          "Value": 0,
+          "Result": "__Result__",
+          "Stat": "__Stat__"
+        }
+      ],
+      "EstimatedCost": {
+        "HourlyPrice": 0,
+        "CostPerMillionTokens": 0,
+        "Currency": "__Currency__",
+        "PriceSource": {
+          "ServiceCode": "__ServiceCode__",
+          "Filters": [
+            {
+              "Field": "__Field__",
+              "Value": "__Value__"
+            },
+            {
+              "Field": "__Field__",
+              "Value": "__Value__"
+            },
+            {
+              "Field": "__Field__",
+              "Value": "__Value__"
+            }
+          ]
+        }
       }
     },
     {
@@ -378,7 +444,10 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
           "key2": "__value__",
           "key3": "__value__"
         },
-        "MinCpuMemoryRequiredInMb": 0
+        "MinCpuMemoryRequiredInMb": 0,
+        "RoutingConfig": {
+          "RoutingStrategy": "__RoutingStrategy__"
+        }
       },
       "AIBenchmarkJobArn": "__AIBenchmarkJobArn__",
       "ExpectedPerformance": [
@@ -430,6 +499,51 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
             "S3Uri": "__S3Uri__"
           }
         ]
+      },
+      "TargetEvaluations": [
+        {
+          "Metric": "__Metric__",
+          "Target": 0,
+          "Value": 0,
+          "Result": "__Result__",
+          "Stat": "__Stat__"
+        },
+        {
+          "Metric": "__Metric__",
+          "Target": 0,
+          "Value": 0,
+          "Result": "__Result__",
+          "Stat": "__Stat__"
+        },
+        {
+          "Metric": "__Metric__",
+          "Target": 0,
+          "Value": 0,
+          "Result": "__Result__",
+          "Stat": "__Stat__"
+        }
+      ],
+      "EstimatedCost": {
+        "HourlyPrice": 0,
+        "CostPerMillionTokens": 0,
+        "Currency": "__Currency__",
+        "PriceSource": {
+          "ServiceCode": "__ServiceCode__",
+          "Filters": [
+            {
+              "Field": "__Field__",
+              "Value": "__Value__"
+            },
+            {
+              "Field": "__Field__",
+              "Value": "__Value__"
+            },
+            {
+              "Field": "__Field__",
+              "Value": "__Value__"
+            }
+          ]
+        }
       }
     },
     {
@@ -505,7 +619,10 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
           "key2": "__value__",
           "key3": "__value__"
         },
-        "MinCpuMemoryRequiredInMb": 0
+        "MinCpuMemoryRequiredInMb": 0,
+        "RoutingConfig": {
+          "RoutingStrategy": "__RoutingStrategy__"
+        }
       },
       "AIBenchmarkJobArn": "__AIBenchmarkJobArn__",
       "ExpectedPerformance": [
@@ -557,6 +674,51 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
             "S3Uri": "__S3Uri__"
           }
         ]
+      },
+      "TargetEvaluations": [
+        {
+          "Metric": "__Metric__",
+          "Target": 0,
+          "Value": 0,
+          "Result": "__Result__",
+          "Stat": "__Stat__"
+        },
+        {
+          "Metric": "__Metric__",
+          "Target": 0,
+          "Value": 0,
+          "Result": "__Result__",
+          "Stat": "__Stat__"
+        },
+        {
+          "Metric": "__Metric__",
+          "Target": 0,
+          "Value": 0,
+          "Result": "__Result__",
+          "Stat": "__Stat__"
+        }
+      ],
+      "EstimatedCost": {
+        "HourlyPrice": 0,
+        "CostPerMillionTokens": 0,
+        "Currency": "__Currency__",
+        "PriceSource": {
+          "ServiceCode": "__ServiceCode__",
+          "Filters": [
+            {
+              "Field": "__Field__",
+              "Value": "__Value__"
+            },
+            {
+              "Field": "__Field__",
+              "Value": "__Value__"
+            },
+            {
+              "Field": "__Field__",
+              "Value": "__Value__"
+            }
+          ]
+        }
       }
     }
   ],
@@ -572,6 +734,28 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
         "__member__",
         "__member__",
         "__member__"
+      ]
+    },
+    "ResourceLimits": {
+      "AcceleratorLimits": [
+        {
+          "Selector": {
+            "InstanceType": "__InstanceType__"
+          },
+          "MaxAcceleratorDevices": 0
+        },
+        {
+          "Selector": {
+            "InstanceType": "__InstanceType__"
+          },
+          "MaxAcceleratorDevices": 0
+        },
+        {
+          "Selector": {
+            "InstanceType": "__InstanceType__"
+          },
+          "MaxAcceleratorDevices": 0
+        }
       ]
     }
   },
@@ -640,13 +824,19 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
   PerformanceTarget: {
     Constraints: [
       {
-        Metric: "__Metric__"
+        Metric: "__Metric__",
+        Stat: "__Stat__",
+        Target: (number) 0
       },
       {
-        Metric: "__Metric__"
+        Metric: "__Metric__",
+        Stat: "__Stat__",
+        Target: (number) 0
       },
       {
-        Metric: "__Metric__"
+        Metric: "__Metric__",
+        Stat: "__Stat__",
+        Target: (number) 0
       }
     ]
   },
@@ -724,7 +914,10 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
           key2: "__value__",
           key3: "__value__"
         },
-        MinCpuMemoryRequiredInMb: (number) 0
+        MinCpuMemoryRequiredInMb: (number) 0,
+        RoutingConfig: {
+          RoutingStrategy: "__RoutingStrategy__"
+        }
       },
       AIBenchmarkJobArn: "__AIBenchmarkJobArn__",
       ExpectedPerformance: [
@@ -776,6 +969,51 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
             S3Uri: "__S3Uri__"
           }
         ]
+      },
+      TargetEvaluations: [
+        {
+          Metric: "__Metric__",
+          Target: (number) 0,
+          Value: (number) 0,
+          Result: "__Result__",
+          Stat: "__Stat__"
+        },
+        {
+          Metric: "__Metric__",
+          Target: (number) 0,
+          Value: (number) 0,
+          Result: "__Result__",
+          Stat: "__Stat__"
+        },
+        {
+          Metric: "__Metric__",
+          Target: (number) 0,
+          Value: (number) 0,
+          Result: "__Result__",
+          Stat: "__Stat__"
+        }
+      ],
+      EstimatedCost: {
+        HourlyPrice: (number) 0,
+        CostPerMillionTokens: (number) 0,
+        Currency: "__Currency__",
+        PriceSource: {
+          ServiceCode: "__ServiceCode__",
+          Filters: [
+            {
+              Field: "__Field__",
+              Value: "__Value__"
+            },
+            {
+              Field: "__Field__",
+              Value: "__Value__"
+            },
+            {
+              Field: "__Field__",
+              Value: "__Value__"
+            }
+          ]
+        }
       }
     },
     {
@@ -851,7 +1089,10 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
           key2: "__value__",
           key3: "__value__"
         },
-        MinCpuMemoryRequiredInMb: (number) 0
+        MinCpuMemoryRequiredInMb: (number) 0,
+        RoutingConfig: {
+          RoutingStrategy: "__RoutingStrategy__"
+        }
       },
       AIBenchmarkJobArn: "__AIBenchmarkJobArn__",
       ExpectedPerformance: [
@@ -903,6 +1144,51 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
             S3Uri: "__S3Uri__"
           }
         ]
+      },
+      TargetEvaluations: [
+        {
+          Metric: "__Metric__",
+          Target: (number) 0,
+          Value: (number) 0,
+          Result: "__Result__",
+          Stat: "__Stat__"
+        },
+        {
+          Metric: "__Metric__",
+          Target: (number) 0,
+          Value: (number) 0,
+          Result: "__Result__",
+          Stat: "__Stat__"
+        },
+        {
+          Metric: "__Metric__",
+          Target: (number) 0,
+          Value: (number) 0,
+          Result: "__Result__",
+          Stat: "__Stat__"
+        }
+      ],
+      EstimatedCost: {
+        HourlyPrice: (number) 0,
+        CostPerMillionTokens: (number) 0,
+        Currency: "__Currency__",
+        PriceSource: {
+          ServiceCode: "__ServiceCode__",
+          Filters: [
+            {
+              Field: "__Field__",
+              Value: "__Value__"
+            },
+            {
+              Field: "__Field__",
+              Value: "__Value__"
+            },
+            {
+              Field: "__Field__",
+              Value: "__Value__"
+            }
+          ]
+        }
       }
     },
     {
@@ -978,7 +1264,10 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
           key2: "__value__",
           key3: "__value__"
         },
-        MinCpuMemoryRequiredInMb: (number) 0
+        MinCpuMemoryRequiredInMb: (number) 0,
+        RoutingConfig: {
+          RoutingStrategy: "__RoutingStrategy__"
+        }
       },
       AIBenchmarkJobArn: "__AIBenchmarkJobArn__",
       ExpectedPerformance: [
@@ -1030,6 +1319,51 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
             S3Uri: "__S3Uri__"
           }
         ]
+      },
+      TargetEvaluations: [
+        {
+          Metric: "__Metric__",
+          Target: (number) 0,
+          Value: (number) 0,
+          Result: "__Result__",
+          Stat: "__Stat__"
+        },
+        {
+          Metric: "__Metric__",
+          Target: (number) 0,
+          Value: (number) 0,
+          Result: "__Result__",
+          Stat: "__Stat__"
+        },
+        {
+          Metric: "__Metric__",
+          Target: (number) 0,
+          Value: (number) 0,
+          Result: "__Result__",
+          Stat: "__Stat__"
+        }
+      ],
+      EstimatedCost: {
+        HourlyPrice: (number) 0,
+        CostPerMillionTokens: (number) 0,
+        Currency: "__Currency__",
+        PriceSource: {
+          ServiceCode: "__ServiceCode__",
+          Filters: [
+            {
+              Field: "__Field__",
+              Value: "__Value__"
+            },
+            {
+              Field: "__Field__",
+              Value: "__Value__"
+            },
+            {
+              Field: "__Field__",
+              Value: "__Value__"
+            }
+          ]
+        }
       }
     }
   ],
@@ -1045,6 +1379,28 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
         "__member__",
         "__member__",
         "__member__"
+      ]
+    },
+    ResourceLimits: {
+      AcceleratorLimits: [
+        {
+          Selector: {
+            InstanceType: "__InstanceType__"
+          },
+          MaxAcceleratorDevices: (number) 0
+        },
+        {
+          Selector: {
+            InstanceType: "__InstanceType__"
+          },
+          MaxAcceleratorDevices: (number) 0
+        },
+        {
+          Selector: {
+            InstanceType: "__InstanceType__"
+          },
+          MaxAcceleratorDevices: (number) 0
+        }
       ]
     }
   },

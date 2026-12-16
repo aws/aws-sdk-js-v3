@@ -29,6 +29,7 @@ import type {
   EndpointStatus,
   EventSortBy,
   ExecutionStatus,
+  ExtensionStatus,
   FeatureGroupSortBy,
   FeatureGroupSortOrder,
   FeatureGroupStatus,
@@ -149,10 +150,7 @@ import type {
   SortQuotaBy,
   SortTrackingServerBy,
   SpaceSortKey,
-  SpaceStatus,
   StepStatus,
-  StudioLifecycleConfigAppType,
-  StudioLifecycleConfigSortKey,
   TrackingServerStatus,
 } from "./enums";
 import type {
@@ -200,12 +198,15 @@ import type {
   ConditionStepMetadata,
   ContextSummary,
   EdgeOutputConfig,
+  FeatureDefinition,
   HyperParameterTrainingJobDefinition,
   HyperParameterTuningJobConfig,
   HyperParameterTuningJobWarmStartConfig,
   InferenceExperimentSchedule,
   LabelingJobInputConfig,
   LeaderboardRequiredMetric,
+  OfflineStoreConfig,
+  OnlineStoreConfig,
   ResourceLimits,
 } from "./models_1";
 import type {
@@ -217,7 +218,6 @@ import type {
   SpaceStorageSettings,
 } from "./models_2";
 import type {
-  DeviceDeploymentSummary,
   DeviceFleetSummary,
   DeviceStats,
   DeviceSummary,
@@ -233,10 +233,7 @@ import type {
   EndpointOutputConfiguration,
   EndpointStepMetadata,
   EndpointSummary,
-  ExperimentSummary,
-  ExtensionSummary,
-  ExtensionVersionSummary,
-  FailStepMetadata,
+  ExperimentSource,
   FeatureParameter,
   HubContentDependency,
   HyperParameterTrainingJobSummary,
@@ -246,13 +243,380 @@ import type {
   JobSecondaryStatusTransition,
   LabelCounters,
   LabelingJobOutput,
+  LastUpdateStatus,
   ModelConfiguration,
   MonitoringExecutionSummary,
   ObjectiveStatusCounters,
   OfflineStoreStatus,
   RecommendationMetrics,
   TrainingJobStatusCounters,
+  TrainingPlanExtension,
 } from "./models_3";
+
+/**
+ * The properties of an experiment as returned by the [Search](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_Search.html)
+ * API. For information about experiments, see the
+ * [CreateExperiment](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_CreateExperiment.html) API.
+ *
+ * @public
+ */
+export interface Experiment {
+  /**
+   * The name of the experiment.
+   *
+   * @public
+   */
+  ExperimentName?: string | undefined;
+
+  /**
+   * The Amazon Resource Name (ARN) of the experiment.
+   *
+   * @public
+   */
+  ExperimentArn?: string | undefined;
+
+  /**
+   * The name of the experiment as displayed. If `DisplayName` isn't specified, `ExperimentName` is displayed.
+   *
+   * @public
+   */
+  DisplayName?: string | undefined;
+
+  /**
+   * The source of the experiment.
+   *
+   * @public
+   */
+  Source?: ExperimentSource | undefined;
+
+  /**
+   * The description of the experiment.
+   *
+   * @public
+   */
+  Description?: string | undefined;
+
+  /**
+   * When the experiment was created.
+   *
+   * @public
+   */
+  CreationTime?: Date | undefined;
+
+  /**
+   * Who created the experiment.
+   *
+   * @public
+   */
+  CreatedBy?: UserContext | undefined;
+
+  /**
+   * When the experiment was last modified.
+   *
+   * @public
+   */
+  LastModifiedTime?: Date | undefined;
+
+  /**
+   * Information about the user who created or modified a SageMaker resource.
+   *
+   * @public
+   */
+  LastModifiedBy?: UserContext | undefined;
+
+  /**
+   * The list of tags that are associated with the experiment. You can use
+   * [Search](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_Search.html) API to search on the tags.
+   *
+   * @public
+   */
+  Tags?: Tag[] | undefined;
+}
+
+/**
+ * A summary of the properties of an experiment. To get the complete set of properties, call the
+ * [DescribeExperiment](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_DescribeExperiment.html) API and provide the
+ * `ExperimentName`.
+ *
+ * @public
+ */
+export interface ExperimentSummary {
+  /**
+   * The Amazon Resource Name (ARN) of the experiment.
+   *
+   * @public
+   */
+  ExperimentArn?: string | undefined;
+
+  /**
+   * The name of the experiment.
+   *
+   * @public
+   */
+  ExperimentName?: string | undefined;
+
+  /**
+   * The name of the experiment as displayed. If `DisplayName` isn't specified, `ExperimentName` is displayed.
+   *
+   * @public
+   */
+  DisplayName?: string | undefined;
+
+  /**
+   * The source of the experiment.
+   *
+   * @public
+   */
+  ExperimentSource?: ExperimentSource | undefined;
+
+  /**
+   * When the experiment was created.
+   *
+   * @public
+   */
+  CreationTime?: Date | undefined;
+
+  /**
+   * When the experiment was last modified.
+   *
+   * @public
+   */
+  LastModifiedTime?: Date | undefined;
+}
+
+/**
+ * @public
+ */
+export interface ExtendTrainingPlanRequest {
+  /**
+   * The unique identifier of the extension offering to purchase. You can retrieve this ID from the `TrainingPlanExtensionOfferings` in the
+   * response of the `SearchTrainingPlanOfferings` API.
+   *
+   * @public
+   */
+  TrainingPlanExtensionOfferingId: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface ExtendTrainingPlanResponse {
+  /**
+   * The list of extensions for the training plan, including the newly created extension.
+   *
+   * @public
+   */
+  TrainingPlanExtensions: TrainingPlanExtension[] | undefined;
+}
+
+/**
+ * A summary of an extension installed on a SageMaker HyperPod cluster.
+ *
+ * @public
+ */
+export interface ExtensionSummary {
+  /**
+   * The Amazon Resource Name (ARN) of the extension.
+   *
+   * @public
+   */
+  ExtensionArn: string | undefined;
+
+  /**
+   * The name of the extension.
+   *
+   * @public
+   */
+  ExtensionName: string | undefined;
+
+  /**
+   * The version of the extension.
+   *
+   * @public
+   */
+  ExtensionVersion: string | undefined;
+
+  /**
+   * The status of the extension. For the meaning of each status, see `ExtensionDetails`.
+   *
+   * @public
+   */
+  Status: ExtensionStatus | undefined;
+
+  /**
+   * The time when the extension was created.
+   *
+   * @public
+   */
+  CreationTime?: Date | undefined;
+}
+
+/**
+ * A version of an extension that you can install on a SageMaker HyperPod cluster.
+ *
+ * @public
+ */
+export interface ExtensionVersionSummary {
+  /**
+   * The version of the extension, in `MAJOR.MINOR.PATCH` format, for example `1.0.0`.
+   *
+   * @public
+   */
+  ExtensionVersion: string | undefined;
+}
+
+/**
+ * The container for the metadata for Fail step.
+ *
+ * @public
+ */
+export interface FailStepMetadata {
+  /**
+   * A message that you define and then is processed and rendered by the Fail step when the error occurs.
+   *
+   * @public
+   */
+  ErrorMessage?: string | undefined;
+}
+
+/**
+ * Amazon SageMaker Feature Store stores features in a collection called Feature Group. A Feature Group can be visualized as a table which
+ * has rows, with a unique identifier for each row where each column in the table is a feature. In principle, a Feature Group is composed
+ * of features and values per features.
+ *
+ * @public
+ */
+export interface FeatureGroup {
+  /**
+   * The Amazon Resource Name (ARN) of a `FeatureGroup`.
+   *
+   * @public
+   */
+  FeatureGroupArn?: string | undefined;
+
+  /**
+   * The name of the `FeatureGroup`.
+   *
+   * @public
+   */
+  FeatureGroupName?: string | undefined;
+
+  /**
+   * The name of the `Feature` whose value uniquely identifies a `Record` defined in the `FeatureGroup` `FeatureDefinitions`.
+   *
+   * @public
+   */
+  RecordIdentifierFeatureName?: string | undefined;
+
+  /**
+   * The name of the feature that stores the `EventTime` of a Record in a `FeatureGroup`.
+   *
+   * A `EventTime` is point in time when a new event occurs that corresponds to the creation or update of a `Record` in `FeatureGroup`. All
+   * `Records` in the `FeatureGroup` must have a corresponding `EventTime`.
+   *
+   * @public
+   */
+  EventTimeFeatureName?: string | undefined;
+
+  /**
+   * A list of `Feature`s. Each `Feature` must include a `FeatureName` and a `FeatureType`.
+   *
+   * Valid `FeatureType`s are `Integral`, `Fractional` and `String`.
+   *
+   * `FeatureName`s cannot be any of the following: `is_deleted`, `write_time`, `api_invocation_time`.
+   *
+   * You can create up to 2,500 `FeatureDefinition`s per `FeatureGroup`.
+   *
+   * @public
+   */
+  FeatureDefinitions?: FeatureDefinition[] | undefined;
+
+  /**
+   * The time a `FeatureGroup` was created.
+   *
+   * @public
+   */
+  CreationTime?: Date | undefined;
+
+  /**
+   * A timestamp indicating the last time you updated the feature group.
+   *
+   * @public
+   */
+  LastModifiedTime?: Date | undefined;
+
+  /**
+   * Use this to specify the Amazon Web Services Key Management Service (KMS) Key ID, or `KMSKeyId`, for at rest data encryption. You can
+   * turn `OnlineStore` on or off by specifying the `EnableOnlineStore` flag at General Assembly.
+   *
+   * The default value is `False`.
+   *
+   * @public
+   */
+  OnlineStoreConfig?: OnlineStoreConfig | undefined;
+
+  /**
+   * The configuration of an `OfflineStore`.
+   *
+   * Provide an `OfflineStoreConfig` in a request to `CreateFeatureGroup` to create an `OfflineStore`.
+   *
+   * To encrypt an `OfflineStore` using at rest data encryption, specify Amazon Web Services Key Management Service (KMS) key ID, or
+   * `KMSKeyId`, in `S3StorageConfig`.
+   *
+   * @public
+   */
+  OfflineStoreConfig?: OfflineStoreConfig | undefined;
+
+  /**
+   * The Amazon Resource Name (ARN) of the IAM execution role used to create the feature group.
+   *
+   * @public
+   */
+  RoleArn?: string | undefined;
+
+  /**
+   * A `FeatureGroup` status.
+   *
+   * @public
+   */
+  FeatureGroupStatus?: FeatureGroupStatus | undefined;
+
+  /**
+   * The status of `OfflineStore`.
+   *
+   * @public
+   */
+  OfflineStoreStatus?: OfflineStoreStatus | undefined;
+
+  /**
+   * A value that indicates whether the feature group was updated successfully.
+   *
+   * @public
+   */
+  LastUpdateStatus?: LastUpdateStatus | undefined;
+
+  /**
+   * The reason that the `FeatureGroup` failed to be replicated in the `OfflineStore`. This is failure may be due to a failure to create a
+   * `FeatureGroup` in or delete a `FeatureGroup` from the `OfflineStore`.
+   *
+   * @public
+   */
+  FailureReason?: string | undefined;
+
+  /**
+   * A free form description of a `FeatureGroup`.
+   *
+   * @public
+   */
+  Description?: string | undefined;
+
+  /**
+   * Tags used to define a `FeatureGroup`.
+   *
+   * @public
+   */
+  Tags?: Tag[] | undefined;
+}
 
 /**
  * The name, ARN, `CreationTime`, `FeatureGroup` values, `LastUpdatedTime` and `EnableOnlineStorage` status of a `FeatureGroup`.
@@ -12474,319 +12838,4 @@ export interface SpaceSharingSettingsSummary {
    * @public
    */
   SharingType?: SharingType | undefined;
-}
-
-/**
- * The space's details.
- *
- * @public
- */
-export interface SpaceDetails {
-  /**
-   * The ID of the associated domain.
-   *
-   * @public
-   */
-  DomainId?: string | undefined;
-
-  /**
-   * The name of the space.
-   *
-   * @public
-   */
-  SpaceName?: string | undefined;
-
-  /**
-   * The status.
-   *
-   * @public
-   */
-  Status?: SpaceStatus | undefined;
-
-  /**
-   * The creation time.
-   *
-   * @public
-   */
-  CreationTime?: Date | undefined;
-
-  /**
-   * The last modified time.
-   *
-   * @public
-   */
-  LastModifiedTime?: Date | undefined;
-
-  /**
-   * Specifies summary information about the space settings.
-   *
-   * @public
-   */
-  SpaceSettingsSummary?: SpaceSettingsSummary | undefined;
-
-  /**
-   * Specifies summary information about the space sharing settings.
-   *
-   * @public
-   */
-  SpaceSharingSettingsSummary?: SpaceSharingSettingsSummary | undefined;
-
-  /**
-   * Specifies summary information about the ownership settings.
-   *
-   * @public
-   */
-  OwnershipSettingsSummary?: OwnershipSettingsSummary | undefined;
-
-  /**
-   * The name of the space that appears in the Studio UI.
-   *
-   * @public
-   */
-  SpaceDisplayName?: string | undefined;
-}
-
-/**
- * @public
- */
-export interface ListSpacesResponse {
-  /**
-   * The list of spaces.
-   *
-   * @public
-   */
-  Spaces?: SpaceDetails[] | undefined;
-
-  /**
-   * If the previous response was truncated, you will receive this token. Use it in your next request to receive the next set of results.
-   *
-   * @public
-   */
-  NextToken?: string | undefined;
-}
-
-/**
- * @public
- */
-export interface ListStageDevicesRequest {
-  /**
-   * The response from the last list when returning a list large enough to neeed tokening.
-   *
-   * @public
-   */
-  NextToken?: string | undefined;
-
-  /**
-   * The maximum number of requests to select.
-   *
-   * @public
-   */
-  MaxResults?: number | undefined;
-
-  /**
-   * The name of the edge deployment plan.
-   *
-   * @public
-   */
-  EdgeDeploymentPlanName: string | undefined;
-
-  /**
-   * Toggle for excluding devices deployed in other stages.
-   *
-   * @public
-   */
-  ExcludeDevicesDeployedInOtherStage?: boolean | undefined;
-
-  /**
-   * The name of the stage in the deployment.
-   *
-   * @public
-   */
-  StageName: string | undefined;
-}
-
-/**
- * @public
- */
-export interface ListStageDevicesResponse {
-  /**
-   * List of summaries of devices allocated to the stage.
-   *
-   * @public
-   */
-  DeviceDeploymentSummaries: DeviceDeploymentSummary[] | undefined;
-
-  /**
-   * The token to use when calling the next page of results.
-   *
-   * @public
-   */
-  NextToken?: string | undefined;
-}
-
-/**
- * @public
- */
-export interface ListStudioLifecycleConfigsRequest {
-  /**
-   * The total number of items to return in the response. If the total number of items available is more than the value specified, a
-   * `NextToken` is provided in the response. To resume pagination, provide the `NextToken` value in the as part of a subsequent call. The
-   * default value is 10.
-   *
-   * @public
-   */
-  MaxResults?: number | undefined;
-
-  /**
-   * If the previous call to ListStudioLifecycleConfigs didn't return the full set of Lifecycle Configurations, the call returns a token for
-   * getting the next set of Lifecycle Configurations.
-   *
-   * @public
-   */
-  NextToken?: string | undefined;
-
-  /**
-   * A string in the Lifecycle Configuration name. This filter returns only Lifecycle Configurations whose name contains the specified
-   * string.
-   *
-   * @public
-   */
-  NameContains?: string | undefined;
-
-  /**
-   * A parameter to search for the App Type to which the Lifecycle Configuration is attached.
-   *
-   * @public
-   */
-  AppTypeEquals?: StudioLifecycleConfigAppType | undefined;
-
-  /**
-   * A filter that returns only Lifecycle Configurations created on or before the specified time.
-   *
-   * @public
-   */
-  CreationTimeBefore?: Date | undefined;
-
-  /**
-   * A filter that returns only Lifecycle Configurations created on or after the specified time.
-   *
-   * @public
-   */
-  CreationTimeAfter?: Date | undefined;
-
-  /**
-   * A filter that returns only Lifecycle Configurations modified before the specified time.
-   *
-   * @public
-   */
-  ModifiedTimeBefore?: Date | undefined;
-
-  /**
-   * A filter that returns only Lifecycle Configurations modified after the specified time.
-   *
-   * @public
-   */
-  ModifiedTimeAfter?: Date | undefined;
-
-  /**
-   * The property used to sort results. The default value is CreationTime.
-   *
-   * @public
-   */
-  SortBy?: StudioLifecycleConfigSortKey | undefined;
-
-  /**
-   * The sort order. The default value is Descending.
-   *
-   * @public
-   */
-  SortOrder?: SortOrder | undefined;
-}
-
-/**
- * Details of the Amazon SageMaker AI Studio Lifecycle Configuration.
- *
- * @public
- */
-export interface StudioLifecycleConfigDetails {
-  /**
-   * The Amazon Resource Name (ARN) of the Lifecycle Configuration.
-   *
-   * @public
-   */
-  StudioLifecycleConfigArn?: string | undefined;
-
-  /**
-   * The name of the Amazon SageMaker AI Studio Lifecycle Configuration.
-   *
-   * @public
-   */
-  StudioLifecycleConfigName?: string | undefined;
-
-  /**
-   * The creation time of the Amazon SageMaker AI Studio Lifecycle Configuration.
-   *
-   * @public
-   */
-  CreationTime?: Date | undefined;
-
-  /**
-   * This value is equivalent to CreationTime because Amazon SageMaker AI Studio Lifecycle Configurations are immutable.
-   *
-   * @public
-   */
-  LastModifiedTime?: Date | undefined;
-
-  /**
-   * The App type to which the Lifecycle Configuration is attached.
-   *
-   * @public
-   */
-  StudioLifecycleConfigAppType?: StudioLifecycleConfigAppType | undefined;
-}
-
-/**
- * @public
- */
-export interface ListStudioLifecycleConfigsResponse {
-  /**
-   * If the previous response was truncated, you will receive this token. Use it in your next request to receive the next set of results.
-   *
-   * @public
-   */
-  NextToken?: string | undefined;
-
-  /**
-   * A list of Lifecycle Configurations and their properties.
-   *
-   * @public
-   */
-  StudioLifecycleConfigs?: StudioLifecycleConfigDetails[] | undefined;
-}
-
-/**
- * @public
- */
-export interface ListSubscribedWorkteamsRequest {
-  /**
-   * A string in the work team name. This filter returns only work teams whose name contains the specified string.
-   *
-   * @public
-   */
-  NameContains?: string | undefined;
-
-  /**
-   * If the result of the previous `ListSubscribedWorkteams` request was truncated, the response includes a `NextToken`. To retrieve the
-   * next set of labeling jobs, use the token in the next request.
-   *
-   * @public
-   */
-  NextToken?: string | undefined;
-
-  /**
-   * The maximum number of work teams to return in each page of the response.
-   *
-   * @public
-   */
-  MaxResults?: number | undefined;
 }

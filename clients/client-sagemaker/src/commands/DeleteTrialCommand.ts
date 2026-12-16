@@ -2,7 +2,8 @@
 import type { MetadataBearer as __MetadataBearer } from "@smithy/types";
 
 import { _ep0, _mw0, command } from "../commandBuilder";
-import type { DeleteTrialRequest, DeleteTrialResponse } from "../models/models_2";
+import type { DeleteTrialRequest } from "../models/models_2";
+import type { DeleteTrialResponse } from "../models/models_3";
 import { DeleteTrial$ } from "../schemas/schemas_0";
 
 /**

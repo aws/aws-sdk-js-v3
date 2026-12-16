@@ -66,7 +66,9 @@ export interface DescribeAIRecommendationJobCommandOutput extends DescribeAIReco
  * //   PerformanceTarget: { // AIRecommendationPerformanceTarget
  * //     Constraints: [ // AIRecommendationConstraintList // required
  * //       { // AIRecommendationConstraint
- * //         Metric: "ttft-ms" || "throughput" || "cost", // required
+ * //         Metric: "ttft-ms" || "throughput" || "cost" || "request-latency-ms" || "requests-per-second" || "cost-per-million-tokens", // required
+ * //         Stat: "average" || "p50" || "p90" || "p95" || "p99" || "max" || "min",
+ * //         Target: Number("float"),
  * //       },
  * //     ],
  * //   },
@@ -107,6 +109,9 @@ export interface DescribeAIRecommendationJobCommandOutput extends DescribeAIReco
  * //           "<keys>": "STRING_VALUE",
  * //         },
  * //         MinCpuMemoryRequiredInMb: Number("int"),
+ * //         RoutingConfig: { // AIRecommendationRoutingConfig
+ * //           RoutingStrategy: "LEAST_OUTSTANDING_REQUESTS" || "RANDOM", // required
+ * //         },
  * //       },
  * //       AIBenchmarkJobArn: "STRING_VALUE",
  * //       ExpectedPerformance: [ // ExpectedPerformanceList
@@ -131,6 +136,29 @@ export interface DescribeAIRecommendationJobCommandOutput extends DescribeAIReco
  * //           },
  * //         ],
  * //       },
+ * //       TargetEvaluations: [ // AIRecommendationTargetEvaluationList
+ * //         { // AIRecommendationTargetEvaluation
+ * //           Metric: "ttft-ms" || "throughput" || "cost" || "request-latency-ms" || "requests-per-second" || "cost-per-million-tokens" || "concurrency", // required
+ * //           Stat: "average" || "p50" || "p90" || "p95" || "p99" || "max" || "min",
+ * //           Target: Number("float"), // required
+ * //           Value: Number("double"), // required
+ * //           Result: "MET" || "NOT_MET", // required
+ * //         },
+ * //       ],
+ * //       EstimatedCost: { // AIRecommendationEstimatedCost
+ * //         HourlyPrice: Number("double"), // required
+ * //         CostPerMillionTokens: Number("double"), // required
+ * //         Currency: "USD", // required
+ * //         PriceSource: { // AIRecommendationPriceSource
+ * //           ServiceCode: "STRING_VALUE", // required
+ * //           Filters: [ // AIRecommendationPriceFilterList // required
+ * //             { // AIRecommendationPriceFilter
+ * //               Field: "STRING_VALUE", // required
+ * //               Value: "STRING_VALUE", // required
+ * //             },
+ * //           ],
+ * //         },
+ * //       },
  * //     },
  * //   ],
  * //   RoleArn: "STRING_VALUE", // required
@@ -142,6 +170,16 @@ export interface DescribeAIRecommendationJobCommandOutput extends DescribeAIReco
  * //       CapacityReservationPreference: "capacity-reservations-only",
  * //       MlReservationArns: [ // AIMlReservationArnList
  * //         "STRING_VALUE",
+ * //       ],
+ * //     },
+ * //     ResourceLimits: { // AIRecommendationResourceLimits
+ * //       AcceleratorLimits: [ // AIRecommendationAcceleratorLimitList
+ * //         { // AIRecommendationAcceleratorLimit
+ * //           Selector: { // AIRecommendationNodeSelector
+ * //             InstanceType: "ml.g5.xlarge" || "ml.g5.2xlarge" || "ml.g5.4xlarge" || "ml.g5.8xlarge" || "ml.g5.12xlarge" || "ml.g5.16xlarge" || "ml.g5.24xlarge" || "ml.g5.48xlarge" || "ml.g6.xlarge" || "ml.g6.2xlarge" || "ml.g6.4xlarge" || "ml.g6.8xlarge" || "ml.g6.12xlarge" || "ml.g6.16xlarge" || "ml.g6.24xlarge" || "ml.g6.48xlarge" || "ml.g6e.xlarge" || "ml.g6e.2xlarge" || "ml.g6e.4xlarge" || "ml.g6e.8xlarge" || "ml.g6e.12xlarge" || "ml.g6e.16xlarge" || "ml.g6e.24xlarge" || "ml.g6e.48xlarge" || "ml.g7.2xlarge" || "ml.g7.4xlarge" || "ml.g7.8xlarge" || "ml.g7.12xlarge" || "ml.g7.24xlarge" || "ml.g7.48xlarge" || "ml.g7e.2xlarge" || "ml.g7e.4xlarge" || "ml.g7e.8xlarge" || "ml.g7e.12xlarge" || "ml.g7e.24xlarge" || "ml.g7e.48xlarge" || "ml.p3.2xlarge" || "ml.p3.8xlarge" || "ml.p3.16xlarge" || "ml.p4d.24xlarge" || "ml.p4de.24xlarge" || "ml.p5.4xlarge" || "ml.p5.48xlarge" || "ml.p5e.48xlarge" || "ml.p5en.48xlarge" || "ml.p6-b200.48xlarge", // required
+ * //           },
+ * //           MaxAcceleratorDevices: Number("int"), // required
+ * //         },
  * //       ],
  * //     },
  * //   },

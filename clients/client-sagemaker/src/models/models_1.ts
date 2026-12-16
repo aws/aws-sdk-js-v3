@@ -2,7 +2,6 @@
 import { AutomaticJsonStringConversion as __AutomaticJsonStringConversion } from "@smithy/core/serde";
 
 import type {
-  AccountDefaultStatus,
   ActionStatus,
   ActivationState,
   ActiveClusterOperationName,
@@ -22,6 +21,7 @@ import type {
   ClusterInstanceStatus,
   ClusterInstanceType,
   ClusterInterfaceType,
+  ClusterKubernetesTaintEffect,
   ClusterNodeProvisioningMode,
   ClusterNodeRecovery,
   ClusterOperationStatus,
@@ -56,21 +56,18 @@ import type {
   HyperParameterTuningJobWarmStartType,
   IdleResourceSharing,
   InferenceComponentPlacementStrategy,
-  InferenceExecutionMode,
   InferenceExperimentType,
   InferenceRouterRoutingPreference,
   InstanceGroupStatus,
   IPAddressType,
   JobCategory,
   JobType,
-  LeaderboardType,
   ManagedInstanceScalingScaleInStrategy,
   ManagedInstanceScalingStatus,
   MetricPublishFrequencyInSeconds,
   MlTools,
   ModelCacheSetting,
   ModelInfrastructureType,
-  ModelRegistrationMode,
   NotebookOutputOption,
   ParameterType,
   PreemptTeamTasks,
@@ -104,7 +101,6 @@ import type {
   TargetPlatformArch,
   TargetPlatformOs,
   ThroughputMode,
-  TrackingServerSize,
   TrafficType,
   TrainingInputMode,
   TrainingInstanceType,
@@ -114,7 +110,6 @@ import type {
 } from "./enums";
 import type {
   AcceleratorPartitionLayout,
-  AccessControlConfiguration,
   ActionSource,
   AdditionalModelDataSource,
   AdditionalS3DataSource,
@@ -167,14 +162,10 @@ import type {
   ClusterAutoPatchConfigDetails,
   ClusterAutoScalingConfig,
   ClusterCapacityRequirements,
+  ClusterEbsVolumeConfig,
+  ClusterFsxLustreConfig,
+  ClusterFsxOpenZfsConfig,
   ClusterInstanceRequirementDetails,
-  ClusterInstanceStorageConfig,
-  ClusterInstanceTypeDetail,
-  ClusterKubernetesConfigDetails,
-  ClusterKubernetesTaint,
-  ClusterLifeCycleConfig,
-  ClusterNetworkInterfaceDetails,
-  ClusterSlurmConfigDetails,
   CodeEditorAppImageConfig,
   ComputeQuotaResourceConfig,
   DeploymentConfiguration,
@@ -187,11 +178,271 @@ import type {
   OutputDataConfig,
   ResourceConfig,
   ResourceSpec,
-  ScheduledUpdateConfig,
   StoppingCondition,
   Tag,
   VpcConfig,
 } from "./models_0";
+
+/**
+ * Defines the configuration for attaching additional storage to the instances in the SageMaker HyperPod cluster instance group. To learn
+ * more, see [SageMaker HyperPod release notes: June 20,
+ * 2024](https://docs.aws.amazon.com/sagemaker/latest/dg/sagemaker-hyperpod-release-notes.html#sagemaker-hyperpod-release-notes-20240620).
+ *
+ * @public
+ */
+export type ClusterInstanceStorageConfig =
+  | ClusterInstanceStorageConfig.EbsVolumeConfigMember
+  | ClusterInstanceStorageConfig.FsxLustreConfigMember
+  | ClusterInstanceStorageConfig.FsxOpenZfsConfigMember
+  | ClusterInstanceStorageConfig.$UnknownMember;
+
+/**
+ * @public
+ */
+export namespace ClusterInstanceStorageConfig {
+  /**
+   * Defines the configuration for attaching additional Amazon Elastic Block Store (EBS) volumes to the instances in the SageMaker HyperPod
+   * cluster instance group. The additional EBS volume is attached to each instance within the SageMaker HyperPod cluster instance group and
+   * mounted to `/opt/sagemaker`.
+   *
+   * @public
+   */
+  export interface EbsVolumeConfigMember {
+    EbsVolumeConfig: ClusterEbsVolumeConfig;
+    FsxLustreConfig?: never;
+    FsxOpenZfsConfig?: never;
+    $unknown?: never;
+  }
+
+  /**
+   * Defines the configuration for attaching an Amazon FSx for Lustre file system to the instances in the SageMaker HyperPod cluster
+   * instance group.
+   *
+   * @public
+   */
+  export interface FsxLustreConfigMember {
+    EbsVolumeConfig?: never;
+    FsxLustreConfig: ClusterFsxLustreConfig;
+    FsxOpenZfsConfig?: never;
+    $unknown?: never;
+  }
+
+  /**
+   * Defines the configuration for attaching an Amazon FSx for OpenZFS file system to the instances in the SageMaker HyperPod cluster
+   * instance group.
+   *
+   * @public
+   */
+  export interface FsxOpenZfsConfigMember {
+    EbsVolumeConfig?: never;
+    FsxLustreConfig?: never;
+    FsxOpenZfsConfig: ClusterFsxOpenZfsConfig;
+    $unknown?: never;
+  }
+
+  /**
+   * @public
+   */
+  export interface $UnknownMember {
+    EbsVolumeConfig?: never;
+    FsxLustreConfig?: never;
+    FsxOpenZfsConfig?: never;
+    $unknown: [string, any];
+  }
+
+  /**
+   * @deprecated unused in schema-serde mode.
+   *
+   */
+  export interface Visitor<T> {
+    EbsVolumeConfig: (value: ClusterEbsVolumeConfig) => T;
+    FsxLustreConfig: (value: ClusterFsxLustreConfig) => T;
+    FsxOpenZfsConfig: (value: ClusterFsxOpenZfsConfig) => T;
+    _: (name: string, value: any) => T;
+  }
+}
+
+/**
+ * Details about a specific instance type within a flexible instance group, including the count and configuration.
+ *
+ * @public
+ */
+export interface ClusterInstanceTypeDetail {
+  /**
+   * The instance type.
+   *
+   * @public
+   */
+  InstanceType?: ClusterInstanceType | undefined;
+
+  /**
+   * The number of instances of this type currently running in the instance group.
+   *
+   * @public
+   */
+  CurrentCount?: number | undefined;
+
+  /**
+   * The number of threads per CPU core for this instance type.
+   *
+   * @public
+   */
+  ThreadsPerCore?: number | undefined;
+}
+
+/**
+ * A Kubernetes taint that can be applied to cluster nodes.
+ *
+ * @public
+ */
+export interface ClusterKubernetesTaint {
+  /**
+   * The key of the taint.
+   *
+   * @public
+   */
+  Key: string | undefined;
+
+  /**
+   * The value of the taint.
+   *
+   * @public
+   */
+  Value?: string | undefined;
+
+  /**
+   * The effect of the taint. Valid values are `NoSchedule`, `PreferNoSchedule`, and `NoExecute`.
+   *
+   * @public
+   */
+  Effect: ClusterKubernetesTaintEffect | undefined;
+}
+
+/**
+ * Detailed Kubernetes configuration showing both the current and desired state of labels and taints for cluster nodes.
+ *
+ * @public
+ */
+export interface ClusterKubernetesConfigDetails {
+  /**
+   * The current labels applied to cluster nodes of an instance group.
+   *
+   * @public
+   */
+  CurrentLabels?: Record<string, string> | undefined;
+
+  /**
+   * The desired labels to be applied to cluster nodes of an instance group.
+   *
+   * @public
+   */
+  DesiredLabels?: Record<string, string> | undefined;
+
+  /**
+   * The current taints applied to cluster nodes of an instance group.
+   *
+   * @public
+   */
+  CurrentTaints?: ClusterKubernetesTaint[] | undefined;
+
+  /**
+   * The desired taints to be applied to cluster nodes of an instance group.
+   *
+   * @public
+   */
+  DesiredTaints?: ClusterKubernetesTaint[] | undefined;
+}
+
+/**
+ * The lifecycle configuration for a SageMaker HyperPod cluster.
+ *
+ * @public
+ */
+export interface ClusterLifeCycleConfig {
+  /**
+   * An Amazon S3 bucket path where your lifecycle scripts are stored.
+   *
+   * > **Important:** Make sure that the S3 bucket path starts with `s3://sagemaker-`. The [IAM role for SageMaker
+   * > HyperPod](https://docs.aws.amazon.com/sagemaker/latest/dg/sagemaker-hyperpod-prerequisites.html#sagemaker-hyperpod-prerequisites-iam-role-for-hyperpod)
+   * > has the managed
+   * > [`AmazonSageMakerClusterInstanceRolePolicy`](https://docs.aws.amazon.com/sagemaker/latest/dg/security-iam-awsmanpol-cluster.html)
+   * > attached, which allows access to S3 buckets with the specific prefix `sagemaker-`.
+   *
+   * @public
+   */
+  SourceS3Uri?: string | undefined;
+
+  /**
+   * The file name of the entrypoint script of lifecycle scripts under `SourceS3Uri`. This entrypoint script runs during cluster creation.
+   *
+   * @public
+   */
+  OnCreate?: string | undefined;
+
+  /**
+   * The file name of the entrypoint script of lifecycle scripts under `SourceS3Uri`. This script runs on the node after the AMI-based
+   * initialization is complete.
+   *
+   * @public
+   */
+  OnInitComplete?: string | undefined;
+}
+
+/**
+ * The network interface configuration details for a Amazon SageMaker HyperPod cluster instance group.
+ *
+ * @public
+ */
+export interface ClusterNetworkInterfaceDetails {
+  /**
+   * The type of network interface for the instance group. Valid values are `efa` and `efa-only`.
+   *
+   * @public
+   */
+  InterfaceType?: ClusterInterfaceType | undefined;
+}
+
+/**
+ * The configuration object of the schedule that SageMaker follows when updating the AMI.
+ *
+ * @public
+ */
+export interface ScheduledUpdateConfig {
+  /**
+   * A cron expression that specifies the schedule that SageMaker follows when updating the AMI.
+   *
+   * @public
+   */
+  ScheduleExpression: string | undefined;
+
+  /**
+   * The configuration to use when updating the AMI versions.
+   *
+   * @public
+   */
+  DeploymentConfig?: DeploymentConfiguration | undefined;
+}
+
+/**
+ * The Slurm configuration details for an instance group in a SageMaker HyperPod cluster.
+ *
+ * @public
+ */
+export interface ClusterSlurmConfigDetails {
+  /**
+   * The type of Slurm node for the instance group. Valid values are `Controller`, `Worker`, and `Login`.
+   *
+   * @public
+   */
+  NodeType: ClusterSlurmNodeType | undefined;
+
+  /**
+   * The list of Slurm partition names that the instance group belongs to.
+   *
+   * @public
+   */
+  PartitionNames?: string[] | undefined;
+}
 
 /**
  * Details of an instance group in a SageMaker HyperPod cluster.
@@ -2968,8 +3219,9 @@ export interface CreateAIRecommendationJobRequest {
   AIWorkloadConfigIdentifier: string | undefined;
 
   /**
-   * The performance targets for the recommendation job. Specify constraints on metrics such as time to first token (`ttft-ms`),
-   * `throughput`, or `cost`.
+   * The performance targets for the recommendation job. Specify a constraint on a metric such as time to first token (`ttft-ms`),
+   * `throughput`, or `cost`. Where numeric performance targets are enabled, you can also set a `Target` on the constraint, such as a p90
+   * `ttft-ms` of at most 300 milliseconds, and the service lists the recommendations that meet it first.
    *
    * @public
    */
@@ -2991,6 +3243,9 @@ export interface CreateAIRecommendationJobRequest {
 
   /**
    * Whether to allow model optimization techniques such as quantization, speculative decoding, and kernel tuning. The default is `true`.
+   * For a numeric performance target on `requests-per-second`, model optimization can use your dataset to train a speculative-decoding
+   * draft model. Before you set `OptimizeModel` to `true` with such a target, create the AIWorkloadConfig with a `DatasetConfig`.
+   * Otherwise, the service rejects the request or the job fails. To run without a dataset, set `OptimizeModel` to `false`.
    *
    * @public
    */
@@ -2998,7 +3253,8 @@ export interface CreateAIRecommendationJobRequest {
 
   /**
    * The compute resource specification for the recommendation job. You can specify up to 3 instance types to consider, and optionally
-   * provide capacity reservation configuration.
+   * provide capacity reservation configuration. Use `ResourceLimits` to cap the accelerator devices that a recommended deployment can use
+   * on each instance type.
    *
    * @public
    */
@@ -3006,7 +3262,8 @@ export interface CreateAIRecommendationJobRequest {
 
   /**
    * The LoRA adapter source for the recommendation job. Specify either a list of model package ARNs or Amazon S3 URIs for your LoRA
-   * adapters. When this parameter is absent, the recommendation job runs without LoRA adapter support.
+   * adapters. When this parameter is absent, the recommendation job runs without LoRA adapter support. With LoRA adapters, a `Target` on
+   * `ttft-ms`, `throughput`, or `cost` isn't applied, and a `Target` on any other metric is rejected.
    *
    * @public
    */
@@ -12694,352 +12951,4 @@ export interface LeaderboardRequiredMetric {
    * @public
    */
   MetricNames: string[] | undefined;
-}
-
-/**
- * @public
- */
-export interface CreateLeaderboardRequest {
-  /**
-   * The name of the leaderboard. The name must be unique in your account in the current Region.
-   *
-   * @public
-   */
-  Name: string | undefined;
-
-  /**
-   * The type of the leaderboard. The type determines what kind of candidates the leaderboard ranks.
-   *
-   * @public
-   */
-  Type: LeaderboardType | undefined;
-
-  /**
-   * A description of the leaderboard.
-   *
-   * @public
-   */
-  Description?: string | undefined;
-
-  /**
-   * The metrics that you expect each candidate on the leaderboard to report, grouped by evaluation criterion. SageMaker stores this list
-   * with the leaderboard and returns it in `GetLeaderboard`. `AddCandidate` doesn't check evaluation metrics against this list. You can't
-   * change the list after you create the leaderboard.
-   *
-   * @public
-   */
-  RequiredMetrics?: LeaderboardRequiredMetric[] | undefined;
-
-  /**
-   * A unique, case-sensitive identifier for the request. If you don't specify a client token, the Amazon Web Services SDKs and the Amazon
-   * Web Services CLI generate one for you.
-   *
-   * @public
-   */
-  ClientToken?: string | undefined;
-
-  /**
-   * Tags to apply to the leaderboard. You can add tags to your leaderboard in the same way you add them in other Amazon Web Services
-   * services that support tagging. For more information about tagging Amazon Web Services resources, see [Tagging your Amazon Web Services
-   * resources](https://docs.aws.amazon.com/tag-editor/latest/userguide/tagging.html) in the *Tagging Amazon Web Services Resources User
-   * Guide*.
-   *
-   * @public
-   */
-  Tags?: Tag[] | undefined;
-}
-
-/**
- * @public
- */
-export interface CreateLeaderboardResponse {
-  /**
-   * The Amazon Resource Name (ARN) of the leaderboard.
-   *
-   * @public
-   */
-  Arn?: string | undefined;
-}
-
-/**
- * @public
- */
-export interface CreateMlflowAppRequest {
-  /**
-   * A string identifying the MLflow app name. This string is not part of the tracking server ARN.
-   *
-   * @public
-   */
-  Name: string | undefined;
-
-  /**
-   * The S3 URI for a general purpose bucket to use as the MLflow App artifact store.
-   *
-   * @public
-   */
-  ArtifactStoreUri: string | undefined;
-
-  /**
-   * The Amazon Resource Name (ARN) for an IAM role in your account that the MLflow App uses to access the artifact store in Amazon S3. The
-   * role should have the `AmazonS3FullAccess` permission.
-   *
-   * @public
-   */
-  RoleArn: string | undefined;
-
-  /**
-   * The ID of the Amazon Web Services KMS key used to encrypt the data at rest associated with the MLflow App. If you don't specify a
-   * value, the MLflow App is not encrypted with a customer-managed key.
-   *
-   * @public
-   */
-  KmsKeyId?: string | undefined;
-
-  /**
-   * Specifies the fine-grained access control (FGAC) configuration for the MLflow App, including whether FGAC is enabled and the Platform
-   * Admin. To enable FGAC when you create the app, set `Status` to `ENABLED` and specify an `AdminPrincipalArn`. If you don't specify this
-   * parameter, the app doesn't use FGAC.
-   *
-   * @public
-   */
-  AccessControlConfiguration?: AccessControlConfiguration | undefined;
-
-  /**
-   * Whether to enable or disable automatic registration of new MLflow models to the SageMaker Model Registry. To enable automatic model
-   * registration, set this value to `AutoModelRegistrationEnabled`. To disable automatic model registration, set this value to
-   * `AutoModelRegistrationDisabled`. If not specified, `AutomaticModelRegistration` defaults to `AutoModelRegistrationDisabled`.
-   *
-   * @public
-   */
-  ModelRegistrationMode?: ModelRegistrationMode | undefined;
-
-  /**
-   * The day and time of the week in Coordinated Universal Time (UTC) 24-hour standard time that weekly maintenance updates are scheduled.
-   * For example: TUE:03:30.
-   *
-   * @public
-   */
-  WeeklyMaintenanceWindowStart?: string | undefined;
-
-  /**
-   * Indicates whether this MLflow app is the default for the entire account.
-   *
-   * @public
-   */
-  AccountDefaultStatus?: AccountDefaultStatus | undefined;
-
-  /**
-   * List of SageMaker domain IDs for which this MLflow App is used as the default.
-   *
-   * @public
-   */
-  DefaultDomainIdList?: string[] | undefined;
-
-  /**
-   * Tags consisting of key-value pairs used to manage metadata for the MLflow App.
-   *
-   * @public
-   */
-  Tags?: Tag[] | undefined;
-}
-
-/**
- * @public
- */
-export interface CreateMlflowAppResponse {
-  /**
-   * The ARN of the MLflow App.
-   *
-   * @public
-   */
-  Arn?: string | undefined;
-}
-
-/**
- * @public
- */
-export interface CreateMlflowTrackingServerRequest {
-  /**
-   * A unique string identifying the tracking server name. This string is part of the tracking server ARN.
-   *
-   * @public
-   */
-  TrackingServerName: string | undefined;
-
-  /**
-   * The S3 URI for a general purpose bucket to use as the MLflow Tracking Server artifact store.
-   *
-   * @public
-   */
-  ArtifactStoreUri: string | undefined;
-
-  /**
-   * The size of the tracking server you want to create. You can choose between `"Small"`, `"Medium"`, and `"Large"`. The default MLflow
-   * Tracking Server configuration size is `"Small"`. You can choose a size depending on the projected use of the tracking server such as
-   * the volume of data logged, number of users, and frequency of use.
-   *
-   * We recommend using a small tracking server for teams of up to 25 users, a medium tracking server for teams of up to 50 users, and a
-   * large tracking server for teams of up to 100 users.
-   *
-   * @public
-   */
-  TrackingServerSize?: TrackingServerSize | undefined;
-
-  /**
-   * The version of MLflow that the tracking server uses. To see which MLflow versions are available to use, see [How it
-   * works](https://docs.aws.amazon.com/sagemaker/latest/dg/mlflow.html#mlflow-create-tracking-server-how-it-works).
-   *
-   * @public
-   */
-  MlflowVersion?: string | undefined;
-
-  /**
-   * The Amazon Resource Name (ARN) for an IAM role in your account that the MLflow Tracking Server uses to access the artifact store in
-   * Amazon S3. The role should have `AmazonS3FullAccess` permissions. For more information on IAM permissions for tracking server creation,
-   * see [Set up IAM permissions for MLflow](https://docs.aws.amazon.com/sagemaker/latest/dg/mlflow-create-tracking-server-iam.html).
-   *
-   * @public
-   */
-  RoleArn: string | undefined;
-
-  /**
-   * Whether to enable or disable automatic registration of new MLflow models to the SageMaker Model Registry. To enable automatic model
-   * registration, set this value to `True`. To disable automatic model registration, set this value to `False`. If not specified,
-   * `AutomaticModelRegistration` defaults to `False`.
-   *
-   * @public
-   */
-  AutomaticModelRegistration?: boolean | undefined;
-
-  /**
-   * The day and time of the week in Coordinated Universal Time (UTC) 24-hour standard time that weekly maintenance updates are scheduled.
-   * For example: TUE:03:30.
-   *
-   * @public
-   */
-  WeeklyMaintenanceWindowStart?: string | undefined;
-
-  /**
-   * Tags consisting of key-value pairs used to manage metadata for the tracking server.
-   *
-   * @public
-   */
-  Tags?: Tag[] | undefined;
-
-  /**
-   * Expected Amazon Web Services account ID that owns the Amazon S3 bucket for artifact storage. Defaults to caller's account ID if not
-   * provided.
-   *
-   * @public
-   */
-  S3BucketOwnerAccountId?: string | undefined;
-
-  /**
-   * Enable Amazon S3 Ownership checks when interacting with Amazon S3 buckets from a SageMaker Managed MLflow Tracking Server. Defaults to
-   * `True` if not provided.
-   *
-   * @public
-   */
-  S3BucketOwnerVerification?: boolean | undefined;
-}
-
-/**
- * @public
- */
-export interface CreateMlflowTrackingServerResponse {
-  /**
-   * The ARN of the tracking server.
-   *
-   * @public
-   */
-  TrackingServerArn?: string | undefined;
-}
-
-/**
- * Specifies details about how containers in a multi-container endpoint are run.
- *
- * @public
- */
-export interface InferenceExecutionConfig {
-  /**
-   * How containers in a multi-container are run. The following values are valid.
-   *
-   * - `SERIAL` - Containers run as a serial pipeline.
-   * - `DIRECT` - Only the individual container that you specify is run.
-   *
-   * @public
-   */
-  Mode: InferenceExecutionMode | undefined;
-}
-
-/**
- * @public
- */
-export interface CreateModelInput {
-  /**
-   * The name of the new model.
-   *
-   * @public
-   */
-  ModelName: string | undefined;
-
-  /**
-   * The location of the primary docker image containing inference code, associated artifacts, and custom environment map that the inference
-   * code uses when the model is deployed for predictions.
-   *
-   * @public
-   */
-  PrimaryContainer?: ContainerDefinition | undefined;
-
-  /**
-   * Specifies the containers in the inference pipeline.
-   *
-   * @public
-   */
-  Containers?: ContainerDefinition[] | undefined;
-
-  /**
-   * Specifies details of how containers in a multi-container endpoint are called.
-   *
-   * @public
-   */
-  InferenceExecutionConfig?: InferenceExecutionConfig | undefined;
-
-  /**
-   * The Amazon Resource Name (ARN) of the IAM role that SageMaker can assume to access model artifacts and docker image for deployment on
-   * ML compute instances or for batch transform jobs. Deploying on ML compute instances is part of model hosting. For more information, see
-   * [SageMaker Roles](https://docs.aws.amazon.com/sagemaker/latest/dg/sagemaker-roles.html).
-   *
-   * > **Note:** To be able to pass this role to SageMaker, the caller of this API must have the `iam:PassRole` permission.
-   *
-   * @public
-   */
-  ExecutionRoleArn?: string | undefined;
-
-  /**
-   * An array of key-value pairs. You can use tags to categorize your Amazon Web Services resources in different ways, for example, by
-   * purpose, owner, or environment. For more information, see [Tagging Amazon Web Services
-   * Resources](https://docs.aws.amazon.com/general/latest/gr/aws_tagging.html).
-   *
-   * @public
-   */
-  Tags?: Tag[] | undefined;
-
-  /**
-   * A [VpcConfig](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_VpcConfig.html) object that specifies the VPC that you want
-   * your model to connect to. Control access to and from your model container by configuring the VPC. `VpcConfig` is used in hosting
-   * services and in batch transform. For more information, see [Protect Endpoints by Using an Amazon Virtual Private
-   * Cloud](https://docs.aws.amazon.com/sagemaker/latest/dg/host-vpc.html) and [Protect Data in Batch Transform Jobs by Using an Amazon
-   * Virtual Private Cloud](https://docs.aws.amazon.com/sagemaker/latest/dg/batch-vpc.html).
-   *
-   * @public
-   */
-  VpcConfig?: VpcConfig | undefined;
-
-  /**
-   * Isolates the model container. No inbound or outbound network calls can be made to or from the model container.
-   *
-   * @public
-   */
-  EnableNetworkIsolation?: boolean | undefined;
 }
