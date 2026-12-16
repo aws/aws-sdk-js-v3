@@ -40,16 +40,19 @@ export class S3ExpressIdentityCache {
       return;
     }
 
+    this.lastPurgeTime = now;
+
+    // Read only settled values. Awaiting an entry here can deadlock, because
+    // a pending entry may itself be waiting on this purge.
     const data = this.data;
-    for (const key in data) {
+    for (const key of Object.keys(data)) {
       const entry = data[key];
-      if (!entry.isRefreshing) {
-        const credential = await entry.identity;
-        if (credential.expiration) {
-          if (credential.expiration.getTime() < now && data[key] === entry) {
-            delete data[key];
-          }
-        }
+      if (entry.isRefreshing) {
+        continue;
+      }
+      const credential = entry.settledIdentity;
+      if (credential?.expiration && credential.expiration.getTime() < now) {
+        delete data[key];
       }
     }
   }
