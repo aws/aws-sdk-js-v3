@@ -44,7 +44,7 @@ export interface DescribeAcmeDomainValidationCommandOutput extends DescribeAcmeD
  * //     AcmeDomainValidationArn: "STRING_VALUE",
  * //     AcmeEndpointArn: "STRING_VALUE",
  * //     DomainName: "STRING_VALUE",
- * //     PrevalidationType: "DNS_PREVALIDATION",
+ * //     PrevalidationType: "DNS_PREVALIDATION" || "DNS",
  * //     PrevalidationDetails: { // PrevalidationDetails Union: only one key present
  * //       DnsPrevalidation: { // DnsPrevalidationDetails
  * //         DomainScope: { // DomainScope

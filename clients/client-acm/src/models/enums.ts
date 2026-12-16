@@ -358,6 +358,7 @@ export type RecordType = (typeof RecordType)[keyof typeof RecordType];
  * @enum
  */
 export const PrevalidationType = {
+  DNS: "DNS",
   DNS_PREVALIDATION: "DNS_PREVALIDATION",
 } as const;
 /**
