@@ -237,6 +237,8 @@ const _SMCKI = "SecureMessagingConfidentialityKeyIdentifier";
 const _SMIKA = "SecureMessagingIntegrityKeyArn";
 const _SMIKCV = "SecureMessagingIntegrityKeyCheckValue";
 const _SMIKI = "SecureMessagingIntegrityKeyIdentifier";
+const _SPB = "StoredPinBlock";
+const _SPBV = "StoredPinBlockVerification";
 const _STAN = "SystemTraceAuditNumber";
 const _TA = "TransactionAmount";
 const _TD = "TrackData";
@@ -720,6 +722,11 @@ export var SessionKeyVisa$: StaticStructureSchema = [3, n0, _SKV,
   [_PAN, _PSN],
   [[() => PrimaryAccountNumberType, 0], 0], 2
 ];
+export var StoredPinBlockVerification$: StaticStructureSchema = [3, n0, _SPBV,
+  0,
+  [_EPB, _PBF],
+  [[() => EncryptedPinBlockType, 0], 0], 2
+];
 export var SymmetricEncryptionAttributes$: StaticStructureSchema = [3, n0, _SEA,
   0,
   [_Mo, _IV, _PT],
@@ -915,8 +922,8 @@ export var PinGenerationAttributes$: StaticUnionSchema = [4, n0, _PGA,
 ];
 export var PinVerificationAttributes$: StaticUnionSchema = [4, n0, _PVA,
   0,
-  [_VP, _IP],
-  [[() => VisaPinVerification$, 0], [() => Ibm3624PinVerification$, 0]]
+  [_VP, _IP, _SPB],
+  [[() => VisaPinVerification$, 0], [() => Ibm3624PinVerification$, 0], [() => StoredPinBlockVerification$, 0]]
 ];
 export var ReEncryptionAttributes$: StaticUnionSchema = [4, n0, _REA,
   0,

@@ -23,12 +23,14 @@ export interface VerifyPinDataCommandInput extends VerifyPinDataInput {}
 export interface VerifyPinDataCommandOutput extends VerifyPinDataOutput, __MetadataBearer {}
 
 /**
- * Verifies pin-related data such as PIN and PIN Offset using algorithms including VISA PVV and IBM3624. For more information, see [Verify
- * PIN data](https://docs.aws.amazon.com/payment-cryptography/latest/userguide/verify-pin-data.html) in the *Amazon Web Services Payment
- * Cryptography User Guide*.
+ * Verifies pin-related data such as PIN and PIN Offset using algorithms including VISA PVV, IBM3624, and stored PIN block comparison. For
+ * more information, see [Verify PIN data](https://docs.aws.amazon.com/payment-cryptography/latest/userguide/verify-pin-data.html) in
+ * the *Amazon Web Services Payment Cryptography User Guide*.
  *
- * A card holder PIN data is never transmitted in clear to or from Amazon Web Services Payment Cryptography. This operation uses a PIN
- * Verification Key (PVK) for PIN or PIN Offset verification and a PIN Encryption Key (PEK) to decrypt the incoming `EncryptedPinBlock`.
+ * A card holder PIN data is never transmitted in clear to or from Amazon Web Services Payment Cryptography. For VISA PVV and IBM3624
+ * methods, this operation uses a PIN Verification Key (PVK) for PIN or PIN Offset verification and a PIN Encryption Key (PEK) to decrypt
+ * the incoming `EncryptedPinBlock`. For the stored PIN block comparison method, both keys are PIN Encryption Keys (PEKs), and Amazon Web
+ * Services Payment Cryptography compares the PIN in the incoming `EncryptedPinBlock` with the PIN in the stored encrypted PIN block.
  *
  * For information about valid keys for this operation, see [Understanding key
  * attributes](https://docs.aws.amazon.com/payment-cryptography/latest/userguide/keys-validattributes.html) and [Key types for specific
@@ -65,6 +67,10 @@ export interface VerifyPinDataCommandOutput extends VerifyPinDataOutput, __Metad
  *       PinValidationDataPadCharacter: "STRING_VALUE", // required
  *       PinValidationData: "STRING_VALUE", // required
  *       PinOffset: "STRING_VALUE", // required
+ *     },
+ *     StoredPinBlock: { // StoredPinBlockVerification
+ *       EncryptedPinBlock: "STRING_VALUE", // required
+ *       PinBlockFormat: "ISO_FORMAT_0" || "ISO_FORMAT_1" || "ISO_FORMAT_3" || "ISO_FORMAT_4", // required
  *     },
  *   },
  *   EncryptedPinBlock: "STRING_VALUE", // required

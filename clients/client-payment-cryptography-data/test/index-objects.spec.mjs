@@ -122,6 +122,7 @@ import {
   SessionKeyMastercard$,
   SessionKeyUnionPay$,
   SessionKeyVisa$,
+  StoredPinBlockVerification$,
   SymmetricEncryptionAttributes$,
   SymmetricKeyAlgorithm,
   ThrottlingException,
@@ -287,6 +288,7 @@ assert(typeof SessionKeyEmvCommon$ === "object");
 assert(typeof SessionKeyMastercard$ === "object");
 assert(typeof SessionKeyUnionPay$ === "object");
 assert(typeof SessionKeyVisa$ === "object");
+assert(typeof StoredPinBlockVerification$ === "object");
 assert(typeof SymmetricEncryptionAttributes$ === "object");
 assert(typeof TranslateKeyMaterialInput$ === "object");
 assert(typeof TranslateKeyMaterialOutput$ === "object");

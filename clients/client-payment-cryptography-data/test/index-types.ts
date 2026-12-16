@@ -148,6 +148,7 @@ export type {
   SessionKeyMastercard,
   SessionKeyUnionPay,
   SessionKeyVisa,
+  StoredPinBlockVerification,
   SymmetricEncryptionAttributes,
   TranslateKeyMaterialInput,
   TranslateKeyMaterialOutput,
