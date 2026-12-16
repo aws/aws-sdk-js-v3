@@ -4,6 +4,7 @@ const _ADE = "AccessDeniedException";
 const _ADn = "AnomalyDetectors";
 const _AF = "AllowedFields";
 const _AK = "AddKeys";
+const _AKA = "ApiKeyAuthentication";
 const _AKE = "AddKeyEntry";
 const _AKEd = "AddKeyEntries";
 const _AKK = "AssociateKmsKey";
@@ -16,6 +17,7 @@ const _ASTSTI = "AssociateSourceToS3TableIntegration";
 const _ASTSTIR = "AssociateSourceToS3TableIntegrationRequest";
 const _ASTSTIRs = "AssociateSourceToS3TableIntegrationResponse";
 const _An = "Anomalies";
+const _BTA = "BearerTokenAuthentication";
 const _CD = "CreateDelivery";
 const _CDR = "CreateDeliveryRequest";
 const _CDRr = "CreateDeliveryResponse";
@@ -251,6 +253,8 @@ const _GSTPRe = "GetStorageTierPolicyResponse";
 const _GT = "GetTransformer";
 const _GTR = "GetTransformerRequest";
 const _GTRe = "GetTransformerResponse";
+const _HA = "HttpAuthentication";
+const _HBA = "HttpBasicAuthentication";
 const _I = "Import";
 const _IB = "ImportBatch";
 const _IBL = "ImportBatchList";
@@ -339,6 +343,7 @@ const _MQE = "MalformedQueryException";
 const _MT = "MetricTransformation";
 const _MTe = "MetricTransformations";
 const _OAE = "OperationAbortedException";
+const _ODC = "OtlpDestinationConfiguration";
 const _OLE = "OutputLogEvent";
 const _OLEu = "OutputLogEvents";
 const _OSA = "OpenSearchApplication";
@@ -532,6 +537,7 @@ const _aIc = "accountIdentifiers";
 const _aIn = "anomalyId";
 const _aIp = "applicationId";
 const _aK = "addKeys";
+const _aKp = "apiKey";
 const _aLGS = "aggregateLogGroupSummaries";
 const _aOF = "allowedOutputFormats";
 const _aOTL = "applyOnTransformedLogs";
@@ -544,11 +550,13 @@ const _an = "anomalies";
 const _ap = "application";
 const _ar = "arn";
 const _at = "attributes";
+const _au = "authentication";
 const _b = "baseline";
 const _bI = "batchId";
 const _bIS = "batchImportStatus";
 const _bIy = "bytesImported";
 const _bS = "bytesScanned";
+const _bT = "bearerToken";
 const _bTAE = "bearerTokenAuthenticationEnabled";
 const _c = "client";
 const _cA = "createdAt";
@@ -676,7 +684,10 @@ const _g = "grok";
 const _gB = "groupBy";
 const _gI = "groupingIdentifiers";
 const _h = "histogram";
+const _hB = "httpBasic";
 const _hE = "httpError";
+const _hN = "headerName";
+const _he = "headers";
 const _i = "identifier";
 const _iA = "integrationArn";
 const _iB = "importBatches";
@@ -716,12 +727,13 @@ const _kP = "keyPrefix";
 const _kVD = "keyValueDelimiter";
 const _l = "locale";
 const _lCS = "lowerCaseString";
-const _lE = "logEvents";
+const _lE = "logsEndpoint";
 const _lEFP = "logEventFilterPattern";
 const _lEM = "logEventMessages";
 const _lES = "lastExecutionStatus";
 const _lET = "lastEventTime";
 const _lETa = "lastEventTimestamp";
+const _lEo = "logEvents";
 const _lF = "logFields";
 const _lFN = "logFieldName";
 const _lFT = "logFieldType";
@@ -776,6 +788,7 @@ const _mK = "moveKeys";
 const _mN = "metricName";
 const _mNe = "metricNamespace";
 const _mP = "matchPatterns";
+const _mPSIB = "maxPayloadSizeInBytes";
 const _mR = "maxResults";
 const _mT = "metricTransformations";
 const _mV = "minValue";
@@ -795,6 +808,7 @@ const _nT = "nextToken";
 const _na = "names";
 const _oAI = "ownerAccountId";
 const _oB = "orderBy";
+const _oD = "otlpDestination";
 const _oF = "outputFormat";
 const _oIE = "overwriteIfExists";
 const _oSID = "openSearchIntegrationDetails";
@@ -860,6 +874,7 @@ const _rT = "resourceType";
 const _rTe = "resourceTypes";
 const _rTen = "renameTo";
 const _s = "smithy.ts.sdk.synthetic.com.amazonaws.cloudwatchlogs";
+const _sA = "secretArn";
 const _sB = "sizeBytes";
 const _sBt = "storedBytes";
 const _sC = "selectionCriteria";
@@ -920,6 +935,7 @@ const _tA = "targetArn";
 const _tB = "tableBody";
 const _tC = "transformerConfig";
 const _tCy = "typeConverter";
+const _tE = "tracesEndpoint";
 const _tEM = "transformedEventMessage";
 const _tF = "targetFormat";
 const _tFa = "tableFields";
@@ -949,6 +965,7 @@ const _uI = "userIdentity";
 const _uRLGC = "unchangedRetentionLogGroupCount";
 const _uST = "uploadSequenceToken";
 const _un = "unit";
+const _us = "username";
 const _v = "value";
 const _vEI = "vpcEndpointId";
 const _vK = "valueKey";
@@ -1165,6 +1182,11 @@ export var AnomalyDetector$: StaticStructureSchema = [3, n0, _AD,
   [_aDA, _dN, _lGAL, _eF, _fP, _aDS, _kKI, _cTS, _lMTS, _aVT],
   [0, 0, 64 | 0, 0, 0, 0, 0, 1, 1, 1]
 ];
+export var ApiKeyAuthentication$: StaticStructureSchema = [3, n0, _AKA,
+  0,
+  [_hN, _sA],
+  [0, 0], 2
+];
 export var AssociateKmsKeyRequest$: StaticStructureSchema = [3, n0, _AKKR,
   0,
   [_kKI, _lGN, _rI],
@@ -1179,6 +1201,11 @@ export var AssociateSourceToS3TableIntegrationResponse$: StaticStructureSchema =
   0,
   [_i],
   [0]
+];
+export var BearerTokenAuthentication$: StaticStructureSchema = [3, n0, _BTA,
+  0,
+  [_sA],
+  [0], 1
 ];
 export var CancelExportTaskRequest$: StaticStructureSchema = [3, n0, _CETR,
   0,
@@ -1920,6 +1947,11 @@ export var GroupingIdentifier$: StaticStructureSchema = [3, n0, _GI,
   [_k, _v],
   [0, 0]
 ];
+export var HttpBasicAuthentication$: StaticStructureSchema = [3, n0, _HBA,
+  0,
+  [_us, _sA],
+  [0, 0], 2
+];
 export var Import$: StaticStructureSchema = [3, n0, _I,
   0,
   [_iI, _iSA, _iSm, _iDA, _iS, _iF, _cT, _lUT, _eM],
@@ -2225,6 +2257,11 @@ export var OpenSearchWorkspace$: StaticStructureSchema = [3, n0, _OSW,
   [_wI, _sta],
   [0, () => OpenSearchResourceStatus$]
 ];
+export var OtlpDestinationConfiguration$: StaticStructureSchema = [3, n0, _ODC,
+  0,
+  [_au, _end, _lE, _tE, _mPSIB, _he],
+  [() => HttpAuthentication$, 0, 0, 0, 1, 128 | 0], 1
+];
 export var OutputLogEvent$: StaticStructureSchema = [3, n0, _OLE,
   0,
   [_tim, _m, _iT],
@@ -2377,7 +2414,7 @@ export var PutIntegrationResponse$: StaticStructureSchema = [3, n0, _PIRu,
 ];
 export var PutLogEventsRequest$: StaticStructureSchema = [3, n0, _PLER,
   0,
-  [_lGN, _lSN, _lE, _sTe, _ent],
+  [_lGN, _lSN, _lEo, _sTe, _ent],
   [0, 0, () => InputLogEvents, 0, () => Entity$], 3
 ];
 export var PutLogEventsResponse$: StaticStructureSchema = [3, n0, _PLERu,
@@ -2432,8 +2469,8 @@ export var PutStorageTierPolicyResponse$: StaticStructureSchema = [3, n0, _PSTPR
 ];
 export var PutSubscriptionFilterRequest$: StaticStructureSchema = [3, n0, _PSFR,
   0,
-  [_lGN, _fN, _fP, _dA, _rAo, _dis, _aOTL, _fSC, _eSF],
-  [0, 0, 0, 0, 0, 0, 2, 0, 64 | 0], 4
+  [_lGN, _fN, _fP, _dA, _rAo, _dis, _aOTL, _fSC, _eSF, _oD],
+  [0, 0, 0, 0, 0, 0, 2, 0, 64 | 0, () => OtlpDestinationConfiguration$], 3
 ];
 export var PutSyslogConfigurationRequest$: StaticStructureSchema = [3, n0, _PSCR,
   0,
@@ -2587,8 +2624,8 @@ export var StopQueryResponse$: StaticStructureSchema = [3, n0, _SQRtop,
 ];
 export var SubscriptionFilter$: StaticStructureSchema = [3, n0, _SF,
   0,
-  [_fN, _lGN, _fP, _dA, _rAo, _dis, _aOTL, _cT, _fSC, _eSF],
-  [0, 0, 0, 0, 0, 0, 2, 1, 0, 64 | 0]
+  [_fN, _lGN, _fP, _dA, _rAo, _dis, _aOTL, _cT, _fSC, _eSF, _oD],
+  [0, 0, 0, 0, 0, 0, 2, 1, 0, 64 | 0, () => OtlpDestinationConfiguration$]
 ];
 export var SubstituteString$: StaticStructureSchema = [3, n0, _SSu,
   0,
@@ -2946,12 +2983,18 @@ var EntityKeyAttributes = 128 | 0;
 var Enumerations = 128 | 1;
 var ExtractedValues = 128 | 0;
 var Histogram = 128 | 1;
+var HttpHeaders = 128 | 0;
 var LogRecord = 128 | 0;
 var Tags = 128 | 0;
 export var GetLogObjectResponseStream$: StaticUnionSchema = [4, n0, _GLORS,
   { [_str]: 1 },
   [_fi, _ISEn],
   [() => FieldsData$, [() => InternalStreamingException$, 0]]
+];
+export var HttpAuthentication$: StaticUnionSchema = [4, n0, _HA,
+  0,
+  [_aKp, _bT, _hB],
+  [() => ApiKeyAuthentication$, () => BearerTokenAuthentication$, () => HttpBasicAuthentication$]
 ];
 export var IntegrationDetails$: StaticUnionSchema = [4, n0, _ID,
   0,

@@ -40,7 +40,7 @@ export interface PutAccountPolicyCommandOutput extends PutAccountPolicyResponse,
  * - *Data protection* — The two policies are cumulative. Any sensitive term specified in either the account-level or the log-group-level
  *   policy is masked.
  * - *Subscription filters* — Account-level and log-group-level subscription filters are additive. A log group can have up to 1
- *   account-level and up to 2 log-group-level subscription filters.
+ *   account-level and up to 5 log-group-level subscription filters.
  * - *Transformers* — A log-group-level transformer overrides the account-level transformer. If a log group has its own transformer, it
  *   ignores the account-level transformer policy.
  * - *Field index policies* — If a log group has its own field index policy (created with `PutIndexPolicy`), any account-level policy that
@@ -130,7 +130,7 @@ export interface PutAccountPolicyCommandOutput extends PutAccountPolicyResponse,
  *
  * A transformer for a log group is a series of processors, where each processor applies one type of transformation to the log events
  * ingested into this log group. For more information about the available processors to use in a transformer, see [Processors that you can
- * use](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-Processors).
+ * use](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html).
  *
  * Having log events in standardized format enables visibility across your applications for your log analysis, reporting, and alarming
  * needs. CloudWatch Logs provides transformation for common log types with out-of-the-box transformation templates for major Amazon Web

@@ -8,7 +8,156 @@ import type {
   SuppressionType,
   SuppressionUnit,
 } from "./enums";
-import type { DestinationConfiguration, Processor, S3DeliveryConfiguration } from "./models_0";
+import type {
+  DestinationConfiguration,
+  Processor,
+  QueryCompileErrorLocation,
+  S3DeliveryConfiguration,
+} from "./models_0";
+
+/**
+ * Reserved.
+ *
+ * @public
+ */
+export interface QueryCompileError {
+  /**
+   * Reserved.
+   *
+   * @public
+   */
+  location?: QueryCompileErrorLocation | undefined;
+
+  /**
+   * Reserved.
+   *
+   * @public
+   */
+  message?: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface StartQueryRequest {
+  /**
+   * Specify the query language to use for this query. The options are Logs Insights QL, OpenSearch PPL, and OpenSearch SQL. For more
+   * information about the query languages that CloudWatch Logs supports, see [Supported query
+   * languages](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CWL_AnalyzeLogData_Languages.html).
+   *
+   * @public
+   */
+  queryLanguage?: QueryLanguage | undefined;
+
+  /**
+   * The log group on which to perform the query.
+   *
+   * > **Note:** A `StartQuery` operation must include exactly one of the following parameters: `logGroupName`, `logGroupNames`, or
+   * > `logGroupIdentifiers`. The exception is queries using the OpenSearch Service SQL query language, where you specify the log group
+   * > names inside the `querystring` instead of here.
+   *
+   * @public
+   */
+  logGroupName?: string | undefined;
+
+  /**
+   * The list of log groups to be queried. You can include up to 50 log groups.
+   *
+   * > **Note:** A `StartQuery` operation must include exactly one of the following parameters: `logGroupName`, `logGroupNames`, or
+   * > `logGroupIdentifiers`. The exception is queries using the OpenSearch Service SQL query language, where you specify the log group
+   * > names inside the `querystring` instead of here.
+   *
+   * @public
+   */
+  logGroupNames?: string[] | undefined;
+
+  /**
+   * The list of log groups to query. You can include up to 50 log groups.
+   *
+   * You can specify them by the log group name or ARN. If a log group that you're querying is in a source account and you're using a
+   * monitoring account, you must specify the ARN of the log group here. The query definition must also be defined in the monitoring
+   * account.
+   *
+   * If you specify an ARN, use the format arn:aws:logs:*region*:*account-id*:log-group:*log_group_name* Don't include an * at the end.
+   *
+   * A `StartQuery` operation must include exactly one of the following parameters: `logGroupName`, `logGroupNames`, or
+   * `logGroupIdentifiers`. The exception is queries using the OpenSearch Service SQL query language, where you specify the log group names
+   * inside the `querystring` instead of here.
+   *
+   * @public
+   */
+  logGroupIdentifiers?: string[] | undefined;
+
+  /**
+   * The beginning of the time range to query. The range is inclusive, so the specified start time is included in the query. Specified as
+   * epoch time, the number of seconds since `January 1, 1970, 00:00:00 UTC`.
+   *
+   * @public
+   */
+  startTime: number | undefined;
+
+  /**
+   * The end of the time range to query. The range is inclusive, so the specified end time is included in the query. Specified as epoch
+   * time, the number of seconds since `January 1, 1970, 00:00:00 UTC`.
+   *
+   * @public
+   */
+  endTime: number | undefined;
+
+  /**
+   * The query string to use. For more information, see [CloudWatch Logs Insights Query
+   * Syntax](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CWL_QuerySyntax.html).
+   *
+   * @public
+   */
+  queryString: string | undefined;
+
+  /**
+   * The maximum number of log events to return from the query. The maximum limit is 100,000. The maximum events returned in a single
+   * GetQueryResults API call is 10,000 log events per request. You can retrieve up to 100,000 log event results from a query by paginating
+   * with the `nextToken`. 100,000 limit is only supported for Logs Insights QL and is currently not supported for PPL and SQL query
+   * languages.
+   *
+   * @public
+   */
+  limit?: number | undefined;
+}
+
+/**
+ * @public
+ */
+export interface StartQueryResponse {
+  /**
+   * The unique ID of the query.
+   *
+   * @public
+   */
+  queryId?: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface StopQueryRequest {
+  /**
+   * The ID number of the query to stop. To find this ID number, use `DescribeQueries`.
+   *
+   * @public
+   */
+  queryId: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface StopQueryResponse {
+  /**
+   * This is true if the query was stopped by the `StopQuery` operation.
+   *
+   * @public
+   */
+  success?: boolean | undefined;
+}
 
 /**
  * @deprecated Please use the generic tagging API model TagResourceRequest.

@@ -2,7 +2,7 @@
 import type { MetadataBearer as __MetadataBearer } from "@smithy/types";
 
 import { _ep0, _mw0, command } from "../commandBuilder";
-import type { StopQueryRequest, StopQueryResponse } from "../models/models_0";
+import type { StopQueryRequest, StopQueryResponse } from "../models/models_1";
 import { StopQuery$ } from "../schemas/schemas_0";
 
 /**

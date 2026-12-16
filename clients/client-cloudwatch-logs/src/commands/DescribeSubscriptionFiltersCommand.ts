@@ -57,6 +57,28 @@ export interface DescribeSubscriptionFiltersCommandOutput extends DescribeSubscr
  * //       emitSystemFields: [ // EmitSystemFields
  * //         "STRING_VALUE",
  * //       ],
+ * //       otlpDestination: { // OtlpDestinationConfiguration
+ * //         endpoint: "STRING_VALUE",
+ * //         logsEndpoint: "STRING_VALUE",
+ * //         tracesEndpoint: "STRING_VALUE",
+ * //         maxPayloadSizeInBytes: Number("int"),
+ * //         headers: { // HttpHeaders
+ * //           "<keys>": "STRING_VALUE",
+ * //         },
+ * //         authentication: { // HttpAuthentication Union: only one key present
+ * //           apiKey: { // ApiKeyAuthentication
+ * //             headerName: "STRING_VALUE", // required
+ * //             secretArn: "STRING_VALUE", // required
+ * //           },
+ * //           bearerToken: { // BearerTokenAuthentication
+ * //             secretArn: "STRING_VALUE", // required
+ * //           },
+ * //           httpBasic: { // HttpBasicAuthentication
+ * //             username: "STRING_VALUE", // required
+ * //             secretArn: "STRING_VALUE", // required
+ * //           },
+ * //         },
+ * //       },
  * //     },
  * //   ],
  * //   nextToken: "STRING_VALUE",

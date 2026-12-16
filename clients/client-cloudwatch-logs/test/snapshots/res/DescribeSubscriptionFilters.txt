@@ -43,7 +43,23 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
         "__member__",
         "__member__",
         "__member__"
-      ]
+      ],
+      "otlpDestination": {
+        "authentication": {
+          "bearerToken": {
+            "secretArn": "__secretArn__"
+          }
+        },
+        "endpoint": "__endpoint__",
+        "logsEndpoint": "__logsEndpoint__",
+        "tracesEndpoint": "__tracesEndpoint__",
+        "maxPayloadSizeInBytes": 0,
+        "headers": {
+          "key1": "__value__",
+          "key2": "__value__",
+          "key3": "__value__"
+        }
+      }
     },
     {
       "filterName": "__filterName__",
@@ -59,7 +75,24 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
         "__member__",
         "__member__",
         "__member__"
-      ]
+      ],
+      "otlpDestination": {
+        "authentication": {
+          "httpBasic": {
+            "username": "__username__",
+            "secretArn": "__secretArn__"
+          }
+        },
+        "endpoint": "__endpoint__",
+        "logsEndpoint": "__logsEndpoint__",
+        "tracesEndpoint": "__tracesEndpoint__",
+        "maxPayloadSizeInBytes": 0,
+        "headers": {
+          "key1": "__value__",
+          "key2": "__value__",
+          "key3": "__value__"
+        }
+      }
     },
     {
       "filterName": "__filterName__",
@@ -75,7 +108,24 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
         "__member__",
         "__member__",
         "__member__"
-      ]
+      ],
+      "otlpDestination": {
+        "authentication": {
+          "apiKey": {
+            "headerName": "__headerName__",
+            "secretArn": "__secretArn__"
+          }
+        },
+        "endpoint": "__endpoint__",
+        "logsEndpoint": "__logsEndpoint__",
+        "tracesEndpoint": "__tracesEndpoint__",
+        "maxPayloadSizeInBytes": 0,
+        "headers": {
+          "key1": "__value__",
+          "key2": "__value__",
+          "key3": "__value__"
+        }
+      }
     }
   ],
   "nextToken": "__nextToken__"
@@ -99,7 +149,23 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
         "__member__",
         "__member__",
         "__member__"
-      ]
+      ],
+      otlpDestination: {
+        authentication: {
+          bearerToken: {
+            secretArn: "__secretArn__"
+          }
+        },
+        endpoint: "__endpoint__",
+        logsEndpoint: "__logsEndpoint__",
+        tracesEndpoint: "__tracesEndpoint__",
+        maxPayloadSizeInBytes: (number) 0,
+        headers: {
+          key1: "__value__",
+          key2: "__value__",
+          key3: "__value__"
+        }
+      }
     },
     {
       filterName: "__filterName__",
@@ -115,7 +181,24 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
         "__member__",
         "__member__",
         "__member__"
-      ]
+      ],
+      otlpDestination: {
+        authentication: {
+          httpBasic: {
+            username: "__username__",
+            secretArn: "__secretArn__"
+          }
+        },
+        endpoint: "__endpoint__",
+        logsEndpoint: "__logsEndpoint__",
+        tracesEndpoint: "__tracesEndpoint__",
+        maxPayloadSizeInBytes: (number) 0,
+        headers: {
+          key1: "__value__",
+          key2: "__value__",
+          key3: "__value__"
+        }
+      }
     },
     {
       filterName: "__filterName__",
@@ -131,7 +214,24 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
         "__member__",
         "__member__",
         "__member__"
-      ]
+      ],
+      otlpDestination: {
+        authentication: {
+          apiKey: {
+            headerName: "__headerName__",
+            secretArn: "__secretArn__"
+          }
+        },
+        endpoint: "__endpoint__",
+        logsEndpoint: "__logsEndpoint__",
+        tracesEndpoint: "__tracesEndpoint__",
+        maxPayloadSizeInBytes: (number) 0,
+        headers: {
+          key1: "__value__",
+          key2: "__value__",
+          key3: "__value__"
+        }
+      }
     }
   ],
   nextToken: "__nextToken__",

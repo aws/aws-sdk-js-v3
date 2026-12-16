@@ -26,7 +26,9 @@ export interface PutSubscriptionFilterCommandOutput extends __MetadataBearer {}
  * Creates or updates a subscription filter and associates it with the specified log group. With subscription filters, you can subscribe
  * to a real-time stream of log events ingested through
  * [PutLogEvents](https://docs.aws.amazon.com/AmazonCloudWatchLogs/latest/APIReference/API_PutLogEvents.html) and have them delivered to a
- * specific destination. When log events are sent to the receiving service, they are Base64 encoded and compressed with the GZIP format.
+ * specific destination. CloudWatch Logs Base64 encodes log events and compresses them with the GZIP format before it sends them to an
+ * Amazon Web Services destination. For an OpenTelemetry Protocol (OTLP) endpoint, CloudWatch Logs sends OTLP protobuf payloads compressed
+ * with the GZIP format.
  *
  * The following destinations are supported for subscription filters:
  *
@@ -37,17 +39,20 @@ export interface PutSubscriptionFilterCommandOutput extends __MetadataBearer {}
  * - An Amazon Kinesis Data Firehose delivery stream that belongs to the same account as the subscription filter, for same-account
  *   delivery.
  * - An Lambda function that belongs to the same account as the subscription filter, for same-account delivery.
+ * - An HTTPS endpoint that accepts OpenTelemetry Protocol (OTLP) data, such as a third-party observability platform. Specify it with
+ *   `otlpDestination` instead of `destinationArn`.
  *
- * Each log group can have up to two subscription filters associated with it. If you are updating an existing filter, you must specify the
- * correct name in `filterName`.
+ * Each log group can have up to five subscription filters associated with it. If you are updating an existing filter, you must specify
+ * the correct name in `filterName`.
  *
- * Using regular expressions in filter patterns is supported. For these filters, there is a quotas of quota of two regular expression
- * patterns within a single filter pattern. There is also a quota of five regular expression patterns per log group. For more information
- * about using regular expressions in filter patterns, see [Filter pattern syntax for metric filters, subscription filters, filter log
- * events, and Live Tail](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/FilterAndPatternSyntax.html).
+ * Using regular expressions in filter patterns is supported. For these filters, there is a quota of two regular expression patterns
+ * within a single filter pattern. There is also a quota of five regular expression patterns per log group. For more information about
+ * using regular expressions in filter patterns, see [Filter pattern syntax for metric filters, subscription filters, filter log events,
+ * and Live Tail](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/FilterAndPatternSyntax.html).
  *
- * To perform a `PutSubscriptionFilter` operation for any destination except a Lambda function, you must also have the `iam:PassRole`
- * permission.
+ * To perform a `PutSubscriptionFilter` operation for any destination except a Lambda function or an OTLP endpoint, you must also have the
+ * `iam:PassRole` permission. For an OTLP endpoint, you don't need `iam:PassRole`. Instead, you must also have permission to read the
+ * secret referenced in `otlpDestination`: `secretsmanager:GetSecretValue` on the secret and `kms:Decrypt` on its key.
  *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
@@ -61,7 +66,7 @@ export interface PutSubscriptionFilterCommandOutput extends __MetadataBearer {}
  *   logGroupName: "STRING_VALUE", // required
  *   filterName: "STRING_VALUE", // required
  *   filterPattern: "STRING_VALUE", // required
- *   destinationArn: "STRING_VALUE", // required
+ *   destinationArn: "STRING_VALUE",
  *   roleArn: "STRING_VALUE",
  *   distribution: "Random" || "ByLogStream",
  *   applyOnTransformedLogs: true || false,
@@ -69,6 +74,28 @@ export interface PutSubscriptionFilterCommandOutput extends __MetadataBearer {}
  *   emitSystemFields: [ // EmitSystemFields
  *     "STRING_VALUE",
  *   ],
+ *   otlpDestination: { // OtlpDestinationConfiguration
+ *     endpoint: "STRING_VALUE",
+ *     logsEndpoint: "STRING_VALUE",
+ *     tracesEndpoint: "STRING_VALUE",
+ *     maxPayloadSizeInBytes: Number("int"),
+ *     headers: { // HttpHeaders
+ *       "<keys>": "STRING_VALUE",
+ *     },
+ *     authentication: { // HttpAuthentication Union: only one key present
+ *       apiKey: { // ApiKeyAuthentication
+ *         headerName: "STRING_VALUE", // required
+ *         secretArn: "STRING_VALUE", // required
+ *       },
+ *       bearerToken: { // BearerTokenAuthentication
+ *         secretArn: "STRING_VALUE", // required
+ *       },
+ *       httpBasic: { // HttpBasicAuthentication
+ *         username: "STRING_VALUE", // required
+ *         secretArn: "STRING_VALUE", // required
+ *       },
+ *     },
+ *   },
  * };
  * const command = new PutSubscriptionFilterCommand(input);
  * const response = await client.send(command);

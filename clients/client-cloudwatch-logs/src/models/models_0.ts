@@ -105,7 +105,7 @@ export interface AccountPolicy {
 
 /**
  * This object defines one key that will be added with the
- * [addKeys](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-addKey)
+ * [addKeys](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-JSONMutate.html#CloudWatch-Logs-Transformation-addKeys)
  * processor.
  *
  * @public
@@ -137,7 +137,7 @@ export interface AddKeyEntry {
  * This processor adds new key-value pairs to the log event.
  *
  * For more information about this processor including examples, see
- * [addKeys](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-addKeys)
+ * [addKeys](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-JSONMutate.html#CloudWatch-Logs-Transformation-addKeys)
  * in the *CloudWatch Logs User Guide*.
  *
  * @public
@@ -531,6 +531,27 @@ export interface AnomalyDetector {
 }
 
 /**
+ * Sends the secret value in the header named by `headerName`, for example `x-api-key: secret-value`.
+ *
+ * @public
+ */
+export interface ApiKeyAuthentication {
+  /**
+   * The name of the HTTP header that carries the API key. The name can't start with `x-amz-` or `proxy-`.
+   *
+   * @public
+   */
+  headerName: string | undefined;
+
+  /**
+   * The ARN of the Secrets Manager secret whose value is the API key, exactly as the endpoint expects it.
+   *
+   * @public
+   */
+  secretArn: string | undefined;
+}
+
+/**
  * @public
  */
 export interface AssociateKmsKeyRequest {
@@ -625,6 +646,20 @@ export interface AssociateSourceToS3TableIntegrationResponse {
    * @public
    */
   identifier?: string | undefined;
+}
+
+/**
+ * Sends `Authorization: Bearer secret-value`.
+ *
+ * @public
+ */
+export interface BearerTokenAuthentication {
+  /**
+   * The ARN of the Secrets Manager secret whose value is the bearer token.
+   *
+   * @public
+   */
+  secretArn: string | undefined;
 }
 
 /**
@@ -944,7 +979,7 @@ export interface ConfigurationTemplate {
 
 /**
  * This object defines one value to be copied with the
- * [copyValue](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-copoyValue)
+ * [copyValue](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-JSONMutate.html#CloudWatch-Logs-Transformation-copyValue)
  * processor.
  *
  * @public
@@ -977,7 +1012,7 @@ export interface CopyValueEntry {
  * the following metadata keys into the log events: `@logGroupName`, `@logGroupStream`, `@accountId`, `@regionName`.
  *
  * For more information about this processor including examples, see
- * [copyValue](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-copyValue)
+ * [copyValue](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-JSONMutate.html#CloudWatch-Logs-Transformation-copyValue)
  * in the *CloudWatch Logs User Guide*.
  *
  * @public
@@ -1760,7 +1795,7 @@ export interface CreateScheduledQueryResponse {
  * The `CSV` processor parses comma-separated values (CSV) from the log events into columns.
  *
  * For more information about this processor including examples, see
- * [csv](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-csv)
+ * [csv](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-Configurable.html#CloudWatch-Logs-Transformation-csv)
  * in the *CloudWatch Logs User Guide*.
  *
  * @public
@@ -1833,7 +1868,7 @@ export interface DataSourceFilter {
  * This processor converts a datetime string into a format that you specify.
  *
  * For more information about this processor including examples, see
- * [datetimeConverter](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-datetimeConverter)
+ * [datetimeConverter](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-Datatype.html#CloudWatch-Logs-Transformation-datetimeConverter)
  * in the *CloudWatch Logs User Guide*.
  *
  * @public
@@ -2147,7 +2182,7 @@ export interface DeleteIntegrationResponse {}
  * This processor deletes entries from a log event. These entries are key-value pairs.
  *
  * For more information about this processor including examples, see
- * [deleteKeys](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-deleteKeys)
+ * [deleteKeys](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-JSONMutate.html#CloudWatch-Logs-Transformation-deleteKeys)
  * in the *CloudWatch Logs User Guide*.
  *
  * @public
@@ -4644,6 +4679,175 @@ export interface DescribeSubscriptionFiltersRequest {
 }
 
 /**
+ * Sends `Authorization: Basic` followed by the Base64 encoding of `username:secret-value`.
+ *
+ * @public
+ */
+export interface HttpBasicAuthentication {
+  /**
+   * The user name for HTTP basic authentication. The user name can't contain a colon (`:`).
+   *
+   * @public
+   */
+  username: string | undefined;
+
+  /**
+   * The ARN of the Secrets Manager secret whose value is the password.
+   *
+   * @public
+   */
+  secretArn: string | undefined;
+}
+
+/**
+ * The credential that CloudWatch Logs sends to an OTLP endpoint. Specify exactly one of `apiKey`, `bearerToken`, and `httpBasic`.
+ *
+ * Each method references a secret in Secrets Manager in the same account and Region as the subscription filter. The entire secret string
+ * is sent as the credential, so store it as plain text, not as a JSON key-value pair.
+ *
+ * You must have `secretsmanager:GetSecretValue` permission on the secret and `kms:Decrypt` permission on its key. The secret's resource
+ * policy must allow the `logs.amazonaws.com` service principal to call `secretsmanager:GetSecretValue`. The key policy of the customer
+ * managed KMS key that encrypts the secret must allow the same principal to call `kms:Decrypt`. You can't use the Amazon Web Services
+ * managed key `aws/secretsmanager`. When you update the secret value, CloudWatch Logs uses the new value without any change to the
+ * subscription filter.
+ *
+ * @public
+ */
+export type HttpAuthentication =
+  | HttpAuthentication.ApiKeyMember
+  | HttpAuthentication.BearerTokenMember
+  | HttpAuthentication.HttpBasicMember
+  | HttpAuthentication.$UnknownMember;
+
+/**
+ * @public
+ */
+export namespace HttpAuthentication {
+  /**
+   * Sends the secret value in a header that you name.
+   *
+   * @public
+   */
+  export interface ApiKeyMember {
+    apiKey: ApiKeyAuthentication;
+    bearerToken?: never;
+    httpBasic?: never;
+    $unknown?: never;
+  }
+
+  /**
+   * Sends the secret value as a bearer token in the `Authorization` header.
+   *
+   * @public
+   */
+  export interface BearerTokenMember {
+    apiKey?: never;
+    bearerToken: BearerTokenAuthentication;
+    httpBasic?: never;
+    $unknown?: never;
+  }
+
+  /**
+   * Sends HTTP Basic authentication, with a user name that you specify and the secret value as the password.
+   *
+   * @public
+   */
+  export interface HttpBasicMember {
+    apiKey?: never;
+    bearerToken?: never;
+    httpBasic: HttpBasicAuthentication;
+    $unknown?: never;
+  }
+
+  /**
+   * @public
+   */
+  export interface $UnknownMember {
+    apiKey?: never;
+    bearerToken?: never;
+    httpBasic?: never;
+    $unknown: [string, any];
+  }
+
+  /**
+   * @deprecated unused in schema-serde mode.
+   *
+   */
+  export interface Visitor<T> {
+    apiKey: (value: ApiKeyAuthentication) => T;
+    bearerToken: (value: BearerTokenAuthentication) => T;
+    httpBasic: (value: HttpBasicAuthentication) => T;
+    _: (name: string, value: any) => T;
+  }
+}
+
+/**
+ * The configuration for delivering log events to an HTTPS endpoint that accepts OpenTelemetry Protocol (OTLP) data over HTTP. CloudWatch
+ * Logs sends gzip-compressed protobuf payloads.
+ *
+ * Each signal that the subscription filter delivers needs a URL. Spans, which are log events whose `@data_format` is `AWS-OTEL-TRACE-V1`,
+ * go to `tracesEndpoint`, or to `endpoint` with `/v1/traces` appended. All other log events go to `logsEndpoint`, or to `endpoint` with
+ * `/v1/logs` appended. Unless `fieldSelectionCriteria` limits `@data_format`, the filter delivers both signals, so specify `endpoint` or
+ * both `logsEndpoint` and `tracesEndpoint`.
+ *
+ * Each URL must use HTTPS on port 443 or 4318, and must name a DNS host that resolves only to public IP addresses. A URL can't be an IP
+ * address, and can't contain user information, a query string, or a fragment. URLs can't point to CloudWatch Logs or X-Ray endpoints.
+ * CloudWatch Logs doesn't follow HTTP redirects.
+ *
+ * @public
+ */
+export interface OtlpDestinationConfiguration {
+  /**
+   * The base HTTPS URL of the OTLP endpoint. CloudWatch Logs appends `/v1/logs` for logs and `/v1/traces` for traces. If you also specify
+   * `logsEndpoint` or `tracesEndpoint`, that URL is used for its signal instead.
+   *
+   * @public
+   */
+  endpoint?: string | undefined;
+
+  /**
+   * The full HTTPS URL to send logs to. CloudWatch Logs uses this URL exactly as given. If you specify both `endpoint` and `logsEndpoint`,
+   * logs are sent to `logsEndpoint`.
+   *
+   * @public
+   */
+  logsEndpoint?: string | undefined;
+
+  /**
+   * The full HTTPS URL to send traces to. CloudWatch Logs uses this URL exactly as given. If you specify both `endpoint` and
+   * `tracesEndpoint`, traces are sent to `tracesEndpoint`.
+   *
+   * @public
+   */
+  tracesEndpoint?: string | undefined;
+
+  /**
+   * The maximum uncompressed size, in bytes, of the body of one request to the endpoint. Valid values are from 65,536 to 4,194,304. The
+   * default is 1,048,576.
+   *
+   * @public
+   */
+  maxPayloadSizeInBytes?: number | undefined;
+
+  /**
+   * Up to 20 additional HTTP headers to send with every request, for example vendor-specific settings. Header names can't be standard HTTP
+   * header names, can't start with `x-amz-` or `proxy-`, and can't be the header that `authentication` sets. Don't use headers for
+   * credentials. Use `authentication` instead.
+   *
+   * @public
+   */
+  headers?: Record<string, string> | undefined;
+
+  /**
+   * How CloudWatch Logs authenticates to the endpoint. The credential is stored in Secrets Manager, and the subscription filter stores only
+   * the ARN of the secret.
+   *
+   * @public
+   */
+  authentication: HttpAuthentication | undefined;
+}
+
+/**
  * Represents a subscription filter.
  *
  * @public
@@ -4672,7 +4876,8 @@ export interface SubscriptionFilter {
   filterPattern?: string | undefined;
 
   /**
-   * The Amazon Resource Name (ARN) of the destination.
+   * The Amazon Resource Name (ARN) of the destination. This is absent for subscription filters that deliver to an OTLP endpoint. For those,
+   * see `otlpDestination`.
    *
    * @public
    */
@@ -4723,6 +4928,15 @@ export interface SubscriptionFilter {
    * @public
    */
   emitSystemFields?: string[] | undefined;
+
+  /**
+   * The configuration of the OTLP endpoint that this subscription filter delivers log events to. This is present only for subscription
+   * filters created with `otlpDestination`. For these filters, `destinationArn`, `roleArn`, and `distribution` are absent. Secret values
+   * are never returned, only the ARNs of the secrets.
+   *
+   * @public
+   */
+  otlpDestination?: OtlpDestinationConfiguration | undefined;
 }
 
 /**
@@ -6705,7 +6919,7 @@ export interface Grok {
 
   /**
    * The grok pattern to match against the log event. For a list of supported grok patterns, see [Supported grok
-   * patterns](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-Configurable.html#CloudWatch-Logs-Transformation-Grok).
+   * patterns](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-Configurable.html#Grok-Patterns).
    *
    * @public
    */
@@ -6716,7 +6930,7 @@ export interface Grok {
  * This processor takes a list of objects that contain key fields, and converts them into a map of target keys.
  *
  * For more information about this processor including examples, see
- * [listToMap](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-Processors.html#CloudWatch-Logs-Transformation-listToMap)
+ * [listToMap](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-JSONMutate.html#CloudWatch-Logs-Transformation-listToMap)
  * in the *CloudWatch Logs User Guide*.
  *
  * @public
@@ -6773,7 +6987,7 @@ export interface ListToMap {
  * This processor converts a string to lowercase.
  *
  * For more information about this processor including examples, see
- * [lowerCaseString](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-lowerCaseString)
+ * [lowerCaseString](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-StringMutate.html#CloudWatch-Logs-Transformation-lowerCaseString)
  * in the *CloudWatch Logs User Guide*.
  *
  * @public
@@ -6789,7 +7003,7 @@ export interface LowerCaseString {
 
 /**
  * This object defines one key that will be moved with the
- * [moveKey](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-moveKey)
+ * [moveKey](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-JSONMutate.html#CloudWatch-Logs-Transformation-moveKeys)
  * processor.
  *
  * @public
@@ -6821,7 +7035,7 @@ export interface MoveKeyEntry {
  * This processor moves a key from one field to another. The original key is deleted.
  *
  * For more information about this processor including examples, see
- * [moveKeys](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-moveKeys)
+ * [moveKeys](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-JSONMutate.html#CloudWatch-Logs-Transformation-moveKeys)
  * in the *CloudWatch Logs User Guide*.
  *
  * @public
@@ -6838,7 +7052,7 @@ export interface MoveKeys {
 /**
  * This processor parses CloudFront vended logs, extract fields, and convert them into JSON format. Encoded field values are decoded.
  * Values that are integers and doubles are treated as such. For more information about this processor including examples, see
- * [parseCloudfront](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-parseCloudfront)
+ * [parseCloudfront](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-BuiltIn.html#CloudWatch-Logs-Transformation-parseCloudFront)
  *
  * For more information about CloudFront log format, see [Configure and use standard logs (access
  * logs)](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/AccessLogs.html).
@@ -6865,7 +7079,7 @@ export interface ParseCloudfront {
  * JSON-format logs, so that you can also apply other processors, such as mutate processors, to these logs.
  *
  * For more information about this processor including examples, see
- * [parseJSON](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-parseJSON)
+ * [parseJSON](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-Configurable.html#CloudWatch-Logs-Transformation-parseJSON)
  * in the *CloudWatch Logs User Guide*.
  *
  * @public
@@ -6890,7 +7104,7 @@ export interface ParseJSON {
  * This processor parses a specified field in the original log event into key-value pairs.
  *
  * For more information about this processor including examples, see
- * [parseKeyValue](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-parseKeyValue)
+ * [parseKeyValue](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-Configurable.html#CloudWatch-Logs-Transformation-parseKeyValue)
  * in the *CloudWatch Logs User Guide*.
  *
  * @public
@@ -6952,7 +7166,7 @@ export interface ParseKeyValue {
 /**
  * Use this processor to parse RDS for PostgreSQL vended logs, extract fields, and and convert them into a JSON format. This processor
  * always processes the entire log event message. For more information about this processor including examples, see
- * [parsePostGres](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-parsePostGres).
+ * [parsePostGres](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-BuiltIn.html#CloudWatch-Logs-Transformation-parsePostGres).
  *
  * For more information about RDS for PostgreSQL log format, see [RDS for PostgreSQL database log filesTCP flag
  * sequence](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_LogAccess.Concepts.PostgreSQL.html#USER_LogAccess.Concepts.PostgreSQL.Log_Format.log-line-prefix).
@@ -6974,7 +7188,7 @@ export interface ParsePostgres {
 /**
  * Use this processor to parse Route 53 vended logs, extract fields, and and convert them into a JSON format. This processor always
  * processes the entire log event message. For more information about this processor including examples, see
- * [parseRoute53](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-parseRoute53).
+ * [parseRoute53](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-BuiltIn.html#CloudWatch-Logs-Transformation-parseRoute53).
  *
  * > **Important:** If you use this processor, it must be the first processor in your transformer.
  *
@@ -6994,8 +7208,8 @@ export interface ParseRoute53 {
  * This processor converts logs into [Open Cybersecurity Schema Framework (OCSF)](https://ocsf.io) events.
  *
  * For more information about this processor including examples, see
- * [parseToOCSF](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-parseToOCSF)
- * in the *CloudWatch Logs User Guide*.
+ * [parseToOCSF](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-parseToOCSF.html) in
+ * the *CloudWatch Logs User Guide*.
  *
  * @public
  */
@@ -7036,7 +7250,7 @@ export interface ParseToOCSF {
  * This processor doesn't support custom log formats, such as NAT gateway logs. For more information about custom log formats in Amazon
  * VPC, see [parseVPC](https://docs.aws.amazon.com/vpc/latest/userguide/flow-logs-records-examples.html#flow-log-example-tcp-flag) For
  * more information about this processor including examples, see
- * [parseVPC](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-parseVPC).
+ * [parseVPC](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-BuiltIn.html#CloudWatch-Logs-Transformation-parseVPC).
  *
  * > **Important:** If you use this processor, it must be the first processor in your transformer.
  *
@@ -7055,7 +7269,7 @@ export interface ParseVPC {
 /**
  * Use this processor to parse WAF vended logs, extract fields, and and convert them into a JSON format. This processor always processes
  * the entire log event message. For more information about this processor including examples, see
- * [parseWAF](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-parsePostGres).
+ * [parseWAF](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-BuiltIn.html#CloudWatch-Logs-Transformation-parseWAF).
  *
  * For more information about WAF log format, see [Log examples for web ACL
  * traffic](https://docs.aws.amazon.com/waf/latest/developerguide/logging-examples.html).
@@ -7076,7 +7290,7 @@ export interface ParseWAF {
 
 /**
  * This object defines one key that will be renamed with the
- * [renameKey](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-renameKey)
+ * [renameKey](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-JSONMutate.html#CloudWatch-Logs-Transformation-renameKeys)
  * processor.
  *
  * @public
@@ -7108,7 +7322,7 @@ export interface RenameKeyEntry {
  * Use this processor to rename keys in a log event.
  *
  * For more information about this processor including examples, see
- * [renameKeys](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-renameKeys)
+ * [renameKeys](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-JSONMutate.html#CloudWatch-Logs-Transformation-renameKeys)
  * in the *CloudWatch Logs User Guide*.
  *
  * @public
@@ -7124,7 +7338,7 @@ export interface RenameKeys {
 
 /**
  * This object defines one log field that will be split with the
- * [splitString](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-splitString)
+ * [splitString](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-StringMutate.html#CloudWatch-Logs-Transformation-splitString)
  * processor.
  *
  * @public
@@ -7149,7 +7363,7 @@ export interface SplitStringEntry {
  * Use this processor to split a field into an array of strings using a delimiting character.
  *
  * For more information about this processor including examples, see
- * [splitString](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-splitString)
+ * [splitString](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-StringMutate.html#CloudWatch-Logs-Transformation-splitString)
  * in the *CloudWatch Logs User Guide*.
  *
  * @public
@@ -7165,7 +7379,7 @@ export interface SplitString {
 
 /**
  * This object defines one log field key that will be replaced using the
- * [substituteString](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-substituteString)
+ * [substituteString](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-StringMutate.html#CloudWatch-Logs-Transformation-substituteString)
  * processor.
  *
  * @public
@@ -7199,7 +7413,7 @@ export interface SubstituteStringEntry {
  * This processor matches a key’s value against a regular expression and replaces all matches with a replacement string.
  *
  * For more information about this processor including examples, see
- * [substituteString](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-substituteString)
+ * [substituteString](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-StringMutate.html#CloudWatch-Logs-Transformation-substituteString)
  * in the *CloudWatch Logs User Guide*.
  *
  * @public
@@ -7217,7 +7431,7 @@ export interface SubstituteString {
  * Use this processor to remove leading and trailing whitespace.
  *
  * For more information about this processor including examples, see
- * [trimString](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-trimString)
+ * [trimString](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-StringMutate.html#CloudWatch-Logs-Transformation-trimString)
  * in the *CloudWatch Logs User Guide*.
  *
  * @public
@@ -7233,7 +7447,7 @@ export interface TrimString {
 
 /**
  * This object defines one value type that will be converted using the
- * [typeConverter](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-typeConverter)
+ * [typeConverter](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-Datatype.html#CloudWatch-Logs-Transformation-typeConverter)
  * processor.
  *
  * @public
@@ -7260,7 +7474,7 @@ export interface TypeConverterEntry {
  * and `boolean`.
  *
  * For more information about this processor including examples, see
- * [trimString](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-trimString)
+ * [typeConverter](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-Datatype.html#CloudWatch-Logs-Transformation-typeConverter)
  * in the *CloudWatch Logs User Guide*.
  *
  * @public
@@ -7278,7 +7492,7 @@ export interface TypeConverter {
  * This processor converts a string field to uppercase.
  *
  * For more information about this processor including examples, see
- * [upperCaseString](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-upperCaseString)
+ * [upperCaseString](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-StringMutate.html#CloudWatch-Logs-Transformation-upperCaseString)
  * in the *CloudWatch Logs User Guide*.
  *
  * @public
@@ -7300,7 +7514,7 @@ export interface UpperCaseString {
 export interface Processor {
   /**
    * Use this parameter to include the
-   * [addKeys](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-addKeys)
+   * [addKeys](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-JSONMutate.html#CloudWatch-Logs-Transformation-addKeys)
    * processor in your transformer.
    *
    * @public
@@ -7309,7 +7523,7 @@ export interface Processor {
 
   /**
    * Use this parameter to include the
-   * [copyValue](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-copyValue)
+   * [copyValue](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-JSONMutate.html#CloudWatch-Logs-Transformation-copyValue)
    * processor in your transformer.
    *
    * @public
@@ -7318,7 +7532,7 @@ export interface Processor {
 
   /**
    * Use this parameter to include the
-   * [CSV](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-CSV)
+   * [CSV](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-Configurable.html#CloudWatch-Logs-Transformation-csv)
    * processor in your transformer.
    *
    * @public
@@ -7327,7 +7541,7 @@ export interface Processor {
 
   /**
    * Use this parameter to include the
-   * [datetimeConverter](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-datetimeConverter)
+   * [datetimeConverter](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-Datatype.html#CloudWatch-Logs-Transformation-datetimeConverter)
    * processor in your transformer.
    *
    * @public
@@ -7336,7 +7550,7 @@ export interface Processor {
 
   /**
    * Use this parameter to include the
-   * [deleteKeys](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-deleteKeys)
+   * [deleteKeys](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-JSONMutate.html#CloudWatch-Logs-Transformation-deleteKeys)
    * processor in your transformer.
    *
    * @public
@@ -7345,7 +7559,7 @@ export interface Processor {
 
   /**
    * Use this parameter to include the
-   * [grok](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-grok)
+   * [grok](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-Configurable.html#CloudWatch-Logs-Transformation-Grok)
    * processor in your transformer.
    *
    * @public
@@ -7354,7 +7568,7 @@ export interface Processor {
 
   /**
    * Use this parameter to include the
-   * [listToMap](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-listToMap)
+   * [listToMap](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-JSONMutate.html#CloudWatch-Logs-Transformation-listToMap)
    * processor in your transformer.
    *
    * @public
@@ -7363,7 +7577,7 @@ export interface Processor {
 
   /**
    * Use this parameter to include the
-   * [lowerCaseString](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-lowerCaseString)
+   * [lowerCaseString](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-StringMutate.html#CloudWatch-Logs-Transformation-lowerCaseString)
    * processor in your transformer.
    *
    * @public
@@ -7372,7 +7586,7 @@ export interface Processor {
 
   /**
    * Use this parameter to include the
-   * [moveKeys](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-moveKeys)
+   * [moveKeys](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-JSONMutate.html#CloudWatch-Logs-Transformation-moveKeys)
    * processor in your transformer.
    *
    * @public
@@ -7381,7 +7595,7 @@ export interface Processor {
 
   /**
    * Use this parameter to include the
-   * [parseCloudfront](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-parseCloudfront)
+   * [parseCloudfront](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-BuiltIn.html#CloudWatch-Logs-Transformation-parseCloudFront)
    * processor in your transformer.
    *
    * If you use this processor, it must be the first processor in your transformer.
@@ -7392,7 +7606,7 @@ export interface Processor {
 
   /**
    * Use this parameter to include the
-   * [parseJSON](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-parseJSON)
+   * [parseJSON](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-Configurable.html#CloudWatch-Logs-Transformation-parseJSON)
    * processor in your transformer.
    *
    * @public
@@ -7401,7 +7615,7 @@ export interface Processor {
 
   /**
    * Use this parameter to include the
-   * [parseKeyValue](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-parseKeyValue)
+   * [parseKeyValue](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-Configurable.html#CloudWatch-Logs-Transformation-parseKeyValue)
    * processor in your transformer.
    *
    * @public
@@ -7410,7 +7624,7 @@ export interface Processor {
 
   /**
    * Use this parameter to include the
-   * [parseRoute53](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-parseRoute53)
+   * [parseRoute53](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-BuiltIn.html#CloudWatch-Logs-Transformation-parseRoute53)
    * processor in your transformer.
    *
    * If you use this processor, it must be the first processor in your transformer.
@@ -7428,7 +7642,7 @@ export interface Processor {
 
   /**
    * Use this parameter to include the
-   * [parsePostGres](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-parsePostGres)
+   * [parsePostGres](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-BuiltIn.html#CloudWatch-Logs-Transformation-parsePostGres)
    * processor in your transformer.
    *
    * If you use this processor, it must be the first processor in your transformer.
@@ -7439,7 +7653,7 @@ export interface Processor {
 
   /**
    * Use this parameter to include the
-   * [parseVPC](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-parseVPC)
+   * [parseVPC](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-BuiltIn.html#CloudWatch-Logs-Transformation-parseVPC)
    * processor in your transformer.
    *
    * If you use this processor, it must be the first processor in your transformer.
@@ -7450,7 +7664,7 @@ export interface Processor {
 
   /**
    * Use this parameter to include the
-   * [parseWAF](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-parseWAF)
+   * [parseWAF](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-BuiltIn.html#CloudWatch-Logs-Transformation-parseWAF)
    * processor in your transformer.
    *
    * If you use this processor, it must be the first processor in your transformer.
@@ -7461,7 +7675,7 @@ export interface Processor {
 
   /**
    * Use this parameter to include the
-   * [renameKeys](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-renameKeys)
+   * [renameKeys](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-JSONMutate.html#CloudWatch-Logs-Transformation-renameKeys)
    * processor in your transformer.
    *
    * @public
@@ -7470,7 +7684,7 @@ export interface Processor {
 
   /**
    * Use this parameter to include the
-   * [splitString](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-splitString)
+   * [splitString](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-StringMutate.html#CloudWatch-Logs-Transformation-splitString)
    * processor in your transformer.
    *
    * @public
@@ -7479,7 +7693,7 @@ export interface Processor {
 
   /**
    * Use this parameter to include the
-   * [substituteString](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-substituteString)
+   * [substituteString](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-StringMutate.html#CloudWatch-Logs-Transformation-substituteString)
    * processor in your transformer.
    *
    * @public
@@ -7488,7 +7702,7 @@ export interface Processor {
 
   /**
    * Use this parameter to include the
-   * [trimString](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-trimString)
+   * [trimString](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-StringMutate.html#CloudWatch-Logs-Transformation-trimString)
    * processor in your transformer.
    *
    * @public
@@ -7497,7 +7711,7 @@ export interface Processor {
 
   /**
    * Use this parameter to include the
-   * [typeConverter](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-typeConverter)
+   * [typeConverter](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-Datatype.html#CloudWatch-Logs-Transformation-typeConverter)
    * processor in your transformer.
    *
    * @public
@@ -7506,7 +7720,7 @@ export interface Processor {
 
   /**
    * Use this parameter to include the
-   * [upperCaseString](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-upperCaseString)
+   * [upperCaseString](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation-StringMutate.html#CloudWatch-Logs-Transformation-upperCaseString)
    * processor in your transformer.
    *
    * @public
@@ -8620,7 +8834,7 @@ export interface PutAccountPolicyRequest {
    *
    * A transformer policy must include one JSON block with the array of processors and their configurations. For more information about
    * available processors, see [Processors that you can
-   * use](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-Processors).
+   * use](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html).
    *
    * **Field index policy**
    *
@@ -8985,9 +9199,11 @@ export interface PutDeliverySourceRequest {
    * - For Amazon Bedrock AgentCore Tools, the valid values are `APPLICATION_LOGS`, `USAGE_LOGS`, and `TRACES`.
    * - For Amazon Bedrock Agents, the valid values are `APPLICATION_LOGS` and `EVENT_LOGS`.
    * - For Amazon Bedrock Knowledge Bases, the valid values are `APPLICATION_LOGS` and `TRACES`.
+   * - For Claude Managed Agents for Amazon Bedrock, the valid value is `TRACES`.
    * - For CloudFront, the valid value is `ACCESS_LOGS`.
    * - For query execution logs from CloudWatch Logs Insights, the valid value is `INSIGHTS_QUERY_LOGS`.
    * - For Amazon CodeWhisperer, the valid value is `EVENT_LOGS`.
+   * - For Config, the valid value is `AWS_CONFIG_CONFIGURATION_ITEM_LOGS`.
    * - For DevOps Agent, the valid value is `APPLICATION_LOGS`.
    * - For Amazon EKS Auto Mode, the valid values are `AUTO_MODE_BLOCK_STORAGE_LOGS`, `AUTO_MODE_COMPUTE_LOGS`, `AUTO_MODE_IPAM_LOGS`, and
    *   `AUTO_MODE_LOAD_BALANCING_LOGS`.
@@ -9000,13 +9216,14 @@ export interface PutDeliverySourceRequest {
    * - For Amazon ECS, the valid value is `ACTION_LOGS`.
    * - For Entity Resolution, the valid value is `WORKFLOW_LOGS`.
    * - For Amazon EventBridge Event Bus (Custom), the valid values are `INFO_LOGS` and `ERROR_LOGS`.
+   * - For Amazon GameLift Servers, the valid value is `QUEUE_PLACEMENT_LOGS`.
    * - For IAM Identity Center, the valid value is `ERROR_LOGS`.
    * - For Network Firewall Proxy, the valid values are `ALERT_LOGS`, `ALLOW_LOGS`, and `DENY_LOGS`.
    * - For Network Load Balancer, the valid value is `NLB_ACCESS_LOGS`.
    * - For PCS, the valid values are `PCS_SCHEDULER_LOGS`, `PCS_JOBCOMP_LOGS`, `PCS_SCHEDULER_AUDIT_LOGS`, and `PCS_SCALING_LOGS`.
    * - For Amazon Q, the valid values are `EVENT_LOGS` and `SYNC_JOB_LOGS`.
    * - For Amazon Q in Connect AI agents, the valid value is `EVENT_LOGS`.
-   * - For Quick, the valid values are `AGENT_HOURS_LOGS`, `AGENT_METADATA_LOGS`, `CHAT_LOGS`, `DLP_LOGS`, `FEEDBACK_LOGS`,
+   * - For Quick, the valid values are `AGENT_HOURS_LOGS`, `AGENT_METADATA_LOGS`, `APPS_LOGS`, `CHAT_LOGS`, `DLP_LOGS`, `FEEDBACK_LOGS`,
    *   `INDEX_USAGE_LOGS`, and `KB_FILE_SYNC_LOGS`.
    * - For Route 53 Global Resolver, the valid value is `GLOBAL_RESOLVER_LOGS`.
    * - For Amazon Web Services RTB Fabric, the valid value is `APPLICATION_LOGS`.
@@ -9018,6 +9235,7 @@ export interface PutDeliverySourceRequest {
    * - For Amazon VPC Route Server, the valid value is `EVENT_LOGS`.
    * - For Amazon WorkMail, the valid values are `ACCESS_CONTROL_LOGS`, `AUTHENTICATION_LOGS`, `WORKMAIL_AVAILABILITY_PROVIDER_LOGS`,
    *   `WORKMAIL_MAILBOX_ACCESS_LOGS`, and `WORKMAIL_PERSONAL_ACCESS_TOKEN_LOGS`.
+   * - For Amazon WorkSpaces, the valid value is `AGENTIC_WS_USAGE_LOGS`.
    *
    * @public
    */
@@ -9768,7 +9986,8 @@ export interface PutSubscriptionFilterRequest {
   filterPattern: string | undefined;
 
   /**
-   * The ARN of the destination to deliver matching log events to. Currently, the supported destinations are:
+   * The ARN of the destination to deliver matching log events to. You must specify exactly one of `destinationArn` and `otlpDestination`.
+   * The supported destinations for `destinationArn` are:
    *
    * - An Amazon Kinesis stream belonging to the same account as the subscription filter, for same-account delivery.
    * - A logical destination (specified using an ARN) belonging to a different account, for cross-account delivery.
@@ -9781,11 +10000,12 @@ export interface PutSubscriptionFilterRequest {
    *
    * @public
    */
-  destinationArn: string | undefined;
+  destinationArn?: string | undefined;
 
   /**
    * The ARN of an IAM role that grants CloudWatch Logs permissions to deliver ingested log events to the destination stream. You don't need
-   * to provide the ARN when you are working with a logical destination for cross-account delivery.
+   * to provide the ARN when you are working with a logical destination for cross-account delivery. Don't specify `roleArn` with
+   * `otlpDestination`.
    *
    * @public
    */
@@ -9793,7 +10013,8 @@ export interface PutSubscriptionFilterRequest {
 
   /**
    * The method used to distribute log data to the destination. By default, log data is grouped by log stream, but the grouping can be set
-   * to random for a more even distribution. This property is only applicable when the destination is an Amazon Kinesis data stream.
+   * to random for a more even distribution. This property is only applicable when the destination is an Amazon Kinesis data stream. It is
+   * ignored with `otlpDestination`.
    *
    * @public
    */
@@ -9815,17 +10036,37 @@ export interface PutSubscriptionFilterRequest {
    * source account and source region. Uses selection criteria syntax with operators like `=`, `!=`, `AND`, `OR`, `IN`, `NOT IN`. Example:
    * `@aws.region NOT IN ["cn-north-1"]` or `@aws.account = "123456789012" AND @aws.region = "us-east-1"`. Maximum length: 2000 characters.
    *
+   * With `otlpDestination`, you can also select on `@data_format`. For example, `@data_format = "AWS-OTEL-TRACE-V1"` delivers only spans,
+   * and `@data_format != "AWS-OTEL-TRACE-V1"` delivers only log events. You can't use `@data_format` with `destinationArn`.
+   *
    * @public
    */
   fieldSelectionCriteria?: string | undefined;
 
   /**
    * A list of system fields to include in the log events sent to the subscription destination. Valid values are `@aws.account`,
-   * `@aws.region`, and `@source.log`. These fields provide source information for centralized log data in the forwarded payload.
+   * `@aws.region`, and `@source.log`. These fields provide source information for centralized log data in the forwarded payload. Don't
+   * specify `emitSystemFields` with `otlpDestination`.
    *
    * @public
    */
   emitSystemFields?: string[] | undefined;
+
+  /**
+   * The configuration for delivering matching log events to an HTTPS endpoint that accepts OpenTelemetry Protocol (OTLP) data, such as a
+   * third-party observability platform. You must specify exactly one of `destinationArn` and `otlpDestination`.
+   *
+   * When you specify `otlpDestination`, don't specify `roleArn` or `emitSystemFields`. The request fails if you do. `distribution` doesn't
+   * apply.
+   *
+   * Each time you create or update the subscription filter, CloudWatch Logs validates the configuration. It checks that both you and
+   * CloudWatch Logs can read the secret referenced in `authentication`. It then sends a small test record to the URL of each signal that
+   * the filter delivers. Each URL must respond with a 2xx status. The request succeeds only if all of these checks succeed. The test record
+   * might appear in your observability platform.
+   *
+   * @public
+   */
+  otlpDestination?: OtlpDestinationConfiguration | undefined;
 }
 
 /**
@@ -10045,148 +10286,4 @@ export interface QueryCompileErrorLocation {
    * @public
    */
   endCharOffset?: number | undefined;
-}
-
-/**
- * Reserved.
- *
- * @public
- */
-export interface QueryCompileError {
-  /**
-   * Reserved.
-   *
-   * @public
-   */
-  location?: QueryCompileErrorLocation | undefined;
-
-  /**
-   * Reserved.
-   *
-   * @public
-   */
-  message?: string | undefined;
-}
-
-/**
- * @public
- */
-export interface StartQueryRequest {
-  /**
-   * Specify the query language to use for this query. The options are Logs Insights QL, OpenSearch PPL, and OpenSearch SQL. For more
-   * information about the query languages that CloudWatch Logs supports, see [Supported query
-   * languages](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CWL_AnalyzeLogData_Languages.html).
-   *
-   * @public
-   */
-  queryLanguage?: QueryLanguage | undefined;
-
-  /**
-   * The log group on which to perform the query.
-   *
-   * > **Note:** A `StartQuery` operation must include exactly one of the following parameters: `logGroupName`, `logGroupNames`, or
-   * > `logGroupIdentifiers`. The exception is queries using the OpenSearch Service SQL query language, where you specify the log group
-   * > names inside the `querystring` instead of here.
-   *
-   * @public
-   */
-  logGroupName?: string | undefined;
-
-  /**
-   * The list of log groups to be queried. You can include up to 50 log groups.
-   *
-   * > **Note:** A `StartQuery` operation must include exactly one of the following parameters: `logGroupName`, `logGroupNames`, or
-   * > `logGroupIdentifiers`. The exception is queries using the OpenSearch Service SQL query language, where you specify the log group
-   * > names inside the `querystring` instead of here.
-   *
-   * @public
-   */
-  logGroupNames?: string[] | undefined;
-
-  /**
-   * The list of log groups to query. You can include up to 50 log groups.
-   *
-   * You can specify them by the log group name or ARN. If a log group that you're querying is in a source account and you're using a
-   * monitoring account, you must specify the ARN of the log group here. The query definition must also be defined in the monitoring
-   * account.
-   *
-   * If you specify an ARN, use the format arn:aws:logs:*region*:*account-id*:log-group:*log_group_name* Don't include an * at the end.
-   *
-   * A `StartQuery` operation must include exactly one of the following parameters: `logGroupName`, `logGroupNames`, or
-   * `logGroupIdentifiers`. The exception is queries using the OpenSearch Service SQL query language, where you specify the log group names
-   * inside the `querystring` instead of here.
-   *
-   * @public
-   */
-  logGroupIdentifiers?: string[] | undefined;
-
-  /**
-   * The beginning of the time range to query. The range is inclusive, so the specified start time is included in the query. Specified as
-   * epoch time, the number of seconds since `January 1, 1970, 00:00:00 UTC`.
-   *
-   * @public
-   */
-  startTime: number | undefined;
-
-  /**
-   * The end of the time range to query. The range is inclusive, so the specified end time is included in the query. Specified as epoch
-   * time, the number of seconds since `January 1, 1970, 00:00:00 UTC`.
-   *
-   * @public
-   */
-  endTime: number | undefined;
-
-  /**
-   * The query string to use. For more information, see [CloudWatch Logs Insights Query
-   * Syntax](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CWL_QuerySyntax.html).
-   *
-   * @public
-   */
-  queryString: string | undefined;
-
-  /**
-   * The maximum number of log events to return from the query. The maximum limit is 100,000. The maximum events returned in a single
-   * GetQueryResults API call is 10,000 log events per request. You can retrieve up to 100,000 log event results from a query by paginating
-   * with the `nextToken`. 100,000 limit is only supported for Logs Insights QL and is currently not supported for PPL and SQL query
-   * languages.
-   *
-   * @public
-   */
-  limit?: number | undefined;
-}
-
-/**
- * @public
- */
-export interface StartQueryResponse {
-  /**
-   * The unique ID of the query.
-   *
-   * @public
-   */
-  queryId?: string | undefined;
-}
-
-/**
- * @public
- */
-export interface StopQueryRequest {
-  /**
-   * The ID number of the query to stop. To find this ID number, use `DescribeQueries`.
-   *
-   * @public
-   */
-  queryId: string | undefined;
-}
-
-/**
- * @public
- */
-export interface StopQueryResponse {
-  /**
-   * This is true if the query was stopped by the `StopQuery` operation.
-   *
-   * @public
-   */
-  success?: boolean | undefined;
 }

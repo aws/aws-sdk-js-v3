@@ -9,6 +9,7 @@ import {
   Anomaly$,
   AnomalyDetector$,
   AnomalyDetectorStatus,
+  ApiKeyAuthentication$,
   AssociateKmsKey$,
   AssociateKmsKeyCommand,
   AssociateKmsKeyRequest$,
@@ -16,6 +17,7 @@ import {
   AssociateSourceToS3TableIntegrationCommand,
   AssociateSourceToS3TableIntegrationRequest$,
   AssociateSourceToS3TableIntegrationResponse$,
+  BearerTokenAuthentication$,
   CancelExportTask$,
   CancelExportTaskCommand,
   CancelExportTaskRequest$,
@@ -326,6 +328,8 @@ import {
   GetTransformerResponse$,
   Grok$,
   GroupingIdentifier$,
+  HttpAuthentication$,
+  HttpBasicAuthentication$,
   Import$,
   ImportBatch$,
   ImportFilter$,
@@ -438,6 +442,7 @@ import {
   OperationAbortedException,
   OperationAbortedException$,
   OrderBy,
+  OtlpDestinationConfiguration$,
   OutputFormat,
   OutputLogEvent$,
   paginateDescribeConfigurationTemplates,
@@ -913,9 +918,11 @@ assert(typeof AddKeys$ === "object");
 assert(typeof AggregateLogGroupSummary$ === "object");
 assert(typeof Anomaly$ === "object");
 assert(typeof AnomalyDetector$ === "object");
+assert(typeof ApiKeyAuthentication$ === "object");
 assert(typeof AssociateKmsKeyRequest$ === "object");
 assert(typeof AssociateSourceToS3TableIntegrationRequest$ === "object");
 assert(typeof AssociateSourceToS3TableIntegrationResponse$ === "object");
+assert(typeof BearerTokenAuthentication$ === "object");
 assert(typeof CancelExportTaskRequest$ === "object");
 assert(typeof CancelImportTaskRequest$ === "object");
 assert(typeof CancelImportTaskResponse$ === "object");
@@ -1065,6 +1072,8 @@ assert(typeof GetTransformerRequest$ === "object");
 assert(typeof GetTransformerResponse$ === "object");
 assert(typeof Grok$ === "object");
 assert(typeof GroupingIdentifier$ === "object");
+assert(typeof HttpAuthentication$ === "object");
+assert(typeof HttpBasicAuthentication$ === "object");
 assert(typeof Import$ === "object");
 assert(typeof ImportBatch$ === "object");
 assert(typeof ImportFilter$ === "object");
@@ -1127,6 +1136,7 @@ assert(typeof OpenSearchNetworkPolicy$ === "object");
 assert(typeof OpenSearchResourceConfig$ === "object");
 assert(typeof OpenSearchResourceStatus$ === "object");
 assert(typeof OpenSearchWorkspace$ === "object");
+assert(typeof OtlpDestinationConfiguration$ === "object");
 assert(typeof OutputLogEvent$ === "object");
 assert(typeof ParseCloudfront$ === "object");
 assert(typeof ParseJSON$ === "object");
