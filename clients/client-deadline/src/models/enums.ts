@@ -904,6 +904,7 @@ export type QueueLimitAssociationStatus =
  */
 export const UsageType = {
   COMPUTE: "COMPUTE",
+  COMPUTE_IDLE: "COMPUTE_IDLE",
   LICENSE: "LICENSE",
   PERSISTENT_VOLUME: "PERSISTENT_VOLUME",
 } as const;

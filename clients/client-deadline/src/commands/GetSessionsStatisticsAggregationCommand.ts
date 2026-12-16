@@ -53,7 +53,7 @@ export interface GetSessionsStatisticsAggregationCommandOutput extends GetSessio
  * //       jobId: "STRING_VALUE",
  * //       jobName: "STRING_VALUE",
  * //       userId: "STRING_VALUE",
- * //       usageType: "COMPUTE" || "LICENSE" || "PERSISTENT_VOLUME",
+ * //       usageType: "COMPUTE" || "LICENSE" || "PERSISTENT_VOLUME" || "COMPUTE_IDLE",
  * //       licenseProduct: "STRING_VALUE",
  * //       instanceType: "STRING_VALUE",
  * //       count: Number("int"), // required
