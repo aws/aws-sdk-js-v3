@@ -66,6 +66,10 @@ export interface TagResourceCommandOutput extends TagResourceResponse, __Metadat
  *
  * The specified ARN in the request doesn't exist.
  *
+ * @throws {@link ServiceQuotaExceededException} (client fault)
+ *
+ * You've reached the limit of resources you can create, or exceeded the size of an individual resource.
+ *
  * @throws {@link ThrottlingException} (client fault)
  *
  * The request was denied due to request throttling.
