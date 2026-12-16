@@ -64,6 +64,9 @@ export interface CreateCapacityProviderCommandOutput extends CreateCapacityProvi
  *       },
  *       storageConfiguration: { // ManagedInstancesStorageConfiguration
  *         storageSizeGiB: Number("int"),
+ *         volumeType: "STRING_VALUE",
+ *         iops: Number("int"),
+ *         throughputMiBps: Number("int"),
  *       },
  *       localStorageConfiguration: { // ManagedInstancesLocalStorageConfiguration
  *         useLocalStorage: true || false,
@@ -196,6 +199,9 @@ export interface CreateCapacityProviderCommandOutput extends CreateCapacityProvi
  * //         },
  * //         storageConfiguration: { // ManagedInstancesStorageConfiguration
  * //           storageSizeGiB: Number("int"),
+ * //           volumeType: "STRING_VALUE",
+ * //           iops: Number("int"),
+ * //           throughputMiBps: Number("int"),
  * //         },
  * //         localStorageConfiguration: { // ManagedInstancesLocalStorageConfiguration
  * //           useLocalStorage: true || false,

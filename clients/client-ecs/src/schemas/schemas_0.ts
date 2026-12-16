@@ -1248,6 +1248,7 @@ const _tLR = "testListenerRule";
 const _tLRA = "testListenerRuleArn";
 const _tLRAe = "testListenerRuleArns";
 const _tLSGB = "totalLocalStorageGB";
+const _tMB = "throughputMiBps";
 const _tMIMB = "totalMemoryInMiB";
 const _tP = "terminationPolicy";
 const _tR = "totalResources";
@@ -2834,8 +2835,8 @@ export var ManagedInstancesProvider$: StaticStructureSchema = [3, n0, _MIPa,
 ];
 export var ManagedInstancesStorageConfiguration$: StaticStructureSchema = [3, n0, _MISC,
   0,
-  [_sSGB],
-  [1]
+  [_sSGB, _vT, _io, _tMB],
+  [1, 0, 1, 1]
 ];
 export var ManagedListener$: StaticStructureSchema = [3, n0, _ML,
   0,
