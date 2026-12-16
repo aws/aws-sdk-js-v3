@@ -39,7 +39,7 @@ export interface ListCuratedEnvironmentImagesCommandOutput extends ListCuratedEn
  * // { // ListCuratedEnvironmentImagesOutput
  * //   platforms: [ // EnvironmentPlatforms
  * //     { // EnvironmentPlatform
- * //       platform: "DEBIAN" || "AMAZON_LINUX" || "UBUNTU" || "WINDOWS_SERVER",
+ * //       platform: "DEBIAN" || "AMAZON_LINUX" || "UBUNTU" || "WINDOWS_SERVER" || "ARM_LAMBDA_MICROVM",
  * //       languages: [ // EnvironmentLanguages
  * //         { // EnvironmentLanguage
  * //           language: "JAVA" || "PYTHON" || "NODE_JS" || "RUBY" || "GOLANG" || "DOCKER" || "ANDROID" || "DOTNET" || "BASE" || "PHP",
