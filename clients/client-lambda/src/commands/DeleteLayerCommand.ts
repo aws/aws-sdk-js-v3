@@ -26,8 +26,9 @@ export interface DeleteLayerCommandOutput extends DeleteLayerResponse, __Metadat
  * Deletes an [Lambda layer](https://docs.aws.amazon.com/lambda/latest/dg/configuration-layers.html) resource and all of its versions.
  * Lambda also deletes the permissions of each version and the tags of the layer.
  *
- * The layer enters the `Deleting` state and might not be deleted immediately. You can't recover a deleted layer. If the layer name has
- * versions but no layer resource, `DeleteLayer` returns `ResourceNotFoundException`.
+ * The layer enters the `Deleting` state and might not be deleted immediately. You can't recover a deleted layer. After you delete a
+ * layer, it can take several minutes before you can create a layer with the same name. If the layer name has versions but no layer
+ * resource, `DeleteLayer` returns `ResourceNotFoundException`.
  *
  * @example
  * Use a bare-bones client and the command you need to make an API call.

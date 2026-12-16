@@ -4,6 +4,7 @@ const _AC = "AcceleratorConfig";
 const _ACc = "AccessConfigs";
 const _ACl = "AliasConfiguration";
 const _ACll = "AllowCredentials";
+const _AETSC = "ApproximateExecutionsToStopCount";
 const _AFSC = "AppliedFunctionScalingConfig";
 const _AH = "AllowHeaders";
 const _AIT = "AllowedInstanceTypes";
@@ -57,6 +58,9 @@ const _CCSCR = "CreateCodeSigningConfigRequest";
 const _CCSCRr = "CreateCodeSigningConfigResponse";
 const _CD = "CallbackDetails";
 const _CDE = "CheckpointDurableExecution";
+const _CDEJ = "CancelDurableExecutionJob";
+const _CDEJR = "CancelDurableExecutionJobRequest";
+const _CDEJRa = "CancelDurableExecutionJobResponse";
 const _CDER = "CheckpointDurableExecutionRequest";
 const _CDERh = "CheckpointDurableExecutionResponse";
 const _CDo = "ContextDetails";
@@ -151,6 +155,8 @@ const _DDERe = "DeleteDurableExecutionResponse";
 const _DE = "DurableExecutions";
 const _DEA = "DurableExecutionArn";
 const _DEASE = "DurableExecutionAlreadyStartedException";
+const _DEJ = "DurableExecutionJob";
+const _DEJL = "DurableExecutionJobList";
 const _DEN = "DurableExecutionName";
 const _DESM = "DeleteEventSourceMapping";
 const _DESMR = "DeleteEventSourceMappingRequest";
@@ -229,6 +235,7 @@ const _ESMLC = "EventSourceMappingLoggingConfig";
 const _ESMMC = "EventSourceMappingMetricsConfig";
 const _EST = "EventSourceToken";
 const _ESv = "EventStream";
+const _ESx = "ExecutionStatuses";
 const _ET = "ErrorType";
 const _ETOD = "ExecutionTimedOutDetails";
 const _ETP = "ExecutionTimeoutPaused";
@@ -265,6 +272,7 @@ const _FEICu = "FunctionEventInvokeConfigs";
 const _FL = "FilterList";
 const _FLu = "FunctionList";
 const _FN = "FunctionName";
+const _FR = "FailureReason";
 const _FRC = "FunctionRuntimeConfig";
 const _FRT = "FunctionResponseTypes";
 const _FS = "FunctionState";
@@ -299,6 +307,9 @@ const _GDE = "GetDurableExecution";
 const _GDEH = "GetDurableExecutionHistory";
 const _GDEHR = "GetDurableExecutionHistoryRequest";
 const _GDEHRe = "GetDurableExecutionHistoryResponse";
+const _GDEJ = "GetDurableExecutionJob";
+const _GDEJR = "GetDurableExecutionJobRequest";
+const _GDEJRe = "GetDurableExecutionJobResponse";
 const _GDER = "GetDurableExecutionRequest";
 const _GDERe = "GetDurableExecutionResponse";
 const _GDES = "GetDurableExecutionState";
@@ -389,6 +400,11 @@ const _IWRSRn = "InvokeWithResponseStreamResponse";
 const _IZFE = "InvalidZipFileException";
 const _Id = "Id";
 const _In = "Invoke";
+const _J = "Jobs";
+const _JI = "JobId";
+const _JS = "JobStatus";
+const _JSo = "JobStatuses";
+const _JT = "JobType";
 const _K = "Key";
 const _KKA = "KmsKeyArn";
 const _KMSADE = "KMSAccessDeniedException";
@@ -416,6 +432,9 @@ const _LCSCRi = "ListCodeSigningConfigsResponse";
 const _LDEBF = "ListDurableExecutionsByFunction";
 const _LDEBFR = "ListDurableExecutionsByFunctionRequest";
 const _LDEBFRi = "ListDurableExecutionsByFunctionResponse";
+const _LDEJ = "ListDurableExecutionJobs";
+const _LDEJR = "ListDurableExecutionJobsRequest";
+const _LDEJRi = "ListDurableExecutionJobsResponse";
 const _LESM = "ListEventSourceMappings";
 const _LESMR = "ListEventSourceMappingsRequest";
 const _LESMRi = "ListEventSourceMappingsResponse";
@@ -629,6 +648,10 @@ const _SC = "ScalingConfig";
 const _SCt = "StatusCode";
 const _SD = "StepDetails";
 const _SDE = "StopDurableExecution";
+const _SDEBF = "StopDurableExecutionsByFunction";
+const _SDEBFD = "StopDurableExecutionsByFunctionDetails";
+const _SDEBFR = "StopDurableExecutionsByFunctionRequest";
+const _SDEBFRt = "StopDurableExecutionsByFunctionResponse";
 const _SDECF = "SendDurableExecutionCallbackFailure";
 const _SDECFR = "SendDurableExecutionCallbackFailureRequest";
 const _SDECFRe = "SendDurableExecutionCallbackFailureResponse";
@@ -641,6 +664,7 @@ const _SDECSRe = "SendDurableExecutionCallbackSuccessResponse";
 const _SDER = "StopDurableExecutionRequest";
 const _SDERt = "StopDurableExecutionResponse";
 const _SE = "ServiceException";
+const _SEC = "StoppedExecutionCount";
 const _SET = "ScheduledEndTimestamp";
 const _SFC = "S3FilesConfig";
 const _SFD = "StepFailedDetails";
@@ -673,6 +697,7 @@ const _SRCt = "StateReasonCode";
 const _SRETLE = "SerializedRequestEntityTooLargeException";
 const _SRURI = "SchemaRegistryURI";
 const _SRt = "StatusReason";
+const _SRto = "StopReason";
 const _SS = "SensitiveString";
 const _SSD = "StepStartedDetails";
 const _SSDt = "StepSucceededDetails";
@@ -682,11 +707,11 @@ const _SSR = "SnapStartResponse";
 const _SSRFE = "SnapStartRegenerationFailureException";
 const _SSTE = "SnapStartTimeoutException";
 const _SSn = "SnapStart";
-const _ST = "StackTrace";
+const _ST = "StartTimestamp";
 const _STE = "StackTraceEntry";
 const _STEt = "StackTraceEntries";
 const _STR = "StateTransitionReason";
-const _STt = "StartTimestamp";
+const _STt = "StackTrace";
 const _STto = "StopTimestamp";
 const _STu = "SubType";
 const _SVC = "SchemaValidationConfigs";
@@ -1327,6 +1352,16 @@ export var CallbackTimedOutDetails$: StaticStructureSchema = [3, n0, _CTOD,
   [_E],
   [[() => EventError$, 0]], 1
 ];
+export var CancelDurableExecutionJobRequest$: StaticStructureSchema = [3, n0, _CDEJR,
+  0,
+  [_FN, _JI],
+  [[0, 1], [0, { [_hQ]: _JI }]], 2
+];
+export var CancelDurableExecutionJobResponse$: StaticStructureSchema = [3, n0, _CDEJRa,
+  0,
+  [_JI, _JS, _JT],
+  [0, 0, 0], 3
+];
 export var CapacityProvider$: StaticStructureSchema = [3, n0, _CP,
   0,
   [_CPA, _St, _VC, _PC, _IR, _CPSC, _KKA, _LM, _PT, _TC],
@@ -1374,8 +1409,8 @@ export var ChainedInvokeFailedDetails$: StaticStructureSchema = [3, n0, _CIFD,
 ];
 export var ChainedInvokeOptions$: StaticStructureSchema = [3, n0, _CIO,
   0,
-  [_FN, _TI, _XATI],
-  [0, 0, 0], 1
+  [_FN, _TI, _CC, _XATI],
+  [0, 0, 0, 0], 1
 ];
 export var ChainedInvokeStartedDetails$: StaticStructureSchema = [3, n0, _CISD,
   0,
@@ -1627,6 +1662,11 @@ export var DurableConfig$: StaticStructureSchema = [3, n0, _DCu,
   [_KMSKA, _RPID, _ETx],
   [0, 1, 1]
 ];
+export var DurableExecutionJob$: StaticStructureSchema = [3, n0, _DEJ,
+  0,
+  [_JI, _JS, _JT, _ST, _ETn, _Q, _DR],
+  [0, 0, 0, 4, 4, 0, 2], 4
+];
 export var Environment$: StaticStructureSchema = [3, n0, _Env,
   0,
   [_V],
@@ -1649,7 +1689,7 @@ export var EphemeralStorage$: StaticStructureSchema = [3, n0, _ES,
 ];
 export var ErrorObject$: StaticStructureSchema = [3, n0, _EO,
   0,
-  [_EM, _ET, _ED, _ST],
+  [_EM, _ET, _ED, _STt],
   [[() => ErrorMessage, 0], [() => ErrorType, 0], [() => ErrorData, 0], [() => StackTraceEntries, 0]]
 ];
 export var Event$: StaticStructureSchema = [3, n0, _Ev,
@@ -1699,7 +1739,7 @@ export var EventSourceMappingMetricsConfig$: StaticStructureSchema = [3, n0, _ES
 ];
 export var Execution$: StaticStructureSchema = [3, n0, _Ex,
   0,
-  [_DEA, _DEN, _FA, _Sta, _STt, _ETn, _KMSKA],
+  [_DEA, _DEN, _FA, _Sta, _ST, _ETn, _KMSKA],
   [0, 0, 0, 0, 4, 4, 0], 5
 ];
 export var ExecutionDetails$: StaticStructureSchema = [3, n0, _EDx,
@@ -1852,6 +1892,16 @@ export var GetDurableExecutionHistoryResponse$: StaticStructureSchema = [3, n0, 
   [_Eve, _NM],
   [[() => Events, 0], 0], 1
 ];
+export var GetDurableExecutionJobRequest$: StaticStructureSchema = [3, n0, _GDEJR,
+  0,
+  [_FN, _JI],
+  [[0, 1], [0, { [_hQ]: _JI }]], 2
+];
+export var GetDurableExecutionJobResponse$: StaticStructureSchema = [3, n0, _GDEJRe,
+  0,
+  [_JI, _JS, _JT, _ST, _ETn, _FR, _SDEBFD],
+  [0, 0, 0, 4, 4, 0, () => StopDurableExecutionsByFunctionDetails$], 4
+];
 export var GetDurableExecutionRequest$: StaticStructureSchema = [3, n0, _GDER,
   0,
   [_DEA, _IED],
@@ -1859,7 +1909,7 @@ export var GetDurableExecutionRequest$: StaticStructureSchema = [3, n0, _GDER,
 ];
 export var GetDurableExecutionResponse$: StaticStructureSchema = [3, n0, _GDERe,
   0,
-  [_DEA, _DEN, _FA, _STt, _Sta, _IP, _Re, _E, _ETn, _Ve, _TH, _EDI, _DCu, _PD, _EETT],
+  [_DEA, _DEN, _FA, _ST, _Sta, _IP, _Re, _E, _ETn, _Ve, _TH, _EDI, _DCu, _PD, _EETT],
   [0, 0, 0, 4, 0, [() => InputPayload, 0], [() => OutputPayload, 0], [() => ErrorObject$, 0], 4, 0, () => TraceHeader$, 2, () => DurableConfig$, [() => PauseDetails$, 0], 4], 5
 ];
 export var GetDurableExecutionStateRequest$: StaticStructureSchema = [3, n0, _GDESR,
@@ -2044,7 +2094,7 @@ export var InstanceRequirements$: StaticStructureSchema = [3, n0, _IR,
 ];
 export var InvocationCompletedDetails$: StaticStructureSchema = [3, n0, _ICD,
   0,
-  [_STt, _ETn, _RIe, _E],
+  [_ST, _ETn, _RIe, _E],
   [4, 4, 0, [() => EventError$, 0]], 3
 ];
 export var InvocationRequest$: StaticStructureSchema = [3, n0, _IRn,
@@ -2161,6 +2211,16 @@ export var ListCodeSigningConfigsResponse$: StaticStructureSchema = [3, n0, _LCS
   0,
   [_NM, _CSCo],
   [0, () => CodeSigningConfigList]
+];
+export var ListDurableExecutionJobsRequest$: StaticStructureSchema = [3, n0, _LDEJR,
+  0,
+  [_FN, _Q, _JSo, _JT, _DR, _Ma, _MI],
+  [[0, 1], [0, { [_hQ]: _Q }], [64 | 0, { [_hQ]: _JSo }], [0, { [_hQ]: _JT }], [2, { [_hQ]: _DR }], [0, { [_hQ]: _Ma }], [1, { [_hQ]: _MI }]], 1
+];
+export var ListDurableExecutionJobsResponse$: StaticStructureSchema = [3, n0, _LDEJRi,
+  0,
+  [_J, _NM],
+  [() => DurableExecutionJobList, 0], 1
 ];
 export var ListDurableExecutionsByFunctionRequest$: StaticStructureSchema = [3, n0, _LDEBFR,
   0,
@@ -2299,7 +2359,7 @@ export var OnSuccess$: StaticStructureSchema = [3, n0, _OS,
 ];
 export var Operation$: StaticStructureSchema = [3, n0, _Op,
   0,
-  [_Id, _T, _STt, _Sta, _PI, _N, _STu, _ETn, _EDx, _CDo, _SD, _WDa, _CD, _CID],
+  [_Id, _T, _ST, _Sta, _PI, _N, _STu, _ETn, _EDx, _CDo, _SD, _WDa, _CD, _CID],
   [0, 0, 4, 0, 0, 0, 0, 4, [() => ExecutionDetails$, 0], [() => ContextDetails$, 0], [() => StepDetails$, 0], () => WaitDetails$, [() => CallbackDetails$, 0], [() => ChainedInvokeDetails$, 0]], 4
 ];
 export var OperationUpdate$: StaticStructureSchema = [3, n0, _OU,
@@ -2562,6 +2622,21 @@ export var StopDurableExecutionResponse$: StaticStructureSchema = [3, n0, _SDERt
   [_STto],
   [4], 1
 ];
+export var StopDurableExecutionsByFunctionDetails$: StaticStructureSchema = [3, n0, _SDEBFD,
+  0,
+  [_Q, _ESx, _SBt, _DR, _AETSC, _SEC, _SRto],
+  [0, 64 | 0, 4, 2, 1, 1, 0]
+];
+export var StopDurableExecutionsByFunctionRequest$: StaticStructureSchema = [3, n0, _SDEBFR,
+  0,
+  [_FN, _ESx, _Q, _SBt, _SRto, _DR],
+  [[0, 1], 64 | 0, [0, { [_hQ]: _Q }], 4, 0, 2], 2
+];
+export var StopDurableExecutionsByFunctionResponse$: StaticStructureSchema = [3, n0, _SDEBFRt,
+  0,
+  [_JI, _JS, _JT, _ST],
+  [0, 0, 0, 4], 4
+];
 export var TagResourceRequest$: StaticStructureSchema = [3, n0, _TRR,
   0,
   [_Res, _Ta],
@@ -2722,6 +2797,10 @@ var CodeSigningConfigList: StaticListSchema = [1, n0, _CSCL,
 ];
 var CompatibleArchitectures = 64 | 0;
 var CompatibleRuntimes = 64 | 0;
+var DurableExecutionJobList: StaticListSchema = [1, n0, _DEJL,
+  0, () => DurableExecutionJob$
+];
+var DurableExecutionJobStatusList = 64 | 0;
 var DurableExecutions: StaticListSchema = [1, n0, _DE,
   0, () => Execution$
 ];
@@ -2796,6 +2875,7 @@ var StackTraceEntries: StaticListSchema = [1, n0, _STEt,
   0, [() => StackTraceEntry,
     0]
 ];
+var StopDurableExecutionsByFunctionStatusFilterList = 64 | 0;
 var StringList = 64 | 0;
 var SubnetIds = 64 | 0;
 var TagKeyList: StaticListSchema = [1, n0, _TKL,
@@ -2824,6 +2904,9 @@ export var AddLayerVersionPermission$: StaticOperationSchema = [9, n0, _ALVP,
 ];
 export var AddPermission$: StaticOperationSchema = [9, n0, _APd,
   { [_h]: ["POST", "/2015-03-31/functions/{FunctionName}/policy", 201] }, () => AddPermissionRequest$, () => AddPermissionResponse$
+];
+export var CancelDurableExecutionJob$: StaticOperationSchema = [9, n0, _CDEJ,
+  { [_h]: ["POST", "/2025-12-01/functions/{FunctionName}/durable-execution-jobs/cancel", 200] }, () => CancelDurableExecutionJobRequest$, () => CancelDurableExecutionJobResponse$
 ];
 export var CheckpointDurableExecution$: StaticOperationSchema = [9, n0, _CDE,
   { [_h]: ["POST", "/2025-12-01/durable-executions/{DurableExecutionArn}/checkpoint", 200] }, () => CheckpointDurableExecutionRequest$, () => CheckpointDurableExecutionResponse$
@@ -2909,6 +2992,9 @@ export var GetDurableExecution$: StaticOperationSchema = [9, n0, _GDE,
 export var GetDurableExecutionHistory$: StaticOperationSchema = [9, n0, _GDEH,
   { [_h]: ["GET", "/2025-12-01/durable-executions/{DurableExecutionArn}/history", 200] }, () => GetDurableExecutionHistoryRequest$, () => GetDurableExecutionHistoryResponse$
 ];
+export var GetDurableExecutionJob$: StaticOperationSchema = [9, n0, _GDEJ,
+  { [_h]: ["GET", "/2025-12-01/functions/{FunctionName}/durable-execution-jobs/job", 200] }, () => GetDurableExecutionJobRequest$, () => GetDurableExecutionJobResponse$
+];
 export var GetDurableExecutionState$: StaticOperationSchema = [9, n0, _GDES,
   { [_h]: ["GET", "/2025-12-01/durable-executions/{DurableExecutionArn}/state", 200] }, () => GetDurableExecutionStateRequest$, () => GetDurableExecutionStateResponse$
 ];
@@ -2980,6 +3066,9 @@ export var ListCapacityProviders$: StaticOperationSchema = [9, n0, _LCP,
 ];
 export var ListCodeSigningConfigs$: StaticOperationSchema = [9, n0, _LCSC,
   { [_h]: ["GET", "/2020-04-22/code-signing-configs", 200] }, () => ListCodeSigningConfigsRequest$, () => ListCodeSigningConfigsResponse$
+];
+export var ListDurableExecutionJobs$: StaticOperationSchema = [9, n0, _LDEJ,
+  { [_h]: ["GET", "/2025-12-01/functions/{FunctionName}/durable-execution-jobs", 200] }, () => ListDurableExecutionJobsRequest$, () => ListDurableExecutionJobsResponse$
 ];
 export var ListDurableExecutionsByFunction$: StaticOperationSchema = [9, n0, _LDEBF,
   { [_h]: ["GET", "/2025-12-01/functions/{FunctionName}/durable-executions", 200] }, () => ListDurableExecutionsByFunctionRequest$, () => ListDurableExecutionsByFunctionResponse$
@@ -3070,6 +3159,9 @@ export var SendDurableExecutionCallbackSuccess$: StaticOperationSchema = [9, n0,
 ];
 export var StopDurableExecution$: StaticOperationSchema = [9, n0, _SDE,
   { [_h]: ["POST", "/2025-12-01/durable-executions/{DurableExecutionArn}/stop", 200] }, () => StopDurableExecutionRequest$, () => StopDurableExecutionResponse$
+];
+export var StopDurableExecutionsByFunction$: StaticOperationSchema = [9, n0, _SDEBF,
+  { [_h]: ["POST", "/2025-12-01/functions/{FunctionName}/durable-executions/stop", 200] }, () => StopDurableExecutionsByFunctionRequest$, () => StopDurableExecutionsByFunctionResponse$
 ];
 export var TagResource$: StaticOperationSchema = [9, n0, _TR,
   { [_h]: ["POST", "/2017-03-31/tags/{Resource}", 204] }, () => TagResourceRequest$, () => __Unit

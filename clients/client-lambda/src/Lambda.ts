@@ -19,6 +19,11 @@ import {
   AddPermissionCommand,
 } from "./commands/AddPermissionCommand";
 import {
+  type CancelDurableExecutionJobCommandInput,
+  type CancelDurableExecutionJobCommandOutput,
+  CancelDurableExecutionJobCommand,
+} from "./commands/CancelDurableExecutionJobCommand";
+import {
   type CheckpointDurableExecutionCommandInput,
   type CheckpointDurableExecutionCommandOutput,
   CheckpointDurableExecutionCommand,
@@ -155,6 +160,11 @@ import {
   GetDurableExecutionHistoryCommand,
 } from "./commands/GetDurableExecutionHistoryCommand";
 import {
+  type GetDurableExecutionJobCommandInput,
+  type GetDurableExecutionJobCommandOutput,
+  GetDurableExecutionJobCommand,
+} from "./commands/GetDurableExecutionJobCommand";
+import {
   type GetDurableExecutionStateCommandInput,
   type GetDurableExecutionStateCommandOutput,
   GetDurableExecutionStateCommand,
@@ -262,6 +272,11 @@ import {
   type ListCodeSigningConfigsCommandOutput,
   ListCodeSigningConfigsCommand,
 } from "./commands/ListCodeSigningConfigsCommand";
+import {
+  type ListDurableExecutionJobsCommandInput,
+  type ListDurableExecutionJobsCommandOutput,
+  ListDurableExecutionJobsCommand,
+} from "./commands/ListDurableExecutionJobsCommand";
 import {
   type ListDurableExecutionsByFunctionCommandInput,
   type ListDurableExecutionsByFunctionCommandOutput,
@@ -409,6 +424,11 @@ import {
   StopDurableExecutionCommand,
 } from "./commands/StopDurableExecutionCommand";
 import {
+  type StopDurableExecutionsByFunctionCommandInput,
+  type StopDurableExecutionsByFunctionCommandOutput,
+  StopDurableExecutionsByFunctionCommand,
+} from "./commands/StopDurableExecutionsByFunctionCommand";
+import {
   type TagResourceCommandInput,
   type TagResourceCommandOutput,
   TagResourceCommand,
@@ -470,6 +490,7 @@ import { paginateGetDurableExecutionState } from "./pagination/GetDurableExecuti
 import { paginateListAliases } from "./pagination/ListAliasesPaginator";
 import { paginateListCapacityProviders } from "./pagination/ListCapacityProvidersPaginator";
 import { paginateListCodeSigningConfigs } from "./pagination/ListCodeSigningConfigsPaginator";
+import { paginateListDurableExecutionJobs } from "./pagination/ListDurableExecutionJobsPaginator";
 import { paginateListDurableExecutionsByFunction } from "./pagination/ListDurableExecutionsByFunctionPaginator";
 import { paginateListEventSourceMappings } from "./pagination/ListEventSourceMappingsPaginator";
 import { paginateListFunctionEventInvokeConfigs } from "./pagination/ListFunctionEventInvokeConfigsPaginator";
@@ -495,6 +516,7 @@ import { waitUntilPublishedVersionActive } from "./waiters/waitForPublishedVersi
 const commands = {
   AddLayerVersionPermissionCommand,
   AddPermissionCommand,
+  CancelDurableExecutionJobCommand,
   CheckpointDurableExecutionCommand,
   CreateAliasCommand,
   CreateCapacityProviderCommand,
@@ -523,6 +545,7 @@ const commands = {
   GetCodeSigningConfigCommand,
   GetDurableExecutionCommand,
   GetDurableExecutionHistoryCommand,
+  GetDurableExecutionJobCommand,
   GetDurableExecutionStateCommand,
   GetEventSourceMappingCommand,
   GetFunctionCommand,
@@ -547,6 +570,7 @@ const commands = {
   ListAliasesCommand,
   ListCapacityProvidersCommand,
   ListCodeSigningConfigsCommand,
+  ListDurableExecutionJobsCommand,
   ListDurableExecutionsByFunctionCommand,
   ListEventSourceMappingsCommand,
   ListFunctionEventInvokeConfigsCommand,
@@ -577,6 +601,7 @@ const commands = {
   SendDurableExecutionCallbackHeartbeatCommand,
   SendDurableExecutionCallbackSuccessCommand,
   StopDurableExecutionCommand,
+  StopDurableExecutionsByFunctionCommand,
   TagResourceCommand,
   UntagResourceCommand,
   UpdateAliasCommand,
@@ -595,6 +620,7 @@ const paginators = {
   paginateListAliases,
   paginateListCapacityProviders,
   paginateListCodeSigningConfigs,
+  paginateListDurableExecutionJobs,
   paginateListDurableExecutionsByFunction,
   paginateListEventSourceMappings,
   paginateListFunctionEventInvokeConfigs,
@@ -658,6 +684,23 @@ export interface Lambda {
     args: AddPermissionCommandInput,
     options: LambdaRequestOptions,
     cb: (err: any, data?: AddPermissionCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link CancelDurableExecutionJobCommand}
+   */
+  cancelDurableExecutionJob(
+    args: CancelDurableExecutionJobCommandInput,
+    options?: LambdaRequestOptions
+  ): Promise<CancelDurableExecutionJobCommandOutput>;
+  cancelDurableExecutionJob(
+    args: CancelDurableExecutionJobCommandInput,
+    cb: (err: any, data?: CancelDurableExecutionJobCommandOutput) => void
+  ): void;
+  cancelDurableExecutionJob(
+    args: CancelDurableExecutionJobCommandInput,
+    options: LambdaRequestOptions,
+    cb: (err: any, data?: CancelDurableExecutionJobCommandOutput) => void
   ): void;
 
   /**
@@ -1138,6 +1181,23 @@ export interface Lambda {
   ): void;
 
   /**
+   * @see {@link GetDurableExecutionJobCommand}
+   */
+  getDurableExecutionJob(
+    args: GetDurableExecutionJobCommandInput,
+    options?: LambdaRequestOptions
+  ): Promise<GetDurableExecutionJobCommandOutput>;
+  getDurableExecutionJob(
+    args: GetDurableExecutionJobCommandInput,
+    cb: (err: any, data?: GetDurableExecutionJobCommandOutput) => void
+  ): void;
+  getDurableExecutionJob(
+    args: GetDurableExecutionJobCommandInput,
+    options: LambdaRequestOptions,
+    cb: (err: any, data?: GetDurableExecutionJobCommandOutput) => void
+  ): void;
+
+  /**
    * @see {@link GetDurableExecutionStateCommand}
    */
   getDurableExecutionState(
@@ -1545,6 +1605,23 @@ export interface Lambda {
     args: ListCodeSigningConfigsCommandInput,
     options: LambdaRequestOptions,
     cb: (err: any, data?: ListCodeSigningConfigsCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link ListDurableExecutionJobsCommand}
+   */
+  listDurableExecutionJobs(
+    args: ListDurableExecutionJobsCommandInput,
+    options?: LambdaRequestOptions
+  ): Promise<ListDurableExecutionJobsCommandOutput>;
+  listDurableExecutionJobs(
+    args: ListDurableExecutionJobsCommandInput,
+    cb: (err: any, data?: ListDurableExecutionJobsCommandOutput) => void
+  ): void;
+  listDurableExecutionJobs(
+    args: ListDurableExecutionJobsCommandInput,
+    options: LambdaRequestOptions,
+    cb: (err: any, data?: ListDurableExecutionJobsCommandOutput) => void
   ): void;
 
   /**
@@ -2061,6 +2138,23 @@ export interface Lambda {
   ): void;
 
   /**
+   * @see {@link StopDurableExecutionsByFunctionCommand}
+   */
+  stopDurableExecutionsByFunction(
+    args: StopDurableExecutionsByFunctionCommandInput,
+    options?: LambdaRequestOptions
+  ): Promise<StopDurableExecutionsByFunctionCommandOutput>;
+  stopDurableExecutionsByFunction(
+    args: StopDurableExecutionsByFunctionCommandInput,
+    cb: (err: any, data?: StopDurableExecutionsByFunctionCommandOutput) => void
+  ): void;
+  stopDurableExecutionsByFunction(
+    args: StopDurableExecutionsByFunctionCommandInput,
+    options: LambdaRequestOptions,
+    cb: (err: any, data?: StopDurableExecutionsByFunctionCommandOutput) => void
+  ): void;
+
+  /**
    * @see {@link TagResourceCommand}
    */
   tagResource(
@@ -2301,6 +2395,17 @@ export interface Lambda {
     args?: ListCodeSigningConfigsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
   ): Paginator<ListCodeSigningConfigsCommandOutput>;
+
+  /**
+   * @see {@link ListDurableExecutionJobsCommand}
+   * @param args - command input.
+   * @param paginationConfig - optional pagination config.
+   * @returns AsyncIterable of {@link ListDurableExecutionJobsCommandOutput}.
+   */
+  paginateListDurableExecutionJobs(
+    args: ListDurableExecutionJobsCommandInput,
+    paginationConfig?: Omit<PaginationConfiguration, "client">
+  ): Paginator<ListDurableExecutionJobsCommandOutput>;
 
   /**
    * @see {@link ListDurableExecutionsByFunctionCommand}

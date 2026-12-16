@@ -5,6 +5,7 @@ export * from "./GetDurableExecutionStatePaginator";
 export * from "./ListAliasesPaginator";
 export * from "./ListCapacityProvidersPaginator";
 export * from "./ListCodeSigningConfigsPaginator";
+export * from "./ListDurableExecutionJobsPaginator";
 export * from "./ListDurableExecutionsByFunctionPaginator";
 export * from "./ListEventSourceMappingsPaginator";
 export * from "./ListFunctionEventInvokeConfigsPaginator";

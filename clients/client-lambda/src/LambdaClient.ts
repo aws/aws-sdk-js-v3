@@ -66,6 +66,10 @@ import type {
 } from "./commands/AddLayerVersionPermissionCommand";
 import type { AddPermissionCommandInput, AddPermissionCommandOutput } from "./commands/AddPermissionCommand";
 import type {
+  CancelDurableExecutionJobCommandInput,
+  CancelDurableExecutionJobCommandOutput,
+} from "./commands/CancelDurableExecutionJobCommand";
+import type {
   CheckpointDurableExecutionCommandInput,
   CheckpointDurableExecutionCommandOutput,
 } from "./commands/CheckpointDurableExecutionCommand";
@@ -157,6 +161,10 @@ import type {
   GetDurableExecutionHistoryCommandOutput,
 } from "./commands/GetDurableExecutionHistoryCommand";
 import type {
+  GetDurableExecutionJobCommandInput,
+  GetDurableExecutionJobCommandOutput,
+} from "./commands/GetDurableExecutionJobCommand";
+import type {
   GetDurableExecutionStateCommandInput,
   GetDurableExecutionStateCommandOutput,
 } from "./commands/GetDurableExecutionStateCommand";
@@ -231,6 +239,10 @@ import type {
   ListCodeSigningConfigsCommandInput,
   ListCodeSigningConfigsCommandOutput,
 } from "./commands/ListCodeSigningConfigsCommand";
+import type {
+  ListDurableExecutionJobsCommandInput,
+  ListDurableExecutionJobsCommandOutput,
+} from "./commands/ListDurableExecutionJobsCommand";
 import type {
   ListDurableExecutionsByFunctionCommandInput,
   ListDurableExecutionsByFunctionCommandOutput,
@@ -336,6 +348,10 @@ import type {
   StopDurableExecutionCommandInput,
   StopDurableExecutionCommandOutput,
 } from "./commands/StopDurableExecutionCommand";
+import type {
+  StopDurableExecutionsByFunctionCommandInput,
+  StopDurableExecutionsByFunctionCommandOutput,
+} from "./commands/StopDurableExecutionsByFunctionCommand";
 import type { TagResourceCommandInput, TagResourceCommandOutput } from "./commands/TagResourceCommand";
 import type { UntagResourceCommandInput, UntagResourceCommandOutput } from "./commands/UntagResourceCommand";
 import type { UpdateAliasCommandInput, UpdateAliasCommandOutput } from "./commands/UpdateAliasCommand";
@@ -385,6 +401,7 @@ export { __Client };
 export type ServiceInputTypes =
   | AddLayerVersionPermissionCommandInput
   | AddPermissionCommandInput
+  | CancelDurableExecutionJobCommandInput
   | CheckpointDurableExecutionCommandInput
   | CreateAliasCommandInput
   | CreateCapacityProviderCommandInput
@@ -413,6 +430,7 @@ export type ServiceInputTypes =
   | GetCodeSigningConfigCommandInput
   | GetDurableExecutionCommandInput
   | GetDurableExecutionHistoryCommandInput
+  | GetDurableExecutionJobCommandInput
   | GetDurableExecutionStateCommandInput
   | GetEventSourceMappingCommandInput
   | GetFunctionCodeSigningConfigCommandInput
@@ -437,6 +455,7 @@ export type ServiceInputTypes =
   | ListAliasesCommandInput
   | ListCapacityProvidersCommandInput
   | ListCodeSigningConfigsCommandInput
+  | ListDurableExecutionJobsCommandInput
   | ListDurableExecutionsByFunctionCommandInput
   | ListEventSourceMappingsCommandInput
   | ListFunctionEventInvokeConfigsCommandInput
@@ -467,6 +486,7 @@ export type ServiceInputTypes =
   | SendDurableExecutionCallbackHeartbeatCommandInput
   | SendDurableExecutionCallbackSuccessCommandInput
   | StopDurableExecutionCommandInput
+  | StopDurableExecutionsByFunctionCommandInput
   | TagResourceCommandInput
   | UntagResourceCommandInput
   | UpdateAliasCommandInput
@@ -485,6 +505,7 @@ export type ServiceInputTypes =
 export type ServiceOutputTypes =
   | AddLayerVersionPermissionCommandOutput
   | AddPermissionCommandOutput
+  | CancelDurableExecutionJobCommandOutput
   | CheckpointDurableExecutionCommandOutput
   | CreateAliasCommandOutput
   | CreateCapacityProviderCommandOutput
@@ -513,6 +534,7 @@ export type ServiceOutputTypes =
   | GetCodeSigningConfigCommandOutput
   | GetDurableExecutionCommandOutput
   | GetDurableExecutionHistoryCommandOutput
+  | GetDurableExecutionJobCommandOutput
   | GetDurableExecutionStateCommandOutput
   | GetEventSourceMappingCommandOutput
   | GetFunctionCodeSigningConfigCommandOutput
@@ -537,6 +559,7 @@ export type ServiceOutputTypes =
   | ListAliasesCommandOutput
   | ListCapacityProvidersCommandOutput
   | ListCodeSigningConfigsCommandOutput
+  | ListDurableExecutionJobsCommandOutput
   | ListDurableExecutionsByFunctionCommandOutput
   | ListEventSourceMappingsCommandOutput
   | ListFunctionEventInvokeConfigsCommandOutput
@@ -567,6 +590,7 @@ export type ServiceOutputTypes =
   | SendDurableExecutionCallbackHeartbeatCommandOutput
   | SendDurableExecutionCallbackSuccessCommandOutput
   | StopDurableExecutionCommandOutput
+  | StopDurableExecutionsByFunctionCommandOutput
   | TagResourceCommandOutput
   | UntagResourceCommandOutput
   | UpdateAliasCommandOutput

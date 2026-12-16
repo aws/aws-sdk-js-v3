@@ -29,6 +29,10 @@ export interface CreateLayerCommandOutput extends CreateLayerResponse, __Metadat
  * authorization](https://docs.aws.amazon.com/IAM/latest/UserGuide/introduction_attribute-based-access-control.html). To add a version to
  * the layer, use PublishLayerVersion.
  *
+ * If the layer name has versions but no layer resource, those versions become versions of the new layer. Lambda uses the layer's tags for
+ * ABAC on requests for those versions. The versions and their permissions don't change. If a layer with this name already exists,
+ * `CreateLayer` returns `ResourceConflictException`.
+ *
  * The layer's `State` is `Pending` until the layer is ready. Use GetLayer to check when the `State` is `Active`.
  *
  * @example

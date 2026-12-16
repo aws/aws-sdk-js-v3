@@ -2,7 +2,8 @@
 import type { MetadataBearer as __MetadataBearer } from "@smithy/types";
 
 import { _ep0, _mw0, command } from "../commandBuilder";
-import type { FunctionEventInvokeConfig, UpdateFunctionEventInvokeConfigRequest } from "../models/models_0";
+import type { FunctionEventInvokeConfig } from "../models/models_0";
+import type { UpdateFunctionEventInvokeConfigRequest } from "../models/models_1";
 import { UpdateFunctionEventInvokeConfig$ } from "../schemas/schemas_0";
 
 /**

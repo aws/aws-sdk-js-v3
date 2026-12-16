@@ -27,6 +27,10 @@ import {
   CallbackTimedOutDetails$,
   CallbackTimeoutException,
   CallbackTimeoutException$,
+  CancelDurableExecutionJob$,
+  CancelDurableExecutionJobCommand,
+  CancelDurableExecutionJobRequest$,
+  CancelDurableExecutionJobResponse$,
   CapacityProvider$,
   CapacityProviderConfig$,
   CapacityProviderLimitExceededException,
@@ -152,6 +156,9 @@ import {
   DurableConfig$,
   DurableExecutionAlreadyStartedException,
   DurableExecutionAlreadyStartedException$,
+  DurableExecutionJob$,
+  DurableExecutionJobStatus,
+  DurableExecutionJobType,
   EC2AccessDeniedException,
   EC2AccessDeniedException$,
   EC2ThrottledException,
@@ -240,6 +247,10 @@ import {
   GetDurableExecutionHistoryCommand,
   GetDurableExecutionHistoryRequest$,
   GetDurableExecutionHistoryResponse$,
+  GetDurableExecutionJob$,
+  GetDurableExecutionJobCommand,
+  GetDurableExecutionJobRequest$,
+  GetDurableExecutionJobResponse$,
   GetDurableExecutionRequest$,
   GetDurableExecutionResponse$,
   GetDurableExecutionState$,
@@ -387,6 +398,10 @@ import {
   ListCodeSigningConfigsCommand,
   ListCodeSigningConfigsRequest$,
   ListCodeSigningConfigsResponse$,
+  ListDurableExecutionJobs$,
+  ListDurableExecutionJobsCommand,
+  ListDurableExecutionJobsRequest$,
+  ListDurableExecutionJobsResponse$,
   ListDurableExecutionsByFunction$,
   ListDurableExecutionsByFunctionCommand,
   ListDurableExecutionsByFunctionRequest$,
@@ -455,6 +470,7 @@ import {
   paginateListAliases,
   paginateListCapacityProviders,
   paginateListCodeSigningConfigs,
+  paginateListDurableExecutionJobs,
   paginateListDurableExecutionsByFunction,
   paginateListEventSourceMappings,
   paginateListFunctionEventInvokeConfigs,
@@ -609,6 +625,12 @@ import {
   StopDurableExecutionCommand,
   StopDurableExecutionRequest$,
   StopDurableExecutionResponse$,
+  StopDurableExecutionsByFunction$,
+  StopDurableExecutionsByFunctionCommand,
+  StopDurableExecutionsByFunctionDetails$,
+  StopDurableExecutionsByFunctionRequest$,
+  StopDurableExecutionsByFunctionResponse$,
+  StopDurableExecutionsByFunctionStatusFilter,
   SubnetIPAddressLimitReachedException,
   SubnetIPAddressLimitReachedException$,
   SystemLogLevel,
@@ -696,6 +718,8 @@ assert(typeof AddLayerVersionPermissionCommand === "function");
 assert(typeof AddLayerVersionPermission$ === "object");
 assert(typeof AddPermissionCommand === "function");
 assert(typeof AddPermission$ === "object");
+assert(typeof CancelDurableExecutionJobCommand === "function");
+assert(typeof CancelDurableExecutionJob$ === "object");
 assert(typeof CheckpointDurableExecutionCommand === "function");
 assert(typeof CheckpointDurableExecution$ === "object");
 assert(typeof CreateAliasCommand === "function");
@@ -752,6 +776,8 @@ assert(typeof GetDurableExecutionCommand === "function");
 assert(typeof GetDurableExecution$ === "object");
 assert(typeof GetDurableExecutionHistoryCommand === "function");
 assert(typeof GetDurableExecutionHistory$ === "object");
+assert(typeof GetDurableExecutionJobCommand === "function");
+assert(typeof GetDurableExecutionJob$ === "object");
 assert(typeof GetDurableExecutionStateCommand === "function");
 assert(typeof GetDurableExecutionState$ === "object");
 assert(typeof GetEventSourceMappingCommand === "function");
@@ -800,6 +826,8 @@ assert(typeof ListCapacityProvidersCommand === "function");
 assert(typeof ListCapacityProviders$ === "object");
 assert(typeof ListCodeSigningConfigsCommand === "function");
 assert(typeof ListCodeSigningConfigs$ === "object");
+assert(typeof ListDurableExecutionJobsCommand === "function");
+assert(typeof ListDurableExecutionJobs$ === "object");
 assert(typeof ListDurableExecutionsByFunctionCommand === "function");
 assert(typeof ListDurableExecutionsByFunction$ === "object");
 assert(typeof ListEventSourceMappingsCommand === "function");
@@ -860,6 +888,8 @@ assert(typeof SendDurableExecutionCallbackSuccessCommand === "function");
 assert(typeof SendDurableExecutionCallbackSuccess$ === "object");
 assert(typeof StopDurableExecutionCommand === "function");
 assert(typeof StopDurableExecution$ === "object");
+assert(typeof StopDurableExecutionsByFunctionCommand === "function");
+assert(typeof StopDurableExecutionsByFunction$ === "object");
 assert(typeof TagResourceCommand === "function");
 assert(typeof TagResource$ === "object");
 assert(typeof UntagResourceCommand === "function");
@@ -900,6 +930,8 @@ assert(typeof CallbackOptions$ === "object");
 assert(typeof CallbackStartedDetails$ === "object");
 assert(typeof CallbackSucceededDetails$ === "object");
 assert(typeof CallbackTimedOutDetails$ === "object");
+assert(typeof CancelDurableExecutionJobRequest$ === "object");
+assert(typeof CancelDurableExecutionJobResponse$ === "object");
 assert(typeof CapacityProvider$ === "object");
 assert(typeof CapacityProviderConfig$ === "object");
 assert(typeof CapacityProviderLoggingConfig$ === "object");
@@ -960,6 +992,7 @@ assert(typeof DeleteResourcePolicyRequest$ === "object");
 assert(typeof DestinationConfig$ === "object");
 assert(typeof DocumentDBEventSourceConfig$ === "object");
 assert(typeof DurableConfig$ === "object");
+assert(typeof DurableExecutionJob$ === "object");
 assert(typeof Environment$ === "object");
 assert(typeof EnvironmentError$ === "object");
 assert(typeof EnvironmentResponse$ === "object");
@@ -1005,6 +1038,8 @@ assert(typeof GetCodeSigningConfigRequest$ === "object");
 assert(typeof GetCodeSigningConfigResponse$ === "object");
 assert(typeof GetDurableExecutionHistoryRequest$ === "object");
 assert(typeof GetDurableExecutionHistoryResponse$ === "object");
+assert(typeof GetDurableExecutionJobRequest$ === "object");
+assert(typeof GetDurableExecutionJobResponse$ === "object");
 assert(typeof GetDurableExecutionRequest$ === "object");
 assert(typeof GetDurableExecutionResponse$ === "object");
 assert(typeof GetDurableExecutionStateRequest$ === "object");
@@ -1068,6 +1103,8 @@ assert(typeof ListCapacityProvidersRequest$ === "object");
 assert(typeof ListCapacityProvidersResponse$ === "object");
 assert(typeof ListCodeSigningConfigsRequest$ === "object");
 assert(typeof ListCodeSigningConfigsResponse$ === "object");
+assert(typeof ListDurableExecutionJobsRequest$ === "object");
+assert(typeof ListDurableExecutionJobsResponse$ === "object");
 assert(typeof ListDurableExecutionsByFunctionRequest$ === "object");
 assert(typeof ListDurableExecutionsByFunctionResponse$ === "object");
 assert(typeof ListEventSourceMappingsRequest$ === "object");
@@ -1148,6 +1185,9 @@ assert(typeof StepStartedDetails$ === "object");
 assert(typeof StepSucceededDetails$ === "object");
 assert(typeof StopDurableExecutionRequest$ === "object");
 assert(typeof StopDurableExecutionResponse$ === "object");
+assert(typeof StopDurableExecutionsByFunctionDetails$ === "object");
+assert(typeof StopDurableExecutionsByFunctionRequest$ === "object");
+assert(typeof StopDurableExecutionsByFunctionResponse$ === "object");
 assert(typeof TagResourceRequest$ === "object");
 assert(typeof TagsError$ === "object");
 assert(typeof TargetTrackingScalingPolicy$ === "object");
@@ -1185,6 +1225,8 @@ assert(typeof CapacityProviderScalingMode === "object");
 assert(typeof CapacityProviderState === "object");
 assert(typeof CodeSigningPolicy === "object");
 assert(typeof DirectS3Read === "object");
+assert(typeof DurableExecutionJobStatus === "object");
+assert(typeof DurableExecutionJobType === "object");
 assert(typeof EndPointType === "object");
 assert(typeof EventSourceMappingMetric === "object");
 assert(typeof EventSourceMappingSystemLogLevel === "object");
@@ -1225,6 +1267,7 @@ assert(typeof SnapStartOptimizationStatus === "object");
 assert(typeof SourceAccessType === "object");
 assert(typeof State === "object");
 assert(typeof StateReasonCode === "object");
+assert(typeof StopDurableExecutionsByFunctionStatusFilter === "object");
 assert(typeof SystemLogLevel === "object");
 assert(typeof TenantIsolationMode === "object");
 assert(typeof ThrottleReason === "object");
@@ -1371,6 +1414,7 @@ assert(typeof paginateGetDurableExecutionState === "function");
 assert(typeof paginateListAliases === "function");
 assert(typeof paginateListCapacityProviders === "function");
 assert(typeof paginateListCodeSigningConfigs === "function");
+assert(typeof paginateListDurableExecutionJobs === "function");
 assert(typeof paginateListDurableExecutionsByFunction === "function");
 assert(typeof paginateListEventSourceMappings === "function");
 assert(typeof paginateListFunctionEventInvokeConfigs === "function");

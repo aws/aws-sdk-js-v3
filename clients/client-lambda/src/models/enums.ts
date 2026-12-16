@@ -15,6 +15,7 @@ export enum AcceleratorMemoryGB {
 export const ThrottleReason = {
   CallerRateLimitExceeded: "CallerRateLimitExceeded",
   ConcurrentInvocationLimitExceeded: "ConcurrentInvocationLimitExceeded",
+  ConcurrentJobLimitExceeded: "ConcurrentJobLimitExceeded",
   ConcurrentSnapshotCreateLimitExceeded: "ConcurrentSnapshotCreateLimitExceeded",
   FunctionInvocationRateLimitExceeded: "FunctionInvocationRateLimitExceeded",
   ReservedFunctionConcurrentInvocationLimitExceeded: "ReservedFunctionConcurrentInvocationLimitExceeded",
@@ -452,6 +453,35 @@ export type EventSourcePosition = (typeof EventSourcePosition)[keyof typeof Even
  * @public
  * @enum
  */
+export const DurableExecutionJobStatus = {
+  CANCELLED: "CANCELLED",
+  CANCELLING: "CANCELLING",
+  COMPLETED: "COMPLETED",
+  FAILED: "FAILED",
+  IN_PROGRESS: "IN_PROGRESS",
+  TIMED_OUT: "TIMED_OUT",
+} as const;
+/**
+ * @public
+ */
+export type DurableExecutionJobStatus = (typeof DurableExecutionJobStatus)[keyof typeof DurableExecutionJobStatus];
+
+/**
+ * @public
+ * @enum
+ */
+export const DurableExecutionJobType = {
+  STOP_DURABLE_EXECUTIONS_BY_FUNCTION: "StopDurableExecutionsByFunction",
+} as const;
+/**
+ * @public
+ */
+export type DurableExecutionJobType = (typeof DurableExecutionJobType)[keyof typeof DurableExecutionJobType];
+
+/**
+ * @public
+ * @enum
+ */
 export const S3ObjectStorageMode = {
   /**
    * The default storage mode. Uploads a copy of your deployment package to Lambda.
@@ -761,6 +791,20 @@ export const InvokeMode = {
  * @public
  */
 export type InvokeMode = (typeof InvokeMode)[keyof typeof InvokeMode];
+
+/**
+ * @public
+ * @enum
+ */
+export const StopDurableExecutionsByFunctionStatusFilter = {
+  PAUSED: "PAUSED",
+  RUNNING: "RUNNING",
+} as const;
+/**
+ * @public
+ */
+export type StopDurableExecutionsByFunctionStatusFilter =
+  (typeof StopDurableExecutionsByFunctionStatusFilter)[keyof typeof StopDurableExecutionsByFunctionStatusFilter];
 
 /**
  * @public

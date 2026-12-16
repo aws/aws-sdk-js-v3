@@ -2,14 +2,14 @@ POST https://lambda.us-east-1.amazonaws.com
 /2025-12-01/durable-executions/__DurableExecutionArn__/checkpoint
 
 content-type: application/json
-content-length: 1924
+content-length: 2032
 x-amz-user-agent: aws-sdk-js/3.___._
 user-agent: aws-sdk-js/3.___._ ua/2.1 lang/js md/nodejs#_.__ api/lambda#_.__ m/E,e
 host: lambda.us-east-1.amazonaws.com
 amz-sdk-invocation-id: 1111abcd-uuid-uuid-uuid-000000001111
 amz-sdk-request: attempt=1; max=3
 x-amz-date: 19991231T235959Z
-x-amz-content-sha256: 22612d072ae2b9e8cc5fffc734e44919d37a4446467993adc95dda4e68caacc1
+x-amz-content-sha256: f5b86fd5910dd18b63e21c671b7c89af5ac2113aba618323f6f003622d8d07db
 authorization: AWS4-HMAC-SHA256 Credential=***/19991231/us-east-1/lambda/aws4_request, SignedHeaders=amz-sdk-invocation-id;amz-sdk-request;content-length;content-type;host;x-amz-content-sha256;x-amz-date;x-amz-user-agent, Signature=***
 
 [Uint8Array (json)]
@@ -50,6 +50,7 @@ authorization: AWS4-HMAC-SHA256 Credential=***/19991231/us-east-1/lambda/aws4_re
       "ChainedInvokeOptions": {
         "FunctionName": "__FunctionName__",
         "TenantId": "__TenantId__",
+        "ClientContext": "__ClientContext__",
         "XAmznTraceId": "__XAmznTraceId__"
       }
     },
@@ -87,6 +88,7 @@ authorization: AWS4-HMAC-SHA256 Credential=***/19991231/us-east-1/lambda/aws4_re
       "ChainedInvokeOptions": {
         "FunctionName": "__FunctionName__",
         "TenantId": "__TenantId__",
+        "ClientContext": "__ClientContext__",
         "XAmznTraceId": "__XAmznTraceId__"
       }
     },
@@ -124,6 +126,7 @@ authorization: AWS4-HMAC-SHA256 Credential=***/19991231/us-east-1/lambda/aws4_re
       "ChainedInvokeOptions": {
         "FunctionName": "__FunctionName__",
         "TenantId": "__TenantId__",
+        "ClientContext": "__ClientContext__",
         "XAmznTraceId": "__XAmznTraceId__"
       }
     }

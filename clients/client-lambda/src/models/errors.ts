@@ -414,6 +414,45 @@ export class KMSNotFoundException extends __BaseException {
 }
 
 /**
+ * The request would exceed a service quota. For more information about Lambda service quotas, see [Lambda
+ * quotas](https://docs.aws.amazon.com/lambda/latest/dg/gettingstarted-limits.html). To request a quota increase, see [Requesting a quota
+ * increase](https://docs.aws.amazon.com/servicequotas/latest/userguide/request-quota-increase.html) in the *Service Quotas User Guide*.
+ *
+ * @public
+ */
+export class ServiceQuotaExceededException extends __BaseException {
+  public static readonly shapeId: string = "com.amazonaws.lambda#ServiceQuotaExceededException";
+  readonly name = "ServiceQuotaExceededException" as const;
+  readonly $fault = "client" as const;
+  /**
+   * The exception type.
+   *
+   * @public
+   */
+  Type?: string | undefined;
+
+  /**
+   * The exception message.
+   *
+   * @public
+   */
+  Message?: string | undefined;
+  /**
+   * @internal
+   */
+  constructor(opts: __ExceptionOptionType<ServiceQuotaExceededException, __BaseException>) {
+    super({
+      name: "ServiceQuotaExceededException",
+      $fault: "client",
+      ...opts,
+    });
+    Object.setPrototypeOf(this, ServiceQuotaExceededException.prototype);
+    this.Type = opts.Type;
+    this.Message = opts.Message;
+  }
+}
+
+/**
  * The operation conflicts with the resource's availability. For example, you tried to update an event source mapping in the CREATING
  * state, or you tried to delete an event source mapping currently UPDATING.
  *
@@ -1450,45 +1489,6 @@ export class SerializedRequestEntityTooLargeException extends __BaseException {
     });
     Object.setPrototypeOf(this, SerializedRequestEntityTooLargeException.prototype);
     this.Type = opts.Type;
-  }
-}
-
-/**
- * The request would exceed a service quota. For more information about Lambda service quotas, see [Lambda
- * quotas](https://docs.aws.amazon.com/lambda/latest/dg/gettingstarted-limits.html). To request a quota increase, see [Requesting a quota
- * increase](https://docs.aws.amazon.com/servicequotas/latest/userguide/request-quota-increase.html) in the *Service Quotas User Guide*.
- *
- * @public
- */
-export class ServiceQuotaExceededException extends __BaseException {
-  public static readonly shapeId: string = "com.amazonaws.lambda#ServiceQuotaExceededException";
-  readonly name = "ServiceQuotaExceededException" as const;
-  readonly $fault = "client" as const;
-  /**
-   * The exception type.
-   *
-   * @public
-   */
-  Type?: string | undefined;
-
-  /**
-   * The exception message.
-   *
-   * @public
-   */
-  Message?: string | undefined;
-  /**
-   * @internal
-   */
-  constructor(opts: __ExceptionOptionType<ServiceQuotaExceededException, __BaseException>) {
-    super({
-      name: "ServiceQuotaExceededException",
-      $fault: "client",
-      ...opts,
-    });
-    Object.setPrototypeOf(this, ServiceQuotaExceededException.prototype);
-    this.Type = opts.Type;
-    this.Message = opts.Message;
   }
 }
 

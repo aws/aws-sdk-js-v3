@@ -90,6 +90,12 @@ export interface PauseDurableExecutionCommandOutput extends PauseDurableExecutio
  *
  * The Lambda service encountered an internal error.
  *
+ * @throws {@link ServiceQuotaExceededException} (client fault)
+ *
+ * The request would exceed a service quota. For more information about Lambda service quotas, see [Lambda
+ * quotas](https://docs.aws.amazon.com/lambda/latest/dg/gettingstarted-limits.html). To request a quota increase, see [Requesting a quota
+ * increase](https://docs.aws.amazon.com/servicequotas/latest/userguide/request-quota-increase.html) in the *Service Quotas User Guide*.
+ *
  * @throws {@link TooManyRequestsException} (client fault)
  *
  * The request throughput limit was exceeded. For more information, see [Lambda

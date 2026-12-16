@@ -10,6 +10,8 @@ import type {
   CapacityProviderState,
   CodeSigningPolicy,
   DirectS3Read,
+  DurableExecutionJobStatus,
+  DurableExecutionJobType,
   EndPointType,
   EventSourceMappingMetric,
   EventSourceMappingSystemLogLevel,
@@ -50,6 +52,7 @@ import type {
   SourceAccessType,
   State,
   StateReasonCode,
+  StopDurableExecutionsByFunctionStatusFilter,
   SystemLogLevel,
   TenantIsolationMode,
   TracingMode,
@@ -57,14 +60,15 @@ import type {
 } from "./enums";
 
 /**
- * The accelerator resource settings for a Lambda execution environment, including the amount of accelerator memory to allocate.
+ * The accelerator resource settings for a Lambda execution environment, including the amount of accelerator memory to allocate. To use an
+ * accelerator, the function must also have a capacity provider configuration (`CapacityProviderConfig`) for Lambda Managed Instances.
  *
  * @public
  */
 export interface AcceleratorConfig {
   /**
    * The minimum amount of memory (in GB) of each accelerator device exposed to the execution environment. Lambda might allocate more,
-   * depending on the accelerator instance types available.
+   * depending on the accelerator instance types available. Valid values: 3, 6, 12, 16, 24, 48.
    *
    * @public
    */
@@ -535,7 +539,9 @@ export interface AmazonManagedKafkaEventSourceConfig {
  */
 export interface TargetTrackingScalingPolicy {
   /**
-   * The predefined metric type to track for scaling decisions.
+   * The predefined metric type to track for scaling decisions. Use `LambdaCapacityProviderAverageCPUUtilization` to scale on the average
+   * CPU utilization of compute instances, or `LambdaCapacityProviderAverageGPUUtilization` to scale on the average GPU utilization of GPU
+   * instances.
    *
    * @public
    */
@@ -591,14 +597,16 @@ export interface InstanceRequirements {
   Architectures?: Architecture[] | undefined;
 
   /**
-   * A list of EC2 instance types that the capacity provider is allowed to use. If not specified, all compatible instance types are allowed.
+   * A list of EC2 instance types that the capacity provider is allowed to use. You can use wildcards to specify an instance family, for
+   * example `g6.*`. If not specified, all compatible instance types are allowed.
    *
    * @public
    */
   AllowedInstanceTypes?: string[] | undefined;
 
   /**
-   * A list of EC2 instance types that the capacity provider should not use, even if they meet other requirements.
+   * A list of EC2 instance types that the capacity provider should not use, even if they meet other requirements. You can use wildcards to
+   * specify an instance family, for example `g6.*`.
    *
    * @public
    */
@@ -1482,6 +1490,13 @@ export interface ChainedInvokeOptions {
    * @public
    */
   TenantId?: string | undefined;
+
+  /**
+   * Up to 3,583 bytes of base64-encoded data about the invoking durable function to pass to the invoked function in the context object.
+   *
+   * @public
+   */
+  ClientContext?: string | undefined;
 
   /**
    * The X-Ray trace header to use when starting the chained invocation. This parameter is optional. If you omit this value, the child
@@ -3713,7 +3728,8 @@ export interface CreateEventSourceMappingRequest {
    *
    * - **Amazon Kinesis** – Default 100. Max 10,000.
    * - **Amazon DynamoDB Streams** – Default 100. Max 10,000.
-   * - **Amazon Simple Queue Service** – Default 10. For standard queues the max is 10,000. For FIFO queues the max is 10.
+   * - **Amazon Simple Queue Service** – Default 10. For standard queues the max is 10,000. For FIFO queues, the max is 10,000 if the event
+   *   source mapping uses provisioned mode. Otherwise, the max is 10.
    * - **Amazon Managed Streaming for Apache Kafka** – Default 100. Max 10,000.
    * - **Self-managed Apache Kafka** – Default 100. Max 10,000.
    * - **Amazon MQ (ActiveMQ and RabbitMQ)** – Default 100. Max 10,000.
@@ -3775,6 +3791,9 @@ export interface CreateEventSourceMappingRequest {
    *
    * Related setting: For Kinesis, DynamoDB, and Amazon SQS event sources, when you set `BatchSize` to a value greater than 10, you must set
    * `MaximumBatchingWindowInSeconds` to at least 1.
+   *
+   * For Amazon SQS FIFO queues, you can set a batching window greater than 0 seconds only if the event source mapping uses provisioned
+   * mode.
    *
    * Not supported for Kafka event source mappings when `ConsumptionMode` is `Queue`.
    *
@@ -4000,6 +4019,9 @@ export interface EventSourceMappingConfiguration {
    *
    * Related setting: For streams and Amazon SQS event sources, when you set `BatchSize` to a value greater than 10, you must set
    * `MaximumBatchingWindowInSeconds` to at least 1.
+   *
+   * For Amazon SQS FIFO queues, you can set a batching window greater than 0 seconds only if the event source mapping uses provisioned
+   * mode.
    *
    * @public
    */
@@ -4360,7 +4382,8 @@ export interface UpdateEventSourceMappingRequest {
    *
    * - **Amazon Kinesis** – Default 100. Max 10,000.
    * - **Amazon DynamoDB Streams** – Default 100. Max 10,000.
-   * - **Amazon Simple Queue Service** – Default 10. For standard queues the max is 10,000. For FIFO queues the max is 10.
+   * - **Amazon Simple Queue Service** – Default 10. For standard queues the max is 10,000. For FIFO queues, the max is 10,000 if the event
+   *   source mapping uses provisioned mode. Otherwise, the max is 10.
    * - **Amazon Managed Streaming for Apache Kafka** – Default 100. Max 10,000.
    * - **Self-managed Apache Kafka** – Default 100. Max 10,000.
    * - **Amazon MQ (ActiveMQ and RabbitMQ)** – Default 100. Max 10,000.
@@ -4422,6 +4445,9 @@ export interface UpdateEventSourceMappingRequest {
    *
    * Related setting: For Kinesis, DynamoDB, and Amazon SQS event sources, when you set `BatchSize` to a value greater than 10, you must set
    * `MaximumBatchingWindowInSeconds` to at least 1.
+   *
+   * For Amazon SQS FIFO queues, you can set a batching window greater than 0 seconds only if the event source mapping uses provisioned
+   * mode.
    *
    * Not supported for Kafka event source mappings when `ConsumptionMode` is `Queue`.
    *
@@ -4524,6 +4550,62 @@ export interface UpdateEventSourceMappingRequest {
    * @public
    */
   ProvisionedPollerConfig?: ProvisionedPollerConfig | undefined;
+}
+
+/**
+ * @public
+ */
+export interface CancelDurableExecutionJobRequest {
+  /**
+   * The name or ARN of the Lambda durable function. You can specify the function in one of the following formats:
+   *
+   * - Function name, such as `my-function` or `my-function:1` with a version.
+   * - Function ARN, such as `arn:aws:lambda:us-west-2:123456789012:function:my-function`.
+   * - Partial ARN, such as `123456789012:function:my-function`.
+   *
+   * You can append a version number or `$LATEST` to any of the formats. For a function that uses Lambda Managed Instances, you can also
+   * append `$LATEST.PUBLISHED`. You can't specify an alias. The length constraint applies only to the full ARN. If you specify only the
+   * function name, it is limited to 64 characters in length.
+   *
+   * You don't need to specify a version. If you do, and the job wasn't started for that version or covers all versions, this operation
+   * returns a `ResourceNotFoundException`.
+   *
+   * @public
+   */
+  FunctionName: string | undefined;
+
+  /**
+   * The ID of the job. `StopDurableExecutionsByFunction` returns this ID when it starts the job.
+   *
+   * @public
+   */
+  JobId: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface CancelDurableExecutionJobResponse {
+  /**
+   * The ID of the job.
+   *
+   * @public
+   */
+  JobId: string | undefined;
+
+  /**
+   * The status of the job: `CANCELLING` or `CANCELLED`.
+   *
+   * @public
+   */
+  JobStatus: DurableExecutionJobStatus | undefined;
+
+  /**
+   * The type of job.
+   *
+   * @public
+   */
+  JobType: DurableExecutionJobType | undefined;
 }
 
 /**
@@ -5155,7 +5237,8 @@ export interface CreateFunctionRequest {
   RuntimeConfig?: FunctionRuntimeConfig | undefined;
 
   /**
-   * The accelerator resource settings for a Lambda execution environment.
+   * The accelerator resource settings for a Lambda execution environment, including the amount of accelerator memory to allocate. To use an
+   * accelerator, the function must also have a capacity provider configuration (`CapacityProviderConfig`) for Lambda Managed Instances.
    *
    * @public
    */
@@ -5723,7 +5806,8 @@ export interface FunctionConfiguration {
   RuntimeConfig?: FunctionRuntimeConfig | undefined;
 
   /**
-   * The accelerator resource settings for a Lambda execution environment.
+   * The accelerator resource settings for a Lambda execution environment, including the amount of accelerator memory to allocate. To use an
+   * accelerator, the function must also have a capacity provider configuration (`CapacityProviderConfig`) for Lambda Managed Instances.
    *
    * @public
    */
@@ -5961,6 +6045,161 @@ export interface DeleteFunctionUrlConfigRequest {
    * @public
    */
   Qualifier?: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface GetDurableExecutionJobRequest {
+  /**
+   * The name or ARN of the Lambda durable function. You can specify the function in one of the following formats:
+   *
+   * - Function name, such as `my-function` or `my-function:1` with a version.
+   * - Function ARN, such as `arn:aws:lambda:us-west-2:123456789012:function:my-function`.
+   * - Partial ARN, such as `123456789012:function:my-function`.
+   *
+   * You can append a version number or `$LATEST` to any of the formats. For a function that uses Lambda Managed Instances, you can also
+   * append `$LATEST.PUBLISHED`. You can't specify an alias. The length constraint applies only to the full ARN. If you specify only the
+   * function name, it is limited to 64 characters in length.
+   *
+   * You don't need to specify a version. If you do, and the job wasn't started for that version or covers all versions, this operation
+   * returns a `ResourceNotFoundException`.
+   *
+   * @public
+   */
+  FunctionName: string | undefined;
+
+  /**
+   * The ID of the job. `StopDurableExecutionsByFunction` returns this ID when it starts the job.
+   *
+   * @public
+   */
+  JobId: string | undefined;
+}
+
+/**
+ * The filters and progress of a job that `StopDurableExecutionsByFunction` started. For more information, see [Stop job
+ * progress](https://docs.aws.amazon.com/lambda/latest/dg/durable-execution-jobs-stop.html#durable-execution-jobs-stop-progress).
+ *
+ * @public
+ */
+export interface StopDurableExecutionsByFunctionDetails {
+  /**
+   * The function version whose executions the job stops. This field isn't present for a job that covers all versions.
+   *
+   * @public
+   */
+  Qualifier?: string | undefined;
+
+  /**
+   * The statuses of the executions that the job stops.
+   *
+   * @public
+   */
+  ExecutionStatuses?: StopDurableExecutionsByFunctionStatusFilter[] | undefined;
+
+  /**
+   * The job stops only executions that started before this time. If you didn't specify `StartedBefore` in the request, this is the time
+   * when Lambda received the request.
+   *
+   * @public
+   */
+  StartedBefore?: Date | undefined;
+
+  /**
+   * Specifies whether the job is a dry run, which counts the matching executions without stopping them.
+   *
+   * @public
+   */
+  DryRun?: boolean | undefined;
+
+  /**
+   * The approximate number of executions that matched the filters when the job counted them, before it started stopping executions. While
+   * the job is counting, this value increases. Because executions can start, finish, or change status while the job runs, the number of
+   * executions that the job stops can differ from this count.
+   *
+   * @public
+   */
+  ApproximateExecutionsToStopCount?: number | undefined;
+
+  /**
+   * The number of executions that the job has stopped. This count also includes executions that had already finished when the job reached
+   * them, so it can be higher than the number of executions that the job changed to `STOPPED`. For a dry run, this value is 0.
+   *
+   * @public
+   */
+  StoppedExecutionCount?: number | undefined;
+
+  /**
+   * The reason that you specified when you started the job.
+   *
+   * @public
+   */
+  StopReason?: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface GetDurableExecutionJobResponse {
+  /**
+   * The ID of the job.
+   *
+   * @public
+   */
+  JobId: string | undefined;
+
+  /**
+   * The job has one of the following statuses:
+   *
+   * - `IN_PROGRESS` – The job is running. A job is active while its status is `IN_PROGRESS` or `CANCELLING`.
+   * - `CANCELLING` – A `CancelDurableExecutionJob` request is cancelling the job. The job then changes to `CANCELLED`, or to `COMPLETED`,
+   *   `FAILED`, or `TIMED_OUT` if it finishes before Lambda processes the cancellation.
+   * - `CANCELLED` – A `CancelDurableExecutionJob` request cancelled the job.
+   * - `COMPLETED` – The job processed every matching execution that it found.
+   * - `FAILED` – The job failed. For details, see `FailureReason` in the `GetDurableExecutionJob` response.
+   * - `TIMED_OUT` – The job didn't finish within 12 hours.
+   *
+   * @public
+   */
+  JobStatus: DurableExecutionJobStatus | undefined;
+
+  /**
+   * The type of job.
+   *
+   * @public
+   */
+  JobType: DurableExecutionJobType | undefined;
+
+  /**
+   * The date and time when the job started, in Unix timestamp format.
+   *
+   * @public
+   */
+  StartTimestamp: Date | undefined;
+
+  /**
+   * The date and time when the job finished, in Unix timestamp format. This field isn't present until the job reaches a final status.
+   *
+   * @public
+   */
+  EndTimestamp?: Date | undefined;
+
+  /**
+   * The reason that the job failed or timed out. This field is only present when the job status is `FAILED` or `TIMED_OUT`. For more
+   * information, see [Find out why a job
+   * failed](https://docs.aws.amazon.com/lambda/latest/dg/durable-execution-jobs-stop.html#durable-execution-jobs-stop-why-failed).
+   *
+   * @public
+   */
+  FailureReason?: string | undefined;
+
+  /**
+   * The filters and progress of a `StopDurableExecutionsByFunction` job.
+   *
+   * @public
+   */
+  StopDurableExecutionsByFunctionDetails?: StopDurableExecutionsByFunctionDetails | undefined;
 }
 
 /**
@@ -6957,6 +7196,164 @@ export interface InvokeWithResponseStreamResponse {
 /**
  * @public
  */
+export interface ListDurableExecutionJobsRequest {
+  /**
+   * The name or ARN of the Lambda durable function. You can specify the function in one of the following formats:
+   *
+   * - Function name, such as `my-function` or `my-function:1` with a version.
+   * - Function ARN, such as `arn:aws:lambda:us-west-2:123456789012:function:my-function`.
+   * - Partial ARN, such as `123456789012:function:my-function`.
+   *
+   * You can append a version number or `$LATEST` to any of the formats. For a function that uses Lambda Managed Instances, you can also
+   * append `$LATEST.PUBLISHED`. You can't specify an alias. The length constraint applies only to the full ARN. If you specify only the
+   * function name, it is limited to 64 characters in length.
+   *
+   * @public
+   */
+  FunctionName: string | undefined;
+
+  /**
+   * Return only the jobs that you started for this function version. Specify a version number or `$LATEST`. For a function that uses Lambda
+   * Managed Instances, you can also specify `$LATEST.PUBLISHED`. You can't specify an alias. If you also specify a version in
+   * `FunctionName`, the two values must match.
+   *
+   * @public
+   */
+  Qualifier?: string | undefined;
+
+  /**
+   * Return only the jobs that have one of these statuses. Each status can appear only once. Specify any of the following values:
+   *
+   * - `IN_PROGRESS` – The job is running. A job is active while its status is `IN_PROGRESS` or `CANCELLING`.
+   * - `CANCELLING` – A `CancelDurableExecutionJob` request is cancelling the job. The job then changes to `CANCELLED`, or to `COMPLETED`,
+   *   `FAILED`, or `TIMED_OUT` if it finishes before Lambda processes the cancellation.
+   * - `CANCELLED` – A `CancelDurableExecutionJob` request cancelled the job.
+   * - `COMPLETED` – The job processed every matching execution that it found.
+   * - `FAILED` – The job failed. For details, see `FailureReason` in the `GetDurableExecutionJob` response.
+   * - `TIMED_OUT` – The job didn't finish within 12 hours.
+   *
+   * @public
+   */
+  JobStatuses?: DurableExecutionJobStatus[] | undefined;
+
+  /**
+   * Return only the jobs of this type.
+   *
+   * @public
+   */
+  JobType?: DurableExecutionJobType | undefined;
+
+  /**
+   * Specifies whether to return only dry-run jobs (`true`) or only jobs that stop executions (`false`). If you don't specify this
+   * parameter, the response includes both.
+   *
+   * @public
+   */
+  DryRun?: boolean | undefined;
+
+  /**
+   * Specify the pagination token that's returned by a previous request to retrieve the next page of results. Use the same `FunctionName`,
+   * `Qualifier`, and filters as the previous request. A pagination token expires after 24 hours.
+   *
+   * @public
+   */
+  Marker?: string | undefined;
+
+  /**
+   * The maximum number of jobs to return (1-1000). The default is 100.
+   *
+   * @public
+   */
+  MaxItems?: number | undefined;
+}
+
+/**
+ * A summary of a job, including its ID, status, type, start and end times, function version, and whether it's a dry run. To get the job's
+ * details, call `GetDurableExecutionJob`.
+ *
+ * @public
+ */
+export interface DurableExecutionJob {
+  /**
+   * The ID of the job.
+   *
+   * @public
+   */
+  JobId: string | undefined;
+
+  /**
+   * The job has one of the following statuses:
+   *
+   * - `IN_PROGRESS` – The job is running. A job is active while its status is `IN_PROGRESS` or `CANCELLING`.
+   * - `CANCELLING` – A `CancelDurableExecutionJob` request is cancelling the job. The job then changes to `CANCELLED`, or to `COMPLETED`,
+   *   `FAILED`, or `TIMED_OUT` if it finishes before Lambda processes the cancellation.
+   * - `CANCELLED` – A `CancelDurableExecutionJob` request cancelled the job.
+   * - `COMPLETED` – The job processed every matching execution that it found.
+   * - `FAILED` – The job failed. For details, see `FailureReason` in the `GetDurableExecutionJob` response.
+   * - `TIMED_OUT` – The job didn't finish within 12 hours.
+   *
+   * @public
+   */
+  JobStatus: DurableExecutionJobStatus | undefined;
+
+  /**
+   * The type of job.
+   *
+   * @public
+   */
+  JobType: DurableExecutionJobType | undefined;
+
+  /**
+   * The date and time when the job started, in Unix timestamp format.
+   *
+   * @public
+   */
+  StartTimestamp: Date | undefined;
+
+  /**
+   * The date and time when the job finished, in Unix timestamp format. This field isn't present until the job reaches a final status.
+   *
+   * @public
+   */
+  EndTimestamp?: Date | undefined;
+
+  /**
+   * The function version that you started the job for. This field isn't present for a job that covers all versions.
+   *
+   * @public
+   */
+  Qualifier?: string | undefined;
+
+  /**
+   * Specifies whether the job is a dry run, which counts the matching executions without stopping them.
+   *
+   * @public
+   */
+  DryRun?: boolean | undefined;
+}
+
+/**
+ * @public
+ */
+export interface ListDurableExecutionJobsResponse {
+  /**
+   * A list of jobs.
+   *
+   * @public
+   */
+  Jobs: DurableExecutionJob[] | undefined;
+
+  /**
+   * The pagination token that's included if more results are available.
+   *
+   * @public
+   */
+  NextMarker?: string | undefined;
+}
+
+/**
+ * @public
+ */
 export interface ListDurableExecutionsByFunctionRequest {
   /**
    * The name or ARN of the Lambda function. You can specify a function name, a partial ARN, or a full ARN.
@@ -7661,6 +8058,103 @@ export interface PutRuntimeManagementConfigResponse {
 /**
  * @public
  */
+export interface StopDurableExecutionsByFunctionRequest {
+  /**
+   * The name or ARN of the Lambda durable function. You can specify the function in one of the following formats:
+   *
+   * - Function name, such as `my-function` or `my-function:1` with a version.
+   * - Function ARN, such as `arn:aws:lambda:us-west-2:123456789012:function:my-function`.
+   * - Partial ARN, such as `123456789012:function:my-function`.
+   *
+   * You can append a version number or `$LATEST` to any of the formats. For a function that uses Lambda Managed Instances, you can also
+   * append `$LATEST.PUBLISHED`. You can't specify an alias. The length constraint applies only to the full ARN. If you specify only the
+   * function name, it is limited to 64 characters in length.
+   *
+   * @public
+   */
+  FunctionName: string | undefined;
+
+  /**
+   * The statuses of the executions to stop. Specify `RUNNING`, `PAUSED`, or both. Each status can appear only once. The job doesn't stop
+   * executions in other statuses, including `PAUSING`.
+   *
+   * @public
+   */
+  ExecutionStatuses: StopDurableExecutionsByFunctionStatusFilter[] | undefined;
+
+  /**
+   * The function version whose executions to stop. Specify a version number or `$LATEST`. For a function that uses Lambda Managed
+   * Instances, you can also specify `$LATEST.PUBLISHED`. You can't specify an alias. If you also specify a version in `FunctionName`, the
+   * two values must match. If you don't specify a version, the job stops the executions of all versions.
+   *
+   * @public
+   */
+  Qualifier?: string | undefined;
+
+  /**
+   * Stop only executions that started before this time. The default is the time when Lambda receives the request, so the job doesn't stop
+   * executions that start after you call this operation. Specify the time in Unix timestamp format. To allow for clock differences, the
+   * value can be up to 15 minutes later than the current time.
+   *
+   * @public
+   */
+  StartedBefore?: Date | undefined;
+
+  /**
+   * A description of why you're stopping the executions. `GetDurableExecutionJob` returns this value. Lambda doesn't add it to the stopped
+   * executions. Don't include sensitive information.
+   *
+   * @public
+   */
+  StopReason?: string | undefined;
+
+  /**
+   * Specifies whether to count the executions that match the filters without stopping them. `GetDurableExecutionJob` returns the count in
+   * `ApproximateExecutionsToStopCount`. A dry-run job counts toward the same job limits as a job that stops executions. The default value
+   * is `false`. For more information, see [Preview a stop job with a dry
+   * run](https://docs.aws.amazon.com/lambda/latest/dg/durable-execution-jobs-stop.html#durable-execution-jobs-stop-dry-run).
+   *
+   * @public
+   */
+  DryRun?: boolean | undefined;
+}
+
+/**
+ * @public
+ */
+export interface StopDurableExecutionsByFunctionResponse {
+  /**
+   * The ID of the job. Use this ID to get or cancel the job.
+   *
+   * @public
+   */
+  JobId: string | undefined;
+
+  /**
+   * The status of the job. A new job has the status `IN_PROGRESS`.
+   *
+   * @public
+   */
+  JobStatus: DurableExecutionJobStatus | undefined;
+
+  /**
+   * The type of job.
+   *
+   * @public
+   */
+  JobType: DurableExecutionJobType | undefined;
+
+  /**
+   * The date and time when the job started, in Unix timestamp format.
+   *
+   * @public
+   */
+  StartTimestamp: Date | undefined;
+}
+
+/**
+ * @public
+ */
 export interface UpdateFunctionCodeRequest {
   /**
    * The name or ARN of the Lambda function.
@@ -7980,7 +8474,8 @@ export interface UpdateFunctionConfigurationRequest {
   RuntimeConfig?: FunctionRuntimeConfig | undefined;
 
   /**
-   * The accelerator resource settings for a Lambda execution environment.
+   * The accelerator resource settings for a Lambda execution environment, including the amount of accelerator memory to allocate. To use an
+   * accelerator, the function must also have a capacity provider configuration (`CapacityProviderConfig`) for Lambda Managed Instances.
    *
    * @public
    */
@@ -10038,103 +10533,3 @@ export interface SendDurableExecutionCallbackSuccessRequest {
  * @public
  */
 export interface SendDurableExecutionCallbackSuccessResponse {}
-
-/**
- * @public
- */
-export interface TagResourceRequest {
-  /**
-   * The resource's Amazon Resource Name (ARN). Note: Lambda does not support adding tags to versions or aliases, for example function
-   * versions or function aliases.
-   *
-   * @public
-   */
-  Resource: string | undefined;
-
-  /**
-   * A list of tags to apply to the resource.
-   *
-   * @public
-   */
-  Tags: Record<string, string> | undefined;
-}
-
-/**
- * @public
- */
-export interface UntagResourceRequest {
-  /**
-   * The resource's Amazon Resource Name (ARN). Note: Lambda does not support removing tags from versions or aliases, for example function
-   * versions or function aliases.
-   *
-   * @public
-   */
-  Resource: string | undefined;
-
-  /**
-   * A list of tag keys to remove from the resource.
-   *
-   * @public
-   */
-  TagKeys: string[] | undefined;
-}
-
-/**
- * @public
- */
-export interface UpdateFunctionEventInvokeConfigRequest {
-  /**
-   * The name or ARN of the Lambda function, version, or alias.
-   *
-   * **Name formats**
-   *
-   * - **Function name** - `my-function` (name-only), `my-function:v1` (with alias).
-   * - **Function ARN** - `arn:aws:lambda:us-west-2:123456789012:function:my-function`.
-   * - **Partial ARN** - `123456789012:function:my-function`.
-   *
-   * You can append a version number or alias to any of the formats. The length constraint applies only to the full ARN. If you specify only
-   * the function name, it is limited to 64 characters in length.
-   *
-   * @public
-   */
-  FunctionName: string | undefined;
-
-  /**
-   * A version number or alias name.
-   *
-   * @public
-   */
-  Qualifier?: string | undefined;
-
-  /**
-   * The maximum number of times to retry when the function returns an error.
-   *
-   * @public
-   */
-  MaximumRetryAttempts?: number | undefined;
-
-  /**
-   * The maximum age of a request that Lambda sends to a function for processing.
-   *
-   * @public
-   */
-  MaximumEventAgeInSeconds?: number | undefined;
-
-  /**
-   * A destination for events after they have been sent to a function for processing.
-   *
-   * **Destinations**
-   *
-   * - **Function** - The Amazon Resource Name (ARN) of a Lambda function.
-   * - **Queue** - The ARN of a standard SQS queue.
-   * - **Bucket** - The ARN of an Amazon S3 bucket.
-   * - **Topic** - The ARN of a standard SNS topic.
-   * - **Event Bus** - The ARN of an Amazon EventBridge event bus.
-   *
-   * > **Note:** S3 buckets are supported only for on-failure destinations. To retain records of successful invocations, use another
-   * > destination type.
-   *
-   * @public
-   */
-  DestinationConfig?: DestinationConfig | undefined;
-}
