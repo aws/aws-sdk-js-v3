@@ -3,6 +3,17 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [3.1192.0](https://github.com/aws/aws-sdk-js-v3/compare/v3.1191.0...v3.1192.0) (2026-12-16)
+
+
+### Features
+
+* **client-bedrock-agentcore-control:** You can now configure when AgentCore Identity refreshes access tokens for custom OAuth2 credential providers based on the configured refreshBeforeExpirySeconds value. ([e06d288](https://github.com/aws/aws-sdk-js-v3/commit/e06d288b6ff5a04f95f0ae1be03398d3f809a8f8))
+
+
+
+
+
 # [3.1191.0](https://github.com/aws/aws-sdk-js-v3/compare/v3.1190.0...v3.1191.0) (2026-12-15)
 
 

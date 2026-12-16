@@ -3,6 +3,17 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [3.1192.0](https://github.com/aws/aws-sdk-js-v3/compare/v3.1191.0...v3.1192.0) (2026-12-16)
+
+
+### Features
+
+* **client-ec2:** Amazon EC2 adds support for setting the maximum number of inbound or outbound rules for each security group, overriding the account-level quota. Set the MaxRules parameter with CreateSecurityGroup or the new ModifySecurityGroupAttribute API, and use ResetSecurityGroupAttribute to remove it. ([b529d2e](https://github.com/aws/aws-sdk-js-v3/commit/b529d2ecf39ffc8535cb2148751e812758203c4e))
+
+
+
+
+
 # [3.1191.0](https://github.com/aws/aws-sdk-js-v3/compare/v3.1190.0...v3.1191.0) (2026-12-15)
 
 **Note:** Version bump only for package @aws-sdk/client-ec2

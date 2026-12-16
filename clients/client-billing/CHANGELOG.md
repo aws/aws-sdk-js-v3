@@ -3,6 +3,17 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [3.1192.0](https://github.com/aws/aws-sdk-js-v3/compare/v3.1191.0...v3.1192.0) (2026-12-16)
+
+
+### Features
+
+* **client-billing:** Adds ServiceQuotaExceededException to TagResource, returned when a resource has too many tags. Updates the ListBillingViewSegments documentation to list the supported billing view types. ([16bdd27](https://github.com/aws/aws-sdk-js-v3/commit/16bdd279ef8328c28a6142f28094c38178dbd7fa))
+
+
+
+
+
 # [3.1191.0](https://github.com/aws/aws-sdk-js-v3/compare/v3.1190.0...v3.1191.0) (2026-12-15)
 
 **Note:** Version bump only for package @aws-sdk/client-billing

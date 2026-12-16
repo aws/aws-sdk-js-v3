@@ -3,6 +3,36 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [3.1192.0](https://github.com/aws/aws-sdk-js-v3/compare/v3.1191.0...v3.1192.0) (2026-12-16)
+
+
+### Bug Fixes
+
+* **core:** lazily evaluate sensitive log filters ([#8392](https://github.com/aws/aws-sdk-js-v3/issues/8392)) ([770956e](https://github.com/aws/aws-sdk-js-v3/commit/770956eba18c0d36d7c258b91c9b3acd9c63fdbf))
+
+
+### Features
+
+* **client-acm:** AWS Certificate Manager now supports the Automatic Certificate Management Environment (ACME) protocol in the AWS China (Beijing) and AWS China (Ningxia) Regions. ([ab4574d](https://github.com/aws/aws-sdk-js-v3/commit/ab4574d59cfd6ec156e470c992128cfe105b4b77))
+* **client-bedrock-agentcore-control:** You can now configure when AgentCore Identity refreshes access tokens for custom OAuth2 credential providers based on the configured refreshBeforeExpirySeconds value. ([e06d288](https://github.com/aws/aws-sdk-js-v3/commit/e06d288b6ff5a04f95f0ae1be03398d3f809a8f8))
+* **client-billing:** Adds ServiceQuotaExceededException to TagResource, returned when a resource has too many tags. Updates the ListBillingViewSegments documentation to list the supported billing view types. ([16bdd27](https://github.com/aws/aws-sdk-js-v3/commit/16bdd279ef8328c28a6142f28094c38178dbd7fa))
+* **client-cleanrooms:** This release adds support for the CR.8X worker type for PySpark jobs (32 vCPU). ([cfa8697](https://github.com/aws/aws-sdk-js-v3/commit/cfa8697b0a202c937b39d20ab0ec7853b8775860))
+* **client-cloudwatch-logs:** Adds OTLP endpoint support for CloudWatch Logs subscription filters which enables users to deliver Logs and Traces stored in CloudWatch to OTLP compatible endpoints ([5ebc445](https://github.com/aws/aws-sdk-js-v3/commit/5ebc44562ac98a3fd7a00c91a9793dc84624238f))
+* **client-codebuild:** Adding Lambda MicroVM as a new compute Option in AWS CodeBuild ([adc978f](https://github.com/aws/aws-sdk-js-v3/commit/adc978f26345322c4f7048ed0e3a24cd3c769689))
+* **client-deadline:** AWS Deadline Cloud now tracks worker compute costs that accrue outside of job sessions, including worker startup, shutdown, and idle time between sessions. Customer can see idle worker costs shown separately from in-session costs in Usage Explorer. ([de12888](https://github.com/aws/aws-sdk-js-v3/commit/de128886e80fba3372004167854cb26459773d79))
+* **client-ec2:** Amazon EC2 adds support for setting the maximum number of inbound or outbound rules for each security group, overriding the account-level quota. Set the MaxRules parameter with CreateSecurityGroup or the new ModifySecurityGroupAttribute API, and use ResetSecurityGroupAttribute to remove it. ([b529d2e](https://github.com/aws/aws-sdk-js-v3/commit/b529d2ecf39ffc8535cb2148751e812758203c4e))
+* **client-ecs:** Managed Instances now lets you configure the volume type, IOPS, and throughput of the Amazon EBS data volume on each instance. Match storage performance to your containerized workloads, speeding up I-O-intensive apps while avoiding paying for performance you don't need. ([1bdf80c](https://github.com/aws/aws-sdk-js-v3/commit/1bdf80ce9fe37ebfe7e17c18dc8fab33f78c7fa6))
+* **client-lambda:** AWS Lambda durable functions now supports stopping durable executions in bulk. The new StopDurableExecutionsByFunction API starts a background job that you can track with GetDurableExecutionJob and ListDurableExecutionJobs and cancel with CancelDurableExecutionJob. ([3bd66ba](https://github.com/aws/aws-sdk-js-v3/commit/3bd66ba79b4de6ae645c027f2a54f031710c924f))
+* **client-payment-cryptography-data:** Adds a stored PIN block comparison method to VerifyPinData, which verifies a PIN by comparing the incoming encrypted PIN block with a stored encrypted PIN block. Supports ISO Format 0, 3, and 4 PIN blocks, including mixed formats. ([5f08820](https://github.com/aws/aws-sdk-js-v3/commit/5f088204d614687e24303b50eefab35cdeed0b2d))
+* **client-route-53:** Amazon Route 53 now supports the South America (Chile) Region (sa-west-1) for latency records, geoproximity records, and private DNS for Amazon VPCs in that region. ([89c077e](https://github.com/aws/aws-sdk-js-v3/commit/89c077eabec2d3da65d2c2b27425aa9d14157c50))
+* **client-sagemaker:** Adds numeric performance targets to SageMaker AI recommendation jobs. In CreateAIRecommendationJob, set a target for latency, throughput or cost per million tokens and cap accelerators per instance type. Each recommendation reports whether it meets the target, its estimated cost and routing. ([db90107](https://github.com/aws/aws-sdk-js-v3/commit/db901075f1ffeb612ce7ec10a14e1f8e5e3e195a))
+* **client-sesv2:** Adds the GetHealth, GetRecommendation, UpdateRecommendation, ListRecommendationEvents and CreateDnsSetupUrl APIs, adds contact attribute schemas to the CreateContactList and UpdateContactList APIs, and adds contact attribute filters to the ListContacts API. ([6e7ac7d](https://github.com/aws/aws-sdk-js-v3/commit/6e7ac7dfe636cd961ad964d804c32f870a809103))
+* **clients:** update client endpoints as of 2026-12-16 ([e686712](https://github.com/aws/aws-sdk-js-v3/commit/e686712ae6cfcc49e67e61df29670f878942d084))
+
+
+
+
+
 # [3.1191.0](https://github.com/aws/aws-sdk-js-v3/compare/v3.1190.0...v3.1191.0) (2026-12-15)
 
 

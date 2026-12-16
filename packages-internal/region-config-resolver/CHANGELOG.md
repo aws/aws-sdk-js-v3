@@ -70,6 +70,13 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 
 
 
+
+# 3.972.68 (2026-12-16)
+### Chores
+* **region-config-resolver:** update dependencies.
+
+
+
 # 3.972.67 (2026-12-14)
 ### Chores
 * **region-config-resolver:** update dependencies.

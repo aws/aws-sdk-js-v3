@@ -13,6 +13,13 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 
 
 
+
+# 3.996.11 (2026-12-16)
+### Chores
+* use caret ranges for internal deps ([#8482](https://github.com/aws/aws-sdk-js-v3/issues/8482)) ([da5dec9](https://github.com/aws/aws-sdk-js-v3/commit/da5dec94ab0cfb82027ae1ea618682d6d3ab93b5))
+
+
+
 # 3.996.10 (2026-12-07)
 ### Bug Fixes
 * **util-dynamodb:** preserve __proto__ attributes during conversion ([#8395](https://github.com/aws/aws-sdk-js-v3/issues/8395)) ([976fd2a](https://github.com/aws/aws-sdk-js-v3/commit/976fd2ac5366f1b7eb0ebffce7da5f1f767f703b))

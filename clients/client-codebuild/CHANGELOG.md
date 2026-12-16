@@ -3,6 +3,17 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [3.1192.0](https://github.com/aws/aws-sdk-js-v3/compare/v3.1191.0...v3.1192.0) (2026-12-16)
+
+
+### Features
+
+* **client-codebuild:** Adding Lambda MicroVM as a new compute Option in AWS CodeBuild ([adc978f](https://github.com/aws/aws-sdk-js-v3/commit/adc978f26345322c4f7048ed0e3a24cd3c769689))
+
+
+
+
+
 # [3.1191.0](https://github.com/aws/aws-sdk-js-v3/compare/v3.1190.0...v3.1191.0) (2026-12-15)
 
 **Note:** Version bump only for package @aws-sdk/client-codebuild

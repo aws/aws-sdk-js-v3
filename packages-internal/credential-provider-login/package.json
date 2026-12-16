@@ -1,6 +1,6 @@
 {
   "name": "@aws-sdk/credential-provider-login",
-  "version": "3.973.0",
+  "version": "3.973.1",
   "description": "AWS credential provider that sources credentials from aws login cached tokens",
   "keywords": [
     "aws",
@@ -45,8 +45,8 @@
     "test:watch": "yarn g:vitest watch"
   },
   "dependencies": {
-    "@aws-sdk/core": "workspace:^3.982.0",
-    "@aws-sdk/nested-clients": "workspace:^3.998.8",
+    "@aws-sdk/core": "workspace:^3.982.1",
+    "@aws-sdk/nested-clients": "workspace:^3.998.9",
     "@aws-sdk/types": "workspace:^3.975.2",
     "@smithy/core": "^3.43.1",
     "@smithy/types": "^4.21.0",

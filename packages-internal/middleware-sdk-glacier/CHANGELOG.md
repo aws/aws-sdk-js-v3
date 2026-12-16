@@ -43,6 +43,13 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 
 
 
+
+# 3.972.41 (2026-12-15)
+### Chores
+* **codegen:** sync for doc markdown conversion and protocol test fixes ([#8483](https://github.com/aws/aws-sdk-js-v3/issues/8483)) ([f461c4e](https://github.com/aws/aws-sdk-js-v3/commit/f461c4ef922e4a975a1c874aa22fa33f0018b1eb))
+
+
+
 # 3.972.40 (2026-12-10)
 ### Bug Fixes
 * **client-glacier:** enable Glacier body hashing for Uint8Array payloads ([#8470](https://github.com/aws/aws-sdk-js-v3/issues/8470)) ([f59c97d](https://github.com/aws/aws-sdk-js-v3/commit/f59c97d168277cb39be5714b3e5225e2b5627725))

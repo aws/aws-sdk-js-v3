@@ -43,6 +43,13 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 
 
 
+
+# 3.972.41 (2026-12-15)
+### Chores
+* **codegen:** sync for doc markdown conversion and protocol test fixes ([#8483](https://github.com/aws/aws-sdk-js-v3/issues/8483)) ([f461c4e](https://github.com/aws/aws-sdk-js-v3/commit/f461c4ef922e4a975a1c874aa22fa33f0018b1eb))
+
+
+
 # 3.972.40 (2026-12-04)
 ### Chores
 * **codegen:** sync for credential invalidation retry and imds ([#8459](https://github.com/aws/aws-sdk-js-v3/issues/8459)) ([4230a51](https://github.com/aws/aws-sdk-js-v3/commit/4230a51b8e438c0d04fae83a17853311031d2843))

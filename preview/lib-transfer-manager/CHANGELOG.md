@@ -28,6 +28,14 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 
 
 
+
+# 0.2.16 (2026-12-16)
+### Chores
+* use caret ranges for internal deps ([#8482](https://github.com/aws/aws-sdk-js-v3/issues/8482)) ([da5dec9](https://github.com/aws/aws-sdk-js-v3/commit/da5dec94ab0cfb82027ae1ea618682d6d3ab93b5))
+* **codegen:** sync for doc markdown conversion and protocol test fixes ([#8483](https://github.com/aws/aws-sdk-js-v3/issues/8483)) ([f461c4e](https://github.com/aws/aws-sdk-js-v3/commit/f461c4ef922e4a975a1c874aa22fa33f0018b1eb))
+
+
+
 # 0.2.15 (2026-12-14)
 ### Chores
 * **lib-transfer-manager:** update dependencies.

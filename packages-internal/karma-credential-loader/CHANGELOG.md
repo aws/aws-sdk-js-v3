@@ -105,6 +105,13 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 
 
 
+
+# 3.972.103 (2026-12-16)
+### Chores
+* **karma-credential-loader:** update dependencies.
+
+
+
 # 3.972.102 (2026-12-14)
 ### Chores
 * **karma-credential-loader:** update dependencies.
