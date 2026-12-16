@@ -1258,5 +1258,39 @@ describe(Upload.name, () => {
         body.destroy();
       }
     });
+
+    it("rejects with the part error and does not abort when leavePartsOnError=true", async () => {
+      const partError = new Error("UploadPart 2 failed");
+      vi.mocked(UploadPartCommand).mockReset();
+      vi.mocked(UploadPartCommand).mockImplementation(function (input: any) {
+        return { partNumber: input.PartNumber };
+      } as any);
+      vi.mocked(AbortMultipartUploadCommand).mockImplementation(function () {
+        return abortCommand;
+      } as any);
+
+      const client = new S3({});
+      client.send = vi.fn().mockImplementation(async (command) => {
+        if (command.partNumber === 2) {
+          throw partError;
+        }
+        if (command.partNumber) {
+          return { ETag: `etag-${command.partNumber}` };
+        }
+        return command;
+      });
+
+      const body = new PassThrough();
+      body.write(Buffer.alloc(2 * DEFAULT_PART_SIZE + 1));
+
+      try {
+        await expect(
+          new Upload({ client, params: { ...params, Body: body }, leavePartsOnError: true }).done()
+        ).rejects.toBe(partError);
+        expect(client.send).not.toHaveBeenCalledWith(abortCommand);
+      } finally {
+        body.destroy();
+      }
+    });
   });
 });
