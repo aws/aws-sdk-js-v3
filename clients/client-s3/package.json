@@ -67,7 +67,7 @@
     "tslib": "^2.6.2"
   },
   "devDependencies": {
-    "@aws-sdk/signature-v4-crt": "workspace:3.1191.0",
+    "@aws-sdk/signature-v4-crt": "workspace:^3.1191.0",
     "@smithy/snapshot-testing": "^2.4.1",
     "@tsconfig/node20": "20.1.8",
     "@types/node": "^20.14.8",

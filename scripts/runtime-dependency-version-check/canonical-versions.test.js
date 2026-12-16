@@ -5,17 +5,20 @@ const { findWorkspaceReferences, isCanonicalInternalVersion, isPreviewVersion } 
 
 describe("isCanonicalInternalVersion", () => {
   it("requires the workspace protocol before publishing", () => {
-    assert.equal(isCanonicalInternalVersion("workspace:3.1.0", "3.1.0", false), true);
     assert.equal(isCanonicalInternalVersion("workspace:^3.1.0", "3.1.0", false), true);
     assert.equal(isCanonicalInternalVersion("3.1.0", "3.1.0", false), false);
     assert.equal(isCanonicalInternalVersion("^3.1.0", "3.1.0", false), false);
   });
 
   it("forbids the workspace protocol when publishing", () => {
-    assert.equal(isCanonicalInternalVersion("3.1.0", "3.1.0", true), true);
     assert.equal(isCanonicalInternalVersion("^3.1.0", "3.1.0", true), true);
     assert.equal(isCanonicalInternalVersion("workspace:3.1.0", "3.1.0", true), false);
     assert.equal(isCanonicalInternalVersion("workspace:^3.1.0", "3.1.0", true), false);
+  });
+
+  it("requires a caret range in both modes", () => {
+    assert.equal(isCanonicalInternalVersion("workspace:3.1.0", "3.1.0", false), false);
+    assert.equal(isCanonicalInternalVersion("3.1.0", "3.1.0", true), false);
   });
 
   it("rejects a version that differs from the monorepo version in both modes", () => {

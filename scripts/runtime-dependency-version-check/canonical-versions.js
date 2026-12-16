@@ -2,6 +2,7 @@ const DEPENDENCY_SECTIONS = ["dependencies", "devDependencies", "peerDependencie
 
 /**
  * Before publishing, update:versions:current has replaced the workspace protocol with real versions.
+ * Internal dependencies use a caret range of the monorepo version.
  *
  * @param {string} version declared version of an @aws-sdk/* dependency.
  * @param {string} canonicalVersion version of that package in the monorepo.
@@ -9,9 +10,7 @@ const DEPENDENCY_SECTIONS = ["dependencies", "devDependencies", "peerDependencie
  * @returns {boolean}
  */
 const isCanonicalInternalVersion = (version, canonicalVersion, prepublish) =>
-  prepublish
-    ? version === canonicalVersion || version === `^${canonicalVersion}`
-    : version === `workspace:${canonicalVersion}` || version === `workspace:^${canonicalVersion}`;
+  version === (prepublish ? `^${canonicalVersion}` : `workspace:^${canonicalVersion}`);
 
 /**
  * npm publish uploads package.json as is, and consumers cannot install a workspace: range.

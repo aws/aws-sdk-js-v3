@@ -187,7 +187,8 @@ function checkVersions() {
       for (const v of Object.keys(versions)) {
         if (!isCanonicalInternalVersion(v, localCanonicalVersions[pkg], prepublish)) {
           nonCanonicalVersions.push(
-            `${pkg}: use of ${v} is non-canonical with version in monorepo (${localCanonicalVersions[pkg]}).`
+            `${pkg}: use of ${v} is non-canonical with version in monorepo (${localCanonicalVersions[pkg]}). ` +
+              `Use ${prepublish ? "" : "workspace:"}^${localCanonicalVersions[pkg]}.`
           );
         }
       }
