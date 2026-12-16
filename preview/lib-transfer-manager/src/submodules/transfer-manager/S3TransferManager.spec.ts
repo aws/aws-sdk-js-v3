@@ -1140,8 +1140,9 @@ describe("S3TransferManager Unit Tests", () => {
         true
       );
 
-      const buildDataSource = threadedMultipartUpload.mock.calls[0][2] as (...args: any[]) => any;
-      const dataSource = buildDataSource();
+      const getParts = threadedMultipartUpload.mock.calls[0][2] as (...args: any[]) => AsyncIterable<any>;
+      const { value: firstPart } = await getParts()[Symbol.asyncIterator]().next();
+      const dataSource = firstPart.dataSource;
       expect(dataSource).toMatchObject({
         type: "sharedBuffer",
         sharedBuffer,
@@ -1207,8 +1208,9 @@ describe("S3TransferManager Unit Tests", () => {
         true
       );
 
-      const buildDataSource = threadedMultipartUpload.mock.calls[0][2] as (...args: any[]) => any;
-      const dataSource = buildDataSource();
+      const getParts = threadedMultipartUpload.mock.calls[0][2] as (...args: any[]) => AsyncIterable<any>;
+      const { value: firstPart } = await getParts()[Symbol.asyncIterator]().next();
+      const dataSource = firstPart.dataSource;
       expect(dataSource.sharedBuffer).not.toBe(body.buffer);
       expect(dataSource.startOffset).toBe(0);
       expect(Array.from(new Uint8Array(dataSource.sharedBuffer))).toEqual([1, 2, 3, 4]);
@@ -1510,6 +1512,438 @@ describe("S3TransferManager Unit Tests", () => {
 
       const createCalls = sendCalls.filter((c: any) => c.constructor?.name === "CreateMultipartUploadCommand");
       expect(createCalls[0].input.ChecksumAlgorithm).toBe("CRC32");
+    });
+  });
+
+  describe("Threaded multipart upload of a stream body", () => {
+    const MiB = 1024 * 1024;
+    const PART_SIZE = 5 * MiB;
+
+    // Bytes differ between any two parts, so a part sent under the wrong number is detected.
+    const createSourceBytes = (length: number) => {
+      const bytes = new Uint8Array(length);
+      for (let i = 0; i < length; i++) {
+        bytes[i] = (i + (i >>> 16) * 13) & 0xff;
+      }
+      return bytes;
+    };
+
+    const createSource = (bytes: Uint8Array, chunkSize: number) => {
+      const source = { bytesRead: 0 };
+      async function* read() {
+        for (let offset = 0; offset < bytes.byteLength; offset += chunkSize) {
+          const chunk = bytes.subarray(offset, offset + chunkSize);
+          source.bytesRead += chunk.byteLength;
+          yield chunk;
+        }
+      }
+      return Object.assign(source, { body: read() });
+    };
+
+    interface PartAttempt {
+      key: string;
+      partNumber: number;
+      contentLength: number;
+      buffer: SharedArrayBuffer;
+      bytes: Uint8Array;
+    }
+
+    const createStreamClient = (onUploadPart?: (attempt: PartAttempt, attempts: PartAttempt[]) => Promise<void>) => {
+      const attempts: PartAttempt[] = [];
+      const received = new Map<string, Map<number, Uint8Array>>();
+      const stats = { inFlight: 0, maxInFlight: 0 };
+      const send = vi.fn(async (command: any, options: any) => {
+        const commandName = command.constructor?.name ?? "";
+        if (commandName === "CreateMultipartUploadCommand") {
+          return { UploadId: `upload-${command.input.Key}`, $metadata: {} };
+        }
+        if (commandName === "UploadPartCommand") {
+          const { sharedBuffer, length } = options.dataSource;
+          // Copy now, because the buffer is reused once this part finishes.
+          const attempt: PartAttempt = {
+            key: command.input.Key,
+            partNumber: command.input.PartNumber,
+            contentLength: command.input.ContentLength,
+            buffer: sharedBuffer,
+            bytes: new Uint8Array(sharedBuffer, 0, length).slice(),
+          };
+          attempts.push(attempt);
+          stats.inFlight++;
+          stats.maxInFlight = Math.max(stats.maxInFlight, stats.inFlight);
+          try {
+            await onUploadPart?.(attempt, attempts);
+          } finally {
+            stats.inFlight--;
+          }
+          // A worker reads the buffer until the request finishes, so it must not change before then.
+          expect(Buffer.from(sharedBuffer, 0, length).equals(attempt.bytes)).toBe(true);
+          if (!received.has(attempt.key)) {
+            received.set(attempt.key, new Map());
+          }
+          received.get(attempt.key)!.set(attempt.partNumber, attempt.bytes);
+          return { ETag: `"etag-${attempt.partNumber}"`, ChecksumCRC32: "abc==", $metadata: {} };
+        }
+        if (commandName === "CompleteMultipartUploadCommand") {
+          return { ETag: '"final-etag"', $metadata: {} };
+        }
+        return { $metadata: {} };
+      });
+      const commandNames = () => send.mock.calls.map(([command]: any[]) => command.constructor?.name);
+      const assemble = (key: string) => {
+        const parts = received.get(key) ?? new Map<number, Uint8Array>();
+        const ordered = [...parts.keys()].sort((a, b) => a - b).map((partNumber) => parts.get(partNumber)!);
+        return Buffer.concat(ordered);
+      };
+      return {
+        client: { send, config: { maxAttempts: () => 3 } } as any,
+        send,
+        attempts,
+        stats,
+        commandNames,
+        assemble,
+      };
+    };
+
+    const createTransferManager = (client: any, config: Record<string, number> = {}) =>
+      new S3TransferManager({
+        s3: client,
+        workerThreadCount: 2,
+        targetPartSizeBytes: PART_SIZE,
+        multipartUploadThresholdBytes: PART_SIZE,
+        ...config,
+      }) as any;
+
+    const tick = () => new Promise((resolve) => setTimeout(resolve, 10));
+
+    it("uploads each part's bytes under its part number when parts finish out of order", async () => {
+      const bytes = createSourceBytes(21 * MiB);
+      const source = createSource(bytes, 3 * MiB + 1);
+      const { client, send, attempts, assemble } = createStreamClient(async ({ partNumber }) => {
+        await new Promise((resolve) => setTimeout(resolve, (6 - partNumber) * 5));
+      });
+      const tm = createTransferManager(client, { maxConcurrentUploads: 3 });
+      const threadedUploadInPartsFromStream = vi.spyOn(tm, "threadedUploadInPartsFromStream");
+
+      await tm.upload({ Bucket: "test-bucket", Key: "stream.bin", Body: source.body, ContentLength: bytes.byteLength });
+
+      expect(threadedUploadInPartsFromStream).toHaveBeenCalledTimes(1);
+      expect(assemble("stream.bin").equals(Buffer.from(bytes))).toBe(true);
+      expect(attempts.map(({ partNumber, contentLength }) => [partNumber, contentLength])).toEqual([
+        [1, PART_SIZE],
+        [2, PART_SIZE],
+        [3, PART_SIZE],
+        [4, PART_SIZE],
+        [5, MiB],
+      ]);
+      const complete = send.mock.calls.find(
+        ([command]: any[]) => command.constructor?.name === "CompleteMultipartUploadCommand"
+      )![0];
+      expect(complete.input.MultipartUpload.Parts.map((part: any) => part.PartNumber)).toEqual([1, 2, 3, 4, 5]);
+      expect(complete.input.MpuObjectSize).toBe(bytes.byteLength);
+    });
+
+    it("holds at most maxInMemoryBytes / partSize parts and stops reading the body while they upload", async () => {
+      const bytes = createSourceBytes(30 * MiB);
+      const chunkSize = MiB;
+      const source = createSource(bytes, chunkSize);
+      let openGate!: () => void;
+      const gate = new Promise<void>((resolve) => {
+        openGate = resolve;
+      });
+      const { client, attempts, stats, assemble } = createStreamClient(() => gate);
+      const tm = createTransferManager(client, { maxConcurrentUploads: 8, maxInMemoryBytes: 2 * PART_SIZE });
+
+      const upload = tm.upload({
+        Bucket: "test-bucket",
+        Key: "limited.bin",
+        Body: source.body,
+        ContentLength: bytes.byteLength,
+      });
+      while (attempts.length < 2) {
+        await tick();
+      }
+      await tick();
+
+      expect(attempts.length).toBe(2);
+      // The reader takes one more chunk before it waits for a free buffer.
+      expect(source.bytesRead).toBeLessThanOrEqual(2 * PART_SIZE + chunkSize);
+
+      openGate();
+      await upload;
+      expect(new Set(attempts.map(({ buffer }) => buffer)).size).toBe(2);
+      expect(stats.maxInFlight).toBe(2);
+      expect(assemble("limited.bin").equals(Buffer.from(bytes))).toBe(true);
+    });
+
+    it("uploads one part at a time when maxInMemoryBytes is smaller than a part", async () => {
+      const bytes = createSourceBytes(12 * MiB);
+      const { client, attempts, stats, assemble } = createStreamClient();
+      const tm = createTransferManager(client, { maxInMemoryBytes: MiB });
+
+      await tm.upload({
+        Bucket: "test-bucket",
+        Key: "one.bin",
+        Body: createSource(bytes, MiB).body,
+        ContentLength: bytes.byteLength,
+      });
+
+      expect(attempts.length).toBe(3);
+      expect(new Set(attempts.map(({ buffer }) => buffer)).size).toBe(1);
+      expect(stats.maxInFlight).toBe(1);
+      expect(assemble("one.bin").equals(Buffer.from(bytes))).toBe(true);
+    });
+
+    it("retries a part from the same buffer without reading the body again", async () => {
+      const bytes = createSourceBytes(15 * MiB);
+      const source = createSource(bytes, MiB);
+      const { client, attempts, assemble } = createStreamClient(async ({ partNumber }, all) => {
+        if (partNumber === 2 && all.filter((attempt) => attempt.partNumber === 2).length === 1) {
+          throw Object.assign(new Error("socket hang up"), { code: "ECONNRESET" });
+        }
+      });
+      const tm = createTransferManager(client);
+      vi.spyOn(tm, "waitForWorkerUploadRetry").mockResolvedValue(undefined);
+
+      await tm.upload({ Bucket: "test-bucket", Key: "retry.bin", Body: source.body, ContentLength: bytes.byteLength });
+
+      const [first, second] = attempts.filter(({ partNumber }) => partNumber === 2);
+      expect(second.buffer).toBe(first.buffer);
+      expect(Buffer.from(second.bytes).equals(first.bytes)).toBe(true);
+      expect(source.bytesRead).toBe(bytes.byteLength);
+      expect(assemble("retry.bin").equals(Buffer.from(bytes))).toBe(true);
+    });
+
+    it("stops reading the body, closes it and aborts the upload when a part fails", async () => {
+      const bytes = createSourceBytes(50 * MiB);
+      const body = Readable.from(createSource(bytes, MiB).body);
+      const { client, commandNames } = createStreamClient(async ({ partNumber }) => {
+        if (partNumber === 2) {
+          throw new Error("part 2 failed");
+        }
+      });
+      const tm = createTransferManager(client, { maxConcurrentUploads: 2 });
+
+      await expect(
+        tm.upload({ Bucket: "test-bucket", Key: "fail.bin", Body: body, ContentLength: bytes.byteLength })
+      ).rejects.toThrow("part 2 failed");
+
+      expect(body.destroyed).toBe(true);
+      expect(commandNames().filter((name: string) => name === "UploadPartCommand").length).toBeLessThan(10);
+      expect(commandNames()).toContain("AbortMultipartUploadCommand");
+      expect(commandNames()).not.toContain("CompleteMultipartUploadCommand");
+    });
+
+    it("aborts the upload when the caller's abortSignal fires", async () => {
+      const bytes = createSourceBytes(50 * MiB);
+      const body = Readable.from(createSource(bytes, MiB).body);
+      const controller = new AbortController();
+      const { client, commandNames } = createStreamClient(async ({ partNumber }) => {
+        if (partNumber === 1) {
+          controller.abort();
+        }
+      });
+      const tm = createTransferManager(client, { maxConcurrentUploads: 2 });
+
+      await expect(
+        tm.upload(
+          { Bucket: "test-bucket", Key: "abort.bin", Body: body, ContentLength: bytes.byteLength },
+          { abortSignal: controller.signal }
+        )
+      ).rejects.toThrow("Transfer aborted.");
+
+      expect(body.destroyed).toBe(true);
+      expect(commandNames()).toContain("AbortMultipartUploadCommand");
+      expect(commandNames()).not.toContain("CompleteMultipartUploadCommand");
+    });
+
+    describe("while the body is waiting for data", () => {
+      // Yields one part, then never yields again.
+      async function* stalledSource() {
+        yield createSourceBytes(PART_SIZE);
+        await new Promise(() => {});
+      }
+      const stalledReadableStream = (cancel: () => void) => {
+        let pulled = false;
+        return new ReadableStream<Uint8Array>({
+          pull(controller) {
+            if (!pulled) {
+              pulled = true;
+              controller.enqueue(createSourceBytes(PART_SIZE));
+            }
+          },
+          cancel,
+        });
+      };
+      const failingClient = () =>
+        createStreamClient(async () => {
+          throw new Error("part 1 failed");
+        });
+      const upload = (tm: any, Body: unknown, options?: unknown) =>
+        tm.upload({ Bucket: "test-bucket", Key: "stalled.bin", Body, ContentLength: 3 * PART_SIZE }, options);
+
+      it("fails the upload when a part fails, for an async iterable body", async () => {
+        const { client, commandNames } = failingClient();
+
+        await expect(upload(createTransferManager(client), stalledSource())).rejects.toThrow("part 1 failed");
+
+        expect(commandNames()).toContain("AbortMultipartUploadCommand");
+      });
+
+      it("destroys a Readable body when a part fails", async () => {
+        const body = Readable.from(stalledSource());
+        const { client } = failingClient();
+
+        await expect(upload(createTransferManager(client), body)).rejects.toThrow("part 1 failed");
+
+        expect(body.destroyed).toBe(true);
+      });
+
+      it("cancels a ReadableStream body when a part fails", async () => {
+        const cancel = vi.fn();
+        const { client } = failingClient();
+
+        await expect(upload(createTransferManager(client), stalledReadableStream(cancel))).rejects.toThrow(
+          "part 1 failed"
+        );
+
+        expect(cancel).toHaveBeenCalledTimes(1);
+      });
+
+      it("aborts the upload when the caller's abortSignal fires", async () => {
+        const controller = new AbortController();
+        const { client, attempts, commandNames } = createStreamClient();
+        const result = upload(createTransferManager(client), stalledSource(), { abortSignal: controller.signal });
+        while (attempts.length < 1) {
+          await tick();
+        }
+
+        controller.abort();
+
+        await expect(result).rejects.toThrow("Transfer aborted.");
+        expect(commandNames()).toContain("AbortMultipartUploadCommand");
+        expect(commandNames()).not.toContain("CompleteMultipartUploadCommand");
+      });
+    });
+
+    it("aborts the upload when the body is shorter than ContentLength", async () => {
+      const bytes = createSourceBytes(10 * MiB);
+      const { client, commandNames } = createStreamClient();
+      const tm = createTransferManager(client);
+
+      await expect(
+        tm.upload({
+          Bucket: "test-bucket",
+          Key: "short.bin",
+          Body: createSource(bytes, MiB).body,
+          ContentLength: 12 * MiB,
+        })
+      ).rejects.toThrow(`Body ended after ${10 * MiB} bytes, expected ContentLength ${12 * MiB}.`);
+
+      expect(commandNames()).toContain("AbortMultipartUploadCommand");
+      expect(commandNames()).not.toContain("CompleteMultipartUploadCommand");
+    });
+
+    it.each([
+      ["Readable", (bytes: Uint8Array<ArrayBuffer>) => Readable.from(createSource(bytes, 64 * 1024).body)],
+      ["ReadableStream", (bytes: Uint8Array<ArrayBuffer>) => new Blob([bytes]).stream()],
+      ["Blob", (bytes: Uint8Array<ArrayBuffer>) => new Blob([bytes])],
+    ])("uploads a %s body", async (_name, createBody) => {
+      const bytes = createSourceBytes(11 * MiB);
+      const { client, assemble } = createStreamClient();
+      const tm = createTransferManager(client);
+
+      await tm.upload({
+        Bucket: "test-bucket",
+        Key: "body.bin",
+        Body: createBody(bytes),
+        ContentLength: bytes.byteLength,
+      });
+
+      expect(assemble("body.bin").equals(Buffer.from(bytes))).toBe(true);
+    });
+
+    it("keeps the parts of concurrent uploads apart", async () => {
+      const first = createSourceBytes(16 * MiB);
+      const second = createSourceBytes(13 * MiB).map((byte) => byte ^ 0xff);
+      const { client, assemble } = createStreamClient(async () => {
+        await tick();
+      });
+      const tm = createTransferManager(client, { maxConcurrentUploads: 2 });
+
+      await Promise.all([
+        tm.upload({
+          Bucket: "test-bucket",
+          Key: "first.bin",
+          Body: createSource(first, MiB).body,
+          ContentLength: first.byteLength,
+        }),
+        tm.upload({
+          Bucket: "test-bucket",
+          Key: "second.bin",
+          Body: createSource(second, MiB).body,
+          ContentLength: second.byteLength,
+        }),
+      ]);
+
+      expect(assemble("first.bin").equals(Buffer.from(first))).toBe(true);
+      expect(assemble("second.bin").equals(Buffer.from(second))).toBe(true);
+    });
+
+    it("fails the upload when a part's offset doesn't match its part number", async () => {
+      const { client, commandNames } = createStreamClient();
+      const tm = createTransferManager(client);
+      const release = vi.fn();
+      const sharedBuffer = new SharedArrayBuffer(PART_SIZE);
+      async function* getParts() {
+        yield {
+          partNumber: 1,
+          offset: 0,
+          length: PART_SIZE,
+          dataSource: { type: "sharedPart", sharedBuffer, length: PART_SIZE },
+        };
+        yield {
+          partNumber: 2,
+          offset: 2 * PART_SIZE,
+          length: PART_SIZE,
+          dataSource: { type: "sharedPart", sharedBuffer, length: PART_SIZE },
+          release,
+        };
+      }
+
+      await expect(
+        tm.threadedMultipartUpload(
+          { Bucket: "test-bucket", Key: "guard.bin" },
+          3 * PART_SIZE,
+          getParts,
+          undefined,
+          false
+        )
+      ).rejects.toThrow(`Part 2 starts at byte ${2 * PART_SIZE}, expected part 2 at byte ${PART_SIZE}.`);
+
+      expect(release).toHaveBeenCalledTimes(1);
+      expect(commandNames()).toContain("AbortMultipartUploadCommand");
+    });
+
+    it("uses the main-thread upload when workerThreadCount is 1", async () => {
+      const bytes = createSourceBytes(11 * MiB);
+      const tm = createTransferManager(
+        { send: vi.fn().mockResolvedValue({ UploadId: "id", $metadata: {} }) },
+        {
+          workerThreadCount: 1,
+        }
+      );
+      const uploadInParts = vi.spyOn(tm, "uploadInParts").mockResolvedValue({ $metadata: {} });
+      const threadedUploadInPartsFromStream = vi.spyOn(tm, "threadedUploadInPartsFromStream");
+
+      await tm.upload({
+        Bucket: "test-bucket",
+        Key: "main.bin",
+        Body: createSource(bytes, MiB).body,
+        ContentLength: bytes.byteLength,
+      });
+
+      expect(uploadInParts).toHaveBeenCalledTimes(1);
+      expect(threadedUploadInPartsFromStream).not.toHaveBeenCalled();
     });
   });
 

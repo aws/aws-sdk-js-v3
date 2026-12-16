@@ -33,7 +33,7 @@ import { open, opendir, realpath, stat } from "node:fs/promises";
 import { isAbsolute, join, relative, resolve, sep } from "node:path";
 import { Readable } from "node:stream";
 
-import { type RawDataPart, byteLength, getChunk } from "./chunker";
+import { type RawDataPart, byteLength, getChunk, getSharedChunkStream, SharedPartBufferPool } from "./chunker";
 import {
   createDestinationDirectory,
   createLocalParentDirectories,
@@ -130,6 +130,19 @@ export interface S3TransferManagerRuntimeDependencies {
  */
 export interface S3TransferManagerConstructor {
   new (config?: S3TransferManagerConfig): IS3TransferManager;
+}
+
+/**
+ * One part of a worker-thread multipart upload.
+ */
+interface ThreadedUploadPart {
+  partNumber: number;
+  /** Position of the part's first byte in the object. */
+  offset: number;
+  length: number;
+  dataSource: DataSource;
+  /** Called once the part has finished uploading or failed for good. */
+  release?: () => void;
 }
 
 /**
@@ -450,6 +463,8 @@ abstract class S3TransferManagerBase implements IS3TransferManager {
           };
         }
         response = await this.threadedUploadInParts(request, totalContentLength, transferOptions, emitEvents);
+      } else if (this.workerThreadCount > 1) {
+        response = await this.threadedUploadInPartsFromStream(request, totalContentLength, transferOptions, emitEvents);
       } else {
         response = await this.uploadInParts(request, totalContentLength, transferOptions, emitEvents);
       }
@@ -2962,7 +2977,14 @@ abstract class S3TransferManagerBase implements IS3TransferManager {
       checksumHeader,
     });
 
-    return this.threadedMultipartUpload(request, contentLength, buildDataSource, transferOptions, emitEvents);
+    return this.threadedMultipartUpload(
+      request,
+      contentLength,
+      (checksumAlgorithm, checksumHeader) =>
+        this.getFixedSizeParts(contentLength, partSize, buildDataSource(checksumAlgorithm, checksumHeader)),
+      transferOptions,
+      emitEvents
+    );
   }
 
   /**
@@ -2996,7 +3018,70 @@ abstract class S3TransferManagerBase implements IS3TransferManager {
       checksumHeader,
     });
 
-    return this.threadedMultipartUpload(request, contentLength, buildDataSource, transferOptions, emitEvents);
+    return this.threadedMultipartUpload(
+      request,
+      contentLength,
+      (checksumAlgorithm, checksumHeader) =>
+        this.getFixedSizeParts(contentLength, partSize, buildDataSource(checksumAlgorithm, checksumHeader)),
+      transferOptions,
+      emitEvents
+    );
+  }
+
+  /**
+   * Uploads a stream body with worker threads. The main thread reads the body in order into reusable
+   * shared part buffers, and workers upload the full parts.
+   */
+  private async threadedUploadInPartsFromStream(
+    request: UploadRequest,
+    contentLength: number,
+    transferOptions: TransferOptions | undefined,
+    emitEvents: boolean
+  ): Promise<CompleteMultipartUploadCommandOutput> {
+    const { partSize } = this.calculatePartSize(contentLength);
+    // One buffer more than maxConcurrentUploads lets the next part be read while every request slot is busy.
+    const maxBuffers = Math.max(
+      1,
+      Math.min(this.maxConcurrentUploads + 1, Math.floor(this.maxInMemoryBytes / partSize))
+    );
+
+    async function* getParts(
+      checksumAlgorithm: ChecksumAlgorithm | undefined,
+      checksumHeader: string | undefined,
+      signal: AbortSignal
+    ): AsyncGenerator<ThreadedUploadPart, void, undefined> {
+      const pool = new SharedPartBufferPool({ partSize, maxBuffers });
+      for await (const part of getSharedChunkStream(request.Body, { partSize, contentLength, pool, signal })) {
+        yield {
+          partNumber: part.partNumber,
+          offset: part.offset,
+          length: part.length,
+          dataSource: {
+            type: "sharedPart",
+            sharedBuffer: part.buffer,
+            length: part.length,
+            checksumAlgorithm,
+            checksumHeader,
+          },
+          release: () => pool.release(part.buffer),
+        };
+      }
+    }
+
+    return this.threadedMultipartUpload(request, contentLength, getParts, transferOptions, emitEvents);
+  }
+
+  /**
+   * Yields every part of a source that workers read by part number, such as a file or shared buffer.
+   */
+  private async *getFixedSizeParts(
+    contentLength: number,
+    partSize: number,
+    dataSource: DataSource
+  ): AsyncGenerator<ThreadedUploadPart, void, undefined> {
+    for (let partNumber = 1, offset = 0; offset < contentLength; partNumber++, offset += partSize) {
+      yield { partNumber, offset, length: Math.min(partSize, contentLength - offset), dataSource };
+    }
   }
 
   private async getWorkerUploadMaxAttempts(): Promise<number> {
@@ -3020,13 +3105,17 @@ abstract class S3TransferManagerBase implements IS3TransferManager {
   /**
    * Common implementation for threaded multipart uploads.
    * Handles CreateMPU, concurrent UploadPart dispatch, and CompleteMPU/AbortMPU.
-   * per-request data source passed to the WorkerHttpHandler.
+   * `getParts` yields the parts in order, each with the data source the WorkerHttpHandler reads it from.
    *
    */
   private async threadedMultipartUpload(
     request: UploadRequest,
     contentLength: number,
-    buildDataSource: (checksumAlgorithm?: ChecksumAlgorithm, checksumHeader?: string) => DataSource,
+    getParts: (
+      checksumAlgorithm: ChecksumAlgorithm | undefined,
+      checksumHeader: string | undefined,
+      signal: AbortSignal
+    ) => AsyncIterable<ThreadedUploadPart>,
     transferOptions: TransferOptions | undefined,
     emitEvents: boolean
   ): Promise<CompleteMultipartUploadCommandOutput> {
@@ -3055,22 +3144,20 @@ abstract class S3TransferManagerBase implements IS3TransferManager {
 
     const checksumAlgorithm = createMpuRequest.ChecksumAlgorithm;
     const checksumHeader = checksumAlgorithm ? `x-amz-checksum-${checksumAlgorithm.toLowerCase()}` : undefined;
-    const dataSource = buildDataSource(checksumAlgorithm, checksumHeader);
 
     const abortController = new AbortController();
     const uploadAbortSignal = abortController.signal;
     const maxWorkerUploadAttempts = await this.getWorkerUploadMaxAttempts();
 
-    const sendUploadPart = async (partNumber: number, length: number) => {
+    const sendUploadPart = async (partNumber: number, length: number, dataSource: DataSource) => {
       for (let attempt = 1; ; attempt++) {
         if (uploadAbortSignal.aborted) {
           throw Object.assign(new Error("Upload aborted due to part failure."), { name: "AbortError" });
         }
         this.checkAborted(transferOptions);
 
-        // A fresh placeholder is required for every attempt because Smithy's
-        // retry middleware cannot replay a streamed body. The worker can
-        // replay this part from its data source (SAB or file range).
+        // The SDK's retry middleware doesn't retry a streamed body, so this loop retries instead.
+        // Each attempt gets a new empty Body. The worker reads the part's bytes from `dataSource`.
         const partRequest: UploadPartCommandInput = {
           ...request,
           Body: this.deps.createEmptyReadable(),
@@ -3105,24 +3192,21 @@ abstract class S3TransferManagerBase implements IS3TransferManager {
     try {
       const completedParts: CompletedPart[] = [];
       let bytesUploaded = 0;
-      let nextPartNumber = 1;
+      let failure: { error: unknown } | undefined;
+      const requestSlots = new Semaphore(this.maxConcurrentUploads);
+      const partUploads = new Set<Promise<void>>();
 
-      const uploadPart = async (): Promise<void> => {
-        while (true) {
-          const partNumber = nextPartNumber++;
-          if (partNumber > expectedPartsCount) {
-            return;
-          }
+      const fail = (error: unknown) => {
+        if (!failure) {
+          failure = { error };
+        }
+        abortController.abort();
+      };
 
-          if (uploadAbortSignal.aborted) {
-            throw Object.assign(new Error("Upload aborted due to part failure."), { name: "AbortError" });
-          }
-          this.checkAborted(transferOptions);
-
-          const offset = (partNumber - 1) * partSize;
-          const length = Math.min(partSize, contentLength - offset);
-
-          const partResponse = await sendUploadPart(partNumber, length);
+      // Never rejects: a failure is recorded and stops the upload.
+      const uploadPart = async ({ partNumber, length, dataSource, release }: ThreadedUploadPart): Promise<void> => {
+        try {
+          const partResponse = await sendUploadPart(partNumber, length, dataSource);
 
           const completedPart: CompletedPart = {
             PartNumber: partNumber,
@@ -3158,20 +3242,88 @@ abstract class S3TransferManagerBase implements IS3TransferManager {
               })
             );
           }
+        } catch (error) {
+          fail(error);
+        } finally {
+          // After the last attempt only, because retries resend the same buffer.
+          release?.();
+          requestSlots.release();
         }
       };
 
-      const partUploads: Promise<void>[] = [];
-      for (let i = 0; i < this.maxConcurrentUploads; i++) {
-        partUploads.push(
-          uploadPart().catch((error) => {
-            abortController.abort();
-            throw error;
-          })
-        );
+      // The caller's abort stops the upload even while the loop below waits for the body.
+      const transferAbortSignal = transferOptions?.abortSignal as AbortSignal | undefined;
+      const onTransferAbort = () => fail(Object.assign(new Error("Transfer aborted."), { name: "AbortError" }));
+      transferAbortSignal?.addEventListener("abort", onTransferAbort, { once: true });
+      const uploadStopped = new Promise<undefined>((resolve) => {
+        uploadAbortSignal.addEventListener("abort", () => resolve(undefined), { once: true });
+      });
+
+      let nextPartNumber = 1;
+      let bytesQueued = 0;
+      const parts = getParts(checksumAlgorithm, checksumHeader, uploadAbortSignal)[Symbol.asyncIterator]();
+      try {
+        while (true) {
+          // A body read can wait for data indefinitely, so stop waiting for it once the upload stops.
+          const nextPart = parts.next();
+          nextPart.then(
+            (result) => {
+              if (uploadAbortSignal.aborted && !result.done) {
+                result.value.release?.();
+              }
+            },
+            () => {}
+          );
+          const result = await Promise.race([nextPart, uploadStopped]);
+          if (!result || result.done) {
+            break;
+          }
+          const part = result.value;
+          let started = false;
+          try {
+            // parts are assembled by part number, so bytes sent under the wrong number corrupt the object.
+            if (
+              part.partNumber !== nextPartNumber ||
+              part.offset !== bytesQueued ||
+              part.offset !== (part.partNumber - 1) * partSize
+            ) {
+              throw new Error(
+                `Part ${part.partNumber} starts at byte ${part.offset}, expected part ${nextPartNumber} at byte ${bytesQueued}.`
+              );
+            }
+            nextPartNumber++;
+            bytesQueued += part.length;
+
+            await requestSlots.acquire();
+            if (!uploadAbortSignal.aborted) {
+              this.checkAborted(transferOptions);
+              const partUpload: Promise<void> = uploadPart(part).then(() => {
+                partUploads.delete(partUpload);
+              });
+              partUploads.add(partUpload);
+              started = true;
+            }
+          } finally {
+            if (!started) {
+              part.release?.();
+            }
+          }
+          if (!started) {
+            break;
+          }
+        }
+      } catch (error) {
+        fail(error);
+      } finally {
+        transferAbortSignal?.removeEventListener("abort", onTransferAbort);
+        // Not awaited: return() waits for a pending read, which the abort signal interrupts where it can.
+        parts.return?.().catch(() => {});
       }
 
       await Promise.all(partUploads);
+      if (failure) {
+        throw failure.error;
+      }
 
       if (completedParts.length !== expectedPartsCount) {
         throw new Error(`Expected ${expectedPartsCount} parts but uploaded ${completedParts.length} parts`);

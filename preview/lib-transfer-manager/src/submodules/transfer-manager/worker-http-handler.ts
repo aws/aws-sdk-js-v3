@@ -280,11 +280,23 @@ export interface SharedBufferSource {
 }
 
 /**
+ * One part held in its own buffer, from index 0 to `length`.
+ * @internal
+ */
+export interface SharedPartSource {
+  type: "sharedPart";
+  sharedBuffer: SharedArrayBuffer;
+  length: number;
+  checksumAlgorithm?: ChecksumAlgorithm;
+  checksumHeader?: string;
+}
+
+/**
  * Data source passed per-request to handle().
  * Tells the worker where to read the body from.
  * @internal
  */
-export type DataSource = FileSource | SharedBufferSource;
+export type DataSource = FileSource | SharedBufferSource | SharedPartSource;
 
 /**
  * Options for WorkerHttpHandler.handle() that extend standard HttpHandlerOptions
@@ -939,6 +951,26 @@ export class WorkerHttpHandler {
         request: serializedRequest,
         filePath,
         offset,
+        length,
+        checksumAlgorithm,
+        checksumHeader,
+      };
+
+      return this.dispatchToWorker(id, message);
+    }
+
+    if (dataSource.type === "sharedPart") {
+      const { sharedBuffer, length, checksumAlgorithm, checksumHeader } = dataSource;
+      if (length > sharedBuffer.byteLength) {
+        throw new Error(`Part ${partNumber} length ${length} exceeds its buffer size ${sharedBuffer.byteLength}.`);
+      }
+
+      const message: HttpWorkerRAMRequestMessage = {
+        type: "httpRequestFromRAM",
+        id,
+        request: serializedRequest,
+        sharedBuffer,
+        offset: 0,
         length,
         checksumAlgorithm,
         checksumHeader,

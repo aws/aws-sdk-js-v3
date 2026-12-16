@@ -57,11 +57,11 @@ export interface S3TransferManagerConfig {
    */
   maxConcurrentDownloads?: number;
   /**
-   * Maximum bytes of data held in memory by each streamed `download()` call,
-   * counting parts being downloaded and parts waiting to be read. Each download
-   * has its own limit.
+   * Maximum bytes of part data held in memory by each streamed `download()`,
+   * and by each stream `upload()` that uses worker threads. At least one part
+   * is always held, even if it is larger than this limit.
    *
-   * Does not apply to `downloadToFile()`, and does not apply to uploads yet.
+   * Does not apply to `downloadToFile()`, or to uploads of files or buffers.
    *
    * Defaults to 8 GB.
    */
