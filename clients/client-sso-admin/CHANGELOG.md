@@ -3,6 +3,17 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [3.1193.0](https://github.com/aws/aws-sdk-js-v3/compare/v3.1192.0...v3.1193.0) (2026-12-17)
+
+
+### Features
+
+* **client-sso-admin:** AWS IAM Identity Center now returns DelegatedAdministrator information in the DescribeInstance response, providing the account ID of the delegated administrator registered for an organization instance. ([cd5095b](https://github.com/aws/aws-sdk-js-v3/commit/cd5095b02cabc09f8aebdc0c91bf171e5eb88c12))
+
+
+
+
+
 # [3.1192.0](https://github.com/aws/aws-sdk-js-v3/compare/v3.1191.0...v3.1192.0) (2026-12-16)
 
 **Note:** Version bump only for package @aws-sdk/client-sso-admin

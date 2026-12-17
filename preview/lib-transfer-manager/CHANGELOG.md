@@ -29,6 +29,15 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 
 
 
+
+# 0.3.0 (2026-12-17)
+### Features
+* **lib:** enable aws-sdk/lib-* packages to be used without a direct client dependency ([#8460](https://github.com/aws/aws-sdk-js-v3/issues/8460)) ([5de59c2](https://github.com/aws/aws-sdk-js-v3/commit/5de59c2728b9b313b239823cb2f89a0339b43f86))
+### Chores
+* **codegen:** sync for event stream header bounds checks ([#8487](https://github.com/aws/aws-sdk-js-v3/issues/8487)) ([84ae176](https://github.com/aws/aws-sdk-js-v3/commit/84ae17607fe678d5bae88f666060a80280925e21))
+
+
+
 # 0.2.16 (2026-12-16)
 ### Chores
 * use caret ranges for internal deps ([#8482](https://github.com/aws/aws-sdk-js-v3/issues/8482)) ([da5dec9](https://github.com/aws/aws-sdk-js-v3/commit/da5dec94ab0cfb82027ae1ea618682d6d3ab93b5))

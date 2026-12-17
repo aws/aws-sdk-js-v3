@@ -3,6 +3,17 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [3.1193.0](https://github.com/aws/aws-sdk-js-v3/compare/v3.1192.0...v3.1193.0) (2026-12-17)
+
+
+### Features
+
+* **client-iam-toolbox:** AWS IAM adds the TestRequestAuthorizationPolicies operation to test the effect of IAM policy updates in Access Troubleshooter. ([e305c60](https://github.com/aws/aws-sdk-js-v3/commit/e305c6044e76fa0453c19aaa2bb9bd220403e57e))
+
+
+
+
+
 # [3.1192.0](https://github.com/aws/aws-sdk-js-v3/compare/v3.1191.0...v3.1192.0) (2026-12-16)
 
 **Note:** Version bump only for package @aws-sdk/client-iam-toolbox

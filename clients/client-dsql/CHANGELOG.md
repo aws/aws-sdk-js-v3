@@ -3,6 +3,17 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [3.1193.0](https://github.com/aws/aws-sdk-js-v3/compare/v3.1192.0...v3.1193.0) (2026-12-17)
+
+
+### Features
+
+* **client-dsql:** Added support for Amazon Aurora DSQL multi-Region clusters across three Regions, with no witness Region. Adds the multiRegionEnabled parameter to multiRegionProperties in CreateCluster and UpdateCluster. ([458f3b9](https://github.com/aws/aws-sdk-js-v3/commit/458f3b9bcd93380e8513b46d4e561de5e9f05230))
+
+
+
+
+
 # [3.1192.0](https://github.com/aws/aws-sdk-js-v3/compare/v3.1191.0...v3.1192.0) (2026-12-16)
 
 **Note:** Version bump only for package @aws-sdk/client-dsql

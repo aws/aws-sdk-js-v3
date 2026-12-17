@@ -3,6 +3,17 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [3.1193.0](https://github.com/aws/aws-sdk-js-v3/compare/v3.1192.0...v3.1193.0) (2026-12-17)
+
+
+### Features
+
+* **client-devops-agent:** AWS DevOps Agent is now AWS Ops Agent. This release updates the service name in the SDK and API documentation. Service identifiers, endpoints, and SDK client names are unchanged. ([ab3183e](https://github.com/aws/aws-sdk-js-v3/commit/ab3183ead60a9df20978e51f7d0ccb057fa820d4))
+
+
+
+
+
 # [3.1192.0](https://github.com/aws/aws-sdk-js-v3/compare/v3.1191.0...v3.1192.0) (2026-12-16)
 
 **Note:** Version bump only for package @aws-sdk/client-devops-agent

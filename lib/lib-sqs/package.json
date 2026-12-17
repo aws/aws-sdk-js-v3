@@ -1,6 +1,6 @@
 {
   "name": "@aws-sdk/lib-sqs",
-  "version": "3.1192.0",
+  "version": "3.1193.0",
   "description": "SQS message poller with auto-delete, backoff, and graceful shutdown",
   "homepage": "https://github.com/aws/aws-sdk-js-v3/tree/main/lib/lib-sqs",
   "license": "Apache-2.0",
@@ -79,7 +79,7 @@
     "test:e2e:watch": "yarn g:vitest watch -c vitest.config.e2e.mts"
   },
   "dependencies": {
-    "@aws-sdk/client-sqs": "workspace:^3.1192.0",
+    "@aws-sdk/client-sqs": "workspace:^3.1193.0",
     "tslib": "^2.6.2"
   },
   "devDependencies": {

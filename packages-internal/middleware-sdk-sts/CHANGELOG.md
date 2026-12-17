@@ -44,6 +44,13 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 
 
 
+
+# 3.972.42 (2026-12-17)
+### Chores
+* **middleware-sdk-sts:** update dependencies.
+
+
+
 # 3.972.41 (2026-12-16)
 ### Chores
 * **middleware-sdk-sts:** update dependencies.

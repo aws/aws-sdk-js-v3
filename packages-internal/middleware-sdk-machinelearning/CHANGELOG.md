@@ -43,6 +43,13 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 
 
 
+
+# 3.972.41 (2026-12-17)
+### Chores
+* **codegen:** sync for event stream header bounds checks ([#8487](https://github.com/aws/aws-sdk-js-v3/issues/8487)) ([84ae176](https://github.com/aws/aws-sdk-js-v3/commit/84ae17607fe678d5bae88f666060a80280925e21))
+
+
+
 # 3.972.40 (2026-12-15)
 ### Chores
 * **codegen:** sync for doc markdown conversion and protocol test fixes ([#8483](https://github.com/aws/aws-sdk-js-v3/issues/8483)) ([f461c4e](https://github.com/aws/aws-sdk-js-v3/commit/f461c4ef922e4a975a1c874aa22fa33f0018b1eb))

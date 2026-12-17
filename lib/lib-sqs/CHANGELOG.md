@@ -3,6 +3,17 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [3.1193.0](https://github.com/aws/aws-sdk-js-v3/compare/v3.1192.0...v3.1193.0) (2026-12-17)
+
+
+### Features
+
+* **lib:** enable aws-sdk/lib-* packages to be used without a direct client dependency ([#8460](https://github.com/aws/aws-sdk-js-v3/issues/8460)) ([5de59c2](https://github.com/aws/aws-sdk-js-v3/commit/5de59c2728b9b313b239823cb2f89a0339b43f86))
+
+
+
+
+
 # [3.1192.0](https://github.com/aws/aws-sdk-js-v3/compare/v3.1191.0...v3.1192.0) (2026-12-16)
 
 **Note:** Version bump only for package @aws-sdk/lib-sqs

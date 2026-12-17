@@ -1,6 +1,6 @@
 {
   "name": "@aws-sdk/credential-provider-cognito-identity",
-  "version": "3.973.1",
+  "version": "3.973.2",
   "homepage": "https://github.com/aws/aws-sdk-js-v3/tree/main/packages-internal/credential-provider-cognito-identity",
   "license": "Apache-2.0",
   "author": {
@@ -40,8 +40,8 @@
     "test:browser:watch": "yarn g:vitest watch -c vitest.config.browser.mts"
   },
   "dependencies": {
-    "@aws-sdk/core": "workspace:^3.982.1",
-    "@aws-sdk/nested-clients": "workspace:^3.998.9",
+    "@aws-sdk/core": "workspace:^3.982.2",
+    "@aws-sdk/nested-clients": "workspace:^3.998.10",
     "@aws-sdk/types": "workspace:^3.975.2",
     "@smithy/core": "^3.43.2",
     "@smithy/types": "^4.21.0",

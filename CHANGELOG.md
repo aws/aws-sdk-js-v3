@@ -3,6 +3,29 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [3.1193.0](https://github.com/aws/aws-sdk-js-v3/compare/v3.1192.0...v3.1193.0) (2026-12-17)
+
+
+### Features
+
+* **checksums:** make SHA WebCrypto buffering limit configurable ([#8471](https://github.com/aws/aws-sdk-js-v3/issues/8471)) ([1f37183](https://github.com/aws/aws-sdk-js-v3/commit/1f371837df8473c0478aba9789265162451f11dd))
+* **client-cloudfront:** CloudFront now returns StatusReasonCode and StatusReason on the domains of a distribution tenant, which explain why a domain is active or inactive and which certificate, if any, CloudFront uses to serve it over HTTPS. ([e743276](https://github.com/aws/aws-sdk-js-v3/commit/e743276d21fe581b682505d850a8d3131b4dac1c))
+* **client-cloudwatch-logs:** Adds OTLP endpoint support for CloudWatch Logs subscription filters which enables users to deliver Logs and Traces stored in CloudWatch to OTLP compatible endpoints. ([5440b5c](https://github.com/aws/aws-sdk-js-v3/commit/5440b5c73ce5da229519b8e40eea36ea8f1ba87e))
+* **client-codedeploy:** Adds support for queuing CodeDeploy deployments when a deployment group already has a deployment in progress. ([8d7ec87](https://github.com/aws/aws-sdk-js-v3/commit/8d7ec8715e53e85bc75cf68e5d23aa2f5895307f))
+* **client-connectcases:** This release lets you use names in place of IDs for fields, templates, layouts, and case rules, and reference IDs in place of case IDs. CreateCase and UpdateCase now accept top-level title, status, and customerId, GetCase can return all fields, and SLAs can have up to 50 target values. ([7d19f3d](https://github.com/aws/aws-sdk-js-v3/commit/7d19f3d552c4d179539bbf137fbf51a6417b3d8d))
+* **client-continuum:** Minor model reformatting, no functional change ([b81147b](https://github.com/aws/aws-sdk-js-v3/commit/b81147b158216ac9f7dfad7a8d078d3cb2885c13))
+* **client-devops-agent:** AWS DevOps Agent is now AWS Ops Agent. This release updates the service name in the SDK and API documentation. Service identifiers, endpoints, and SDK client names are unchanged. ([ab3183e](https://github.com/aws/aws-sdk-js-v3/commit/ab3183ead60a9df20978e51f7d0ccb057fa820d4))
+* **client-dsql:** Added support for Amazon Aurora DSQL multi-Region clusters across three Regions, with no witness Region. Adds the multiRegionEnabled parameter to multiRegionProperties in CreateCluster and UpdateCluster. ([458f3b9](https://github.com/aws/aws-sdk-js-v3/commit/458f3b9bcd93380e8513b46d4e561de5e9f05230))
+* **client-iam-toolbox:** AWS IAM adds the TestRequestAuthorizationPolicies operation to test the effect of IAM policy updates in Access Troubleshooter. ([e305c60](https://github.com/aws/aws-sdk-js-v3/commit/e305c6044e76fa0453c19aaa2bb9bd220403e57e))
+* **client-invoicing:** Add Jaggaer as an AWS-supported 3rd party procurement portal. ([6768efd](https://github.com/aws/aws-sdk-js-v3/commit/6768efd852ae49fa248877e899aa81ef60102e85))
+* **client-sso-admin:** AWS IAM Identity Center now returns DelegatedAdministrator information in the DescribeInstance response, providing the account ID of the delegated administrator registered for an organization instance. ([cd5095b](https://github.com/aws/aws-sdk-js-v3/commit/cd5095b02cabc09f8aebdc0c91bf171e5eb88c12))
+* **clients:** update client endpoints as of 2026-12-17 ([43b36e9](https://github.com/aws/aws-sdk-js-v3/commit/43b36e9949e9b613b16ee68cbaf6754497624d13))
+* **lib:** enable aws-sdk/lib-* packages to be used without a direct client dependency ([#8460](https://github.com/aws/aws-sdk-js-v3/issues/8460)) ([5de59c2](https://github.com/aws/aws-sdk-js-v3/commit/5de59c2728b9b313b239823cb2f89a0339b43f86))
+
+
+
+
+
 # [3.1192.0](https://github.com/aws/aws-sdk-js-v3/compare/v3.1191.0...v3.1192.0) (2026-12-16)
 
 

@@ -96,6 +96,13 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 
 
 
+
+# 3.982.2 (2026-12-17)
+### Chores
+* **codegen:** sync for event stream header bounds checks ([#8487](https://github.com/aws/aws-sdk-js-v3/issues/8487)) ([84ae176](https://github.com/aws/aws-sdk-js-v3/commit/84ae17607fe678d5bae88f666060a80280925e21))
+
+
+
 # 3.982.1 (2026-12-15)
 ### Bug Fixes
 * **core:** lazily evaluate sensitive log filters ([#8392](https://github.com/aws/aws-sdk-js-v3/issues/8392)) ([770956e](https://github.com/aws/aws-sdk-js-v3/commit/770956eba18c0d36d7c258b91c9b3acd9c63fdbf))

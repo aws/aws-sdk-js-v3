@@ -45,6 +45,13 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 
 
 
+
+# 3.972.43 (2026-12-17)
+### Chores
+* **codegen:** sync for event stream header bounds checks ([#8487](https://github.com/aws/aws-sdk-js-v3/issues/8487)) ([84ae176](https://github.com/aws/aws-sdk-js-v3/commit/84ae17607fe678d5bae88f666060a80280925e21))
+
+
+
 # 3.972.42 (2026-12-16)
 ### Chores
 * use caret ranges for internal deps ([#8482](https://github.com/aws/aws-sdk-js-v3/issues/8482)) ([da5dec9](https://github.com/aws/aws-sdk-js-v3/commit/da5dec94ab0cfb82027ae1ea618682d6d3ab93b5))
