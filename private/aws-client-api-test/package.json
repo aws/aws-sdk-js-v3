@@ -57,7 +57,7 @@
     "@aws-sdk/middleware-sdk-s3": "workspace:^3.972.97",
     "@aws-sdk/signature-v4-multi-region": "workspace:^3.996.53",
     "@aws-sdk/weather": "workspace:^3.1192.0",
-    "@smithy/core": "^3.43.1",
+    "@smithy/core": "^3.43.2",
     "@smithy/node-http-handler": "^4.14.2",
     "@smithy/types": "^4.21.0",
     "tslib": "^2.6.2"
