@@ -1,5 +1,5 @@
 // smithy-typescript generated code
-import { createPaginator } from "@smithy/core";
+import { createItemsPaginator, createPaginator } from "@smithy/core";
 import type { Paginator } from "@smithy/types";
 
 import { ListTablesCommand, ListTablesCommandInput, ListTablesCommandOutput } from "../commands/ListTablesCommand";
@@ -18,3 +18,16 @@ export const paginateListTables: (
   ListTablesCommandInput,
   ListTablesCommandOutput
 >(DynamoDBClient, ListTablesCommand, "ExclusiveStartTableName", "LastEvaluatedTableName", "Limit");
+
+/**
+ * @public
+ */
+export const paginateListTablesItems: (
+  config: DynamoDBPaginationConfiguration,
+  input: ListTablesCommandInput,
+  ...rest: any[]
+) => Paginator<NonNullable<ListTablesCommandOutput["TableNames"]>[number]> = createItemsPaginator<
+  DynamoDBPaginationConfiguration,
+  ListTablesCommandInput,
+  NonNullable<ListTablesCommandOutput["TableNames"]>[number]
+>(paginateListTables, "TableNames");
