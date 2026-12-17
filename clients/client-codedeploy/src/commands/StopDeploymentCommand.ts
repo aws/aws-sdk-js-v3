@@ -23,7 +23,7 @@ export interface StopDeploymentCommandInput extends StopDeploymentInput {}
 export interface StopDeploymentCommandOutput extends StopDeploymentOutput, __MetadataBearer {}
 
 /**
- * Attempts to stop an ongoing deployment.
+ * Attempts to stop an ongoing deployment, or a deployment that is waiting to start.
  *
  * @example
  * Use a bare-bones client and the command you need to make an API call.

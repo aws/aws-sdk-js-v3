@@ -208,6 +208,9 @@ export interface GetDeploymentGroupCommandOutput extends GetDeploymentGroupOutpu
  * //         "Terminate" || "AZRebalance" || "InstanceRefresh" || "ScheduledActions",
  * //       ],
  * //     },
+ * //     deploymentQueue: { // DeploymentQueue
+ * //       status: "ENABLED" || "DISABLED",
+ * //     },
  * //     terminationHookEnabled: true || false,
  * //   },
  * // };

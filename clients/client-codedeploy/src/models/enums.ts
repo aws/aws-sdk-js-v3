@@ -131,6 +131,19 @@ export type InstanceAction = (typeof InstanceAction)[keyof typeof InstanceAction
  * @public
  * @enum
  */
+export const DeploymentQueueStatus = {
+  DISABLED: "DISABLED",
+  ENABLED: "ENABLED",
+} as const;
+/**
+ * @public
+ */
+export type DeploymentQueueStatus = (typeof DeploymentQueueStatus)[keyof typeof DeploymentQueueStatus];
+
+/**
+ * @public
+ * @enum
+ */
 export const DeploymentOption = {
   WITHOUT_TRAFFIC_CONTROL: "WITHOUT_TRAFFIC_CONTROL",
   WITH_TRAFFIC_CONTROL: "WITH_TRAFFIC_CONTROL",
@@ -346,6 +359,7 @@ export const ErrorCode = {
   CODEDEPLOY_RESOURCE_CANNOT_BE_FOUND: "CODEDEPLOY_RESOURCE_CANNOT_BE_FOUND",
   CUSTOMER_APPLICATION_UNHEALTHY: "CUSTOMER_APPLICATION_UNHEALTHY",
   DEPLOYMENT_GROUP_MISSING: "DEPLOYMENT_GROUP_MISSING",
+  DEPLOYMENT_PREEMPTED: "DEPLOYMENT_PREEMPTED",
   ECS_UPDATE_ERROR: "ECS_UPDATE_ERROR",
   ELASTIC_LOAD_BALANCING_INVALID: "ELASTIC_LOAD_BALANCING_INVALID",
   ELB_INVALID_INSTANCE: "ELB_INVALID_INSTANCE",
@@ -389,6 +403,31 @@ export const FileExistsBehavior = {
  * @public
  */
 export type FileExistsBehavior = (typeof FileExistsBehavior)[keyof typeof FileExistsBehavior];
+
+/**
+ * @public
+ * @enum
+ */
+export const DeploymentPriority = {
+  EXPEDITED: "EXPEDITED",
+  NORMAL: "NORMAL",
+} as const;
+/**
+ * @public
+ */
+export type DeploymentPriority = (typeof DeploymentPriority)[keyof typeof DeploymentPriority];
+
+/**
+ * @public
+ * @enum
+ */
+export const DeploymentWaitReason = {
+  TARGET_BUSY: "TARGET_BUSY",
+} as const;
+/**
+ * @public
+ */
+export type DeploymentWaitReason = (typeof DeploymentWaitReason)[keyof typeof DeploymentWaitReason];
 
 /**
  * @public

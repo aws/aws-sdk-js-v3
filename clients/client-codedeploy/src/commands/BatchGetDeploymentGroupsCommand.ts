@@ -211,6 +211,9 @@ export interface BatchGetDeploymentGroupsCommandOutput extends BatchGetDeploymen
  * //           "Terminate" || "AZRebalance" || "InstanceRefresh" || "ScheduledActions",
  * //         ],
  * //       },
+ * //       deploymentQueue: { // DeploymentQueue
+ * //         status: "ENABLED" || "DISABLED",
+ * //       },
  * //       terminationHookEnabled: true || false,
  * //     },
  * //   ],

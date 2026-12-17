@@ -9,10 +9,13 @@ import type {
   DeploymentCreator,
   DeploymentMode,
   DeploymentOption,
+  DeploymentPriority,
+  DeploymentQueueStatus,
   DeploymentReadyAction,
   DeploymentStatus,
   DeploymentTargetType,
   DeploymentType,
+  DeploymentWaitReason,
   DeploymentWaitType,
   EC2TagFilterType,
   ErrorCode,
@@ -683,6 +686,23 @@ export interface BlueGreenDeploymentConfiguration {
 }
 
 /**
+ * Information about deployment queuing for the deployment group.
+ *
+ * @public
+ */
+export interface DeploymentQueue {
+  /**
+   * Indicates whether deployment queuing is turned on for the deployment group. If this option is set to `ENABLED`, a deployment created
+   * while another deployment is in progress waits with status `Queued` and starts when the deployment group is free. Only one such
+   * deployment can wait at a time. If this option is set to `DISABLED` or is unspecified, a deployment created while another deployment is
+   * in progress fails with `DeploymentLimitExceededException`.
+   *
+   * @public
+   */
+  status?: DeploymentQueueStatus | undefined;
+}
+
+/**
  * Information about the type of deployment, either in-place or blue/green, you want to run and whether to route deployment traffic behind
  * a load balancer.
  *
@@ -1218,6 +1238,13 @@ export interface DeploymentGroupInfo {
   ec2DeploymentOptions?: EC2DeploymentOptions | undefined;
 
   /**
+   * Information about deployment queuing for the deployment group.
+   *
+   * @public
+   */
+  deploymentQueue?: DeploymentQueue | undefined;
+
+  /**
    * Indicates whether the deployment group was configured to have CodeDeploy install a termination hook into an Auto Scaling group.
    *
    * For more information about the termination hook, see [How Amazon EC2 Auto Scaling works with
@@ -1526,6 +1553,8 @@ export interface ErrorInformation {
    *   deployment is created, but before it is started.
    * - DEPLOYMENT_GROUP_MISSING: The deployment group was missing. This error code is most likely raised if the deployment group is deleted
    *   after the deployment is created, but before it is started.
+   * - DEPLOYMENT_PREEMPTED: An expedited deployment replaced this deployment while it was waiting to start. The deployment ends with status
+   *   `Stopped`. It didn't change any targets, so no rollback is needed.
    * - HEALTH_CONSTRAINTS: The deployment failed on too many instances to be successfully deployed within the instance health constraints
    *   specified.
    * - HEALTH_CONSTRAINTS_INVALID: The revision cannot be successfully deployed within the instance health constraints specified.
@@ -1631,6 +1660,35 @@ export interface TargetInstances {
    * @public
    */
   ec2TagSet?: EC2TagSet | undefined;
+}
+
+/**
+ * Information about a deployment that is waiting to start.
+ *
+ * @public
+ */
+export interface DeploymentWaitInfo {
+  /**
+   * Why the deployment is waiting. The valid value is:
+   *
+   * - `TARGET_BUSY`: Another deployment is running in the deployment group, or the group is reserved for a rollback. The deployment starts
+   *   when the group is free. Rollbacks start before deployments that you create.
+   *
+   * A waiting deployment fails with error code `TIMEOUT` if it waits longer than the maximum wait time, measured from when it was created.
+   * The default is 48 hours. Your account can have a different limit, from 1 hour to 7 days. Rollbacks can wait up to 7 days.
+   *
+   * @public
+   */
+  reason: DeploymentWaitReason | undefined;
+
+  /**
+   * The ID of the deployment that this deployment is waiting behind. It can be a deployment that CodeDeploy created in your account, such
+   * as a rollback or an update of outdated instances. Deployments that Amazon EC2 Auto Scaling starts never block a waiting deployment, so
+   * they never appear here. Absent when no deployment is running in the deployment group.
+   *
+   * @public
+   */
+  waitingBehindDeploymentId?: string | undefined;
 }
 
 /**
@@ -1902,6 +1960,24 @@ export interface DeploymentInfo {
    * @public
    */
   ec2DeploymentOptions?: EC2DeploymentOptions | undefined;
+
+  /**
+   * Information about why the deployment has not started yet and which deployment it is waiting behind. Present only while the deployment's
+   * status is `Queued` and it is waiting to start. It can also be absent for a waiting deployment, when its wait details could not be read.
+   *
+   * @public
+   */
+  waitInfo?: DeploymentWaitInfo | undefined;
+
+  /**
+   * The priority from the `CreateDeployment` request. Valid values are `NORMAL` and `EXPEDITED`. If the request didn't specify a priority,
+   * the value is `NORMAL`. This value isn't set for rollbacks, for 'auto-update outdated instances' deployments, for deployments that
+   * Amazon EC2 Auto Scaling creates, or for blue/green deployments that CloudFormation creates. It also isn't set for deployments that were
+   * created before CodeDeploy started recording the priority.
+   *
+   * @public
+   */
+  priority?: DeploymentPriority | undefined;
 }
 
 /**
@@ -2639,6 +2715,21 @@ export interface CreateDeploymentInput {
    * @public
    */
   ec2DeploymentOptions?: EC2DeploymentOptions | undefined;
+
+  /**
+   * The priority of the deployment. Valid values are `NORMAL` and `EXPEDITED`. Values are case-sensitive. If you don't specify a priority,
+   * `NORMAL` is used. Any other value is rejected with an `InvalidInputException`.
+   *
+   * To create an `EXPEDITED` deployment on any deployment group, you need permission for `codedeploy:StopDeployment` on that deployment
+   * group, because an expedited deployment can stop a waiting deployment. Without it, the request fails with an `AccessDeniedException`.
+   *
+   * On a deployment group that uses deployment queuing, an `EXPEDITED` deployment replaces the deployment that is waiting, regardless of
+   * who created it. The replaced deployment ends with status `Stopped` and error code `DEPLOYMENT_PREEMPTED`. Rollbacks are never replaced.
+   * On other deployment groups, the priority has no effect.
+   *
+   * @public
+   */
+  priority?: DeploymentPriority | undefined;
 }
 
 /**
@@ -3086,6 +3177,13 @@ export interface CreateDeploymentGroupInput {
    * @public
    */
   ec2DeploymentOptions?: EC2DeploymentOptions | undefined;
+
+  /**
+   * Information about deployment queuing for the deployment group.
+   *
+   * @public
+   */
+  deploymentQueue?: DeploymentQueue | undefined;
 
   /**
    * This parameter only applies if you are using CodeDeploy with Amazon EC2 Auto Scaling. For more information, see [Integrating CodeDeploy
@@ -4553,6 +4651,13 @@ export interface UpdateDeploymentGroupInput {
    * @public
    */
   ec2DeploymentOptions?: EC2DeploymentOptions | undefined;
+
+  /**
+   * Information about deployment queuing for the deployment group.
+   *
+   * @public
+   */
+  deploymentQueue?: DeploymentQueue | undefined;
 
   /**
    * This parameter only applies if you are using CodeDeploy with Amazon EC2 Auto Scaling. For more information, see [Integrating CodeDeploy

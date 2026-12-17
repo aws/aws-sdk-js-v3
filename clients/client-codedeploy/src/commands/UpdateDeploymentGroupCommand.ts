@@ -162,6 +162,9 @@ export interface UpdateDeploymentGroupCommandOutput extends UpdateDeploymentGrou
  *       "Terminate" || "AZRebalance" || "InstanceRefresh" || "ScheduledActions",
  *     ],
  *   },
+ *   deploymentQueue: { // DeploymentQueue
+ *     status: "ENABLED" || "DISABLED",
+ *   },
  *   terminationHookEnabled: true || false,
  * };
  * const command = new UpdateDeploymentGroupCommand(input);

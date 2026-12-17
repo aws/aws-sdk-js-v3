@@ -138,6 +138,9 @@ import {
   DeploymentNotStartedException$,
   DeploymentOption,
   DeploymentOverview$,
+  DeploymentPriority,
+  DeploymentQueue$,
+  DeploymentQueueStatus,
   DeploymentReadyAction,
   DeploymentReadyOption$,
   DeploymentStatus,
@@ -151,6 +154,8 @@ import {
   DeploymentTargetListSizeExceededException$,
   DeploymentTargetType,
   DeploymentType,
+  DeploymentWaitInfo$,
+  DeploymentWaitReason,
   DeploymentWaitType,
   DeregisterOnPremisesInstance$,
   DeregisterOnPremisesInstanceCommand,
@@ -649,9 +654,11 @@ assert(typeof DeploymentConfigInfo$ === "object");
 assert(typeof DeploymentGroupInfo$ === "object");
 assert(typeof DeploymentInfo$ === "object");
 assert(typeof DeploymentOverview$ === "object");
+assert(typeof DeploymentQueue$ === "object");
 assert(typeof DeploymentReadyOption$ === "object");
 assert(typeof DeploymentStyle$ === "object");
 assert(typeof DeploymentTarget$ === "object");
+assert(typeof DeploymentWaitInfo$ === "object");
 assert(typeof DeregisterOnPremisesInstanceInput$ === "object");
 assert(typeof Diagnostics$ === "object");
 assert(typeof EC2DeploymentOptions$ === "object");
@@ -754,10 +761,13 @@ assert(typeof ComputePlatform === "object");
 assert(typeof DeploymentCreator === "object");
 assert(typeof DeploymentMode === "object");
 assert(typeof DeploymentOption === "object");
+assert(typeof DeploymentPriority === "object");
+assert(typeof DeploymentQueueStatus === "object");
 assert(typeof DeploymentReadyAction === "object");
 assert(typeof DeploymentStatus === "object");
 assert(typeof DeploymentTargetType === "object");
 assert(typeof DeploymentType === "object");
+assert(typeof DeploymentWaitReason === "object");
 assert(typeof DeploymentWaitType === "object");
 assert(typeof EC2TagFilterType === "object");
 assert(typeof ErrorCode === "object");

@@ -89,6 +89,7 @@ const _DNSE = "DeploymentNotStartedException";
 const _DO = "DeploymentOverview";
 const _DOPI = "DeregisterOnPremisesInstance";
 const _DOPII = "DeregisterOnPremisesInstanceInput";
+const _DQ = "DeploymentQueue";
 const _DRBEI = "DeleteResourcesByExternalId";
 const _DRBEII = "DeleteResourcesByExternalIdInput";
 const _DRBEIO = "DeleteResourcesByExternalIdOutput";
@@ -100,6 +101,7 @@ const _DTIRE = "DeploymentTargetIdRequiredException";
 const _DTL = "DeploymentTargetList";
 const _DTLE = "DescriptionTooLongException";
 const _DTLSEE = "DeploymentTargetListSizeExceededException";
+const _DWI = "DeploymentWaitInfo";
 const _ECDO = "EC2DeploymentOptions";
 const _ECSS = "ECSService";
 const _ECSSL = "ECSServiceList";
@@ -388,6 +390,7 @@ const _dIepl = "deploymentInfo";
 const _dM = "deploymentMode";
 const _dO = "deploymentOverview";
 const _dOe = "deploymentOption";
+const _dQ = "deploymentQueue";
 const _dRO = "deploymentReadyOption";
 const _dS = "deploymentStyle";
 const _dSM = "deploymentStatusMessages";
@@ -479,6 +482,7 @@ const _oIS = "outdatedInstancesStrategy";
 const _oPITF = "onPremisesInstanceTagFilters";
 const _oPTS = "onPremisesTagSet";
 const _oPTSL = "onPremisesTagSetList";
+const _p = "priority";
 const _pC = "pendingCount";
 const _pR = "previousRevision";
 const _pTR = "prodTrafficRoute";
@@ -496,6 +500,7 @@ const _rTDI = "rollbackTriggeringDeploymentId";
 const _rTe = "registerTime";
 const _rTev = "revisionType";
 const _re = "revision";
+const _rea = "reason";
 const _rep = "repository";
 const _s = "smithy.ts.sdk.synthetic.com.amazonaws.codedeploy";
 const _sB = "sortBy";
@@ -547,6 +552,8 @@ const _ty = "type";
 const _uOIO = "updateOutdatedInstancesOnly";
 const _v = "value";
 const _ve = "version";
+const _wBDI = "waitingBehindDeploymentId";
+const _wI = "waitInfo";
 const _wTIM = "waitTimeInMinutes";
 const _zC = "zonalConfig";
 const n0 = "com.amazonaws.codedeploy";
@@ -1503,8 +1510,8 @@ export var CreateDeploymentConfigOutput$: StaticStructureSchema = [3, n0, _CDCO,
 ];
 export var CreateDeploymentGroupInput$: StaticStructureSchema = [3, n0, _CDGI,
   0,
-  [_aN, _dGNe, _sRA, _dCN, _eTF, _oPITF, _aSG, _tC, _aC, _aRC, _oIS, _dS, _bGDC, _lBI, _eTS, _eS, _oPTS, _t, _eDO, _tHE],
-  [0, 0, 0, 0, () => EC2TagFilterList, () => TagFilterList, 64 | 0, () => TriggerConfigList, () => AlarmConfiguration$, () => AutoRollbackConfiguration$, 0, () => DeploymentStyle$, () => BlueGreenDeploymentConfiguration$, () => LoadBalancerInfo$, () => EC2TagSet$, () => ECSServiceList, () => OnPremisesTagSet$, () => TagList, () => EC2DeploymentOptions$, 2], 3
+  [_aN, _dGNe, _sRA, _dCN, _eTF, _oPITF, _aSG, _tC, _aC, _aRC, _oIS, _dS, _bGDC, _lBI, _eTS, _eS, _oPTS, _t, _eDO, _dQ, _tHE],
+  [0, 0, 0, 0, () => EC2TagFilterList, () => TagFilterList, 64 | 0, () => TriggerConfigList, () => AlarmConfiguration$, () => AutoRollbackConfiguration$, 0, () => DeploymentStyle$, () => BlueGreenDeploymentConfiguration$, () => LoadBalancerInfo$, () => EC2TagSet$, () => ECSServiceList, () => OnPremisesTagSet$, () => TagList, () => EC2DeploymentOptions$, () => DeploymentQueue$, 2], 3
 ];
 export var CreateDeploymentGroupOutput$: StaticStructureSchema = [3, n0, _CDGO,
   0,
@@ -1513,8 +1520,8 @@ export var CreateDeploymentGroupOutput$: StaticStructureSchema = [3, n0, _CDGO,
 ];
 export var CreateDeploymentInput$: StaticStructureSchema = [3, n0, _CDIr,
   0,
-  [_aN, _dGNe, _re, _dCN, _d, _iASF, _tIar, _aRC, _uOIO, _fEB, _dM, _oAC, _eDO],
-  [0, 0, () => RevisionLocation$, 0, 0, 2, () => TargetInstances$, () => AutoRollbackConfiguration$, 2, 0, 0, () => AlarmConfiguration$, () => EC2DeploymentOptions$], 1
+  [_aN, _dGNe, _re, _dCN, _d, _iASF, _tIar, _aRC, _uOIO, _fEB, _dM, _oAC, _eDO, _p],
+  [0, 0, () => RevisionLocation$, 0, 0, 2, () => TargetInstances$, () => AutoRollbackConfiguration$, 2, 0, 0, () => AlarmConfiguration$, () => EC2DeploymentOptions$, 0], 1
 ];
 export var CreateDeploymentOutput$: StaticStructureSchema = [3, n0, _CDO,
   0,
@@ -1568,18 +1575,23 @@ export var DeploymentConfigInfo$: StaticStructureSchema = [3, n0, _DCI,
 ];
 export var DeploymentGroupInfo$: StaticStructureSchema = [3, n0, _DGI,
   0,
-  [_aN, _dGIe, _dGNe, _dCN, _eTF, _oPITF, _aSG, _sRA, _tR, _tC, _aC, _aRC, _dS, _oIS, _bGDC, _lBI, _lSD, _lAD, _eTS, _oPTS, _cP, _eS, _eDO, _tHE],
-  [0, 0, 0, 0, () => EC2TagFilterList, () => TagFilterList, () => AutoScalingGroupList, 0, () => RevisionLocation$, () => TriggerConfigList, () => AlarmConfiguration$, () => AutoRollbackConfiguration$, () => DeploymentStyle$, 0, () => BlueGreenDeploymentConfiguration$, () => LoadBalancerInfo$, () => LastDeploymentInfo$, () => LastDeploymentInfo$, () => EC2TagSet$, () => OnPremisesTagSet$, 0, () => ECSServiceList, () => EC2DeploymentOptions$, 2]
+  [_aN, _dGIe, _dGNe, _dCN, _eTF, _oPITF, _aSG, _sRA, _tR, _tC, _aC, _aRC, _dS, _oIS, _bGDC, _lBI, _lSD, _lAD, _eTS, _oPTS, _cP, _eS, _eDO, _dQ, _tHE],
+  [0, 0, 0, 0, () => EC2TagFilterList, () => TagFilterList, () => AutoScalingGroupList, 0, () => RevisionLocation$, () => TriggerConfigList, () => AlarmConfiguration$, () => AutoRollbackConfiguration$, () => DeploymentStyle$, 0, () => BlueGreenDeploymentConfiguration$, () => LoadBalancerInfo$, () => LastDeploymentInfo$, () => LastDeploymentInfo$, () => EC2TagSet$, () => OnPremisesTagSet$, 0, () => ECSServiceList, () => EC2DeploymentOptions$, () => DeploymentQueue$, 2]
 ];
 export var DeploymentInfo$: StaticStructureSchema = [3, n0, _DI,
   0,
-  [_aN, _dGNe, _dCN, _dI, _pR, _re, _st, _eIr, _cT, _sT, _cTo, _dO, _d, _cr, _iASF, _aRC, _uOIO, _rI, _dS, _tIar, _iTWTS, _bGDC, _lBI, _aDSI, _fEB, _dM, _dSM, _cP, _eI, _rD, _oAC, _eDO],
-  [0, 0, 0, 0, () => RevisionLocation$, () => RevisionLocation$, 0, () => ErrorInformation$, 4, 4, 4, () => DeploymentOverview$, 0, 0, 2, () => AutoRollbackConfiguration$, 2, () => RollbackInfo$, () => DeploymentStyle$, () => TargetInstances$, 2, () => BlueGreenDeploymentConfiguration$, () => LoadBalancerInfo$, 0, 0, 0, 64 | 0, 0, 0, () => RelatedDeployments$, () => AlarmConfiguration$, () => EC2DeploymentOptions$]
+  [_aN, _dGNe, _dCN, _dI, _pR, _re, _st, _eIr, _cT, _sT, _cTo, _dO, _d, _cr, _iASF, _aRC, _uOIO, _rI, _dS, _tIar, _iTWTS, _bGDC, _lBI, _aDSI, _fEB, _dM, _dSM, _cP, _eI, _rD, _oAC, _eDO, _wI, _p],
+  [0, 0, 0, 0, () => RevisionLocation$, () => RevisionLocation$, 0, () => ErrorInformation$, 4, 4, 4, () => DeploymentOverview$, 0, 0, 2, () => AutoRollbackConfiguration$, 2, () => RollbackInfo$, () => DeploymentStyle$, () => TargetInstances$, 2, () => BlueGreenDeploymentConfiguration$, () => LoadBalancerInfo$, 0, 0, 0, 64 | 0, 0, 0, () => RelatedDeployments$, () => AlarmConfiguration$, () => EC2DeploymentOptions$, () => DeploymentWaitInfo$, 0]
 ];
 export var DeploymentOverview$: StaticStructureSchema = [3, n0, _DO,
   0,
   [_P, _IP, _S, _F, _Sk, _R],
   [1, 1, 1, 1, 1, 1]
+];
+export var DeploymentQueue$: StaticStructureSchema = [3, n0, _DQ,
+  0,
+  [_st],
+  [0]
 ];
 export var DeploymentReadyOption$: StaticStructureSchema = [3, n0, _DRO,
   0,
@@ -1595,6 +1607,11 @@ export var DeploymentTarget$: StaticStructureSchema = [3, n0, _DT,
   0,
   [_dTT, _iT, _lT, _eT, _cFT],
   [0, () => InstanceTarget$, () => LambdaTarget$, () => ECSTarget$, () => CloudFormationTarget$]
+];
+export var DeploymentWaitInfo$: StaticStructureSchema = [3, n0, _DWI,
+  0,
+  [_rea, _wBDI],
+  [0, 0], 1
 ];
 export var DeregisterOnPremisesInstanceInput$: StaticStructureSchema = [3, n0, _DOPII,
   0,
@@ -2048,8 +2065,8 @@ export var UpdateApplicationInput$: StaticStructureSchema = [3, n0, _UAI,
 ];
 export var UpdateDeploymentGroupInput$: StaticStructureSchema = [3, n0, _UDGI,
   0,
-  [_aN, _cDGN, _nDGN, _dCN, _eTF, _oPITF, _aSG, _sRA, _tC, _aC, _aRC, _oIS, _dS, _bGDC, _lBI, _eTS, _eS, _oPTS, _eDO, _tHE],
-  [0, 0, 0, 0, () => EC2TagFilterList, () => TagFilterList, 64 | 0, 0, () => TriggerConfigList, () => AlarmConfiguration$, () => AutoRollbackConfiguration$, 0, () => DeploymentStyle$, () => BlueGreenDeploymentConfiguration$, () => LoadBalancerInfo$, () => EC2TagSet$, () => ECSServiceList, () => OnPremisesTagSet$, () => EC2DeploymentOptions$, 2], 2
+  [_aN, _cDGN, _nDGN, _dCN, _eTF, _oPITF, _aSG, _sRA, _tC, _aC, _aRC, _oIS, _dS, _bGDC, _lBI, _eTS, _eS, _oPTS, _eDO, _dQ, _tHE],
+  [0, 0, 0, 0, () => EC2TagFilterList, () => TagFilterList, 64 | 0, 0, () => TriggerConfigList, () => AlarmConfiguration$, () => AutoRollbackConfiguration$, 0, () => DeploymentStyle$, () => BlueGreenDeploymentConfiguration$, () => LoadBalancerInfo$, () => EC2TagSet$, () => ECSServiceList, () => OnPremisesTagSet$, () => EC2DeploymentOptions$, () => DeploymentQueue$, 2], 2
 ];
 export var UpdateDeploymentGroupOutput$: StaticStructureSchema = [3, n0, _UDGO,
   0,

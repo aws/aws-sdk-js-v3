@@ -107,6 +107,7 @@ export interface CreateDeploymentCommandOutput extends CreateDeploymentOutput, _
  *       "Terminate" || "AZRebalance" || "InstanceRefresh" || "ScheduledActions",
  *     ],
  *   },
+ *   priority: "NORMAL" || "EXPEDITED",
  * };
  * const command = new CreateDeploymentCommand(input);
  * const response = await client.send(command);
@@ -149,6 +150,10 @@ export interface CreateDeploymentCommandOutput extends CreateDeploymentOutput, _
  * @throws {@link DeploymentLimitExceededException} (client fault)
  *
  * The number of allowed deployments was exceeded.
+ *
+ * On a deployment group that uses deployment queuing, only one deployment that you create can wait at a time. Rollbacks and updates of
+ * outdated instances wait separately and start first. A new deployment is rejected with this exception if another deployment is already
+ * waiting, unless its `priority` is `EXPEDITED`. The error message names the waiting deployment.
  *
  * @throws {@link DescriptionTooLongException} (client fault)
  *

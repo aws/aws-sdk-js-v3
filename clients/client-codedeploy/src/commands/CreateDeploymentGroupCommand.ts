@@ -167,6 +167,9 @@ export interface CreateDeploymentGroupCommandOutput extends CreateDeploymentGrou
  *       "Terminate" || "AZRebalance" || "InstanceRefresh" || "ScheduledActions",
  *     ],
  *   },
+ *   deploymentQueue: { // DeploymentQueue
+ *     status: "ENABLED" || "DISABLED",
+ *   },
  *   terminationHookEnabled: true || false,
  * };
  * const command = new CreateDeploymentGroupCommand(input);
