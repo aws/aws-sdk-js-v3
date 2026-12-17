@@ -47,7 +47,7 @@ export interface CreateProcurementPortalPreferenceCommandOutput extends CreatePr
  * const config = {}; // type is InvoicingClientConfig
  * const client = new InvoicingClient(config);
  * const input = { // CreateProcurementPortalPreferenceRequest
- *   ProcurementPortalName: "SAP_BUSINESS_NETWORK" || "COUPA" || "ZIP" || "CUSTOM", // required
+ *   ProcurementPortalName: "SAP_BUSINESS_NETWORK" || "COUPA" || "JAGGAER" || "ZIP" || "CUSTOM", // required
  *   BuyerDomain: "NetworkID", // required
  *   BuyerIdentifier: "STRING_VALUE", // required
  *   EinvoiceDeliveryEmail: "STRING_VALUE",

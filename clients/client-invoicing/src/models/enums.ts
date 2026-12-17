@@ -147,6 +147,7 @@ export type PurchaseOrderDataSourceType =
 export const ProcurementPortalName = {
   COUPA: "COUPA",
   CUSTOM: "CUSTOM",
+  JAGGAER: "JAGGAER",
   SAP_BUSINESS_NETWORK: "SAP_BUSINESS_NETWORK",
   ZIP: "ZIP",
 } as const;

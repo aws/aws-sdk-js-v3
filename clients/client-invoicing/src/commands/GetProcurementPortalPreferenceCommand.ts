@@ -45,7 +45,7 @@ export interface GetProcurementPortalPreferenceCommandOutput extends GetProcurem
  * //   ProcurementPortalPreference: { // ProcurementPortalPreference
  * //     AwsAccountId: "STRING_VALUE", // required
  * //     ProcurementPortalPreferenceArn: "STRING_VALUE", // required
- * //     ProcurementPortalName: "SAP_BUSINESS_NETWORK" || "COUPA" || "ZIP" || "CUSTOM", // required
+ * //     ProcurementPortalName: "SAP_BUSINESS_NETWORK" || "COUPA" || "JAGGAER" || "ZIP" || "CUSTOM", // required
  * //     BuyerDomain: "NetworkID", // required
  * //     BuyerIdentifier: "STRING_VALUE", // required
  * //     EinvoiceDeliveryEmail: "STRING_VALUE",
