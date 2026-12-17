@@ -107,6 +107,92 @@ export interface CreateInvalidationCommandOutput extends CreateInvalidationResul
  *
  * Base exception class for all service exceptions from CloudFront service.
  *
+ * @example To create a mixed path and tag invalidation
+ * ```javascript
+ * // The following command creates an invalidation that includes both path items and tag items in the same batch. Path items start with / and tag items start with #.
+ * const input = {
+ *   DistributionId: "E1A2SI6ABUP8J5",
+ *   InvalidationBatch: {
+ *     CallerReference: "my-mixed-invalidation-2025",
+ *     Paths: {
+ *       Items: [
+ *         "/index.html",
+ *         "#user1",
+ *         "/images/*",
+ *         "#product-category:electronics"
+ *       ],
+ *       Quantity: 4
+ *     }
+ *   }
+ * };
+ * const command = new CreateInvalidationCommand(input);
+ * const response = await client.send(command);
+ * /* response is
+ * {
+ *   Invalidation: {
+ *     CreateTime: "2025-06-15T12:05:00.000Z",
+ *     Id: "I3K1J32QDVZPJL",
+ *     InvalidationBatch: {
+ *       CallerReference: "my-mixed-invalidation-2025",
+ *       Paths: {
+ *         Items: [
+ *           "/index.html",
+ *           "#user1",
+ *           "/images/*",
+ *           "#product-category:electronics"
+ *         ],
+ *         Quantity: 4
+ *       }
+ *     },
+ *     Status: "InProgress"
+ *   },
+ *   Location: "https://cloudfront.amazonaws.com/2020-05-31/distribution/E1A2SI6ABUP8J5/invalidation/I3K1J32QDVZPJL"
+ * }
+ * *\/
+ * ```
+ *
+ * @example To create a tag invalidation
+ * ```javascript
+ * // The following command creates an invalidation using cache tags. Tag items are prefixed with # to distinguish them from path items.
+ * const input = {
+ *   DistributionId: "E1A2SI6ABUP8J5",
+ *   InvalidationBatch: {
+ *     CallerReference: "my-tag-invalidation-2025",
+ *     Paths: {
+ *       Items: [
+ *         "#user1",
+ *         "#product-category:electronics",
+ *         "#image-version:v2"
+ *       ],
+ *       Quantity: 3
+ *     }
+ *   }
+ * };
+ * const command = new CreateInvalidationCommand(input);
+ * const response = await client.send(command);
+ * /* response is
+ * {
+ *   Invalidation: {
+ *     CreateTime: "2025-06-15T12:00:00.000Z",
+ *     Id: "I2J0I21PCUYOIK",
+ *     InvalidationBatch: {
+ *       CallerReference: "my-tag-invalidation-2025",
+ *       Paths: {
+ *         Items: [
+ *           "#user1",
+ *           "#product-category:electronics",
+ *           "#image-version:v2"
+ *         ],
+ *         Quantity: 3
+ *       }
+ *     },
+ *     Status: "InProgress"
+ *   },
+ *   Location: "https://cloudfront.amazonaws.com/2020-05-31/distribution/E1A2SI6ABUP8J5/invalidation/I2J0I21PCUYOIK"
+ * }
+ * *\/
+ * ```
+ *
  * @public
  */
 export class CreateInvalidationCommand extends command<CreateInvalidationCommandInput, CreateInvalidationCommandOutput>(

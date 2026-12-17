@@ -85,6 +85,8 @@ export interface UpdateDistributionTenantCommandOutput extends UpdateDistributio
  * //       { // DomainResult
  * //         Domain: "STRING_VALUE", // required
  * //         Status: "active" || "inactive",
+ * //         StatusReasonCode: "domain-control-not-established" || "http-only-no-covering-certificate" || "http-only-expired-tenant-certificate" || "http-only-expired-distribution-certificate" || "https-distribution-certificate" || "https-tenant-certificate" || "not-evaluated",
+ * //         StatusReason: "STRING_VALUE",
  * //         ServeOn: "any" || "anycast-ip-list-only",
  * //       },
  * //     ],

@@ -968,6 +968,7 @@ import {
   StagingDistributionInUse,
   StagingDistributionInUse$,
   StatusCodes$,
+  StatusReasonCode,
   StreamingDistribution$,
   StreamingDistributionAlreadyExists,
   StreamingDistributionAlreadyExists$,
@@ -2142,6 +2143,7 @@ assert(typeof ResponseHeadersPolicyType === "object");
 assert(typeof ServeOn === "object");
 assert(typeof SslProtocol === "object");
 assert(typeof SSLSupportMethod === "object");
+assert(typeof StatusReasonCode === "object");
 assert(typeof TrustStoreStatus === "object");
 assert(typeof ValidationTokenHost === "object");
 assert(typeof ViewerMtlsMode === "object");

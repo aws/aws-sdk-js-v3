@@ -969,6 +969,8 @@ const _SP = "SigningProtocol";
 const _SPL = "SslProtocolsList";
 const _SPs = "SslProtocol";
 const _SR = "SamplingRate";
+const _SRC = "StatusReasonCode";
+const _SRt = "StatusReason";
 const _SS = "SmoothStreaming";
 const _SSC = "SessionStickinessConfig";
 const _SSCt = "StringSchemaConfig";
@@ -3074,8 +3076,8 @@ export var DomainItem$: StaticStructureSchema = [3, n0, _DIo,
 ];
 export var DomainResult$: StaticStructureSchema = [3, n0, _DR,
   0,
-  [_Dom, _S, _SO],
-  [0, 0, 0], 1
+  [_Dom, _S, _SRC, _SRt, _SO],
+  [0, 0, 0, 0, 0], 1
 ];
 export var EncryptionEntities$: StaticStructureSchema = [3, n0, _EE,
   0,

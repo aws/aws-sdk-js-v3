@@ -41,6 +41,7 @@ import type {
   ServeOn,
   SslProtocol,
   SSLSupportMethod,
+  StatusReasonCode,
   TrustStoreStatus,
   ValidationTokenHost,
   ViewerMtlsMode,
@@ -2744,7 +2745,7 @@ export interface CustomOriginConfig {
   OriginReadTimeout?: number | undefined;
 
   /**
-   * Specifies how long, in seconds, CloudFront persists its connection to the origin. The minimum timeout is 1 second, the maximum is 120
+   * Specifies how long, in seconds, CloudFront persists its connection to the origin. The minimum timeout is 1 second, the maximum is 300
    * seconds, and the default (if you don't specify otherwise) is 5 seconds.
    *
    * For more information, see [Keep-alive timeout (custom origins
@@ -2771,18 +2772,9 @@ export interface CustomOriginConfig {
   OriginMtlsConfig?: OriginMtlsConfig | undefined;
 
   /**
-   * The HTTP version that CloudFront uses for requests to your custom origin. Valid values are `http1.1` and `http2`. If you don't specify
-   * a value, CloudFront uses HTTP/1.1.
-   *
-   * When you specify `http2`, CloudFront offers HTTP/2 to the origin by using ALPN. If the origin doesn't negotiate HTTP/2, CloudFront uses
-   * HTTP/1.1. CloudFront uses HTTP/2 only over Transport Layer Security (TLS) 1.2 or later. Otherwise, it uses HTTP/1.1.
-   *
-   * If you use a version of an AWS SDK or the AWS CLI that doesn't support this field, an update that sends back a configuration you got
-   * from CloudFront removes the value, and CloudFront then uses HTTP/1.1.
-   *
-   * For more information, see [Origin HTTP
-   * version](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/DownloadDistValuesOrigin.html#DownloadDistValuesOriginHttpVersion)
-   * in the *Amazon CloudFront Developer Guide*.
+   * The HTTP version that CloudFront uses for connections to your custom origin. Valid values are `http1.1` and `http2`. With `http2`,
+   * CloudFront negotiates HTTP/2 with the origin and falls back to HTTP/1.1 if the origin doesn't support HTTP/2. CloudFront uses HTTP/2
+   * only over TLS 1.2 or later. If you don't specify a value, CloudFront uses HTTP/1.1.
    *
    * @public
    */
@@ -2909,7 +2901,7 @@ export interface VpcOriginConfig {
   OriginReadTimeout?: number | undefined;
 
   /**
-   * Specifies how long, in seconds, CloudFront persists its connection to the origin. The minimum timeout is 1 second, the maximum is 120
+   * Specifies how long, in seconds, CloudFront persists its connection to the origin. The minimum timeout is 1 second, the maximum is 300
    * seconds, and the default (if you don't specify otherwise) is 5 seconds.
    *
    * For more information, see [Keep-alive timeout (custom origins
@@ -2921,18 +2913,9 @@ export interface VpcOriginConfig {
   OriginKeepaliveTimeout?: number | undefined;
 
   /**
-   * The HTTP version that CloudFront uses for requests to the VPC origin for this distribution. Valid values are `http1.1` and `http2`. If
-   * you don't specify a value, CloudFront uses HTTP/1.1.
-   *
-   * When you specify `http2`, CloudFront offers HTTP/2 to the origin by using ALPN. If the origin doesn't negotiate HTTP/2, CloudFront uses
-   * HTTP/1.1. CloudFront uses HTTP/2 only over Transport Layer Security (TLS) 1.2 or later. Otherwise, it uses HTTP/1.1.
-   *
-   * If you use a version of an AWS SDK or the AWS CLI that doesn't support this field, an update that sends back a configuration you got
-   * from CloudFront removes the value, and CloudFront then uses HTTP/1.1.
-   *
-   * For more information, see [Origin HTTP
-   * version](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/DownloadDistValuesOrigin.html#DownloadDistValuesOriginHttpVersion)
-   * in the *Amazon CloudFront Developer Guide*.
+   * The HTTP version that CloudFront uses for connections to your VPC origin. Valid values are `http1.1` and `http2`. With `http2`,
+   * CloudFront negotiates HTTP/2 with the origin and falls back to HTTP/1.1 if the origin doesn't support HTTP/2. CloudFront uses HTTP/2
+   * only over TLS 1.2 or later. If you don't specify a value, CloudFront uses HTTP/1.1.
    *
    * @public
    */
@@ -3344,7 +3327,7 @@ export interface ViewerCertificate {
    * - `vip` – The distribution accepts HTTPS connections from all viewers including those that don't support SNI. This is not recommended,
    *   and results in additional monthly charges from CloudFront.
    * - `static-ip` - Do not specify this value unless your distribution has been enabled for this feature by the CloudFront team. If you
-   *   have a use case that requires static IP addresses for a distribution, contact CloudFront through the [Amazon Web ServicesSupport
+   *   have a use case that requires static IP addresses for a distribution, contact CloudFront through the [Amazon Web Services Support
    *   Center](https://console.aws.amazon.com/support/home).
    *
    * If the distribution uses the CloudFront domain name such as `d111111abcdef8.cloudfront.net`, don't set a value for this field.
@@ -4171,7 +4154,7 @@ export interface KeyValueStoreAssociations {
  */
 export interface FunctionConfig {
   /**
-   * A comment to describe the function.
+   * A comment to describe the function. The comment cannot be longer than 128 characters.
    *
    * @public
    */
@@ -5032,6 +5015,40 @@ export interface DomainResult {
   Status?: DomainStatus | undefined;
 
   /**
+   * The reason for the domain's status. CloudFront evaluates the reason when the distribution tenant is created or updated. Valid values
+   * are:
+   *
+   * - `https-tenant-certificate` – The domain is active, and a valid certificate on the distribution tenant covers it. CloudFront uses that
+   *   certificate for HTTPS requests for the domain.
+   * - `https-distribution-certificate` – The domain is active, and a valid certificate on the multi-tenant distribution covers it. The
+   *   distribution tenant doesn't have a valid certificate that covers the domain. CloudFront uses the multi-tenant distribution's
+   *   certificate for HTTPS requests for the domain.
+   * - `http-only-expired-tenant-certificate` – The domain is active, but the certificate on the distribution tenant that covers it has
+   *   expired, and no valid certificate on the multi-tenant distribution covers it. CloudFront serves the domain only over HTTP, and only
+   *   if the cache behaviors of the multi-tenant distribution allow HTTP.
+   * - `http-only-expired-distribution-certificate` – The domain is active, but the certificate on the multi-tenant distribution that covers
+   *   it has expired, and no certificate on the distribution tenant covers it. CloudFront serves the domain only over HTTP, and only if the
+   *   cache behaviors of the multi-tenant distribution allow HTTP.
+   * - `http-only-no-covering-certificate` – The domain is active, but no certificate on the distribution tenant or the multi-tenant
+   *   distribution covers it. CloudFront serves the domain only over HTTP, and only if the cache behaviors of the multi-tenant distribution
+   *   allow HTTP.
+   * - `domain-control-not-established` – The domain is inactive because CloudFront couldn't validate that you control it. CloudFront
+   *   doesn't respond to viewer requests for the domain.
+   * - `not-evaluated` – CloudFront hasn't evaluated a reason for the domain's status. For example, the distribution tenant hasn't been
+   *   updated since CloudFront started to report status reasons.
+   *
+   * @public
+   */
+  StatusReasonCode?: StatusReasonCode | undefined;
+
+  /**
+   * Explains the reason for the domain's status.
+   *
+   * @public
+   */
+  StatusReason?: string | undefined;
+
+  /**
    * Specifies which requests for this domain CloudFront routes to the distribution tenant. Valid values are:
    *
    * - `any` – CloudFront routes requests for this domain to the distribution tenant regardless of the IP address that they arrive on. This
@@ -5781,8 +5798,8 @@ export interface CreateFunctionResult {
 }
 
 /**
- * A complex type that contains information about the objects that you want to invalidate. For more information, see [Specifying the
- * Objects to
+ * A complex type that contains information about the objects that you want to invalidate using paths and tags. For more information, see
+ * [Specifying the Objects to
  * Invalidate](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Invalidation.html#invalidation-specifying-objects) in
  * the *Amazon CloudFront Developer Guide*.
  *
@@ -5797,7 +5814,7 @@ export interface Paths {
   Quantity: number | undefined;
 
   /**
-   * A complex type that contains a list of the paths that you want to invalidate.
+   * A complex type that contains a list of the paths and tags that you want to invalidate.
    *
    * @public
    */
@@ -5811,8 +5828,8 @@ export interface Paths {
  */
 export interface InvalidationBatch {
   /**
-   * A complex type that contains information about the objects that you want to invalidate. For more information, see [Specifying the
-   * Objects to
+   * A complex type that contains information about the objects that you want to invalidate using paths and tags. For more information, see
+   * [Specifying the Objects to
    * Invalidate](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Invalidation.html#invalidation-specifying-objects) in
    * the *Amazon CloudFront Developer Guide*.
    *
@@ -7916,7 +7933,8 @@ export interface CreateTrustStoreRequest {
   CaCertificatesBundleSource: CaCertificatesBundleSource | undefined;
 
   /**
-   * A Boolean that determines whether to use the CA certificate's OCSP endpoint to check certificate revocation status.
+   * A boolean. When true, performs real-time certificate revocation checks by querying the OCSP endpoint specified within the client
+   * certificate.
    *
    * @public
    */
@@ -7986,7 +8004,8 @@ export interface TrustStore {
   Reason?: string | undefined;
 
   /**
-   * A Boolean that determines whether the trust store uses the CA certificate's OCSP endpoint to check certificate revocation status.
+   * A boolean. When true, performs real-time certificate revocation checks by querying the OCSP endpoint specified within the client
+   * certificate.
    *
    * @public
    */

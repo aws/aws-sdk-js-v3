@@ -549,6 +549,7 @@ export type {
   ServeOn,
   SslProtocol,
   SSLSupportMethod,
+  StatusReasonCode,
   TrustStoreStatus,
   ValidationTokenHost,
   ViewerMtlsMode,

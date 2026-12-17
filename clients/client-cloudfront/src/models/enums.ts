@@ -486,6 +486,24 @@ export type DomainStatus = (typeof DomainStatus)[keyof typeof DomainStatus];
  * @public
  * @enum
  */
+export const StatusReasonCode = {
+  DomainControlNotEstablished: "domain-control-not-established",
+  HttpOnlyExpiredDistributionCertificate: "http-only-expired-distribution-certificate",
+  HttpOnlyExpiredTenantCertificate: "http-only-expired-tenant-certificate",
+  HttpOnlyNoCoveringCertificate: "http-only-no-covering-certificate",
+  HttpsDistributionCertificate: "https-distribution-certificate",
+  HttpsTenantCertificate: "https-tenant-certificate",
+  NotEvaluated: "not-evaluated",
+} as const;
+/**
+ * @public
+ */
+export type StatusReasonCode = (typeof StatusReasonCode)[keyof typeof StatusReasonCode];
+
+/**
+ * @public
+ * @enum
+ */
 export const Format = {
   URLEncoded: "URLEncoded",
 } as const;

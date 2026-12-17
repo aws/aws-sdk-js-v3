@@ -48,6 +48,12 @@ ETag: __ETag__
             <Status>
                 __Status__
             </Status>
+            <StatusReasonCode>
+                __StatusReasonCode__
+            </StatusReasonCode>
+            <StatusReason>
+                __StatusReason__
+            </StatusReason>
             <ServeOn>
                 __ServeOn__
             </ServeOn>
@@ -59,6 +65,12 @@ ETag: __ETag__
             <Status>
                 __Status__
             </Status>
+            <StatusReasonCode>
+                __StatusReasonCode__
+            </StatusReasonCode>
+            <StatusReason>
+                __StatusReason__
+            </StatusReason>
             <ServeOn>
                 __ServeOn__
             </ServeOn>
@@ -70,6 +82,12 @@ ETag: __ETag__
             <Status>
                 __Status__
             </Status>
+            <StatusReasonCode>
+                __StatusReasonCode__
+            </StatusReasonCode>
+            <StatusReason>
+                __StatusReason__
+            </StatusReason>
             <ServeOn>
                 __ServeOn__
             </ServeOn>
@@ -168,16 +186,22 @@ ETag: __ETag__
       {
         Domain: "__Domain__",
         Status: "__Status__",
+        StatusReasonCode: "__StatusReasonCode__",
+        StatusReason: "__StatusReason__",
         ServeOn: "__ServeOn__"
       },
       {
         Domain: "__Domain__",
         Status: "__Status__",
+        StatusReasonCode: "__StatusReasonCode__",
+        StatusReason: "__StatusReason__",
         ServeOn: "__ServeOn__"
       },
       {
         Domain: "__Domain__",
         Status: "__Status__",
+        StatusReasonCode: "__StatusReasonCode__",
+        StatusReason: "__StatusReason__",
         ServeOn: "__ServeOn__"
       }
     ],

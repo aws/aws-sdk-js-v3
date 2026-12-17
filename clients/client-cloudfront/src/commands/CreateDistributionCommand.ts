@@ -1066,6 +1066,95 @@ export interface CreateDistributionCommandOutput extends CreateDistributionResul
  *
  * Base exception class for all service exceptions from CloudFront service.
  *
+ * @example To create a distribution with cache tag invalidation support
+ * ```javascript
+ * // The following command creates a CloudFront distribution with CacheTagConfig, which enables cache tag extraction from origin responses for tag-based invalidation.
+ * const input = {
+ *   DistributionConfig: {
+ *     CacheTagConfig: {
+ *       HeaderName: "x-amz-meta-cache-tag"
+ *     },
+ *     CallerReference: "my-distribution-2025",
+ *     Comment: "Distribution with tag invalidation enabled",
+ *     DefaultCacheBehavior: {
+ *       CachePolicyId: "658327ea-f89d-4fab-a63d-7e88639e58f6",
+ *       TargetOriginId: "myOrigin",
+ *       ViewerProtocolPolicy: "redirect-to-https"
+ *     },
+ *     Enabled: true,
+ *     Origins: {
+ *       Items: [
+ *         {
+ *           CustomOriginConfig: {
+ *             HTTPPort: 80,
+ *             HTTPSPort: 443,
+ *             OriginProtocolPolicy: "https-only",
+ *             OriginSslProtocols: {
+ *               Items: [
+ *                 "TLSv1.2"
+ *               ],
+ *               Quantity: 1
+ *             }
+ *           },
+ *           DomainName: "example.com",
+ *           Id: "myOrigin"
+ *         }
+ *       ],
+ *       Quantity: 1
+ *     }
+ *   }
+ * };
+ * const command = new CreateDistributionCommand(input);
+ * const response = await client.send(command);
+ * /* response is
+ * {
+ *   Distribution: {
+ *     ARN: "arn:aws:cloudfront::123456789012:distribution/E1A2SI6ABUP8J5",
+ *     DistributionConfig: {
+ *       CacheTagConfig: {
+ *         HeaderName: "x-amz-meta-cache-tag"
+ *       },
+ *       CallerReference: "my-distribution-2025",
+ *       Comment: "Distribution with tag invalidation enabled",
+ *       DefaultCacheBehavior: {
+ *         CachePolicyId: "658327ea-f89d-4fab-a63d-7e88639e58f6",
+ *         TargetOriginId: "myOrigin",
+ *         ViewerProtocolPolicy: "redirect-to-https"
+ *       },
+ *       Enabled: true,
+ *       Origins: {
+ *         Items: [
+ *           {
+ *             CustomOriginConfig: {
+ *               HTTPPort: 80,
+ *               HTTPSPort: 443,
+ *               OriginProtocolPolicy: "https-only",
+ *               OriginSslProtocols: {
+ *                 Items: [
+ *                   "TLSv1.2"
+ *                 ],
+ *                 Quantity: 1
+ *               }
+ *             },
+ *             DomainName: "example.com",
+ *             Id: "myOrigin"
+ *           }
+ *         ],
+ *         Quantity: 1
+ *       }
+ *     },
+ *     DomainName: "d111111abcdef8.cloudfront.net",
+ *     Id: "E1A2SI6ABUP8J5",
+ *     InProgressInvalidationBatches: 0,
+ *     LastModifiedTime: "2025-06-15T10:30:00.000Z",
+ *     Status: "InProgress"
+ *   },
+ *   ETag: "E2QWRUHEXAMPLE",
+ *   Location: "https://cloudfront.amazonaws.com/2020-05-31/distribution/E1A2SI6ABUP8J5"
+ * }
+ * *\/
+ * ```
+ *
  * @public
  */
 export class CreateDistributionCommand extends command<CreateDistributionCommandInput, CreateDistributionCommandOutput>(
