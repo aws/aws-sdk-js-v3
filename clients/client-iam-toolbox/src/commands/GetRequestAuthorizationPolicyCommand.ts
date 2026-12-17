@@ -26,14 +26,25 @@ export interface GetRequestAuthorizationPolicyCommandOutput extends GetRequestAu
  * Retrieves a policy that was evaluated for a specific access denied request. The operation returns the structured JSON document of the
  * policy that was captured with the original authorization request. It doesn't retrieve the current version of the policy.
  *
- * For some AWS services and policy types, the returned policy document includes all actions relevant to the service that processed the
- * denied request, but might omit actions for other services.
+ * For some AWS services and policy types, IAM might internally use an optimized version of the policy. The optimized policy contains only
+ * the parts of the policy that are necessary to evaluate the request. The optimization doesn't change the result of the evaluation. The
+ * returned policy document can differ from the original policy in the following ways:
+ *
+ * - Statements that apply to services that aren't involved in the authorization might be missing.
+ * - In the statements that remain, the `Action` element might list         only the actions required by the service to authorize your
+ *   request.
+ * - If no statement is necessary to evaluate the request, IAM might replace the entire content of the policy with a single statement that
+ *   has the `Sid` value `DummyImplicitDeny`. This statement uses `"Effect": "Allow"` with `"NotAction": "*"`, so it allows nothing.
+ *
+ * A `DummyImplicitDeny` statement doesn't mean that your policy is empty. Don't conclude from an optimized policy that a statement is
+ * missing from your policy, and don't use the returned document as a new version of the policy. To see the complete policy, use its
+ * source or its current version.
  *
  * Specify the authorization ID from the access denied error message and the policy URI returned by `GetRequestAuthorizationDetails` for
  * the same authorization ID.
  *
- * Access depends on the account and organization recorded for the principal that made the denied request. If an organization was
- * recorded, the calling principal must belong to that organization. Otherwise, the calling principal must belong to the recorded account.
+ * To call `GetRequestAuthorizationPolicy`, the calling principal must belong to the organization recorded for the principal that made the
+ * denied request. If no organization was recorded, the calling principal must belong to the recorded account.
  *
  * To use this operation, you must have the `iam:GetRequestAuthorizationPolicy` permission.
  *

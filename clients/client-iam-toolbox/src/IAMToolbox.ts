@@ -17,12 +17,18 @@ import {
   type GetRequestAuthorizationPolicyCommandOutput,
   GetRequestAuthorizationPolicyCommand,
 } from "./commands/GetRequestAuthorizationPolicyCommand";
+import {
+  type TestRequestAuthorizationPoliciesCommandInput,
+  type TestRequestAuthorizationPoliciesCommandOutput,
+  TestRequestAuthorizationPoliciesCommand,
+} from "./commands/TestRequestAuthorizationPoliciesCommand";
 import { IAMToolboxClient } from "./IAMToolboxClient";
 import { paginateGetRequestAuthorizationDetails } from "./pagination/GetRequestAuthorizationDetailsPaginator";
 
 const commands = {
   GetRequestAuthorizationDetailsCommand,
   GetRequestAuthorizationPolicyCommand,
+  TestRequestAuthorizationPoliciesCommand,
 };
 const paginators = {
   paginateGetRequestAuthorizationDetails,
@@ -68,6 +74,23 @@ export interface IAMToolbox {
     args: GetRequestAuthorizationPolicyCommandInput,
     options: IAMToolboxRequestOptions,
     cb: (err: any, data?: GetRequestAuthorizationPolicyCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link TestRequestAuthorizationPoliciesCommand}
+   */
+  testRequestAuthorizationPolicies(
+    args: TestRequestAuthorizationPoliciesCommandInput,
+    options?: IAMToolboxRequestOptions
+  ): Promise<TestRequestAuthorizationPoliciesCommandOutput>;
+  testRequestAuthorizationPolicies(
+    args: TestRequestAuthorizationPoliciesCommandInput,
+    cb: (err: any, data?: TestRequestAuthorizationPoliciesCommandOutput) => void
+  ): void;
+  testRequestAuthorizationPolicies(
+    args: TestRequestAuthorizationPoliciesCommandInput,
+    options: IAMToolboxRequestOptions,
+    cb: (err: any, data?: TestRequestAuthorizationPoliciesCommandOutput) => void
   ): void;
 
   /**

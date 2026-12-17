@@ -62,6 +62,10 @@ import type {
   GetRequestAuthorizationPolicyCommandInput,
   GetRequestAuthorizationPolicyCommandOutput,
 } from "./commands/GetRequestAuthorizationPolicyCommand";
+import type {
+  TestRequestAuthorizationPoliciesCommandInput,
+  TestRequestAuthorizationPoliciesCommandOutput,
+} from "./commands/TestRequestAuthorizationPoliciesCommand";
 import {
   type ClientInputEndpointParameters,
   type ClientResolvedEndpointParameters,
@@ -78,14 +82,16 @@ export { __Client };
  */
 export type ServiceInputTypes =
   | GetRequestAuthorizationDetailsCommandInput
-  | GetRequestAuthorizationPolicyCommandInput;
+  | GetRequestAuthorizationPolicyCommandInput
+  | TestRequestAuthorizationPoliciesCommandInput;
 
 /**
  * @public
  */
 export type ServiceOutputTypes =
   | GetRequestAuthorizationDetailsCommandOutput
-  | GetRequestAuthorizationPolicyCommandOutput;
+  | GetRequestAuthorizationPolicyCommandOutput
+  | TestRequestAuthorizationPoliciesCommandOutput;
 
 /**
  * @public

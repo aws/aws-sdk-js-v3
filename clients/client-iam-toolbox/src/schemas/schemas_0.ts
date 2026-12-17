@@ -18,7 +18,12 @@ const _MS = "MatchedStatement";
 const _MSL = "MatchedStatementList";
 const _PI = "PolicyInfo";
 const _PIL = "PolicyInfoList";
+const _PO = "PolicyOverride";
+const _POL = "PolicyOverrideList";
 const _RNFE = "ResourceNotFoundException";
+const _TRAP = "TestRequestAuthorizationPolicies";
+const _TRAPI = "TestRequestAuthorizationPoliciesInput";
+const _TRAPO = "TestRequestAuthorizationPoliciesOutput";
 const _VE = "ValidationException";
 const _a = "arn";
 const _aI = "authorizationId";
@@ -41,6 +46,7 @@ const _mS = "matchedStatements";
 const _nT = "nextToken";
 const _p = "policies";
 const _pD = "policyDocument";
+const _pO = "policyOverrides";
 const _pS = "policySource";
 const _pU = "policyUri";
 const _r = "resource";
@@ -160,6 +166,21 @@ export var PolicyInfo$: StaticStructureSchema = [3, n0, _PI,
   [_t, _i, _u, _aT, _pS],
   [0, 2, 0, () => AttachedToList, 128 | 0]
 ];
+export var PolicyOverride$: StaticStructureSchema = [3, n0, _PO,
+  0,
+  [_pU, _pD],
+  [0, 15], 2
+];
+export var TestRequestAuthorizationPoliciesInput$: StaticStructureSchema = [3, n0, _TRAPI,
+  0,
+  [_aI, _pO],
+  [[0, 1], () => PolicyOverrideList], 2
+];
+export var TestRequestAuthorizationPoliciesOutput$: StaticStructureSchema = [3, n0, _TRAPO,
+  0,
+  [_rC, _ev],
+  [128 | 15, () => Evaluations], 2
+];
 var AttachedToList: StaticListSchema = [1, n0, _ATL,
   0, () => AttachedTo$
 ];
@@ -178,6 +199,9 @@ var MatchedStatementList: StaticListSchema = [1, n0, _MSL,
 var PolicyInfoList: StaticListSchema = [1, n0, _PIL,
   0, () => PolicyInfo$
 ];
+var PolicyOverrideList: StaticListSchema = [1, n0, _POL,
+  0, () => PolicyOverride$
+];
 var PolicyTypeList = 64 | 0;
 var AuthorizationContext = 128 | 15;
 var PolicySource = 128 | 0;
@@ -186,4 +210,7 @@ export var GetRequestAuthorizationDetails$: StaticOperationSchema = [9, n0, _GRA
 ];
 export var GetRequestAuthorizationPolicy$: StaticOperationSchema = [9, n0, _GRAP,
   { [_h]: ["GET", "/authorization-details/{authorizationId}/policy", 200] }, () => GetRequestAuthorizationPolicyInput$, () => GetRequestAuthorizationPolicyOutput$
+];
+export var TestRequestAuthorizationPolicies$: StaticOperationSchema = [9, n0, _TRAP,
+  { [_h]: ["POST", "/authorization-details/{authorizationId}/test", 200] }, () => TestRequestAuthorizationPoliciesInput$, () => TestRequestAuthorizationPoliciesOutput$
 ];
