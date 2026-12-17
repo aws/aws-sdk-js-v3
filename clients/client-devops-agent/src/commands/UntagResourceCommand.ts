@@ -23,7 +23,7 @@ export interface UntagResourceCommandInput extends UntagResourceRequest {}
 export interface UntagResourceCommandOutput extends UntagResourceResponse, __MetadataBearer {}
 
 /**
- * Removes tags from the specified AWS DevOps Agent resource.
+ * Removes tags from the specified AWS Ops Agent resource.
  *
  * @example
  * Use a bare-bones client and the command you need to make an API call.

@@ -23,7 +23,7 @@ export interface TagResourceCommandInput extends TagResourceRequest {}
 export interface TagResourceCommandOutput extends TagResourceResponse, __MetadataBearer {}
 
 /**
- * Adds or overwrites tags for the specified AWS DevOps Agent resource.
+ * Adds or overwrites tags for the specified AWS Ops Agent resource.
  *
  * @example
  * Use a bare-bones client and the command you need to make an API call.

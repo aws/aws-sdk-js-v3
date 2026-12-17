@@ -23,7 +23,7 @@ export interface ListTagsForResourceCommandInput extends ListTagsForResourceRequ
 export interface ListTagsForResourceCommandOutput extends ListTagsForResourceResponse, __MetadataBearer {}
 
 /**
- * Lists tags for the specified AWS DevOps Agent resource.
+ * Lists tags for the specified AWS Ops Agent resource.
  *
  * @example
  * Use a bare-bones client and the command you need to make an API call.

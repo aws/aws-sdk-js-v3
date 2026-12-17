@@ -56,7 +56,7 @@ import type {
  */
 export interface RegisteredAgentSpaceServiceDetails {
   /**
-   * The Amazon Resource Name (ARN) of the IAM role that AWS DevOps Agent assumes as this AgentSpace's identity when it calls linked
+   * The Amazon Resource Name (ARN) of the IAM role that AWS Ops Agent assumes as this AgentSpace's identity when it calls linked
    * AgentSpaces.
    *
    * @public
@@ -99,7 +99,7 @@ export interface RegisteredAzureIdentityDetails {
   clientId: string | undefined;
 
   /**
-   * The role ARN to be assumed by DevOps Agent for requesting Web Identity Token.
+   * The role ARN to be assumed by AWS Ops Agent for requesting Web Identity Token.
    *
    * @public
    */
@@ -1143,7 +1143,7 @@ export interface TriggerFilterGroup {
 }
 
 /**
- * Capability configuration for the AWS DevOps Agent.
+ * Capability configuration for the AWS Ops Agent.
  *
  * @public
  */
@@ -1666,7 +1666,7 @@ export interface PrivateNetworkAccess {
   privateConnectionName: string | undefined;
 
   /**
-   * Role ARN that AWS DevOps Agent assumes at runtime to connect to your VPC.
+   * Role ARN that AWS Ops Agent assumes at runtime to connect to your VPC.
    *
    * @public
    */
@@ -1674,7 +1674,7 @@ export interface PrivateNetworkAccess {
 }
 
 /**
- * Specifies how AWS DevOps Agent reaches your application using a Release Management Environment
+ * Specifies how AWS Ops Agent reaches your application using a Release Management Environment
  *
  * @public
  */
@@ -1728,7 +1728,7 @@ export interface ReleaseManagementConfiguration {
   name: string | undefined;
 
   /**
-   * Specifies how AWS DevOps Agent reaches your application using a Release Management Environment
+   * Specifies how AWS Ops Agent reaches your application using a Release Management Environment
    *
    * @public
    */
@@ -1777,7 +1777,7 @@ export interface ServiceNowConfiguration {
  */
 export interface SlackBidirectionalConfiguration {
   /**
-   * IAM role ARN that AWS DevOps Agent assumes to exchange messages with your Slack workspace on behalf of this association.
+   * IAM role ARN that AWS Ops Agent assumes to exchange messages with your Slack workspace on behalf of this association.
    *
    * @public
    */
@@ -2883,7 +2883,7 @@ export namespace ServiceConfiguration {
  */
 export interface NotificationFilter {
   /**
-   * The investigation priorities that post to the integration. AWS DevOps Agent doesn't post updates about an investigation whose priority
+   * The investigation priorities that post to the integration. AWS Ops Agent doesn't post updates about an investigation whose priority
    * isn't in this list.
    *
    * @public
@@ -2899,7 +2899,7 @@ export interface NotificationFilter {
   sourceAssociationIds?: string[] | undefined;
 
   /**
-   * The triage outcomes whose notices AWS DevOps Agent leaves out. `LINKED` leaves out notices that triage linked an incident to another
+   * The triage outcomes whose notices AWS Ops Agent leaves out. `LINKED` leaves out notices that triage linked an incident to another
    * investigation, and `SKIPPED` leaves out notices that triage skipped one. A left-out outcome also leaves out the later notice when the
    * incident is unlinked, unskipped or canceled.
    *
@@ -2909,15 +2909,15 @@ export interface NotificationFilter {
 }
 
 /**
- * Controls the notifications that AWS DevOps Agent posts to an integration: whether it posts, and which investigations it posts. An
+ * Controls the notifications that AWS Ops Agent posts to an integration: whether it posts, and which investigations it posts. An
  * association without a notification policy receives every notification.
  *
  * @public
  */
 export interface NotificationPolicy {
   /**
-   * Whether AWS DevOps Agent posts notifications to the integration. `DISABLED` stops investigation updates, mitigation updates, custom
-   * agent notifications and triage notices. If you omit this field, notifications are on.
+   * Whether AWS Ops Agent posts notifications to the integration. `DISABLED` stops investigation updates, mitigation updates, custom agent
+   * notifications and triage notices. If you omit this field, notifications are on.
    *
    * @public
    */
@@ -3995,14 +3995,14 @@ export interface UpdateOperatorAppIdpConfigOutput {
 }
 
 /**
- * Contains the service details for an AgentSpace integration, including the role that AWS DevOps Agent assumes as this AgentSpace's
- * identity when it calls linked AgentSpaces.
+ * Contains the service details for an AgentSpace integration, including the role that AWS Ops Agent assumes as this AgentSpace's identity
+ * when it calls linked AgentSpaces.
  *
  * @public
  */
 export interface AgentSpaceServiceDetails {
   /**
-   * The Amazon Resource Name (ARN) of the IAM role that AWS DevOps Agent assumes as this AgentSpace's identity when it calls linked
+   * The Amazon Resource Name (ARN) of the IAM role that AWS Ops Agent assumes as this AgentSpace's identity when it calls linked
    * AgentSpaces.
    *
    * @public
