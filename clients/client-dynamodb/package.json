@@ -57,7 +57,7 @@
     "@aws-sdk/dynamodb-codec": "workspace:^3.973.66",
     "@aws-sdk/middleware-endpoint-discovery": "workspace:^3.972.42",
     "@aws-sdk/types": "workspace:^3.975.2",
-    "@smithy/core": "^3.43.1",
+    "@smithy/core": "^3.43.2",
     "@smithy/fetch-http-handler": "^5.8.1",
     "@smithy/node-http-handler": "^4.14.2",
     "@smithy/types": "^4.21.0",

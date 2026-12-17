@@ -70,7 +70,7 @@
     "@aws-sdk/middleware-sdk-transcribe-streaming": "workspace:^3.972.43",
     "@aws-sdk/middleware-websocket": "workspace:^3.972.72",
     "@aws-sdk/signature-v4-multi-region": "workspace:^3.996.53",
-    "@smithy/core": "^3.43.1",
+    "@smithy/core": "^3.43.2",
     "@smithy/fetch-http-handler": "^5.8.1",
     "@smithy/middleware-apply-body-checksum": "^4.6.3",
     "@smithy/middleware-compression": "^4.6.2",
