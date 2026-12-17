@@ -23,9 +23,9 @@ export interface CreateClusterCommandInput extends CreateClusterInput {}
 export interface CreateClusterCommandOutput extends CreateClusterOutput, __MetadataBearer {}
 
 /**
- * The CreateCluster API allows you to create both single-Region clusters and multi-Region clusters. With the addition of
- * the *multiRegionProperties* parameter, you can create a cluster with witness Region support and establish peer relationships with
- * clusters in other Regions during creation.
+ * The CreateCluster API allows you to create both single-Region clusters and multi-Region clusters. Use the *multiRegionProperties*
+ * parameter to create a cluster that is part of a multi-Region cluster. A multi-Region cluster has either two peer Regions and a witness
+ * Region, or three peer Regions and no witness Region.
  *
  * > **Note:** Creating multi-Region clusters requires additional IAM permissions beyond those needed for single-Region clusters, as
  * > detailed in the **Required permissions** section below.
@@ -102,6 +102,7 @@ export interface CreateClusterCommandOutput extends CreateClusterOutput, __Metad
  *     clusters: [ // ClusterArnList
  *       "STRING_VALUE",
  *     ],
+ *     multiRegionEnabled: true || false,
  *   },
  *   policy: "STRING_VALUE",
  *   recoveryPeriodInDays: Number("int"),
@@ -136,6 +137,7 @@ export interface CreateClusterCommandOutput extends CreateClusterOutput, __Metad
  * //     clusters: [ // ClusterArnList
  * //       "STRING_VALUE",
  * //     ],
+ * //     multiRegionEnabled: true || false,
  * //   },
  * //   encryptionDetails: { // EncryptionDetails
  * //     encryptionType: "AWS_OWNED_KMS_KEY" || "CUSTOMER_MANAGED_KMS_KEY", // required

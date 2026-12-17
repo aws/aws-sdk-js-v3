@@ -112,6 +112,7 @@ const _m = "message";
 const _mG = "metricGroups";
 const _mGe = "metricGroup";
 const _mR = "maxResults";
+const _mRE = "multiRegionEnabled";
 const _mRP = "multiRegionProperties";
 const _mr = "max-results";
 const _n = "nanoseconds";
@@ -385,8 +386,8 @@ export var MetricGroupResponse$: StaticStructureSchema = [3, n0, _MGRe,
 ];
 export var MultiRegionProperties$: StaticStructureSchema = [3, n0, _MRP,
   0,
-  [_wR, _cl],
-  [0, 64 | 0]
+  [_wR, _cl, _mRE],
+  [0, 64 | 0, 2]
 ];
 export var PointInTimeSource$: StaticStructureSchema = [3, n0, _PITS,
   0,

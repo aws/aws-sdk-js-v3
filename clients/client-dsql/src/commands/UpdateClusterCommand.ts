@@ -23,8 +23,9 @@ export interface UpdateClusterCommandInput extends UpdateClusterInput {}
 export interface UpdateClusterCommandOutput extends UpdateClusterOutput, __MetadataBearer {}
 
 /**
- * The *UpdateCluster* API allows you to modify both single-Region and multi-Region cluster configurations. With
- * the *multiRegionProperties* parameter, you can set the witness Region and peer clusters of a multi-Region cluster.
+ * The *UpdateCluster* API allows you to modify both single-Region and multi-Region cluster configurations. Use
+ * the *multiRegionProperties* parameter to set the peer clusters of a multi-Region cluster. For a cluster that has a witness Region, you
+ * can also set the witness Region.
  *
  * > **Note:**
  * >
@@ -113,6 +114,7 @@ export interface UpdateClusterCommandOutput extends UpdateClusterOutput, __Metad
  *     clusters: [ // ClusterArnList
  *       "STRING_VALUE",
  *     ],
+ *     multiRegionEnabled: true || false,
  *   },
  *   recoveryPeriodInDays: Number("int"),
  *   metricGroups: [ // MetricGroupRequestList

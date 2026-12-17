@@ -51,6 +51,7 @@ export interface GetClusterCommandOutput extends GetClusterOutput, __MetadataBea
  * //     clusters: [ // ClusterArnList
  * //       "STRING_VALUE",
  * //     ],
+ * //     multiRegionEnabled: true || false,
  * //   },
  * //   tags: { // TagMap
  * //     "<keys>": "STRING_VALUE",
