@@ -80,7 +80,8 @@
     "Sha256Node": "function",
     "Sha512": "function",
     "Sha512Js": "function",
-    "Sha512WebCrypto": "function"
+    "Sha512WebCrypto": "function",
+    "ShaWebCryptoOptions": "type(interface)"
   },
   "@aws-sdk/checksums/xxh": {
     "Xxh3_128": "function",
