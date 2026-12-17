@@ -27,6 +27,9 @@ function createValidator() {
   const EXEMPT_PACKAGE_FILES = new Map([
     ["@aws-sdk/config", new Set(["src/submodules/credentials/index.ts"])],
     ["@aws-sdk/crt-loader", new Set(["src/index.ts"])],
+    ["@aws-sdk/lib-sqs", new Set(["src/submodules/client/index.ts", "src/submodules/client-sqs/index.ts"])],
+    ["@aws-sdk/lib-storage", new Set(["src/submodules/client/index.ts", "src/submodules/client-s3/index.ts"])],
+    ["@aws-sdk/lib-transfer-manager", new Set(["src/submodules/client/index.ts", "src/submodules/client-s3/index.ts"])],
     ["@aws-sdk/smithy-client", new Set(["src/index.ts"])],
     ["@aws-sdk/undici-http-handler", new Set(["src/index.ts"])],
   ]);

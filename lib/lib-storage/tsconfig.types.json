@@ -3,7 +3,9 @@
     "declarationDir": "dist-types",
     "rootDir": "src",
     "paths": {
-      "@smithy/core/*": ["../../node_modules/@smithy/core/dist-types/submodules/*/index.d.ts"]
+      "@smithy/core/*": ["../../node_modules/@smithy/core/dist-types/submodules/*/index.d.ts"],
+      "@aws-sdk/lib-storage/client-s3": ["./src/submodules/client-s3/index.ts"],
+      "@aws-sdk/lib-storage/client": ["./src/submodules/client/index.ts"]
     }
   },
   "extends": "../../tsconfig.types.json",

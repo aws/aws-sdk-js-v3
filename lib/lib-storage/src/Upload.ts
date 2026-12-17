@@ -5,7 +5,7 @@ import type {
   CreateMultipartUploadCommandInput,
   CreateMultipartUploadCommandOutput,
   PutObjectCommandInput,
-  S3Client,
+  S3ClientConfig,
   Tag,
   UploadPartCommandInput,
 } from "@aws-sdk/client-s3";
@@ -16,6 +16,7 @@ import {
   CreateMultipartUploadCommand,
   PutObjectCommand,
   PutObjectTaggingCommand,
+  S3Client,
   UploadPartCommand,
 } from "@aws-sdk/client-s3";
 import type { EndpointParameterInstructionsSupplier } from "@smithy/core/endpoints";
@@ -48,6 +49,7 @@ export class Upload extends EventEmitter {
    * modified in testing only.
    */
   private static MIN_PART_SIZE = 1024 * 1024 * 5;
+  private static DESTROY_GRACE_MS = 30_000;
   /**
    * S3 multipart upload does not allow more than 10,000 parts.
    */
@@ -59,7 +61,9 @@ export class Upload extends EventEmitter {
   private readonly leavePartsOnError: boolean = false;
   private readonly tags: Tag[] = [];
 
-  private readonly client: S3Client;
+  private client!: S3Client;
+  private readonly clientConfig?: S3ClientConfig;
+  private readonly ownsClient: boolean;
   private readonly params: PutObjectCommandInput &
     Partial<CreateMultipartUploadCommandInput & UploadPartCommandInput & CompleteMultipartUploadCommandInput>;
 
@@ -95,11 +99,13 @@ export class Upload extends EventEmitter {
     this.leavePartsOnError = options.leavePartsOnError || this.leavePartsOnError;
     this.tags = options.tags || this.tags;
 
-    this.client = options.client;
     this.params = options.params;
 
     if (!this.params) {
       throw new Error(`InputError: Upload requires params to be passed to upload.`);
+    }
+    if (!options.client) {
+      throw new Error(`InputError: Upload requires a AWS client to do uploads with.`);
     }
 
     // set progress defaults
@@ -116,6 +122,14 @@ export class Upload extends EventEmitter {
     }
 
     this.__validateInput();
+
+    // Duck-typed so a client from another package copy still takes the client path.
+    this.ownsClient = typeof (options.client as S3Client).send !== "function";
+    if (this.ownsClient) {
+      this.clientConfig = options.client as S3ClientConfig;
+    } else {
+      this.client = options.client as S3Client;
+    }
   }
 
   async abort(): Promise<void> {
@@ -133,7 +147,30 @@ export class Upload extends EventEmitter {
       );
     }
     this.sent = true;
-    return await Promise.race([this.__doMultipartUpload(), this.__abortTimeout(this.abortController.signal)]);
+    if (this.ownsClient) {
+      // Created here so a client only exists for an upload that runs.
+      this.client = new S3Client(this.clientConfig!);
+    }
+    const upload = this.__doMultipartUpload();
+    try {
+      return await Promise.race([upload, this.__abortTimeout(this.abortController.signal)]);
+    } finally {
+      // A requestHandler passed in the config belongs to the caller, and destroying the client would destroy it.
+      if (this.ownsClient && !this.clientConfig?.requestHandler) {
+        // After an abort, cleanup requests can still be in flight. Don't wait on a hung request forever.
+        let destroyed = false;
+        const destroy = () => {
+          if (!destroyed) {
+            destroyed = true;
+            clearTimeout(timer);
+            this.client.destroy();
+          }
+        };
+        const timer = setTimeout(destroy, Upload.DESTROY_GRACE_MS);
+        (timer as { unref?: () => void }).unref?.();
+        upload.then(destroy, destroy);
+      }
+    }
   }
 
   public on(event: "httpUploadProgress", listener: (progress: Progress) => void): this {
@@ -497,10 +534,6 @@ to input.params.ContentLength in bytes.
   }
 
   private __validateInput(): void {
-    if (!this.client) {
-      throw new Error(`InputError: Upload requires a AWS client to do uploads with.`);
-    }
-
     if (this.partSize < Upload.MIN_PART_SIZE) {
       throw new Error(
         `EntityTooSmall: Your proposed upload part size [${this.partSize}] is smaller than the minimum allowed size [${Upload.MIN_PART_SIZE}] (5MB)`
