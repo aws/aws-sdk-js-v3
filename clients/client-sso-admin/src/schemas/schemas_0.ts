@@ -91,7 +91,7 @@ const _CTTI = "CreateTrustedTokenIssuer";
 const _CTTIR = "CreateTrustedTokenIssuerRequest";
 const _CTTIRr = "CreateTrustedTokenIssuerResponse";
 const _D = "Description";
-const _DA = "DeleteApplication";
+const _DA = "DelegatedAdministrators";
 const _DAA = "DeleteAccountAssignment";
 const _DAACS = "DescribeAccountAssignmentCreationStatus";
 const _DAACSR = "DescribeAccountAssignmentCreationStatusRequest";
@@ -120,7 +120,8 @@ const _DAR = "DeleteApplicationRequest";
 const _DARe = "DeleteApplicationResponse";
 const _DARes = "DescribeApplicationRequest";
 const _DAResc = "DescribeApplicationResponse";
-const _DAe = "DescribeApplication";
+const _DAe = "DeleteApplication";
+const _DAes = "DescribeApplication";
 const _DCMPRFPS = "DetachCustomerManagedPolicyReferenceFromPermissionSet";
 const _DCMPRFPSR = "DetachCustomerManagedPolicyReferenceFromPermissionSetRequest";
 const _DCMPRFPSRe = "DetachCustomerManagedPolicyReferenceFromPermissionSetResponse";
@@ -841,8 +842,8 @@ export var DescribeInstanceRequest$: StaticStructureSchema = [3, n0, _DIRes,
 ];
 export var DescribeInstanceResponse$: StaticStructureSchema = [3, n0, _DIResc,
   0,
-  [_IA, _ISI, _ISA, _OAI, _N, _CD, _St, _SR, _PR, _Re, _ECD, _NCD, _PSE],
-  [0, 0, 0, 0, 0, 4, 0, 0, 0, () => RegionMetadataList, () => EncryptionConfigurationDetails$, () => NetworkConfigurationInfo$, 2]
+  [_IA, _ISI, _ISA, _OAI, _N, _CD, _St, _SR, _PR, _Re, _ECD, _NCD, _PSE, _DA],
+  [0, 0, 0, 0, 0, 4, 0, 0, 0, () => RegionMetadataList, () => EncryptionConfigurationDetails$, () => NetworkConfigurationInfo$, 2, 64 | 0]
 ];
 export var DescribePermissionSetProvisioningStatusRequest$: StaticStructureSchema = [3, n0, _DPSPSR,
   0,
@@ -1519,6 +1520,7 @@ var AuthorizedTokenIssuers: StaticListSchema = [1, n0, _ATIu,
 var CustomerManagedPolicyReferenceList: StaticListSchema = [1, n0, _CMPRL,
   0, () => CustomerManagedPolicyReference$
 ];
+var DelegatedAdministratorList = 64 | 0;
 var Grants: StaticListSchema = [1, n0, _Gr,
   0, () => GrantItem$
 ];
@@ -1603,7 +1605,7 @@ export var CreateTrustedTokenIssuer$: StaticOperationSchema = [9, n0, _CTTI,
 export var DeleteAccountAssignment$: StaticOperationSchema = [9, n0, _DAA,
   0, () => DeleteAccountAssignmentRequest$, () => DeleteAccountAssignmentResponse$
 ];
-export var DeleteApplication$: StaticOperationSchema = [9, n0, _DA,
+export var DeleteApplication$: StaticOperationSchema = [9, n0, _DAe,
   0, () => DeleteApplicationRequest$, () => DeleteApplicationResponse$
 ];
 export var DeleteApplicationAccessScope$: StaticOperationSchema = [9, n0, _DAAS,
@@ -1642,7 +1644,7 @@ export var DescribeAccountAssignmentCreationStatus$: StaticOperationSchema = [9,
 export var DescribeAccountAssignmentDeletionStatus$: StaticOperationSchema = [9, n0, _DAADS,
   0, () => DescribeAccountAssignmentDeletionStatusRequest$, () => DescribeAccountAssignmentDeletionStatusResponse$
 ];
-export var DescribeApplication$: StaticOperationSchema = [9, n0, _DAe,
+export var DescribeApplication$: StaticOperationSchema = [9, n0, _DAes,
   0, () => DescribeApplicationRequest$, () => DescribeApplicationResponse$
 ];
 export var DescribeApplicationAssignment$: StaticOperationSchema = [9, n0, _DAAes,

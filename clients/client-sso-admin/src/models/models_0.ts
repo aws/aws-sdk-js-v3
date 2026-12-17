@@ -2636,6 +2636,15 @@ export interface DescribeInstanceResponse {
    * @public
    */
   PermissionSetsEnabled?: boolean | undefined;
+
+  /**
+   * The Amazon Web Services account ID of the member account that is registered as the delegated administrator for the IAM Identity Center
+   * instance. Identity Center supports one delegated administrator at a time. This field is returned only for an organization instance that
+   * has a registered delegated administrator, and only when the caller is the management account or the delegated administrator account.
+   *
+   * @public
+   */
+  DelegatedAdministrators?: string[] | undefined;
 }
 
 /**

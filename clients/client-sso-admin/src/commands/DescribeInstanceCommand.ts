@@ -81,6 +81,9 @@ export interface DescribeInstanceCommandOutput extends DescribeInstanceResponse,
  * //     ],
  * //   },
  * //   PermissionSetsEnabled: true || false,
+ * //   DelegatedAdministrators: [ // DelegatedAdministratorList
+ * //     "STRING_VALUE",
+ * //   ],
  * // };
  *
  * ```
