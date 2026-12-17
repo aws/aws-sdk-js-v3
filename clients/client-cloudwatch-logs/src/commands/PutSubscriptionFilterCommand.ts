@@ -52,7 +52,8 @@ export interface PutSubscriptionFilterCommandOutput extends __MetadataBearer {}
  *
  * To perform a `PutSubscriptionFilter` operation for any destination except a Lambda function or an OTLP endpoint, you must also have the
  * `iam:PassRole` permission. For an OTLP endpoint, you don't need `iam:PassRole`. Instead, you must also have permission to read the
- * secret referenced in `otlpDestination`: `secretsmanager:GetSecretValue` on the secret and `kms:Decrypt` on its key.
+ * secret referenced in `otlpDestination`: `secretsmanager:GetSecretValue` on the secret and `kms:Decrypt` on its key. If you can't read
+ * the secret, the request fails with `AccessDeniedException`.
  *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
@@ -109,6 +110,10 @@ export interface PutSubscriptionFilterCommandOutput extends __MetadataBearer {}
  * @see {@link PutSubscriptionFilterCommandOutput} for command's `response` shape.
  * @see {@link CloudWatchLogsClientResolvedConfig | config} for CloudWatchLogsClient's `config` shape.
  *
+ * @throws {@link AccessDeniedException} (client fault)
+ *
+ * You don't have sufficient permissions to perform this action.
+ *
  * @throws {@link InvalidOperationException} (client fault)
  *
  * The operation is not valid on the specified resource.
@@ -132,6 +137,10 @@ export interface PutSubscriptionFilterCommandOutput extends __MetadataBearer {}
  * @throws {@link ServiceUnavailableException} (server fault)
  *
  * The service cannot complete the request.
+ *
+ * @throws {@link ThrottlingException} (client fault)
+ *
+ * The request was throttled because of quota limits.
  *
  * @throws {@link CloudWatchLogsServiceException}
  *

@@ -58,7 +58,10 @@ export interface PutAccountPolicyCommandOutput extends PutAccountPolicyResponse,
  * To use this operation, you must be signed on with the correct permissions depending on the type of policy that you are creating.
  *
  * - To create a data protection policy, you must have the `logs:PutDataProtectionPolicy` and `logs:PutAccountPolicy` permissions.
- * - To create a subscription filter policy, you must have the `logs:PutSubscriptionFilter` and `logs:PutAccountPolicy` permissions.
+ * - To create a subscription filter policy, you must have the `logs:PutSubscriptionFilter` and `logs:PutAccountPolicy` permissions. For a
+ *   policy that delivers to an OpenTelemetry Protocol (OTLP) endpoint, you must also have `secretsmanager:GetSecretValue` permission on
+ *   the secret that the policy references. You must also have `kms:Decrypt` permission on its key. If you can't read the secret, the
+ *   request fails with `AccessDeniedException`.
  * - To create a transformer policy, you must have the `logs:PutTransformer` and `logs:PutAccountPolicy` permissions.
  * - To create a field index policy, you must have the `logs:PutIndexPolicy` and `logs:PutAccountPolicy` permissions.
  * - To configure facets for field index policies, you must have the `logs:PutIndexPolicy` and `logs:PutAccountPolicy` permissions.
@@ -99,10 +102,10 @@ export interface PutAccountPolicyCommandOutput extends PutAccountPolicyResponse,
  *
  * **Subscription filter policy**
  *
- * A subscription filter policy sets up a real-time feed of log events from CloudWatch Logs to other Amazon Web Services services.
- * Account-level subscription filter policies apply to both existing log groups and log groups that are created later in this account.
- * Supported destinations are Kinesis Data Streams, Firehose, and Lambda. When log events are sent to the receiving service, they are
- * Base64 encoded and compressed with the GZIP format.
+ * A subscription filter policy sets up a real-time feed of log events from CloudWatch Logs to other Amazon Web Services services or to an
+ * OTLP endpoint. Account-level subscription filter policies apply to both existing log groups and log groups that are created later in
+ * this account. CloudWatch Logs Base64 encodes log events and compresses them with the GZIP format before it sends them to an Amazon Web
+ * Services destination. For an OTLP endpoint, CloudWatch Logs sends OTLP protobuf payloads compressed with the GZIP format.
  *
  * The following destinations are supported for subscription filters:
  *
@@ -112,10 +115,12 @@ export interface PutAccountPolicyCommandOutput extends PutAccountPolicyResponse,
  * - A logical destination in a different account created with
  *   [PutDestination](https://docs.aws.amazon.com/AmazonCloudWatchLogs/latest/APIReference/API_PutDestination.html), for cross-account
  *   delivery. Kinesis Data Streams and Firehose are supported as logical destinations.
+ * - An HTTPS endpoint that accepts OTLP data, such as a third-party observability platform. Specify it with `OtlpDestination` instead of
+ *   `DestinationArn`.
  *
  * Each account can have one account-level subscription filter policy per Region. If you are updating an existing filter, you must specify
  * the correct name in `PolicyName`. To perform a `PutAccountPolicy` subscription filter operation for any destination except a Lambda
- * function, you must also have the `iam:PassRole` permission.
+ * function or an OTLP endpoint, you must also have the `iam:PassRole` permission.
  *
  * **Transformer policy**
  *
@@ -370,6 +375,10 @@ export interface PutAccountPolicyCommandOutput extends PutAccountPolicyResponse,
  * @see {@link PutAccountPolicyCommandOutput} for command's `response` shape.
  * @see {@link CloudWatchLogsClientResolvedConfig | config} for CloudWatchLogsClient's `config` shape.
  *
+ * @throws {@link AccessDeniedException} (client fault)
+ *
+ * You don't have sufficient permissions to perform this action.
+ *
  * @throws {@link InvalidParameterException} (client fault)
  *
  * A parameter is specified incorrectly.
@@ -385,6 +394,10 @@ export interface PutAccountPolicyCommandOutput extends PutAccountPolicyResponse,
  * @throws {@link ServiceUnavailableException} (server fault)
  *
  * The service cannot complete the request.
+ *
+ * @throws {@link ThrottlingException} (client fault)
+ *
+ * The request was throttled because of quota limits.
  *
  * @throws {@link CloudWatchLogsServiceException}
  *
