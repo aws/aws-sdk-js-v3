@@ -54,6 +54,7 @@ export interface DeleteFieldCommandOutput extends DeleteFieldResponse, __Metadat
  * const input = { // DeleteFieldRequest
  *   domainId: "STRING_VALUE", // required
  *   fieldId: "STRING_VALUE", // required
+ *   identifierType: "STRING_VALUE",
  * };
  * const command = new DeleteFieldCommand(input);
  * const response = await client.send(command);

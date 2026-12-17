@@ -38,6 +38,7 @@ export interface DeleteCaseRuleCommandOutput extends DeleteCaseRuleResponse, __M
  * const input = { // DeleteCaseRuleRequest
  *   domainId: "STRING_VALUE", // required
  *   caseRuleId: "STRING_VALUE", // required
+ *   identifierType: "STRING_VALUE",
  * };
  * const command = new DeleteCaseRuleCommand(input);
  * const response = await client.send(command);

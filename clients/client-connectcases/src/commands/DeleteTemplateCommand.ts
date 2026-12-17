@@ -43,6 +43,7 @@ export interface DeleteTemplateCommandOutput extends DeleteTemplateResponse, __M
  * const input = { // DeleteTemplateRequest
  *   domainId: "STRING_VALUE", // required
  *   templateId: "STRING_VALUE", // required
+ *   identifierType: "STRING_VALUE",
  * };
  * const command = new DeleteTemplateCommand(input);
  * const response = await client.send(command);

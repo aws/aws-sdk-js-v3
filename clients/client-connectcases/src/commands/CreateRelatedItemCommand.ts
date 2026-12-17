@@ -25,10 +25,8 @@ export interface CreateRelatedItemCommandOutput extends CreateRelatedItemRespons
 /**
  * Creates a related item (comments, tasks, and contacts) and associates it with a case.
  *
- * There's a quota for the number of fields allowed in a Custom type related item. See [Connect Customer Cases
- * quotas](https://docs.aws.amazon.com/connect/latest/adminguide/amazon-connect-service-limits.html#cases-quotas).
- *
- * There's a quota for the number of SLAs that can be attached to a case. See [Connect Customer Cases
+ * There are quotas for the number of fields that you can add to a Custom type related item and for the number of service level agreements
+ * (SLAs) that you can attach to a case. See [Connect Customer Cases
  * quotas](https://docs.aws.amazon.com/connect/latest/adminguide/amazon-connect-service-limits.html#cases-quotas).
  *
  * **Use cases**
@@ -87,6 +85,7 @@ export interface CreateRelatedItemCommandOutput extends CreateRelatedItemRespons
  *         name: "STRING_VALUE", // required
  *         type: "STRING_VALUE", // required
  *         fieldId: "STRING_VALUE",
+ *         fieldName: "STRING_VALUE",
  *         targetFieldValues: [ // SlaFieldValueUnionList
  *           { // FieldValueUnion Union: only one key present
  *             stringValue: "STRING_VALUE",
@@ -105,7 +104,7 @@ export interface CreateRelatedItemCommandOutput extends CreateRelatedItemRespons
  *     custom: { // CustomInputContent
  *       fields: [ // FieldValueList // required
  *         { // FieldValue
- *           id: "STRING_VALUE", // required
+ *           id: "STRING_VALUE",
  *           value: {//  Union: only one key present
  *             stringValue: "STRING_VALUE",
  *             doubleValue: Number("double"),
@@ -113,6 +112,7 @@ export interface CreateRelatedItemCommandOutput extends CreateRelatedItemRespons
  *             emptyValue: {},
  *             userArnValue: "STRING_VALUE",
  *           },
+ *           name: "STRING_VALUE",
  *         },
  *       ],
  *     },
@@ -121,6 +121,7 @@ export interface CreateRelatedItemCommandOutput extends CreateRelatedItemRespons
  *     userArn: "STRING_VALUE",
  *     customEntity: "STRING_VALUE",
  *   },
+ *   identifierType: "STRING_VALUE",
  * };
  * const command = new CreateRelatedItemCommand(input);
  * const response = await client.send(command);

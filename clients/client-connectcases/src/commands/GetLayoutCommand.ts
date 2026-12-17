@@ -36,6 +36,7 @@ export interface GetLayoutCommandOutput extends GetLayoutResponse, __MetadataBea
  * const input = { // GetLayoutRequest
  *   domainId: "STRING_VALUE", // required
  *   layoutId: "STRING_VALUE", // required
+ *   identifierType: "STRING_VALUE",
  * };
  * const command = new GetLayoutCommand(input);
  * const response = await client.send(command);
@@ -52,7 +53,8 @@ export interface GetLayoutCommandOutput extends GetLayoutResponse, __MetadataBea
  * //               name: "STRING_VALUE",
  * //               fields: [ // FieldList // required
  * //                 { // FieldItem
- * //                   id: "STRING_VALUE", // required
+ * //                   id: "STRING_VALUE",
+ * //                   name: "STRING_VALUE",
  * //                 },
  * //               ],
  * //             },
@@ -66,7 +68,8 @@ export interface GetLayoutCommandOutput extends GetLayoutResponse, __MetadataBea
  * //               name: "STRING_VALUE",
  * //               fields: [ // required
  * //                 {
- * //                   id: "STRING_VALUE", // required
+ * //                   id: "STRING_VALUE",
+ * //                   name: "STRING_VALUE",
  * //                 },
  * //               ],
  * //             },

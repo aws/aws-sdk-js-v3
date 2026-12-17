@@ -82,7 +82,7 @@ export interface SearchAllRelatedItemsCommandOutput extends SearchAllRelatedItem
  *         fields: { // CustomFieldsFilter Union: only one key present
  *           field: { // FieldFilter Union: only one key present
  *             equalTo: { // FieldValue
- *               id: "STRING_VALUE", // required
+ *               id: "STRING_VALUE",
  *               value: { // FieldValueUnion Union: only one key present
  *                 stringValue: "STRING_VALUE",
  *                 doubleValue: Number("double"),
@@ -90,9 +90,10 @@ export interface SearchAllRelatedItemsCommandOutput extends SearchAllRelatedItem
  *                 emptyValue: {},
  *                 userArnValue: "STRING_VALUE",
  *               },
+ *               name: "STRING_VALUE",
  *             },
  *             contains: {
- *               id: "STRING_VALUE", // required
+ *               id: "STRING_VALUE",
  *               value: {//  Union: only one key present
  *                 stringValue: "STRING_VALUE",
  *                 doubleValue: Number("double"),
@@ -100,9 +101,10 @@ export interface SearchAllRelatedItemsCommandOutput extends SearchAllRelatedItem
  *                 emptyValue: {},
  *                 userArnValue: "STRING_VALUE",
  *               },
+ *               name: "STRING_VALUE",
  *             },
  *             greaterThan: {
- *               id: "STRING_VALUE", // required
+ *               id: "STRING_VALUE",
  *               value: {//  Union: only one key present
  *                 stringValue: "STRING_VALUE",
  *                 doubleValue: Number("double"),
@@ -110,9 +112,10 @@ export interface SearchAllRelatedItemsCommandOutput extends SearchAllRelatedItem
  *                 emptyValue: {},
  *                 userArnValue: "STRING_VALUE",
  *               },
+ *               name: "STRING_VALUE",
  *             },
  *             greaterThanOrEqualTo: {
- *               id: "STRING_VALUE", // required
+ *               id: "STRING_VALUE",
  *               value: {//  Union: only one key present
  *                 stringValue: "STRING_VALUE",
  *                 doubleValue: Number("double"),
@@ -120,9 +123,10 @@ export interface SearchAllRelatedItemsCommandOutput extends SearchAllRelatedItem
  *                 emptyValue: {},
  *                 userArnValue: "STRING_VALUE",
  *               },
+ *               name: "STRING_VALUE",
  *             },
  *             lessThan: {
- *               id: "STRING_VALUE", // required
+ *               id: "STRING_VALUE",
  *               value: {//  Union: only one key present
  *                 stringValue: "STRING_VALUE",
  *                 doubleValue: Number("double"),
@@ -130,6 +134,7 @@ export interface SearchAllRelatedItemsCommandOutput extends SearchAllRelatedItem
  *                 emptyValue: {},
  *                 userArnValue: "STRING_VALUE",
  *               },
+ *               name: "STRING_VALUE",
  *             },
  *             lessThanOrEqualTo: "<FieldValue>",
  *           },
@@ -215,7 +220,7 @@ export interface SearchAllRelatedItemsCommandOutput extends SearchAllRelatedItem
  * //         custom: { // CustomContent
  * //           fields: [ // FieldValueList // required
  * //             { // FieldValue
- * //               id: "STRING_VALUE", // required
+ * //               id: "STRING_VALUE",
  * //               value: {//  Union: only one key present
  * //                 stringValue: "STRING_VALUE",
  * //                 doubleValue: Number("double"),
@@ -223,6 +228,7 @@ export interface SearchAllRelatedItemsCommandOutput extends SearchAllRelatedItem
  * //                 emptyValue: {},
  * //                 userArnValue: "STRING_VALUE",
  * //               },
+ * //               name: "STRING_VALUE",
  * //             },
  * //           ],
  * //         },

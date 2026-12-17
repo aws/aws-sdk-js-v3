@@ -49,10 +49,12 @@ export interface CreateTemplateCommandOutput extends CreateTemplateResponse, __M
  *   description: "STRING_VALUE",
  *   layoutConfiguration: { // LayoutConfiguration
  *     defaultLayout: "STRING_VALUE",
+ *     defaultLayoutName: "STRING_VALUE",
  *   },
  *   requiredFields: [ // RequiredFieldList
  *     { // RequiredField
- *       fieldId: "STRING_VALUE", // required
+ *       fieldId: "STRING_VALUE",
+ *       name: "STRING_VALUE",
  *     },
  *   ],
  *   status: "STRING_VALUE",

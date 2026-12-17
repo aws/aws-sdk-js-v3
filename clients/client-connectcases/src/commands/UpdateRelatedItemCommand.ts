@@ -29,9 +29,9 @@ export interface UpdateRelatedItemCommandOutput extends UpdateRelatedItemRespons
  * - **Custom** - Update the fields of a custom related item. You can add, modify, and remove fields from a custom related item. There's a
  *   quota for the number of fields allowed in a Custom type related item. See [Connect Customer Cases
  *   quotas](https://docs.aws.amazon.com/connect/latest/adminguide/amazon-connect-service-limits.html#cases-quotas).
- * - **Sla** - Update the target duration (`targetSlaMinutes`) of an SLA. The new deadline is counted from when the SLA was created. The
- *   SLA status is recalculated against the new deadline: an open SLA becomes Active or Overdue, and a completed SLA becomes Met or
- *   NotMet.
+ * - **Sla** - Update the target duration (`targetSlaMinutes`) of an SLA. The new deadline counts from the SLA's creation time, not from
+ *   when you make the update. When you update the SLA, Cases recalculates its status against the new deadline: an open SLA becomes Active
+ *   or Overdue, and a completed SLA becomes Met or NotMet.
  *
  * **Important things to know**
  *
@@ -67,7 +67,7 @@ export interface UpdateRelatedItemCommandOutput extends UpdateRelatedItemRespons
  *     custom: { // CustomUpdateContent
  *       fields: [ // FieldValueList // required
  *         { // FieldValue
- *           id: "STRING_VALUE", // required
+ *           id: "STRING_VALUE",
  *           value: { // FieldValueUnion Union: only one key present
  *             stringValue: "STRING_VALUE",
  *             doubleValue: Number("double"),
@@ -75,6 +75,7 @@ export interface UpdateRelatedItemCommandOutput extends UpdateRelatedItemRespons
  *             emptyValue: {},
  *             userArnValue: "STRING_VALUE",
  *           },
+ *           name: "STRING_VALUE",
  *         },
  *       ],
  *     },
@@ -88,6 +89,7 @@ export interface UpdateRelatedItemCommandOutput extends UpdateRelatedItemRespons
  *     userArn: "STRING_VALUE",
  *     customEntity: "STRING_VALUE",
  *   },
+ *   identifierType: "STRING_VALUE",
  * };
  * const command = new UpdateRelatedItemCommand(input);
  * const response = await client.send(command);
@@ -133,7 +135,7 @@ export interface UpdateRelatedItemCommandOutput extends UpdateRelatedItemRespons
  * //     custom: { // CustomContent
  * //       fields: [ // FieldValueList // required
  * //         { // FieldValue
- * //           id: "STRING_VALUE", // required
+ * //           id: "STRING_VALUE",
  * //           value: {//  Union: only one key present
  * //             stringValue: "STRING_VALUE",
  * //             doubleValue: Number("double"),
@@ -141,6 +143,7 @@ export interface UpdateRelatedItemCommandOutput extends UpdateRelatedItemRespons
  * //             emptyValue: {},
  * //             userArnValue: "STRING_VALUE",
  * //           },
+ * //           name: "STRING_VALUE",
  * //         },
  * //       ],
  * //     },

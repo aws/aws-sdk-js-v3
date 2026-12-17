@@ -42,6 +42,7 @@ export interface DeleteLayoutCommandOutput extends DeleteLayoutResponse, __Metad
  * const input = { // DeleteLayoutRequest
  *   domainId: "STRING_VALUE", // required
  *   layoutId: "STRING_VALUE", // required
+ *   identifierType: "STRING_VALUE",
  * };
  * const command = new DeleteLayoutCommand(input);
  * const response = await client.send(command);

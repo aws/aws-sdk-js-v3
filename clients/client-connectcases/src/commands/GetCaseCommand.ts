@@ -25,6 +25,9 @@ export interface GetCaseCommandOutput extends GetCaseResponse, __MetadataBearer 
 /**
  * Returns information about a specific case if it exists.
  *
+ * To return all fields on the case, omit `fields` or provide an empty list. For a case with many fields, the response can be large. If
+ * you need only some fields, list them in `fields`.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -36,19 +39,21 @@ export interface GetCaseCommandOutput extends GetCaseResponse, __MetadataBearer 
  * const input = { // GetCaseRequest
  *   caseId: "STRING_VALUE", // required
  *   domainId: "STRING_VALUE", // required
- *   fields: [ // FieldIdentifierList // required
+ *   fields: [ // FieldIdentifierList
  *     { // FieldIdentifier
- *       id: "STRING_VALUE", // required
+ *       id: "STRING_VALUE",
+ *       name: "STRING_VALUE",
  *     },
  *   ],
  *   nextToken: "STRING_VALUE",
+ *   identifierType: "STRING_VALUE",
  * };
  * const command = new GetCaseCommand(input);
  * const response = await client.send(command);
  * // { // GetCaseResponse
  * //   fields: [ // FieldValueList // required
  * //     { // FieldValue
- * //       id: "STRING_VALUE", // required
+ * //       id: "STRING_VALUE",
  * //       value: { // FieldValueUnion Union: only one key present
  * //         stringValue: "STRING_VALUE",
  * //         doubleValue: Number("double"),
@@ -56,6 +61,7 @@ export interface GetCaseCommandOutput extends GetCaseResponse, __MetadataBearer 
  * //         emptyValue: {},
  * //         userArnValue: "STRING_VALUE",
  * //       },
+ * //       name: "STRING_VALUE",
  * //     },
  * //   ],
  * //   templateId: "STRING_VALUE", // required

@@ -73,6 +73,7 @@ export interface BatchCreateRelatedItemCommandOutput extends BatchCreateRelatedI
  *         name: "STRING_VALUE", // required
  *         type: "STRING_VALUE", // required
  *         fieldId: "STRING_VALUE",
+ *         fieldName: "STRING_VALUE",
  *         targetFieldValues: [ // SlaFieldValueUnionList
  *           { // FieldValueUnion Union: only one key present
  *             stringValue: "STRING_VALUE",
@@ -91,7 +92,7 @@ export interface BatchCreateRelatedItemCommandOutput extends BatchCreateRelatedI
  *     custom: { // CustomInputContent
  *       fields: [ // FieldValueList // required
  *         { // FieldValue
- *           id: "STRING_VALUE", // required
+ *           id: "STRING_VALUE",
  *           value: {//  Union: only one key present
  *             stringValue: "STRING_VALUE",
  *             doubleValue: Number("double"),
@@ -99,6 +100,7 @@ export interface BatchCreateRelatedItemCommandOutput extends BatchCreateRelatedI
  *             emptyValue: {},
  *             userArnValue: "STRING_VALUE",
  *           },
+ *           name: "STRING_VALUE",
  *         },
  *       ],
  *     },

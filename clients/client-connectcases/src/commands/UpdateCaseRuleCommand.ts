@@ -128,6 +128,7 @@ export interface UpdateCaseRuleCommandOutput extends UpdateCaseRuleResponse, __M
  *       conditions: "<BooleanConditionList>", // required
  *     },
  *   },
+ *   identifierType: "STRING_VALUE",
  * };
  * const command = new UpdateCaseRuleCommand(input);
  * const response = await client.send(command);

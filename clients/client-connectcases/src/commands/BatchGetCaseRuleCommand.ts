@@ -39,7 +39,8 @@ export interface BatchGetCaseRuleCommandOutput extends BatchGetCaseRuleResponse,
  *   domainId: "STRING_VALUE", // required
  *   caseRules: [ // CaseRuleIdentifierList // required
  *     { // CaseRuleIdentifier
- *       id: "STRING_VALUE", // required
+ *       id: "STRING_VALUE",
+ *       name: "STRING_VALUE",
  *     },
  *   ],
  * };

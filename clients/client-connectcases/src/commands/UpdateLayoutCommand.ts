@@ -52,7 +52,8 @@ export interface UpdateLayoutCommandOutput extends UpdateLayoutResponse, __Metad
  *               name: "STRING_VALUE",
  *               fields: [ // FieldList // required
  *                 { // FieldItem
- *                   id: "STRING_VALUE", // required
+ *                   id: "STRING_VALUE",
+ *                   name: "STRING_VALUE",
  *                 },
  *               ],
  *             },
@@ -66,7 +67,8 @@ export interface UpdateLayoutCommandOutput extends UpdateLayoutResponse, __Metad
  *               name: "STRING_VALUE",
  *               fields: [ // required
  *                 {
- *                   id: "STRING_VALUE", // required
+ *                   id: "STRING_VALUE",
+ *                   name: "STRING_VALUE",
  *                 },
  *               ],
  *             },
@@ -75,6 +77,7 @@ export interface UpdateLayoutCommandOutput extends UpdateLayoutResponse, __Metad
  *       },
  *     },
  *   },
+ *   identifierType: "STRING_VALUE",
  * };
  * const command = new UpdateLayoutCommand(input);
  * const response = await client.send(command);

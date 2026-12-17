@@ -43,6 +43,7 @@ export interface UpdateFieldCommandOutput extends UpdateFieldResponse, __Metadat
  *       isMultiline: true || false, // required
  *     },
  *   },
+ *   identifierType: "STRING_VALUE",
  * };
  * const command = new UpdateFieldCommand(input);
  * const response = await client.send(command);

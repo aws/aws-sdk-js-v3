@@ -27,6 +27,19 @@ export type SlaType = (typeof SlaType)[keyof typeof SlaType];
  * @public
  * @enum
  */
+export const IdentifierType = {
+  ID: "ID",
+  NAME: "NAME",
+} as const;
+/**
+ * @public
+ */
+export type IdentifierType = (typeof IdentifierType)[keyof typeof IdentifierType];
+
+/**
+ * @public
+ * @enum
+ */
 export const RelatedItemType = {
   COMMENT: "Comment",
   CONNECT_CASE: "ConnectCase",

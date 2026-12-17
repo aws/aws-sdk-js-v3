@@ -331,6 +331,7 @@ const _d = "description";
 const _dA = "domainArn";
 const _dI = "domainId";
 const _dL = "defaultLayout";
+const _dLN = "defaultLayoutName";
 const _dS = "domainStatus";
 const _dV = "defaultValue";
 const _dVo = "doubleValue";
@@ -356,6 +357,7 @@ const _fI = "failedItems";
 const _fIi = "fieldId";
 const _fIie = "fieldIds";
 const _fIiel = "fieldIdentifier";
+const _fN = "fieldName";
 const _fO = "fieldOptions";
 const _fi = "filters";
 const _fie = "field";
@@ -373,6 +375,7 @@ const _iC = "includeContent";
 const _iD = "includedData";
 const _iM = "isMultiline";
 const _iPA = "iamPrincipalArn";
+const _iT = "identifierType";
 const _k = "key";
 const _l = "layouts";
 const _lA = "layoutArn";
@@ -447,6 +450,7 @@ const _tFV = "targetFieldValues";
 const _tI = "templateId";
 const _tK = "tagKeys";
 const _tM = "tagMap";
+const _tN = "templateName";
 const _tP = "topPanel";
 const _tPC = "tagPropagationConfigurations";
 const _tSM = "targetSlaMinutes";
@@ -673,8 +677,8 @@ export var CaseRuleError$: StaticStructureSchema = [3, n0, _CRE,
 ];
 export var CaseRuleIdentifier$: StaticStructureSchema = [3, n0, _CRI,
   0,
-  [_i],
-  [0], 1
+  [_i, _n],
+  [0, 0]
 ];
 export var CaseRuleSummary$: StaticStructureSchema = [3, n0, _CRS,
   0,
@@ -738,8 +742,8 @@ export var ContactFilter$: StaticStructureSchema = [3, n0, _CFo,
 ];
 export var CreateCaseRequest$: StaticStructureSchema = [3, n0, _CCR,
   0,
-  [_dI, _tI, _f, _cT, _pB, _ta],
-  [[0, 1], 0, () => FieldValueList, [0, 4], [() => UserUnion$, 0], 128 | 0], 3
+  [_dI, _tI, _f, _cT, _pB, _ta, _cIu, _ti, _st, _tN],
+  [[0, 1], 0, () => FieldValueList, [0, 4], [() => UserUnion$, 0], 128 | 0, 0, [() => CaseTitle, 0], 0, 0], 1
 ];
 export var CreateCaseResponse$: StaticStructureSchema = [3, n0, _CCRr,
   0,
@@ -788,8 +792,8 @@ export var CreateLayoutResponse$: StaticStructureSchema = [3, n0, _CLRr,
 ];
 export var CreateRelatedItemRequest$: StaticStructureSchema = [3, n0, _CRIR,
   0,
-  [_dI, _cIa, _t, _co, _pB],
-  [[0, 1], [0, 1], 0, [() => RelatedItemInputContent$, 0], [() => UserUnion$, 0]], 4
+  [_dI, _cIa, _t, _co, _pB, _iT],
+  [[0, 1], [0, 1], 0, [() => RelatedItemInputContent$, 0], [() => UserUnion$, 0], [0, { [_hQ]: _iT }]], 4
 ];
 export var CreateRelatedItemResponse$: StaticStructureSchema = [3, n0, _CRIRr,
   0,
@@ -828,8 +832,8 @@ export var CustomUpdateContent$: StaticStructureSchema = [3, n0, _CUCu,
 ];
 export var DeleteCaseRequest$: StaticStructureSchema = [3, n0, _DCR,
   0,
-  [_dI, _cIa],
-  [[0, 1], [0, 1]], 2
+  [_dI, _cIa, _iT],
+  [[0, 1], [0, 1], [0, { [_hQ]: _iT }]], 2
 ];
 export var DeleteCaseResponse$: StaticStructureSchema = [3, n0, _DCRe,
   0,
@@ -838,8 +842,8 @@ export var DeleteCaseResponse$: StaticStructureSchema = [3, n0, _DCRe,
 ];
 export var DeleteCaseRuleRequest$: StaticStructureSchema = [3, n0, _DCRR,
   0,
-  [_dI, _cRI],
-  [[0, 1], [0, 1]], 2
+  [_dI, _cRI, _iT],
+  [[0, 1], [0, 1], [0, { [_hQ]: _iT }]], 2
 ];
 export var DeleteCaseRuleResponse$: StaticStructureSchema = [3, n0, _DCRRe,
   0,
@@ -858,8 +862,8 @@ export var DeleteDomainResponse$: StaticStructureSchema = [3, n0, _DDRe,
 ];
 export var DeleteFieldRequest$: StaticStructureSchema = [3, n0, _DFR,
   0,
-  [_dI, _fIi],
-  [[0, 1], [0, 1]], 2
+  [_dI, _fIi, _iT],
+  [[0, 1], [0, 1], [0, { [_hQ]: _iT }]], 2
 ];
 export var DeleteFieldResponse$: StaticStructureSchema = [3, n0, _DFRe,
   0,
@@ -868,8 +872,8 @@ export var DeleteFieldResponse$: StaticStructureSchema = [3, n0, _DFRe,
 ];
 export var DeleteLayoutRequest$: StaticStructureSchema = [3, n0, _DLR,
   0,
-  [_dI, _lI],
-  [[0, 1], [0, 1]], 2
+  [_dI, _lI, _iT],
+  [[0, 1], [0, 1], [0, { [_hQ]: _iT }]], 2
 ];
 export var DeleteLayoutResponse$: StaticStructureSchema = [3, n0, _DLRe,
   0,
@@ -878,8 +882,8 @@ export var DeleteLayoutResponse$: StaticStructureSchema = [3, n0, _DLRe,
 ];
 export var DeleteRelatedItemRequest$: StaticStructureSchema = [3, n0, _DRIR,
   0,
-  [_dI, _cIa, _rII],
-  [[0, 1], [0, 1], [0, 1]], 3
+  [_dI, _cIa, _rII, _iT],
+  [[0, 1], [0, 1], [0, 1], [0, { [_hQ]: _iT }]], 3
 ];
 export var DeleteRelatedItemResponse$: StaticStructureSchema = [3, n0, _DRIRe,
   0,
@@ -888,8 +892,8 @@ export var DeleteRelatedItemResponse$: StaticStructureSchema = [3, n0, _DRIRe,
 ];
 export var DeleteTemplateRequest$: StaticStructureSchema = [3, n0, _DTR,
   0,
-  [_dI, _tI],
-  [[0, 1], [0, 1]], 2
+  [_dI, _tI, _iT],
+  [[0, 1], [0, 1], [0, { [_hQ]: _iT }]], 2
 ];
 export var DeleteTemplateResponse$: StaticStructureSchema = [3, n0, _DTRe,
   0,
@@ -933,13 +937,13 @@ export var FieldGroup$: StaticStructureSchema = [3, n0, _FG,
 ];
 export var FieldIdentifier$: StaticStructureSchema = [3, n0, _FI,
   0,
-  [_i],
-  [0], 1
+  [_i, _n],
+  [0, 0]
 ];
 export var FieldItem$: StaticStructureSchema = [3, n0, _FIi,
   0,
-  [_i],
-  [0], 1
+  [_i, _n],
+  [0, 0]
 ];
 export var FieldOption$: StaticStructureSchema = [3, n0, _FO,
   0,
@@ -968,8 +972,8 @@ export var FieldSummary$: StaticStructureSchema = [3, n0, _FS,
 ];
 export var FieldValue$: StaticStructureSchema = [3, n0, _FV,
   0,
-  [_i, _v],
-  [0, () => FieldValueUnion$], 2
+  [_v, _i, _n],
+  [() => FieldValueUnion$, 0, 0], 1
 ];
 export var FieldValueInput$: StaticStructureSchema = [3, n0, _FVI,
   0,
@@ -1008,8 +1012,8 @@ export var GetCaseEventConfigurationResponse$: StaticStructureSchema = [3, n0, _
 ];
 export var GetCaseRequest$: StaticStructureSchema = [3, n0, _GCR,
   0,
-  [_cIa, _dI, _f, _nT],
-  [[0, 1], [0, 1], () => FieldIdentifierList, 0], 3
+  [_cIa, _dI, _f, _nT, _iT],
+  [[0, 1], [0, 1], () => FieldIdentifierList, 0, [0, { [_hQ]: _iT }]], 2
 ];
 export var GetCaseResponse$: StaticStructureSchema = [3, n0, _GCRe,
   0,
@@ -1038,8 +1042,8 @@ export var GetFieldResponse$: StaticStructureSchema = [3, n0, _GFR,
 ];
 export var GetLayoutRequest$: StaticStructureSchema = [3, n0, _GLR,
   0,
-  [_dI, _lI],
-  [[0, 1], [0, 1]], 2
+  [_dI, _lI, _iT],
+  [[0, 1], [0, 1], [0, { [_hQ]: _iT }]], 2
 ];
 export var GetLayoutResponse$: StaticStructureSchema = [3, n0, _GLRe,
   0,
@@ -1058,8 +1062,8 @@ export var GetMergeCasesStatusResponse$: StaticStructureSchema = [3, n0, _GMCSRe
 ];
 export var GetTemplateRequest$: StaticStructureSchema = [3, n0, _GTR,
   0,
-  [_dI, _tI],
-  [[0, 1], [0, 1]], 2
+  [_dI, _tI, _iT],
+  [[0, 1], [0, 1], [0, { [_hQ]: _iT }]], 2
 ];
 export var GetTemplateResponse$: StaticStructureSchema = [3, n0, _GTRe,
   0,
@@ -1073,8 +1077,8 @@ export var HiddenCaseRule$: StaticStructureSchema = [3, n0, _HCR,
 ];
 export var LayoutConfiguration$: StaticStructureSchema = [3, n0, _LC,
   0,
-  [_dL],
-  [0]
+  [_dL, _dLN],
+  [0, 0]
 ];
 export var LayoutSections$: StaticStructureSchema = [3, n0, _LS,
   0,
@@ -1198,8 +1202,8 @@ export var RequiredCaseRule$: StaticStructureSchema = [3, n0, _RCR,
 ];
 export var RequiredField$: StaticStructureSchema = [3, n0, _RF,
   0,
-  [_fIi],
-  [0], 1
+  [_fIi, _n],
+  [0, 0]
 ];
 export var SearchAllRelatedItemsRequest$: StaticStructureSchema = [3, n0, _SARIR,
   0,
@@ -1238,8 +1242,8 @@ export var SearchCasesResponseItem$: StaticStructureSchema = [3, n0, _SCRI,
 ];
 export var SearchRelatedItemsRequest$: StaticStructureSchema = [3, n0, _SRIR,
   0,
-  [_dI, _cIa, _mR, _nT, _fi],
-  [[0, 1], [0, 1], 1, 0, [() => RelatedItemFilterList, 0]], 2
+  [_dI, _cIa, _mR, _nT, _fi, _iT],
+  [[0, 1], [0, 1], 1, 0, [() => RelatedItemFilterList, 0], [0, { [_hQ]: _iT }]], 2
 ];
 export var SearchRelatedItemsResponse$: StaticStructureSchema = [3, n0, _SRIRe,
   0,
@@ -1268,8 +1272,8 @@ export var SlaFilter$: StaticStructureSchema = [3, n0, _SF,
 ];
 export var SlaInputConfiguration$: StaticStructureSchema = [3, n0, _SIC,
   0,
-  [_n, _t, _tSM, _fIi, _tFV],
-  [[() => SlaName, 0], 0, 1, 0, () => SlaFieldValueUnionList], 3
+  [_n, _t, _tSM, _fIi, _fN, _tFV],
+  [[() => SlaName, 0], 0, 1, 0, 0, () => SlaFieldValueUnionList], 3
 ];
 export var SlaUpdateConfiguration$: StaticStructureSchema = [3, n0, _SUC,
   0,
@@ -1328,8 +1332,8 @@ export var UntagResourceRequest$: StaticStructureSchema = [3, n0, _URR,
 ];
 export var UpdateCaseRequest$: StaticStructureSchema = [3, n0, _UCR,
   0,
-  [_dI, _cIa, _f, _pB],
-  [[0, 1], [0, 1], () => FieldValueList, [() => UserUnion$, 0]], 3
+  [_dI, _cIa, _f, _pB, _cIu, _ti, _st, _iT],
+  [[0, 1], [0, 1], () => FieldValueList, [() => UserUnion$, 0], 0, [() => CaseTitle, 0], 0, [0, { [_hQ]: _iT }]], 2
 ];
 export var UpdateCaseResponse$: StaticStructureSchema = [3, n0, _UCRp,
   0,
@@ -1338,8 +1342,8 @@ export var UpdateCaseResponse$: StaticStructureSchema = [3, n0, _UCRp,
 ];
 export var UpdateCaseRuleRequest$: StaticStructureSchema = [3, n0, _UCRR,
   0,
-  [_dI, _cRI, _n, _d, _ru],
-  [[0, 1], [0, 1], 0, 0, () => CaseRuleDetails$], 2
+  [_dI, _cRI, _n, _d, _ru, _iT],
+  [[0, 1], [0, 1], 0, 0, () => CaseRuleDetails$, [0, { [_hQ]: _iT }]], 2
 ];
 export var UpdateCaseRuleResponse$: StaticStructureSchema = [3, n0, _UCRRp,
   0,
@@ -1348,8 +1352,8 @@ export var UpdateCaseRuleResponse$: StaticStructureSchema = [3, n0, _UCRRp,
 ];
 export var UpdateFieldRequest$: StaticStructureSchema = [3, n0, _UFR,
   0,
-  [_dI, _fIi, _n, _d, _a],
-  [[0, 1], [0, 1], 0, 0, () => FieldAttributes$], 2
+  [_dI, _fIi, _n, _d, _a, _iT],
+  [[0, 1], [0, 1], 0, 0, () => FieldAttributes$, [0, { [_hQ]: _iT }]], 2
 ];
 export var UpdateFieldResponse$: StaticStructureSchema = [3, n0, _UFRp,
   0,
@@ -1358,8 +1362,8 @@ export var UpdateFieldResponse$: StaticStructureSchema = [3, n0, _UFRp,
 ];
 export var UpdateLayoutRequest$: StaticStructureSchema = [3, n0, _ULR,
   0,
-  [_dI, _lI, _n, _co],
-  [[0, 1], [0, 1], 0, () => LayoutContent$], 2
+  [_dI, _lI, _n, _co, _iT],
+  [[0, 1], [0, 1], 0, () => LayoutContent$, [0, { [_hQ]: _iT }]], 2
 ];
 export var UpdateLayoutResponse$: StaticStructureSchema = [3, n0, _ULRp,
   0,
@@ -1368,8 +1372,8 @@ export var UpdateLayoutResponse$: StaticStructureSchema = [3, n0, _ULRp,
 ];
 export var UpdateRelatedItemRequest$: StaticStructureSchema = [3, n0, _URIR,
   0,
-  [_dI, _cIa, _rII, _co, _pB],
-  [[0, 1], [0, 1], [0, 1], () => RelatedItemUpdateContent$, [() => UserUnion$, 0]], 4
+  [_dI, _cIa, _rII, _co, _pB, _iT],
+  [[0, 1], [0, 1], [0, 1], () => RelatedItemUpdateContent$, [() => UserUnion$, 0], [0, { [_hQ]: _iT }]], 4
 ];
 export var UpdateRelatedItemResponse$: StaticStructureSchema = [3, n0, _URIRp,
   0,
@@ -1378,8 +1382,8 @@ export var UpdateRelatedItemResponse$: StaticStructureSchema = [3, n0, _URIRp,
 ];
 export var UpdateTemplateRequest$: StaticStructureSchema = [3, n0, _UTR,
   0,
-  [_dI, _tI, _n, _d, _lC, _rF, _st, _rul, _tPC],
-  [[0, 1], [0, 1], 0, 0, () => LayoutConfiguration$, () => RequiredFieldList, 0, () => TemplateCaseRuleList, () => TagPropagationConfigurationList], 2
+  [_dI, _tI, _n, _d, _lC, _rF, _st, _rul, _tPC, _iT],
+  [[0, 1], [0, 1], 0, 0, () => LayoutConfiguration$, () => RequiredFieldList, 0, () => TemplateCaseRuleList, () => TagPropagationConfigurationList, [0, { [_hQ]: _iT }]], 2
 ];
 export var UpdateTemplateResponse$: StaticStructureSchema = [3, n0, _UTRp,
   0,

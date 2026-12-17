@@ -149,6 +149,7 @@ export type {
   DomainStatus,
   FieldNamespace,
   FieldType,
+  IdentifierType,
   MergeStatus,
   Order,
   RelatedItemType,

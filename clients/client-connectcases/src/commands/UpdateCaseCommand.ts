@@ -30,6 +30,9 @@ export interface UpdateCaseCommandOutput extends UpdateCaseResponse, __MetadataB
  * Updates the values of fields on a case. Fields to be updated are received as an array of id/value pairs identical to the `CreateCase`
  * input.
  *
+ * You can also update the title, status, and customer profile of the case through the top-level `title`, `status`, and `customerId`
+ * parameters. Don't set the same value both at the top level and in `fields`.
+ *
  * If the case is the secondary case of a merge that is running, the request fails with a `ConflictException`. For more information, see
  * [StartMergeCases](https://docs.aws.amazon.com/connect/latest/APIReference/API_connect-cases_StartMergeCases.html).
  *
@@ -46,9 +49,9 @@ export interface UpdateCaseCommandOutput extends UpdateCaseResponse, __MetadataB
  * const input = { // UpdateCaseRequest
  *   domainId: "STRING_VALUE", // required
  *   caseId: "STRING_VALUE", // required
- *   fields: [ // FieldValueList // required
+ *   fields: [ // FieldValueList
  *     { // FieldValue
- *       id: "STRING_VALUE", // required
+ *       id: "STRING_VALUE",
  *       value: { // FieldValueUnion Union: only one key present
  *         stringValue: "STRING_VALUE",
  *         doubleValue: Number("double"),
@@ -56,12 +59,17 @@ export interface UpdateCaseCommandOutput extends UpdateCaseResponse, __MetadataB
  *         emptyValue: {},
  *         userArnValue: "STRING_VALUE",
  *       },
+ *       name: "STRING_VALUE",
  *     },
  *   ],
  *   performedBy: { // UserUnion Union: only one key present
  *     userArn: "STRING_VALUE",
  *     customEntity: "STRING_VALUE",
  *   },
+ *   customerId: "STRING_VALUE",
+ *   title: "STRING_VALUE",
+ *   status: "STRING_VALUE",
+ *   identifierType: "STRING_VALUE",
  * };
  * const command = new UpdateCaseCommand(input);
  * const response = await client.send(command);

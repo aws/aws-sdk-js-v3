@@ -49,10 +49,12 @@ export interface UpdateTemplateCommandOutput extends UpdateTemplateResponse, __M
  *   description: "STRING_VALUE",
  *   layoutConfiguration: { // LayoutConfiguration
  *     defaultLayout: "STRING_VALUE",
+ *     defaultLayoutName: "STRING_VALUE",
  *   },
  *   requiredFields: [ // RequiredFieldList
  *     { // RequiredField
- *       fieldId: "STRING_VALUE", // required
+ *       fieldId: "STRING_VALUE",
+ *       name: "STRING_VALUE",
  *     },
  *   ],
  *   status: "STRING_VALUE",
@@ -70,6 +72,7 @@ export interface UpdateTemplateCommandOutput extends UpdateTemplateResponse, __M
  *       },
  *     },
  *   ],
+ *   identifierType: "STRING_VALUE",
  * };
  * const command = new UpdateTemplateCommand(input);
  * const response = await client.send(command);

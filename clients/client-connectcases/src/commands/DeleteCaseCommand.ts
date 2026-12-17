@@ -47,6 +47,7 @@ export interface DeleteCaseCommandOutput extends DeleteCaseResponse, __MetadataB
  * const input = { // DeleteCaseRequest
  *   domainId: "STRING_VALUE", // required
  *   caseId: "STRING_VALUE", // required
+ *   identifierType: "STRING_VALUE",
  * };
  * const command = new DeleteCaseCommand(input);
  * const response = await client.send(command);

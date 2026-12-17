@@ -37,7 +37,8 @@ export interface BatchGetFieldCommandOutput extends BatchGetFieldResponse, __Met
  *   domainId: "STRING_VALUE", // required
  *   fields: [ // BatchGetFieldIdentifierList // required
  *     { // FieldIdentifier
- *       id: "STRING_VALUE", // required
+ *       id: "STRING_VALUE",
+ *       name: "STRING_VALUE",
  *     },
  *   ],
  * };

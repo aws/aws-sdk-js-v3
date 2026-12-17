@@ -1258,6 +1258,12 @@ export interface ConnectCases {
  * issue, and the outcome. For more information, see [Connect Customer
  * Cases](https://docs.aws.amazon.com/connect/latest/adminguide/cases.html) in the *Connect Customer Administrator Guide*.
  *
+ * Some operations accept a name in place of an ID. You can use the name of a field, template, layout, or case rule, or the reference ID
+ * of a case. Cases finds the ID for the name before it checks permissions.
+ *
+ * Cases checks permissions on the resource ID, not on the name. Your IAM policies and tag conditions apply the same way as when you send
+ * the ID. For example, to use a field by its name, you need permission on that field's ID.
+ *
  * @public
  */
 export class ConnectCases extends ConnectCasesClient implements ConnectCases {}

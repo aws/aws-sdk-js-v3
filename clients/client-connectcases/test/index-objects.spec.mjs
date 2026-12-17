@@ -179,6 +179,7 @@ import {
   GetTemplateRequest$,
   GetTemplateResponse$,
   HiddenCaseRule$,
+  IdentifierType,
   InternalServerException,
   InternalServerException$,
   LayoutConfiguration$,
@@ -625,6 +626,7 @@ assert(typeof CommentBodyTextType === "object");
 assert(typeof DomainStatus === "object");
 assert(typeof FieldNamespace === "object");
 assert(typeof FieldType === "object");
+assert(typeof IdentifierType === "object");
 assert(typeof MergeStatus === "object");
 assert(typeof Order === "object");
 assert(typeof RelatedItemType === "object");

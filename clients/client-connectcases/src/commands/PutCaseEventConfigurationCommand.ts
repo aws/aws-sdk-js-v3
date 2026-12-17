@@ -42,7 +42,8 @@ export interface PutCaseEventConfigurationCommandOutput extends PutCaseEventConf
  *       caseData: { // CaseEventIncludedData
  *         fields: [ // FieldIdentifierList // required
  *           { // FieldIdentifier
- *             id: "STRING_VALUE", // required
+ *             id: "STRING_VALUE",
+ *             name: "STRING_VALUE",
  *           },
  *         ],
  *         autoIncludeFields: "STRING_VALUE",

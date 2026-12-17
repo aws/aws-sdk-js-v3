@@ -30,11 +30,14 @@ export interface CreateCaseCommandOutput extends CreateCaseResponse, __MetadataB
  * Creates a case in the specified Cases domain. Case system and custom fields are taken as an array id/value pairs with a declared data
  * types.
  *
+ * You can also set the title, status, and customer profile of the case through the top-level `title`, `status`, and `customerId`
+ * parameters. Don't set the same value both at the top level and in `fields`.
+ *
  * When creating a case from a template that has tag propagation configurations, the specified tags are automatically applied to the case.
  *
  * The following field is always required when creating a case:
  *
- * - `title`
+ * - `title` - Provide it in `fields` or through the top-level `title` parameter.
  *
  * The following field may be required depending on the template configuration:
  *
@@ -53,10 +56,10 @@ export interface CreateCaseCommandOutput extends CreateCaseResponse, __MetadataB
  * const client = new ConnectCasesClient(config);
  * const input = { // CreateCaseRequest
  *   domainId: "STRING_VALUE", // required
- *   templateId: "STRING_VALUE", // required
- *   fields: [ // FieldValueList // required
+ *   templateId: "STRING_VALUE",
+ *   fields: [ // FieldValueList
  *     { // FieldValue
- *       id: "STRING_VALUE", // required
+ *       id: "STRING_VALUE",
  *       value: { // FieldValueUnion Union: only one key present
  *         stringValue: "STRING_VALUE",
  *         doubleValue: Number("double"),
@@ -64,6 +67,7 @@ export interface CreateCaseCommandOutput extends CreateCaseResponse, __MetadataB
  *         emptyValue: {},
  *         userArnValue: "STRING_VALUE",
  *       },
+ *       name: "STRING_VALUE",
  *     },
  *   ],
  *   clientToken: "STRING_VALUE",
@@ -74,6 +78,10 @@ export interface CreateCaseCommandOutput extends CreateCaseResponse, __MetadataB
  *   tags: { // MutableTags
  *     "<keys>": "STRING_VALUE",
  *   },
+ *   customerId: "STRING_VALUE",
+ *   title: "STRING_VALUE",
+ *   status: "STRING_VALUE",
+ *   templateName: "STRING_VALUE",
  * };
  * const command = new CreateCaseCommand(input);
  * const response = await client.send(command);

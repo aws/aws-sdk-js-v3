@@ -75,7 +75,8 @@ export interface StartMergeCasesCommandOutput extends StartMergeCasesResponse, _
  *     { // FieldsConfiguration
  *       fieldIds: [ // FieldIdentifierList // required
  *         { // FieldIdentifier
- *           id: "STRING_VALUE", // required
+ *           id: "STRING_VALUE",
+ *           name: "STRING_VALUE",
  *         },
  *       ],
  *       sourceCaseId: "STRING_VALUE", // required

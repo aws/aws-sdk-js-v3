@@ -63,7 +63,7 @@ export interface SearchRelatedItemsCommandOutput extends SearchRelatedItemsRespo
  *         fields: { // CustomFieldsFilter Union: only one key present
  *           field: { // FieldFilter Union: only one key present
  *             equalTo: { // FieldValue
- *               id: "STRING_VALUE", // required
+ *               id: "STRING_VALUE",
  *               value: { // FieldValueUnion Union: only one key present
  *                 stringValue: "STRING_VALUE",
  *                 doubleValue: Number("double"),
@@ -71,9 +71,10 @@ export interface SearchRelatedItemsCommandOutput extends SearchRelatedItemsRespo
  *                 emptyValue: {},
  *                 userArnValue: "STRING_VALUE",
  *               },
+ *               name: "STRING_VALUE",
  *             },
  *             contains: {
- *               id: "STRING_VALUE", // required
+ *               id: "STRING_VALUE",
  *               value: {//  Union: only one key present
  *                 stringValue: "STRING_VALUE",
  *                 doubleValue: Number("double"),
@@ -81,9 +82,10 @@ export interface SearchRelatedItemsCommandOutput extends SearchRelatedItemsRespo
  *                 emptyValue: {},
  *                 userArnValue: "STRING_VALUE",
  *               },
+ *               name: "STRING_VALUE",
  *             },
  *             greaterThan: {
- *               id: "STRING_VALUE", // required
+ *               id: "STRING_VALUE",
  *               value: {//  Union: only one key present
  *                 stringValue: "STRING_VALUE",
  *                 doubleValue: Number("double"),
@@ -91,9 +93,10 @@ export interface SearchRelatedItemsCommandOutput extends SearchRelatedItemsRespo
  *                 emptyValue: {},
  *                 userArnValue: "STRING_VALUE",
  *               },
+ *               name: "STRING_VALUE",
  *             },
  *             greaterThanOrEqualTo: {
- *               id: "STRING_VALUE", // required
+ *               id: "STRING_VALUE",
  *               value: {//  Union: only one key present
  *                 stringValue: "STRING_VALUE",
  *                 doubleValue: Number("double"),
@@ -101,9 +104,10 @@ export interface SearchRelatedItemsCommandOutput extends SearchRelatedItemsRespo
  *                 emptyValue: {},
  *                 userArnValue: "STRING_VALUE",
  *               },
+ *               name: "STRING_VALUE",
  *             },
  *             lessThan: {
- *               id: "STRING_VALUE", // required
+ *               id: "STRING_VALUE",
  *               value: {//  Union: only one key present
  *                 stringValue: "STRING_VALUE",
  *                 doubleValue: Number("double"),
@@ -111,6 +115,7 @@ export interface SearchRelatedItemsCommandOutput extends SearchRelatedItemsRespo
  *                 emptyValue: {},
  *                 userArnValue: "STRING_VALUE",
  *               },
+ *               name: "STRING_VALUE",
  *             },
  *             lessThanOrEqualTo: "<FieldValue>",
  *           },
@@ -141,6 +146,7 @@ export interface SearchRelatedItemsCommandOutput extends SearchRelatedItemsRespo
  *       },
  *     },
  *   ],
+ *   identifierType: "STRING_VALUE",
  * };
  * const command = new SearchRelatedItemsCommand(input);
  * const response = await client.send(command);
@@ -189,7 +195,7 @@ export interface SearchRelatedItemsCommandOutput extends SearchRelatedItemsRespo
  * //         custom: { // CustomContent
  * //           fields: [ // FieldValueList // required
  * //             { // FieldValue
- * //               id: "STRING_VALUE", // required
+ * //               id: "STRING_VALUE",
  * //               value: {//  Union: only one key present
  * //                 stringValue: "STRING_VALUE",
  * //                 doubleValue: Number("double"),
@@ -197,6 +203,7 @@ export interface SearchRelatedItemsCommandOutput extends SearchRelatedItemsRespo
  * //                 emptyValue: {},
  * //                 userArnValue: "STRING_VALUE",
  * //               },
+ * //               name: "STRING_VALUE",
  * //             },
  * //           ],
  * //         },

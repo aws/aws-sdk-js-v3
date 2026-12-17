@@ -44,7 +44,7 @@ export interface SearchCasesCommandOutput extends SearchCasesResponse, __Metadat
  *   filter: { // CaseFilter Union: only one key present
  *     field: { // FieldFilter Union: only one key present
  *       equalTo: { // FieldValue
- *         id: "STRING_VALUE", // required
+ *         id: "STRING_VALUE",
  *         value: { // FieldValueUnion Union: only one key present
  *           stringValue: "STRING_VALUE",
  *           doubleValue: Number("double"),
@@ -52,9 +52,10 @@ export interface SearchCasesCommandOutput extends SearchCasesResponse, __Metadat
  *           emptyValue: {},
  *           userArnValue: "STRING_VALUE",
  *         },
+ *         name: "STRING_VALUE",
  *       },
  *       contains: {
- *         id: "STRING_VALUE", // required
+ *         id: "STRING_VALUE",
  *         value: {//  Union: only one key present
  *           stringValue: "STRING_VALUE",
  *           doubleValue: Number("double"),
@@ -62,9 +63,10 @@ export interface SearchCasesCommandOutput extends SearchCasesResponse, __Metadat
  *           emptyValue: {},
  *           userArnValue: "STRING_VALUE",
  *         },
+ *         name: "STRING_VALUE",
  *       },
  *       greaterThan: {
- *         id: "STRING_VALUE", // required
+ *         id: "STRING_VALUE",
  *         value: {//  Union: only one key present
  *           stringValue: "STRING_VALUE",
  *           doubleValue: Number("double"),
@@ -72,9 +74,10 @@ export interface SearchCasesCommandOutput extends SearchCasesResponse, __Metadat
  *           emptyValue: {},
  *           userArnValue: "STRING_VALUE",
  *         },
+ *         name: "STRING_VALUE",
  *       },
  *       greaterThanOrEqualTo: {
- *         id: "STRING_VALUE", // required
+ *         id: "STRING_VALUE",
  *         value: {//  Union: only one key present
  *           stringValue: "STRING_VALUE",
  *           doubleValue: Number("double"),
@@ -82,9 +85,10 @@ export interface SearchCasesCommandOutput extends SearchCasesResponse, __Metadat
  *           emptyValue: {},
  *           userArnValue: "STRING_VALUE",
  *         },
+ *         name: "STRING_VALUE",
  *       },
  *       lessThan: {
- *         id: "STRING_VALUE", // required
+ *         id: "STRING_VALUE",
  *         value: {//  Union: only one key present
  *           stringValue: "STRING_VALUE",
  *           doubleValue: Number("double"),
@@ -92,6 +96,7 @@ export interface SearchCasesCommandOutput extends SearchCasesResponse, __Metadat
  *           emptyValue: {},
  *           userArnValue: "STRING_VALUE",
  *         },
+ *         name: "STRING_VALUE",
  *       },
  *       lessThanOrEqualTo: "<FieldValue>",
  *     },
@@ -139,7 +144,8 @@ export interface SearchCasesCommandOutput extends SearchCasesResponse, __Metadat
  *   ],
  *   fields: [ // FieldIdentifierList
  *     { // FieldIdentifier
- *       id: "STRING_VALUE", // required
+ *       id: "STRING_VALUE",
+ *       name: "STRING_VALUE",
  *     },
  *   ],
  * };
@@ -153,7 +159,7 @@ export interface SearchCasesCommandOutput extends SearchCasesResponse, __Metadat
  * //       templateId: "STRING_VALUE", // required
  * //       fields: [ // FieldValueList // required
  * //         { // FieldValue
- * //           id: "STRING_VALUE", // required
+ * //           id: "STRING_VALUE",
  * //           value: { // FieldValueUnion Union: only one key present
  * //             stringValue: "STRING_VALUE",
  * //             doubleValue: Number("double"),
@@ -161,6 +167,7 @@ export interface SearchCasesCommandOutput extends SearchCasesResponse, __Metadat
  * //             emptyValue: {},
  * //             userArnValue: "STRING_VALUE",
  * //           },
+ * //           name: "STRING_VALUE",
  * //         },
  * //       ],
  * //       tags: { // Tags

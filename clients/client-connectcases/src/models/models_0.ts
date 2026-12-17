@@ -6,6 +6,7 @@ import type {
   DomainStatus,
   FieldNamespace,
   FieldType,
+  IdentifierType,
   MergeStatus,
   Order,
   RelatedItemType,
@@ -262,17 +263,17 @@ export namespace FieldValueUnion {
 }
 
 /**
- * Object for case field values.
+ * Object for case field values. In a request, identify the field by `id` or `name`.
  *
  * @public
  */
 export interface FieldValue {
   /**
-   * Unique identifier of a field.
+   * Unique identifier of a field. In a request, provide `id` or `name`, not both.
    *
    * @public
    */
-  id: string | undefined;
+  id?: string | undefined;
 
   /**
    * Union of potential field value types.
@@ -280,6 +281,14 @@ export interface FieldValue {
    * @public
    */
   value: FieldValueUnion | undefined;
+
+  /**
+   * The name of the field. In a request, you can provide `name` instead of `id`. In `GetCase` and `SearchCases` responses, this is the name
+   * of the field.
+   *
+   * @public
+   */
+  name?: string | undefined;
 }
 
 /**
@@ -339,8 +348,15 @@ export interface SlaInputConfiguration {
   fieldId?: string | undefined;
 
   /**
+   * The name of the field that the SLA tracks. You can provide `fieldName` instead of `fieldId`, but not both.
+   *
+   * @public
+   */
+  fieldName?: string | undefined;
+
+  /**
    * Represents a list of target field values for the fieldId specified in SlaInputConfiguration. The SLA is considered met if any one of
-   * these target field values matches the actual field value.
+   * these target field values matches the actual field value. You can specify up to 50 values. Each value must be an option of the field.
    *
    * @public
    */
@@ -761,8 +777,7 @@ export interface BatchUpdateCaseIdentifier {
 }
 
 /**
- * Identifies a field by its ID or by its name. Specify only one member. Identifying a field by name is supported only in
- * `BatchUpdateCase`.
+ * Identifies a field by its ID or by its name. Specify only one member.
  *
  * @public
  */
@@ -857,11 +872,10 @@ export interface BatchUpdateCaseRequest {
   cases: BatchUpdateCaseIdentifier[] | undefined;
 
   /**
-   * An array of objects, each with a `fieldIdentifier` and a `value`. You can identify each field by its ID or by its name; identifying a
-   * field by name is supported only in `BatchUpdateCase`. The same field values are applied to every case in the request. This field must
-   * be present, but can be an empty list when you provide the top-level `title`, `status`, or `customerId` parameters. Do not include
-   * `title`, `status`, or `customerId` in this list; set those values only through their top-level parameters. Duplicating them in `fields`
-   * results in a validation error.
+   * An array of objects, each with a `fieldIdentifier` and a `value`. You can identify each field by its ID or by its name. The same field
+   * values are applied to every case in the request. This field must be present, but can be an empty list when you provide the top-level
+   * `title`, `status`, or `customerId` parameters. Do not include `title`, `status`, or `customerId` in this list; set those values only
+   * through their top-level parameters. Duplicating them in `fields` results in a validation error.
    *
    * @public
    */
@@ -990,18 +1004,20 @@ export interface CreateCaseRequest {
   domainId: string | undefined;
 
   /**
-   * A unique identifier of a template.
+   * A unique identifier of a template. Provide `templateId` or `templateName`, not both.
    *
    * @public
    */
-  templateId: string | undefined;
+  templateId?: string | undefined;
 
   /**
-   * An array of objects with field ID (matching ListFields/DescribeField) and value union data.
+   * An array of objects with field ID (matching ListFields/DescribeField) and value union data. You can identify a field by its name
+   * instead of its ID. You can omit this list when the top-level `title`, `status`, and `customerId` parameters provide all the values that
+   * you set.
    *
    * @public
    */
-  fields: FieldValue[] | undefined;
+  fields?: FieldValue[] | undefined;
 
   /**
    * A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If not provided, the Amazon Web Services
@@ -1025,6 +1041,35 @@ export interface CreateCaseRequest {
    * @public
    */
   tags?: Record<string, string> | undefined;
+
+  /**
+   * The ARN of the customer profile to associate with the case. You can set it here or as the `customer_id` field in `fields`, but not
+   * both.
+   *
+   * @public
+   */
+  customerId?: string | undefined;
+
+  /**
+   * The title of the case. You can set the title here or as the `title` field in `fields`, but not both.
+   *
+   * @public
+   */
+  title?: string | undefined;
+
+  /**
+   * The status of the case. You can set the status here or as the `status` field in `fields`, but not both.
+   *
+   * @public
+   */
+  status?: string | undefined;
+
+  /**
+   * The name of the template. You can provide `templateName` instead of `templateId`.
+   *
+   * @public
+   */
+  templateName?: string | undefined;
 }
 
 /**
@@ -1063,6 +1108,13 @@ export interface DeleteCaseRequest {
    * @public
    */
   caseId: string | undefined;
+
+  /**
+   * Specifies how to read `caseId`. To identify the case by its reference ID, set this to `NAME`. The default is `ID`.
+   *
+   * @public
+   */
+  identifierType?: IdentifierType | undefined;
 }
 
 /**
@@ -1071,17 +1123,24 @@ export interface DeleteCaseRequest {
 export interface DeleteCaseResponse {}
 
 /**
- * Object for unique identifier of a field.
+ * Object for unique identifier of a field. Identify the field by `id` or `name`.
  *
  * @public
  */
 export interface FieldIdentifier {
   /**
-   * Unique identifier of a field.
+   * Unique identifier of a field. Provide `id` or `name`, not both.
    *
    * @public
    */
-  id: string | undefined;
+  id?: string | undefined;
+
+  /**
+   * The name of the field. You can provide `name` instead of `id`. `PutCaseEventConfiguration` and `StartMergeCases` don't support `name`.
+   *
+   * @public
+   */
+  name?: string | undefined;
 }
 
 /**
@@ -1103,11 +1162,12 @@ export interface GetCaseRequest {
   domainId: string | undefined;
 
   /**
-   * A list of unique field identifiers.
+   * A list of unique field identifiers. To return all fields on the case, omit this list or provide an empty list. To return all fields,
+   * you must have permission to access every field on the case.
    *
    * @public
    */
-  fields: FieldIdentifier[] | undefined;
+  fields?: FieldIdentifier[] | undefined;
 
   /**
    * The token for the next set of results. Use the value returned in the previous response in the next request to retrieve the next set of
@@ -1116,6 +1176,13 @@ export interface GetCaseRequest {
    * @public
    */
   nextToken?: string | undefined;
+
+  /**
+   * Specifies how to read `caseId`. To identify the case by its reference ID, set this to `NAME`. The default is `ID`.
+   *
+   * @public
+   */
+  identifierType?: IdentifierType | undefined;
 }
 
 /**
@@ -1615,6 +1682,13 @@ export interface CreateRelatedItemRequest {
    * @public
    */
   performedBy?: UserUnion | undefined;
+
+  /**
+   * Specifies how to read `caseId`. To identify the case by its reference ID, set this to `NAME`. The default is `ID`.
+   *
+   * @public
+   */
+  identifierType?: IdentifierType | undefined;
 }
 
 /**
@@ -1660,6 +1734,13 @@ export interface DeleteRelatedItemRequest {
    * @public
    */
   relatedItemId: string | undefined;
+
+  /**
+   * Specifies how to read `caseId`. To identify the case by its reference ID, set this to `NAME`. The default is `ID`.
+   *
+   * @public
+   */
+  identifierType?: IdentifierType | undefined;
 }
 
 /**
@@ -1971,7 +2052,7 @@ export interface SlaConfiguration {
   fieldId?: string | undefined;
 
   /**
-   * Represents a list of target field values for the fieldId specified in SlaConfiguration.
+   * The target field values of the SLA, in the order they were provided. The SLA is met when the field reaches any one of these values.
    *
    * @public
    */
@@ -2261,7 +2342,7 @@ export interface SlaUpdateConfiguration {
 }
 
 /**
- * Represents the updated content of an SLA related item.
+ * Contains the updated configuration, such as the new target duration, for an SLA related item on a case.
  *
  * @public
  */
@@ -2413,6 +2494,13 @@ export interface UpdateRelatedItemRequest {
    * @public
    */
   performedBy?: UserUnion | undefined;
+
+  /**
+   * Specifies how to read `caseId`. To identify the case by its reference ID, set this to `NAME`. The default is `ID`.
+   *
+   * @public
+   */
+  identifierType?: IdentifierType | undefined;
 }
 
 /**
@@ -2772,11 +2860,12 @@ export interface UpdateCaseRequest {
   caseId: string | undefined;
 
   /**
-   * An array of objects with `fieldId` (matching ListFields/DescribeField) and value union data, structured identical to `CreateCase`.
+   * An array of objects with `fieldId` (matching ListFields/DescribeField) and value union data, structured identical to `CreateCase`. You
+   * can omit this list when you update only the top-level `title`, `status`, or `customerId` parameters.
    *
    * @public
    */
-  fields: FieldValue[] | undefined;
+  fields?: FieldValue[] | undefined;
 
   /**
    * Represents the entity that performed the action.
@@ -2784,6 +2873,35 @@ export interface UpdateCaseRequest {
    * @public
    */
   performedBy?: UserUnion | undefined;
+
+  /**
+   * The ARN of the customer profile to associate with the case. You can set it here or as the `customer_id` field in `fields`, but not
+   * both.
+   *
+   * @public
+   */
+  customerId?: string | undefined;
+
+  /**
+   * The new title of the case. You can set the title here or as the `title` field in `fields`, but not both.
+   *
+   * @public
+   */
+  title?: string | undefined;
+
+  /**
+   * The new status of the case. You can set the status here or as the `status` field in `fields`, but not both.
+   *
+   * @public
+   */
+  status?: string | undefined;
+
+  /**
+   * Specifies how to read `caseId`. To identify the case by its reference ID, set this to `NAME`. The default is `ID`.
+   *
+   * @public
+   */
+  identifierType?: IdentifierType | undefined;
 }
 
 /**
@@ -2792,17 +2910,24 @@ export interface UpdateCaseRequest {
 export interface UpdateCaseResponse {}
 
 /**
- * Object containing case rule identifier information.
+ * Object containing case rule identifier information. Identify the case rule by `id` or `name`.
  *
  * @public
  */
 export interface CaseRuleIdentifier {
   /**
-   * Unique identifier of a case rule.
+   * Unique identifier of a case rule. Provide `id` or `name`, not both.
    *
    * @public
    */
-  id: string | undefined;
+  id?: string | undefined;
+
+  /**
+   * The name of the case rule. You can provide `name` instead of `id`.
+   *
+   * @public
+   */
+  name?: string | undefined;
 }
 
 /**
@@ -3115,6 +3240,13 @@ export interface DeleteCaseRuleRequest {
    * @public
    */
   caseRuleId: string | undefined;
+
+  /**
+   * Specifies how to read `caseRuleId`. To identify the case rule by its name, set this to `NAME`. The default is `ID`.
+   *
+   * @public
+   */
+  identifierType?: IdentifierType | undefined;
 }
 
 /**
@@ -4001,6 +4133,13 @@ export interface DeleteFieldRequest {
    * @public
    */
   fieldId: string | undefined;
+
+  /**
+   * Specifies how to read `fieldId`. To identify the field by its name, set this to `NAME`. The default is `ID`.
+   *
+   * @public
+   */
+  identifierType?: IdentifierType | undefined;
 }
 
 /**
@@ -4201,6 +4340,13 @@ export interface UpdateFieldRequest {
    * @public
    */
   attributes?: FieldAttributes | undefined;
+
+  /**
+   * Specifies how to read `fieldId`. To identify the field by its name, set this to `NAME`. The default is `ID`.
+   *
+   * @public
+   */
+  identifierType?: IdentifierType | undefined;
 }
 
 /**
@@ -4209,17 +4355,24 @@ export interface UpdateFieldRequest {
 export interface UpdateFieldResponse {}
 
 /**
- * Object for field related information.
+ * Object for field related information. In a request, identify the field by `id` or `name`.
  *
  * @public
  */
 export interface FieldItem {
   /**
-   * Unique identifier of a field.
+   * Unique identifier of a field. In a request, provide `id` or `name`, not both.
    *
    * @public
    */
-  id: string | undefined;
+  id?: string | undefined;
+
+  /**
+   * The name of the field. In a request, you can provide `name` instead of `id`.
+   *
+   * @public
+   */
+  name?: string | undefined;
 }
 
 /**
@@ -4422,6 +4575,13 @@ export interface DeleteLayoutRequest {
    * @public
    */
   layoutId: string | undefined;
+
+  /**
+   * Specifies how to read `layoutId`. To identify the layout by its name, set this to `NAME`. The default is `ID`.
+   *
+   * @public
+   */
+  identifierType?: IdentifierType | undefined;
 }
 
 /**
@@ -4446,6 +4606,13 @@ export interface GetLayoutRequest {
    * @public
    */
   layoutId: string | undefined;
+
+  /**
+   * Specifies how to read `layoutId`. To identify the layout by its name, set this to `NAME`. The default is `ID`.
+   *
+   * @public
+   */
+  identifierType?: IdentifierType | undefined;
 }
 
 /**
@@ -4614,6 +4781,13 @@ export interface UpdateLayoutRequest {
    * @public
    */
   content?: LayoutContent | undefined;
+
+  /**
+   * Specifies how to read `layoutId`. To identify the layout by its name, set this to `NAME`. The default is `ID`.
+   *
+   * @public
+   */
+  identifierType?: IdentifierType | undefined;
 }
 
 /**
@@ -4671,25 +4845,39 @@ export interface TagResourceRequest {
  */
 export interface LayoutConfiguration {
   /**
-   * Unique identifier of a layout.
+   * Unique identifier of a layout. In a request, provide `defaultLayout` or `defaultLayoutName`, not both.
    *
    * @public
    */
   defaultLayout?: string | undefined;
+
+  /**
+   * The name of the default layout. In a request, you can provide `defaultLayoutName` instead of `defaultLayout`.
+   *
+   * @public
+   */
+  defaultLayoutName?: string | undefined;
 }
 
 /**
- * List of fields that must have a value provided to create a case.
+ * List of fields that must have a value provided to create a case. In a request, identify the field by `fieldId` or `name`.
  *
  * @public
  */
 export interface RequiredField {
   /**
-   * Unique identifier of a field.
+   * Unique identifier of a field. In a request, provide `fieldId` or `name`, not both.
    *
    * @public
    */
-  fieldId: string | undefined;
+  fieldId?: string | undefined;
+
+  /**
+   * The name of the field. In a request, you can provide `name` instead of `fieldId`.
+   *
+   * @public
+   */
+  name?: string | undefined;
 }
 
 /**
@@ -4839,6 +5027,13 @@ export interface DeleteTemplateRequest {
    * @public
    */
   templateId: string | undefined;
+
+  /**
+   * Specifies how to read `templateId`. To identify the template by its name, set this to `NAME`. The default is `ID`.
+   *
+   * @public
+   */
+  identifierType?: IdentifierType | undefined;
 }
 
 /**
@@ -4863,6 +5058,13 @@ export interface GetTemplateRequest {
    * @public
    */
   templateId: string | undefined;
+
+  /**
+   * Specifies how to read `templateId`. To identify the template by its name, set this to `NAME`. The default is `ID`.
+   *
+   * @public
+   */
+  identifierType?: IdentifierType | undefined;
 }
 
 /**
@@ -5130,6 +5332,13 @@ export interface UpdateTemplateRequest {
    * @public
    */
   tagPropagationConfigurations?: TagPropagationConfiguration[] | undefined;
+
+  /**
+   * Specifies how to read `templateId`. To identify the template by its name, set this to `NAME`. The default is `ID`.
+   *
+   * @public
+   */
+  identifierType?: IdentifierType | undefined;
 }
 
 /**
@@ -5804,6 +6013,13 @@ export interface SearchRelatedItemsRequest {
    * @public
    */
   filters?: RelatedItemTypeFilter[] | undefined;
+
+  /**
+   * Specifies how to read `caseId`. To identify the case by its reference ID, set this to `NAME`. The default is `ID`.
+   *
+   * @public
+   */
+  identifierType?: IdentifierType | undefined;
 }
 
 /**
@@ -6024,6 +6240,13 @@ export interface UpdateCaseRuleRequest {
    * @public
    */
   rule?: CaseRuleDetails | undefined;
+
+  /**
+   * Specifies how to read `caseRuleId`. To identify the case rule by its name, set this to `NAME`. The default is `ID`.
+   *
+   * @public
+   */
+  identifierType?: IdentifierType | undefined;
 }
 
 /**

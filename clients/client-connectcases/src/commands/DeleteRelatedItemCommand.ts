@@ -43,6 +43,7 @@ export interface DeleteRelatedItemCommandOutput extends DeleteRelatedItemRespons
  *   domainId: "STRING_VALUE", // required
  *   caseId: "STRING_VALUE", // required
  *   relatedItemId: "STRING_VALUE", // required
+ *   identifierType: "STRING_VALUE",
  * };
  * const command = new DeleteRelatedItemCommand(input);
  * const response = await client.send(command);
