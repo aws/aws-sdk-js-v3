@@ -44,6 +44,7 @@ export interface DescribeComputeCommandOutput extends DescribeComputeOutput, __M
  * includes the following information:
  *
  * - For a managed EC2 fleet, this operation returns information about the EC2 instance.
+ * - For a managed container fleet, this operation returns information about the container group and the instance it's running on.
  * - For an Anywhere fleet, this operation returns information about the registered compute.
  *
  * @example

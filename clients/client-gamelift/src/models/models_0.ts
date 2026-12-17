@@ -596,6 +596,7 @@ export interface ContainerAttribute {
  *
  * - For managed EC2 fleets, a compute is an EC2 instance.
  * - For Anywhere fleets, a compute is a computing resource that you provide and is registered to the fleet.
+ * - For managed container fleets, a compute is a container group in the fleet.
  *
  * @public
  */

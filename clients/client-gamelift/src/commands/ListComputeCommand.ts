@@ -32,6 +32,7 @@ export interface ListComputeCommandOutput extends ListComputeOutput, __MetadataB
  *
  * - Retrieve a list of all computes in a fleet. Specify a fleet ID.
  * - Retrieve a list of all computes in a specific fleet location. Specify a fleet ID and location.
+ * - Retrieve a list of managed container fleets based on compute status. Specify a fleet ID, status, and (optionally) location.
  *
  * **Results**
  *
@@ -42,6 +43,8 @@ export interface ListComputeCommandOutput extends ListComputeOutput, __MetadataB
  *   instance IDs.
  * - For an Anywhere fleet (compute type `ANYWHERE`), this operation returns compute names and details from when the compute was
  *   registered with `RegisterCompute`. This includes `GameLiftServiceSdkEndpoint` or `GameLiftAgentEndpoint`.
+ * - For a managed container fleet, this operation returns information about the fleet's container groups and the instances they're
+ *   running on. Compute names refer to game server container groups, which can include multiple containers.
  *
  * @example
  * Use a bare-bones client and the command you need to make an API call.

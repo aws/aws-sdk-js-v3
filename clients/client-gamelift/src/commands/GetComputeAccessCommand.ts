@@ -45,6 +45,9 @@ export interface GetComputeAccessCommandOutput extends GetComputeAccessOutput, _
  *   session with the compute. For more details, see [Starting a session
  *   (CLI)](https://docs.aws.amazon.com/systems-manager/latest/userguide/session-manager-working-with-sessions-start.html#sessions-start-cli)
  *   in the *Amazon EC2 Systems Manager User Guide*.
+ * - With a managed container fleet, use these credentials and the target value with SSM to connect to the fleet instance with the
+ *   container group. When connected to the instance, use Docker commands to interact with the container using the container name and
+ *   runtime ID.
  *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
