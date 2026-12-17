@@ -54,4 +54,24 @@ describe("ChecksumGenerator", () => {
 
     expect(toHex(results)).toEqual("a3a82dbe3644dd6046be472f2e3ec1f8ef47f8f3adb86d0de4de7a254f255455");
   });
+
+  it("computes tree hash for empty input without updates", async () => {
+    const treeHash = new TreeHash(Sha256, fromUtf8);
+    const results = await treeHash.digest();
+    expect(toHex(results)).toEqual("e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855");
+  });
+
+  it("computes tree hash for empty string and empty Uint8Array inputs", async () => {
+    const emptySha256 = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855";
+
+    const stringTreeHash = new TreeHash(Sha256, fromUtf8);
+    stringTreeHash.update("");
+    expect(toHex(await stringTreeHash.digest())).toEqual(emptySha256);
+
+    const bytesTreeHash = new TreeHash(Sha256, fromUtf8);
+    bytesTreeHash.update(new Uint8Array(0));
+    expect(toHex(await bytesTreeHash.digest())).toEqual(emptySha256);
+    // Subsequent digest after reset state hashes empty input consistently
+    expect(toHex(await bytesTreeHash.digest())).toEqual(emptySha256);
+  });
 });

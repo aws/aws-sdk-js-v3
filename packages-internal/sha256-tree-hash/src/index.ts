@@ -77,8 +77,14 @@ export class TreeHash implements Checksum {
       const smallHash = new this.Sha256();
       smallHash.update(this.buffer);
       collectedHashDigests.push(smallHash.digest());
-      // remove the remaining buffer
-      this.buffer = void 0;
+    }
+    // remove the remaining buffer
+    this.buffer = void 0;
+
+    if (collectedHashDigests.length === 0) {
+      const emptyHash = new this.Sha256();
+      emptyHash.update(new Uint8Array(0));
+      collectedHashDigests.push(emptyHash.digest());
     }
 
     while (collectedHashDigests.length > 1) {
