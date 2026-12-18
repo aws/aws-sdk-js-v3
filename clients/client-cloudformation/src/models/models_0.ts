@@ -9830,6 +9830,14 @@ export interface StackSummary {
    * @public
    */
   LastOperations?: OperationEntry[] | undefined;
+
+  /**
+   * The alias that you assign to the stack, if any. You can use an alias in place of the stack name in any CloudFormation API call that
+   * accepts the `StackName` parameter.
+   *
+   * @public
+   */
+  AliasName?: string | undefined;
 }
 
 /**

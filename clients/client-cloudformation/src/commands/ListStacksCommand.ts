@@ -66,6 +66,7 @@ export interface ListStacksCommandOutput extends ListStacksOutput, __MetadataBea
  * //           OperationId: "STRING_VALUE",
  * //         },
  * //       ],
+ * //       AliasName: "STRING_VALUE",
  * //     },
  * //   ],
  * //   NextToken: "STRING_VALUE",

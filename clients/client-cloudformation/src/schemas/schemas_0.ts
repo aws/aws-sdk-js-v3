@@ -2274,8 +2274,8 @@ export var StackSetSummary$: StaticStructureSchema = [3, n0, _SSS,
 ];
 export var StackSummary$: StaticStructureSchema = [3, n0, _SStac,
   0,
-  [_SN, _CT, _SSta, _SI, _TDe, _LUT, _DTel, _SSR, _PIa, _RIo, _DI, _LO],
-  [0, 4, 0, 0, 0, 4, 4, 0, 0, 0, () => StackDriftInformationSummary$, () => LastOperations], 3
+  [_SN, _CT, _SSta, _SI, _TDe, _LUT, _DTel, _SSR, _PIa, _RIo, _DI, _LO, _ANl],
+  [0, 4, 0, 0, 0, 4, 4, 0, 0, 0, () => StackDriftInformationSummary$, () => LastOperations, 0], 3
 ];
 export var Stages$: StaticStructureSchema = [3, n0, _Sta,
   0,
