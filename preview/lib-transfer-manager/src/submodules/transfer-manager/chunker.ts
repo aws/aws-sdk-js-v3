@@ -133,15 +133,17 @@ async function* getDataReadableStream(data: ReadableStream, signal?: AbortSignal
 /**
  * Returns a stream body's data as Uint8Array chunks in source order.
  */
-const getStreamData = (data: any, signal?: AbortSignal): AsyncGenerator<Uint8Array> => {
+const getStreamData = (data: unknown, signal?: AbortSignal): AsyncGenerator<Uint8Array> => {
   if (data instanceof ReadableStream) {
     return getDataReadableStream(data, signal);
   }
-  if (typeof (data as any).stream === "function") {
-    return getDataReadableStream((data as any).stream(), signal);
-  }
-  if (Symbol.asyncIterator in data || typeof data[Symbol.asyncIterator] === "function") {
-    return getDataReadable(data, signal);
+  if (typeof data === "object" && data !== null) {
+    if ("stream" in data && typeof data.stream === "function") {
+      return getDataReadableStream(data.stream() as ReadableStream, signal);
+    }
+    if (Symbol.asyncIterator in data) {
+      return getDataReadable(data as AsyncIterable<unknown>, signal);
+    }
   }
   throw new Error(
     "Body Data is unsupported format, expected data to be one of: string | Uint8Array | Buffer | Readable | ReadableStream | Blob;."
@@ -178,24 +180,36 @@ export interface SharedDataPart {
  */
 export class SharedPartBufferPool {
   private readonly partSize: number;
-  private readonly maxBuffers: number;
+  /**
+   * Max buffers this pool creates.
+   */
+  private readonly max: number;
+  /**
+   * Released buffers, ready for reuse.
+   */
   private readonly free: SharedArrayBuffer[] = [];
+  /**
+   * Resolvers of `acquire()` calls waiting for a released buffer.
+   */
   private readonly waiters: Array<() => void> = [];
+  /**
+   * Buffers created count.
+   */
   private created = 0;
 
   public constructor({ partSize, maxBuffers }: { partSize: number; maxBuffers: number }) {
     this.partSize = partSize;
-    this.maxBuffers = maxBuffers;
+    this.max = maxBuffers;
   }
 
-  /** Returns a free buffer, creates one if fewer than `maxBuffers` exist, or waits for `release()`. */
+  /** Returns a free buffer, creates one if fewer than `max` exist, or waits for `release()`. */
   public async acquire(): Promise<SharedArrayBuffer> {
     while (true) {
       const buffer = this.free.pop();
       if (buffer) {
         return buffer;
       }
-      if (this.created < this.maxBuffers) {
+      if (this.created < this.max) {
         this.created++;
         return new SharedArrayBuffer(this.partSize);
       }
@@ -211,14 +225,13 @@ export class SharedPartBufferPool {
 }
 
 /**
- * Reads a stream body in order into buffers from `pool` and yields each part with its part number and
- * offset. A buffer is acquired before its part is read, so the body isn't read while every buffer is in use.
- * The caller releases each yielded buffer. When `signal` aborts, a Readable body is destroyed and a
- * ReadableStream or Blob body is cancelled, which ends a read that is waiting for data.
+ * Must be the only reader of the body, so each part number matches the bytes read for it.
+ * The caller must release every yielded buffer, or reading stops once every buffer is in use.
+ * Aborting `signal` closes the body, which ends a read that is waiting for data.
  * @internal
  */
 export async function* getSharedChunkStream(
-  data: any,
+  data: unknown,
   {
     partSize,
     contentLength,
