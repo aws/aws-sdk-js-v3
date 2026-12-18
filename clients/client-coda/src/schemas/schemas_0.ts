@@ -77,7 +77,6 @@ const _DCP = "DelegationCapabilityParameter";
 const _DCPL = "DelegationCapabilityParameterList";
 const _DCe = "DeleteCapability";
 const _DD = "DelegationDetail";
-const _DM = "DelegationMessage";
 const _DN = "DisplayName";
 const _DP = "DeletePackage";
 const _DPI = "DeletePackageInput";
@@ -87,7 +86,6 @@ const _DS = "DelegationSummary";
 const _DSF = "DelegationStatusFilter";
 const _DSFL = "DelegationStatusFilterList";
 const _DSL = "DelegationSummaryList";
-const _DSR = "DelegationStatusReason";
 const _DT = "DelegationTransition";
 const _DTe = "DelegationTarget";
 const _De = "Description";
@@ -211,7 +209,6 @@ const _SD = "SettingsDetail";
 const _SF = "StringFilter";
 const _SFL = "StringFilterList";
 const _SQEE = "ServiceQuotaExceededException";
-const _SR = "StatusReason";
 const _Se = "Settings";
 const _So = "Source";
 const _T = "Tags";
@@ -325,8 +322,6 @@ export const errorTypeRegistries = [
   n0_registry,
 ]
 var CapabilityParameterValue: StaticSimpleSchema = [0, n0, _CPV, 8, 0];
-var DelegationMessage: StaticSimpleSchema = [0, n0, _DM, 8, 0];
-var DelegationStatusReason: StaticSimpleSchema = [0, n0, _DSR, 8, 0];
 var TargetName: StaticSimpleSchema = [0, n0, _TN, 8, 0];
 export var AcceptDelegationInput$: StaticStructureSchema = [3, n0, _ADI,
   0,
@@ -336,7 +331,7 @@ export var AcceptDelegationInput$: StaticStructureSchema = [3, n0, _ADI,
 export var AcceptDelegationOutput$: StaticStructureSchema = [3, n0, _ADO,
   0,
   [_D],
-  [[() => DelegationTransition$, 0]], 1
+  [() => DelegationTransition$], 1
 ];
 export var AcceptDelegationRenewalInput$: StaticStructureSchema = [3, n0, _ADRI,
   0,
@@ -346,7 +341,7 @@ export var AcceptDelegationRenewalInput$: StaticStructureSchema = [3, n0, _ADRI,
 export var AcceptDelegationRenewalOutput$: StaticStructureSchema = [3, n0, _ADRO,
   0,
   [_D],
-  [[() => DelegationTransition$, 0]], 1
+  [() => DelegationTransition$], 1
 ];
 export var AccessGroupDetail$: StaticStructureSchema = [3, n0, _AGD,
   0,
@@ -385,13 +380,13 @@ export var CapabilityDetail$: StaticStructureSchema = [3, n0, _CD,
 ];
 export var CapabilityGrantDetail$: StaticStructureSchema = [3, n0, _CGD,
   0,
-  [_CGA, _DA, _CAa, _LAA, _Ty, _S, _EA, _CA, _UA, _RA, _P, _T],
-  [0, 0, 0, 0, 0, 0, 4, 4, 4, 0, [() => ParameterValueList, 0], 128 | 0], 9
+  [_CGA, _DA, _CAa, _LAA, _Ty, _S, _CA, _UA, _RA, _P, _T],
+  [0, 0, 0, 0, 0, 0, 4, 4, 0, [() => ParameterValueList, 0], 128 | 0], 8
 ];
 export var CapabilityGrantSummary$: StaticStructureSchema = [3, n0, _CGS,
   0,
-  [_CGA, _DA, _CAa, _LAA, _Ty, _S, _EA, _CA, _UA],
-  [0, 0, 0, 0, 0, 0, 4, 4, 4], 9
+  [_CGA, _DA, _CAa, _LAA, _Ty, _S, _CA, _UA],
+  [0, 0, 0, 0, 0, 0, 4, 4], 8
 ];
 export var CapabilityParameterDefinition$: StaticStructureSchema = [3, n0, _CPD,
   0,
@@ -430,8 +425,8 @@ export var CreateCapabilityOutput$: StaticStructureSchema = [3, n0, _CCO,
 ];
 export var CreateDelegationInput$: StaticStructureSchema = [3, n0, _CDIr,
   0,
-  [_PA, _DAGA, _Ta, _EA, _CT, _TN, _M, _De, _CP, _RTo, _T],
-  [0, 0, () => DelegationTarget$, 4, [0, 4], [() => TargetName, 0], [() => DelegationMessage, 0], 0, [() => DelegationCapabilityParameterList, 0], 128 | 0, 128 | 0], 4
+  [_PA, _DAGA, _Ta, _EA, _CT, _TN, _De, _CP, _RTo, _T],
+  [0, 0, () => DelegationTarget$, 4, [0, 4], [() => TargetName, 0], 0, [() => DelegationCapabilityParameterList, 0], 128 | 0, 128 | 0], 4
 ];
 export var CreateDelegationOutput$: StaticStructureSchema = [3, n0, _CDOr,
   0,
@@ -440,8 +435,8 @@ export var CreateDelegationOutput$: StaticStructureSchema = [3, n0, _CDOr,
 ];
 export var CreateDelegationRenewalInput$: StaticStructureSchema = [3, n0, _CDRI,
   0,
-  [_DA, _PEA, _CT, _M],
-  [0, 4, [0, 4], [() => DelegationMessage, 0]], 2
+  [_DA, _PEA, _CT],
+  [0, 4, [0, 4]], 2
 ];
 export var CreateDelegationRenewalOutput$: StaticStructureSchema = [3, n0, _CDRO,
   0,
@@ -470,8 +465,8 @@ export var DelegationCapabilityParameter$: StaticStructureSchema = [3, n0, _DCP,
 ];
 export var DelegationDetail$: StaticStructureSchema = [3, n0, _DD,
   0,
-  [_DA, _PA, _TAI, _S, _EA, _CA, _UA, _Ta, _SR, _De, _AA, _RAe, _RS, _PEA, _DAGA, _TN, _M, _T, _RTo, _AAc],
-  [0, 0, 0, 0, 4, 4, 4, () => DelegationTarget$, [() => DelegationStatusReason, 0], 0, 4, 4, 0, 4, 0, [() => TargetName, 0], [() => DelegationMessage, 0], 128 | 0, 128 | 0, 64 | 0], 8
+  [_DA, _PA, _TAI, _S, _EA, _CA, _UA, _Ta, _AA, _RAe, _RS, _PEA, _DAGA, _De, _TN, _T, _RTo, _AAc],
+  [0, 0, 0, 0, 4, 4, 4, () => DelegationTarget$, 4, 4, 0, 4, 0, 0, [() => TargetName, 0], 128 | 0, 128 | 0, 64 | 0], 8
 ];
 export var DelegationStatusFilter$: StaticStructureSchema = [3, n0, _DSF,
   0,
@@ -480,13 +475,13 @@ export var DelegationStatusFilter$: StaticStructureSchema = [3, n0, _DSF,
 ];
 export var DelegationSummary$: StaticStructureSchema = [3, n0, _DS,
   0,
-  [_DA, _PA, _TAI, _S, _EA, _CA, _UA, _SR, _De, _AA, _RAe, _RS, _TN, _T],
-  [0, 0, 0, 0, 4, 4, 4, [() => DelegationStatusReason, 0], 0, 4, 4, 0, [() => TargetName, 0], 128 | 0], 7
+  [_DA, _PA, _TAI, _S, _EA, _CA, _UA, _AA, _RAe, _RS, _De, _TN, _T],
+  [0, 0, 0, 0, 4, 4, 4, 4, 4, 0, 0, [() => TargetName, 0], 128 | 0], 7
 ];
 export var DelegationTransition$: StaticStructureSchema = [3, n0, _DT,
   0,
-  [_DA, _PA, _TAI, _S, _EA, _CA, _UA, _Ta, _SR, _De, _AA, _RAe, _RS, _AAc],
-  [0, 0, 0, 0, 4, 4, 4, () => DelegationTarget$, [() => DelegationStatusReason, 0], 0, 4, 4, 0, 64 | 0], 8
+  [_DA, _PA, _TAI, _S, _EA, _CA, _UA, _Ta, _AA, _RAe, _RS, _AAc],
+  [0, 0, 0, 0, 4, 4, 4, () => DelegationTarget$, 4, 4, 0, 64 | 0], 8
 ];
 export var DeleteAccessGroupInput$: StaticStructureSchema = [3, n0, _DAGI,
   0,
@@ -735,23 +730,23 @@ export var PutAccessGroupPolicyOutput$: StaticStructureSchema = [3, n0, _PAGPO,
 ];
 export var RejectDelegationInput$: StaticStructureSchema = [3, n0, _RDI,
   0,
-  [_DA, _CT, _SR],
-  [0, [0, 4], [() => DelegationStatusReason, 0]], 1
+  [_DA, _CT],
+  [0, [0, 4]], 1
 ];
 export var RejectDelegationOutput$: StaticStructureSchema = [3, n0, _RDO,
   0,
   [_D],
-  [[() => DelegationTransition$, 0]], 1
+  [() => DelegationTransition$], 1
 ];
 export var RejectDelegationRenewalInput$: StaticStructureSchema = [3, n0, _RDRI,
   0,
-  [_DA, _CT, _SR],
-  [0, [0, 4], [() => DelegationStatusReason, 0]], 1
+  [_DA, _CT],
+  [0, [0, 4]], 1
 ];
 export var RejectDelegationRenewalOutput$: StaticStructureSchema = [3, n0, _RDRO,
   0,
   [_D],
-  [[() => DelegationTransition$, 0]], 1
+  [() => DelegationTransition$], 1
 ];
 export var RenewalStatusFilter$: StaticStructureSchema = [3, n0, _RSF,
   0,
@@ -760,13 +755,13 @@ export var RenewalStatusFilter$: StaticStructureSchema = [3, n0, _RSF,
 ];
 export var RevokeDelegationInput$: StaticStructureSchema = [3, n0, _RDIe,
   0,
-  [_DA, _CT, _SR],
-  [0, [0, 4], [() => DelegationStatusReason, 0]], 1
+  [_DA, _CT],
+  [0, [0, 4]], 1
 ];
 export var RevokeDelegationOutput$: StaticStructureSchema = [3, n0, _RDOe,
   0,
   [_D],
-  [[() => DelegationTransition$, 0]], 1
+  [() => DelegationTransition$], 1
 ];
 export var SessionContextMapping$: StaticStructureSchema = [3, n0, _SCM,
   0,

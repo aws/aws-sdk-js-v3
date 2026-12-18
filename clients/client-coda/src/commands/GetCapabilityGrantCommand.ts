@@ -46,7 +46,6 @@ export interface GetCapabilityGrantCommandOutput extends GetCapabilityGrantOutpu
  * //     LinkedAccountArn: "STRING_VALUE", // required
  * //     Type: "DELEGATION_AND_ACCESS" || "DELEGATION_ONLY", // required
  * //     Status: "ACTIVE" || "FAILED" || "INACTIVE" || "REVOKED" || "SUSPENDED", // required
- * //     ExpiresAt: new Date("TIMESTAMP"), // required
  * //     CreatedAt: new Date("TIMESTAMP"), // required
  * //     UpdatedAt: new Date("TIMESTAMP"), // required
  * //     RoleArn: "STRING_VALUE",

@@ -38,7 +38,6 @@ export interface RejectDelegationRenewalCommandOutput extends RejectDelegationRe
  * const input = { // RejectDelegationRenewalInput
  *   ClientToken: "STRING_VALUE",
  *   DelegationArn: "STRING_VALUE", // required
- *   StatusReason: "STRING_VALUE",
  * };
  * const command = new RejectDelegationRenewalCommand(input);
  * const response = await client.send(command);
@@ -48,8 +47,6 @@ export interface RejectDelegationRenewalCommandOutput extends RejectDelegationRe
  * //     PackageArn: "STRING_VALUE", // required
  * //     TargetAccountId: "STRING_VALUE", // required
  * //     Status: "REQUESTED" || "REJECTED" || "CANCELLED" || "ACCEPTED" || "REQUEST_EXPIRED" || "EXPIRED" || "REVOKED" || "SUSPENDED", // required
- * //     StatusReason: "STRING_VALUE",
- * //     Description: "STRING_VALUE",
  * //     ExpiresAt: new Date("TIMESTAMP"), // required
  * //     AcceptedAt: new Date("TIMESTAMP"),
  * //     RevokedAt: new Date("TIMESTAMP"),

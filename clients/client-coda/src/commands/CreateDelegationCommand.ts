@@ -55,7 +55,6 @@ export interface CreateDelegationCommandOutput extends CreateDelegationOutput, _
  *   },
  *   TargetName: "STRING_VALUE",
  *   ExpiresAt: new Date("TIMESTAMP"), // required
- *   Message: "STRING_VALUE",
  *   Description: "STRING_VALUE",
  *   CapabilityParameters: [ // DelegationCapabilityParameterList
  *     { // DelegationCapabilityParameter
@@ -84,8 +83,6 @@ export interface CreateDelegationCommandOutput extends CreateDelegationOutput, _
  * //     PackageArn: "STRING_VALUE", // required
  * //     TargetAccountId: "STRING_VALUE", // required
  * //     Status: "REQUESTED" || "REJECTED" || "CANCELLED" || "ACCEPTED" || "REQUEST_EXPIRED" || "EXPIRED" || "REVOKED" || "SUSPENDED", // required
- * //     StatusReason: "STRING_VALUE",
- * //     Description: "STRING_VALUE",
  * //     ExpiresAt: new Date("TIMESTAMP"), // required
  * //     AcceptedAt: new Date("TIMESTAMP"),
  * //     RevokedAt: new Date("TIMESTAMP"),
@@ -106,8 +103,8 @@ export interface CreateDelegationCommandOutput extends CreateDelegationOutput, _
  * //         ],
  * //       },
  * //     },
+ * //     Description: "STRING_VALUE",
  * //     TargetName: "STRING_VALUE",
- * //     Message: "STRING_VALUE",
  * //     Tags: { // TagMap
  * //       "<keys>": "STRING_VALUE",
  * //     },

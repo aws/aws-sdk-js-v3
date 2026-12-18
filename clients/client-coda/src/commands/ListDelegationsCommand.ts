@@ -66,14 +66,13 @@ export interface ListDelegationsCommandOutput extends ListDelegationsOutput, __M
  * //       PackageArn: "STRING_VALUE", // required
  * //       TargetAccountId: "STRING_VALUE", // required
  * //       Status: "REQUESTED" || "REJECTED" || "CANCELLED" || "ACCEPTED" || "REQUEST_EXPIRED" || "EXPIRED" || "REVOKED" || "SUSPENDED", // required
- * //       StatusReason: "STRING_VALUE",
- * //       Description: "STRING_VALUE",
  * //       ExpiresAt: new Date("TIMESTAMP"), // required
  * //       AcceptedAt: new Date("TIMESTAMP"),
  * //       RevokedAt: new Date("TIMESTAMP"),
  * //       CreatedAt: new Date("TIMESTAMP"), // required
  * //       UpdatedAt: new Date("TIMESTAMP"), // required
  * //       RenewalStatus: "PENDING_RENEWAL" || "RENEWED" || "RENEWAL_REJECTED" || "RENEWAL_REQUEST_EXPIRED",
+ * //       Description: "STRING_VALUE",
  * //       TargetName: "STRING_VALUE",
  * //       Tags: { // TagMap
  * //         "<keys>": "STRING_VALUE",

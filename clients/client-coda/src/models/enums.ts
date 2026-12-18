@@ -5,10 +5,10 @@
  */
 export const DelegationAcknowledgment = {
   /**
-   * The customer acknowledges that they have reviewed the delegation's description and IAM
-   * roles, including the underlying policies, understand the access that the delegation's
-   * capability grants provide in the linked accounts, and are responsible for all actions taken
-   * under the delegation using that access.
+   * The customer acknowledges that they have reviewed the delegation and its IAM roles,
+   * including the underlying policies, understand the access that the delegation's capability
+   * grants provide in the linked accounts, and are responsible for all actions taken under the
+   * delegation using that access.
    */
   POLICY_AND_SCOPE_REVIEWED: "POLICY_AND_SCOPE_REVIEWED",
 } as const;

@@ -44,7 +44,6 @@ export interface CreateDelegationRenewalCommandOutput extends CreateDelegationRe
  *   ClientToken: "STRING_VALUE",
  *   DelegationArn: "STRING_VALUE", // required
  *   ProposedExpiresAt: new Date("TIMESTAMP"), // required
- *   Message: "STRING_VALUE",
  * };
  * const command = new CreateDelegationRenewalCommand(input);
  * const response = await client.send(command);
@@ -54,8 +53,6 @@ export interface CreateDelegationRenewalCommandOutput extends CreateDelegationRe
  * //     PackageArn: "STRING_VALUE", // required
  * //     TargetAccountId: "STRING_VALUE", // required
  * //     Status: "REQUESTED" || "REJECTED" || "CANCELLED" || "ACCEPTED" || "REQUEST_EXPIRED" || "EXPIRED" || "REVOKED" || "SUSPENDED", // required
- * //     StatusReason: "STRING_VALUE",
- * //     Description: "STRING_VALUE",
  * //     ExpiresAt: new Date("TIMESTAMP"), // required
  * //     AcceptedAt: new Date("TIMESTAMP"),
  * //     RevokedAt: new Date("TIMESTAMP"),
@@ -76,8 +73,8 @@ export interface CreateDelegationRenewalCommandOutput extends CreateDelegationRe
  * //         ],
  * //       },
  * //     },
+ * //     Description: "STRING_VALUE",
  * //     TargetName: "STRING_VALUE",
- * //     Message: "STRING_VALUE",
  * //     Tags: { // TagMap
  * //       "<keys>": "STRING_VALUE",
  * //     },

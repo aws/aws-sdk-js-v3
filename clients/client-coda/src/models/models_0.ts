@@ -85,9 +85,9 @@ export interface AcceptDelegationInput {
 
   /**
    * The acknowledgments that you make when accepting the delegation. The list must contain `POLICY_AND_SCOPE_REVIEWED`; otherwise, the
-   * request fails. By providing this value, you confirm that you have reviewed the request description and the underlying policies, and
-   * that you understand the scope of access being granted. You understand that you are responsible for all actions taken by the delegated
-   * party using credentials issued under this delegation.
+   * request fails. By providing this value, you confirm that you have reviewed the delegation and the underlying policies, and that you
+   * understand the scope of access being granted. You understand that you are responsible for all actions taken by the delegated party
+   * using credentials issued under this delegation.
    *
    * @public
    */
@@ -254,20 +254,6 @@ export interface DelegationTransition {
    * @public
    */
   Status: DelegationStatus | undefined;
-
-  /**
-   * The reason most recently given when the delegation was rejected or revoked, or when a renewal was rejected.
-   *
-   * @public
-   */
-  StatusReason?: string | undefined;
-
-  /**
-   * A description of the delegation, set by the service provider and shown to the customer. It cannot be changed after creation.
-   *
-   * @public
-   */
-  Description?: string | undefined;
 
   /**
    * The date and time when the delegation and its grants expire.
@@ -545,20 +531,6 @@ export interface DelegationDetail {
   Status: DelegationStatus | undefined;
 
   /**
-   * The reason most recently given when the delegation was rejected or revoked, or when a renewal was rejected.
-   *
-   * @public
-   */
-  StatusReason?: string | undefined;
-
-  /**
-   * A description of the delegation, set by the service provider and shown to the customer. It cannot be changed after creation.
-   *
-   * @public
-   */
-  Description?: string | undefined;
-
-  /**
    * The date and time when the delegation and its grants expire.
    *
    * @public
@@ -625,19 +597,20 @@ export interface DelegationDetail {
   Target: DelegationTarget | undefined;
 
   /**
+   * A description of the delegation, set by the service provider. It is returned only to the service provider that created the delegation
+   * and cannot be changed after creation.
+   *
+   * @public
+   */
+  Description?: string | undefined;
+
+  /**
    * A label that the service provider assigns to the delegation's target, such as the customer's name. It is returned only to the service
    * provider that created the delegation and cannot be changed after creation.
    *
    * @public
    */
   TargetName?: string | undefined;
-
-  /**
-   * The message most recently delivered to the customer: from the original offer, or the latest renewal proposal.
-   *
-   * @public
-   */
-  Message?: string | undefined;
 
   /**
    * The tags attached to the delegation. This member is returned only to the service provider that created the delegation.
@@ -859,14 +832,6 @@ export interface CapabilityGrantDetail {
   Status: GrantStatus | undefined;
 
   /**
-   * The delegation's expiration date and time when the grant was created. A renewal does not update this value; for the current expiration,
-   * see the delegation's `ExpiresAt`.
-   *
-   * @public
-   */
-  ExpiresAt: Date | undefined;
-
-  /**
    * The date and time when the grant was created.
    *
    * @public
@@ -949,14 +914,6 @@ export interface CapabilityGrantSummary {
    * @public
    */
   Status: GrantStatus | undefined;
-
-  /**
-   * The delegation's expiration date and time when the grant was created. A renewal does not update this value; for the current expiration,
-   * see the delegation's `ExpiresAt`.
-   *
-   * @public
-   */
-  ExpiresAt: Date | undefined;
 
   /**
    * The date and time when the grant was created.
@@ -1129,7 +1086,8 @@ export interface CreateCapabilityInput {
   Type: CapabilityType | undefined;
 
   /**
-   * A description of the capability, shown to the customer in each delegation that includes the capability.
+   * A description of the capability. In a delegation that includes the capability, it is returned only to the service provider that created
+   * the delegation.
    *
    * @public
    */
@@ -1237,14 +1195,8 @@ export interface CreateDelegationInput {
   ExpiresAt: Date | undefined;
 
   /**
-   * A message delivered to the customer with the offer.
-   *
-   * @public
-   */
-  Message?: string | undefined;
-
-  /**
-   * A description of the delegation, shown to the customer.
+   * A description of the delegation. It is returned only to you, the service provider that created the delegation, and cannot be changed
+   * after creation.
    *
    * @public
    */
@@ -1310,13 +1262,6 @@ export interface CreateDelegationRenewalInput {
    * @public
    */
   ProposedExpiresAt: Date | undefined;
-
-  /**
-   * A message delivered to the customer with the renewal proposal.
-   *
-   * @public
-   */
-  Message?: string | undefined;
 }
 
 /**
@@ -1658,7 +1603,7 @@ export interface GetDelegationInput {
 }
 
 /**
- * The permissions that a delegation provisions for one capability, shown to the customer before acceptance.
+ * The permissions that a delegation provisions for one capability.
  *
  * @public
  */
@@ -1678,7 +1623,8 @@ export interface DelegationCapability {
   CapabilityName?: string | undefined;
 
   /**
-   * A description of the capability, shown to the customer before acceptance.
+   * A description of the capability as it was when the delegation was created. It is returned only to the service provider that created the
+   * delegation.
    *
    * @public
    */
@@ -1733,7 +1679,7 @@ export interface GetDelegationOutput {
   Delegation: DelegationDetail | undefined;
 
   /**
-   * The permissions that each capability of the delegation provisions, shown to the customer before acceptance.
+   * The permissions that each capability of the delegation provisions.
    *
    * @public
    */
@@ -2324,20 +2270,6 @@ export interface DelegationSummary {
   Status: DelegationStatus | undefined;
 
   /**
-   * The reason most recently given when the delegation was rejected or revoked, or when a renewal was rejected.
-   *
-   * @public
-   */
-  StatusReason?: string | undefined;
-
-  /**
-   * A description of the delegation, set by the service provider and shown to the customer. It cannot be changed after creation.
-   *
-   * @public
-   */
-  Description?: string | undefined;
-
-  /**
    * The date and time when the delegation and its grants expire.
    *
    * @public
@@ -2378,6 +2310,14 @@ export interface DelegationSummary {
    * @public
    */
   RenewalStatus?: RenewalStatus | undefined;
+
+  /**
+   * A description of the delegation, set by the service provider. It is returned only to the service provider that created the delegation
+   * and cannot be changed after creation.
+   *
+   * @public
+   */
+  Description?: string | undefined;
 
   /**
    * A label that the service provider assigns to the delegation's target, such as the customer's name. It is returned only to the service
@@ -2674,13 +2614,6 @@ export interface RejectDelegationInput {
    * @public
    */
   DelegationArn: string | undefined;
-
-  /**
-   * The reason for rejecting the delegation.
-   *
-   * @public
-   */
-  StatusReason?: string | undefined;
 }
 
 /**
@@ -2712,13 +2645,6 @@ export interface RejectDelegationRenewalInput {
    * @public
    */
   DelegationArn: string | undefined;
-
-  /**
-   * The reason for rejecting the renewal.
-   *
-   * @public
-   */
-  StatusReason?: string | undefined;
 }
 
 /**
@@ -2750,13 +2676,6 @@ export interface RevokeDelegationInput {
    * @public
    */
   DelegationArn: string | undefined;
-
-  /**
-   * The reason for revoking the delegation.
-   *
-   * @public
-   */
-  StatusReason?: string | undefined;
 }
 
 /**

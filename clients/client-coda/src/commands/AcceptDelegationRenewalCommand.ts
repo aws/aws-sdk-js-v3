@@ -47,8 +47,6 @@ export interface AcceptDelegationRenewalCommandOutput extends AcceptDelegationRe
  * //     PackageArn: "STRING_VALUE", // required
  * //     TargetAccountId: "STRING_VALUE", // required
  * //     Status: "REQUESTED" || "REJECTED" || "CANCELLED" || "ACCEPTED" || "REQUEST_EXPIRED" || "EXPIRED" || "REVOKED" || "SUSPENDED", // required
- * //     StatusReason: "STRING_VALUE",
- * //     Description: "STRING_VALUE",
  * //     ExpiresAt: new Date("TIMESTAMP"), // required
  * //     AcceptedAt: new Date("TIMESTAMP"),
  * //     RevokedAt: new Date("TIMESTAMP"),
