@@ -2,6 +2,7 @@
 import { type WaiterResult, createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
   Paginator,
@@ -1483,7 +1484,7 @@ export interface DynamoDB {
   paginateListBulkOperations(
     args?: ListBulkOperationsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListBulkOperationsCommandOutput>;
+  ): ItemsPaginator<ListBulkOperationsCommandOutput, NonNullable<ListBulkOperationsCommandOutput["BulkOperationsSummaryList"]>[number]>;
 
   /**
    * @see {@link ListContributorInsightsCommand}
@@ -1527,7 +1528,7 @@ export interface DynamoDB {
   paginateListTables(
     args?: ListTablesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListTablesCommandOutput>;
+  ): ItemsPaginator<ListTablesCommandOutput, NonNullable<ListTablesCommandOutput["TableNames"]>[number]>;
 
   /**
    * @see {@link QueryCommand}
@@ -1538,7 +1539,7 @@ export interface DynamoDB {
   paginateQuery(
     args: QueryCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<QueryCommandOutput>;
+  ): ItemsPaginator<QueryCommandOutput, NonNullable<QueryCommandOutput["Items"]>[number]>;
 
   /**
    * @see {@link ScanCommand}
@@ -1549,7 +1550,7 @@ export interface DynamoDB {
   paginateScan(
     args: ScanCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ScanCommandOutput>;
+  ): ItemsPaginator<ScanCommandOutput, NonNullable<ScanCommandOutput["Items"]>[number]>;
 
   /**
    * @see {@link DescribeBulkOperationCommand}
