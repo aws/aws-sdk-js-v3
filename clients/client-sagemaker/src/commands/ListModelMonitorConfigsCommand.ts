@@ -28,9 +28,6 @@ export interface ListModelMonitorConfigsCommandOutput extends ListModelMonitorCo
  * target can have more than one configuration, so the response includes every configuration that is attached to the target that you
  * specify.
  *
- * > **Note:** This operation is in public preview release for Amazon SageMaker AI and is subject to change. This feature is not
- * > recommended for production environments.
- *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript

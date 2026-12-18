@@ -350,6 +350,35 @@ import type {
 /**
  * @public
  */
+export interface DeleteTrainingSessionRequest {
+  /**
+   * The name of the training session to delete.
+   *
+   * @public
+   */
+  TrainingSessionName: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface DeleteTrainingSessionResponse {}
+
+/**
+ * @public
+ */
+export interface DeleteTrialRequest {
+  /**
+   * The name of the trial to delete.
+   *
+   * @public
+   */
+  TrialName: string | undefined;
+}
+
+/**
+ * @public
+ */
 export interface DeleteTrialResponse {
   /**
    * The Amazon Resource Name (ARN) of the trial that is being deleted.
@@ -14563,112 +14592,4 @@ export interface EndpointConfigStepMetadata {
    * @public
    */
   Arn?: string | undefined;
-}
-
-/**
- * Provides summary information for an endpoint configuration.
- *
- * @public
- */
-export interface EndpointConfigSummary {
-  /**
-   * The name of the endpoint configuration.
-   *
-   * @public
-   */
-  EndpointConfigName: string | undefined;
-
-  /**
-   * The Amazon Resource Name (ARN) of the endpoint configuration.
-   *
-   * @public
-   */
-  EndpointConfigArn: string | undefined;
-
-  /**
-   * A timestamp that shows when the endpoint configuration was created.
-   *
-   * @public
-   */
-  CreationTime: Date | undefined;
-}
-
-/**
- * Metadata for an endpoint step.
- *
- * @public
- */
-export interface EndpointStepMetadata {
-  /**
-   * The Amazon Resource Name (ARN) of the endpoint in the step.
-   *
-   * @public
-   */
-  Arn?: string | undefined;
-}
-
-/**
- * Provides summary information for an endpoint.
- *
- * @public
- */
-export interface EndpointSummary {
-  /**
-   * The name of the endpoint.
-   *
-   * @public
-   */
-  EndpointName: string | undefined;
-
-  /**
-   * The Amazon Resource Name (ARN) of the endpoint.
-   *
-   * @public
-   */
-  EndpointArn: string | undefined;
-
-  /**
-   * A timestamp that shows when the endpoint was created.
-   *
-   * @public
-   */
-  CreationTime: Date | undefined;
-
-  /**
-   * A timestamp that shows when the endpoint was last modified.
-   *
-   * @public
-   */
-  LastModifiedTime: Date | undefined;
-
-  /**
-   * The status of the endpoint.
-   *
-   * - `OutOfService`: Endpoint is not available to take incoming requests.
-   * - `Creating`: [CreateEndpoint](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_CreateEndpoint.html) is executing.
-   * - `Updating`: [UpdateEndpoint](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_UpdateEndpoint.html) or
-   *   [UpdateEndpointWeightsAndCapacities](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_UpdateEndpointWeightsAndCapacities.html)
-   *   is executing.
-   * - `SystemUpdating`: Endpoint is undergoing maintenance and cannot be updated or deleted or re-scaled until it has completed. This
-   *   maintenance operation does not change any customer-specified values such as VPC config, KMS encryption, model, instance type, or
-   *   instance count.
-   * - `RollingBack`: Endpoint fails to scale up or down or change its variant weight and is in the process of rolling back to its previous
-   *   configuration. Once the rollback completes, endpoint returns to an `InService` status. This transitional status only applies to an
-   *   endpoint that has autoscaling enabled and is undergoing variant weight or capacity changes as part of an
-   *   [UpdateEndpointWeightsAndCapacities](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_UpdateEndpointWeightsAndCapacities.html)
-   *   call or when the
-   *   [UpdateEndpointWeightsAndCapacities](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_UpdateEndpointWeightsAndCapacities.html)
-   *   operation is called explicitly.
-   * - `InService`: Endpoint is available to process incoming requests.
-   * - `Deleting`: [DeleteEndpoint](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_DeleteEndpoint.html) is executing.
-   * - `Failed`: Endpoint could not be created, updated, or re-scaled. Use `DescribeEndpointOutput$FailureReason` for information about the
-   *   failure. [DeleteEndpoint](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_DeleteEndpoint.html) is the only operation
-   *   that can be performed on a failed endpoint.
-   *
-   * To get a list of endpoints with a specified status, use the `StatusEquals` filter with a call to
-   * [ListEndpoints](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_ListEndpoints.html).
-   *
-   * @public
-   */
-  EndpointStatus: EndpointStatus | undefined;
 }

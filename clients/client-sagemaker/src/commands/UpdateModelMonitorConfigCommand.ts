@@ -29,9 +29,6 @@ export interface UpdateModelMonitorConfigCommandOutput extends UpdateModelMonito
  * The operation runs synchronously and is idempotent. If you retry the request with the same `ClientToken`, you get the result of the
  * original request.
  *
- * > **Note:** This operation is in public preview release for Amazon SageMaker AI and is subject to change. This feature is not
- * > recommended for production environments.
- *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript

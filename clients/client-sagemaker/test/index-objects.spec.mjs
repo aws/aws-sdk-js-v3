@@ -55,6 +55,8 @@ import {
   AIRecommendation$,
   AIRecommendationAcceleratorLimit$,
   AIRecommendationAdapterDetails$,
+  AIRecommendationClusterConfig$,
+  AIRecommendationComputeAllowance$,
   AIRecommendationComputeSpec$,
   AIRecommendationConstraint$,
   AIRecommendationCurrency,
@@ -69,6 +71,7 @@ import {
   AIRecommendationJobSummary$,
   AIRecommendationMetric,
   AIRecommendationModelDetails$,
+  AIRecommendationNodeLimit$,
   AIRecommendationNodeSelector$,
   AIRecommendationOptimizationDetail$,
   AIRecommendationOptimizationType,
@@ -4166,6 +4169,8 @@ assert(typeof AIModelSourceS3$ === "object");
 assert(typeof AIRecommendation$ === "object");
 assert(typeof AIRecommendationAcceleratorLimit$ === "object");
 assert(typeof AIRecommendationAdapterDetails$ === "object");
+assert(typeof AIRecommendationClusterConfig$ === "object");
+assert(typeof AIRecommendationComputeAllowance$ === "object");
 assert(typeof AIRecommendationComputeSpec$ === "object");
 assert(typeof AIRecommendationConstraint$ === "object");
 assert(typeof AIRecommendationDeploymentConfiguration$ === "object");
@@ -4175,6 +4180,7 @@ assert(typeof AIRecommendationInferenceSpecification$ === "object");
 assert(typeof AIRecommendationInstanceDetail$ === "object");
 assert(typeof AIRecommendationJobSummary$ === "object");
 assert(typeof AIRecommendationModelDetails$ === "object");
+assert(typeof AIRecommendationNodeLimit$ === "object");
 assert(typeof AIRecommendationNodeSelector$ === "object");
 assert(typeof AIRecommendationOptimizationDetail$ === "object");
 assert(typeof AIRecommendationOutputConfig$ === "object");

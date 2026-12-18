@@ -736,6 +736,34 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
         "__member__"
       ]
     },
+    "ClusterConfig": {
+      "ClusterArn": "__ClusterArn__",
+      "Namespace": "__Namespace__",
+      "ComputeAllowance": {
+        "NodeLimits": [
+          {
+            "Selector": {
+              "InstanceType": "__InstanceType__"
+            },
+            "MaxNodes": 0
+          },
+          {
+            "Selector": {
+              "InstanceType": "__InstanceType__"
+            },
+            "MaxNodes": 0
+          },
+          {
+            "Selector": {
+              "InstanceType": "__InstanceType__"
+            },
+            "MaxNodes": 0
+          }
+        ]
+      },
+      "QueueName": "__QueueName__",
+      "PriorityClassName": "__PriorityClassName__"
+    },
     "ResourceLimits": {
       "AcceleratorLimits": [
         {
@@ -1380,6 +1408,34 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
         "__member__",
         "__member__"
       ]
+    },
+    ClusterConfig: {
+      ClusterArn: "__ClusterArn__",
+      Namespace: "__Namespace__",
+      ComputeAllowance: {
+        NodeLimits: [
+          {
+            Selector: {
+              InstanceType: "__InstanceType__"
+            },
+            MaxNodes: (number) 0
+          },
+          {
+            Selector: {
+              InstanceType: "__InstanceType__"
+            },
+            MaxNodes: (number) 0
+          },
+          {
+            Selector: {
+              InstanceType: "__InstanceType__"
+            },
+            MaxNodes: (number) 0
+          }
+        ]
+      },
+      QueueName: "__QueueName__",
+      PriorityClassName: "__PriorityClassName__"
     },
     ResourceLimits: {
       AcceleratorLimits: [

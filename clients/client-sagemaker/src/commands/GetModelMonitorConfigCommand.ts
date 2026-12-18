@@ -25,9 +25,6 @@ export interface GetModelMonitorConfigCommandOutput extends GetModelMonitorConfi
 /**
  * Returns information about a model monitor configuration. You identify the configuration by its name or Amazon Resource Name (ARN).
  *
- * > **Note:** This operation is in public preview release for Amazon SageMaker AI and is subject to change. This feature is not
- * > recommended for production environments.
- *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript

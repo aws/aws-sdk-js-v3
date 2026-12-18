@@ -6,6 +6,7 @@ import type {
   ActivationState,
   AppNetworkAccessType,
   AppSecurityGroupManagement,
+  AppType,
   BatchStrategy,
   BooleanOperator,
   ClusterNodeProvisioningMode,
@@ -13,6 +14,7 @@ import type {
   CrossAccountFilterOption,
   Direction,
   EndpointStatus,
+  FeatureStatus,
   GlobalInferenceGatewayMemberStatus,
   GlobalInferenceGatewayStatus,
   HomeEfsFileSystemCreation,
@@ -52,6 +54,7 @@ import type {
   ScheduleStatus,
   SearchSortOrder,
   SecondaryStatus,
+  SharingType,
   SkipModelValidation,
   SortBy,
   SortOrder,
@@ -179,6 +182,7 @@ import type {
   SourceAlgorithmSpecification,
   SourceIpConfig,
   SpaceSettings,
+  SpaceStorageSettings,
   TensorBoardOutputConfig,
   TrialComponentArtifact,
   TrialComponentParameterValue,
@@ -227,11 +231,65 @@ import type {
   HyperParameterTuningJobSearchEntity,
   Job,
   MonitoringAlertSummary,
-  OwnershipSettingsSummary,
   Parameter,
-  SpaceSettingsSummary,
-  SpaceSharingSettingsSummary,
 } from "./models_4";
+
+/**
+ * Specifies summary information about the ownership settings.
+ *
+ * @public
+ */
+export interface OwnershipSettingsSummary {
+  /**
+   * The user profile who is the owner of the space.
+   *
+   * @public
+   */
+  OwnerUserProfileName?: string | undefined;
+}
+
+/**
+ * Specifies summary information about the space settings.
+ *
+ * @public
+ */
+export interface SpaceSettingsSummary {
+  /**
+   * The type of app created within the space.
+   *
+   * @public
+   */
+  AppType?: AppType | undefined;
+
+  /**
+   * A setting that enables or disables remote access for a SageMaker space. When enabled, this allows you to connect to the remote space
+   * from your local IDE.
+   *
+   * @public
+   */
+  RemoteAccess?: FeatureStatus | undefined;
+
+  /**
+   * The storage settings for a space.
+   *
+   * @public
+   */
+  SpaceStorageSettings?: SpaceStorageSettings | undefined;
+}
+
+/**
+ * Specifies summary information about the space sharing settings.
+ *
+ * @public
+ */
+export interface SpaceSharingSettingsSummary {
+  /**
+   * Specifies the sharing type of the space.
+   *
+   * @public
+   */
+  SharingType?: SharingType | undefined;
+}
 
 /**
  * The space's details.

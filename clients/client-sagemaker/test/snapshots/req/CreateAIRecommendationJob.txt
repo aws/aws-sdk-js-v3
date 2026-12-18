@@ -3,14 +3,14 @@ POST https://api.sagemaker.us-east-1.amazonaws.com
 
 content-type: application/x-amz-json-1.1
 x-amz-target: SageMaker.CreateAIRecommendationJob
-content-length: 1530
+content-length: 1900
 x-amz-user-agent: aws-sdk-js/3.___._
 user-agent: aws-sdk-js/3.___._ ua/2.1 lang/js md/nodejs#_.__ api/sagemaker#_.__ m/E,e
 host: api.sagemaker.us-east-1.amazonaws.com
 amz-sdk-invocation-id: 1111abcd-uuid-uuid-uuid-000000001111
 amz-sdk-request: attempt=1; max=3
 x-amz-date: 19991231T235959Z
-x-amz-content-sha256: a45ca0fc0b02263162fdfe0349a1da467602afcba2155ed14f762f26ab8f590d
+x-amz-content-sha256: aa2f09b1bce05b1fde970e21399a48927c5df62e3ccb3ed013939d29b6b262d6
 authorization: AWS4-HMAC-SHA256 Credential=***/19991231/us-east-1/sagemaker/aws4_request, SignedHeaders=amz-sdk-invocation-id;amz-sdk-request;content-length;content-type;host;x-amz-content-sha256;x-amz-date;x-amz-target;x-amz-user-agent, Signature=***
 
 [Uint8Array (json)]
@@ -68,6 +68,34 @@ authorization: AWS4-HMAC-SHA256 Credential=***/19991231/us-east-1/sagemaker/aws4
         "__member__",
         "__member__"
       ]
+    },
+    "ClusterConfig": {
+      "ClusterArn": "__ClusterArn__",
+      "Namespace": "__Namespace__",
+      "ComputeAllowance": {
+        "NodeLimits": [
+          {
+            "Selector": {
+              "InstanceType": "__InstanceType__"
+            },
+            "MaxNodes": 0
+          },
+          {
+            "Selector": {
+              "InstanceType": "__InstanceType__"
+            },
+            "MaxNodes": 0
+          },
+          {
+            "Selector": {
+              "InstanceType": "__InstanceType__"
+            },
+            "MaxNodes": 0
+          }
+        ]
+      },
+      "QueueName": "__QueueName__",
+      "PriorityClassName": "__PriorityClassName__"
     },
     "ResourceLimits": {
       "AcceleratorLimits": [

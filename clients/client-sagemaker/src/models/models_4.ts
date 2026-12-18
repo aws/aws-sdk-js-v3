@@ -7,7 +7,6 @@ import type {
   AlgorithmSortBy,
   AppImageConfigSortKey,
   AppSortKey,
-  AppType,
   AssociationEdgeType,
   AutoMLJobStatus,
   AutoMLSortBy,
@@ -33,7 +32,6 @@ import type {
   FeatureGroupSortBy,
   FeatureGroupSortOrder,
   FeatureGroupStatus,
-  FeatureStatus,
   FeatureType,
   FlowDefinitionStatus,
   ForEachStatus,
@@ -133,7 +131,6 @@ import type {
   SagemakerServicecatalogStatus,
   SchedulerResourceStatus,
   ScheduleStatus,
-  SharingType,
   SortActionsBy,
   SortArtifactsBy,
   SortAssociationsBy,
@@ -204,18 +201,17 @@ import type {
   HyperParameterTuningJobWarmStartConfig,
   InferenceExperimentSchedule,
   LabelingJobInputConfig,
-  LeaderboardRequiredMetric,
   OfflineStoreConfig,
   OnlineStoreConfig,
   ResourceLimits,
 } from "./models_1";
 import type {
   EvaluationConfig,
+  LeaderboardRequiredMetric,
   ManagedConfiguration,
   ModelLifeCycle,
   ModelMonitorScheduleConfig,
   MonitoringSource,
-  SpaceStorageSettings,
 } from "./models_2";
 import type {
   DeviceFleetSummary,
@@ -229,10 +225,7 @@ import type {
   EMRServerlessStepMetadata,
   EMRStepMetadata,
   EndpointConfigStepMetadata,
-  EndpointConfigSummary,
   EndpointOutputConfiguration,
-  EndpointStepMetadata,
-  EndpointSummary,
   ExperimentSource,
   FeatureParameter,
   HubContentDependency,
@@ -252,6 +245,114 @@ import type {
   TrainingJobStatusCounters,
   TrainingPlanExtension,
 } from "./models_3";
+
+/**
+ * Provides summary information for an endpoint configuration.
+ *
+ * @public
+ */
+export interface EndpointConfigSummary {
+  /**
+   * The name of the endpoint configuration.
+   *
+   * @public
+   */
+  EndpointConfigName: string | undefined;
+
+  /**
+   * The Amazon Resource Name (ARN) of the endpoint configuration.
+   *
+   * @public
+   */
+  EndpointConfigArn: string | undefined;
+
+  /**
+   * A timestamp that shows when the endpoint configuration was created.
+   *
+   * @public
+   */
+  CreationTime: Date | undefined;
+}
+
+/**
+ * Metadata for an endpoint step.
+ *
+ * @public
+ */
+export interface EndpointStepMetadata {
+  /**
+   * The Amazon Resource Name (ARN) of the endpoint in the step.
+   *
+   * @public
+   */
+  Arn?: string | undefined;
+}
+
+/**
+ * Provides summary information for an endpoint.
+ *
+ * @public
+ */
+export interface EndpointSummary {
+  /**
+   * The name of the endpoint.
+   *
+   * @public
+   */
+  EndpointName: string | undefined;
+
+  /**
+   * The Amazon Resource Name (ARN) of the endpoint.
+   *
+   * @public
+   */
+  EndpointArn: string | undefined;
+
+  /**
+   * A timestamp that shows when the endpoint was created.
+   *
+   * @public
+   */
+  CreationTime: Date | undefined;
+
+  /**
+   * A timestamp that shows when the endpoint was last modified.
+   *
+   * @public
+   */
+  LastModifiedTime: Date | undefined;
+
+  /**
+   * The status of the endpoint.
+   *
+   * - `OutOfService`: Endpoint is not available to take incoming requests.
+   * - `Creating`: [CreateEndpoint](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_CreateEndpoint.html) is executing.
+   * - `Updating`: [UpdateEndpoint](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_UpdateEndpoint.html) or
+   *   [UpdateEndpointWeightsAndCapacities](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_UpdateEndpointWeightsAndCapacities.html)
+   *   is executing.
+   * - `SystemUpdating`: Endpoint is undergoing maintenance and cannot be updated or deleted or re-scaled until it has completed. This
+   *   maintenance operation does not change any customer-specified values such as VPC config, KMS encryption, model, instance type, or
+   *   instance count.
+   * - `RollingBack`: Endpoint fails to scale up or down or change its variant weight and is in the process of rolling back to its previous
+   *   configuration. Once the rollback completes, endpoint returns to an `InService` status. This transitional status only applies to an
+   *   endpoint that has autoscaling enabled and is undergoing variant weight or capacity changes as part of an
+   *   [UpdateEndpointWeightsAndCapacities](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_UpdateEndpointWeightsAndCapacities.html)
+   *   call or when the
+   *   [UpdateEndpointWeightsAndCapacities](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_UpdateEndpointWeightsAndCapacities.html)
+   *   operation is called explicitly.
+   * - `InService`: Endpoint is available to process incoming requests.
+   * - `Deleting`: [DeleteEndpoint](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_DeleteEndpoint.html) is executing.
+   * - `Failed`: Endpoint could not be created, updated, or re-scaled. Use `DescribeEndpointOutput$FailureReason` for information about the
+   *   failure. [DeleteEndpoint](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_DeleteEndpoint.html) is the only operation
+   *   that can be performed on a failed endpoint.
+   *
+   * To get a list of endpoints with a specified status, use the `StatusEquals` filter with a call to
+   * [ListEndpoints](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_ListEndpoints.html).
+   *
+   * @public
+   */
+  EndpointStatus: EndpointStatus | undefined;
+}
 
 /**
  * The properties of an experiment as returned by the [Search](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_Search.html)
@@ -12781,61 +12882,4 @@ export interface ListSpacesRequest {
    * @public
    */
   SpaceNameContains?: string | undefined;
-}
-
-/**
- * Specifies summary information about the ownership settings.
- *
- * @public
- */
-export interface OwnershipSettingsSummary {
-  /**
-   * The user profile who is the owner of the space.
-   *
-   * @public
-   */
-  OwnerUserProfileName?: string | undefined;
-}
-
-/**
- * Specifies summary information about the space settings.
- *
- * @public
- */
-export interface SpaceSettingsSummary {
-  /**
-   * The type of app created within the space.
-   *
-   * @public
-   */
-  AppType?: AppType | undefined;
-
-  /**
-   * A setting that enables or disables remote access for a SageMaker space. When enabled, this allows you to connect to the remote space
-   * from your local IDE.
-   *
-   * @public
-   */
-  RemoteAccess?: FeatureStatus | undefined;
-
-  /**
-   * The storage settings for a space.
-   *
-   * @public
-   */
-  SpaceStorageSettings?: SpaceStorageSettings | undefined;
-}
-
-/**
- * Specifies summary information about the space sharing settings.
- *
- * @public
- */
-export interface SpaceSharingSettingsSummary {
-  /**
-   * Specifies the sharing type of the space.
-   *
-   * @public
-   */
-  SharingType?: SharingType | undefined;
 }

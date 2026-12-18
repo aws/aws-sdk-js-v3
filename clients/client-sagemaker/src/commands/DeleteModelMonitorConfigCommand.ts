@@ -27,9 +27,6 @@ export interface DeleteModelMonitorConfigCommandOutput extends DeleteModelMonito
  * asynchronous: the status of the configuration changes to `Deleting`, and SageMaker AI removes the configuration when deletion
  * completes. The response is empty.
  *
- * > **Note:** This operation is in public preview release for Amazon SageMaker AI and is subject to change. This feature is not
- * > recommended for production environments.
- *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
