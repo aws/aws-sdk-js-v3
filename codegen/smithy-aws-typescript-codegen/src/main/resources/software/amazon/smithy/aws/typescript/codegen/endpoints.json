@@ -15817,13 +15817,6 @@
           }
         }
       },
-      "lookoutequipment" : {
-        "endpoints" : {
-          "ap-northeast-2" : { },
-          "eu-west-1" : { },
-          "us-east-1" : { }
-        }
-      },
       "m2" : {
         "endpoints" : {
           "af-south-1" : { },
