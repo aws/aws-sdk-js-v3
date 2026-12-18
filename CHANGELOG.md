@@ -3,6 +3,22 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [3.1194.0](https://github.com/aws/aws-sdk-js-v3/compare/v3.1193.0...v3.1194.0) (2026-12-18)
+
+
+### Features
+
+* **client-cloudformation:** AWS CloudFormation ListStacks now returns AliasName in each StackSummary, so you can identify the alias associated with each stack directly from the list results. ([e1d3ec1](https://github.com/aws/aws-sdk-js-v3/commit/e1d3ec1aa4f09a4837c9970058c12d1b1376997c))
+* **client-coda:** This release removes the optional Message and StatusReason members from AWS IAM CODA delegation operations and responses. It also removes ExpiresAt from capability grant responses. Use the delegation's ExpiresAt instead. ([c4a79cf](https://github.com/aws/aws-sdk-js-v3/commit/c4a79cf3813ec309b77312058f320af3b206f10a))
+* **client-polly:** Added support for the new voices - Gergely (hu-HU), Kieran (en-GB), Lubomir (sk-SK), Maitane (eu-ES), Nick (en-GB), Sadie (en-GB), Spencer (en-GB) and Tereixa (gl-ES). They are available as a Generative voices only. ([3e25b88](https://github.com/aws/aws-sdk-js-v3/commit/3e25b88984cac39b02bb5968289c2a7696bf2b10))
+* **client-sagemaker:** Adds ClusterConfig to ComputeSpec in CreateAIRecommendationJob, so recommendations can be benchmarked on an existing SageMaker HyperPod cluster. ([2289343](https://github.com/aws/aws-sdk-js-v3/commit/22893430fbfeb316b2449d0ded6386fb56a1cc5e))
+* **clients:** update client endpoints as of 2026-12-18 ([2af4b92](https://github.com/aws/aws-sdk-js-v3/commit/2af4b92886960464215d488983e07bb11dc0f5e1))
+* **lib-transfer-manager:** use worker threads for multipart uploads of stream bodies ([#8485](https://github.com/aws/aws-sdk-js-v3/issues/8485)) ([f60c01b](https://github.com/aws/aws-sdk-js-v3/commit/f60c01bce5c78007ed53ffb9ef938375e465016b))
+
+
+
+
+
 # [3.1193.0](https://github.com/aws/aws-sdk-js-v3/compare/v3.1192.0...v3.1193.0) (2026-12-17)
 
 

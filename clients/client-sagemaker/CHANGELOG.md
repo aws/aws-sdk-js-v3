@@ -3,6 +3,17 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [3.1194.0](https://github.com/aws/aws-sdk-js-v3/compare/v3.1193.0...v3.1194.0) (2026-12-18)
+
+
+### Features
+
+* **client-sagemaker:** Adds ClusterConfig to ComputeSpec in CreateAIRecommendationJob, so recommendations can be benchmarked on an existing SageMaker HyperPod cluster. ([2289343](https://github.com/aws/aws-sdk-js-v3/commit/22893430fbfeb316b2449d0ded6386fb56a1cc5e))
+
+
+
+
+
 # [3.1193.0](https://github.com/aws/aws-sdk-js-v3/compare/v3.1192.0...v3.1193.0) (2026-12-17)
 
 **Note:** Version bump only for package @aws-sdk/client-sagemaker
