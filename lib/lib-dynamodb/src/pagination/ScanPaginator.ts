@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import { Paginator } from "@smithy/types";
+import { ItemsPaginator, Paginator } from "@smithy/types";
 
 import { type ScanCommandInput, type ScanCommandOutput, ScanCommand } from "../commands/ScanCommand";
 import { DynamoDBDocumentClient } from "../DynamoDBDocumentClient";
@@ -17,8 +17,9 @@ export const paginateScan: (
   config: DynamoDBDocumentPaginationConfiguration,
   input: ScanCommandInput,
   ...additionalArguments: any
-) => Paginator<ScanCommandOutput> = createPaginator<
+) => ItemsPaginator<ScanCommandOutput, NonNullable<ScanCommandOutput["Items"]>[number]> = createPaginator<
   DynamoDBDocumentPaginationConfiguration,
   ScanCommandInput,
-  ScanCommandOutput
->(DynamoDBDocumentClient, ScanCommand, "ExclusiveStartKey", "LastEvaluatedKey", "Limit");
+  ScanCommandOutput,
+  NonNullable<ScanCommandOutput["Items"]>[number]
+>(DynamoDBDocumentClient, ScanCommand, "ExclusiveStartKey", "LastEvaluatedKey", "Limit", "Items");

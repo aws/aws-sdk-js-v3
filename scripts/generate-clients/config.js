@@ -2,8 +2,8 @@
 module.exports = {
   // Use full commit hash as we explicitly fetch it.
   // Comparison link (update with previous hash):
-  // https://github.com/smithy-lang/smithy-typescript/compare/1c4c5449d55fef8a4552023ef502dd9d6a11bfe3...7c3c4cd87e5e835a34b0faa7a2e3a31e84595403
-  SMITHY_TS_COMMIT: "7c3c4cd87e5e835a34b0faa7a2e3a31e84595403",
+  // https://github.com/smithy-lang/smithy-typescript/compare/7c3c4cd87e5e835a34b0faa7a2e3a31e84595403...55272a863764e58e6d4e4ec1976dbfda355ee16c
+  SMITHY_TS_COMMIT: "55272a863764e58e6d4e4ec1976dbfda355ee16c",
 };
 
 if (module.exports.SMITHY_TS_COMMIT.length < 40) {
