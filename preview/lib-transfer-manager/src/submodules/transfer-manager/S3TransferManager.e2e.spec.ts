@@ -5,7 +5,8 @@ import { Upload } from "@aws-sdk/lib-storage";
 import { mkdir, mkdtemp, readdir, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { afterAll, afterEach, beforeAll, describe, expect, test as it } from "vitest";
+import { Readable } from "node:stream";
+import { afterAll, afterEach, beforeAll, describe, expect, test as it, vi } from "vitest";
 
 import { S3TransferManager } from "./index";
 import { internalEventHandler } from "./S3TransferManager";
@@ -564,6 +565,56 @@ describe(S3TransferManager.name, () => {
 
       await client.deleteObject({ Bucket, Key });
     }, 60_000);
+
+    it("should upload a stream body with worker threads", async () => {
+      const MiB = 1024 * 1024;
+      // Not data(): it repeats every 8 bytes, so every part would be identical and a swapped part would go unnoticed.
+      const Body = new Uint8Array(21 * MiB);
+      for (let i = 0; i < Body.length; i++) {
+        Body[i] = (i + (i >>> 16) * 13) & 0xff;
+      }
+      const Key = `upload-stream-workers-${Date.now()}`;
+      // Uneven chunks, so parts don't line up with chunk boundaries.
+      const chunks = function* () {
+        for (
+          let offset = 0, size = 64 * 1024;
+          offset < Body.length;
+          offset += size, size = 64 * 1024 + (offset % 7919)
+        ) {
+          yield Body.subarray(offset, offset + size);
+        }
+      };
+      // A separate client, because the transfer manager replaces its client's request handler with the worker handler.
+      const streamClient = new S3({ region });
+      const tmStream = new S3TransferManager({
+        s3: streamClient,
+        workerThreadCount: 5,
+        maxConcurrentUploads: 5,
+        targetPartSizeBytes: 5 * MiB,
+        multipartUploadThresholdBytes: 5 * MiB,
+      });
+      const threadedUploadInPartsFromStream = vi.spyOn(tmStream as any, "threadedUploadInPartsFromStream");
+
+      try {
+        const response = await tmStream.upload({
+          Bucket,
+          Key,
+          Body: Readable.from(chunks()),
+          ContentLength: Body.length,
+        });
+
+        expect(threadedUploadInPartsFromStream).toHaveBeenCalledTimes(1);
+        expect(response.ETag).toMatch(/-5"$/);
+        expect(response.ChecksumType).toBe("COMPOSITE");
+
+        const download = await client.getObject({ Bucket, Key });
+        const downloadedData = await download.Body!.transformToByteArray();
+        expect(Buffer.from(downloadedData).equals(Buffer.from(Body))).toBe(true);
+      } finally {
+        streamClient.destroy();
+        await client.deleteObject({ Bucket, Key });
+      }
+    }, 120_000);
 
     it("should upload multipart with composite checksum", async () => {
       const Body = data(SIZE_11MB); // 11MB

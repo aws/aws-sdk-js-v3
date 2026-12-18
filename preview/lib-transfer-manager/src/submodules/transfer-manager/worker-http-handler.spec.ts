@@ -18,9 +18,20 @@ describe(WorkerHttpHandler.name, () => {
   let tmpDir: string;
   let handler: WorkerHttpHandler;
   const sockets = new Set<Socket>();
+  const uploadedBodies = new Map<string, Buffer>();
 
   beforeAll(async () => {
     server = http.createServer((request, response) => {
+      if (request.method === "PUT") {
+        const chunks: Buffer[] = [];
+        request.on("data", (chunk: Buffer) => chunks.push(chunk));
+        request.on("end", () => {
+          uploadedBodies.set(request.url!, Buffer.concat(chunks));
+          response.writeHead(200, { etag: '"part-etag"' });
+          response.end();
+        });
+        return;
+      }
       request.resume();
       request.on("end", () => {
         response.writeHead(206, {
@@ -60,6 +71,74 @@ describe(WorkerHttpHandler.name, () => {
       path,
       headers: { host: `127.0.0.1:${port}` },
     });
+
+  const uploadPartRequest = (partNumber: number, length: number) =>
+    new HttpRequest({
+      protocol: "http:",
+      hostname: "127.0.0.1",
+      port,
+      method: "PUT",
+      path: "/upload",
+      query: { partNumber: String(partNumber) },
+      headers: { host: `127.0.0.1:${port}`, "content-length": String(length) },
+    });
+
+  it("sends only the first length bytes of a shared part buffer", async () => {
+    const sharedBuffer = new SharedArrayBuffer(16);
+    new Uint8Array(sharedBuffer).set(Array.from({ length: 16 }, (_, i) => i));
+
+    const { response } = await handler.handle(uploadPartRequest(3, 10), {
+      dataSource: { type: "sharedPart", sharedBuffer, length: 10 },
+    });
+
+    expect(response.statusCode).toBe(200);
+    expect(uploadedBodies.get("/upload?partNumber=3")).toEqual(Buffer.from([0, 1, 2, 3, 4, 5, 6, 7, 8, 9]));
+  });
+
+  it("sends a shared part as aws-chunked with the CRC32 of its bytes as the trailer", async () => {
+    const sharedBuffer = new SharedArrayBuffer(32);
+    new Uint8Array(sharedBuffer).set(Buffer.from("123456789leftover"));
+    const request = new HttpRequest({
+      protocol: "http:",
+      hostname: "127.0.0.1",
+      port,
+      method: "PUT",
+      path: "/upload",
+      query: { partNumber: "4" },
+      headers: {
+        host: `127.0.0.1:${port}`,
+        "transfer-encoding": "chunked",
+        "content-encoding": "aws-chunked",
+        "x-amz-trailer": "x-amz-checksum-crc32",
+      },
+    });
+
+    const { response } = await handler.handle(request, {
+      dataSource: {
+        type: "sharedPart",
+        sharedBuffer,
+        length: 9,
+        checksumAlgorithm: "CRC32",
+        checksumHeader: "x-amz-checksum-crc32",
+      },
+    });
+
+    expect(response.statusCode).toBe(200);
+    const sent = uploadedBodies.get("/upload?partNumber=4")!.toString();
+    // aws-chunked: one data chunk, a zero-length chunk, then the trailer.
+    const [, hexLength, data, trailer] = sent.match(/^([0-9a-f]+)\r\n([\s\S]*)\r\n0\r\n([\s\S]*)\r\n\r\n$/)!;
+    expect(parseInt(hexLength, 16)).toBe(9);
+    expect(data).toBe("123456789");
+    expect(trailer).toBe(`x-amz-checksum-crc32:${Buffer.from([0xcb, 0xf4, 0x39, 0x26]).toString("base64")}`);
+  });
+
+  it("rejects a shared part length larger than its buffer", async () => {
+    await expect(
+      handler.handle(uploadPartRequest(1, 17), {
+        dataSource: { type: "sharedPart", sharedBuffer: new SharedArrayBuffer(16), length: 17 },
+      })
+    ).rejects.toThrow("Part 1 length 17 exceeds its buffer size 16.");
+  });
 
   it("accepts a valid checksum in a download-to-file worker", async () => {
     const filePath = join(tmpDir, "valid-download.bin");
