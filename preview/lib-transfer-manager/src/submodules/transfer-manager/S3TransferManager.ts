@@ -137,11 +137,15 @@ export interface S3TransferManagerConstructor {
  */
 interface ThreadedUploadPart {
   partNumber: number;
-  /** Position of the part's first byte in the object. */
+  /**
+   * Position of the part's first byte in the object.
+   */
   offset: number;
   length: number;
   dataSource: DataSource;
-  /** Called once the part has finished uploading or failed for good. */
+  /**
+   * Called once the part has finished uploading or failed for good.
+   */
   release?: () => void;
 }
 

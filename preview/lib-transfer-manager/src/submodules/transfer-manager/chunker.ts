@@ -166,9 +166,13 @@ export const getChunk = (data: any, partSize: number): AsyncGenerator<RawDataPar
  */
 export interface SharedDataPart {
   partNumber: number;
-  /** Position of the part's first byte in the object. */
+  /**
+   * Position of the part's first byte in the object.
+   */
   offset: number;
-  /** Holds the part's bytes from index 0 to `length`. */
+  /**
+   * Holds the part's bytes from index 0 to `length`.
+   */
   buffer: SharedArrayBuffer;
   length: number;
 }
@@ -202,7 +206,9 @@ export class SharedPartBufferPool {
     this.max = maxBuffers;
   }
 
-  /** Returns a free buffer, creates one if fewer than `max` exist, or waits for `release()`. */
+  /**
+   * @returns a free buffer, creates one if fewer than `max` exist, or waits for `release()`.
+   */
   public async acquire(): Promise<SharedArrayBuffer> {
     while (true) {
       const buffer = this.free.pop();
@@ -217,7 +223,9 @@ export class SharedPartBufferPool {
     }
   }
 
-  /** Puts a buffer back in the pool and wakes one waiting `acquire()`. */
+  /**
+   * Puts a buffer back in the pool and wakes one waiting `acquire()`.
+   */
   public release(buffer: SharedArrayBuffer): void {
     this.free.push(buffer);
     this.waiters.shift()?.();
