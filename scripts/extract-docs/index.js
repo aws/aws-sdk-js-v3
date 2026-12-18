@@ -5,6 +5,7 @@
  */
 
 const fs = require("node:fs/promises");
+const path = require("node:path");
 const util = require("node:util");
 const exec = util.promisify(require("node:child_process").exec);
 
@@ -24,7 +25,13 @@ require("./prepare-schemas");
       await fs.mkdir("./temp");
     }
 
-    await exec("yarn lerna run extract:docs");
+    const preload = `--require ${JSON.stringify(path.join(__dirname, "keep-doc-line-breaks.js"))}`;
+    await exec("yarn lerna run extract:docs", {
+      env: {
+        ...process.env,
+        NODE_OPTIONS: [process.env.NODE_OPTIONS, preload].filter(Boolean).join(" "),
+      },
+    });
   } catch (e) {
     throw e;
   }
