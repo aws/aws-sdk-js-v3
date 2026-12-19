@@ -516,9 +516,13 @@ class CloudfrontSignBuilder {
     if (!dateLessThan) {
       throw new Error("dateLessThan is invalid. Ensure the date value is compatible with the Date constructor.");
     }
+    const dateGreaterThan = this.parseDate(start);
+    if (start && !dateGreaterThan) {
+      throw new Error("dateGreaterThan is invalid. Ensure the date value is compatible with the Date constructor.");
+    }
     return {
       dateLessThan,
-      dateGreaterThan: this.parseDate(start),
+      dateGreaterThan,
     };
   }
 
