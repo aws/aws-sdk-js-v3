@@ -66,6 +66,21 @@ const convertToListAttr = (data: NativeAttributeValue[], options?: marshallOptio
     .map((item) => convertToAttr(item, options)),
 });
 
+const SET_ERROR_MESSAGE = `Only Number Set (NS), Binary Set (BS) or String Set (SS) are allowed.`;
+
+const isNumericSetElement = (value: unknown): value is number | bigint | NumberValue =>
+  value instanceof NumberValue || typeof value === "number" || typeof value === "bigint";
+
+const convertToNumericSetElement = (value: number | bigint | NumberValue, options?: marshallOptions): string => {
+  if (value instanceof NumberValue) {
+    return value.toString();
+  }
+  if (typeof value === "number") {
+    return convertToNumberAttr(value, options).N;
+  }
+  return convertToBigIntAttr(value).N;
+};
+
 const convertToSetAttr = (
   set: Set<any>,
   options?: marshallOptions
@@ -85,38 +100,37 @@ const convertToSetAttr = (
 
   const item = setToOperate.values().next().value;
 
-  if (item instanceof NumberValue) {
+  if (isNumericSetElement(item)) {
     return {
-      NS: Array.from(setToOperate).map((_) => _.toString()),
-    };
-  } else if (typeof item === "number") {
-    return {
-      NS: Array.from(setToOperate)
-        .map((num) => convertToNumberAttr(num, options))
-        .map((item) => item.N),
-    };
-  } else if (typeof item === "bigint") {
-    return {
-      NS: Array.from(setToOperate)
-        .map(convertToBigIntAttr)
-        .map((item) => item.N),
+      NS: Array.from(setToOperate, (value) => {
+        if (!isNumericSetElement(value)) {
+          throw new Error(SET_ERROR_MESSAGE);
+        }
+        return convertToNumericSetElement(value, options);
+      }),
     };
   } else if (typeof item === "string") {
     return {
-      SS: Array.from(setToOperate)
-        .map(convertToStringAttr)
-        .map((item) => item.S),
+      SS: Array.from(setToOperate, (value) => {
+        if (typeof value !== "string") {
+          throw new Error(SET_ERROR_MESSAGE);
+        }
+        return convertToStringAttr(value).S;
+      }),
     };
   } else if (isBinary(item)) {
     return {
       // Do not alter binary data passed https://github.com/aws/aws-sdk-js-v3/issues/1530
       // @ts-expect-error Type 'ArrayBuffer' is not assignable to type 'Uint8Array'
-      BS: Array.from(setToOperate)
-        .map(convertToBinaryAttr)
-        .map((item) => item.B),
+      BS: Array.from(setToOperate, (value) => {
+        if (!isBinary(value)) {
+          throw new Error(SET_ERROR_MESSAGE);
+        }
+        return convertToBinaryAttr(value as NativeAttributeBinary).B;
+      }),
     };
   } else {
-    throw new Error(`Only Number Set (NS), Binary Set (BS) or String Set (SS) are allowed.`);
+    throw new Error(SET_ERROR_MESSAGE);
   }
 };
 
