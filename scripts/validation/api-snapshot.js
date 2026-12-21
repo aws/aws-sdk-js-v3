@@ -9,7 +9,14 @@
 
 const fs = require("node:fs");
 const path = require("node:path");
-const ts = require("typescript-6");
+const {
+  API,
+  ModuleResolutionKind,
+  SymbolFlags,
+  TypeFlags,
+  isIntersectionType,
+  isUnionType,
+} = require("typescript/sync");
 
 const updateLibDynamodb = process.argv.includes("--update-lib-dynamodb");
 
@@ -125,17 +132,28 @@ for (const folder of ["packages", "packages-internal"]) {
   }
 }
 
-const allDtsPaths = dtsEntries.map((e) => e.dtsPath);
-const program = ts.createProgram(allDtsPaths, {
-  moduleResolution: ts.ModuleResolutionKind.NodeJs,
-  baseUrl: root,
-  paths: {
+const pathsMapping = Object.fromEntries(
+  Object.entries({
     ...submodulePaths,
     "@smithy/*": ["node_modules/@smithy/*/dist-types"],
     "@aws-sdk/*": ["packages/*/dist-types", "packages-internal/*/dist-types"],
-  },
-});
-const checker = program.getTypeChecker();
+  }).map(([key, targets]) => [key, targets.map((target) => path.join(root, target))])
+);
+
+const tsApi = new API({ cwd: root });
+
+/**
+ * Creates a project containing the given root files. TS7 has no baseUrl, so path mappings are absolute.
+ */
+function createProject(rootFiles, compilerOptions) {
+  const snapshot = tsApi.createSnapshot({
+    createPrograms: [{ rootFiles, compilerOptions: { ...compilerOptions, paths: pathsMapping } }],
+  });
+  return snapshot.operation.createdPrograms[0].getProject();
+}
+
+const allDtsPaths = dtsEntries.map((e) => e.dtsPath);
+const { program, checker } = createProject(allDtsPaths, { moduleResolution: ModuleResolutionKind.Node10 });
 
 /**
  * Extract type-only exports from a .d.ts entry point using the shared program.
@@ -155,31 +173,31 @@ function getTypeExports(dtsPath) {
   const exports = checker.getExportsOfModule(moduleSymbol);
   for (const sym of exports) {
     let resolved = sym;
-    if (resolved.flags & ts.SymbolFlags.Alias) {
+    if (resolved.flags & SymbolFlags.Alias) {
       resolved = checker.getAliasedSymbol(resolved);
     }
     const flags = resolved.flags;
     const isTypeOnly =
-      !!(flags & ts.SymbolFlags.Interface) ||
-      !!(flags & ts.SymbolFlags.TypeAlias) ||
-      (!!(flags & ts.SymbolFlags.Enum) && !(flags & ts.SymbolFlags.RegularEnum));
+      !!(flags & SymbolFlags.Interface) ||
+      !!(flags & SymbolFlags.TypeAlias) ||
+      (!!(flags & SymbolFlags.Enum) && !(flags & SymbolFlags.RegularEnum));
     if (isTypeOnly) {
       let kind = "type";
-      if (flags & ts.SymbolFlags.Interface) {
+      if (flags & SymbolFlags.Interface) {
         kind = "type(interface)";
-      } else if (flags & ts.SymbolFlags.TypeAlias) {
+      } else if (flags & SymbolFlags.TypeAlias) {
         const type = checker.getDeclaredTypeOfSymbol(resolved);
-        if (type.isUnion()) {
+        if (isUnionType(type)) {
           kind = "type(union)";
-        } else if (type.isIntersection()) {
+        } else if (isIntersectionType(type)) {
           kind = "type(intersection)";
-        } else if (type.flags & ts.TypeFlags.String) {
+        } else if (type.flags & TypeFlags.String) {
           kind = "type(string)";
-        } else if (type.flags & ts.TypeFlags.Number) {
+        } else if (type.flags & TypeFlags.Number) {
           kind = "type(number)";
-        } else if (type.flags & ts.TypeFlags.Boolean) {
+        } else if (type.flags & TypeFlags.Boolean) {
           kind = "type(boolean)";
-        } else if (type.flags & ts.TypeFlags.Object) {
+        } else if (type.flags & TypeFlags.Object) {
           kind = "type(object)";
         } else {
           kind = "type(alias)";
@@ -187,7 +205,7 @@ function getTypeExports(dtsPath) {
       } else {
         kind = "type(?)";
       }
-      typeExports.set(sym.getName(), kind);
+      typeExports.set(sym.name, kind);
     }
   }
   return typeExports;
@@ -254,7 +272,7 @@ function checkModule(name, version, module, typeExports) {
 const coreDir = path.join(root, "packages-internal", "core");
 const coreSubmodulesDir = path.join(coreDir, "src", "submodules");
 
-// Create separate TS programs for browser and native variant type checking.
+// Create separate TS projects for browser and native variant type checking.
 function createVariantProgram(variant) {
   const variantDtsPaths = [];
   for (const dir of fs.readdirSync(coreSubmodulesDir, { withFileTypes: true })) {
@@ -265,18 +283,10 @@ function createVariantProgram(variant) {
     const nodeDts = path.join(coreDir, "dist-types", "submodules", dir.name, "index.d.ts");
     variantDtsPaths.push(fs.existsSync(variantDts) ? variantDts : nodeDts);
   }
-  return ts.createProgram(variantDtsPaths, {
-    moduleResolution: ts.ModuleResolutionKind.NodeJs,
-    baseUrl: root,
-    paths: {
-      ...submodulePaths,
-      "@smithy/*": ["node_modules/@smithy/*/dist-types"],
-      "@aws-sdk/*": ["packages/*/dist-types", "packages-internal/*/dist-types"],
-    },
-  });
+  return createProject(variantDtsPaths, { moduleResolution: ModuleResolutionKind.Node10 });
 }
 
-const variantPrograms = {
+const variantProjects = {
   browser: createVariantProgram("browser"),
   native: createVariantProgram("native"),
 };
@@ -318,12 +328,12 @@ for (const dir of fs.readdirSync(coreSubmodulesDir, { withFileTypes: true })) {
     // Check type exports match 1:1.
     const variantDts = path.join(coreDir, "dist-types", "submodules", sub, `index.${variant}.d.ts`);
     if (fs.existsSync(variantDts)) {
-      const variantChecker = variantPrograms[variant].getTypeChecker();
-      const variantSourceFile = variantPrograms[variant].getSourceFile(variantDts);
+      const variantChecker = variantProjects[variant].checker;
+      const variantSourceFile = variantProjects[variant].program.getSourceFile(variantDts);
       if (variantSourceFile) {
         const variantModuleSymbol = variantChecker.getSymbolAtLocation(variantSourceFile);
         const variantTypeNames = new Set(
-          variantModuleSymbol ? variantChecker.getExportsOfModule(variantModuleSymbol).map((s) => s.getName()) : []
+          variantModuleSymbol ? variantChecker.getExportsOfModule(variantModuleSymbol).map((s) => s.name) : []
         );
         for (const [typeName] of nodeTypeExports) {
           if (!variantTypeNames.has(typeName)) {
@@ -360,6 +370,8 @@ const sorted = Object.fromEntries(
         : v,
     ])
 );
+
+tsApi.close();
 
 fs.writeFileSync(dataPath, JSON.stringify(sorted, null, 2) + "\n");
 

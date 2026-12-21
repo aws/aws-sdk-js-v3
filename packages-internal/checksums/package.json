@@ -133,7 +133,7 @@
     "concurrently": "7.0.0",
     "downlevel-dts": "0.10.1",
     "premove": "4.0.0",
-    "typescript": "~7.0.2",
+    "typescript": "~7.1.2",
     "xxhashjs": "0.2.2"
   },
   "engines": {
