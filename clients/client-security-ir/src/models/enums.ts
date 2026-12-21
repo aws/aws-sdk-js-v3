@@ -50,6 +50,7 @@ export const AwsRegion = {
   ME_SOUTH_1: "me-south-1",
   MX_CENTRAL_1: "mx-central-1",
   SA_EAST_1: "sa-east-1",
+  SA_WEST_1: "sa-west-1",
   US_EAST_1: "us-east-1",
   US_EAST_2: "us-east-2",
   US_WEST_1: "us-west-1",
