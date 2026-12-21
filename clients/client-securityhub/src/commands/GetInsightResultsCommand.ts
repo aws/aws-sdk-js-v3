@@ -2,7 +2,8 @@
 import type { MetadataBearer as __MetadataBearer } from "@smithy/types";
 
 import { _ep0, _mw0, command } from "../commandBuilder";
-import type { GetInsightResultsRequest, GetInsightResultsResponse } from "../models/models_2";
+import type { GetInsightResultsRequest } from "../models/models_2";
+import type { GetInsightResultsResponse } from "../models/models_3";
 import { GetInsightResults$ } from "../schemas/schemas_0";
 
 /**

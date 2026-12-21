@@ -142,6 +142,14 @@ import type {
 } from "./commands/CreateFindingAggregatorCommand";
 import type { CreateInsightCommandInput, CreateInsightCommandOutput } from "./commands/CreateInsightCommand";
 import type { CreateMembersCommandInput, CreateMembersCommandOutput } from "./commands/CreateMembersCommand";
+import type {
+  CreateProviderDeploymentCommandInput,
+  CreateProviderDeploymentCommandOutput,
+} from "./commands/CreateProviderDeploymentCommand";
+import type {
+  CreateProviderTenantCommandInput,
+  CreateProviderTenantCommandOutput,
+} from "./commands/CreateProviderTenantCommand";
 import type { CreateTicketV2CommandInput, CreateTicketV2CommandOutput } from "./commands/CreateTicketV2Command";
 import type {
   DeclineInvitationsCommandInput,
@@ -178,6 +186,14 @@ import type {
   DeleteInvitationsCommandOutput,
 } from "./commands/DeleteInvitationsCommand";
 import type { DeleteMembersCommandInput, DeleteMembersCommandOutput } from "./commands/DeleteMembersCommand";
+import type {
+  DeleteProviderDeploymentCommandInput,
+  DeleteProviderDeploymentCommandOutput,
+} from "./commands/DeleteProviderDeploymentCommand";
+import type {
+  DeleteProviderTenantCommandInput,
+  DeleteProviderTenantCommandOutput,
+} from "./commands/DeleteProviderTenantCommand";
 import type {
   DescribeActionTargetsCommandInput,
   DescribeActionTargetsCommandOutput,
@@ -314,6 +330,14 @@ import type {
 import type { GetMasterAccountCommandInput, GetMasterAccountCommandOutput } from "./commands/GetMasterAccountCommand";
 import type { GetMembersCommandInput, GetMembersCommandOutput } from "./commands/GetMembersCommand";
 import type {
+  GetProviderDeploymentCommandInput,
+  GetProviderDeploymentCommandOutput,
+} from "./commands/GetProviderDeploymentCommand";
+import type {
+  GetProviderTenantCommandInput,
+  GetProviderTenantCommandOutput,
+} from "./commands/GetProviderTenantCommand";
+import type {
   GetRecommendedPolicyV2CommandInput,
   GetRecommendedPolicyV2CommandOutput,
 } from "./commands/GetRecommendedPolicyV2Command";
@@ -390,6 +414,14 @@ import type {
   ListOrganizationAdminAccountsCommandOutput,
 } from "./commands/ListOrganizationAdminAccountsCommand";
 import type {
+  ListProviderDeploymentsCommandInput,
+  ListProviderDeploymentsCommandOutput,
+} from "./commands/ListProviderDeploymentsCommand";
+import type {
+  ListProviderTenantsCommandInput,
+  ListProviderTenantsCommandOutput,
+} from "./commands/ListProviderTenantsCommand";
+import type {
   ListSecurityControlDefinitionsCommandInput,
   ListSecurityControlDefinitionsCommandOutput,
 } from "./commands/ListSecurityControlDefinitionsCommand";
@@ -401,6 +433,10 @@ import type {
   ListTagsForResourceCommandInput,
   ListTagsForResourceCommandOutput,
 } from "./commands/ListTagsForResourceCommand";
+import type {
+  PutProviderParametersCommandInput,
+  PutProviderParametersCommandOutput,
+} from "./commands/PutProviderParametersCommand";
 import type {
   RegisterConnectorV2CommandInput,
   RegisterConnectorV2CommandOutput,
@@ -414,6 +450,10 @@ import type {
   StartConfigurationPolicyDisassociationCommandOutput,
 } from "./commands/StartConfigurationPolicyDisassociationCommand";
 import type { StartExportJobV2CommandInput, StartExportJobV2CommandOutput } from "./commands/StartExportJobV2Command";
+import type {
+  StartProviderDeploymentCommandInput,
+  StartProviderDeploymentCommandOutput,
+} from "./commands/StartProviderDeploymentCommand";
 import type { TagResourceCommandInput, TagResourceCommandOutput } from "./commands/TagResourceCommand";
 import type { UntagResourceCommandInput, UntagResourceCommandOutput } from "./commands/UntagResourceCommand";
 import type {
@@ -447,6 +487,14 @@ import type {
   UpdateOrganizationConfigurationCommandInput,
   UpdateOrganizationConfigurationCommandOutput,
 } from "./commands/UpdateOrganizationConfigurationCommand";
+import type {
+  UpdateProviderDeploymentCommandInput,
+  UpdateProviderDeploymentCommandOutput,
+} from "./commands/UpdateProviderDeploymentCommand";
+import type {
+  UpdateProviderTenantCommandInput,
+  UpdateProviderTenantCommandOutput,
+} from "./commands/UpdateProviderTenantCommand";
 import type {
   UpdateSecurityControlCommandInput,
   UpdateSecurityControlCommandOutput,
@@ -503,6 +551,8 @@ export type ServiceInputTypes =
   | CreateFindingAggregatorCommandInput
   | CreateInsightCommandInput
   | CreateMembersCommandInput
+  | CreateProviderDeploymentCommandInput
+  | CreateProviderTenantCommandInput
   | CreateTicketV2CommandInput
   | DeclineInvitationsCommandInput
   | DeleteActionTargetCommandInput
@@ -515,6 +565,8 @@ export type ServiceInputTypes =
   | DeleteInsightCommandInput
   | DeleteInvitationsCommandInput
   | DeleteMembersCommandInput
+  | DeleteProviderDeploymentCommandInput
+  | DeleteProviderTenantCommandInput
   | DescribeActionTargetsCommandInput
   | DescribeHubCommandInput
   | DescribeOrganizationConfigurationCommandInput
@@ -557,6 +609,8 @@ export type ServiceInputTypes =
   | GetInvitationsCountCommandInput
   | GetMasterAccountCommandInput
   | GetMembersCommandInput
+  | GetProviderDeploymentCommandInput
+  | GetProviderTenantCommandInput
   | GetRecommendedPolicyV2CommandInput
   | GetRemediationsV2CommandInput
   | GetResourcesStatisticsV2CommandInput
@@ -582,13 +636,17 @@ export type ServiceInputTypes =
   | ListInvitationsCommandInput
   | ListMembersCommandInput
   | ListOrganizationAdminAccountsCommandInput
+  | ListProviderDeploymentsCommandInput
+  | ListProviderTenantsCommandInput
   | ListSecurityControlDefinitionsCommandInput
   | ListStandardsControlAssociationsCommandInput
   | ListTagsForResourceCommandInput
+  | PutProviderParametersCommandInput
   | RegisterConnectorV2CommandInput
   | StartConfigurationPolicyAssociationCommandInput
   | StartConfigurationPolicyDisassociationCommandInput
   | StartExportJobV2CommandInput
+  | StartProviderDeploymentCommandInput
   | TagResourceCommandInput
   | UntagResourceCommandInput
   | UpdateActionTargetCommandInput
@@ -601,6 +659,8 @@ export type ServiceInputTypes =
   | UpdateFindingsCommandInput
   | UpdateInsightCommandInput
   | UpdateOrganizationConfigurationCommandInput
+  | UpdateProviderDeploymentCommandInput
+  | UpdateProviderTenantCommandInput
   | UpdateSecurityControlCommandInput
   | UpdateSecurityHubConfigurationCommandInput
   | UpdateSecurityHubV2CommandInput
@@ -635,6 +695,8 @@ export type ServiceOutputTypes =
   | CreateFindingAggregatorCommandOutput
   | CreateInsightCommandOutput
   | CreateMembersCommandOutput
+  | CreateProviderDeploymentCommandOutput
+  | CreateProviderTenantCommandOutput
   | CreateTicketV2CommandOutput
   | DeclineInvitationsCommandOutput
   | DeleteActionTargetCommandOutput
@@ -647,6 +709,8 @@ export type ServiceOutputTypes =
   | DeleteInsightCommandOutput
   | DeleteInvitationsCommandOutput
   | DeleteMembersCommandOutput
+  | DeleteProviderDeploymentCommandOutput
+  | DeleteProviderTenantCommandOutput
   | DescribeActionTargetsCommandOutput
   | DescribeHubCommandOutput
   | DescribeOrganizationConfigurationCommandOutput
@@ -689,6 +753,8 @@ export type ServiceOutputTypes =
   | GetInvitationsCountCommandOutput
   | GetMasterAccountCommandOutput
   | GetMembersCommandOutput
+  | GetProviderDeploymentCommandOutput
+  | GetProviderTenantCommandOutput
   | GetRecommendedPolicyV2CommandOutput
   | GetRemediationsV2CommandOutput
   | GetResourcesStatisticsV2CommandOutput
@@ -714,13 +780,17 @@ export type ServiceOutputTypes =
   | ListInvitationsCommandOutput
   | ListMembersCommandOutput
   | ListOrganizationAdminAccountsCommandOutput
+  | ListProviderDeploymentsCommandOutput
+  | ListProviderTenantsCommandOutput
   | ListSecurityControlDefinitionsCommandOutput
   | ListStandardsControlAssociationsCommandOutput
   | ListTagsForResourceCommandOutput
+  | PutProviderParametersCommandOutput
   | RegisterConnectorV2CommandOutput
   | StartConfigurationPolicyAssociationCommandOutput
   | StartConfigurationPolicyDisassociationCommandOutput
   | StartExportJobV2CommandOutput
+  | StartProviderDeploymentCommandOutput
   | TagResourceCommandOutput
   | UntagResourceCommandOutput
   | UpdateActionTargetCommandOutput
@@ -733,6 +803,8 @@ export type ServiceOutputTypes =
   | UpdateFindingsCommandOutput
   | UpdateInsightCommandOutput
   | UpdateOrganizationConfigurationCommandOutput
+  | UpdateProviderDeploymentCommandOutput
+  | UpdateProviderTenantCommandOutput
   | UpdateSecurityControlCommandOutput
   | UpdateSecurityHubConfigurationCommandOutput
   | UpdateSecurityHubV2CommandOutput

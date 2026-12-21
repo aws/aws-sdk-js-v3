@@ -133,6 +133,16 @@ import {
   CreateMembersCommand,
 } from "./commands/CreateMembersCommand";
 import {
+  type CreateProviderDeploymentCommandInput,
+  type CreateProviderDeploymentCommandOutput,
+  CreateProviderDeploymentCommand,
+} from "./commands/CreateProviderDeploymentCommand";
+import {
+  type CreateProviderTenantCommandInput,
+  type CreateProviderTenantCommandOutput,
+  CreateProviderTenantCommand,
+} from "./commands/CreateProviderTenantCommand";
+import {
   type CreateTicketV2CommandInput,
   type CreateTicketV2CommandOutput,
   CreateTicketV2Command,
@@ -192,6 +202,16 @@ import {
   type DeleteMembersCommandOutput,
   DeleteMembersCommand,
 } from "./commands/DeleteMembersCommand";
+import {
+  type DeleteProviderDeploymentCommandInput,
+  type DeleteProviderDeploymentCommandOutput,
+  DeleteProviderDeploymentCommand,
+} from "./commands/DeleteProviderDeploymentCommand";
+import {
+  type DeleteProviderTenantCommandInput,
+  type DeleteProviderTenantCommandOutput,
+  DeleteProviderTenantCommand,
+} from "./commands/DeleteProviderTenantCommand";
 import {
   type DescribeActionTargetsCommandInput,
   type DescribeActionTargetsCommandOutput,
@@ -403,6 +423,16 @@ import {
   GetMembersCommand,
 } from "./commands/GetMembersCommand";
 import {
+  type GetProviderDeploymentCommandInput,
+  type GetProviderDeploymentCommandOutput,
+  GetProviderDeploymentCommand,
+} from "./commands/GetProviderDeploymentCommand";
+import {
+  type GetProviderTenantCommandInput,
+  type GetProviderTenantCommandOutput,
+  GetProviderTenantCommand,
+} from "./commands/GetProviderTenantCommand";
+import {
   type GetRecommendedPolicyV2CommandInput,
   type GetRecommendedPolicyV2CommandOutput,
   GetRecommendedPolicyV2Command,
@@ -528,6 +558,16 @@ import {
   ListOrganizationAdminAccountsCommand,
 } from "./commands/ListOrganizationAdminAccountsCommand";
 import {
+  type ListProviderDeploymentsCommandInput,
+  type ListProviderDeploymentsCommandOutput,
+  ListProviderDeploymentsCommand,
+} from "./commands/ListProviderDeploymentsCommand";
+import {
+  type ListProviderTenantsCommandInput,
+  type ListProviderTenantsCommandOutput,
+  ListProviderTenantsCommand,
+} from "./commands/ListProviderTenantsCommand";
+import {
   type ListSecurityControlDefinitionsCommandInput,
   type ListSecurityControlDefinitionsCommandOutput,
   ListSecurityControlDefinitionsCommand,
@@ -542,6 +582,11 @@ import {
   type ListTagsForResourceCommandOutput,
   ListTagsForResourceCommand,
 } from "./commands/ListTagsForResourceCommand";
+import {
+  type PutProviderParametersCommandInput,
+  type PutProviderParametersCommandOutput,
+  PutProviderParametersCommand,
+} from "./commands/PutProviderParametersCommand";
 import {
   type RegisterConnectorV2CommandInput,
   type RegisterConnectorV2CommandOutput,
@@ -562,6 +607,11 @@ import {
   type StartExportJobV2CommandOutput,
   StartExportJobV2Command,
 } from "./commands/StartExportJobV2Command";
+import {
+  type StartProviderDeploymentCommandInput,
+  type StartProviderDeploymentCommandOutput,
+  StartProviderDeploymentCommand,
+} from "./commands/StartProviderDeploymentCommand";
 import {
   type TagResourceCommandInput,
   type TagResourceCommandOutput,
@@ -623,6 +673,16 @@ import {
   UpdateOrganizationConfigurationCommand,
 } from "./commands/UpdateOrganizationConfigurationCommand";
 import {
+  type UpdateProviderDeploymentCommandInput,
+  type UpdateProviderDeploymentCommandOutput,
+  UpdateProviderDeploymentCommand,
+} from "./commands/UpdateProviderDeploymentCommand";
+import {
+  type UpdateProviderTenantCommandInput,
+  type UpdateProviderTenantCommandOutput,
+  UpdateProviderTenantCommand,
+} from "./commands/UpdateProviderTenantCommand";
+import {
   type UpdateSecurityControlCommandInput,
   type UpdateSecurityControlCommandOutput,
   UpdateSecurityControlCommand,
@@ -670,6 +730,8 @@ import { paginateListFreeTrialStatusesV2 } from "./pagination/ListFreeTrialStatu
 import { paginateListInvitations } from "./pagination/ListInvitationsPaginator";
 import { paginateListMembers } from "./pagination/ListMembersPaginator";
 import { paginateListOrganizationAdminAccounts } from "./pagination/ListOrganizationAdminAccountsPaginator";
+import { paginateListProviderDeployments } from "./pagination/ListProviderDeploymentsPaginator";
+import { paginateListProviderTenants } from "./pagination/ListProviderTenantsPaginator";
 import { paginateListSecurityControlDefinitions } from "./pagination/ListSecurityControlDefinitionsPaginator";
 import { paginateListStandardsControlAssociations } from "./pagination/ListStandardsControlAssociationsPaginator";
 import { SecurityHubClient } from "./SecurityHubClient";
@@ -700,6 +762,8 @@ const commands = {
   CreateFindingAggregatorCommand,
   CreateInsightCommand,
   CreateMembersCommand,
+  CreateProviderDeploymentCommand,
+  CreateProviderTenantCommand,
   CreateTicketV2Command,
   DeclineInvitationsCommand,
   DeleteActionTargetCommand,
@@ -712,6 +776,8 @@ const commands = {
   DeleteInsightCommand,
   DeleteInvitationsCommand,
   DeleteMembersCommand,
+  DeleteProviderDeploymentCommand,
+  DeleteProviderTenantCommand,
   DescribeActionTargetsCommand,
   DescribeHubCommand,
   DescribeOrganizationConfigurationCommand,
@@ -754,6 +820,8 @@ const commands = {
   GetInvitationsCountCommand,
   GetMasterAccountCommand,
   GetMembersCommand,
+  GetProviderDeploymentCommand,
+  GetProviderTenantCommand,
   GetRecommendedPolicyV2Command,
   GetRemediationsV2Command,
   GetResourcesStatisticsV2Command,
@@ -779,13 +847,17 @@ const commands = {
   ListInvitationsCommand,
   ListMembersCommand,
   ListOrganizationAdminAccountsCommand,
+  ListProviderDeploymentsCommand,
+  ListProviderTenantsCommand,
   ListSecurityControlDefinitionsCommand,
   ListStandardsControlAssociationsCommand,
   ListTagsForResourceCommand,
+  PutProviderParametersCommand,
   RegisterConnectorV2Command,
   StartConfigurationPolicyAssociationCommand,
   StartConfigurationPolicyDisassociationCommand,
   StartExportJobV2Command,
+  StartProviderDeploymentCommand,
   TagResourceCommand,
   UntagResourceCommand,
   UpdateActionTargetCommand,
@@ -798,6 +870,8 @@ const commands = {
   UpdateFindingsCommand,
   UpdateInsightCommand,
   UpdateOrganizationConfigurationCommand,
+  UpdateProviderDeploymentCommand,
+  UpdateProviderTenantCommand,
   UpdateSecurityControlCommand,
   UpdateSecurityHubConfigurationCommand,
   UpdateSecurityHubV2Command,
@@ -832,6 +906,8 @@ const paginators = {
   paginateListInvitations,
   paginateListMembers,
   paginateListOrganizationAdminAccounts,
+  paginateListProviderDeployments,
+  paginateListProviderTenants,
   paginateListSecurityControlDefinitions,
   paginateListStandardsControlAssociations,
 };
@@ -1271,6 +1347,40 @@ export interface SecurityHub {
   ): void;
 
   /**
+   * @see {@link CreateProviderDeploymentCommand}
+   */
+  createProviderDeployment(
+    args: CreateProviderDeploymentCommandInput,
+    options?: SecurityHubRequestOptions
+  ): Promise<CreateProviderDeploymentCommandOutput>;
+  createProviderDeployment(
+    args: CreateProviderDeploymentCommandInput,
+    cb: (err: any, data?: CreateProviderDeploymentCommandOutput) => void
+  ): void;
+  createProviderDeployment(
+    args: CreateProviderDeploymentCommandInput,
+    options: SecurityHubRequestOptions,
+    cb: (err: any, data?: CreateProviderDeploymentCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link CreateProviderTenantCommand}
+   */
+  createProviderTenant(
+    args: CreateProviderTenantCommandInput,
+    options?: SecurityHubRequestOptions
+  ): Promise<CreateProviderTenantCommandOutput>;
+  createProviderTenant(
+    args: CreateProviderTenantCommandInput,
+    cb: (err: any, data?: CreateProviderTenantCommandOutput) => void
+  ): void;
+  createProviderTenant(
+    args: CreateProviderTenantCommandInput,
+    options: SecurityHubRequestOptions,
+    cb: (err: any, data?: CreateProviderTenantCommandOutput) => void
+  ): void;
+
+  /**
    * @see {@link CreateTicketV2Command}
    */
   createTicketV2(
@@ -1472,6 +1582,40 @@ export interface SecurityHub {
     args: DeleteMembersCommandInput,
     options: SecurityHubRequestOptions,
     cb: (err: any, data?: DeleteMembersCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link DeleteProviderDeploymentCommand}
+   */
+  deleteProviderDeployment(
+    args: DeleteProviderDeploymentCommandInput,
+    options?: SecurityHubRequestOptions
+  ): Promise<DeleteProviderDeploymentCommandOutput>;
+  deleteProviderDeployment(
+    args: DeleteProviderDeploymentCommandInput,
+    cb: (err: any, data?: DeleteProviderDeploymentCommandOutput) => void
+  ): void;
+  deleteProviderDeployment(
+    args: DeleteProviderDeploymentCommandInput,
+    options: SecurityHubRequestOptions,
+    cb: (err: any, data?: DeleteProviderDeploymentCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link DeleteProviderTenantCommand}
+   */
+  deleteProviderTenant(
+    args: DeleteProviderTenantCommandInput,
+    options?: SecurityHubRequestOptions
+  ): Promise<DeleteProviderTenantCommandOutput>;
+  deleteProviderTenant(
+    args: DeleteProviderTenantCommandInput,
+    cb: (err: any, data?: DeleteProviderTenantCommandOutput) => void
+  ): void;
+  deleteProviderTenant(
+    args: DeleteProviderTenantCommandInput,
+    options: SecurityHubRequestOptions,
+    cb: (err: any, data?: DeleteProviderTenantCommandOutput) => void
   ): void;
 
   /**
@@ -2209,6 +2353,40 @@ export interface SecurityHub {
   ): void;
 
   /**
+   * @see {@link GetProviderDeploymentCommand}
+   */
+  getProviderDeployment(
+    args: GetProviderDeploymentCommandInput,
+    options?: SecurityHubRequestOptions
+  ): Promise<GetProviderDeploymentCommandOutput>;
+  getProviderDeployment(
+    args: GetProviderDeploymentCommandInput,
+    cb: (err: any, data?: GetProviderDeploymentCommandOutput) => void
+  ): void;
+  getProviderDeployment(
+    args: GetProviderDeploymentCommandInput,
+    options: SecurityHubRequestOptions,
+    cb: (err: any, data?: GetProviderDeploymentCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link GetProviderTenantCommand}
+   */
+  getProviderTenant(
+    args: GetProviderTenantCommandInput,
+    options?: SecurityHubRequestOptions
+  ): Promise<GetProviderTenantCommandOutput>;
+  getProviderTenant(
+    args: GetProviderTenantCommandInput,
+    cb: (err: any, data?: GetProviderTenantCommandOutput) => void
+  ): void;
+  getProviderTenant(
+    args: GetProviderTenantCommandInput,
+    options: SecurityHubRequestOptions,
+    cb: (err: any, data?: GetProviderTenantCommandOutput) => void
+  ): void;
+
+  /**
    * @see {@link GetRecommendedPolicyV2Command}
    */
   getRecommendedPolicyV2(
@@ -2651,6 +2829,42 @@ export interface SecurityHub {
   ): void;
 
   /**
+   * @see {@link ListProviderDeploymentsCommand}
+   */
+  listProviderDeployments(): Promise<ListProviderDeploymentsCommandOutput>;
+  listProviderDeployments(
+    args: ListProviderDeploymentsCommandInput,
+    options?: SecurityHubRequestOptions
+  ): Promise<ListProviderDeploymentsCommandOutput>;
+  listProviderDeployments(
+    args: ListProviderDeploymentsCommandInput,
+    cb: (err: any, data?: ListProviderDeploymentsCommandOutput) => void
+  ): void;
+  listProviderDeployments(
+    args: ListProviderDeploymentsCommandInput,
+    options: SecurityHubRequestOptions,
+    cb: (err: any, data?: ListProviderDeploymentsCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link ListProviderTenantsCommand}
+   */
+  listProviderTenants(): Promise<ListProviderTenantsCommandOutput>;
+  listProviderTenants(
+    args: ListProviderTenantsCommandInput,
+    options?: SecurityHubRequestOptions
+  ): Promise<ListProviderTenantsCommandOutput>;
+  listProviderTenants(
+    args: ListProviderTenantsCommandInput,
+    cb: (err: any, data?: ListProviderTenantsCommandOutput) => void
+  ): void;
+  listProviderTenants(
+    args: ListProviderTenantsCommandInput,
+    options: SecurityHubRequestOptions,
+    cb: (err: any, data?: ListProviderTenantsCommandOutput) => void
+  ): void;
+
+  /**
    * @see {@link ListSecurityControlDefinitionsCommand}
    */
   listSecurityControlDefinitions(): Promise<ListSecurityControlDefinitionsCommandOutput>;
@@ -2700,6 +2914,23 @@ export interface SecurityHub {
     args: ListTagsForResourceCommandInput,
     options: SecurityHubRequestOptions,
     cb: (err: any, data?: ListTagsForResourceCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link PutProviderParametersCommand}
+   */
+  putProviderParameters(
+    args: PutProviderParametersCommandInput,
+    options?: SecurityHubRequestOptions
+  ): Promise<PutProviderParametersCommandOutput>;
+  putProviderParameters(
+    args: PutProviderParametersCommandInput,
+    cb: (err: any, data?: PutProviderParametersCommandOutput) => void
+  ): void;
+  putProviderParameters(
+    args: PutProviderParametersCommandInput,
+    options: SecurityHubRequestOptions,
+    cb: (err: any, data?: PutProviderParametersCommandOutput) => void
   ): void;
 
   /**
@@ -2768,6 +2999,23 @@ export interface SecurityHub {
     args: StartExportJobV2CommandInput,
     options: SecurityHubRequestOptions,
     cb: (err: any, data?: StartExportJobV2CommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link StartProviderDeploymentCommand}
+   */
+  startProviderDeployment(
+    args: StartProviderDeploymentCommandInput,
+    options?: SecurityHubRequestOptions
+  ): Promise<StartProviderDeploymentCommandOutput>;
+  startProviderDeployment(
+    args: StartProviderDeploymentCommandInput,
+    cb: (err: any, data?: StartProviderDeploymentCommandOutput) => void
+  ): void;
+  startProviderDeployment(
+    args: StartProviderDeploymentCommandInput,
+    options: SecurityHubRequestOptions,
+    cb: (err: any, data?: StartProviderDeploymentCommandOutput) => void
   ): void;
 
   /**
@@ -2972,6 +3220,40 @@ export interface SecurityHub {
     args: UpdateOrganizationConfigurationCommandInput,
     options: SecurityHubRequestOptions,
     cb: (err: any, data?: UpdateOrganizationConfigurationCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link UpdateProviderDeploymentCommand}
+   */
+  updateProviderDeployment(
+    args: UpdateProviderDeploymentCommandInput,
+    options?: SecurityHubRequestOptions
+  ): Promise<UpdateProviderDeploymentCommandOutput>;
+  updateProviderDeployment(
+    args: UpdateProviderDeploymentCommandInput,
+    cb: (err: any, data?: UpdateProviderDeploymentCommandOutput) => void
+  ): void;
+  updateProviderDeployment(
+    args: UpdateProviderDeploymentCommandInput,
+    options: SecurityHubRequestOptions,
+    cb: (err: any, data?: UpdateProviderDeploymentCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link UpdateProviderTenantCommand}
+   */
+  updateProviderTenant(
+    args: UpdateProviderTenantCommandInput,
+    options?: SecurityHubRequestOptions
+  ): Promise<UpdateProviderTenantCommandOutput>;
+  updateProviderTenant(
+    args: UpdateProviderTenantCommandInput,
+    cb: (err: any, data?: UpdateProviderTenantCommandOutput) => void
+  ): void;
+  updateProviderTenant(
+    args: UpdateProviderTenantCommandInput,
+    options: SecurityHubRequestOptions,
+    cb: (err: any, data?: UpdateProviderTenantCommandOutput) => void
   ): void;
 
   /**
@@ -3350,6 +3632,28 @@ export interface SecurityHub {
     args?: ListOrganizationAdminAccountsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
   ): Paginator<ListOrganizationAdminAccountsCommandOutput>;
+
+  /**
+   * @see {@link ListProviderDeploymentsCommand}
+   * @param args - command input.
+   * @param paginationConfig - optional pagination config.
+   * @returns AsyncIterable of {@link ListProviderDeploymentsCommandOutput}.
+   */
+  paginateListProviderDeployments(
+    args?: ListProviderDeploymentsCommandInput,
+    paginationConfig?: Omit<PaginationConfiguration, "client">
+  ): Paginator<ListProviderDeploymentsCommandOutput>;
+
+  /**
+   * @see {@link ListProviderTenantsCommand}
+   * @param args - command input.
+   * @param paginationConfig - optional pagination config.
+   * @returns AsyncIterable of {@link ListProviderTenantsCommandOutput}.
+   */
+  paginateListProviderTenants(
+    args?: ListProviderTenantsCommandInput,
+    paginationConfig?: Omit<PaginationConfiguration, "client">
+  ): Paginator<ListProviderTenantsCommandOutput>;
 
   /**
    * @see {@link ListSecurityControlDefinitionsCommand}

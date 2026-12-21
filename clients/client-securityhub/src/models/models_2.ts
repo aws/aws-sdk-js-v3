@@ -4,6 +4,7 @@ import type { DocumentType as __DocumentType } from "@smithy/types";
 import type {
   AssociationStatus,
   AssociationType,
+  AutoDeploymentMode,
   AutoEnableStandards,
   BatchUpdateFindingsV2UnprocessedFindingErrorCode,
   CloudProviderName,
@@ -17,7 +18,10 @@ import type {
   CspmConnectorProviderName,
   CspmConnectorStatus,
   CspmEnablementStatus,
+  DeploymentStatus,
+  DeploymentTargetType,
   EnablementStatus,
+  EncryptionKeyType,
   ExportDataType,
   ExportFailureCode,
   ExportStatus,
@@ -61,6 +65,7 @@ import type {
   StandardsStatus,
   StatusReasonCode,
   TargetType,
+  TenantStatus,
   ThreatIntelIndicatorCategory,
   ThreatIntelIndicatorType,
   TicketCreationMode,
@@ -7472,6 +7477,472 @@ export interface CreateMembersResponse {
 }
 
 /**
+ * A key-value pair for a parameter of a capability template.
+ *
+ * @public
+ */
+export interface DeploymentParameter {
+  /**
+   * The name of the parameter. The capability template declares the parameter names. For the parameters of each capability, see [Tenant
+   * data and deployment
+   * parameters](https://docs.aws.amazon.com/securityhub/latest/userguide/securityhub-v2-extended-plan-deployment-setup.html#securityhub-v2-extended-plan-deployment-prereqs-provider-keys)
+   * in the *Security Hub User Guide*.
+   *
+   * @public
+   */
+  Key: string | undefined;
+
+  /**
+   * The value of the parameter.
+   *
+   * @public
+   */
+  Value: string | undefined;
+}
+
+/**
+ * The organizational units (OUs) or the organization root that a provider deployment targets.
+ *
+ * @public
+ */
+export interface DeploymentTargets {
+  /**
+   * The type of target. If the value is `ALL_ACCOUNTS`, the deployment targets all accounts in the organization. If the value is
+   * `ORGANIZATIONAL_UNITS`, the deployment targets the accounts in the OUs that you specify.
+   *
+   * @public
+   */
+  TargetType: DeploymentTargetType | undefined;
+
+  /**
+   * The IDs of the target OUs, or the ID of the organization root. If `TargetType` is `ALL_ACCOUNTS`, specify only the ID of the
+   * organization root (`r-*`). If `TargetType` is `ORGANIZATIONAL_UNITS`, specify 1–50 OU IDs.
+   *
+   * @public
+   */
+  OrganizationalUnitIds: string[] | undefined;
+}
+
+/**
+ * @public
+ */
+export interface CreateProviderDeploymentRequest {
+  /**
+   * The identifier of the provider tenant to create the deployment for. The tenant must be in your account.
+   *
+   * @public
+   */
+  TenantId: string | undefined;
+
+  /**
+   * The identifier of the capability to include in the provider deployment. The capability must belong to the product of the tenant that
+   * you specify in `TenantId`. For the capabilities of each product, see [Supported
+   * products](https://docs.aws.amazon.com/securityhub/latest/userguide/securityhub-v2-extended-plan-deployment.html#securityhub-v2-extended-plan-deployment-supported-products)
+   * in the *Security Hub User Guide*.
+   *
+   * @public
+   */
+  CapabilityId: string | undefined;
+
+  /**
+   * The organizational units (OUs) or the organization root to deploy to.
+   *
+   * @public
+   */
+  DeploymentTargets: DeploymentTargets | undefined;
+
+  /**
+   * The Amazon Web Services Regions to deploy to. If the capability supports multiple Regions, specify 1–50 unique Regions. Otherwise,
+   * specify only the Region of the endpoint that you call.
+   *
+   * @public
+   */
+  TargetRegions: string[] | undefined;
+
+  /**
+   * Values for the parameters of the capability template, as key-value pairs. You can specify up to 100 parameters. Security Hub validates
+   * the parameters against the capability template. For the parameters of each capability, see [Tenant data and deployment
+   * parameters](https://docs.aws.amazon.com/securityhub/latest/userguide/securityhub-v2-extended-plan-deployment-setup.html#securityhub-v2-extended-plan-deployment-prereqs-provider-keys)
+   * in the *Security Hub User Guide*.
+   *
+   * @public
+   */
+  DeploymentParameters?: DeploymentParameter[] | undefined;
+
+  /**
+   * Specifies whether Security Hub starts the deployment automatically. If the value is `ENABLED`, Security Hub starts the deployment after
+   * the provider completes the provisioning. If the value is `DISABLED`, you start the deployment with `StartProviderDeployment`.
+   *
+   * @public
+   */
+  AutoDeploymentMode?: AutoDeploymentMode | undefined;
+
+  /**
+   * The ARN of the deployment invoker role. The principal that calls this operation must have `iam:PassRole` permission on this role. For
+   * more information, see [Prerequisites for auto deployment of Extended plan
+   * products](https://docs.aws.amazon.com/securityhub/latest/userguide/securityhub-v2-extended-plan-deployment-prereqs.html) in
+   * the *Security Hub User Guide*.
+   *
+   * @public
+   */
+  InvokerRoleArn: string | undefined;
+
+  /**
+   * The ARN of a role in the management account of your organization. Security Hub assumes this role by chaining from the deployment
+   * invoker role. If the capability deploys from the management account, you must specify this parameter. Otherwise, don't specify it. For
+   * the account that each capability deploys from, see [Supported
+   * products](https://docs.aws.amazon.com/securityhub/latest/userguide/securityhub-v2-extended-plan-deployment.html#securityhub-v2-extended-plan-deployment-supported-products)
+   * in the *Security Hub User Guide*.
+   *
+   * @public
+   */
+  CrossAccountRoleArns?: string[] | undefined;
+
+  /**
+   * A unique, case-sensitive identifier that you provide to make sure that the operation completes no more than one time. If this token
+   * matches a previous request, Security Hub returns the result of the first request and doesn't perform the operation again.
+   *
+   * @public
+   */
+  ClientToken?: string | undefined;
+
+  /**
+   * The tags to add to the provider deployment.
+   *
+   * @public
+   */
+  Tags?: Record<string, string> | undefined;
+}
+
+/**
+ * @public
+ */
+export interface CreateProviderDeploymentResponse {
+  /**
+   * The unique identifier of the provider deployment.
+   *
+   * @public
+   */
+  DeploymentId: string | undefined;
+
+  /**
+   * The Amazon Resource Name (ARN) of the provider deployment.
+   *
+   * @public
+   */
+  DeploymentArn: string | undefined;
+
+  /**
+   * The identifier of the provider tenant that the deployment is for.
+   *
+   * @public
+   */
+  TenantId: string | undefined;
+
+  /**
+   * The identifier of the Extended plan product that the deployment is for.
+   *
+   * @public
+   */
+  ProductId: string | undefined;
+
+  /**
+   * The identifier of the capability that the deployment deploys.
+   *
+   * @public
+   */
+  CapabilityId: string | undefined;
+
+  /**
+   * The version of the capability template that the deployment uses.
+   *
+   * @public
+   */
+  CapabilityVersion: string | undefined;
+
+  /**
+   * The organizational units (OUs) or the organization root that the deployment targets.
+   *
+   * @public
+   */
+  DeploymentTargets: DeploymentTargets | undefined;
+
+  /**
+   * The Amazon Web Services Regions that the deployment targets.
+   *
+   * @public
+   */
+  TargetRegions: string[] | undefined;
+
+  /**
+   * The values that you specified for the parameters of the capability template.
+   *
+   * @public
+   */
+  DeploymentParameters: DeploymentParameter[] | undefined;
+
+  /**
+   * Shows whether Security Hub starts the deployment automatically after the provider completes the provisioning.
+   *
+   * @public
+   */
+  AutoDeploymentMode: AutoDeploymentMode | undefined;
+
+  /**
+   * The ARN of the deployment invoker role.
+   *
+   * @public
+   */
+  InvokerRoleArn: string | undefined;
+
+  /**
+   * The ARN of the management account role. This parameter is present only if the deployment uses a management account role.
+   *
+   * @public
+   */
+  CrossAccountRoleArns?: string[] | undefined;
+
+  /**
+   * The status of the deployment. For the meaning of each status, see [Deployment
+   * statuses](https://docs.aws.amazon.com/securityhub/latest/userguide/securityhub-v2-extended-plan-deployment-monitor.html#securityhub-v2-extended-plan-deployment-status)
+   * in the *Security Hub User Guide*.
+   *
+   * @public
+   */
+  DeploymentStatus: DeploymentStatus | undefined;
+
+  /**
+   * Describes why the deployment is in a failed status. This parameter is present when `DeploymentStatus` is
+   * `CAPABILITY_PROVISIONING_FAILED`, `DEPLOY_FAILED`, or `DELETE_FAILED`.
+   *
+   * @public
+   */
+  DeploymentStatusReason?: string | undefined;
+
+  /**
+   * The ARN of the CloudFormation stack that the deployment creates. This parameter is present only after the deployment starts for the
+   * first time.
+   *
+   * @public
+   */
+  DeploymentResourceArn?: string | undefined;
+
+  /**
+   * The `ClientRequestToken` that Security Hub passed to CloudFormation when it last started the deployment. Use this token to find the
+   * matching CloudFormation stack operation.
+   *
+   * @public
+   */
+  DeploymentRequestToken?: string | undefined;
+
+  /**
+   * The date and time when the most recent deployment started.
+   *
+   * For more information about the validation and formatting of timestamp fields in Security Hub, see
+   * [Timestamps](https://docs.aws.amazon.com/securityhub/1.0/APIReference/Welcome.html#timestamps).
+   *
+   * @public
+   */
+  StartedAt?: Date | undefined;
+
+  /**
+   * The date and time when the deployment was created.
+   *
+   * For more information about the validation and formatting of timestamp fields in Security Hub, see
+   * [Timestamps](https://docs.aws.amazon.com/securityhub/1.0/APIReference/Welcome.html#timestamps).
+   *
+   * @public
+   */
+  CreatedAt: Date | undefined;
+
+  /**
+   * The date and time when the deployment was last updated.
+   *
+   * For more information about the validation and formatting of timestamp fields in Security Hub, see
+   * [Timestamps](https://docs.aws.amazon.com/securityhub/1.0/APIReference/Welcome.html#timestamps).
+   *
+   * @public
+   */
+  UpdatedAt: Date | undefined;
+}
+
+/**
+ * A key-value pair of tenant data.
+ *
+ * @public
+ */
+export interface TenantDataItem {
+  /**
+   * The key of the tenant data item. The product sets the keys that it requires. For the keys that each product requires, see [Tenant data
+   * and deployment
+   * parameters](https://docs.aws.amazon.com/securityhub/latest/userguide/securityhub-v2-extended-plan-deployment-setup.html#securityhub-v2-extended-plan-deployment-prereqs-provider-keys)
+   * in the *Security Hub User Guide*.
+   *
+   * @public
+   */
+  Key: string | undefined;
+
+  /**
+   * The value of the tenant data item. The product can set a format for the value.
+   *
+   * @public
+   */
+  Value: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface CreateProviderTenantRequest {
+  /**
+   * The identifier of the Extended plan product. Your account must be subscribed to the product.
+   *
+   * @public
+   */
+  ProductId: string | undefined;
+
+  /**
+   * The provider sign-up information, as a list of key-value pairs. The product sets the keys that it requires and the format of each
+   * value. You can specify up to 20 items. You can't change the tenant data after you create the tenant. For the keys that each product
+   * requires, see [Tenant data and deployment
+   * parameters](https://docs.aws.amazon.com/securityhub/latest/userguide/securityhub-v2-extended-plan-deployment-setup.html#securityhub-v2-extended-plan-deployment-prereqs-provider-keys)
+   * in the *Security Hub User Guide*.
+   *
+   * @public
+   */
+  TenantData?: TenantDataItem[] | undefined;
+
+  /**
+   * The customer managed key in Key Management Service (KMS) that Security Hub uses to encrypt the tenant data. Specify one of the
+   * following:
+   *
+   * - The key ID, for example `1234abcd-12ab-34cd-56ef-1234567890ab`
+   * - The key ARN, for example `arn:aws:kms:aa-example-1:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab`
+   * - The alias name, for example `alias/ExampleAlias`
+   * - The alias ARN, for example `arn:aws:kms:aa-example-1:111122223333:alias/ExampleAlias`
+   *
+   * The key must be in the same Amazon Web Services Region where you call the operation. It must be an enabled symmetric encryption key
+   * (`SYMMETRIC_DEFAULT`) with the key usage `ENCRYPT_DECRYPT`. If you specify this parameter, you must also specify `TenantData`. For more
+   * information, see [Key
+   * requirements](https://docs.aws.amazon.com/securityhub/latest/userguide/securityhub-v2-extended-plan-deployment-key-policy.html#securityhub-v2-extended-plan-deployment-key-policy-requirements)
+   * in the *Security Hub User Guide*.
+   *
+   * @public
+   */
+  KmsEncryptionKeyId?: string | undefined;
+
+  /**
+   * The type of key that Security Hub uses to encrypt the tenant data. If you specify `CUSTOMER_MANAGED_KEY`, you must also specify
+   * `KmsEncryptionKeyId`. If you specify `AWS_OWNED_KEY`, don't specify `KmsEncryptionKeyId`.
+   *
+   * If you don't specify this parameter and you specify `KmsEncryptionKeyId`, Security Hub uses `CUSTOMER_MANAGED_KEY`. If you specify
+   * neither parameter, Security Hub uses `AWS_OWNED_KEY`.
+   *
+   * @public
+   */
+  EncryptionKeyType?: EncryptionKeyType | undefined;
+
+  /**
+   * A unique, case-sensitive identifier that you provide to make sure that the operation completes no more than one time. If this token
+   * matches a previous request, Security Hub returns the result of the first request and doesn't perform the operation again.
+   *
+   * @public
+   */
+  ClientToken?: string | undefined;
+
+  /**
+   * The tags to add to the provider tenant.
+   *
+   * @public
+   */
+  Tags?: Record<string, string> | undefined;
+}
+
+/**
+ * @public
+ */
+export interface CreateProviderTenantResponse {
+  /**
+   * The unique identifier of the provider tenant.
+   *
+   * @public
+   */
+  TenantId: string | undefined;
+
+  /**
+   * The Amazon Resource Name (ARN) of the provider tenant.
+   *
+   * @public
+   */
+  TenantArn: string | undefined;
+
+  /**
+   * The identifier of the Extended plan product that the tenant is for.
+   *
+   * @public
+   */
+  ProductId: string | undefined;
+
+  /**
+   * The tenant data, as a list of key-value pairs. The provider uses this information to provision your tenant.
+   *
+   * @public
+   */
+  TenantData: TenantDataItem[] | undefined;
+
+  /**
+   * The type of key that Security Hub uses to encrypt the tenant data.
+   *
+   * @public
+   */
+  EncryptionKeyType: EncryptionKeyType | undefined;
+
+  /**
+   * The ARN of the customer managed key that encrypts your tenant data. The response includes this parameter only if `EncryptionKeyType` is
+   * `CUSTOMER_MANAGED_KEY`.
+   *
+   * @public
+   */
+  KmsEncryptionKeyArn?: string | undefined;
+
+  /**
+   * The status of the tenant. For the meaning of each status, see [Tenant
+   * statuses](https://docs.aws.amazon.com/securityhub/latest/userguide/securityhub-v2-extended-plan-deployment-monitor.html#securityhub-v2-extended-plan-deployment-tenant-status)
+   * in the *Security Hub User Guide*.
+   *
+   * @public
+   */
+  TenantStatus: TenantStatus | undefined;
+
+  /**
+   * Describes why the tenant is in a failed status. This parameter is present when `TenantStatus` is `PROVIDER_PROVISIONING_FAILED`.
+   *
+   * @public
+   */
+  TenantStatusReason?: string | undefined;
+
+  /**
+   * The date and time when the tenant was created.
+   *
+   * For more information about the validation and formatting of timestamp fields in Security Hub, see
+   * [Timestamps](https://docs.aws.amazon.com/securityhub/1.0/APIReference/Welcome.html#timestamps).
+   *
+   * @public
+   */
+  CreatedAt: Date | undefined;
+
+  /**
+   * The date and time when the tenant was last updated.
+   *
+   * For more information about the validation and formatting of timestamp fields in Security Hub, see
+   * [Timestamps](https://docs.aws.amazon.com/securityhub/1.0/APIReference/Welcome.html#timestamps).
+   *
+   * @public
+   */
+  UpdatedAt: Date | undefined;
+}
+
+/**
  * @public
  */
 export interface CreateTicketV2Request {
@@ -8062,6 +8533,113 @@ export interface DeleteMembersResponse {
    * @public
    */
   UnprocessedAccounts?: Result[] | undefined;
+}
+
+/**
+ * @public
+ */
+export interface DeleteProviderDeploymentRequest {
+  /**
+   * The identifier of the provider deployment to delete.
+   *
+   * @public
+   */
+  DeploymentId: string | undefined;
+
+  /**
+   * A unique, case-sensitive identifier that you provide to make sure that the operation completes no more than one time. If this token
+   * matches a previous request, Security Hub returns the result of the first request and doesn't perform the operation again.
+   *
+   * @public
+   */
+  ClientToken?: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface DeleteProviderDeploymentResponse {
+  /**
+   * The unique identifier of the provider deployment.
+   *
+   * @public
+   */
+  DeploymentId: string | undefined;
+
+  /**
+   * The Amazon Resource Name (ARN) of the provider deployment.
+   *
+   * @public
+   */
+  DeploymentArn: string | undefined;
+
+  /**
+   * The status of the deployment after the delete request. For a new request, the value is `DELETING` if you started the deployment before,
+   * or `DELETED` if you didn't. For a repeated request with the same `ClientToken`, the value is the current status.
+   *
+   * @public
+   */
+  DeploymentStatus: DeploymentStatus | undefined;
+
+  /**
+   * Describes why the deletion failed. This parameter is present when `DeploymentStatus` is `DELETE_FAILED`.
+   *
+   * @public
+   */
+  DeploymentStatusReason?: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface DeleteProviderTenantRequest {
+  /**
+   * The identifier of the provider tenant to delete.
+   *
+   * @public
+   */
+  TenantId: string | undefined;
+
+  /**
+   * A unique, case-sensitive identifier that you provide to make sure that the operation completes no more than one time. If this token
+   * matches a previous request, Security Hub returns the result of the first request and doesn't perform the operation again.
+   *
+   * @public
+   */
+  ClientToken?: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface DeleteProviderTenantResponse {
+  /**
+   * The unique identifier of the provider tenant.
+   *
+   * @public
+   */
+  TenantId: string | undefined;
+
+  /**
+   * The Amazon Resource Name (ARN) of the provider tenant.
+   *
+   * @public
+   */
+  TenantArn: string | undefined;
+
+  /**
+   * The status of the tenant after the delete request. The value is `DELETED`.
+   *
+   * @public
+   */
+  TenantStatus: TenantStatus | undefined;
+
+  /**
+   * The cause of the current status, if one is available.
+   *
+   * @public
+   */
+  TenantStatusReason?: string | undefined;
 }
 
 /**
@@ -10560,201 +11138,4 @@ export interface GetInsightResultsRequest {
    * @public
    */
   InsightArn: string | undefined;
-}
-
-/**
- * The insight result values returned by the `GetInsightResults` operation.
- *
- * @public
- */
-export interface InsightResultValue {
-  /**
-   * The value of the attribute that the findings are grouped by for the insight whose results are returned by the `GetInsightResults`
-   * operation.
-   *
-   * @public
-   */
-  GroupByAttributeValue: string | undefined;
-
-  /**
-   * The number of findings returned for each `GroupByAttributeValue`.
-   *
-   * @public
-   */
-  Count: number | undefined;
-}
-
-/**
- * The insight results returned by the `GetInsightResults` operation.
- *
- * @public
- */
-export interface InsightResults {
-  /**
-   * The ARN of the insight whose results are returned by the `GetInsightResults` operation.
-   *
-   * @public
-   */
-  InsightArn: string | undefined;
-
-  /**
-   * The attribute that the findings are grouped by for the insight whose results are returned by the `GetInsightResults` operation.
-   *
-   * @public
-   */
-  GroupByAttribute: string | undefined;
-
-  /**
-   * The list of insight result values returned by the `GetInsightResults` operation.
-   *
-   * @public
-   */
-  ResultValues: InsightResultValue[] | undefined;
-}
-
-/**
- * @public
- */
-export interface GetInsightResultsResponse {
-  /**
-   * The insight results returned by the operation.
-   *
-   * @public
-   */
-  InsightResults: InsightResults | undefined;
-}
-
-/**
- * @public
- */
-export interface GetInsightsRequest {
-  /**
-   * The ARNs of the insights to describe. If you don't provide any insight ARNs, then `GetInsights` returns all of your custom insights. It
-   * does not return any managed insights.
-   *
-   * @public
-   */
-  InsightArns?: string[] | undefined;
-
-  /**
-   * The token that is required for pagination. On your first call to the `GetInsights` operation, set the value of this parameter to
-   * `NULL`.
-   *
-   * For subsequent calls to the operation, to continue listing data, set the value of this parameter to the value returned from the
-   * previous response.
-   *
-   * @public
-   */
-  NextToken?: string | undefined;
-
-  /**
-   * The maximum number of items to return in the response.
-   *
-   * @public
-   */
-  MaxResults?: number | undefined;
-}
-
-/**
- * Contains information about a Security Hub CSPM insight.
- *
- * @public
- */
-export interface Insight {
-  /**
-   * The ARN of a Security Hub CSPM insight.
-   *
-   * @public
-   */
-  InsightArn: string | undefined;
-
-  /**
-   * The name of a Security Hub CSPM insight.
-   *
-   * @public
-   */
-  Name: string | undefined;
-
-  /**
-   * One or more attributes used to filter the findings included in the insight. You can filter by up to ten finding attributes. For each
-   * attribute, you can provide up to 20 filter values. The insight only includes findings that match the criteria defined in the filters.
-   *
-   * @public
-   */
-  Filters: AwsSecurityFindingFilters | undefined;
-
-  /**
-   * The grouping attribute for the insight's findings. Indicates how to group the matching findings, and identifies the type of item that
-   * the insight applies to. For example, if an insight is grouped by resource identifier, then the insight produces a list of resource
-   * identifiers.
-   *
-   * @public
-   */
-  GroupByAttribute: string | undefined;
-}
-
-/**
- * @public
- */
-export interface GetInsightsResponse {
-  /**
-   * The insights returned by the operation.
-   *
-   * @public
-   */
-  Insights: Insight[] | undefined;
-
-  /**
-   * The pagination token to use to request the next page of results.
-   *
-   * @public
-   */
-  NextToken?: string | undefined;
-}
-
-/**
- * @public
- */
-export interface GetInvitationsCountRequest {}
-
-/**
- * @public
- */
-export interface GetInvitationsCountResponse {
-  /**
-   * The number of all membership invitations sent to this Security Hub CSPM member account, not including the currently accepted
-   * invitation.
-   *
-   * @public
-   */
-  InvitationsCount?: number | undefined;
-}
-
-/**
- * @public
- */
-export interface GetMasterAccountRequest {}
-
-/**
- * @public
- */
-export interface GetMasterAccountResponse {
-  /**
-   * A list of details about the Security Hub CSPM administrator account for the current member account.
-   *
-   * @public
-   */
-  Master?: Invitation | undefined;
-}
-
-/**
- * @public
- */
-export interface GetMembersRequest {
-  /**
-   * The list of account IDs for the Security Hub CSPM member accounts to return the details for.
-   *
-   * @public
-   */
-  AccountIds: string[] | undefined;
 }

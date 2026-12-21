@@ -34,6 +34,7 @@ import {
   AssociationStateDetails$,
   AssociationStatus,
   AssociationType,
+  AutoDeploymentMode,
   AutoEnableStandards,
   AutomationRulesAction$,
   AutomationRulesActionType,
@@ -677,6 +678,14 @@ import {
   CreateMembersCommand,
   CreateMembersRequest$,
   CreateMembersResponse$,
+  CreateProviderDeployment$,
+  CreateProviderDeploymentCommand,
+  CreateProviderDeploymentRequest$,
+  CreateProviderDeploymentResponse$,
+  CreateProviderTenant$,
+  CreateProviderTenantCommand,
+  CreateProviderTenantRequest$,
+  CreateProviderTenantResponse$,
   CreateTicketV2$,
   CreateTicketV2Command,
   CreateTicketV2Request$,
@@ -745,6 +754,18 @@ import {
   DeleteMembersCommand,
   DeleteMembersRequest$,
   DeleteMembersResponse$,
+  DeleteProviderDeployment$,
+  DeleteProviderDeploymentCommand,
+  DeleteProviderDeploymentRequest$,
+  DeleteProviderDeploymentResponse$,
+  DeleteProviderTenant$,
+  DeleteProviderTenantCommand,
+  DeleteProviderTenantRequest$,
+  DeleteProviderTenantResponse$,
+  DeploymentParameter$,
+  DeploymentStatus,
+  DeploymentTargets$,
+  DeploymentTargetType,
   DescribeActionTargets$,
   DescribeActionTargetsCommand,
   DescribeActionTargetsRequest$,
@@ -834,6 +855,7 @@ import {
   EnableSecurityHubV2Command,
   EnableSecurityHubV2Request$,
   EnableSecurityHubV2Response$,
+  EncryptionKeyType,
   EnumConfigurationOptions$,
   EnumListConfigurationOptions$,
   ExportDataType,
@@ -966,6 +988,14 @@ import {
   GetMembersCommand,
   GetMembersRequest$,
   GetMembersResponse$,
+  GetProviderDeployment$,
+  GetProviderDeploymentCommand,
+  GetProviderDeploymentRequest$,
+  GetProviderDeploymentResponse$,
+  GetProviderTenant$,
+  GetProviderTenantCommand,
+  GetProviderTenantRequest$,
+  GetProviderTenantResponse$,
   GetRecommendedPolicyV2$,
   GetRecommendedPolicyV2Command,
   GetRecommendedPolicyV2Request$,
@@ -1104,6 +1134,14 @@ import {
   ListOrganizationAdminAccountsCommand,
   ListOrganizationAdminAccountsRequest$,
   ListOrganizationAdminAccountsResponse$,
+  ListProviderDeployments$,
+  ListProviderDeploymentsCommand,
+  ListProviderDeploymentsRequest$,
+  ListProviderDeploymentsResponse$,
+  ListProviderTenants$,
+  ListProviderTenantsCommand,
+  ListProviderTenantsRequest$,
+  ListProviderTenantsResponse$,
   ListSecurityControlDefinitions$,
   ListSecurityControlDefinitionsCommand,
   ListSecurityControlDefinitionsRequest$,
@@ -1187,6 +1225,8 @@ import {
   paginateListInvitations,
   paginateListMembers,
   paginateListOrganizationAdminAccounts,
+  paginateListProviderDeployments,
+  paginateListProviderTenants,
   paginateListSecurityControlDefinitions,
   paginateListStandardsControlAssociations,
   ParameterConfiguration$,
@@ -1205,9 +1245,17 @@ import {
   ProductV2$,
   PropagatingVgwSetDetails$,
   ProviderConfiguration$,
+  ProviderDeploymentSummary$,
   ProviderDetail$,
+  ProviderParameter$,
   ProviderSummary$,
+  ProviderTenantSummary$,
   ProviderUpdateConfiguration$,
+  ProvisioningStatus,
+  PutProviderParameters$,
+  PutProviderParametersCommand,
+  PutProviderParametersRequest$,
+  PutProviderParametersResponse$,
   Range$,
   Recommendation$,
   RecommendationError$,
@@ -1369,6 +1417,10 @@ import {
   StartExportJobV2Command,
   StartExportJobV2Request$,
   StartExportJobV2Response$,
+  StartProviderDeployment$,
+  StartProviderDeploymentCommand,
+  StartProviderDeploymentRequest$,
+  StartProviderDeploymentResponse$,
   StatelessCustomActionDefinition$,
   StatelessCustomPublishMetricAction$,
   StatelessCustomPublishMetricActionDimension$,
@@ -1384,6 +1436,8 @@ import {
   TagResourceResponse$,
   Target$,
   TargetType,
+  TenantDataItem$,
+  TenantStatus,
   Threat$,
   ThreatIntelIndicator$,
   ThreatIntelIndicatorCategory,
@@ -1445,6 +1499,14 @@ import {
   UpdateOrganizationConfigurationCommand,
   UpdateOrganizationConfigurationRequest$,
   UpdateOrganizationConfigurationResponse$,
+  UpdateProviderDeployment$,
+  UpdateProviderDeploymentCommand,
+  UpdateProviderDeploymentRequest$,
+  UpdateProviderDeploymentResponse$,
+  UpdateProviderTenant$,
+  UpdateProviderTenantCommand,
+  UpdateProviderTenantRequest$,
+  UpdateProviderTenantResponse$,
   UpdateSecurityControl$,
   UpdateSecurityControlCommand,
   UpdateSecurityControlRequest$,
@@ -1538,6 +1600,10 @@ assert(typeof CreateInsightCommand === "function");
 assert(typeof CreateInsight$ === "object");
 assert(typeof CreateMembersCommand === "function");
 assert(typeof CreateMembers$ === "object");
+assert(typeof CreateProviderDeploymentCommand === "function");
+assert(typeof CreateProviderDeployment$ === "object");
+assert(typeof CreateProviderTenantCommand === "function");
+assert(typeof CreateProviderTenant$ === "object");
 assert(typeof CreateTicketV2Command === "function");
 assert(typeof CreateTicketV2$ === "object");
 assert(typeof DeclineInvitationsCommand === "function");
@@ -1562,6 +1628,10 @@ assert(typeof DeleteInvitationsCommand === "function");
 assert(typeof DeleteInvitations$ === "object");
 assert(typeof DeleteMembersCommand === "function");
 assert(typeof DeleteMembers$ === "object");
+assert(typeof DeleteProviderDeploymentCommand === "function");
+assert(typeof DeleteProviderDeployment$ === "object");
+assert(typeof DeleteProviderTenantCommand === "function");
+assert(typeof DeleteProviderTenant$ === "object");
 assert(typeof DescribeActionTargetsCommand === "function");
 assert(typeof DescribeActionTargets$ === "object");
 assert(typeof DescribeHubCommand === "function");
@@ -1646,6 +1716,10 @@ assert(typeof GetMasterAccountCommand === "function");
 assert(typeof GetMasterAccount$ === "object");
 assert(typeof GetMembersCommand === "function");
 assert(typeof GetMembers$ === "object");
+assert(typeof GetProviderDeploymentCommand === "function");
+assert(typeof GetProviderDeployment$ === "object");
+assert(typeof GetProviderTenantCommand === "function");
+assert(typeof GetProviderTenant$ === "object");
 assert(typeof GetRecommendedPolicyV2Command === "function");
 assert(typeof GetRecommendedPolicyV2$ === "object");
 assert(typeof GetRemediationsV2Command === "function");
@@ -1696,12 +1770,18 @@ assert(typeof ListMembersCommand === "function");
 assert(typeof ListMembers$ === "object");
 assert(typeof ListOrganizationAdminAccountsCommand === "function");
 assert(typeof ListOrganizationAdminAccounts$ === "object");
+assert(typeof ListProviderDeploymentsCommand === "function");
+assert(typeof ListProviderDeployments$ === "object");
+assert(typeof ListProviderTenantsCommand === "function");
+assert(typeof ListProviderTenants$ === "object");
 assert(typeof ListSecurityControlDefinitionsCommand === "function");
 assert(typeof ListSecurityControlDefinitions$ === "object");
 assert(typeof ListStandardsControlAssociationsCommand === "function");
 assert(typeof ListStandardsControlAssociations$ === "object");
 assert(typeof ListTagsForResourceCommand === "function");
 assert(typeof ListTagsForResource$ === "object");
+assert(typeof PutProviderParametersCommand === "function");
+assert(typeof PutProviderParameters$ === "object");
 assert(typeof RegisterConnectorV2Command === "function");
 assert(typeof RegisterConnectorV2$ === "object");
 assert(typeof StartConfigurationPolicyAssociationCommand === "function");
@@ -1710,6 +1790,8 @@ assert(typeof StartConfigurationPolicyDisassociationCommand === "function");
 assert(typeof StartConfigurationPolicyDisassociation$ === "object");
 assert(typeof StartExportJobV2Command === "function");
 assert(typeof StartExportJobV2$ === "object");
+assert(typeof StartProviderDeploymentCommand === "function");
+assert(typeof StartProviderDeployment$ === "object");
 assert(typeof TagResourceCommand === "function");
 assert(typeof TagResource$ === "object");
 assert(typeof UntagResourceCommand === "function");
@@ -1734,6 +1816,10 @@ assert(typeof UpdateInsightCommand === "function");
 assert(typeof UpdateInsight$ === "object");
 assert(typeof UpdateOrganizationConfigurationCommand === "function");
 assert(typeof UpdateOrganizationConfiguration$ === "object");
+assert(typeof UpdateProviderDeploymentCommand === "function");
+assert(typeof UpdateProviderDeployment$ === "object");
+assert(typeof UpdateProviderTenantCommand === "function");
+assert(typeof UpdateProviderTenant$ === "object");
 assert(typeof UpdateSecurityControlCommand === "function");
 assert(typeof UpdateSecurityControl$ === "object");
 assert(typeof UpdateSecurityHubConfigurationCommand === "function");
@@ -2346,6 +2432,10 @@ assert(typeof CreateInsightRequest$ === "object");
 assert(typeof CreateInsightResponse$ === "object");
 assert(typeof CreateMembersRequest$ === "object");
 assert(typeof CreateMembersResponse$ === "object");
+assert(typeof CreateProviderDeploymentRequest$ === "object");
+assert(typeof CreateProviderDeploymentResponse$ === "object");
+assert(typeof CreateProviderTenantRequest$ === "object");
+assert(typeof CreateProviderTenantResponse$ === "object");
 assert(typeof CreateTicketV2Request$ === "object");
 assert(typeof CreateTicketV2Response$ === "object");
 assert(typeof Criteria$ === "object");
@@ -2384,6 +2474,12 @@ assert(typeof DeleteInvitationsRequest$ === "object");
 assert(typeof DeleteInvitationsResponse$ === "object");
 assert(typeof DeleteMembersRequest$ === "object");
 assert(typeof DeleteMembersResponse$ === "object");
+assert(typeof DeleteProviderDeploymentRequest$ === "object");
+assert(typeof DeleteProviderDeploymentResponse$ === "object");
+assert(typeof DeleteProviderTenantRequest$ === "object");
+assert(typeof DeleteProviderTenantResponse$ === "object");
+assert(typeof DeploymentParameter$ === "object");
+assert(typeof DeploymentTargets$ === "object");
 assert(typeof DescribeActionTargetsRequest$ === "object");
 assert(typeof DescribeActionTargetsResponse$ === "object");
 assert(typeof DescribeHubRequest$ === "object");
@@ -2505,6 +2601,10 @@ assert(typeof GetMasterAccountRequest$ === "object");
 assert(typeof GetMasterAccountResponse$ === "object");
 assert(typeof GetMembersRequest$ === "object");
 assert(typeof GetMembersResponse$ === "object");
+assert(typeof GetProviderDeploymentRequest$ === "object");
+assert(typeof GetProviderDeploymentResponse$ === "object");
+assert(typeof GetProviderTenantRequest$ === "object");
+assert(typeof GetProviderTenantResponse$ === "object");
 assert(typeof GetRecommendedPolicyV2Request$ === "object");
 assert(typeof GetRecommendedPolicyV2Response$ === "object");
 assert(typeof GetRemediationsV2Request$ === "object");
@@ -2577,6 +2677,10 @@ assert(typeof ListMembersRequest$ === "object");
 assert(typeof ListMembersResponse$ === "object");
 assert(typeof ListOrganizationAdminAccountsRequest$ === "object");
 assert(typeof ListOrganizationAdminAccountsResponse$ === "object");
+assert(typeof ListProviderDeploymentsRequest$ === "object");
+assert(typeof ListProviderDeploymentsResponse$ === "object");
+assert(typeof ListProviderTenantsRequest$ === "object");
+assert(typeof ListProviderTenantsResponse$ === "object");
 assert(typeof ListSecurityControlDefinitionsRequest$ === "object");
 assert(typeof ListSecurityControlDefinitionsResponse$ === "object");
 assert(typeof ListStandardsControlAssociationsRequest$ === "object");
@@ -2624,9 +2728,14 @@ assert(typeof Product$ === "object");
 assert(typeof ProductV2$ === "object");
 assert(typeof PropagatingVgwSetDetails$ === "object");
 assert(typeof ProviderConfiguration$ === "object");
+assert(typeof ProviderDeploymentSummary$ === "object");
 assert(typeof ProviderDetail$ === "object");
+assert(typeof ProviderParameter$ === "object");
 assert(typeof ProviderSummary$ === "object");
+assert(typeof ProviderTenantSummary$ === "object");
 assert(typeof ProviderUpdateConfiguration$ === "object");
+assert(typeof PutProviderParametersRequest$ === "object");
+assert(typeof PutProviderParametersResponse$ === "object");
 assert(typeof Range$ === "object");
 assert(typeof Recommendation$ === "object");
 assert(typeof RecommendationError$ === "object");
@@ -2739,6 +2848,8 @@ assert(typeof StartConfigurationPolicyDisassociationRequest$ === "object");
 assert(typeof StartConfigurationPolicyDisassociationResponse$ === "object");
 assert(typeof StartExportJobV2Request$ === "object");
 assert(typeof StartExportJobV2Response$ === "object");
+assert(typeof StartProviderDeploymentRequest$ === "object");
+assert(typeof StartProviderDeploymentResponse$ === "object");
 assert(typeof StatelessCustomActionDefinition$ === "object");
 assert(typeof StatelessCustomPublishMetricAction$ === "object");
 assert(typeof StatelessCustomPublishMetricActionDimension$ === "object");
@@ -2749,6 +2860,7 @@ assert(typeof StringListConfigurationOptions$ === "object");
 assert(typeof TagResourceRequest$ === "object");
 assert(typeof TagResourceResponse$ === "object");
 assert(typeof Target$ === "object");
+assert(typeof TenantDataItem$ === "object");
 assert(typeof Threat$ === "object");
 assert(typeof ThreatIntelIndicator$ === "object");
 assert(typeof TrendsMetricsResult$ === "object");
@@ -2782,6 +2894,10 @@ assert(typeof UpdateInsightRequest$ === "object");
 assert(typeof UpdateInsightResponse$ === "object");
 assert(typeof UpdateOrganizationConfigurationRequest$ === "object");
 assert(typeof UpdateOrganizationConfigurationResponse$ === "object");
+assert(typeof UpdateProviderDeploymentRequest$ === "object");
+assert(typeof UpdateProviderDeploymentResponse$ === "object");
+assert(typeof UpdateProviderTenantRequest$ === "object");
+assert(typeof UpdateProviderTenantResponse$ === "object");
 assert(typeof UpdateSecurityControlRequest$ === "object");
 assert(typeof UpdateSecurityControlResponse$ === "object");
 assert(typeof UpdateSecurityHubConfigurationRequest$ === "object");
@@ -2809,6 +2925,7 @@ assert(typeof AdminStatus === "object");
 assert(typeof AllowedOperators === "object");
 assert(typeof AssociationStatus === "object");
 assert(typeof AssociationType === "object");
+assert(typeof AutoDeploymentMode === "object");
 assert(typeof AutoEnableStandards === "object");
 assert(typeof AutomationRulesActionType === "object");
 assert(typeof AutomationRulesActionTypeV2 === "object");
@@ -2830,8 +2947,11 @@ assert(typeof CspmConnectorStatus === "object");
 assert(typeof CspmEnablementStatus === "object");
 assert(typeof DateRangeComparison === "object");
 assert(typeof DateRangeUnit === "object");
+assert(typeof DeploymentStatus === "object");
+assert(typeof DeploymentTargetType === "object");
 assert(typeof DiscoveryType === "object");
 assert(typeof EnablementStatus === "object");
+assert(typeof EncryptionKeyType === "object");
 assert(typeof ExportDataType === "object");
 assert(typeof ExportFailureCode === "object");
 assert(typeof ExportStatus === "object");
@@ -2866,6 +2986,7 @@ assert(typeof OrganizationConfigurationConfigurationType === "object");
 assert(typeof OrganizationConfigurationStatus === "object");
 assert(typeof ParameterValueType === "object");
 assert(typeof Partition === "object");
+assert(typeof ProvisioningStatus === "object");
 assert(typeof RecommendationStatus === "object");
 assert(typeof RecommendationType === "object");
 assert(typeof RecordState === "object");
@@ -2900,6 +3021,7 @@ assert(typeof StandardsStatus === "object");
 assert(typeof StatusReasonCode === "object");
 assert(typeof StringFilterComparison === "object");
 assert(typeof TargetType === "object");
+assert(typeof TenantStatus === "object");
 assert(typeof ThreatIntelIndicatorCategory === "object");
 assert(typeof ThreatIntelIndicatorType === "object");
 assert(typeof TicketCreationMode === "object");
@@ -2971,6 +3093,8 @@ assert(typeof paginateListFreeTrialStatusesV2 === "function");
 assert(typeof paginateListInvitations === "function");
 assert(typeof paginateListMembers === "function");
 assert(typeof paginateListOrganizationAdminAccounts === "function");
+assert(typeof paginateListProviderDeployments === "function");
+assert(typeof paginateListProviderTenants === "function");
 assert(typeof paginateListSecurityControlDefinitions === "function");
 assert(typeof paginateListStandardsControlAssociations === "function");
 console.log(`SecurityHub index test passed.`);

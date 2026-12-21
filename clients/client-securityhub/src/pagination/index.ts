@@ -28,5 +28,7 @@ export * from "./ListFreeTrialStatusesV2Paginator";
 export * from "./ListInvitationsPaginator";
 export * from "./ListMembersPaginator";
 export * from "./ListOrganizationAdminAccountsPaginator";
+export * from "./ListProviderDeploymentsPaginator";
+export * from "./ListProviderTenantsPaginator";
 export * from "./ListSecurityControlDefinitionsPaginator";
 export * from "./ListStandardsControlAssociationsPaginator";

@@ -183,6 +183,7 @@ const _ADE = "AccessDeniedException";
 const _ADED = "AwsDmsEndpointDetails";
 const _ADEw = "AwsDmsEndpoint";
 const _ADL = "AccountDetailsList";
+const _ADM = "AutoDeploymentMode";
 const _ADRFRV = "AllowDnsResolutionFromRemoteVpc";
 const _ADRI = "AwsDmsReplicationInstance";
 const _ADRID = "AwsDmsReplicationInstanceDetails";
@@ -1063,7 +1064,9 @@ const _CAC = "CrossAccountClone";
 const _CACI = "CACertificateIdentifier";
 const _CAD = "CertificateAuthorityData";
 const _CAI = "CustomerAwsId";
+const _CAIu = "CustomerAccountId";
 const _CAR = "CreateAutomationRule";
+const _CARA = "CrossAccountRoleArns";
 const _CARR = "CreateAutomationRuleRequest";
 const _CARRr = "CreateAutomationRuleResponse";
 const _CARV = "CreateAutomationRuleV2";
@@ -1164,6 +1167,7 @@ const _CI = "CanonicalId";
 const _CIC = "CompliantInformationalCount";
 const _CIR = "CreateInsightRequest";
 const _CIRr = "CreateInsightResponse";
+const _CIa = "CapabilityId";
 const _CIi = "CidrIp";
 const _CIid = "CidrIpv6";
 const _CIl = "ClientId";
@@ -1215,6 +1219,9 @@ const _CPASo = "ConfigurationPolicyAssociationSummaries";
 const _CPAo = "ConfigurationPolicyAssociation";
 const _CPC = "CspmProviderConfiguration";
 const _CPD = "CspmProviderDetail";
+const _CPDR = "CreateProviderDeploymentRequest";
+const _CPDRr = "CreateProviderDeploymentResponse";
+const _CPDr = "CreateProviderDeployment";
 const _CPG = "ClusterParameterGroups";
 const _CPI = "ConfigurationPolicyId";
 const _CPIo = "ConfigurationPolicyIdentifier";
@@ -1225,6 +1232,9 @@ const _CPSLo = "ConfigurationPolicySummaryList";
 const _CPSo = "ConfigurationPolicySummary";
 const _CPSon = "ConfigurationPolicySummaries";
 const _CPSs = "CspmProviderSummary";
+const _CPT = "CreateProviderTenant";
+const _CPTR = "CreateProviderTenantRequest";
+const _CPTRr = "CreateProviderTenantResponse";
 const _CPUC = "CspmProviderUpdateConfiguration";
 const _CPa = "CapacityProvider";
 const _CPap = "CapacityProviders";
@@ -1307,6 +1317,7 @@ const _CUC = "CompliantUnspecifiedCount";
 const _CV = "CurrentVersion";
 const _CVEI = "ClientVpnEndpointId";
 const _CVFP = "CodeVulnerabilitiesFilePath";
+const _CVa = "CapabilityVersion";
 const _CVl = "ClusterVersion";
 const _CVo = "CodeVulnerabilities";
 const _CWEE = "CloudWatchEncryptionEnabled";
@@ -1381,6 +1392,7 @@ const _DAVR = "DeleteAggregatorV2Request";
 const _DAVRe = "DeleteAggregatorV2Response";
 const _DAe = "DefaultAction";
 const _DAel = "DeleteAt";
+const _DAep = "DeploymentArn";
 const _DBCI = "DBClusterIdentifier";
 const _DBIC = "DBInstanceClass";
 const _DBII = "DBInstanceIdentifier";
@@ -1502,25 +1514,36 @@ const _DOT = "DeleteOnTermination";
 const _DOW = "DayOfWeek";
 const _DOr = "DriverOpts";
 const _DP = "DeleteProtection";
+const _DPD = "DeleteProviderDeployment";
+const _DPDR = "DeleteProviderDeploymentRequest";
+const _DPDRe = "DeleteProviderDeploymentResponse";
 const _DPE = "DeletionProtectionEnabled";
 const _DPG = "DbParameterGroups";
 const _DPGN = "DbParameterGroupName";
+const _DPL = "DeploymentParameterList";
 const _DPLI = "DestinationPrefixListId";
 const _DPR = "DescribeProductsRequest";
 const _DPRe = "DescribeProductsResponse";
+const _DPT = "DeleteProviderTenant";
+const _DPTR = "DeleteProviderTenantRequest";
+const _DPTRe = "DeleteProviderTenantResponse";
 const _DPV = "DescribeProductsV2";
 const _DPVR = "DescribeProductsV2Request";
 const _DPVRe = "DescribeProductsV2Response";
 const _DPe = "DeletionProtection";
+const _DPep = "DeploymentParameters";
+const _DPepl = "DeploymentParameter";
 const _DPes = "DestinationPort";
 const _DPesc = "DescribeProducts";
 const _DPest = "DestinationPorts";
 const _DR = "DisableRollback";
 const _DRA = "DnsRequestAction";
+const _DRAe = "DeploymentResourceArn";
 const _DRI = "DbiResourceId";
 const _DRL = "DetailedResultsLocation";
 const _DRO = "DefaultRootObject";
 const _DRS = "DefaultRouteSettings";
+const _DRT = "DeploymentRequestToken";
 const _DRTA = "DefaultRouteTableAssociation";
 const _DRTP = "DefaultRouteTablePropagation";
 const _DRa = "DateRange";
@@ -1555,10 +1578,12 @@ const _DSHVRis = "DisableSecurityHubV2Response";
 const _DSHVi = "DisableSecurityHubV2";
 const _DSI = "DbSnapshotIdentifier";
 const _DSO = "DockerSecurityOptions";
-const _DSR = "DescribeStandardsRequest";
-const _DSRe = "DescribeStandardsResponse";
+const _DSR = "DeploymentStatusReason";
+const _DSRe = "DescribeStandardsRequest";
+const _DSRes = "DescribeStandardsResponse";
 const _DSa = "DataSources";
-const _DSe = "DescribeStandards";
+const _DSe = "DeploymentStatus";
+const _DSes = "DescribeStandards";
 const _DSn = "DnsSupport";
 const _DSns = "DnsServers";
 const _DT = "DeviceType";
@@ -1566,6 +1591,7 @@ const _DTA = "DatapointsToAlarm";
 const _DTE = "DataTraceEnabled";
 const _DTS = "DpdTimeoutSeconds";
 const _DTa = "DataType";
+const _DTe = "DeploymentTargets";
 const _DTi = "DiscoveryType";
 const _DU = "DateUpdated";
 const _DV = "DocumentationVersion";
@@ -1649,6 +1675,7 @@ const _EIx = "ExternalId";
 const _EJI = "ExportJobId";
 const _EK = "EncryptionKey";
 const _EKA = "EncryptionKeyArn";
+const _EKT = "EncryptionKeyType";
 const _EKU = "ExtendedKeyUsages";
 const _EL = "EnvironmentLinks";
 const _ELCO = "EnumListConfigurationOptions";
@@ -1816,6 +1843,7 @@ const _FPi = "FirewallPolicy";
 const _FPil = "FilePath";
 const _FPile = "FilePaths";
 const _FR = "FailureReason";
+const _FRa = "FailedReason";
 const _FRi = "FilterRules";
 const _FS = "FirstSeen";
 const _FSA = "FirstSeenAt";
@@ -1932,7 +1960,13 @@ const _GMR = "GetMembersRequest";
 const _GMRe = "GetMembersResponse";
 const _GN = "GroupName";
 const _GPC = "GcpProviderConfiguration";
+const _GPD = "GetProviderDeployment";
+const _GPDR = "GetProviderDeploymentRequest";
+const _GPDRe = "GetProviderDeploymentResponse";
 const _GPL = "GroupPolicyList";
+const _GPT = "GetProviderTenant";
+const _GPTR = "GetProviderTenantRequest";
+const _GPTRe = "GetProviderTenantResponse";
 const _GR = "GcpResource";
 const _GRPV = "GenerateRecommendedPolicyV2";
 const _GRPVR = "GenerateRecommendedPolicyV2Request";
@@ -2128,6 +2162,7 @@ const _IPpv = "Ipv4Prefix";
 const _IPpvr = "Ipv6Prefix";
 const _IR = "InstanceRequirements";
 const _IRA = "IamRoleArn";
+const _IRAn = "InvokerRoleArn";
 const _IRC = "InstalledRejectedCount";
 const _IRN = "IamRoleName";
 const _IRV = "InsightResultValue";
@@ -2196,6 +2231,8 @@ const _KAL = "KbArticleList";
 const _KAb = "KbArticle";
 const _KAbr = "KbArticles";
 const _KDKRPS = "KmsDataKeyReusePeriodSeconds";
+const _KEKA = "KmsEncryptionKeyArn";
+const _KEKI = "KmsEncryptionKeyId";
 const _KF = "KeywordFilter";
 const _KFL = "KeywordFilterList";
 const _KI = "KernelId";
@@ -2303,8 +2340,14 @@ const _LOAAR = "ListOrganizationAdminAccountsRequest";
 const _LOAARi = "ListOrganizationAdminAccountsResponse";
 const _LP = "LifecyclePolicy";
 const _LPD = "LocalPortDetails";
+const _LPDR = "ListProviderDeploymentsRequest";
+const _LPDRi = "ListProviderDeploymentsResponse";
+const _LPDi = "ListProviderDeployments";
 const _LPO = "LogPublishingOptions";
 const _LPT = "LifecyclePolicyText";
+const _LPTR = "ListProviderTenantsRequest";
+const _LPTRi = "ListProviderTenantsResponse";
+const _LPTi = "ListProviderTenants";
 const _LPi = "LinuxParameters";
 const _LR = "LinkedRegions";
 const _LRT = "LastRestoreTime";
@@ -2384,6 +2427,7 @@ const _MI = "MasterId";
 const _MIMSV = "MinimumInstanceMetadataServiceVersion";
 const _MIP = "MixedInstancesPolicy";
 const _MIa = "MaxItems";
+const _MIe = "MessageId";
 const _MIo = "MonitoringInterval";
 const _ML = "MalwareList";
 const _MLe = "MemberList";
@@ -2592,6 +2636,7 @@ const _OST = "OperationStartTime";
 const _OSv = "OverallSeverity";
 const _OU = "OwnerUid";
 const _OUI = "OrganizationalUnitId";
+const _OUIr = "OrganizationalUnitIds";
 const _OUNFE = "OrganizationalUnitNotFoundException";
 const _OV = "OutputValue";
 const _OVl = "OldValue";
@@ -2640,9 +2685,12 @@ const _PDN = "PublicDnsName";
 const _PDNO = "PrivateDnsNameOptions";
 const _PDNr = "PrivateDnsName";
 const _PDRTI = "PropagationDefaultRouteTableId";
+const _PDS = "ProviderDeploymentSummary";
+const _PDSL = "ProviderDeploymentSummaryList";
 const _PDa = "ParameterDefinition";
 const _PDar = "ParameterDefinitions";
-const _PDr = "ProcessDetails";
+const _PDr = "ProviderDeployments";
+const _PDro = "ProcessDetails";
 const _PEA = "Phase1EncryptionAlgorithms";
 const _PEAh = "Phase2EncryptionAlgorithms";
 const _PF = "ProcessorFeatures";
@@ -2664,6 +2712,7 @@ const _PIRP = "PerformanceInsightsRetentionPeriod";
 const _PIl = "PlatformIdentifier";
 const _PIo = "PolicyId";
 const _PIr = "PrincipalId";
+const _PIro = "ProductId";
 const _PK = "ProjectKey";
 const _PL = "PredicateList";
 const _PLA = "ProcessLaunchedAt";
@@ -2697,10 +2746,16 @@ const _PPA = "PortProbeAction";
 const _PPD = "PortProbeDetails";
 const _PPDL = "PortProbeDetailList";
 const _PPDo = "PortProbeDetail";
+const _PPL = "ProviderParameterList";
 const _PPP = "ProcessParentPid";
+const _PPPR = "PutProviderParametersRequest";
+const _PPPRu = "PutProviderParametersResponse";
+const _PPPu = "PutProviderParameters";
 const _PPa = "ParentPid";
 const _PPr = "ProcessPath";
 const _PPro = "ProcessPid";
+const _PProv = "ProviderParameter";
+const _PProvi = "ProviderParameters";
 const _PR = "PortRange";
 const _PRFT = "PortRangeFromTo";
 const _PRL = "PortRangeList";
@@ -2719,9 +2774,12 @@ const _PSre = "PreviousSeverity";
 const _PSro = "ProjectedSeverity";
 const _PSrob = "ProblemStatement";
 const _PSrod = "ProductSubscriptions";
+const _PSrov = "ProvisioningStatus";
 const _PT = "PercentTraffic";
 const _PTA = "ProcessTerminatedAt";
 const _PTO = "ProvisionedThroughputOverride";
+const _PTS = "ProviderTenantSummary";
+const _PTSL = "ProviderTenantSummaryList";
 const _PTa = "PackageType";
 const _PTl = "PlacementTenancy";
 const _PTr = "ProtocolType";
@@ -2731,6 +2789,7 @@ const _PTroj = "ProjectionType";
 const _PTrom = "PromotionTier";
 const _PTrop = "PropagateTags";
 const _PTrov = "ProviderType";
+const _PTrovi = "ProviderTenants";
 const _PTs = "PseudoTerminal";
 const _PU = "PosixUser";
 const _PUA = "PolicyUpdatedAt";
@@ -3236,6 +3295,7 @@ const _SIubn = "SubnetIdentifier";
 const _SK = "S3Key";
 const _SKF = "S3KeyFilter";
 const _SKP = "S3KeyPrefix";
+const _SKVPV = "SensitiveKeyValuePairValue";
 const _SL = "SeverityLabel";
 const _SLA = "SourceLayerArn";
 const _SLCO = "StringListConfigurationOptions";
@@ -3273,6 +3333,9 @@ const _SOe = "SecretOptions";
 const _SOo = "SortOrder";
 const _SP = "SpotPrice";
 const _SPA = "SamlProviderArn";
+const _SPD = "StartProviderDeployment";
+const _SPDR = "StartProviderDeploymentRequest";
+const _SPDRt = "StartProviderDeploymentResponse";
 const _SPIAC = "SecondaryPrivateIpAddressCount";
 const _SPL = "SoftwarePackageList";
 const _SPe = "SeverityProduct";
@@ -3400,7 +3463,8 @@ const _Sw = "Swappiness";
 const _T = "Type";
 const _TA = "TrailArn";
 const _TAa = "TargetArn";
-const _TAe = "TerminatedAt";
+const _TAe = "TenantArn";
+const _TAer = "TerminatedAt";
 const _TBL = "ThrottlingBurstLimit";
 const _TBV = "TargetBackupVault";
 const _TC = "TracingConfig";
@@ -3409,7 +3473,10 @@ const _TCo = "TotalCount";
 const _TCr = "TracingConfiguration";
 const _TD = "TaskData";
 const _TDA = "TaskDefinitionArn";
+const _TDI = "TenantDataItem";
+const _TDL = "TenantDataList";
 const _TDa = "TaskDefinition";
+const _TDe = "TenantData";
 const _TE = "ThrottlingException";
 const _TEA = "TargetEndpointArn";
 const _TEP = "TransitEncryptionPort";
@@ -3433,6 +3500,7 @@ const _TIIV = "ThreatIntelIndicatorValue";
 const _TIIh = "ThreatIntelIndicator";
 const _TIM = "TimeoutInMinutes";
 const _TIa = "TargetId";
+const _TIe = "TenantId";
 const _TIi = "TicketId";
 const _TK = "TagKeys";
 const _TL = "ThreatList";
@@ -3450,14 +3518,17 @@ const _TOD = "TimeOfDay";
 const _TP = "TransportProtocol";
 const _TPC = "ThreadsPerCore";
 const _TPo = "ToPort";
-const _TR = "TagResource";
+const _TR = "TargetRegions";
 const _TRA = "TaskRoleArn";
 const _TRL = "ThrottlingRateLimit";
 const _TRR = "TagResourceRequest";
 const _TRRa = "TagResourceResponse";
+const _TRa = "TagResource";
 const _TS = "TableStatus";
 const _TSB = "TableSizeBytes";
+const _TSR = "TenantStatusReason";
 const _TSU = "TicketSrcUrl";
+const _TSe = "TenantStatus";
 const _TT = "TargetType";
 const _TTN = "TargetTypeName";
 const _TTa = "TargetTypes";
@@ -3549,9 +3620,15 @@ const _UOCR = "UpdateOrganizationConfigurationRequest";
 const _UOCRp = "UpdateOrganizationConfigurationResponse";
 const _UP = "UnusedPermissions";
 const _UPC = "UserPoolConfig";
+const _UPD = "UpdateProviderDeployment";
+const _UPDR = "UpdateProviderDeploymentRequest";
+const _UPDRp = "UpdateProviderDeploymentResponse";
 const _UPI = "UserPoolId";
 const _UPL = "UserPolicyList";
 const _UPRS = "UnusedPermissionsRecommendationStep";
+const _UPT = "UpdateProviderTenant";
+const _UPTR = "UpdateProviderTenantRequest";
+const _UPTRp = "UpdateProviderTenantResponse";
 const _UR = "UpdatedReason";
 const _URN = "UserRoleName";
 const _URR = "UntagResourceRequest";
@@ -3686,6 +3763,7 @@ const _e = "error";
 const _h = "http";
 const _hE = "httpError";
 const _hQ = "httpQuery";
+const _iT = "idempotencyToken";
 const _s = "smithy.ts.sdk.synthetic.com.amazonaws.securityhub";
 const _se = "server";
 const _tK = "tagKeys";
@@ -3698,6 +3776,7 @@ import type {
   StaticListSchema,
   StaticMapSchema,
   StaticOperationSchema,
+  StaticSimpleSchema,
   StaticStructureSchema,
   StaticUnionSchema,
 } from "@smithy/types";
@@ -3825,6 +3904,7 @@ export const errorTypeRegistries = [
   _s_registry,
   n0_registry,
 ]
+var SensitiveKeyValuePairValue: StaticSimpleSchema = [0, n0, _SKVPV, 8, 0];
 export var AcceptAdministratorInvitationRequest$: StaticStructureSchema = [3, n0, _AAIR,
   0,
   [_AI, _II],
@@ -6835,6 +6915,26 @@ export var CreateMembersResponse$: StaticStructureSchema = [3, n0, _CMRr,
   [_UAnp],
   [() => ResultList]
 ];
+export var CreateProviderDeploymentRequest$: StaticStructureSchema = [3, n0, _CPDR,
+  0,
+  [_TIe, _CIa, _DTe, _TR, _IRAn, _DPep, _ADM, _CARA, _CTl, _Tags],
+  [0, 0, () => DeploymentTargets$, 64 | 0, 0, () => DeploymentParameterList, 0, 64 | 0, [0, 4], 128 | 0], 5
+];
+export var CreateProviderDeploymentResponse$: StaticStructureSchema = [3, n0, _CPDRr,
+  0,
+  [_DI, _DAep, _TIe, _PIro, _CIa, _CVa, _DTe, _TR, _DPep, _ADM, _IRAn, _DSe, _CA, _UA, _CARA, _DSR, _DRAe, _DRT, _SAt],
+  [0, 0, 0, 0, 0, 0, () => DeploymentTargets$, 64 | 0, () => DeploymentParameterList, 0, 0, 0, 5, 5, 64 | 0, 0, 0, 0, 5], 14
+];
+export var CreateProviderTenantRequest$: StaticStructureSchema = [3, n0, _CPTR,
+  0,
+  [_PIro, _TDe, _KEKI, _EKT, _CTl, _Tags],
+  [0, [() => TenantDataList, 0], 0, 0, [0, 4], 128 | 0], 1
+];
+export var CreateProviderTenantResponse$: StaticStructureSchema = [3, n0, _CPTRr,
+  0,
+  [_TIe, _TAe, _PIro, _TDe, _EKT, _TSe, _CA, _UA, _KEKA, _TSR],
+  [0, 0, 0, [() => TenantDataList, 0], 0, 0, 5, 5, 0, 0], 8
+];
 export var CreateTicketV2Request$: StaticStructureSchema = [3, n0, _CTVR,
   0,
   [_CIo, _FMU, _CTl, _Mod],
@@ -7005,6 +7105,36 @@ export var DeleteMembersResponse$: StaticStructureSchema = [3, n0, _DMRe,
   [_UAnp],
   [() => ResultList]
 ];
+export var DeleteProviderDeploymentRequest$: StaticStructureSchema = [3, n0, _DPDR,
+  0,
+  [_DI, _CTl],
+  [[0, 1], [0, { [_hQ]: _CTl, [_iT]: 1 }]], 1
+];
+export var DeleteProviderDeploymentResponse$: StaticStructureSchema = [3, n0, _DPDRe,
+  0,
+  [_DI, _DAep, _DSe, _DSR],
+  [0, 0, 0, 0], 3
+];
+export var DeleteProviderTenantRequest$: StaticStructureSchema = [3, n0, _DPTR,
+  0,
+  [_TIe, _CTl],
+  [[0, 1], [0, { [_hQ]: _CTl, [_iT]: 1 }]], 1
+];
+export var DeleteProviderTenantResponse$: StaticStructureSchema = [3, n0, _DPTRe,
+  0,
+  [_TIe, _TAe, _TSe, _TSR],
+  [0, 0, 0, 0], 3
+];
+export var DeploymentParameter$: StaticStructureSchema = [3, n0, _DPepl,
+  0,
+  [_K, _Val],
+  [0, 0], 2
+];
+export var DeploymentTargets$: StaticStructureSchema = [3, n0, _DTe,
+  0,
+  [_TT, _OUIr],
+  [0, 64 | 0], 2
+];
 export var DescribeActionTargetsRequest$: StaticStructureSchema = [3, n0, _DATRes,
   0,
   [_ATAc, _NTe, _MRa],
@@ -7075,12 +7205,12 @@ export var DescribeStandardsControlsResponse$: StaticStructureSchema = [3, n0, _
   [_Contr, _NTe],
   [() => StandardsControls, 0]
 ];
-export var DescribeStandardsRequest$: StaticStructureSchema = [3, n0, _DSR,
+export var DescribeStandardsRequest$: StaticStructureSchema = [3, n0, _DSRe,
   0,
   [_NTe, _MRa, _Provi],
   [[0, { [_hQ]: _NTe }], [1, { [_hQ]: _MRa }], [64 | 0, { [_hQ]: _Provi }]]
 ];
-export var DescribeStandardsResponse$: StaticStructureSchema = [3, n0, _DSRe,
+export var DescribeStandardsResponse$: StaticStructureSchema = [3, n0, _DSRes,
   0,
   [_Stan, _NTe],
   [() => Standards, 0]
@@ -7595,6 +7725,26 @@ export var GetMembersResponse$: StaticStructureSchema = [3, n0, _GMRe,
   [_Memb, _UAnp],
   [() => MemberList, () => ResultList]
 ];
+export var GetProviderDeploymentRequest$: StaticStructureSchema = [3, n0, _GPDR,
+  0,
+  [_DI],
+  [[0, 1]], 1
+];
+export var GetProviderDeploymentResponse$: StaticStructureSchema = [3, n0, _GPDRe,
+  0,
+  [_DI, _DAep, _TIe, _PIro, _CIa, _CVa, _DTe, _TR, _DPep, _ADM, _IRAn, _DSe, _CA, _UA, _CARA, _DSR, _DRAe, _DRT, _SAt],
+  [0, 0, 0, 0, 0, 0, () => DeploymentTargets$, 64 | 0, () => DeploymentParameterList, 0, 0, 0, 5, 5, 64 | 0, 0, 0, 0, 5], 14
+];
+export var GetProviderTenantRequest$: StaticStructureSchema = [3, n0, _GPTR,
+  0,
+  [_TIe],
+  [[0, 1]], 1
+];
+export var GetProviderTenantResponse$: StaticStructureSchema = [3, n0, _GPTRe,
+  0,
+  [_TIe, _TAe, _PIro, _TDe, _EKT, _TSe, _CA, _UA, _KEKA, _TSR],
+  [0, 0, 0, [() => TenantDataList, 0], 0, 0, 5, 5, 0, 0], 8
+];
 export var GetRecommendedPolicyV2Request$: StaticStructureSchema = [3, n0, _GRPVRet,
   0,
   [_MUe, _NTe, _MRa],
@@ -7955,6 +8105,26 @@ export var ListOrganizationAdminAccountsResponse$: StaticStructureSchema = [3, n
   [_AAdm, _NTe, _Fea],
   [() => AdminAccounts, 0, 0]
 ];
+export var ListProviderDeploymentsRequest$: StaticStructureSchema = [3, n0, _LPDR,
+  0,
+  [_TIe, _MRa, _NTe],
+  [[0, { [_hQ]: _TIe }], [1, { [_hQ]: _MRa }], [0, { [_hQ]: _NTe }]]
+];
+export var ListProviderDeploymentsResponse$: StaticStructureSchema = [3, n0, _LPDRi,
+  0,
+  [_PDr, _NTe],
+  [() => ProviderDeploymentSummaryList, 0], 1
+];
+export var ListProviderTenantsRequest$: StaticStructureSchema = [3, n0, _LPTR,
+  0,
+  [_PIro, _MRa, _NTe],
+  [[0, { [_hQ]: _PIro }], [1, { [_hQ]: _MRa }], [0, { [_hQ]: _NTe }]]
+];
+export var ListProviderTenantsResponse$: StaticStructureSchema = [3, n0, _LPTRi,
+  0,
+  [_PTrovi, _NTe],
+  [() => ProviderTenantSummaryList, 0], 1
+];
 export var ListSecurityControlDefinitionsRequest$: StaticStructureSchema = [3, n0, _LSCDR,
   0,
   [_SAta, _NTe, _MRa, _Provi],
@@ -8155,9 +8325,9 @@ export var PortRangeFromTo$: StaticStructureSchema = [3, n0, _PRFT,
   [_Fr, _To],
   [1, 1]
 ];
-export var ProcessDetails$: StaticStructureSchema = [3, n0, _PDr,
+export var ProcessDetails$: StaticStructureSchema = [3, n0, _PDro,
   0,
-  [_N, _Pat, _Pi, _PPa, _LA, _TAe],
+  [_N, _Pat, _Pi, _PPa, _LA, _TAer],
   [0, 0, 1, 1, 0, 0]
 ];
 export var Product$: StaticStructureSchema = [3, n0, _Produ,
@@ -8175,10 +8345,35 @@ export var PropagatingVgwSetDetails$: StaticStructureSchema = [3, n0, _PVSD,
   [_GI],
   [0]
 ];
+export var ProviderDeploymentSummary$: StaticStructureSchema = [3, n0, _PDS,
+  0,
+  [_DI, _DAep, _TIe, _PIro, _CIa, _CVa, _DSe, _ADM, _CA, _UA, _SAt],
+  [0, 0, 0, 0, 0, 0, 0, 0, 5, 5, 5], 10
+];
+export var ProviderParameter$: StaticStructureSchema = [3, n0, _PProv,
+  0,
+  [_K, _Val],
+  [0, [() => SensitiveKeyValuePairValue, 0]], 2
+];
 export var ProviderSummary$: StaticStructureSchema = [3, n0, _PSr,
   0,
   [_PNrov, _CSonn, _PCro],
   [0, 0, () => ProviderDetail$]
+];
+export var ProviderTenantSummary$: StaticStructureSchema = [3, n0, _PTS,
+  0,
+  [_TIe, _TAe, _PIro, _TSe, _CA, _UA, _TSR],
+  [0, 0, 0, 0, 5, 5, 0], 6
+];
+export var PutProviderParametersRequest$: StaticStructureSchema = [3, n0, _PPPR,
+  0,
+  [_MIe, _CAIu, _PSrov, _FRa, _PProvi, _CTl],
+  [[0, 1], 0, 0, 0, [() => ProviderParameterList, 0], [0, 4]], 3
+];
+export var PutProviderParametersResponse$: StaticStructureSchema = [3, n0, _PPPRu,
+  0,
+  [_MIe, _Er],
+  [0, 0], 1
 ];
 export var Range$: StaticStructureSchema = [3, n0, _Ra,
   0,
@@ -8735,6 +8930,16 @@ export var StartExportJobV2Response$: StaticStructureSchema = [3, n0, _SEJVRt,
   [_EJI],
   [0], 1
 ];
+export var StartProviderDeploymentRequest$: StaticStructureSchema = [3, n0, _SPDR,
+  0,
+  [_DI, _CTl],
+  [[0, 1], [0, 4]], 1
+];
+export var StartProviderDeploymentResponse$: StaticStructureSchema = [3, n0, _SPDRt,
+  0,
+  [_DI, _DAep, _TIe, _PIro, _CIa, _CVa, _DTe, _TR, _DPep, _ADM, _IRAn, _DSe, _CA, _UA, _CARA, _DSR, _DRAe, _DRT, _SAt],
+  [0, 0, 0, 0, 0, 0, () => DeploymentTargets$, 64 | 0, () => DeploymentParameterList, 0, 0, 0, 5, 5, 64 | 0, 0, 0, 0, 5], 14
+];
 export var StatelessCustomActionDefinition$: StaticStructureSchema = [3, n0, _SCADta,
   0,
   [_PMA],
@@ -8779,6 +8984,11 @@ export var TagResourceResponse$: StaticStructureSchema = [3, n0, _TRRa,
   0,
   [],
   []
+];
+export var TenantDataItem$: StaticStructureSchema = [3, n0, _TDI,
+  0,
+  [_K, _Val],
+  [0, [() => SensitiveKeyValuePairValue, 0]], 2
 ];
 export var Threat$: StaticStructureSchema = [3, n0, _Threa,
   0,
@@ -8945,6 +9155,26 @@ export var UpdateOrganizationConfigurationResponse$: StaticStructureSchema = [3,
   [],
   []
 ];
+export var UpdateProviderDeploymentRequest$: StaticStructureSchema = [3, n0, _UPDR,
+  0,
+  [_DI, _DTe, _TR, _DPep, _ADM, _IRAn, _CARA, _CTl],
+  [[0, 1], () => DeploymentTargets$, 64 | 0, () => DeploymentParameterList, 0, 0, 64 | 0, [0, 4]], 1
+];
+export var UpdateProviderDeploymentResponse$: StaticStructureSchema = [3, n0, _UPDRp,
+  0,
+  [_DI, _DAep, _TIe, _PIro, _CIa, _CVa, _DTe, _TR, _DPep, _ADM, _IRAn, _DSe, _CA, _UA, _CARA, _DSR, _DRAe, _DRT, _SAt],
+  [0, 0, 0, 0, 0, 0, () => DeploymentTargets$, 64 | 0, () => DeploymentParameterList, 0, 0, 0, 5, 5, 64 | 0, 0, 0, 0, 5], 14
+];
+export var UpdateProviderTenantRequest$: StaticStructureSchema = [3, n0, _UPTR,
+  0,
+  [_TIe, _KEKI, _EKT, _CTl],
+  [[0, 1], 0, 0, [0, 4]], 1
+];
+export var UpdateProviderTenantResponse$: StaticStructureSchema = [3, n0, _UPTRp,
+  0,
+  [_TIe, _TAe, _PIro, _TDe, _EKT, _TSe, _CA, _UA, _KEKA, _TSR],
+  [0, 0, 0, [() => TenantDataList, 0], 0, 0, 5, 5, 0, 0], 8
+];
 export var UpdateSecurityControlRequest$: StaticStructureSchema = [3, n0, _USCR,
   0,
   [_SCIec, _Par, _LUR],
@@ -9082,6 +9312,8 @@ var AssociatedStandardsList: StaticListSchema = [1, n0, _ASL,
 var AssociationSetList: StaticListSchema = [1, n0, _ASLs,
   0, () => AssociationSetDetails$
 ];
+var AutoDeploymentOrganizationalUnitIdList = 64 | 0;
+var AutoDeploymentRegionList = 64 | 0;
 var AutomationRulesActionListV2: StaticListSchema = [1, n0, _ARALV,
   0, () => AutomationRulesActionV2$
 ];
@@ -9589,6 +9821,7 @@ var ConnectorSummaryList: StaticListSchema = [1, n0, _CSL,
 var CriticalitySourceList: StaticListSchema = [1, n0, _CSLr,
   0, () => CriticalitySource$
 ];
+var CrossAccountRoleArnList = 64 | 0;
 var CspmConnectorSummaryList: StaticListSchema = [1, n0, _CCSL,
   0, () => CspmConnectorSummary$
 ];
@@ -9601,6 +9834,9 @@ var CvssList: StaticListSchema = [1, n0, _CLv,
 ];
 var DateFilterList: StaticListSchema = [1, n0, _DFL,
   0, () => DateFilter$
+];
+var DeploymentParameterList: StaticListSchema = [1, n0, _DPL,
+  0, () => DeploymentParameter$
 ];
 var DisabledSecurityControlIdentifierList = 64 | 0;
 var EnabledSecurityControlIdentifierList = 64 | 0;
@@ -9747,6 +9983,16 @@ var ProductsV2List: StaticListSchema = [1, n0, _PVLr,
 ];
 var PropagatingVgwSetList: StaticListSchema = [1, n0, _PVSL,
   0, () => PropagatingVgwSetDetails$
+];
+var ProviderDeploymentSummaryList: StaticListSchema = [1, n0, _PDSL,
+  0, () => ProviderDeploymentSummary$
+];
+var ProviderParameterList: StaticListSchema = [1, n0, _PPL,
+  0, [() => ProviderParameter$,
+    0]
+];
+var ProviderTenantSummaryList: StaticListSchema = [1, n0, _PTSL,
+  0, () => ProviderTenantSummary$
 ];
 var Ranges: StaticListSchema = [1, n0, _Ran,
   0, () => Range$
@@ -9934,6 +10180,10 @@ var StringFilterList: StaticListSchema = [1, n0, _SFL,
 ];
 var StringList = 64 | 0;
 var TagKeyList = 64 | 0;
+var TenantDataList: StaticListSchema = [1, n0, _TDL,
+  0, [() => TenantDataItem$,
+    0]
+];
 var ThreatIntelIndicatorList: StaticListSchema = [1, n0, _TIIL,
   0, () => ThreatIntelIndicator$
 ];
@@ -10142,6 +10392,12 @@ export var CreateInsight$: StaticOperationSchema = [9, n0, _CIre,
 export var CreateMembers$: StaticOperationSchema = [9, n0, _CMr,
   { [_h]: ["POST", "/members", 200] }, () => CreateMembersRequest$, () => CreateMembersResponse$
 ];
+export var CreateProviderDeployment$: StaticOperationSchema = [9, n0, _CPDr,
+  { [_h]: ["POST", "/providerdeployments", 201] }, () => CreateProviderDeploymentRequest$, () => CreateProviderDeploymentResponse$
+];
+export var CreateProviderTenant$: StaticOperationSchema = [9, n0, _CPT,
+  { [_h]: ["POST", "/providertenants", 201] }, () => CreateProviderTenantRequest$, () => CreateProviderTenantResponse$
+];
 export var CreateTicketV2$: StaticOperationSchema = [9, n0, _CTV,
   { [_h]: ["POST", "/ticketsv2", 200] }, () => CreateTicketV2Request$, () => CreateTicketV2Response$
 ];
@@ -10178,6 +10434,12 @@ export var DeleteInvitations$: StaticOperationSchema = [9, n0, _DIele,
 export var DeleteMembers$: StaticOperationSchema = [9, n0, _DMe,
   { [_h]: ["POST", "/members/delete", 200] }, () => DeleteMembersRequest$, () => DeleteMembersResponse$
 ];
+export var DeleteProviderDeployment$: StaticOperationSchema = [9, n0, _DPD,
+  { [_h]: ["DELETE", "/providerdeployments/{DeploymentId}", 202] }, () => DeleteProviderDeploymentRequest$, () => DeleteProviderDeploymentResponse$
+];
+export var DeleteProviderTenant$: StaticOperationSchema = [9, n0, _DPT,
+  { [_h]: ["DELETE", "/providertenants/{TenantId}", 200] }, () => DeleteProviderTenantRequest$, () => DeleteProviderTenantResponse$
+];
 export var DescribeActionTargets$: StaticOperationSchema = [9, n0, _DATes,
   { [_h]: ["POST", "/actionTargets/get", 200] }, () => DescribeActionTargetsRequest$, () => DescribeActionTargetsResponse$
 ];
@@ -10196,7 +10458,7 @@ export var DescribeProductsV2$: StaticOperationSchema = [9, n0, _DPV,
 export var DescribeSecurityHubV2$: StaticOperationSchema = [9, n0, _DSHV,
   { [_h]: ["GET", "/hubv2", 200] }, () => DescribeSecurityHubV2Request$, () => DescribeSecurityHubV2Response$
 ];
-export var DescribeStandards$: StaticOperationSchema = [9, n0, _DSe,
+export var DescribeStandards$: StaticOperationSchema = [9, n0, _DSes,
   { [_h]: ["GET", "/standards", 200] }, () => DescribeStandardsRequest$, () => DescribeStandardsResponse$
 ];
 export var DescribeStandardsControls$: StaticOperationSchema = [9, n0, _DSC,
@@ -10304,6 +10566,12 @@ export var GetMasterAccount$: StaticOperationSchema = [9, n0, _GMA,
 export var GetMembers$: StaticOperationSchema = [9, n0, _GM,
   { [_h]: ["POST", "/members/get", 200] }, () => GetMembersRequest$, () => GetMembersResponse$
 ];
+export var GetProviderDeployment$: StaticOperationSchema = [9, n0, _GPD,
+  { [_h]: ["GET", "/providerdeployments/{DeploymentId}", 200] }, () => GetProviderDeploymentRequest$, () => GetProviderDeploymentResponse$
+];
+export var GetProviderTenant$: StaticOperationSchema = [9, n0, _GPT,
+  { [_h]: ["GET", "/providertenants/{TenantId}", 200] }, () => GetProviderTenantRequest$, () => GetProviderTenantResponse$
+];
 export var GetRecommendedPolicyV2$: StaticOperationSchema = [9, n0, _GRPVe,
   { [_h]: ["GET", "/recommendedPolicyV2/{MetadataUid}", 200] }, () => GetRecommendedPolicyV2Request$, () => GetRecommendedPolicyV2Response$
 ];
@@ -10379,6 +10647,12 @@ export var ListMembers$: StaticOperationSchema = [9, n0, _LMis,
 export var ListOrganizationAdminAccounts$: StaticOperationSchema = [9, n0, _LOAA,
   { [_h]: ["GET", "/organization/admin", 200] }, () => ListOrganizationAdminAccountsRequest$, () => ListOrganizationAdminAccountsResponse$
 ];
+export var ListProviderDeployments$: StaticOperationSchema = [9, n0, _LPDi,
+  { [_h]: ["GET", "/providerdeployments", 200] }, () => ListProviderDeploymentsRequest$, () => ListProviderDeploymentsResponse$
+];
+export var ListProviderTenants$: StaticOperationSchema = [9, n0, _LPTi,
+  { [_h]: ["GET", "/providertenants", 200] }, () => ListProviderTenantsRequest$, () => ListProviderTenantsResponse$
+];
 export var ListSecurityControlDefinitions$: StaticOperationSchema = [9, n0, _LSCD,
   { [_h]: ["GET", "/securityControls/definitions", 200] }, () => ListSecurityControlDefinitionsRequest$, () => ListSecurityControlDefinitionsResponse$
 ];
@@ -10387,6 +10661,9 @@ export var ListStandardsControlAssociations$: StaticOperationSchema = [9, n0, _L
 ];
 export var ListTagsForResource$: StaticOperationSchema = [9, n0, _LTFR,
   { [_h]: ["GET", "/tags/{ResourceArn}", 200] }, () => ListTagsForResourceRequest$, () => ListTagsForResourceResponse$
+];
+export var PutProviderParameters$: StaticOperationSchema = [9, n0, _PPPu,
+  { [_h]: ["POST", "/providerparameters/{MessageId}", 200] }, () => PutProviderParametersRequest$, () => PutProviderParametersResponse$
 ];
 export var RegisterConnectorV2$: StaticOperationSchema = [9, n0, _RCV,
   { [_h]: ["POST", "/connectorsv2/register", 200] }, () => RegisterConnectorV2Request$, () => RegisterConnectorV2Response$
@@ -10400,7 +10677,10 @@ export var StartConfigurationPolicyDisassociation$: StaticOperationSchema = [9, 
 export var StartExportJobV2$: StaticOperationSchema = [9, n0, _SEJV,
   { [_h]: ["POST", "/exportjobsv2", 202] }, () => StartExportJobV2Request$, () => StartExportJobV2Response$
 ];
-export var TagResource$: StaticOperationSchema = [9, n0, _TR,
+export var StartProviderDeployment$: StaticOperationSchema = [9, n0, _SPD,
+  { [_h]: ["POST", "/providerdeployments/{DeploymentId}/start", 202] }, () => StartProviderDeploymentRequest$, () => StartProviderDeploymentResponse$
+];
+export var TagResource$: StaticOperationSchema = [9, n0, _TRa,
   { [_h]: ["POST", "/tags/{ResourceArn}", 200] }, () => TagResourceRequest$, () => TagResourceResponse$
 ];
 export var UntagResource$: StaticOperationSchema = [9, n0, _URn,
@@ -10435,6 +10715,12 @@ export var UpdateInsight$: StaticOperationSchema = [9, n0, _UIp,
 ];
 export var UpdateOrganizationConfiguration$: StaticOperationSchema = [9, n0, _UOC,
   { [_h]: ["POST", "/organization/configuration", 200] }, () => UpdateOrganizationConfigurationRequest$, () => UpdateOrganizationConfigurationResponse$
+];
+export var UpdateProviderDeployment$: StaticOperationSchema = [9, n0, _UPD,
+  { [_h]: ["PATCH", "/providerdeployments/{DeploymentId}", 200] }, () => UpdateProviderDeploymentRequest$, () => UpdateProviderDeploymentResponse$
+];
+export var UpdateProviderTenant$: StaticOperationSchema = [9, n0, _UPT,
+  { [_h]: ["PATCH", "/providertenants/{TenantId}", 200] }, () => UpdateProviderTenantRequest$, () => UpdateProviderTenantResponse$
 ];
 export var UpdateSecurityControl$: StaticOperationSchema = [9, n0, _USCp,
   { [_h]: ["PATCH", "/securityControl/update", 200] }, () => UpdateSecurityControlRequest$, () => UpdateSecurityControlResponse$

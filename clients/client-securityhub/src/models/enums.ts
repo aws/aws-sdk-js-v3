@@ -168,6 +168,19 @@ export type AssociationStatus = (typeof AssociationStatus)[keyof typeof Associat
  * @public
  * @enum
  */
+export const AutoDeploymentMode = {
+  DISABLED: "DISABLED",
+  ENABLED: "ENABLED",
+} as const;
+/**
+ * @public
+ */
+export type AutoDeploymentMode = (typeof AutoDeploymentMode)[keyof typeof AutoDeploymentMode];
+
+/**
+ * @public
+ * @enum
+ */
 export const AutoEnableStandards = {
   DEFAULT: "DEFAULT",
   NONE: "NONE",
@@ -1111,6 +1124,68 @@ export type CspmEnablementStatus = (typeof CspmEnablementStatus)[keyof typeof Cs
  * @public
  * @enum
  */
+export const DeploymentTargetType = {
+  ALL_ACCOUNTS: "ALL_ACCOUNTS",
+  ORGANIZATIONAL_UNITS: "ORGANIZATIONAL_UNITS",
+} as const;
+/**
+ * @public
+ */
+export type DeploymentTargetType = (typeof DeploymentTargetType)[keyof typeof DeploymentTargetType];
+
+/**
+ * @public
+ * @enum
+ */
+export const DeploymentStatus = {
+  CAPABILITY_PROVISIONING_COMPLETED: "CAPABILITY_PROVISIONING_COMPLETED",
+  CAPABILITY_PROVISIONING_FAILED: "CAPABILITY_PROVISIONING_FAILED",
+  CAPABILITY_PROVISIONING_IN_PROGRESS: "CAPABILITY_PROVISIONING_IN_PROGRESS",
+  DELETED: "DELETED",
+  DELETE_FAILED: "DELETE_FAILED",
+  DELETING: "DELETING",
+  DEPLOYED: "DEPLOYED",
+  DEPLOYING: "DEPLOYING",
+  DEPLOY_FAILED: "DEPLOY_FAILED",
+  PENDING_DEPLOYMENT: "PENDING_DEPLOYMENT",
+} as const;
+/**
+ * @public
+ */
+export type DeploymentStatus = (typeof DeploymentStatus)[keyof typeof DeploymentStatus];
+
+/**
+ * @public
+ * @enum
+ */
+export const EncryptionKeyType = {
+  AWS_OWNED_KEY: "AWS_OWNED_KEY",
+  CUSTOMER_MANAGED_KEY: "CUSTOMER_MANAGED_KEY",
+} as const;
+/**
+ * @public
+ */
+export type EncryptionKeyType = (typeof EncryptionKeyType)[keyof typeof EncryptionKeyType];
+
+/**
+ * @public
+ * @enum
+ */
+export const TenantStatus = {
+  DELETED: "DELETED",
+  PROVIDER_PROVISIONING_COMPLETED: "PROVIDER_PROVISIONING_COMPLETED",
+  PROVIDER_PROVISIONING_FAILED: "PROVIDER_PROVISIONING_FAILED",
+  PROVIDER_PROVISIONING_IN_PROGRESS: "PROVIDER_PROVISIONING_IN_PROGRESS",
+} as const;
+/**
+ * @public
+ */
+export type TenantStatus = (typeof TenantStatus)[keyof typeof TenantStatus];
+
+/**
+ * @public
+ * @enum
+ */
 export const TicketCreationMode = {
   DRYRUN: "DRYRUN",
 } as const;
@@ -1840,3 +1915,18 @@ export const SoftwareGroupByField = {
  * @public
  */
 export type SoftwareGroupByField = (typeof SoftwareGroupByField)[keyof typeof SoftwareGroupByField];
+
+/**
+ * @public
+ * @enum
+ */
+export const ProvisioningStatus = {
+  ACKNOWLEDGED: "ACKNOWLEDGED",
+  COMPLETED: "COMPLETED",
+  FAILED: "FAILED",
+  IN_PROGRESS: "IN_PROGRESS",
+} as const;
+/**
+ * @public
+ */
+export type ProvisioningStatus = (typeof ProvisioningStatus)[keyof typeof ProvisioningStatus];
