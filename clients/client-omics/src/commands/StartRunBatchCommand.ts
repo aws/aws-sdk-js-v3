@@ -84,6 +84,7 @@ export interface StartRunBatchCommandOutput extends StartRunBatchResponse, __Met
  *         outputBucketOwnerId: "STRING_VALUE",
  *         runTags: "<TagMap>",
  *         engineSettings: "DOCUMENT_VALUE",
+ *         parametersUri: "STRING_VALUE",
  *       },
  *     ],
  *     s3UriSettings: "STRING_VALUE",

@@ -114,6 +114,7 @@ export interface GetRunCommandOutput extends GetRunResponse, __MetadataBearer {}
  * //   outputUriPrefixMode: "STRING_VALUE",
  * //   requesterPaysEnabled: true || false,
  * //   parametersUri: "STRING_VALUE",
+ * //   resourceDigestsUri: "STRING_VALUE",
  * // };
  *
  * ```

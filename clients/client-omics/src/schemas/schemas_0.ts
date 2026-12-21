@@ -341,6 +341,7 @@ const _RMe = "RegistryMapping";
 const _RNFE = "ResourceNotFoundException";
 const _RNSE = "RangeNotSatisfiableException";
 const _RO = "ReadOptions";
+const _RRDPU = "RunResourceDigestsPresignedUrl";
 const _RS = "RunSummary";
 const _RSB = "ReferenceStreamingBlob";
 const _RSBE = "ReadSetBatchError";
@@ -628,6 +629,7 @@ const _rAeso = "resourceArns";
 const _rAu = "runArn";
 const _rC = "runConfigurations";
 const _rD = "resourceDigests";
+const _rDU = "resourceDigestsUri";
 const _rGI = "runGroupId";
 const _rI = "requestId";
 const _rIU = "runInternalUuid";
@@ -862,6 +864,7 @@ var ReadmeMarkdown: StaticSimpleSchema = [0, n0, _RM, { [_mT]: _t }, 0];
 var ReadSetPartStreamingBlob: StaticSimpleSchema = [0, n0, _RSPSB, { [_rL]: 1, [_st]: 1 }, 42];
 var ReadSetStreamingBlob: StaticSimpleSchema = [0, n0, _RSSB, { [_st]: 1 }, 42];
 var ReferenceStreamingBlob: StaticSimpleSchema = [0, n0, _RSB, { [_st]: 1 }, 42];
+var RunResourceDigestsPresignedUrl: StaticSimpleSchema = [0, n0, _RRDPU, 8, 0];
 var S3AccessPolicy: StaticSimpleSchema = [0, n0, _SAP, { [_mT]: _a }, 0];
 export var AbortMultipartReadSetUploadRequest$: StaticStructureSchema = [3, n0, _AMRSUR,
   0,
@@ -1465,8 +1468,8 @@ export var GetRunRequest$: StaticStructureSchema = [3, n0, _GRRet,
 ];
 export var GetRunResponse$: StaticStructureSchema = [3, n0, _GRRetu,
   0,
-  [_ar, _i, _cI, _cBa, _eV, _sta, _wI, _wT, _rIu, _rA, _n, _rGI, _bI, _pr, _def, _di, _pa, _sCt, _oU, _lL, _rD, _sB, _cT, _sTt, _sTto, _sM, _ta, _ac, _rMet, _fR, _lLo, _u, _rOU, _sT, _wOI, _wVN, _wU, _nM, _sSM, _co, _vC, _eS, _sP, _oUPM, _rPE, _pU],
-  [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 15, 1, 0, 0, 128 | 0, 0, 5, 5, 5, 0, 128 | 0, 0, 0, 0, () => RunLogLocation$, 0, 0, 0, 0, 0, 0, 0, 0, () => ConfigurationDetails$, () => VpcConfigResponse$, 15, 0, 0, 2, 0]
+  [_ar, _i, _cI, _cBa, _eV, _sta, _wI, _wT, _rIu, _rA, _n, _rGI, _bI, _pr, _def, _di, _pa, _sCt, _oU, _lL, _rD, _sB, _cT, _sTt, _sTto, _sM, _ta, _ac, _rMet, _fR, _lLo, _u, _rOU, _sT, _wOI, _wVN, _wU, _nM, _sSM, _co, _vC, _eS, _sP, _oUPM, _rPE, _pU, _rDU],
+  [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 15, 1, 0, 0, 128 | 0, 0, 5, 5, 5, 0, 128 | 0, 0, 0, 0, () => RunLogLocation$, 0, 0, 0, 0, 0, 0, 0, 0, () => ConfigurationDetails$, () => VpcConfigResponse$, 15, 0, 0, 2, 0, [() => RunResourceDigestsPresignedUrl, 0]]
 ];
 export var GetRunTaskRequest$: StaticStructureSchema = [3, n0, _GRTR,
   0,
@@ -1590,8 +1593,8 @@ export var ImportReferenceSourceItem$: StaticStructureSchema = [3, n0, _IRSI,
 ];
 export var InlineSetting$: StaticStructureSchema = [3, n0, _IS,
   0,
-  [_rSIu, _n, _oU, _pr, _pa, _oBOI, _rT, _eS],
-  [0, 0, 0, 1, 15, 0, 128 | 0, 15], 1
+  [_rSIu, _n, _oU, _pr, _pa, _oBOI, _rT, _eS, _pU],
+  [0, 0, 0, 1, 15, 0, 128 | 0, 15, 0], 1
 ];
 export var ListAnnotationImportJobsFilter$: StaticStructureSchema = [3, n0, _LAIJF,
   0,

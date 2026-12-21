@@ -2107,7 +2107,8 @@ export interface InlineSetting {
   priority?: number | undefined;
 
   /**
-   * Per-run workflow parameters. Merged with `defaultRunSetting.parameters`; values in this object take precedence when keys overlap.
+   * Per-run workflow parameters. Merged with `defaultRunSetting.parameters`; values in this object take precedence when keys overlap. If
+   * this entry specifies `parametersUri`, the run doesn't use `defaultRunSetting.parameters`.
    *
    * @public
    */
@@ -2134,6 +2135,22 @@ export interface InlineSetting {
    * @public
    */
   engineSettings?: __DocumentType | undefined;
+
+  /**
+   * The S3 URI of a JSON file in your bucket that contains the parameters for this run. Specify either `parameters` or `parametersUri` for
+   * this run, not both. If you specify both, only this run fails. When you specify `parametersUri`, the run uses only this file and doesn't
+   * use `defaultRunSetting.parameters`.
+   *
+   * Amazon Web Services HealthOmics validates this file in the same way that it validates the `parametersUri` field of `StartRun`. If the
+   * file isn't valid, Amazon Web Services HealthOmics fails only this run with the failure reason `INVALID_RUN_PARAMETERS`. To fix the
+   * file, check `failureReason` and `statusMessage` in the `GetRun` response, correct the file, and start the run again. For more
+   * information about permissions, limits, and other requirements, see [Amazon Web Services HealthOmics run
+   * inputs](https://docs.aws.amazon.com/omics/latest/dev/workflows-run-inputs.html) and [Amazon Web Services HealthOmics service
+   * quotas](https://docs.aws.amazon.com/omics/latest/dev/fixed-quotas.html) in the Amazon Web Services HealthOmics User Guide.
+   *
+   * @public
+   */
+  parametersUri?: string | undefined;
 }
 
 /**
@@ -4078,7 +4095,7 @@ export interface CreateWorkflowVersionResponse {
 /**
  * Shared configuration applied to all runs in a batch. Fields specified in a per-run `InlineSetting` entry override the corresponding
  * fields in this object for that run. The `parameters` and `runTags` fields are merged rather than replaced — run-specific values take
- * precedence when keys overlap.
+ * precedence when keys overlap. An entry that specifies `parametersUri` doesn't use the `parameters` of this object.
  *
  * @public
  */
@@ -6169,6 +6186,15 @@ export interface GetRunResponse {
   /**
    * The run's resource digests.
    *
+   * For a run that you started with `parametersUri`, `GetRun` returns either `resourceDigests` or `resourceDigestsUri`, never both. If the
+   * digest file of the run is 1,000,000 bytes or smaller and Amazon Web Services HealthOmics can read it, `GetRun` returns all of its
+   * digests in `resourceDigests`. If the file is larger, or Amazon Web Services HealthOmics can't read it, `GetRun` returns
+   * `resourceDigestsUri` and omits `resourceDigests`.
+   *
+   * While Amazon Web Services HealthOmics validates the parameters, or if Amazon Web Services HealthOmics has no digest file for the run,
+   * `resourceDigests` contains only the digests of container images and of the `engineConfig` file. For more information, see
+   * `resourceDigestsUri`.
+   *
    * @public
    */
   resourceDigests?: Record<string, string> | undefined;
@@ -6357,6 +6383,29 @@ export interface GetRunResponse {
    * @public
    */
   parametersUri?: string | undefined;
+
+  /**
+   * For a run that you started with `parametersUri`, a presigned HTTPS URL for a JSON file that contains the digest of every input URI of
+   * the run. The file is one JSON object that maps each input URI to its digest, in the same form as `resourceDigests`. The digest of an S3
+   * object starts with `etag:`, the digest of a container image starts with `sha256:`, and the value for an `omics://` URI is `ACTIVE`.
+   *
+   * When `GetRun` returns this field, it omits `resourceDigests`. `GetRun` omits this field when any of the following is true:
+   *
+   * - You did not start the run with `parametersUri`.
+   * - The digest file is 1,000,000 bytes or smaller and Amazon Web Services HealthOmics can read it. In this case, `GetRun` returns all of
+   *   its digests in `resourceDigests`.
+   * - Amazon Web Services HealthOmics is still validating the parameters, or validation failed.
+   * - The run started before this field was available.
+   * - Amazon Web Services HealthOmics could not record the file or create the URL.
+   *
+   * In the last three cases, `resourceDigests` contains only the digests of container images and of the `engineConfig` file.
+   *
+   * The presigned URL expires after a limited time. Call `GetRun` again to get a new URL. Treat the URL as a credential. You must not share
+   * or log it, because anyone who has it can read the file.
+   *
+   * @public
+   */
+  resourceDigestsUri?: string | undefined;
 }
 
 /**
