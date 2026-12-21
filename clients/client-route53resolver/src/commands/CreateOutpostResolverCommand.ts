@@ -25,8 +25,9 @@ export interface CreateOutpostResolverCommandOutput extends CreateOutpostResolve
 /**
  * Creates a Route 53 Resolver on an Outpost.
  *
- * > **Note:** This operation applies to first-generation Outposts only. On second-generation Outposts, Resolver is enabled by default and
- * > managed automatically by Amazon Web Services, so you don't need to create it.
+ * > **Note:** This operation applies to first-generation Outposts only. By default, Amazon Web Services doesn't set up Resolver on
+ * > second-generation Outposts. To use Resolver on a second-generation Outpost, contact Amazon Web Services Support. If your
+ * > second-generation Outpost already has Resolver, it keeps it.
  *
  * @example
  * Use a bare-bones client and the command you need to make an API call.

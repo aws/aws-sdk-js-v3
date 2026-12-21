@@ -23,7 +23,8 @@ export interface BatchDeleteFirewallRuleCommandInput extends BatchDeleteFirewall
 export interface BatchDeleteFirewallRuleCommandOutput extends BatchDeleteFirewallRuleResponse, __MetadataBearer {}
 
 /**
- * Deletes multiple DNS Firewall rules from the specified rule group.
+ * Deletes multiple DNS Firewall rules from the specified rule group. Deleting an AutoAllowlist rule also deletes its managed domain list
+ * and the domains that you allowed.
  *
  * @example
  * Use a bare-bones client and the command you need to make an API call.

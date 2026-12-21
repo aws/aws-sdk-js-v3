@@ -29,14 +29,15 @@ export interface CreateFirewallRuleCommandOutput extends CreateFirewallRuleRespo
  * - `FirewallDomainListId` — match a customer-managed or Amazon Web Services-managed domain list.
  * - `DnsThreatProtection` — match a built-in DNS Firewall Advanced threat detector (`DGA`, `DNS_TUNNELING`, or `DICTIONARY_DGA`).
  * - `FirewallRuleType` — match one of the rule-type variants: `FirewallAdvancedContentCategory`, `FirewallAdvancedThreatCategory`,
- *   `DnsThreatProtection`, `PartnerThreatProtection`, or `AutoAllowlist`. ListFirewallRuleTypes returns the first four. The
- *   `PartnerThreatProtection` variant requires an active Amazon Web Services Marketplace subscription to the named partner product.
+ *   `DnsThreatProtection`, `PartnerThreatProtection`, or `AutoAllowlist`. The `PartnerThreatProtection` variant requires an active Amazon
+ *   Web Services Marketplace subscription to the named partner product.
  *
  * For rules that require asynchronous provisioning (the `PartnerThreatProtection` and `AutoAllowlist` rule types), the rule's `Status`
  * begins at `CREATING` and transitions to `COMPLETE` once the rule is provisioned: for `PartnerThreatProtection`, when the marketplace
  * entitlement is verified, and for `AutoAllowlist`, when DNS Firewall has read the look-back window of every VPC that uses the rule
- * group, which can take hours for a rule group that many VPCs use. If provisioning fails, `Status` becomes `CREATION_FAILED` and
- * `StatusMessage` contains a human-readable reason; the rule is then immutable and must be removed with DeleteFirewallRule.
+ * group, which can take days for a rule group that thousands of VPCs use. If provisioning of a `PartnerThreatProtection` rule fails,
+ * `Status` becomes `CREATION_FAILED` and `StatusMessage` contains a human-readable reason; the rule is then immutable and must be removed
+ * with DeleteFirewallRule.
  *
  * @example
  * Use a bare-bones client and the command you need to make an API call.

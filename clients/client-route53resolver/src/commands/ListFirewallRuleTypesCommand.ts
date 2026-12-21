@@ -33,8 +33,6 @@ export interface ListFirewallRuleTypesCommandOutput extends ListFirewallRuleType
  * backs it; absence of `SubscriptionInfo` means the variant is fully managed by Amazon Web Services and requires no separate
  * subscription.
  *
- * This operation doesn't return the `AutoAllowlist` variant. Configure an AutoAllowlist rule with AutoAllowlistConfig.
- *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript

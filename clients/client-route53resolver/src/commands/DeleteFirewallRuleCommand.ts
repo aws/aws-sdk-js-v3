@@ -28,6 +28,9 @@ export interface DeleteFirewallRuleCommandOutput extends DeleteFirewallRuleRespo
  *
  * `DeleteFirewallRule` is the only operation that succeeds against a rule whose `Status` is `CREATION_FAILED`.
  *
+ * To delete an AutoAllowlist rule, identify it by `FirewallThreatProtectionId`. Deleting an AutoAllowlist rule also deletes its managed
+ * domain list and the domains that you allowed.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
