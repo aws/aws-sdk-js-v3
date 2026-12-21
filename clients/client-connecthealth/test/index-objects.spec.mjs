@@ -5,7 +5,10 @@ import {
   ActivateSubscriptionCommand,
   ActivateSubscriptionInput$,
   ActivateSubscriptionOutput$,
+  AllBaseSections$,
   ArtifactDetails$,
+  BaseSectionName,
+  BaseSectionSelection$,
   Checklist$,
   ChecklistItem$,
   ChecklistItemStatus,
@@ -248,7 +251,9 @@ assert(typeof UntagResource$ === "object");
 // structural schemas
 assert(typeof ActivateSubscriptionInput$ === "object");
 assert(typeof ActivateSubscriptionOutput$ === "object");
+assert(typeof AllBaseSections$ === "object");
 assert(typeof ArtifactDetails$ === "object");
+assert(typeof BaseSectionSelection$ === "object");
 assert(typeof Checklist$ === "object");
 assert(typeof ChecklistItem$ === "object");
 assert(typeof ClinicalNoteGenerationResult$ === "object");
@@ -350,6 +355,7 @@ assert(typeof UntagResourceInput$ === "object");
 assert(typeof UserContext$ === "object");
 assert(typeof WebAppConfiguration$ === "object");
 // enums
+assert(typeof BaseSectionName === "object");
 assert(typeof ChecklistItemStatus === "object");
 assert(typeof CustomTemplateBase === "object");
 assert(typeof DatasetStatus === "object");

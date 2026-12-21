@@ -63,12 +63,18 @@ export interface StartMedicalScribeListeningSessionCommandOutput extends StartMe
  *             },
  *             customTemplate: { // CustomTemplate
  *               templateType: "HISTORY_AND_PHYSICAL" || "GIRPP" || "DAP" || "SIRP" || "BIRP" || "BEHAVIORAL_SOAP", // required
- *               templateInstructions: [ // TemplateInstructions // required
+ *               templateInstructions: [ // TemplateInstructions
  *                 { // TemplateSectionInstruction
  *                   sectionHeader: "STRING_VALUE", // required
  *                   sectionInstruction: "STRING_VALUE", // required
  *                 },
  *               ],
+ *               baseSectionsToInclude: { // BaseSectionSelection Union: only one key present
+ *                 allSections: {},
+ *                 sectionNames: [ // SectionNameList
+ *                   "CHIEF_COMPLAINT" || "HISTORY_OF_PRESENT_ILLNESS" || "REVIEW_OF_SYSTEMS" || "PAST_MEDICAL_HISTORY" || "PAST_FAMILY_HISTORY" || "PAST_SOCIAL_HISTORY" || "PHYSICAL_EXAMINATION" || "DIAGNOSTIC_TESTING" || "ASSESSMENT" || "PLAN" || "DATA" || "GOAL" || "PROGRESS" || "INTERVENTION" || "RESPONSE" || "SITUATION" || "BEHAVIOR" || "SUBJECTIVE" || "OBJECTIVE",
+ *                 ],
+ *               },
  *             },
  *           },
  *         },

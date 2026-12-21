@@ -1,8 +1,10 @@
+const _ABS = "AllBaseSections";
 const _AD = "ArtifactDetails";
 const _ADE = "AccessDeniedException";
 const _AS = "ActivateSubscription";
 const _ASI = "ActivateSubscriptionInput";
 const _ASO = "ActivateSubscriptionOutput";
+const _BSS = "BaseSectionSelection";
 const _C = "Checklist";
 const _CD = "CreateDataset";
 const _CDI = "CreateDatasetInput";
@@ -159,12 +161,14 @@ const _aC = "audioChunk";
 const _aE = "audioEvent";
 const _aEO = "audioEndOffset";
 const _aH = "afterHours";
+const _aS = "allSections";
 const _aSI = "artifactSourceId";
 const _aT = "artifactType";
 const _aVSR = "afterVisitSummaryResult";
 const _ar = "artifacts";
 const _b = "bleeding";
 const _bAE = "binaryAudioEvent";
+const _bSTI = "baseSectionsToInclude";
 const _c = "client";
 const _cA = "createdAt";
 const _cD = "channelDefinitions";
@@ -278,6 +282,7 @@ const _sIP = "s3InputPath";
 const _sIe = "sessionId";
 const _sIec = "sectionInstruction";
 const _sIeg = "segmentId";
+const _sN = "sectionNames";
 const _sOP = "s3OutputPath";
 const _sS = "s3Sources";
 const _sSt = "streamStatus";
@@ -421,6 +426,11 @@ export var ActivateSubscriptionOutput$: StaticStructureSchema = [3, n0, _ASO,
   [_su],
   [() => SubscriptionDescription$]
 ];
+export var AllBaseSections$: StaticStructureSchema = [3, n0, _ABS,
+  0,
+  [],
+  []
+];
 export var ArtifactDetails$: StaticStructureSchema = [3, n0, _AD,
   0,
   [_oL, _st, _fR],
@@ -488,8 +498,8 @@ export var CreateWebAppConfiguration$: StaticStructureSchema = [3, n0, _CWAC,
 ];
 export var CustomTemplate$: StaticStructureSchema = [3, n0, _CT,
   0,
-  [_tT, _tI],
-  [0, [() => TemplateInstructions, 0]], 2
+  [_tT, _tI, _bSTI],
+  [0, [() => TemplateInstructions, 0], () => BaseSectionSelection$], 1
 ];
 export var CustomTemplateResponse$: StaticStructureSchema = [3, n0, _CTR,
   0,
@@ -930,6 +940,7 @@ var PeriodontalToothList: StaticListSchema = [1, n0, _PTL,
 var S3Sources: StaticListSchema = [1, n0, _SSo,
   0, () => S3Source$
 ];
+var SectionNameList = 64 | 0;
 var SubscriptionList: StaticListSchema = [1, n0, _SL,
   0, () => SubscriptionDescription$
 ];
@@ -939,6 +950,11 @@ var TemplateInstructions: StaticListSchema = [1, n0, _TI,
     0]
 ];
 var TagMap = 128 | 0;
+export var BaseSectionSelection$: StaticUnionSchema = [4, n0, _BSS,
+  0,
+  [_aS, _sN],
+  [() => AllBaseSections$, 64 | 0]
+];
 export var DatasetArtifacts$: StaticUnionSchema = [4, n0, _DA,
   0,
   [_mC],
