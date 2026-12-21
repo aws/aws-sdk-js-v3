@@ -42,6 +42,7 @@ export interface RestoreWorkspaceCommandOutput extends RestoreWorkspaceResult, _
  * const client = new WorkSpacesClient(config);
  * const input = { // RestoreWorkspaceRequest
  *   WorkspaceId: "STRING_VALUE", // required
+ *   SelectedSnapshotTimestamp: new Date("TIMESTAMP"),
  * };
  * const command = new RestoreWorkspaceCommand(input);
  * const response = await client.send(command);

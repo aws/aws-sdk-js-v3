@@ -7,6 +7,7 @@ import type {
   DeletableSamlProperty,
   EndpointEncryptionMode,
   PoolsRunningMode,
+  ResourceOwnerType,
   TargetWorkspaceState,
   Tenancy,
   UserIdentityType,
@@ -36,6 +37,121 @@ import type {
   WorkspaceProperties,
   WorkspacesPool,
 } from "./models_0";
+
+/**
+ * @public
+ */
+export interface ListWorkspaceEnforcedPoliciesRequest {
+  /**
+   * If you specify this field, the operation returns only policies with this owner: `SELF` or `AMAZON`. Omit it to return both.
+   *
+   * @public
+   */
+  Owner?: ResourceOwnerType | undefined;
+
+  /**
+   * The maximum number of items to return. Valid range: 1–100.
+   *
+   * @public
+   */
+  MaxResults?: number | undefined;
+
+  /**
+   * If you received a `NextToken` from a previous call that was paginated, provide this token to receive the next set of results.
+   *
+   * @public
+   */
+  NextToken?: string | undefined;
+}
+
+/**
+ * Summary information about a WorkSpace-enforced policy in a list.
+ *
+ * @public
+ */
+export interface WorkspaceEnforcedPolicyListSummary {
+  /**
+   * The identifier of the WorkSpace-enforced policy.
+   *
+   * @public
+   */
+  Id: string | undefined;
+
+  /**
+   * The name of the WorkSpace-enforced policy.
+   *
+   * @public
+   */
+  Name: string | undefined;
+
+  /**
+   * The owner of the WorkSpace-enforced policy:
+   *
+   * - `SELF` – Your account owns the policy.
+   * - `AMAZON` – Amazon owns the policy. You can use it, but you can't change or delete it.
+   *
+   * @public
+   */
+  Owner: ResourceOwnerType | undefined;
+}
+
+/**
+ * @public
+ */
+export interface ListWorkspaceEnforcedPoliciesResult {
+  /**
+   * The policy summaries.
+   *
+   * @public
+   */
+  PolicySummaries: WorkspaceEnforcedPolicyListSummary[] | undefined;
+
+  /**
+   * The token to use to retrieve the next page of results, or null if there are no more results.
+   *
+   * @public
+   */
+  NextToken?: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface MigrateWorkspaceRequest {
+  /**
+   * The identifier of the WorkSpace to migrate from.
+   *
+   * @public
+   */
+  SourceWorkspaceId: string | undefined;
+
+  /**
+   * The identifier of the target bundle type to migrate the WorkSpace to.
+   *
+   * @public
+   */
+  BundleId: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface MigrateWorkspaceResult {
+  /**
+   * The original identifier of the WorkSpace that is being migrated.
+   *
+   * @public
+   */
+  SourceWorkspaceId?: string | undefined;
+
+  /**
+   * The new identifier of the WorkSpace that is being migrated. If the migration does not succeed, the target WorkSpace ID will not be
+   * used, and the WorkSpace will still have the original WorkSpace ID.
+   *
+   * @public
+   */
+  TargetWorkspaceId?: string | undefined;
+}
 
 /**
  * @public
@@ -446,6 +562,14 @@ export interface RebuildRequest {
    * @public
    */
   WorkspaceId: string | undefined;
+
+  /**
+   * The time of the snapshot to rebuild the WorkSpace from. Use a `SnapshotTime` value from `RebuildSnapshots` in the
+   * `DescribeWorkspaceSnapshots` response. If you don't specify a time, WorkSpaces rebuilds the WorkSpace from its most recent snapshot.
+   *
+   * @public
+   */
+  SelectedSnapshotTimestamp?: Date | undefined;
 }
 
 /**
@@ -637,6 +761,14 @@ export interface RestoreWorkspaceRequest {
    * @public
    */
   WorkspaceId: string | undefined;
+
+  /**
+   * The time of the snapshot to restore the WorkSpace from. Use a `SnapshotTime` value from `RestoreSnapshots` in the
+   * `DescribeWorkspaceSnapshots` response. If you don't specify a time, WorkSpaces restores the WorkSpace to its last known healthy state.
+   *
+   * @public
+   */
+  SelectedSnapshotTimestamp?: Date | undefined;
 }
 
 /**

@@ -42,11 +42,47 @@ export interface DescribeWorkspaceSnapshotsCommandOutput extends DescribeWorkspa
  * //   RebuildSnapshots: [ // SnapshotList
  * //     { // Snapshot
  * //       SnapshotTime: new Date("TIMESTAMP"),
+ * //       ExpirationTime: new Date("TIMESTAMP"),
+ * //       SnapshotProperties: { // SnapshotProperties
+ * //         PropertyDifferences: [ // SnapshotPropertyDifferenceList
+ * //           { // SnapshotPropertyDifference
+ * //             PropertyName: "INSTALLED_APPLICATIONS" || "PROTOCOL_COMPATIBILITY" || "FIRMWARE_COMPATIBILITY",
+ * //             Details: { // SnapshotPropertyDifferenceDetails
+ * //               InstalledApplications: { // InstalledApplicationsDifference
+ * //                 RemovedApplications: [ // WorkSpaceApplicationSummaryList
+ * //                   { // WorkSpaceApplicationSummary
+ * //                     ApplicationId: "STRING_VALUE", // required
+ * //                     DisplayName: "STRING_VALUE",
+ * //                   },
+ * //                 ],
+ * //               },
+ * //             },
+ * //           },
+ * //         ],
+ * //       },
  * //     },
  * //   ],
  * //   RestoreSnapshots: [
  * //     {
  * //       SnapshotTime: new Date("TIMESTAMP"),
+ * //       ExpirationTime: new Date("TIMESTAMP"),
+ * //       SnapshotProperties: {
+ * //         PropertyDifferences: [
+ * //           {
+ * //             PropertyName: "INSTALLED_APPLICATIONS" || "PROTOCOL_COMPATIBILITY" || "FIRMWARE_COMPATIBILITY",
+ * //             Details: {
+ * //               InstalledApplications: {
+ * //                 RemovedApplications: [
+ * //                   {
+ * //                     ApplicationId: "STRING_VALUE", // required
+ * //                     DisplayName: "STRING_VALUE",
+ * //                   },
+ * //                 ],
+ * //               },
+ * //             },
+ * //           },
+ * //         ],
+ * //       },
  * //     },
  * //   ],
  * // };

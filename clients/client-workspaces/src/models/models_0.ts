@@ -68,6 +68,7 @@ import type {
   RunningMode,
   SamlStatusEnum,
   SessionConnectionState,
+  SnapshotPropertyName,
   StandbyWorkspaceRelationshipType,
   StorageConnectorStatusEnum,
   StorageConnectorTypeEnum,
@@ -7030,6 +7031,100 @@ export interface DescribeWorkspaceSnapshotsRequest {
 }
 
 /**
+ * Describes a WorkSpaces application that a snapshot property difference refers to.
+ *
+ * @public
+ */
+export interface WorkSpaceApplicationSummary {
+  /**
+   * The identifier of the WorkSpaces application. Use it to associate and deploy the application again after a restore.
+   *
+   * @public
+   */
+  ApplicationId: string | undefined;
+
+  /**
+   * The display name of the application. Use `ApplicationId` to identify or compare applications. This member is absent when WorkSpaces
+   * can't resolve the name.
+   *
+   * @public
+   */
+  DisplayName?: string | undefined;
+}
+
+/**
+ * Describes the applications that differ between a snapshot and the WorkSpace as it is now.
+ *
+ * @public
+ */
+export interface InstalledApplicationsDifference {
+  /**
+   * The applications that were installed when the snapshot was taken and aren't installed on the WorkSpace now. Restoring the snapshot
+   * restores the files of these applications, but it doesn't update the WorkSpaces application metadata. Associate and deploy each
+   * application again before you use it.
+   *
+   * @public
+   */
+  RemovedApplications?: WorkSpaceApplicationSummary[] | undefined;
+}
+
+/**
+ * Describes the details of a snapshot property difference. At most one member is set, and it matches `PropertyName`. No member exists for
+ * `PROTOCOL_COMPATIBILITY` or `FIRMWARE_COMPATIBILITY`.
+ *
+ * @public
+ */
+export interface SnapshotPropertyDifferenceDetails {
+  /**
+   * The details of an `INSTALLED_APPLICATIONS` difference.
+   *
+   * @public
+   */
+  InstalledApplications?: InstalledApplicationsDifference | undefined;
+}
+
+/**
+ * Describes a difference between a snapshot and the WorkSpace as it is now.
+ *
+ * @public
+ */
+export interface SnapshotPropertyDifference {
+  /**
+   * The property that differs. The possible values are:
+   *
+   * - `INSTALLED_APPLICATIONS` means that applications installed when the snapshot was taken aren't installed on the WorkSpace now.
+   * - `PROTOCOL_COMPATIBILITY` means that the streaming protocol of the WorkSpace changed after the snapshot was taken. You can use the
+   *   snapshot only to rebuild the WorkSpace.
+   * - `FIRMWARE_COMPATIBILITY` means that the firmware of the WorkSpace changed after the snapshot was taken. You can use the snapshot only
+   *   to rebuild the WorkSpace.
+   *
+   * @public
+   */
+  PropertyName?: SnapshotPropertyName | undefined;
+
+  /**
+   * The details of the difference that `PropertyName` names. This member is absent when the property has no details to report.
+   *
+   * @public
+   */
+  Details?: SnapshotPropertyDifferenceDetails | undefined;
+}
+
+/**
+ * Describes the properties of a snapshot.
+ *
+ * @public
+ */
+export interface SnapshotProperties {
+  /**
+   * The differences between the snapshot and the WorkSpace as it is now.
+   *
+   * @public
+   */
+  PropertyDifferences?: SnapshotPropertyDifference[] | undefined;
+}
+
+/**
  * Describes a snapshot.
  *
  * @public
@@ -7041,6 +7136,20 @@ export interface Snapshot {
    * @public
    */
   SnapshotTime?: Date | undefined;
+
+  /**
+   * The time when the snapshot expires. After this time, you can't use the snapshot to restore or rebuild the WorkSpace.
+   *
+   * @public
+   */
+  ExpirationTime?: Date | undefined;
+
+  /**
+   * The properties of the snapshot, including how it differs from the WorkSpace as it is now.
+   *
+   * @public
+   */
+  SnapshotProperties?: SnapshotProperties | undefined;
 }
 
 /**
@@ -8289,119 +8398,4 @@ export interface ListSupportedModelsResult {
    * @public
    */
   NextToken?: string | undefined;
-}
-
-/**
- * @public
- */
-export interface ListWorkspaceEnforcedPoliciesRequest {
-  /**
-   * If you specify this field, the operation returns only policies with this owner: `SELF` or `AMAZON`. Omit it to return both.
-   *
-   * @public
-   */
-  Owner?: ResourceOwnerType | undefined;
-
-  /**
-   * The maximum number of items to return. Valid range: 1–100.
-   *
-   * @public
-   */
-  MaxResults?: number | undefined;
-
-  /**
-   * If you received a `NextToken` from a previous call that was paginated, provide this token to receive the next set of results.
-   *
-   * @public
-   */
-  NextToken?: string | undefined;
-}
-
-/**
- * Summary information about a WorkSpace-enforced policy in a list.
- *
- * @public
- */
-export interface WorkspaceEnforcedPolicyListSummary {
-  /**
-   * The identifier of the WorkSpace-enforced policy.
-   *
-   * @public
-   */
-  Id: string | undefined;
-
-  /**
-   * The name of the WorkSpace-enforced policy.
-   *
-   * @public
-   */
-  Name: string | undefined;
-
-  /**
-   * The owner of the WorkSpace-enforced policy:
-   *
-   * - `SELF` – Your account owns the policy.
-   * - `AMAZON` – Amazon owns the policy. You can use it, but you can't change or delete it.
-   *
-   * @public
-   */
-  Owner: ResourceOwnerType | undefined;
-}
-
-/**
- * @public
- */
-export interface ListWorkspaceEnforcedPoliciesResult {
-  /**
-   * The policy summaries.
-   *
-   * @public
-   */
-  PolicySummaries: WorkspaceEnforcedPolicyListSummary[] | undefined;
-
-  /**
-   * The token to use to retrieve the next page of results, or null if there are no more results.
-   *
-   * @public
-   */
-  NextToken?: string | undefined;
-}
-
-/**
- * @public
- */
-export interface MigrateWorkspaceRequest {
-  /**
-   * The identifier of the WorkSpace to migrate from.
-   *
-   * @public
-   */
-  SourceWorkspaceId: string | undefined;
-
-  /**
-   * The identifier of the target bundle type to migrate the WorkSpace to.
-   *
-   * @public
-   */
-  BundleId: string | undefined;
-}
-
-/**
- * @public
- */
-export interface MigrateWorkspaceResult {
-  /**
-   * The original identifier of the WorkSpace that is being migrated.
-   *
-   * @public
-   */
-  SourceWorkspaceId?: string | undefined;
-
-  /**
-   * The new identifier of the WorkSpace that is being migrated. If the migration does not succeed, the target WorkSpace ID will not be
-   * used, and the WorkSpace will still have the original WorkSpace ID.
-   *
-   * @public
-   */
-  TargetWorkspaceId?: string | undefined;
 }

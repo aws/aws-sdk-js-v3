@@ -468,6 +468,7 @@ import {
   ImportWorkspaceImageResult$,
   IncompatibleApplicationsException,
   IncompatibleApplicationsException$,
+  InstalledApplicationsDifference$,
   InternalServerException,
   InternalServerException$,
   InternetFallbackProtocol,
@@ -655,6 +656,10 @@ import {
   ServiceQuotaExceededException$,
   SessionConnectionState,
   Snapshot$,
+  SnapshotProperties$,
+  SnapshotPropertyDifference$,
+  SnapshotPropertyDifferenceDetails$,
+  SnapshotPropertyName,
   StandbyWorkspace$,
   StandbyWorkspaceRelationshipType,
   StandbyWorkspacesProperties$,
@@ -753,6 +758,7 @@ import {
   WorkSpaceApplicationDeployment$,
   WorkSpaceApplicationLicenseType,
   WorkSpaceApplicationState,
+  WorkSpaceApplicationSummary$,
   WorkSpaceAssociatedResourceType,
   WorkspaceBundle$,
   WorkspaceBundleState,
@@ -1285,6 +1291,7 @@ assert(typeof ImportCustomWorkspaceImageRequest$ === "object");
 assert(typeof ImportCustomWorkspaceImageResult$ === "object");
 assert(typeof ImportWorkspaceImageRequest$ === "object");
 assert(typeof ImportWorkspaceImageResult$ === "object");
+assert(typeof InstalledApplicationsDifference$ === "object");
 assert(typeof IosClientBrandingAttributes$ === "object");
 assert(typeof IosImportClientBrandingAttributes$ === "object");
 assert(typeof IpRuleItem$ === "object");
@@ -1357,6 +1364,9 @@ assert(typeof RootStorage$ === "object");
 assert(typeof SamlProperties$ === "object");
 assert(typeof SelfservicePermissions$ === "object");
 assert(typeof Snapshot$ === "object");
+assert(typeof SnapshotProperties$ === "object");
+assert(typeof SnapshotPropertyDifference$ === "object");
+assert(typeof SnapshotPropertyDifferenceDetails$ === "object");
 assert(typeof StandbyWorkspace$ === "object");
 assert(typeof StandbyWorkspacesProperties$ === "object");
 assert(typeof StartAgenticAccountSetupRequest$ === "object");
@@ -1406,6 +1416,7 @@ assert(typeof WorkspaceAgenticContext$ === "object");
 assert(typeof WorkspaceAgentRuntime$ === "object");
 assert(typeof WorkSpaceApplication$ === "object");
 assert(typeof WorkSpaceApplicationDeployment$ === "object");
+assert(typeof WorkSpaceApplicationSummary$ === "object");
 assert(typeof WorkspaceBundle$ === "object");
 assert(typeof WorkspaceConnectionStatus$ === "object");
 assert(typeof WorkspaceCreationProperties$ === "object");
@@ -1497,6 +1508,7 @@ assert(typeof ResourceOwnerType === "object");
 assert(typeof RunningMode === "object");
 assert(typeof SamlStatusEnum === "object");
 assert(typeof SessionConnectionState === "object");
+assert(typeof SnapshotPropertyName === "object");
 assert(typeof StandbyWorkspaceRelationshipType === "object");
 assert(typeof StorageConnectorStatusEnum === "object");
 assert(typeof StorageConnectorTypeEnum === "object");

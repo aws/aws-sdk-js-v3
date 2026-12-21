@@ -44,6 +44,7 @@ export interface RebuildWorkspacesCommandOutput extends RebuildWorkspacesResult,
  *   RebuildWorkspaceRequests: [ // RebuildWorkspaceRequests // required
  *     { // RebuildRequest
  *       WorkspaceId: "STRING_VALUE", // required
+ *       SelectedSnapshotTimestamp: new Date("TIMESTAMP"),
  *     },
  *   ],
  * };
@@ -66,6 +67,10 @@ export interface RebuildWorkspacesCommandOutput extends RebuildWorkspacesResult,
  * @see {@link RebuildWorkspacesCommandInput} for command's `input` shape.
  * @see {@link RebuildWorkspacesCommandOutput} for command's `response` shape.
  * @see {@link WorkSpacesClientResolvedConfig | config} for WorkSpacesClient's `config` shape.
+ *
+ * @throws {@link AccessDeniedException} (client fault)
+ *
+ * The user is not authorized to access a resource.
  *
  * @throws {@link OperationNotSupportedException} (client fault)
  *

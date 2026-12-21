@@ -341,7 +341,8 @@ const _DIGi = "DisassociateIpGroups";
 const _DIi = "DirectoryIds";
 const _DL = "DirectoryList";
 const _DN = "DomainName";
-const _DNi = "DirectoryName";
+const _DNi = "DisplayName";
+const _DNir = "DirectoryName";
 const _DO = "DefaultOu";
 const _DR = "DataReplication";
 const _DRS = "DataReplicationSettings";
@@ -429,6 +430,7 @@ const _DWS = "DescribeWorkspaceSnapshots";
 const _DWSR = "DescribeWorkspaceSnapshotsRequest";
 const _DWSRe = "DescribeWorkspaceSnapshotsResult";
 const _De = "Deployment";
+const _Det = "Details";
 const _Di = "Directories";
 const _E = "Errors";
 const _EC = "ErrorCode";
@@ -483,7 +485,9 @@ const _GIr = "GroupId";
 const _GN = "GroupName";
 const _I = "Id";
 const _IA = "InstanceArn";
+const _IAD = "InstalledApplicationsDifference";
 const _IAE = "IncompatibleApplicationsException";
+const _IAn = "InstalledApplications";
 const _IAp = "IpAddress";
 const _IApv = "Ipv6Address";
 const _IBII = "ImageBuilderInstanceId";
@@ -650,11 +654,13 @@ const _PAFE = "PolicyApplyFailedException";
 const _PB = "PolicyBody";
 const _PCSWR = "PendingCreateStandbyWorkspacesRequest";
 const _PCSWRL = "PendingCreateStandbyWorkspacesRequestList";
+const _PD = "PropertyDifferences";
 const _PI = "PolicyId";
 const _PIo = "PolicyIds";
 const _PIoo = "PoolId";
 const _PIool = "PoolIds";
 const _PN = "PoolName";
+const _PNr = "PropertyName";
 const _PP = "ProgressPercentage";
 const _PPr = "PreferredProtocol";
 const _PR = "PrimaryRegion";
@@ -671,6 +677,7 @@ const _Pr = "Protocol";
 const _Pro = "Protocols";
 const _QC = "QuotaCode";
 const _R = "Result";
+const _RA = "RemovedApplications";
 const _RAE = "ResourceAssociatedException";
 const _RAEE = "ResourceAlreadyExistsException";
 const _RALI = "RejectAccountLinkInvitation";
@@ -745,7 +752,11 @@ const _SLn = "SnapshotList";
 const _SM = "StateMessage";
 const _SOSN = "SupportedOperatingSystemNames";
 const _SP = "SamlProperties";
+const _SPD = "SnapshotPropertyDifference";
+const _SPDD = "SnapshotPropertyDifferenceDetails";
+const _SPDL = "SnapshotPropertyDifferenceList";
 const _SPe = "SelfservicePermissions";
+const _SPn = "SnapshotProperties";
 const _SPt = "StreamingProperties";
 const _SQEE = "ServiceQuotaExceededException";
 const _SR = "StateReason";
@@ -754,6 +765,7 @@ const _SRo = "SourceRegion";
 const _SRt = "StartRequest";
 const _SRto = "StopRequest";
 const _SS = "SyncStatus";
+const _SST = "SelectedSnapshotTimestamp";
 const _ST = "StartTime";
 const _STe = "ServerType";
 const _STn = "SnapshotTime";
@@ -905,6 +917,8 @@ const _WS = "WorkspaceState";
 const _WSA = "WorkSpaceApplication";
 const _WSAD = "WorkSpaceApplicationDeployment";
 const _WSAL = "WorkSpaceApplicationList";
+const _WSAS = "WorkSpaceApplicationSummary";
+const _WSASL = "WorkSpaceApplicationSummaryList";
 const _WSGI = "WorkspaceSecurityGroupId";
 const _WT = "WorkspaceType";
 const _Wo = "Workspace";
@@ -2286,6 +2300,11 @@ export var ImportWorkspaceImageResult$: StaticStructureSchema = [3, n0, _IWIRm,
   [_II],
   [0]
 ];
+export var InstalledApplicationsDifference$: StaticStructureSchema = [3, n0, _IAD,
+  0,
+  [_RA],
+  [() => WorkSpaceApplicationSummaryList]
+];
 export var IosClientBrandingAttributes$: StaticStructureSchema = [3, n0, _ICBA,
   0,
   [_LU, _LUo, _LUog, _SE, _SL, _FPL, _LM],
@@ -2568,8 +2587,8 @@ export var RebootWorkspacesResult$: StaticStructureSchema = [3, n0, _RWReb,
 ];
 export var RebuildRequest$: StaticStructureSchema = [3, n0, _RRe,
   0,
-  [_WI],
-  [0], 1
+  [_WI, _SST],
+  [0, 4], 1
 ];
 export var RebuildWorkspacesRequest$: StaticStructureSchema = [3, n0, _RWRebu,
   0,
@@ -2608,8 +2627,8 @@ export var RelatedWorkspaceProperties$: StaticStructureSchema = [3, n0, _RWP,
 ];
 export var RestoreWorkspaceRequest$: StaticStructureSchema = [3, n0, _RWRes,
   0,
-  [_WI],
-  [0], 1
+  [_WI, _SST],
+  [0, 4], 1
 ];
 export var RestoreWorkspaceResult$: StaticStructureSchema = [3, n0, _RWRest,
   0,
@@ -2643,8 +2662,23 @@ export var SelfservicePermissions$: StaticStructureSchema = [3, n0, _SPe,
 ];
 export var Snapshot$: StaticStructureSchema = [3, n0, _Sn,
   0,
-  [_STn],
-  [4]
+  [_STn, _ET, _SPn],
+  [4, 4, () => SnapshotProperties$]
+];
+export var SnapshotProperties$: StaticStructureSchema = [3, n0, _SPn,
+  0,
+  [_PD],
+  [() => SnapshotPropertyDifferenceList]
+];
+export var SnapshotPropertyDifference$: StaticStructureSchema = [3, n0, _SPD,
+  0,
+  [_PNr, _Det],
+  [0, () => SnapshotPropertyDifferenceDetails$]
+];
+export var SnapshotPropertyDifferenceDetails$: StaticStructureSchema = [3, n0, _SPDD,
+  0,
+  [_IAn],
+  [() => InstalledApplicationsDifference$]
 ];
 export var StandbyWorkspace$: StaticStructureSchema = [3, n0, _SWt,
   0,
@@ -2891,6 +2925,11 @@ export var WorkSpaceApplicationDeployment$: StaticStructureSchema = [3, n0, _WSA
   [_Ass],
   [() => WorkspaceResourceAssociationList]
 ];
+export var WorkSpaceApplicationSummary$: StaticStructureSchema = [3, n0, _WSAS,
+  0,
+  [_AI, _DNi],
+  [0, 0], 1
+];
 export var WorkspaceBundle$: StaticStructureSchema = [3, n0, _WB,
   0,
   [_BI, _N, _O, _D, _II, _RS, _US, _CTom, _LUT, _CTr, _St, _BTu],
@@ -2908,7 +2947,7 @@ export var WorkspaceCreationProperties$: StaticStructureSchema = [3, n0, _WCP,
 ];
 export var WorkspaceDirectory$: StaticStructureSchema = [3, n0, _WD,
   0,
-  [_DI, _Al, _DNi, _RC, _SI, _DIA, _DIAn, _CUN, _IRIa, _DT, _WSGI, _St, _WCP, _iGI, _WAP, _Te, _SPe, _SP, _CBAP, _EEM, _MEC, _WDNo, _WDD, _UIT, _WT, _IDCC, _ADC, _SPt, _WOUM, _EM],
+  [_DI, _Al, _DNir, _RC, _SI, _DIA, _DIAn, _CUN, _IRIa, _DT, _WSGI, _St, _WCP, _iGI, _WAP, _Te, _SPe, _SP, _CBAP, _EEM, _MEC, _WDNo, _WDD, _UIT, _WT, _IDCC, _ADC, _SPt, _WOUM, _EM],
   [0, 0, 0, 0, 64 | 0, 64 | 0, 64 | 0, 0, 0, 0, 0, 0, () => DefaultWorkspaceCreationProperties$, 64 | 0, () => WorkspaceAccessProperties$, 0, () => SelfservicePermissions$, () => SamlProperties$, () => CertificateBasedAuthProperties$, 0, () => MicrosoftEntraConfig$, 0, 0, 0, 0, () => IDCConfig$, () => ActiveDirectoryConfig$, () => StreamingProperties$, 0, 0]
 ];
 export var WorkspaceEnforcedPolicy$: StaticStructureSchema = [3, n0, _WEP,
@@ -3168,6 +3207,9 @@ var ResourceIdList = 64 | 0;
 var SnapshotList: StaticListSchema = [1, n0, _SLn,
   0, () => Snapshot$
 ];
+var SnapshotPropertyDifferenceList: StaticListSchema = [1, n0, _SPDL,
+  0, () => SnapshotPropertyDifference$
+];
 var StandbyWorkspacesList: StaticListSchema = [1, n0, _SWL,
   0, () => StandbyWorkspace$
 ];
@@ -3205,6 +3247,9 @@ var WorkspaceAgenticContextList: StaticListSchema = [1, n0, _WACLo,
 var WorkSpaceApplicationIdList = 64 | 0;
 var WorkSpaceApplicationList: StaticListSchema = [1, n0, _WSAL,
   0, () => WorkSpaceApplication$
+];
+var WorkSpaceApplicationSummaryList: StaticListSchema = [1, n0, _WSASL,
+  0, () => WorkSpaceApplicationSummary$
 ];
 var WorkSpaceAssociatedResourceTypeList = 64 | 0;
 var WorkspaceConnectionStatusList: StaticListSchema = [1, n0, _WCSL,

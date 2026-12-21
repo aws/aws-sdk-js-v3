@@ -1410,6 +1410,20 @@ export type WorkspaceImageErrorDetailCode =
  * @public
  * @enum
  */
+export const SnapshotPropertyName = {
+  FIRMWARE_COMPATIBILITY: "FIRMWARE_COMPATIBILITY",
+  INSTALLED_APPLICATIONS: "INSTALLED_APPLICATIONS",
+  PROTOCOL_COMPATIBILITY: "PROTOCOL_COMPATIBILITY",
+} as const;
+/**
+ * @public
+ */
+export type SnapshotPropertyName = (typeof SnapshotPropertyName)[keyof typeof SnapshotPropertyName];
+
+/**
+ * @public
+ * @enum
+ */
 export const DescribeWorkspacesPoolsFilterName = {
   POOLNAME: "PoolName",
 } as const;
