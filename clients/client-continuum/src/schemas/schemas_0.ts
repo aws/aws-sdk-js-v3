@@ -72,6 +72,7 @@ const _CSCPERr = "CreateSupplyChainPolicyExceptionResponse";
 const _CSCPR = "CreateSupplyChainPolicyRequest";
 const _CSCPRr = "CreateSupplyChainPolicyResponse";
 const _CSD = "CodeScanData";
+const _CSR = "CodeSourceRepository";
 const _CSS = "CodeScanSummary";
 const _CSSo = "CodeScanSummaries";
 const _CSo = "CollectorSummaries";
@@ -148,6 +149,7 @@ const _GE = "GetEnvironment";
 const _GEI = "GetEnvironmentInput";
 const _GEO = "GetEnvironmentOutput";
 const _GHAC = "GitHubAuthorizationConfiguration";
+const _GHAT = "GitHubAccessToken";
 const _GHC = "GitHubConfiguration";
 const _GHD = "GitHubDetails";
 const _GHT = "GitHubTarget";
@@ -538,14 +540,14 @@ const _ap = "application";
 const _ar = "arn";
 const _au = "authorization";
 const _aut = "authentication";
-const _b = "body";
+const _b = "branch";
 const _bA = "baselineArn";
 const _bR = "blockingReason";
 const _bRl = "blastRadius";
 const _ba = "basis";
 const _bar = "barriers";
 const _be = "before";
-const _br = "branch";
+const _bo = "body";
 const _bu = "bucket";
 const _c = "client";
 const _cA = "collectorArn";
@@ -583,6 +585,7 @@ const _cRA = "configRecorderArn";
 const _cRS = "codeRemediationStrategy";
 const _cRT = "codeRemediationTask";
 const _cRo = "confidenceReasoning";
+const _cS = "commitSha";
 const _cSB = "contentSizeBytes";
 const _cT = "clientToken";
 const _cTo = "contextType";
@@ -831,13 +834,14 @@ const _ph = "phase";
 const _po = "policy";
 const _pol = "policies";
 const _pos = "posture";
-const _pr = "preconditions";
-const _pre = "prefix";
+const _pr = "provider";
+const _pre = "preconditions";
+const _pref = "prefix";
 const _prer = "prerequisites";
 const _pro = "producer";
 const _pu = "purl";
 const _qC = "quotaCode";
-const _r = "reason";
+const _r = "repository";
 const _rA = "reportedAt";
 const _rAe = "resourceArn";
 const _rAec = "receivedAt";
@@ -868,7 +872,7 @@ const _rTe = "resourceType";
 const _rU = "redirectUrl";
 const _ra = "rationale";
 const _raw = "raw";
-const _re = "repository";
+const _re = "reason";
 const _rea = "reasoning";
 const _rec = "recommendation";
 const _ref = "reference";
@@ -908,6 +912,7 @@ const _sR = "serviceRole";
 const _sRI = "scanRunId";
 const _sRe = "severityReasoning";
 const _sRk = "skippedReasons";
+const _sRo = "sourceRepository";
 const _sRt = "statusReason";
 const _sRu = "subjectRef";
 const _sS = "s3Sources";
@@ -1004,6 +1009,7 @@ const _ve = "verdict";
 const _vp = "vpcs";
 const _vu = "vulnerabilities";
 const _wD = "workingDirectory";
+const _wN = "workspaceName";
 const n0 = "com.amazonaws.continuum";
 
 // smithy-typescript generated code
@@ -1086,6 +1092,7 @@ export const errorTypeRegistries = [
   n0_registry,
 ]
 var AuthorizationCode: StaticSimpleSchema = [0, n0, _AC, 8, 0];
+var GitHubAccessToken: StaticSimpleSchema = [0, n0, _GHAT, 8, 0];
 var GitLabAccessToken: StaticSimpleSchema = [0, n0, _GLAT, 8, 0];
 var IntegrationS3ExternalId: StaticSimpleSchema = [0, n0, _ISEI, 8, 0];
 var KubernetesClusterExternalId: StaticSimpleSchema = [0, n0, _KCEI, 8, 0];
@@ -1236,6 +1243,11 @@ export var CodeScanSummary$: StaticStructureSchema = [3, n0, _CSS,
   [_sRI, _st, _o, _cAr, _cAo, _fM, _fS],
   [0, 0, 0, 5, 5, 0, 0], 4
 ];
+export var CodeSourceRepository$: StaticStructureSchema = [3, n0, _CSR,
+  0,
+  [_iI, _pr, _r, _wN, _cS, _b],
+  [0, 0, 0, 0, 0, 0], 4
+];
 export var CollectorDetails$: StaticStructureSchema = [3, n0, _CD,
   0,
   [_cDARA],
@@ -1318,7 +1330,7 @@ export var CreatePackageDecisionRequest$: StaticStructureSchema = [3, n0, _CPDR,
 ];
 export var CreatePackageDecisionResponse$: StaticStructureSchema = [3, n0, _CPDRr,
   0,
-  [_dI, _cP, _eAv, _eAn, _eM, _r],
+  [_dI, _cP, _eAv, _eAn, _eM, _re],
   [0, 0, 0, 0, 0, 0], 6
 ];
 export var CreatePentestInput$: StaticStructureSchema = [3, n0, _CPI,
@@ -1378,7 +1390,7 @@ export var DeleteIntegrationInput$: StaticStructureSchema = [3, n0, _DII,
 ];
 export var DeletePentestFailure$: StaticStructureSchema = [3, n0, _DPF,
   0,
-  [_pIe, _r],
+  [_pIe, _re],
   [0, 0]
 ];
 export var DeleteSupplyChainPolicyExceptionRequest$: StaticStructureSchema = [3, n0, _DSCPER,
@@ -1438,7 +1450,7 @@ export var EnvironmentNetworkConfiguration$: StaticStructureSchema = [3, n0, _EN
 ];
 export var EnvironmentRepositorySource$: StaticStructureSchema = [3, n0, _ERS,
   0,
-  [_iI, _re, _dB],
+  [_iI, _r, _dB],
   [0, 0, 0], 2
 ];
 export var EnvironmentS3IntegrationSource$: StaticStructureSchema = [3, n0, _ESIS,
@@ -1478,12 +1490,12 @@ export var FindingResource$: StaticStructureSchema = [3, n0, _FR,
 ];
 export var FindingSummary$: StaticStructureSchema = [3, n0, _FS,
   0,
-  [_fIi, _fA, _eI, _so, _sFI, _rA, _st, _sUA, _cAr, _ty, _ti, _sev, _sRI, _sM, _dR, _dRi, _dOII, _cII, _cAo, _ca, _fP, _nPR],
-  [0, 0, 0, 0, 0, 5, 0, 5, 5, 0, 0, 0, 0, 0, 0, 0, 0, 0, 5, 0, 0, 0], 12
+  [_fIi, _fA, _eI, _so, _sFI, _rA, _st, _sUA, _cAr, _ty, _ti, _sev, _sRI, _sM, _dR, _dRi, _dOII, _cII, _cAo, _sRo, _ca, _fP, _nPR],
+  [0, 0, 0, 0, 0, 5, 0, 5, 5, 0, 0, 0, 0, 0, 0, 0, 0, 0, 5, () => CodeSourceRepository$, 0, 0, 0], 12
 ];
 export var FindingValidation$: StaticStructureSchema = [3, n0, _FV,
   0,
-  [_ve, _bR, _conf, _ra, _sA, _mC, _pr, _ev],
+  [_ve, _bR, _conf, _ra, _sA, _mC, _pre, _ev],
   [0, 0, 1, 0, 0, 64 | 0, 64 | 0, () => FindingEvidenceList], 1
 ];
 export var FindingVulnerability$: StaticStructureSchema = [3, n0, _FVi,
@@ -1503,8 +1515,8 @@ export var GetCodeFindingInput$: StaticStructureSchema = [3, n0, _GCFI,
 ];
 export var GetCodeFindingOutput$: StaticStructureSchema = [3, n0, _GCFO,
   0,
-  [_ty, _ti, _sev, _fIi, _fA, _eI, _so, _sFI, _rA, _st, _sUA, _cAr, _su, _dD, _ca, _sCu, _cIwe, _oC, _mi, _fP, _lN, _cIv, _cBS, _aP, _vCu, _rI, _sTR, _val, _eL, _mT, _rR, _oCc, _oSV, _pN, _pVN, _pV, _sSo, _sSI, _fSA, _fT, _vu, _res, _pos, _sRI, _sM, _dR, _dRi, _dOII, _cII, _cAo, _nPR],
-  [0, 0, 0, 0, 0, 0, 0, 0, 5, 0, 5, 5, 0, 0, 0, 0, 64 | 0, 0, 0, 0, 1, 0, 1, () => AffectedPackageList, 0, 64 | 0, 64 | 0, () => FindingValidation$, 1, 64 | 0, 64 | 0, 0, 0, 0, 0, 0, 0, 1, 5, 64 | 0, () => FindingVulnerabilityList, () => FindingResourceList, () => FindingPosture$, 0, 0, 0, 0, 0, 0, 5, 0], 12
+  [_ty, _ti, _sev, _fIi, _fA, _eI, _so, _sFI, _rA, _st, _sUA, _cAr, _su, _dD, _ca, _sCu, _cIwe, _oC, _mi, _fP, _lN, _cIv, _cBS, _aP, _vCu, _rI, _sTR, _val, _eL, _mT, _rR, _oCc, _oSV, _pN, _pVN, _pV, _sSo, _sSI, _fSA, _fT, _vu, _res, _pos, _sRI, _sM, _dR, _dRi, _dOII, _cII, _cAo, _sRo, _nPR],
+  [0, 0, 0, 0, 0, 0, 0, 0, 5, 0, 5, 5, 0, 0, 0, 0, 64 | 0, 0, 0, 0, 1, 0, 1, () => AffectedPackageList, 0, 64 | 0, 64 | 0, () => FindingValidation$, 1, 64 | 0, 64 | 0, 0, 0, 0, 0, 0, 0, 1, 5, 64 | 0, () => FindingVulnerabilityList, () => FindingResourceList, () => FindingPosture$, 0, 0, 0, 0, 0, 0, 5, () => CodeSourceRepository$, 0], 12
 ];
 export var GetCodeIssueArtifactInput$: StaticStructureSchema = [3, n0, _GCIAI,
   0,
@@ -1513,7 +1525,7 @@ export var GetCodeIssueArtifactInput$: StaticStructureSchema = [3, n0, _GCIAI,
 ];
 export var GetCodeIssueArtifactOutput$: StaticStructureSchema = [3, n0, _GCIAO,
   0,
-  [_aI, _aT, _mTe, _b, _pro, _cAr, _me],
+  [_aI, _aT, _mTe, _bo, _pro, _cAr, _me],
   [0, 0, 0, () => IssueArtifactBody$, () => IssueArtifactProducerSummary$, 5, 15], 6
 ];
 export var GetCodeIssueInput$: StaticStructureSchema = [3, n0, _GCII,
@@ -1523,8 +1535,8 @@ export var GetCodeIssueInput$: StaticStructureSchema = [3, n0, _GCII,
 ];
 export var GetCodeIssueOutput$: StaticStructureSchema = [3, n0, _GCIO,
   0,
-  [_iIs, _iAs, _n, _sy, _fI, _st, _sUA, _cAr, _sev, _conf, _sRe, _su, _ph, _sRt, _sM, _uA, _eAvi, _pD],
-  [0, 0, 0, 0, 64 | 0, 0, 5, 5, 0, 1, 0, 0, 0, 0, 0, 5, 0, () => IssuePatchDelivery$], 8
+  [_iIs, _iAs, _n, _sy, _fI, _st, _sUA, _cAr, _sRo, _sev, _conf, _sRe, _su, _ph, _sRt, _sM, _uA, _eAvi, _pD],
+  [0, 0, 0, 0, 64 | 0, 0, 5, 5, () => CodeSourceRepository$, 0, 1, 0, 0, 0, 0, 0, 5, 0, () => IssuePatchDelivery$], 8
 ];
 export var GetCodeScanInput$: StaticStructureSchema = [3, n0, _GCSI,
   0,
@@ -1583,7 +1595,7 @@ export var GetPackageDecisionRequest$: StaticStructureSchema = [3, n0, _GPDR,
 ];
 export var GetPackageDecisionResponse$: StaticStructureSchema = [3, n0, _GPDRe,
   0,
-  [_dI, _eAva, _cAo, _cP, _eAv, _eAn, _eM, _r],
+  [_dI, _eAva, _cAo, _cP, _eAv, _eAn, _eM, _re],
   [0, 5, 5, 0, 0, 0, 0, 0], 8
 ];
 export var GetResourcePolicyInput$: StaticStructureSchema = [3, n0, _GRPI,
@@ -1643,8 +1655,8 @@ export var GitHubAuthorizationConfiguration$: StaticStructureSchema = [3, n0, _G
 ];
 export var GitHubConfiguration$: StaticStructureSchema = [3, n0, _GHC,
   0,
-  [_au, _oN],
-  [[() => GitHubAuthorizationConfiguration$, 0], 0]
+  [_au, _oN, _aTc],
+  [[() => GitHubAuthorizationConfiguration$, 0], 0, [() => GitHubAccessToken, 0]]
 ];
 export var GitHubDetails$: StaticStructureSchema = [3, n0, _GHD,
   0,
@@ -1653,7 +1665,7 @@ export var GitHubDetails$: StaticStructureSchema = [3, n0, _GHD,
 ];
 export var GitHubTarget$: StaticStructureSchema = [3, n0, _GHT,
   0,
-  [_ow, _re, _pRN, _hS],
+  [_ow, _r, _pRN, _hS],
   [0, 0, 1, 0], 2
 ];
 export var GitLabConfiguration$: StaticStructureSchema = [3, n0, _GLC,
@@ -1698,8 +1710,8 @@ export var IssuePatchDelivery$: StaticStructureSchema = [3, n0, _IPD,
 ];
 export var IssueSummary$: StaticStructureSchema = [3, n0, _ISs,
   0,
-  [_iIs, _iAs, _n, _st, _sUA, _cAr, _sev, _conf, _ph, _sRt, _sM, _uA],
-  [0, 0, 0, 0, 5, 5, 0, 1, 0, 0, 0, 5], 6
+  [_iIs, _iAs, _n, _st, _sUA, _cAr, _sRo, _sev, _conf, _ph, _sRt, _sM, _uA],
+  [0, 0, 0, 0, 5, 5, () => CodeSourceRepository$, 0, 1, 0, 0, 0, 5], 6
 ];
 export var KubernetesClusterRoleConfiguration$: StaticStructureSchema = [3, n0, _KCRC,
   0,
@@ -1828,8 +1840,8 @@ export var ListPentestActorMessagesOutput$: StaticStructureSchema = [3, n0, _LPA
 ];
 export var ListPentestDiscoveredEndpointsInput$: StaticStructureSchema = [3, n0, _LPDEI,
   0,
-  [_pJIe, _eI, _mR, _pre, _nT],
-  [[0, { [_hQ]: _pJIe }], [0, { [_hQ]: _eI }], [1, { [_hQ]: _mR }], [0, { [_hQ]: _pre }], [0, { [_hQ]: _nT }]], 2
+  [_pJIe, _eI, _mR, _pref, _nT],
+  [[0, { [_hQ]: _pJIe }], [0, { [_hQ]: _eI }], [1, { [_hQ]: _mR }], [0, { [_hQ]: _pref }], [0, { [_hQ]: _nT }]], 2
 ];
 export var ListPentestDiscoveredEndpointsOutput$: StaticStructureSchema = [3, n0, _LPDEO,
   0,
@@ -1958,7 +1970,7 @@ export var MandatoryBaselineEvidence$: StaticStructureSchema = [3, n0, _MBE,
 ];
 export var PackageDecisionSummary$: StaticStructureSchema = [3, n0, _PDS,
   0,
-  [_dI, _eAva, _cAo, _cP, _eAv, _eAn, _eM, _r],
+  [_dI, _eAva, _cAo, _cP, _eAv, _eAn, _eM, _re],
   [0, 5, 5, 0, 0, 0, 0, 0], 8
 ];
 export var PackageIdentity$: StaticStructureSchema = [3, n0, _PI,
@@ -1988,7 +2000,7 @@ export var PentestActor$: StaticStructureSchema = [3, n0, _PA,
 ];
 export var PentestActorMessage$: StaticStructureSchema = [3, n0, _PAM,
   0,
-  [_sen, _sub, _b, _rAec],
+  [_sen, _sub, _bo, _rAec],
   [[() => SensitiveMessageSender, 0], [() => SensitiveMessageSubject, 0], [() => SensitiveMessageBody, 0], 5]
 ];
 export var PentestAssets$: StaticStructureSchema = [3, n0, _PAe,
@@ -2113,7 +2125,7 @@ export var PentestGitLabResourceCapabilities$: StaticStructureSchema = [3, n0, _
 ];
 export var PentestIntegratedRepository$: StaticStructureSchema = [3, n0, _PIR,
   0,
-  [_iI, _pRI, _br],
+  [_iI, _pRI, _b],
   [0, 0, 0], 2
 ];
 export var PentestIntegratedResourceInputItem$: StaticStructureSchema = [3, n0, _PIRII,
@@ -2258,7 +2270,7 @@ export var PolicySummary$: StaticStructureSchema = [3, n0, _PSo,
 ];
 export var PrevalidationSignal$: StaticStructureSchema = [3, n0, _PSr,
   0,
-  [_sRu, _di, _sSi, _conc, _pIr, _pVr, _conf, _cRo, _com, _pr, _iD, _expl],
+  [_sRu, _di, _sSi, _conc, _pIr, _pVr, _conf, _cRo, _com, _pre, _iD, _expl],
   [0, 0, 0, 0, 0, 0, 1, () => SignalConfidenceReasoning$, () => SignalComputation$, () => SignalPreconditions$, () => SignalImpactDimensions$, () => SignalExploitability$]
 ];
 export var PrevalidationSignalsBody$: StaticStructureSchema = [3, n0, _PSB,
@@ -2313,17 +2325,17 @@ export var S3Target$: StaticStructureSchema = [3, n0, _ST,
 ];
 export var SignalAccessPrecondition$: StaticStructureSchema = [3, n0, _SAP,
   0,
-  [_va, _ba, _r, _mI],
+  [_va, _ba, _re, _mI],
   [0, 0, 0, 0]
 ];
 export var SignalAttackerGainsDimension$: StaticStructureSchema = [3, n0, _SAGD,
   0,
-  [_va, _ba, _r, _mI],
+  [_va, _ba, _re, _mI],
   [0, 0, 0, 0]
 ];
 export var SignalBlastRadiusDimension$: StaticStructureSchema = [3, n0, _SBRD,
   0,
-  [_va, _ba, _r, _mI],
+  [_va, _ba, _re, _mI],
   [0, 0, 0, 0]
 ];
 export var SignalComputation$: StaticStructureSchema = [3, n0, _SCi,
@@ -2348,7 +2360,7 @@ export var SignalImpactDimensions$: StaticStructureSchema = [3, n0, _SID,
 ];
 export var SignalPrecondition$: StaticStructureSchema = [3, n0, _SP,
   0,
-  [_va, _ba, _r, _mI],
+  [_va, _ba, _re, _mI],
   [2, 0, 0, 0]
 ];
 export var SignalPreconditions$: StaticStructureSchema = [3, n0, _SPi,
@@ -2358,7 +2370,7 @@ export var SignalPreconditions$: StaticStructureSchema = [3, n0, _SPi,
 ];
 export var SignalTargetValueDimension$: StaticStructureSchema = [3, n0, _STVD,
   0,
-  [_va, _ba, _r, _mI],
+  [_va, _ba, _re, _mI],
   [0, 0, 0, 0]
 ];
 export var StartIntegrationAuthorizationInput$: StaticStructureSchema = [3, n0, _SIAI,

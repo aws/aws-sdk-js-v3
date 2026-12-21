@@ -773,6 +773,21 @@ export type FindingSeverityId = (typeof FindingSeverityId)[keyof typeof FindingS
  * @public
  * @enum
  */
+export const CodeSourceRepositoryProvider = {
+  GITHUB: "GITHUB",
+  GITLAB: "GITLAB",
+  S3: "S3",
+} as const;
+/**
+ * @public
+ */
+export type CodeSourceRepositoryProvider =
+  (typeof CodeSourceRepositoryProvider)[keyof typeof CodeSourceRepositoryProvider];
+
+/**
+ * @public
+ * @enum
+ */
 export const FindingType = {
   /**
    * Continuum's own scanner found a source-code vulnerability.

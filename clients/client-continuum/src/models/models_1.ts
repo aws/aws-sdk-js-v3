@@ -25,6 +25,25 @@ import type {
 /**
  * @public
  */
+export interface UntagResourceInput {
+  /**
+   * The ARN of the resource to untag.
+   *
+   * @public
+   */
+  resourceArn: string | undefined;
+
+  /**
+   * The keys of the tags to remove.
+   *
+   * @public
+   */
+  tagKeys: string[] | undefined;
+}
+
+/**
+ * @public
+ */
 export interface UntagResourceOutput {}
 
 /**

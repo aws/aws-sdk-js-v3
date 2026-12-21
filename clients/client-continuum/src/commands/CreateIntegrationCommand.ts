@@ -56,6 +56,7 @@ export interface CreateIntegrationCommandOutput extends CreateIntegrationOutput,
  *         redirectUrl: "STRING_VALUE",
  *       },
  *       organizationName: "STRING_VALUE",
+ *       accessToken: "STRING_VALUE",
  *     },
  *     gitlab: { // GitLabConfiguration
  *       instanceUrl: "STRING_VALUE", // required

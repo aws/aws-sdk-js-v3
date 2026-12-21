@@ -183,6 +183,14 @@ export interface GetCodeFindingCommandOutput extends GetCodeFindingOutput, __Met
  * //   duplicateOfIssueId: "STRING_VALUE",
  * //   createdIssueId: "STRING_VALUE",
  * //   completedAt: new Date("TIMESTAMP"),
+ * //   sourceRepository: { // CodeSourceRepository
+ * //     integrationId: "STRING_VALUE", // required
+ * //     provider: "GITHUB" || "GITLAB" || "S3", // required
+ * //     repository: "STRING_VALUE", // required
+ * //     workspaceName: "STRING_VALUE", // required
+ * //     commitSha: "STRING_VALUE",
+ * //     branch: "STRING_VALUE",
+ * //   },
  * //   notPursuedReason: "FOCUS_MODE" || "ISSUE_BUDGET",
  * // };
  *

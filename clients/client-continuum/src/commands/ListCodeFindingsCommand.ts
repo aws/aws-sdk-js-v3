@@ -59,6 +59,14 @@ export interface ListCodeFindingsCommandOutput extends ListCodeFindingsOutput, _
  * //       duplicateOfIssueId: "STRING_VALUE",
  * //       createdIssueId: "STRING_VALUE",
  * //       completedAt: new Date("TIMESTAMP"),
+ * //       sourceRepository: { // CodeSourceRepository
+ * //         integrationId: "STRING_VALUE", // required
+ * //         provider: "GITHUB" || "GITLAB" || "S3", // required
+ * //         repository: "STRING_VALUE", // required
+ * //         workspaceName: "STRING_VALUE", // required
+ * //         commitSha: "STRING_VALUE",
+ * //         branch: "STRING_VALUE",
+ * //       },
  * //       type: "CONTINUUM_CODE_VULN" || "CUSTOMER_CODE_VULN", // required
  * //       title: "STRING_VALUE", // required
  * //       severity: "UNKNOWN" || "INFORMATIONAL" || "LOW" || "MEDIUM" || "HIGH" || "CRITICAL" || "FATAL" || "OTHER", // required

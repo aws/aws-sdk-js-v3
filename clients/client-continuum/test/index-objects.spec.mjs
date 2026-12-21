@@ -44,6 +44,8 @@ import {
   CodeConfigurationDetails$,
   CodeScanData$,
   CodeScanSummary$,
+  CodeSourceRepository$,
+  CodeSourceRepositoryProvider,
   CollectorDetails$,
   CollectorStatus,
   CollectorSummary$,
@@ -812,6 +814,7 @@ assert(typeof BatchGetTargetDomainsOutput$ === "object");
 assert(typeof CodeConfigurationDetails$ === "object");
 assert(typeof CodeScanData$ === "object");
 assert(typeof CodeScanSummary$ === "object");
+assert(typeof CodeSourceRepository$ === "object");
 assert(typeof CollectorDetails$ === "object");
 assert(typeof CollectorSummary$ === "object");
 assert(typeof Condition$ === "object");
@@ -1109,6 +1112,7 @@ assert(typeof VerifyTargetDomainInput$ === "object");
 assert(typeof VerifyTargetDomainOutput$ === "object");
 // enums
 assert(typeof ArtifactHttpMethod === "object");
+assert(typeof CodeSourceRepositoryProvider === "object");
 assert(typeof CollectorStatus === "object");
 assert(typeof CollectorType === "object");
 assert(typeof DecisionReason === "object");

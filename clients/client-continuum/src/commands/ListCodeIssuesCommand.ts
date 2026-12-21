@@ -43,6 +43,14 @@ export interface ListCodeIssuesCommandOutput extends ListCodeIssuesOutput, __Met
  * // { // ListCodeIssuesOutput
  * //   items: [ // CodeIssueSummaries // required
  * //     { // IssueSummary
+ * //       sourceRepository: { // CodeSourceRepository
+ * //         integrationId: "STRING_VALUE", // required
+ * //         provider: "GITHUB" || "GITLAB" || "S3", // required
+ * //         repository: "STRING_VALUE", // required
+ * //         workspaceName: "STRING_VALUE", // required
+ * //         commitSha: "STRING_VALUE",
+ * //         branch: "STRING_VALUE",
+ * //       },
  * //       issueId: "STRING_VALUE", // required
  * //       issueArn: "STRING_VALUE", // required
  * //       name: "STRING_VALUE", // required
