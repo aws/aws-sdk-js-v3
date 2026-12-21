@@ -6,12 +6,12 @@
     "@aws-sdk/lib-storage": "file:../../lib/lib-storage"
   },
   "devDependencies": {
-    "esbuild": "latest",
+    "esbuild": "^0.28",
     "ts-loader": "^9",
     "typescript": "~5",
-    "vite": "latest",
-    "webpack": "latest",
-    "webpack-cli": "latest"
+    "vite": "^8",
+    "webpack": "^5",
+    "webpack-cli": "^7"
   },
   "resolutions": {
     "@aws-sdk/core": "file:../../packages-internal/core",
