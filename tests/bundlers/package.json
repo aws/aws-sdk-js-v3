@@ -7,7 +7,7 @@
   },
   "devDependencies": {
     "esbuild": "latest",
-    "ts-loader": "latest",
+    "ts-loader": "^9",
     "typescript": "~5",
     "vite": "latest",
     "webpack": "latest",
