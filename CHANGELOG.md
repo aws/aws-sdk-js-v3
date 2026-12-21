@@ -3,6 +3,28 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [3.1195.0](https://github.com/aws/aws-sdk-js-v3/compare/v3.1194.0...v3.1195.0) (2026-12-21)
+
+
+### Bug Fixes
+
+* **scripts:** keep doc comment line breaks in extract-docs ([#8496](https://github.com/aws/aws-sdk-js-v3/issues/8496)) ([5734d9d](https://github.com/aws/aws-sdk-js-v3/commit/5734d9d55de9e87190ab2badd5cd4805c29300e7))
+
+
+### Features
+
+* **client-connecthealth:** Amazon Connect Health adds baseSectionsToInclude to CustomTemplate. A custom note template can now keep some or all standard sections of its base template and only give instructions for sections it rewrites or adds. ([6a9a04d](https://github.com/aws/aws-sdk-js-v3/commit/6a9a04d9d95e7d0aa8ec0a10132b0f1d6333a73a))
+* **client-continuum:** Adds optional accessToken to GitHubConfiguration in CreateIntegration for GitHub fine-grained access tokens. Adds optional sourceRepository to GetCodeFinding, ListCodeFindings, GetCodeIssue and ListCodeIssues. Enables tagging for Continuum environments and collectors. ([3e2bba2](https://github.com/aws/aws-sdk-js-v3/commit/3e2bba2f02acc5f76a150c22c20a4c224321e6d1))
+* **client-omics:** Adds the resourceDigestsUri field to GetRun, a presigned URL to a file that lists the digest of every input of a run started with parametersUri. Adds the parametersUri field to the per-run settings of StartRunBatch, so each run in a batch can read its parameters from a file in Amazon S3. ([dc192fe](https://github.com/aws/aws-sdk-js-v3/commit/dc192fe3e20f050faa99f315b9906170ef6dd890))
+* **client-security-ir:** Update public SDK docs to remove internal comments. ([f54caa9](https://github.com/aws/aws-sdk-js-v3/commit/f54caa9ebbfd4ab91813b056bfb5365529cb193a))
+* **client-securityhub:** Introducing AWS Security Hub Extended Auto Deployment, which lets you set up an Extended plan partner product and deploy its security capabilities to the accounts in your organization from Security Hub, with deployment status in one place. ([8c6ff26](https://github.com/aws/aws-sdk-js-v3/commit/8c6ff269d05f886d88dbe96e10b064681a9c6dca))
+* **client-workspaces:** Adds SelectedSnapshotTimestamp to RestoreWorkspace and RebuildWorkspaces, so customers can restore or rebuild a WorkSpace from a specific snapshot. DescribeWorkspaceSnapshots now returns when each snapshot expires and how it differs from the current WorkSpace. ([660b285](https://github.com/aws/aws-sdk-js-v3/commit/660b28511d615bd798c07817e682641611723b59))
+* **clients:** update client endpoints as of 2026-12-21 ([8490e4d](https://github.com/aws/aws-sdk-js-v3/commit/8490e4dcfa5e391656680f6345c2a12ce41bb92d))
+
+
+
+
+
 # [3.1194.0](https://github.com/aws/aws-sdk-js-v3/compare/v3.1193.0...v3.1194.0) (2026-12-18)
 
 

@@ -3,6 +3,17 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [3.1195.0](https://github.com/aws/aws-sdk-js-v3/compare/v3.1194.0...v3.1195.0) (2026-12-21)
+
+
+### Features
+
+* **client-connecthealth:** Amazon Connect Health adds baseSectionsToInclude to CustomTemplate. A custom note template can now keep some or all standard sections of its base template and only give instructions for sections it rewrites or adds. ([6a9a04d](https://github.com/aws/aws-sdk-js-v3/commit/6a9a04d9d95e7d0aa8ec0a10132b0f1d6333a73a))
+
+
+
+
+
 # [3.1194.0](https://github.com/aws/aws-sdk-js-v3/compare/v3.1193.0...v3.1194.0) (2026-12-18)
 
 **Note:** Version bump only for package @aws-sdk/client-connecthealth

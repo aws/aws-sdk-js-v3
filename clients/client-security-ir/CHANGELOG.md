@@ -3,6 +3,17 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [3.1195.0](https://github.com/aws/aws-sdk-js-v3/compare/v3.1194.0...v3.1195.0) (2026-12-21)
+
+
+### Features
+
+* **client-security-ir:** Update public SDK docs to remove internal comments. ([f54caa9](https://github.com/aws/aws-sdk-js-v3/commit/f54caa9ebbfd4ab91813b056bfb5365529cb193a))
+
+
+
+
+
 # [3.1194.0](https://github.com/aws/aws-sdk-js-v3/compare/v3.1193.0...v3.1194.0) (2026-12-18)
 
 **Note:** Version bump only for package @aws-sdk/client-security-ir

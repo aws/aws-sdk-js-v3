@@ -1,6 +1,6 @@
 {
   "name": "@aws-sdk/lib-dynamodb",
-  "version": "3.1194.0",
+  "version": "3.1195.0",
   "description": "The document client simplifies working with items in Amazon DynamoDB by abstracting away the notion of attribute values.",
   "homepage": "https://github.com/aws/aws-sdk-js-v3/tree/main/lib/lib-dynamodb",
   "license": "Apache-2.0",
@@ -81,7 +81,7 @@
     "test:e2e:watch": "yarn g:vitest watch -c vitest.config.e2e.mts"
   },
   "dependencies": {
-    "@aws-sdk/client-dynamodb": "workspace:^3.1194.0",
+    "@aws-sdk/client-dynamodb": "workspace:^3.1195.0",
     "@aws-sdk/core": "workspace:^3.982.2",
     "@aws-sdk/util-dynamodb": "workspace:^3.996.11",
     "@smithy/core": "^3.43.2",

@@ -3,6 +3,17 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [3.1195.0](https://github.com/aws/aws-sdk-js-v3/compare/v3.1194.0...v3.1195.0) (2026-12-21)
+
+
+### Features
+
+* **client-securityhub:** Introducing AWS Security Hub Extended Auto Deployment, which lets you set up an Extended plan partner product and deploy its security capabilities to the accounts in your organization from Security Hub, with deployment status in one place. ([8c6ff26](https://github.com/aws/aws-sdk-js-v3/commit/8c6ff269d05f886d88dbe96e10b064681a9c6dca))
+
+
+
+
+
 # [3.1194.0](https://github.com/aws/aws-sdk-js-v3/compare/v3.1193.0...v3.1194.0) (2026-12-18)
 
 **Note:** Version bump only for package @aws-sdk/client-securityhub
