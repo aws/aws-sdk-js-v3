@@ -4,7 +4,11 @@ import type { S3ExpressIdentity } from "../interfaces/S3ExpressIdentity";
  * @internal
  */
 export class S3ExpressIdentityCacheEntry {
-  private _settledIdentity: S3ExpressIdentity | undefined;
+  /**
+   * Resolved identity, or undefined while pending or if the promise rejected.
+   * Reading this does not update `accessed`.
+   */
+  public settledIdentity: S3ExpressIdentity | undefined;
 
   /**
    * @param identity - stored identity.
@@ -16,28 +20,17 @@ export class S3ExpressIdentityCacheEntry {
     public isRefreshing = false,
     public accessed = Date.now()
   ) {
-    _identity.then(
-      (identity) => {
-        this._settledIdentity = identity;
-      },
-      () => {
+    _identity
+      .then((identity) => {
+        this.settledIdentity = identity;
+      })
+      .catch(() => {
         // rejected: leave undefined. The caller of .identity sees the rejection.
-      }
-    );
+      });
   }
 
   public get identity() {
     this.accessed = Date.now();
     return this._identity;
-  }
-
-  /**
-   * Resolved identity, or undefined while pending or if the promise rejected.
-   * Does not update `accessed`.
-   *
-   * @internal
-   */
-  public get settledIdentity(): S3ExpressIdentity | undefined {
-    return this._settledIdentity;
   }
 }

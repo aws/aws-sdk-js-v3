@@ -1,3 +1,5 @@
+import { hasOwn } from "@aws-sdk/core/util";
+
 import type { S3ExpressIdentityCacheEntry } from "./S3ExpressIdentityCacheEntry";
 
 /**
@@ -34,18 +36,20 @@ export class S3ExpressIdentityCache {
     this.data = {};
   }
 
-  public async purgeExpired(): Promise<void> {
+  public purgeExpired(): Promise<void> {
     const now = Date.now();
     if (this.lastPurgeTime + S3ExpressIdentityCache.EXPIRED_CREDENTIAL_PURGE_INTERVAL_MS > now) {
-      return;
+      return Promise.resolve();
     }
 
     this.lastPurgeTime = now;
 
-    // Read only settled values. Awaiting an entry here can deadlock, because
-    // a pending entry may itself be waiting on this purge.
+    // Do not await in this method because a pending entry may itself be waiting on this purge.
     const data = this.data;
-    for (const key of Object.keys(data)) {
+    for (const key in data) {
+      if (!hasOwn(data, key)) {
+        continue;
+      }
       const entry = data[key];
       if (entry.isRefreshing) {
         continue;
@@ -55,5 +59,6 @@ export class S3ExpressIdentityCache {
         delete data[key];
       }
     }
+    return Promise.resolve();
   }
 }
