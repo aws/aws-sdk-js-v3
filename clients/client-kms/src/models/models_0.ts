@@ -810,9 +810,10 @@ export interface CreateKeyRequest {
    *   - `ECC_NIST_EDWARDS25519` (ed25519) - signing and verification only
    *
    *     - **Note:** For ECC_NIST_EDWARDS25519 KMS keys, the ED25519_SHA_512 signing algorithm requires
-   *       [`MessageType:RAW`](kms/latest/APIReference/API_Sign.html#KMS-Sign-request-MessageType), while ED25519_PH_SHA_512 requires
-   *       [`MessageType:DIGEST`](kms/latest/APIReference/API_Sign.html#KMS-Sign-request-MessageType). These message types cannot be used
-   *       interchangeably.
+   *       [`MessageType:RAW`](kms/latest/APIReference/API_Sign.html#KMS-Sign-request-MessageType). The ED25519_PH_SHA_512 signing algorithm
+   *       accepts `MessageType:RAW` for a full message. It also accepts `MessageType:PRE_HASH` for the SHA-512 digest of a message. With
+   *       `MessageType:DIGEST`, ED25519_PH_SHA_512 hashes the input again. In the China Regions, ED25519_PH_SHA_512 supports only
+   *       `MessageType:DIGEST`. `RAW` and `PRE_HASH` are not available.
    * - Other asymmetric elliptic curve key pairs (signing and verification)
    *
    *   - `ECC_SECG_P256K1` (secp256k1), commonly used for cryptocurrencies.
@@ -2754,10 +2755,11 @@ export interface GenerateDataKeyPairRequest {
   /**
    * Determines the type of data key pair that is generated.
    *
-   * The KMS rule that restricts the use of asymmetric RSA and SM2 KMS keys to encrypt and decrypt or to sign and verify (but not both), the
-   * rule that permits you to use ECC KMS keys only to sign and verify, and the rule that permits you to use ML-DSA key pairs to sign and
-   * verify only are not effective on data key pairs, which are used outside of KMS. The SM2 key spec is only available in China Regions.
-   * The ML-KEM key specs are not available in China Regions.
+   * RSA KMS keys can be used for either encryption and decryption or signing and verification. ECC KMS keys can be used for signing and
+   * verification or, for supported key specs, key agreement. SM2 KMS keys can be used for encryption and decryption, signing and
+   * verification, or key agreement. Each KMS key is limited to one of these usages, but these restrictions do not apply to data key pairs,
+   * which are used outside of KMS. The SM2 key spec is only available in the China Regions. The ML-KEM and ML-DSA key specs are not
+   * available in the China Regions.
    *
    * @public
    */
@@ -2925,10 +2927,11 @@ export interface GenerateDataKeyPairWithoutPlaintextRequest {
   /**
    * Determines the type of data key pair that is generated.
    *
-   * The KMS rule that restricts the use of asymmetric RSA and SM2 KMS keys to encrypt and decrypt or to sign and verify (but not both), the
-   * rule that permits you to use ECC KMS keys only to sign and verify, and the rule that permits you to use ML-DSA key pairs to sign and
-   * verify only are not effective on data key pairs, which are used outside of KMS. The SM2 key spec is only available in China Regions.
-   * The ML-KEM key specs are not available in China Regions.
+   * RSA KMS keys can be used for either encryption and decryption or signing and verification. ECC KMS keys can be used for signing and
+   * verification or, for supported key specs, key agreement. SM2 KMS keys can be used for encryption and decryption, signing and
+   * verification, or key agreement. Each KMS key is limited to one of these usages, but these restrictions do not apply to data key pairs,
+   * which are used outside of KMS. The SM2 key spec is only available in the China Regions. The ML-KEM and ML-DSA key specs are not
+   * available in the China Regions.
    *
    * @public
    */
@@ -5281,6 +5284,7 @@ export interface SignRequest {
    * Specifies the message or message digest to sign. Messages can be 0-4096 bytes. To sign a larger message, provide a message digest.
    *
    * If you provide a message digest, use the `DIGEST` value of `MessageType` to prevent the digest from being hashed again while signing.
+   * For ED25519_PH_SHA_512, provide the SHA-512 digest and use the `PRE_HASH` value instead.
    *
    * @public
    */
@@ -5289,28 +5293,36 @@ export interface SignRequest {
   /**
    * Tells KMS whether the value of the `Message` parameter should be hashed as part of the signing algorithm. Use `RAW` for unhashed
    * messages; use `DIGEST` for message digests, which are already hashed; use `EXTERNAL_MU` for 64-byte representative μ used in ML-DSA
-   * signing as defined in NIST FIPS 204 Section 6.2.
+   * signing as defined in NIST FIPS 204 Section 6.2; use `PRE_HASH` for the 64-byte SHA-512 digest of a message used in ED25519_PH_SHA_512
+   * (HashEdDSA) signing as defined in NIST FIPS 186-5 Section 7.8.
    *
    * When the value of `MessageType` is `RAW`, KMS uses the standard signing algorithm, which begins with a hash function. When the value is
    * `DIGEST`, KMS skips the hashing step in the signing algorithm. When the value is `EXTERNAL_MU` KMS skips the concatenated hashing of
-   * the public key hash and the message done in the ML-DSA signing algorithm.
+   * the public key hash and the message done in the ML-DSA signing algorithm. When the value is `PRE_HASH`, KMS skips the SHA-512 hash of
+   * the message done in the HashEdDSA signing algorithm.
    *
-   * > **Important:** Use the `DIGEST` or `EXTERNAL_MU` value only when the value of the `Message` parameter is a message digest. If you use
-   * > the `DIGEST` value with an unhashed message, the security of the signing operation can be compromised.
+   * > **Important:** Use the `DIGEST`, `EXTERNAL_MU`, or `PRE_HASH` value only when the value of the `Message` parameter is a message
+   * > digest. If you use the `DIGEST` value with an unhashed message, the security of the signing operation can be compromised.
    *
    * When using ECC_NIST_EDWARDS25519 KMS keys:
    *
-   * - ED25519_SHA_512 signing algorithm requires KMS `MessageType:RAW`
-   * - ED25519_PH_SHA_512 signing algorithm requires KMS `MessageType:DIGEST`
+   * - The ED25519_SHA_512 signing algorithm requires `MessageType:RAW`.
+   * - The ED25519_PH_SHA_512 signing algorithm accepts `MessageType:RAW` for a full message and `MessageType:PRE_HASH` for the 64-byte
+   *   SHA-512 digest of a message. Both produce the same standard HashEdDSA signature. Use `PRE_HASH` to sign messages larger than 4096
+   *   bytes.
    *
    * > **Important:** When you specify the ED25519_PH_SHA_512 signing algorithm with `MessageType:DIGEST`, KMS still performs the SHA-512
    * > prehash described in [Step 1 of Section 7.8.1 in FIPS 186-5](https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.186-5.pdf#page=39).
-   * > This means the input is hashed twice: once by you and once by KMS.
+   * > This means the input is hashed twice: once by you and once by KMS. To sign a SHA-512 digest without hashing it again, use
+   * > `MessageType:PRE_HASH`.
    *
    * When the value of `MessageType` is `DIGEST`, the length of the `Message` value must match the length of hashed messages for the
    * specified signing algorithm.
    *
    * When the value of `MessageType` is `EXTERNAL_MU` the length of the `Message` value must be 64 bytes.
+   *
+   * When the value of `MessageType` is `PRE_HASH`, the signing algorithm must be ED25519_PH_SHA_512 and the length of the `Message` value
+   * must be 64 bytes. In the China Regions, ED25519_PH_SHA_512 supports only `MessageType:DIGEST`. `RAW` and `PRE_HASH` are not available.
    *
    * You can submit a message digest and omit the `MessageType` or specify `RAW` so the digest is hashed again while signing. However, this
    * can cause verification failures when verifying with a system that assumes a single hash.
@@ -5734,7 +5746,7 @@ export interface VerifyRequest {
 
   /**
    * Specifies the message that was signed. You can submit a raw message of up to 4096 bytes, or a hash digest of the message. If you submit
-   * a digest, use the `MessageType` parameter with a value of `DIGEST`.
+   * a digest, use the `MessageType` parameter with a value of `DIGEST`, or `PRE_HASH` for ED25519_PH_SHA_512.
    *
    * If the message specified here is different from the message that was signed, the signature verification fails. A message and its hash
    * digest are considered to be the same message.
@@ -5746,28 +5758,36 @@ export interface VerifyRequest {
   /**
    * Tells KMS whether the value of the `Message` parameter should be hashed as part of the signing algorithm. Use `RAW` for unhashed
    * messages; use `DIGEST` for message digests, which are already hashed; use `EXTERNAL_MU` for 64-byte representative μ used in ML-DSA
-   * signing as defined in NIST FIPS 204 Section 6.2.
+   * signing as defined in NIST FIPS 204 Section 6.2; use `PRE_HASH` for the 64-byte SHA-512 digest of a message used in ED25519_PH_SHA_512
+   * (HashEdDSA) signing as defined in NIST FIPS 186-5 Section 7.8.
    *
    * When the value of `MessageType` is `RAW`, KMS uses the standard signing algorithm, which begins with a hash function. When the value is
    * `DIGEST`, KMS skips the hashing step in the signing algorithm. When the value is `EXTERNAL_MU` KMS skips the concatenated hashing of
-   * the public key hash and the message done in the ML-DSA signing algorithm.
+   * the public key hash and the message done in the ML-DSA signing algorithm. When the value is `PRE_HASH`, KMS skips the SHA-512 hash of
+   * the message done in the HashEdDSA signing algorithm.
    *
-   * > **Important:** Use the `DIGEST` or `EXTERNAL_MU` value only when the value of the `Message` parameter is a message digest. If you use
-   * > the `DIGEST` value with an unhashed message, the security of the signing operation can be compromised.
+   * > **Important:** Use the `DIGEST`, `EXTERNAL_MU`, or `PRE_HASH` value only when the value of the `Message` parameter is a message
+   * > digest. If you use the `DIGEST` value with an unhashed message, the security of the signing operation can be compromised.
    *
    * When using ECC_NIST_EDWARDS25519 KMS keys:
    *
-   * - ED25519_SHA_512 signing algorithm requires KMS `MessageType:RAW`
-   * - ED25519_PH_SHA_512 signing algorithm requires KMS `MessageType:DIGEST`
+   * - The ED25519_SHA_512 signing algorithm requires `MessageType:RAW`.
+   * - The ED25519_PH_SHA_512 signing algorithm accepts `MessageType:RAW` for a full message and `MessageType:PRE_HASH` for the 64-byte
+   *   SHA-512 digest of a message. Both verify the same standard HashEdDSA signature. Use `PRE_HASH` to verify signatures over messages
+   *   larger than 4096 bytes.
    *
    * > **Important:** When you specify the ED25519_PH_SHA_512 signing algorithm with `MessageType:DIGEST`, KMS still performs the SHA-512
    * > prehash described in [Step 1 of Section 7.8.1 in FIPS 186-5](https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.186-5.pdf#page=39).
-   * > This means the input is hashed twice: once by you and once by KMS.
+   * > This means the input is hashed twice: once by you and once by KMS. To verify a signature over a SHA-512 digest without hashing it
+   * > again, use `MessageType:PRE_HASH`.
    *
    * When the value of `MessageType` is `DIGEST`, the length of the `Message` value must match the length of hashed messages for the
    * specified signing algorithm.
    *
    * When the value of `MessageType` is `EXTERNAL_MU` the length of the `Message` value must be 64 bytes.
+   *
+   * When the value of `MessageType` is `PRE_HASH`, the signing algorithm must be ED25519_PH_SHA_512 and the length of the `Message` value
+   * must be 64 bytes. In the China Regions, ED25519_PH_SHA_512 supports only `MessageType:DIGEST`. `RAW` and `PRE_HASH` are not available.
    *
    * You can submit a message digest and omit the `MessageType` or specify `RAW` so the digest is hashed again while signing. However, if
    * the signed message is hashed once while signing, but twice while verifying, verification fails, even when the message hasn't changed.

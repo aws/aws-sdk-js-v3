@@ -349,6 +349,9 @@ export const DataKeyPairSpec = {
   ECC_NIST_P384: "ECC_NIST_P384",
   ECC_NIST_P521: "ECC_NIST_P521",
   ECC_SECG_P256K1: "ECC_SECG_P256K1",
+  ML_DSA_44: "ML_DSA_44",
+  ML_DSA_65: "ML_DSA_65",
+  ML_DSA_87: "ML_DSA_87",
   ML_KEM_1024: "ML_KEM_1024",
   ML_KEM_512: "ML_KEM_512",
   ML_KEM_768: "ML_KEM_768",
@@ -527,6 +530,7 @@ export type ResourceOwnerType = (typeof ResourceOwnerType)[keyof typeof Resource
 export const MessageType = {
   DIGEST: "DIGEST",
   EXTERNAL_MU: "EXTERNAL_MU",
+  PRE_HASH: "PRE_HASH",
   RAW: "RAW",
 } as const;
 /**

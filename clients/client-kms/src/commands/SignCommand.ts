@@ -38,7 +38,7 @@ export interface SignCommandOutput extends SignResponse, __MetadataBearer {}
  *   a KMS key, use the DescribeKey operation. The caller must have `kms:Sign` permission on the KMS key.
  * - Use the `Message` parameter to specify the message or message digest to sign. You can submit messages of up to 4096 bytes. To sign a
  *   larger message, generate a hash digest of the message, and then provide the hash digest in the `Message` parameter. To indicate
- *   whether the message is a full message, a digest, or an ML-DSA EXTERNAL_MU, use the `MessageType` parameter.
+ *   whether the message is a full message, a digest, an ML-DSA EXTERNAL_MU, or an Ed25519ph pre-hash, use the `MessageType` parameter.
  * - Choose a signing algorithm that is compatible with the KMS key.
  *
  * > **Important:** When signing a message, be sure to record the KMS key and the signing algorithm. This information is required to
@@ -76,7 +76,7 @@ export interface SignCommandOutput extends SignResponse, __MetadataBearer {}
  * const input = { // SignRequest
  *   KeyId: "STRING_VALUE", // required
  *   Message: new Uint8Array(), // e.g. Buffer.from("") or new TextEncoder().encode("")   // required
- *   MessageType: "RAW" || "DIGEST" || "EXTERNAL_MU",
+ *   MessageType: "RAW" || "DIGEST" || "EXTERNAL_MU" || "PRE_HASH",
  *   GrantTokens: [ // GrantTokenList
  *     "STRING_VALUE",
  *   ],
