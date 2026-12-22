@@ -36,6 +36,15 @@ describe(S3TransferManager.name, () => {
     expect(Buffer.from(buf).equals(Buffer.from(expected))).toBe(true);
   }
 
+  // Byte i is i % 251. 5 MiB isn't a multiple of 251, so each part starts at a different value and a misplaced part changes the object.
+  function distinctPartData(bytes: number): Uint8Array {
+    const buf = new Uint8Array(bytes);
+    for (let i = 0; i < bytes; i++) {
+      buf[i] = i % 251;
+    }
+    return buf;
+  }
+
   let client: S3;
   let tmPart: S3TransferManager;
   let tmRange: S3TransferManager;
@@ -569,10 +578,7 @@ describe(S3TransferManager.name, () => {
     it("should upload a stream body with worker threads", async () => {
       const MiB = 1024 * 1024;
       // Not data(): it repeats every 8 bytes, so every part would be identical and a swapped part would go unnoticed.
-      const Body = new Uint8Array(21 * MiB);
-      for (let i = 0; i < Body.length; i++) {
-        Body[i] = (i + (i >>> 16) * 13) & 0xff;
-      }
+      const Body = distinctPartData(21 * MiB);
       const Key = `upload-stream-workers-${Date.now()}`;
       // Uneven chunks, so parts don't line up with chunk boundaries.
       const chunks = function* () {
@@ -584,7 +590,6 @@ describe(S3TransferManager.name, () => {
           yield Body.subarray(offset, offset + size);
         }
       };
-      // A separate client, because the transfer manager replaces its client's request handler with the worker handler.
       const streamClient = new S3({ region });
       const tmStream = new S3TransferManager({
         s3: streamClient,
@@ -1325,5 +1330,147 @@ describe(S3TransferManager.name, () => {
         await cleanupS3Objects(s3Prefix);
       }
     }, 180_000);
+  });
+
+  describe("S3 directory bucket (S3 Express One Zone)", () => {
+    const expressRegion = "us-east-1";
+    const zone = "use1-az6";
+    const MiB = 1024 * 1024;
+    // Uploaded with direct multipart calls, since the transfer manager only makes equal parts.
+    const PART_SIZES = [5 * MiB, 7 * MiB, 1 * MiB];
+    const Key = "unequal-parts.bin";
+    const body = Buffer.concat(PART_SIZES.map((size, i) => Buffer.alloc(size, 0x41 + i)));
+
+    let expressClient: S3;
+    let expressBucket: string;
+    let tmpDir: string;
+
+    beforeAll(async () => {
+      tmpDir = await mkdtemp(join(tmpdir(), "tm-express-e2e-"));
+      expressClient = new S3({ region: expressRegion });
+      expressBucket = `js-tm-test-${crypto.randomUUID().slice(0, 8)}--${zone}--x-s3`;
+      await expressClient.createBucket({
+        Bucket: expressBucket,
+        CreateBucketConfiguration: {
+          Location: { Type: "AvailabilityZone", Name: zone },
+          Bucket: { Type: "Directory", DataRedundancy: "SingleAvailabilityZone" },
+        },
+      });
+
+      const { UploadId } = await expressClient.createMultipartUpload({
+        Bucket: expressBucket,
+        Key,
+        ChecksumAlgorithm: "CRC32",
+      });
+      const parts = [];
+      let offset = 0;
+      for (const [i, size] of PART_SIZES.entries()) {
+        const { ETag, ChecksumCRC32 } = await expressClient.uploadPart({
+          Bucket: expressBucket,
+          Key,
+          UploadId,
+          PartNumber: i + 1,
+          Body: body.subarray(offset, offset + size),
+          ChecksumAlgorithm: "CRC32",
+        });
+        parts.push({ PartNumber: i + 1, ETag, ChecksumCRC32 });
+        offset += size;
+      }
+      await expressClient.completeMultipartUpload({
+        Bucket: expressBucket,
+        Key,
+        UploadId,
+        MultipartUpload: { Parts: parts },
+      });
+    }, 120_000);
+
+    afterAll(async () => {
+      await rm(tmpDir, { recursive: true, force: true });
+      if (!expressBucket) {
+        return;
+      }
+      const uploads = await expressClient
+        .listMultipartUploads({ Bucket: expressBucket })
+        .catch(() => ({ Uploads: [] }));
+      await Promise.all(
+        (uploads.Uploads ?? []).map((upload) =>
+          expressClient.abortMultipartUpload({ Bucket: expressBucket, Key: upload.Key!, UploadId: upload.UploadId! })
+        )
+      );
+      const list = await expressClient.listObjectsV2({ Bucket: expressBucket }).catch(() => ({ Contents: [] }));
+      await Promise.all(
+        (list.Contents ?? []).map((object) => expressClient.deleteObject({ Bucket: expressBucket, Key: object.Key! }))
+      );
+      await expressClient.deleteBucket({ Bucket: expressBucket }).catch(() => {});
+      expressClient.destroy();
+    }, 120_000);
+
+    it("stores the object with the unequal part sizes", async () => {
+      const attributes = await expressClient.getObjectAttributes({
+        Bucket: expressBucket,
+        Key,
+        ObjectAttributes: ["ObjectParts"],
+      });
+      expect(attributes.ObjectParts?.TotalPartsCount).toBe(PART_SIZES.length);
+    });
+
+    for (const mode of ["PART", "RANGE"] as const) {
+      it(`downloads an object with unequal part sizes as a stream, mode ${mode}`, async () => {
+        const tm = new S3TransferManager({ s3: new S3({ region: expressRegion }), multipartDownloadType: mode });
+
+        const download = await tm.download({ Bucket: expressBucket, Key });
+        const downloaded = Buffer.from(await download.Body!.transformToByteArray());
+
+        expect(downloaded.equals(body)).toBe(true);
+      }, 60_000);
+
+      it(`downloads an object with unequal part sizes to a file, mode ${mode}`, async () => {
+        const tm = new S3TransferManager({ s3: new S3({ region: expressRegion }), multipartDownloadType: mode });
+        const destination = join(tmpDir, `${mode}-${Key}`);
+
+        await tm.downloadToFile({ Bucket: expressBucket, Key, destination });
+
+        expect((await readFile(destination)).equals(body)).toBe(true);
+      }, 60_000);
+    }
+
+    for (const bodyType of ["buffer", "stream"] as const) {
+      it(`uploads a ${bodyType} body above the multipart threshold with a multipart upload`, async () => {
+        const uploadBody = distinctPartData(21 * MiB);
+        const uploadKey = `tm-upload-${bodyType}.bin`;
+        const uploadClient = new S3({ region: expressRegion });
+        const tm = new S3TransferManager({
+          s3: uploadClient,
+          workerThreadCount: 8,
+          maxConcurrentUploads: 5,
+          targetPartSizeBytes: 5 * MiB,
+          multipartUploadThresholdBytes: 5 * MiB,
+        });
+
+        try {
+          await tm.upload({
+            Bucket: expressBucket,
+            Key: uploadKey,
+            Body: bodyType === "buffer" ? uploadBody : Readable.from([uploadBody]),
+            ContentLength: uploadBody.length,
+          });
+
+          const attributes = await expressClient.getObjectAttributes({
+            Bucket: expressBucket,
+            Key: uploadKey,
+            ObjectAttributes: ["ObjectParts"],
+          });
+          expect(attributes.ObjectParts?.TotalPartsCount).toBe(5);
+          const download = await expressClient.getObject({ Bucket: expressBucket, Key: uploadKey });
+          const downloaded = await download.Body!.transformToByteArray();
+          expect(downloaded.length).toBe(uploadBody.length);
+          // On a mismatch, the failure shows the first byte that differs.
+          expect(downloaded.findIndex((byte, i) => byte !== uploadBody[i])).toBe(-1);
+        } finally {
+          uploadClient.destroy();
+          await expressClient.deleteObject({ Bucket: expressBucket, Key: uploadKey });
+        }
+      }, 120_000);
+    }
   });
 });
