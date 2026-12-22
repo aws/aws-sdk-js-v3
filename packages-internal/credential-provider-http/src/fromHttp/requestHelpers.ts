@@ -55,6 +55,7 @@ export async function getCredentials(response: HttpResponse, logger?: Logger): P
       secretAccessKey: parsed.SecretAccessKey,
       sessionToken: parsed.Token,
       expiration: parseRfc3339DateTime(parsed.Expiration),
+      ...(typeof parsed.AccountId === "string" ? { accountId: parsed.AccountId } : {}),
     };
   }
   if (response.statusCode >= 400 && response.statusCode < 500) {
