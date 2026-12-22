@@ -384,6 +384,20 @@ export interface GetApprovalTeamResponseApprover {
 }
 
 /**
+ * Contains details about a service that prevented an approval team from being deleted.
+ *
+ * @public
+ */
+export interface DeletionFailureDetail {
+  /**
+   * The name of the service that prevented the team from being deleted.
+   *
+   * @public
+   */
+  ServiceName?: string | undefined;
+}
+
+/**
  * Contains details for the pending updates for an approval team, if applicable.
  *
  * @public
@@ -565,6 +579,14 @@ export interface GetApprovalTeamResponse {
    * @public
    */
   PendingUpdate?: PendingUpdate | undefined;
+
+  /**
+   * An array of `DeletionFailureDetail` objects. Contains details about the services that prevented the team from being deleted. Returned
+   * only when the team's status code is `DELETE_FAILED_VALIDATION`.
+   *
+   * @public
+   */
+  DeletionFailureDetails?: DeletionFailureDetail[] | undefined;
 }
 
 /**

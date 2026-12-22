@@ -30,6 +30,7 @@ import {
   DeleteInactiveApprovalTeamVersionCommand,
   DeleteInactiveApprovalTeamVersionRequest$,
   DeleteInactiveApprovalTeamVersionResponse$,
+  DeletionFailureDetail$,
   Filter$,
   FilterField,
   GetApprovalTeam$,
@@ -219,6 +220,7 @@ assert(typeof CreateIdentitySourceResponse$ === "object");
 assert(typeof DeleteIdentitySourceRequest$ === "object");
 assert(typeof DeleteInactiveApprovalTeamVersionRequest$ === "object");
 assert(typeof DeleteInactiveApprovalTeamVersionResponse$ === "object");
+assert(typeof DeletionFailureDetail$ === "object");
 assert(typeof Filter$ === "object");
 assert(typeof GetApprovalTeamRequest$ === "object");
 assert(typeof GetApprovalTeamResponse$ === "object");

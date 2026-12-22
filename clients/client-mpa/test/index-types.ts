@@ -100,6 +100,7 @@ export type {
   DeleteIdentitySourceRequest,
   DeleteInactiveApprovalTeamVersionRequest,
   DeleteInactiveApprovalTeamVersionResponse,
+  DeletionFailureDetail,
   Filter,
   GetApprovalTeamRequest,
   GetApprovalTeamResponse,

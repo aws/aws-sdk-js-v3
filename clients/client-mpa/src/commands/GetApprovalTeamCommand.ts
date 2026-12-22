@@ -68,7 +68,7 @@ export interface GetApprovalTeamCommandOutput extends GetApprovalTeamResponse, _
  * //   Description: "STRING_VALUE",
  * //   Name: "STRING_VALUE",
  * //   Status: "ACTIVE" || "INACTIVE" || "DELETING" || "PENDING",
- * //   StatusCode: "VALIDATING" || "PENDING_ACTIVATION" || "FAILED_VALIDATION" || "FAILED_ACTIVATION" || "UPDATE_PENDING_APPROVAL" || "UPDATE_PENDING_ACTIVATION" || "UPDATE_FAILED_APPROVAL" || "UPDATE_FAILED_ACTIVATION" || "UPDATE_FAILED_VALIDATION" || "DELETE_PENDING_APPROVAL" || "DELETE_FAILED_APPROVAL" || "DELETE_FAILED_VALIDATION",
+ * //   StatusCode: "VALIDATING" || "PENDING_ACTIVATION" || "FAILED_VALIDATION" || "FAILED_ACTIVATION" || "UPDATE_PENDING_APPROVAL" || "UPDATE_PENDING_ACTIVATION" || "UPDATE_FAILED_APPROVAL" || "UPDATE_FAILED_ACTIVATION" || "UPDATE_FAILED_VALIDATION" || "DELETE_PENDING_LOCKING" || "DELETE_PENDING_APPROVAL" || "DELETE_FAILED_APPROVAL" || "DELETE_FAILED_VALIDATION",
  * //   StatusMessage: "STRING_VALUE",
  * //   UpdateSessionArn: "STRING_VALUE",
  * //   VersionId: "STRING_VALUE",
@@ -88,7 +88,7 @@ export interface GetApprovalTeamCommandOutput extends GetApprovalTeamResponse, _
  * //     },
  * //     NumberOfApprovers: Number("int"),
  * //     Status: "ACTIVE" || "INACTIVE" || "DELETING" || "PENDING",
- * //     StatusCode: "VALIDATING" || "PENDING_ACTIVATION" || "FAILED_VALIDATION" || "FAILED_ACTIVATION" || "UPDATE_PENDING_APPROVAL" || "UPDATE_PENDING_ACTIVATION" || "UPDATE_FAILED_APPROVAL" || "UPDATE_FAILED_ACTIVATION" || "UPDATE_FAILED_VALIDATION" || "DELETE_PENDING_APPROVAL" || "DELETE_FAILED_APPROVAL" || "DELETE_FAILED_VALIDATION",
+ * //     StatusCode: "VALIDATING" || "PENDING_ACTIVATION" || "FAILED_VALIDATION" || "FAILED_ACTIVATION" || "UPDATE_PENDING_APPROVAL" || "UPDATE_PENDING_ACTIVATION" || "UPDATE_FAILED_APPROVAL" || "UPDATE_FAILED_ACTIVATION" || "UPDATE_FAILED_VALIDATION" || "DELETE_PENDING_LOCKING" || "DELETE_PENDING_APPROVAL" || "DELETE_FAILED_APPROVAL" || "DELETE_FAILED_VALIDATION",
  * //     StatusMessage: "STRING_VALUE",
  * //     Approvers: [
  * //       {
@@ -110,6 +110,11 @@ export interface GetApprovalTeamCommandOutput extends GetApprovalTeamResponse, _
  * //     ],
  * //     UpdateInitiationTime: new Date("TIMESTAMP"),
  * //   },
+ * //   DeletionFailureDetails: [ // DeletionFailureDetailsList
+ * //     { // DeletionFailureDetail
+ * //       ServiceName: "STRING_VALUE",
+ * //     },
+ * //   ],
  * // };
  *
  * ```

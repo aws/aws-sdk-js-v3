@@ -31,6 +31,9 @@ const _CTo = "CompletionTime";
 const _CTr = "CreationTime";
 const _D = "Description";
 const _DCT = "DeletionCompletionTime";
+const _DFD = "DeletionFailureDetail";
+const _DFDL = "DeletionFailureDetailsList";
+const _DFDe = "DeletionFailureDetails";
 const _DIATV = "DeleteInactiveApprovalTeamVersion";
 const _DIATVR = "DeleteInactiveApprovalTeamVersionRequest";
 const _DIATVRe = "DeleteInactiveApprovalTeamVersionResponse";
@@ -165,6 +168,7 @@ const _SC = "StatusCode";
 const _SK = "SessionKey";
 const _SM = "StatusMessage";
 const _SMe = "SessionMetadata";
+const _SN = "ServiceName";
 const _SQEE = "ServiceQuotaExceededException";
 const _SS = "SyncStatus";
 const _SV = "SessionValue";
@@ -351,6 +355,11 @@ export var DeleteInactiveApprovalTeamVersionResponse$: StaticStructureSchema = [
   [],
   []
 ];
+export var DeletionFailureDetail$: StaticStructureSchema = [3, n0, _DFD,
+  0,
+  [_SN],
+  [0]
+];
 export var Filter$: StaticStructureSchema = [3, n0, _F,
   0,
   [_FN, _O, _V],
@@ -363,8 +372,8 @@ export var GetApprovalTeamRequest$: StaticStructureSchema = [3, n0, _GATR,
 ];
 export var GetApprovalTeamResponse$: StaticStructureSchema = [3, n0, _GATRe,
   0,
-  [_CTr, _AS, _NOA, _A, _Ar, _D, _N, _S, _SC, _SM, _USA, _VI, _P, _LUT, _PU],
-  [5, () => ApprovalStrategyResponse$, 1, () => GetApprovalTeamResponseApprovers, 0, [() => Description, 0], 0, 0, 0, 0, 0, 0, () => PoliciesReferences, 5, () => PendingUpdate$]
+  [_CTr, _AS, _NOA, _A, _Ar, _D, _N, _S, _SC, _SM, _USA, _VI, _P, _LUT, _PU, _DFDe],
+  [5, () => ApprovalStrategyResponse$, 1, () => GetApprovalTeamResponseApprovers, 0, [() => Description, 0], 0, 0, 0, 0, 0, 0, () => PoliciesReferences, 5, () => PendingUpdate$, () => DeletionFailureDetailsList]
 ];
 export var GetApprovalTeamResponseApprover$: StaticStructureSchema = [3, n0, _GATRA,
   0,
@@ -615,6 +624,9 @@ var __Unit = "unit" as const;
 var AdditionalSecurityRequirements = 64 | 0;
 var ApprovalTeamRequestApprovers: StaticListSchema = [1, n0, _ATRAp,
   0, () => ApprovalTeamRequestApprover$
+];
+var DeletionFailureDetailsList: StaticListSchema = [1, n0, _DFDL,
+  0, () => DeletionFailureDetail$
 ];
 var Filters: StaticListSchema = [1, n0, _Fi,
   0, () => Filter$
