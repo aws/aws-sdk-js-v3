@@ -3,6 +3,25 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [3.1196.0](https://github.com/aws/aws-sdk-js-v3/compare/v3.1195.0...v3.1196.0) (2026-12-22)
+
+
+### Features
+
+* **client-account:** This release adds three new API operations (GetMpaConfiguration, PutMpaConfiguration, and DeleteMpaConfiguration) to manage multi-party approval for an AWS Organizations management account. It also makes AccountId optional in the primary email operations when multi-party approval is enabled. ([e057220](https://github.com/aws/aws-sdk-js-v3/commit/e05722015fb8aee8bdd961d1c51691093787802f))
+* **client-bedrock-agentcore-control:** Deprecates the legacy Amazon Bedrock AgentCore Registry operations for registries and registry records, which reached end of support on 2026-10-30. Use AWS Agent Registry instead. ([cc6f640](https://github.com/aws/aws-sdk-js-v3/commit/cc6f6401cc62621771524053ebe6987fc46cc104))
+* **client-bedrock-agentcore:** Deprecates the legacy Amazon Bedrock AgentCore Registry SearchRegistryRecords operation, which reached end of support on 2026-10-30. Use AWS Agent Registry instead. ([c16f23b](https://github.com/aws/aws-sdk-js-v3/commit/c16f23bc4e76461790eac45a4106df2505e6f894))
+* **client-connect:** Amazon Connect Customer now offers 14 public APIs to create, manage, and search analytics dashboards and widgets. You can use these APIs to create dashboards and widgets in bulk, keep their definitions consistent across instances, and manage them in your existing CI-CD workflows. ([65a04b7](https://github.com/aws/aws-sdk-js-v3/commit/65a04b704e08ca1a47e4cb05eeda3d59e0d06244))
+* **client-dsql:** Adds support for ephemeral clusters and early-access features in Amazon Aurora DSQL, including creating a cluster on a preview major version. Adds ephemeral, earlyAccess, and versions to CreateCluster requests and to CreateCluster and GetCluster responses. ([2c8ba76](https://github.com/aws/aws-sdk-js-v3/commit/2c8ba76945d2501146e68154c2c557c73608854f))
+* **client-ec2:** Add nlb to IpamPolicyResourceType. ([95e1c43](https://github.com/aws/aws-sdk-js-v3/commit/95e1c4347567b4e63b0e7ff0b70b5a48ecc6b928))
+* **client-kms:** This release adds support for ML-DSA (Module-Lattice-Based Digital Signature Algorithm) data key pairs with the GenerateDataKeyPair and GenerateDataKeyPairWithoutPlaintext APIs in AWS KMS. ML-DSA, as specified in NIST FIPS 204, is a post-quantum digital signature algorithm. ([be153a8](https://github.com/aws/aws-sdk-js-v3/commit/be153a810f887ccb63d50daf77f92d966a356104))
+* **client-mpa:** Multi-party approval now blocks deletion of an approval team while an integrated AWS service still depends on it, and reports which service blocked the request to end customers. ([3d4418a](https://github.com/aws/aws-sdk-js-v3/commit/3d4418a46d066c808265ecdba2a1d15abf01496e))
+* **clients:** update client endpoints as of 2026-12-22 ([9573ae7](https://github.com/aws/aws-sdk-js-v3/commit/9573ae7eaacfb50e0559922dd7117b853d51edca))
+
+
+
+
+
 # [3.1195.0](https://github.com/aws/aws-sdk-js-v3/compare/v3.1194.0...v3.1195.0) (2026-12-21)
 
 

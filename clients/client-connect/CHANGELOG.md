@@ -3,6 +3,17 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [3.1196.0](https://github.com/aws/aws-sdk-js-v3/compare/v3.1195.0...v3.1196.0) (2026-12-22)
+
+
+### Features
+
+* **client-connect:** Amazon Connect Customer now offers 14 public APIs to create, manage, and search analytics dashboards and widgets. You can use these APIs to create dashboards and widgets in bulk, keep their definitions consistent across instances, and manage them in your existing CI-CD workflows. ([65a04b7](https://github.com/aws/aws-sdk-js-v3/commit/65a04b704e08ca1a47e4cb05eeda3d59e0d06244))
+
+
+
+
+
 # [3.1195.0](https://github.com/aws/aws-sdk-js-v3/compare/v3.1194.0...v3.1195.0) (2026-12-21)
 
 **Note:** Version bump only for package @aws-sdk/client-connect

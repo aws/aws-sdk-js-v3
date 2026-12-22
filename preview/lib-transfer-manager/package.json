@@ -110,7 +110,7 @@
   },
   "dependencies": {
     "@aws-sdk/checksums": "workspace:^3.1003.0",
-    "@aws-sdk/client-s3": "workspace:^3.1195.0",
+    "@aws-sdk/client-s3": "workspace:^3.1196.0",
     "@aws-sdk/core": "workspace:^3.982.2",
     "@smithy/core": "^3.43.2",
     "@smithy/node-http-handler": "^4.14.2",
@@ -118,7 +118,7 @@
     "tslib": "^2.6.2"
   },
   "devDependencies": {
-    "@aws-sdk/xhr-http-handler": "workspace:^3.1195.0",
+    "@aws-sdk/xhr-http-handler": "workspace:^3.1196.0",
     "@tsconfig/recommended": "1.0.1",
     "@types/node": "^20.14.8",
     "concurrently": "7.0.0",

@@ -3,6 +3,17 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [3.1196.0](https://github.com/aws/aws-sdk-js-v3/compare/v3.1195.0...v3.1196.0) (2026-12-22)
+
+
+### Features
+
+* **client-dsql:** Adds support for ephemeral clusters and early-access features in Amazon Aurora DSQL, including creating a cluster on a preview major version. Adds ephemeral, earlyAccess, and versions to CreateCluster requests and to CreateCluster and GetCluster responses. ([2c8ba76](https://github.com/aws/aws-sdk-js-v3/commit/2c8ba76945d2501146e68154c2c557c73608854f))
+
+
+
+
+
 # [3.1195.0](https://github.com/aws/aws-sdk-js-v3/compare/v3.1194.0...v3.1195.0) (2026-12-21)
 
 **Note:** Version bump only for package @aws-sdk/client-dsql

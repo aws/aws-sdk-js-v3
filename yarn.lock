@@ -53,24 +53,24 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "@aws-sdk/aws-client-api-test@workspace:private/aws-client-api-test"
   dependencies:
-    "@aws-sdk/aws-protocoltests-ec2-schema": "workspace:^3.1195.0"
+    "@aws-sdk/aws-protocoltests-ec2-schema": "workspace:^3.1196.0"
     "@aws-sdk/checksums": "workspace:^3.1003.0"
-    "@aws-sdk/client-dynamodb": "workspace:^3.1195.0"
-    "@aws-sdk/client-ec2": "workspace:^3.1195.0"
-    "@aws-sdk/client-glacier": "workspace:^3.1195.0"
-    "@aws-sdk/client-rds": "workspace:^3.1195.0"
-    "@aws-sdk/client-route-53": "workspace:^3.1195.0"
-    "@aws-sdk/client-s3": "workspace:^3.1195.0"
-    "@aws-sdk/client-s3-control": "workspace:^3.1195.0"
-    "@aws-sdk/client-sqs": "workspace:^3.1195.0"
-    "@aws-sdk/client-sts": "workspace:^3.1195.0"
-    "@aws-sdk/client-transcribe-streaming": "workspace:^3.1195.0"
+    "@aws-sdk/client-dynamodb": "workspace:^3.1196.0"
+    "@aws-sdk/client-ec2": "workspace:^3.1196.0"
+    "@aws-sdk/client-glacier": "workspace:^3.1196.0"
+    "@aws-sdk/client-rds": "workspace:^3.1196.0"
+    "@aws-sdk/client-route-53": "workspace:^3.1196.0"
+    "@aws-sdk/client-s3": "workspace:^3.1196.0"
+    "@aws-sdk/client-s3-control": "workspace:^3.1196.0"
+    "@aws-sdk/client-sqs": "workspace:^3.1196.0"
+    "@aws-sdk/client-sts": "workspace:^3.1196.0"
+    "@aws-sdk/client-transcribe-streaming": "workspace:^3.1196.0"
     "@aws-sdk/core": "workspace:^3.982.2"
     "@aws-sdk/credential-provider-node": "workspace:^3.973.2"
     "@aws-sdk/middleware-bucket-endpoint": "workspace:^3.972.71"
     "@aws-sdk/middleware-sdk-s3": "workspace:^3.972.98"
     "@aws-sdk/signature-v4-multi-region": "workspace:^3.996.53"
-    "@aws-sdk/weather": "workspace:^3.1195.0"
+    "@aws-sdk/weather": "workspace:^3.1196.0"
     "@smithy/core": "npm:^3.43.2"
     "@smithy/node-http-handler": "npm:^4.14.2"
     "@smithy/types": "npm:^4.21.0"
@@ -87,7 +87,7 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "@aws-sdk/aws-client-retry-test@workspace:private/aws-client-retry-test"
   dependencies:
-    "@aws-sdk/client-lambda": "workspace:^3.1195.0"
+    "@aws-sdk/client-lambda": "workspace:^3.1196.0"
     "@smithy/core": "npm:^3.43.2"
     "@smithy/types": "npm:^4.21.0"
     "@tsconfig/node20": "npm:20.1.8"
@@ -122,14 +122,14 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "@aws-sdk/aws-middleware-test@workspace:private/aws-middleware-test"
   dependencies:
-    "@aws-sdk/client-accessanalyzer": "workspace:^3.1195.0"
-    "@aws-sdk/client-ec2": "workspace:^3.1195.0"
-    "@aws-sdk/client-lambda": "workspace:^3.1195.0"
-    "@aws-sdk/client-s3": "workspace:^3.1195.0"
-    "@aws-sdk/client-s3-control": "workspace:^3.1195.0"
-    "@aws-sdk/client-sagemaker": "workspace:^3.1195.0"
-    "@aws-sdk/client-sagemaker-runtime": "workspace:^3.1195.0"
-    "@aws-sdk/client-xray": "workspace:^3.1195.0"
+    "@aws-sdk/client-accessanalyzer": "workspace:^3.1196.0"
+    "@aws-sdk/client-ec2": "workspace:^3.1196.0"
+    "@aws-sdk/client-lambda": "workspace:^3.1196.0"
+    "@aws-sdk/client-s3": "workspace:^3.1196.0"
+    "@aws-sdk/client-s3-control": "workspace:^3.1196.0"
+    "@aws-sdk/client-sagemaker": "workspace:^3.1196.0"
+    "@aws-sdk/client-sagemaker-runtime": "workspace:^3.1196.0"
+    "@aws-sdk/client-xray": "workspace:^3.1196.0"
     "@smithy/protocol-http": "npm:^5.6.2"
     "@smithy/types": "npm:^4.21.0"
     "@smithy/util-stream": "npm:^4.8.2"
@@ -143,7 +143,7 @@ __metadata:
   languageName: unknown
   linkType: soft
 
-"@aws-sdk/aws-protocoltests-ec2-schema@workspace:^3.1195.0, @aws-sdk/aws-protocoltests-ec2-schema@workspace:private/aws-protocoltests-ec2-schema":
+"@aws-sdk/aws-protocoltests-ec2-schema@workspace:^3.1196.0, @aws-sdk/aws-protocoltests-ec2-schema@workspace:private/aws-protocoltests-ec2-schema":
   version: 0.0.0-use.local
   resolution: "@aws-sdk/aws-protocoltests-ec2-schema@workspace:private/aws-protocoltests-ec2-schema"
   dependencies:
@@ -215,7 +215,7 @@ __metadata:
   languageName: unknown
   linkType: soft
 
-"@aws-sdk/aws-protocoltests-json-schema@workspace:^3.1195.0, @aws-sdk/aws-protocoltests-json-schema@workspace:private/aws-protocoltests-json-schema":
+"@aws-sdk/aws-protocoltests-json-schema@workspace:^3.1196.0, @aws-sdk/aws-protocoltests-json-schema@workspace:private/aws-protocoltests-json-schema":
   version: 0.0.0-use.local
   resolution: "@aws-sdk/aws-protocoltests-json-schema@workspace:private/aws-protocoltests-json-schema"
   dependencies:
@@ -391,11 +391,11 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "@aws-sdk/aws-util-test@workspace:private/aws-util-test"
   dependencies:
-    "@aws-sdk/aws-protocoltests-json-schema": "workspace:^3.1195.0"
-    "@aws-sdk/client-cognito-identity": "workspace:^3.1195.0"
-    "@aws-sdk/client-s3": "workspace:^3.1195.0"
-    "@aws-sdk/client-s3-control": "workspace:^3.1195.0"
-    "@aws-sdk/client-sts": "workspace:^3.1195.0"
+    "@aws-sdk/aws-protocoltests-json-schema": "workspace:^3.1196.0"
+    "@aws-sdk/client-cognito-identity": "workspace:^3.1196.0"
+    "@aws-sdk/client-s3": "workspace:^3.1196.0"
+    "@aws-sdk/client-s3-control": "workspace:^3.1196.0"
+    "@aws-sdk/client-sts": "workspace:^3.1196.0"
     "@smithy/protocol-http": "npm:^5.6.2"
     "@smithy/shared-ini-file-loader": "npm:^4.7.2"
     "@smithy/types": "npm:^4.21.0"
@@ -499,7 +499,7 @@ __metadata:
   languageName: unknown
   linkType: soft
 
-"@aws-sdk/client-accessanalyzer@workspace:^3.1195.0, @aws-sdk/client-accessanalyzer@workspace:clients/client-accessanalyzer":
+"@aws-sdk/client-accessanalyzer@workspace:^3.1196.0, @aws-sdk/client-accessanalyzer@workspace:clients/client-accessanalyzer":
   version: 0.0.0-use.local
   resolution: "@aws-sdk/client-accessanalyzer@workspace:clients/client-accessanalyzer"
   dependencies:
@@ -525,7 +525,7 @@ __metadata:
   resolution: "@aws-sdk/client-account-access-runtime@workspace:clients/client-account-access-runtime"
   dependencies:
     "@aws-sdk/core": "workspace:^3.982.2"
-    "@aws-sdk/token-providers": "workspace:^3.1195.0"
+    "@aws-sdk/token-providers": "workspace:^3.1196.0"
     "@aws-sdk/types": "workspace:^3.975.2"
     "@smithy/core": "npm:^3.43.2"
     "@smithy/fetch-http-handler": "npm:^5.8.1"
@@ -673,7 +673,7 @@ __metadata:
   dependencies:
     "@aws-sdk/core": "workspace:^3.982.2"
     "@aws-sdk/credential-provider-node": "workspace:^3.973.2"
-    "@aws-sdk/token-providers": "workspace:^3.1195.0"
+    "@aws-sdk/token-providers": "workspace:^3.1196.0"
     "@aws-sdk/types": "workspace:^3.975.2"
     "@smithy/core": "npm:^3.43.2"
     "@smithy/fetch-http-handler": "npm:^5.8.1"
@@ -1751,7 +1751,7 @@ __metadata:
     "@aws-sdk/eventstream-handler-node": "workspace:^3.972.46"
     "@aws-sdk/middleware-eventstream": "workspace:^3.972.42"
     "@aws-sdk/middleware-websocket": "workspace:^3.972.73"
-    "@aws-sdk/token-providers": "workspace:^3.1195.0"
+    "@aws-sdk/token-providers": "workspace:^3.1196.0"
     "@aws-sdk/types": "workspace:^3.975.2"
     "@smithy/core": "npm:^3.43.2"
     "@smithy/fetch-http-handler": "npm:^5.8.1"
@@ -1775,7 +1775,7 @@ __metadata:
   dependencies:
     "@aws-sdk/core": "workspace:^3.982.2"
     "@aws-sdk/credential-provider-node": "workspace:^3.973.2"
-    "@aws-sdk/token-providers": "workspace:^3.1195.0"
+    "@aws-sdk/token-providers": "workspace:^3.1196.0"
     "@aws-sdk/types": "workspace:^3.975.2"
     "@smithy/core": "npm:^3.43.2"
     "@smithy/fetch-http-handler": "npm:^5.8.1"
@@ -2518,7 +2518,7 @@ __metadata:
   resolution: "@aws-sdk/client-codecatalyst@workspace:clients/client-codecatalyst"
   dependencies:
     "@aws-sdk/core": "workspace:^3.982.2"
-    "@aws-sdk/token-providers": "workspace:^3.1195.0"
+    "@aws-sdk/token-providers": "workspace:^3.1196.0"
     "@aws-sdk/types": "workspace:^3.975.2"
     "@smithy/core": "npm:^3.43.2"
     "@smithy/fetch-http-handler": "npm:^5.8.1"
@@ -2744,11 +2744,11 @@ __metadata:
   languageName: unknown
   linkType: soft
 
-"@aws-sdk/client-cognito-identity@workspace:^3.1195.0, @aws-sdk/client-cognito-identity@workspace:clients/client-cognito-identity":
+"@aws-sdk/client-cognito-identity@workspace:^3.1196.0, @aws-sdk/client-cognito-identity@workspace:clients/client-cognito-identity":
   version: 0.0.0-use.local
   resolution: "@aws-sdk/client-cognito-identity@workspace:clients/client-cognito-identity"
   dependencies:
-    "@aws-sdk/client-iam": "workspace:^3.1195.0"
+    "@aws-sdk/client-iam": "workspace:^3.1196.0"
     "@aws-sdk/core": "workspace:^3.982.2"
     "@aws-sdk/credential-provider-node": "workspace:^3.973.2"
     "@aws-sdk/types": "workspace:^3.975.2"
@@ -3721,7 +3721,7 @@ __metadata:
   languageName: unknown
   linkType: soft
 
-"@aws-sdk/client-dynamodb@workspace:^3.1195.0, @aws-sdk/client-dynamodb@workspace:clients/client-dynamodb":
+"@aws-sdk/client-dynamodb@workspace:^3.1196.0, @aws-sdk/client-dynamodb@workspace:clients/client-dynamodb":
   version: 0.0.0-use.local
   resolution: "@aws-sdk/client-dynamodb@workspace:clients/client-dynamodb"
   dependencies:
@@ -3788,7 +3788,7 @@ __metadata:
   languageName: unknown
   linkType: soft
 
-"@aws-sdk/client-ec2@workspace:^3.1195.0, @aws-sdk/client-ec2@workspace:clients/client-ec2":
+"@aws-sdk/client-ec2@workspace:^3.1196.0, @aws-sdk/client-ec2@workspace:clients/client-ec2":
   version: 0.0.0-use.local
   resolution: "@aws-sdk/client-ec2@workspace:clients/client-ec2"
   dependencies:
@@ -4196,7 +4196,7 @@ __metadata:
   dependencies:
     "@aws-sdk/core": "workspace:^3.982.2"
     "@aws-sdk/credential-provider-node": "workspace:^3.973.2"
-    "@aws-sdk/signature-v4-crt": "workspace:^3.1195.0"
+    "@aws-sdk/signature-v4-crt": "workspace:^3.1196.0"
     "@aws-sdk/signature-v4-multi-region": "workspace:^3.996.53"
     "@aws-sdk/types": "workspace:^3.975.2"
     "@smithy/core": "npm:^3.43.2"
@@ -4528,7 +4528,7 @@ __metadata:
   languageName: unknown
   linkType: soft
 
-"@aws-sdk/client-glacier@workspace:^3.1195.0, @aws-sdk/client-glacier@workspace:clients/client-glacier":
+"@aws-sdk/client-glacier@workspace:^3.1196.0, @aws-sdk/client-glacier@workspace:clients/client-glacier":
   version: 0.0.0-use.local
   resolution: "@aws-sdk/client-glacier@workspace:clients/client-glacier"
   dependencies:
@@ -4762,7 +4762,7 @@ __metadata:
   languageName: unknown
   linkType: soft
 
-"@aws-sdk/client-iam@workspace:^3.1195.0, @aws-sdk/client-iam@workspace:clients/client-iam":
+"@aws-sdk/client-iam@workspace:^3.1196.0, @aws-sdk/client-iam@workspace:clients/client-iam":
   version: 0.0.0-use.local
   resolution: "@aws-sdk/client-iam@workspace:clients/client-iam"
   dependencies:
@@ -5648,7 +5648,7 @@ __metadata:
   languageName: unknown
   linkType: soft
 
-"@aws-sdk/client-lambda@workspace:^3.1195.0, @aws-sdk/client-lambda@workspace:clients/client-lambda":
+"@aws-sdk/client-lambda@workspace:^3.1196.0, @aws-sdk/client-lambda@workspace:clients/client-lambda":
   version: 0.0.0-use.local
   resolution: "@aws-sdk/client-lambda@workspace:clients/client-lambda"
   dependencies:
@@ -7549,7 +7549,7 @@ __metadata:
   languageName: unknown
   linkType: soft
 
-"@aws-sdk/client-polly@workspace:^3.1195.0, @aws-sdk/client-polly@workspace:clients/client-polly":
+"@aws-sdk/client-polly@workspace:^3.1196.0, @aws-sdk/client-polly@workspace:clients/client-polly":
   version: 0.0.0-use.local
   resolution: "@aws-sdk/client-polly@workspace:clients/client-polly"
   dependencies:
@@ -7767,7 +7767,7 @@ __metadata:
   languageName: unknown
   linkType: soft
 
-"@aws-sdk/client-rds@workspace:^3.1195.0, @aws-sdk/client-rds@workspace:clients/client-rds":
+"@aws-sdk/client-rds@workspace:^3.1196.0, @aws-sdk/client-rds@workspace:clients/client-rds":
   version: 0.0.0-use.local
   resolution: "@aws-sdk/client-rds@workspace:clients/client-rds"
   dependencies:
@@ -8067,7 +8067,7 @@ __metadata:
   languageName: unknown
   linkType: soft
 
-"@aws-sdk/client-route-53@workspace:^3.1195.0, @aws-sdk/client-route-53@workspace:clients/client-route-53":
+"@aws-sdk/client-route-53@workspace:^3.1196.0, @aws-sdk/client-route-53@workspace:clients/client-route-53":
   version: 0.0.0-use.local
   resolution: "@aws-sdk/client-route-53@workspace:clients/client-route-53"
   dependencies:
@@ -8259,7 +8259,7 @@ __metadata:
   languageName: unknown
   linkType: soft
 
-"@aws-sdk/client-s3-control@workspace:^3.1195.0, @aws-sdk/client-s3-control@workspace:clients/client-s3-control":
+"@aws-sdk/client-s3-control@workspace:^3.1196.0, @aws-sdk/client-s3-control@workspace:clients/client-s3-control":
   version: 0.0.0-use.local
   resolution: "@aws-sdk/client-s3-control@workspace:clients/client-s3-control"
   dependencies:
@@ -8284,7 +8284,7 @@ __metadata:
   languageName: unknown
   linkType: soft
 
-"@aws-sdk/client-s3@workspace:^3.1195.0, @aws-sdk/client-s3@workspace:clients/client-s3":
+"@aws-sdk/client-s3@workspace:^3.1196.0, @aws-sdk/client-s3@workspace:clients/client-s3":
   version: 0.0.0-use.local
   resolution: "@aws-sdk/client-s3@workspace:clients/client-s3"
   dependencies:
@@ -8292,7 +8292,7 @@ __metadata:
     "@aws-sdk/core": "workspace:^3.982.2"
     "@aws-sdk/credential-provider-node": "workspace:^3.973.2"
     "@aws-sdk/middleware-sdk-s3": "workspace:^3.972.98"
-    "@aws-sdk/signature-v4-crt": "workspace:^3.1195.0"
+    "@aws-sdk/signature-v4-crt": "workspace:^3.1196.0"
     "@aws-sdk/signature-v4-multi-region": "workspace:^3.996.53"
     "@aws-sdk/types": "workspace:^3.975.2"
     "@smithy/core": "npm:^3.43.2"
@@ -8570,7 +8570,7 @@ __metadata:
   languageName: unknown
   linkType: soft
 
-"@aws-sdk/client-sagemaker-runtime@workspace:^3.1195.0, @aws-sdk/client-sagemaker-runtime@workspace:clients/client-sagemaker-runtime":
+"@aws-sdk/client-sagemaker-runtime@workspace:^3.1196.0, @aws-sdk/client-sagemaker-runtime@workspace:clients/client-sagemaker-runtime":
   version: 0.0.0-use.local
   resolution: "@aws-sdk/client-sagemaker-runtime@workspace:clients/client-sagemaker-runtime"
   dependencies:
@@ -8591,7 +8591,7 @@ __metadata:
   languageName: unknown
   linkType: soft
 
-"@aws-sdk/client-sagemaker@workspace:^3.1195.0, @aws-sdk/client-sagemaker@workspace:clients/client-sagemaker":
+"@aws-sdk/client-sagemaker@workspace:^3.1196.0, @aws-sdk/client-sagemaker@workspace:clients/client-sagemaker":
   version: 0.0.0-use.local
   resolution: "@aws-sdk/client-sagemaker@workspace:clients/client-sagemaker"
   dependencies:
@@ -9188,7 +9188,7 @@ __metadata:
   languageName: unknown
   linkType: soft
 
-"@aws-sdk/client-sqs@workspace:^3.1195.0, @aws-sdk/client-sqs@workspace:clients/client-sqs":
+"@aws-sdk/client-sqs@workspace:^3.1196.0, @aws-sdk/client-sqs@workspace:clients/client-sqs":
   version: 0.0.0-use.local
   resolution: "@aws-sdk/client-sqs@workspace:clients/client-sqs"
   dependencies:
@@ -9446,7 +9446,7 @@ __metadata:
   languageName: unknown
   linkType: soft
 
-"@aws-sdk/client-sts@workspace:^3.1195.0, @aws-sdk/client-sts@workspace:clients/client-sts":
+"@aws-sdk/client-sts@workspace:^3.1196.0, @aws-sdk/client-sts@workspace:clients/client-sts":
   version: 0.0.0-use.local
   resolution: "@aws-sdk/client-sts@workspace:clients/client-sts"
   dependencies:
@@ -9725,7 +9725,7 @@ __metadata:
   languageName: unknown
   linkType: soft
 
-"@aws-sdk/client-transcribe-streaming@workspace:^3.1195.0, @aws-sdk/client-transcribe-streaming@workspace:clients/client-transcribe-streaming":
+"@aws-sdk/client-transcribe-streaming@workspace:^3.1196.0, @aws-sdk/client-transcribe-streaming@workspace:clients/client-transcribe-streaming":
   version: 0.0.0-use.local
   resolution: "@aws-sdk/client-transcribe-streaming@workspace:clients/client-transcribe-streaming"
   dependencies:
@@ -10193,7 +10193,7 @@ __metadata:
   languageName: unknown
   linkType: soft
 
-"@aws-sdk/client-xray@workspace:^3.1195.0, @aws-sdk/client-xray@workspace:clients/client-xray":
+"@aws-sdk/client-xray@workspace:^3.1196.0, @aws-sdk/client-xray@workspace:clients/client-xray":
   version: 0.0.0-use.local
   resolution: "@aws-sdk/client-xray@workspace:clients/client-xray"
   dependencies:
@@ -10233,7 +10233,7 @@ __metadata:
   resolution: "@aws-sdk/config@workspace:packages/config"
   dependencies:
     "@aws-sdk/core": "workspace:^3.982.2"
-    "@aws-sdk/credential-providers": "workspace:^3.1195.0"
+    "@aws-sdk/credential-providers": "workspace:^3.1196.0"
     "@aws-sdk/types": "workspace:^3.975.2"
     "@smithy/core": "npm:^3.43.2"
     "@smithy/fetch-http-handler": "npm:^5.8.1"
@@ -10448,7 +10448,7 @@ __metadata:
   dependencies:
     "@aws-sdk/core": "workspace:^3.982.2"
     "@aws-sdk/nested-clients": "workspace:^3.998.10"
-    "@aws-sdk/token-providers": "workspace:^3.1195.0"
+    "@aws-sdk/token-providers": "workspace:^3.1196.0"
     "@aws-sdk/types": "workspace:^3.975.2"
     "@smithy/core": "npm:^3.43.2"
     "@smithy/types": "npm:^4.21.0"
@@ -10481,7 +10481,7 @@ __metadata:
   languageName: unknown
   linkType: soft
 
-"@aws-sdk/credential-providers@workspace:^3.1195.0, @aws-sdk/credential-providers@workspace:packages/credential-providers":
+"@aws-sdk/credential-providers@workspace:^3.1196.0, @aws-sdk/credential-providers@workspace:packages/credential-providers":
   version: 0.0.0-use.local
   resolution: "@aws-sdk/credential-providers@workspace:packages/credential-providers"
   dependencies:
@@ -10605,7 +10605,7 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "@aws-sdk/ec2-metadata-service@workspace:packages/ec2-metadata-service"
   dependencies:
-    "@aws-sdk/credential-providers": "workspace:^3.1195.0"
+    "@aws-sdk/credential-providers": "workspace:^3.1196.0"
     "@aws-sdk/types": "workspace:^3.975.2"
     "@smithy/core": "npm:^3.43.2"
     "@smithy/node-http-handler": "npm:^4.14.2"
@@ -10672,7 +10672,7 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "@aws-sdk/lib-dynamodb@workspace:lib/lib-dynamodb"
   dependencies:
-    "@aws-sdk/client-dynamodb": "workspace:^3.1195.0"
+    "@aws-sdk/client-dynamodb": "workspace:^3.1196.0"
     "@aws-sdk/core": "workspace:^3.982.2"
     "@aws-sdk/util-dynamodb": "workspace:^3.996.11"
     "@smithy/core": "npm:^3.43.2"
@@ -10705,7 +10705,7 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "@aws-sdk/lib-sqs@workspace:lib/lib-sqs"
   dependencies:
-    "@aws-sdk/client-sqs": "workspace:^3.1195.0"
+    "@aws-sdk/client-sqs": "workspace:^3.1196.0"
     "@tsconfig/recommended": "npm:1.0.1"
     "@types/node": "npm:^20.14.8"
     concurrently: "npm:7.0.0"
@@ -10720,7 +10720,7 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "@aws-sdk/lib-storage@workspace:lib/lib-storage"
   dependencies:
-    "@aws-sdk/client-s3": "workspace:^3.1195.0"
+    "@aws-sdk/client-s3": "workspace:^3.1196.0"
     "@smithy/core": "npm:^3.43.2"
     "@smithy/types": "npm:^4.21.0"
     "@tsconfig/recommended": "npm:1.0.1"
@@ -10742,9 +10742,9 @@ __metadata:
   resolution: "@aws-sdk/lib-transfer-manager@workspace:preview/lib-transfer-manager"
   dependencies:
     "@aws-sdk/checksums": "workspace:^3.1003.0"
-    "@aws-sdk/client-s3": "workspace:^3.1195.0"
+    "@aws-sdk/client-s3": "workspace:^3.1196.0"
     "@aws-sdk/core": "workspace:^3.982.2"
-    "@aws-sdk/xhr-http-handler": "workspace:^3.1195.0"
+    "@aws-sdk/xhr-http-handler": "workspace:^3.1196.0"
     "@smithy/core": "npm:^3.43.2"
     "@smithy/node-http-handler": "npm:^4.14.2"
     "@smithy/types": "npm:^4.21.0"
@@ -11121,7 +11121,7 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "@aws-sdk/middleware-token@workspace:packages-internal/middleware-token"
   dependencies:
-    "@aws-sdk/token-providers": "workspace:^3.1195.0"
+    "@aws-sdk/token-providers": "workspace:^3.1196.0"
     "@aws-sdk/types": "workspace:^3.975.2"
     "@smithy/core": "npm:^3.43.2"
     "@smithy/types": "npm:^4.21.0"
@@ -11192,7 +11192,7 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "@aws-sdk/polly-request-presigner@workspace:packages/polly-request-presigner"
   dependencies:
-    "@aws-sdk/client-polly": "workspace:^3.1195.0"
+    "@aws-sdk/client-polly": "workspace:^3.1196.0"
     "@aws-sdk/core": "workspace:^3.982.2"
     "@aws-sdk/types": "workspace:^3.975.2"
     "@smithy/core": "npm:^3.43.2"
@@ -11213,7 +11213,7 @@ __metadata:
   resolution: "@aws-sdk/rds-signer@workspace:packages/rds-signer"
   dependencies:
     "@aws-sdk/core": "workspace:^3.982.2"
-    "@aws-sdk/credential-providers": "workspace:^3.1195.0"
+    "@aws-sdk/credential-providers": "workspace:^3.1196.0"
     "@aws-sdk/types": "workspace:^3.975.2"
     "@smithy/core": "npm:^3.43.2"
     "@smithy/signature-v4": "npm:^5.7.6"
@@ -11244,7 +11244,7 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "@aws-sdk/s3-presigned-post@workspace:packages/s3-presigned-post"
   dependencies:
-    "@aws-sdk/client-s3": "workspace:^3.1195.0"
+    "@aws-sdk/client-s3": "workspace:^3.1196.0"
     "@aws-sdk/core": "workspace:^3.982.2"
     "@aws-sdk/types": "workspace:^3.975.2"
     "@smithy/core": "npm:^3.43.2"
@@ -11265,7 +11265,7 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "@aws-sdk/s3-request-presigner@workspace:packages/s3-request-presigner"
   dependencies:
-    "@aws-sdk/client-s3": "workspace:^3.1195.0"
+    "@aws-sdk/client-s3": "workspace:^3.1196.0"
     "@aws-sdk/core": "workspace:^3.982.2"
     "@aws-sdk/signature-v4-multi-region": "workspace:^3.996.53"
     "@aws-sdk/types": "workspace:^3.975.2"
@@ -11296,7 +11296,7 @@ __metadata:
   languageName: unknown
   linkType: soft
 
-"@aws-sdk/signature-v4-crt@workspace:^3.1195.0, @aws-sdk/signature-v4-crt@workspace:packages/signature-v4-crt":
+"@aws-sdk/signature-v4-crt@workspace:^3.1196.0, @aws-sdk/signature-v4-crt@workspace:packages/signature-v4-crt":
   version: 0.0.0-use.local
   resolution: "@aws-sdk/signature-v4-crt@workspace:packages/signature-v4-crt"
   dependencies:
@@ -11378,7 +11378,7 @@ __metadata:
   languageName: unknown
   linkType: soft
 
-"@aws-sdk/token-providers@workspace:^3.1195.0, @aws-sdk/token-providers@workspace:packages/token-providers":
+"@aws-sdk/token-providers@workspace:^3.1196.0, @aws-sdk/token-providers@workspace:packages/token-providers":
   version: 0.0.0-use.local
   resolution: "@aws-sdk/token-providers@workspace:packages/token-providers"
   dependencies:
@@ -11476,7 +11476,7 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "@aws-sdk/util-dynamodb@workspace:packages-internal/util-dynamodb"
   dependencies:
-    "@aws-sdk/client-dynamodb": "workspace:^3.1195.0"
+    "@aws-sdk/client-dynamodb": "workspace:^3.1196.0"
     "@tsconfig/recommended": "npm:1.0.1"
     concurrently: "npm:7.0.0"
     downlevel-dts: "npm:0.10.1"
@@ -11484,7 +11484,7 @@ __metadata:
     tslib: "npm:^2.6.2"
     typescript: "npm:~7.0.2"
   peerDependencies:
-    "@aws-sdk/client-dynamodb": "workspace:^3.1195.0"
+    "@aws-sdk/client-dynamodb": "workspace:^3.1196.0"
   languageName: unknown
   linkType: soft
 
@@ -11588,7 +11588,7 @@ __metadata:
   languageName: unknown
   linkType: soft
 
-"@aws-sdk/weather@workspace:^3.1195.0, @aws-sdk/weather@workspace:private/weather":
+"@aws-sdk/weather@workspace:^3.1196.0, @aws-sdk/weather@workspace:private/weather":
   version: 0.0.0-use.local
   resolution: "@aws-sdk/weather@workspace:private/weather"
   dependencies:
@@ -11610,7 +11610,7 @@ __metadata:
   languageName: unknown
   linkType: soft
 
-"@aws-sdk/xhr-http-handler@workspace:^3.1195.0, @aws-sdk/xhr-http-handler@workspace:packages/xhr-http-handler":
+"@aws-sdk/xhr-http-handler@workspace:^3.1196.0, @aws-sdk/xhr-http-handler@workspace:packages/xhr-http-handler":
   version: 0.0.0-use.local
   resolution: "@aws-sdk/xhr-http-handler@workspace:packages/xhr-http-handler"
   dependencies:
