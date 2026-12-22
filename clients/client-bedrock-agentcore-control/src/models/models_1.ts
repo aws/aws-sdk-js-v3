@@ -9863,7 +9863,7 @@ export interface TokenRefreshConfigType {
   /**
    * The number of seconds before the access token expires at which AgentCore Identity attempts to obtain a new access token. When the
    * remaining lifetime of a stored access token is at or below this value, AgentCore Identity no longer returns the stored access token
-   * from the token vault. Instead, AgentCore Identity will attempt to obtain a new access token. Valid values are 0 to 3600.
+   * from the token vault. Instead, AgentCore Identity attempts to obtain a new access token. Valid values are 0 to 3600.
    *
    * @public
    */
@@ -9922,7 +9922,7 @@ export interface CustomOauth2ProviderConfigInput {
   onBehalfOfTokenExchangeConfig?: OnBehalfOfTokenExchangeConfigType | undefined;
 
   /**
-   * The configuration for access token refresh. This controls how long before an access token expires AgentCore Identity will attempt to
+   * The configuration for access token refresh. This controls how long before an access token expires, AgentCore Identity attempts to
    * obtain a new access token.
    *
    * @public
@@ -10564,7 +10564,7 @@ export interface CustomOauth2ProviderConfigOutput {
   onBehalfOfTokenExchangeConfig?: OnBehalfOfTokenExchangeConfigType | undefined;
 
   /**
-   * The configuration for access token refresh. This controls how long before an access token expires AgentCore Identity will attempt to
+   * The configuration for access token refresh. This controls how long before an access token expires, AgentCore Identity attempts to
    * obtain a new access token.
    *
    * @public

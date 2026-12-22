@@ -25,6 +25,7 @@ export interface GetRegistryRecordCommandOutput extends GetRegistryRecordRespons
 /**
  * Retrieves information about a specific registry record.
  *
+ * @deprecated (since 2026-10-30) Legacy Amazon Bedrock AgentCore Registry reached end of support on 2026-10-30. Use AWS Agent Registry instead.
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript

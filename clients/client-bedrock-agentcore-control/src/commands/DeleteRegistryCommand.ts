@@ -26,6 +26,7 @@ export interface DeleteRegistryCommandOutput extends DeleteRegistryResponse, __M
  * Deletes a registry. The registry must contain zero records before it can be deleted. This operation initiates the deletion process
  * asynchronously.
  *
+ * @deprecated (since 2026-10-30) Legacy Amazon Bedrock AgentCore Registry reached end of support on 2026-10-30. Use AWS Agent Registry instead.
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript

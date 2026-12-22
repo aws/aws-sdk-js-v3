@@ -28,6 +28,7 @@ export interface CreateRegistryCommandOutput extends CreateRegistryResponse, __M
  *
  * If you specify `CUSTOM_JWT` as the `authorizerType`, you must provide an `authorizerConfiguration`.
  *
+ * @deprecated (since 2026-10-30) Legacy Amazon Bedrock AgentCore Registry reached end of support on 2026-10-30. Use AWS Agent Registry instead.
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
