@@ -9207,6 +9207,9 @@ export interface RunInstancesRequest {
   /**
    * The ID of the AMI. An AMI ID is required to launch an instance and must be specified here or in a launch template.
    *
+   * You can no longer use an Amazon S3-backed AMI to launch an instance, whether specified directly here or through a launch template. Use
+   * an Amazon EBS-backed AMI instead.
+   *
    * @public
    */
   ImageId?: string | undefined;
@@ -9379,6 +9382,7 @@ export interface RunInstancesRequest {
    * - Volumes
    * - Spot Instance requests
    * - Network interfaces
+   * - Secondary interfaces
    *
    * To tag a resource after it has been created, see
    * [CreateTags](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_CreateTags.html).

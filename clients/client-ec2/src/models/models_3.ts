@@ -265,7 +265,7 @@ export interface VpnTunnelOptionsSpecification {
    *
    * Constraints: A value greater than or equal to 30.
    *
-   * Default: `30`
+   * Default: `40`
    *
    * @public
    */

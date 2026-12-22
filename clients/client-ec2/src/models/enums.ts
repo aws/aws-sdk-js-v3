@@ -9202,6 +9202,7 @@ export const IpamPolicyResourceType = {
   eip: "eip",
   igw_firewall: "igw-firewall",
   lambda_network_connector: "lambda-network-connector",
+  nlb: "nlb",
   rds: "rds",
   rnat: "rnat",
 } as const;

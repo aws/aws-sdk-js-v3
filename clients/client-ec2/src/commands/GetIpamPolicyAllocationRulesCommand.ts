@@ -54,7 +54,7 @@ export interface GetIpamPolicyAllocationRulesCommandOutput extends GetIpamPolicy
  *     },
  *   ],
  *   Locale: "STRING_VALUE",
- *   ResourceType: "alb" || "eip" || "rds" || "rnat" || "lambda-network-connector" || "igw-firewall",
+ *   ResourceType: "alb" || "eip" || "rds" || "rnat" || "lambda-network-connector" || "igw-firewall" || "nlb",
  *   MaxResults: Number("int"),
  *   NextToken: "STRING_VALUE",
  * };
@@ -65,7 +65,7 @@ export interface GetIpamPolicyAllocationRulesCommandOutput extends GetIpamPolicy
  * //     { // IpamPolicyDocument
  * //       IpamPolicyId: "STRING_VALUE",
  * //       Locale: "STRING_VALUE",
- * //       ResourceType: "alb" || "eip" || "rds" || "rnat" || "lambda-network-connector" || "igw-firewall",
+ * //       ResourceType: "alb" || "eip" || "rds" || "rnat" || "lambda-network-connector" || "igw-firewall" || "nlb",
  * //       AllocationRules: [ // IpamPolicyAllocationRuleList
  * //         { // IpamPolicyAllocationRule
  * //           SourceIpamPoolId: "STRING_VALUE",

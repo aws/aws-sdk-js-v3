@@ -2247,6 +2247,7 @@ export interface GetIpamPolicyAllocationRulesRequest {
    *
    * - Elastic IP addresses
    * - Application Load Balancers
+   * - Network Load Balancers
    * - Amazon RDS
    * - NAT gateways in regional availability mode
    * - Lambda Network Connector
@@ -2318,6 +2319,7 @@ export interface IpamPolicyDocument {
    *
    * - Elastic IP addresses
    * - Application Load Balancers
+   * - Network Load Balancers
    * - Amazon RDS
    * - NAT gateways in regional availability mode
    * - Lambda Network Connector
@@ -10432,6 +10434,7 @@ export interface ModifyIpamPolicyAllocationRulesRequest {
    *
    * - Elastic IP addresses
    * - Application Load Balancers
+   * - Network Load Balancers
    * - Amazon RDS
    * - NAT gateways in regional availability mode
    * - Lambda Network Connector
