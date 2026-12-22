@@ -24,8 +24,8 @@ export interface CreateClusterCommandOutput extends CreateClusterOutput, __Metad
 
 /**
  * The CreateCluster API allows you to create both single-Region clusters and multi-Region clusters. Use the *multiRegionProperties*
- * parameter to create a cluster that is part of a multi-Region cluster. A multi-Region cluster has either two peer Regions and a witness
- * Region, or three peer Regions and no witness Region.
+ * parameter to create a multi-Region cluster. A multi-Region cluster has either two peer Regions and a witness Region, or three peer
+ * Regions and no witness Region.
  *
  * > **Note:** Creating multi-Region clusters requires additional IAM permissions beyond those needed for single-Region clusters, as
  * > detailed in the **Required permissions** section below.
@@ -124,6 +124,15 @@ export interface CreateClusterCommandOutput extends CreateClusterOutput, __Metad
  *     },
  *   ],
  *   bypassPolicyLockoutSafetyCheck: true || false,
+ *   ephemeral: "STRING_VALUE",
+ *   earlyAccess: [ // EarlyAccessFeatureList
+ *     "STRING_VALUE",
+ *   ],
+ *   versions: [ // VersionList
+ *     { // CreateClusterVersionEntry
+ *       version: "STRING_VALUE", // required
+ *     },
+ *   ],
  * };
  * const command = new CreateClusterCommand(input);
  * const response = await client.send(command);
@@ -160,6 +169,20 @@ export interface CreateClusterCommandOutput extends CreateClusterOutput, __Metad
  * //     { // MetricGroupResponse
  * //       metricGroup: "STATEMENT_STATISTICS", // required
  * //     },
+ * //   ],
+ * //   versions: [ // VersionEntryResponseList
+ * //     { // VersionEntryResponse
+ * //       version: "STRING_VALUE", // required
+ * //       action: "DEFAULT" || "ALLOW" || "DRAIN" || "CANCEL" || "DECOMMISSION", // required
+ * //       status: "IN_PROGRESS" || "PENDING_MULTI_REGION_SYNC" || "COMPLETE" || "FAILED", // required
+ * //       statusReason: "STRING_VALUE",
+ * //     },
+ * //   ],
+ * //   ephemeral: { // EphemeralDetails
+ * //     clusterWillBeDeletedAt: new Date("TIMESTAMP"), // required
+ * //   },
+ * //   earlyAccess: [ // EarlyAccessFeatureList
+ * //     "STRING_VALUE",
  * //   ],
  * // };
  *

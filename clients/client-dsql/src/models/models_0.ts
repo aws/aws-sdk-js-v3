@@ -9,6 +9,8 @@ import type {
   StreamFormat,
   StreamOrdering,
   StreamStatus,
+  VersionAction,
+  VersionStatus,
 } from "./enums";
 
 /**
@@ -26,8 +28,8 @@ export interface MetricGroupRequest {
 }
 
 /**
- * Defines the structure for multi-Region cluster configurations, including the set of linked clusters and, for a cluster that has a
- * witness Region, the witness Region.
+ * Defines the structure for multi-Region cluster configurations, including the peer clusters and, for a cluster that has a witness
+ * Region, the witness Region.
  *
  * @public
  */
@@ -225,6 +227,20 @@ export namespace ClusterSource {
 }
 
 /**
+ * A major version to create a cluster on.
+ *
+ * @public
+ */
+export interface CreateClusterVersionEntry {
+  /**
+   * The major version, such as `MVR.2026.1`.
+   *
+   * @public
+   */
+  version: string | undefined;
+}
+
+/**
  * @public
  */
 export interface CreateClusterInput {
@@ -263,7 +279,7 @@ export interface CreateClusterInput {
 
   /**
    * Specifies the multi-Region cluster configuration for the new cluster, such as the `multiRegionEnabled` setting, a witness Region, or a
-   * set of linked clusters. The members you provide depend on the cluster's topology.
+   * set of peer clusters. The members you provide depend on the cluster's topology.
    *
    * @public
    */
@@ -281,7 +297,11 @@ export interface CreateClusterInput {
    * specify 0.
    *
    * If you don't specify `recoveryPeriodInDays` and you create a new cluster, it defaults to 0. If you create a cluster from a source and
-   * don't specify it, the new cluster copies the source cluster's recovery period.
+   * don't specify it, the new cluster copies the source cluster's recovery period, unless the new cluster is ephemeral.
+   *
+   * You can't recover an ephemeral cluster to an earlier point in time. If you specify `ephemeral`, the recovery period is 0, even if you
+   * create the cluster from a source cluster that has a recovery period. If you specify `ephemeral` and a `recoveryPeriodInDays` greater
+   * than 0, the request fails.
    *
    * @public
    */
@@ -293,6 +313,8 @@ export interface CreateClusterInput {
    *
    * Creating a cluster from a source doesn't change the source cluster. The new cluster is `CREATING` until its data is restored. While it
    * is, *GetCluster* returns its progress in `creationProgressPercent`.
+   *
+   * To create an ephemeral copy of the source cluster, also specify `ephemeral` and `earlyAccess`.
    *
    * To create a multi-Region cluster from a multi-Region source, call *CreateCluster* in each Region with that Region's source cluster and
    * the same point in time, then peer the new clusters. If the Regions don't agree on the source, the clusters fail when they peer,
@@ -317,6 +339,56 @@ export interface CreateClusterInput {
    * @public
    */
   bypassPolicyLockoutSafetyCheck?: boolean | undefined;
+
+  /**
+   * The amount of time that the cluster exists before Aurora DSQL deletes it automatically, as an ISO 8601 duration such as `PT12H` or
+   * `P3D`. The maximum is 7 days (`P7D`). If you omit this parameter, the cluster isn't ephemeral.
+   *
+   * If you specify `ephemeral`, you must also specify at least one feature in `earlyAccess`. You can't create an ephemeral multi-Region
+   * cluster, and you can't change how long an ephemeral cluster exists after you create it.
+   *
+   * You can't recover an ephemeral cluster to an earlier point in time. Its recovery period is 0, even if you create it from a source
+   * cluster that has a recovery period. If you specify `ephemeral` and a `recoveryPeriodInDays` greater than 0, the request fails.
+   *
+   * @public
+   */
+  ephemeral?: string | undefined;
+
+  /**
+   * The early-access features to enable for the cluster. Each feature can appear only once. For example:
+   *
+   * - **version-upgrades**
+   *
+   *   Makes the cluster eligible for a major version upgrade. To upgrade the cluster, use the Aurora DSQL console.
+   *
+   * - **preview-versions**
+   *
+   *   You can create the cluster on a preview major version. You must specify the preview version in `versions`.
+   *
+   * Both `version-upgrades` and `preview-versions` require an ephemeral cluster, so you must also specify `ephemeral`:
+   *
+   * - To create an ephemeral cluster on a preview version, specify `ephemeral`, `preview-versions` in `earlyAccess`, and one preview
+   *   version in `versions`.
+   * - To create an ephemeral cluster from a source, specify `ephemeral` and `version-upgrades` in `earlyAccess`, and omit `versions`. You
+   *   can't specify `preview-versions` together with `source`.
+   *
+   * You can't add or remove early-access features after you create the cluster.
+   *
+   * @public
+   */
+  earlyAccess?: string[] | undefined;
+
+  /**
+   * The major version to create the cluster on. Specify one version. If you omit this parameter, Aurora DSQL chooses the version.
+   *
+   * To create a cluster on a preview version, such as `MVR.2026.1`, also specify `preview-versions` in `earlyAccess` and a duration in
+   * `ephemeral`.
+   *
+   * You can't specify `versions` together with `source`. A cluster that you create from a source uses the source cluster's version.
+   *
+   * @public
+   */
+  versions?: CreateClusterVersionEntry[] | undefined;
 }
 
 /**
@@ -345,6 +417,21 @@ export interface EncryptionDetails {
    * @public
    */
   encryptionStatus: EncryptionStatus | undefined;
+}
+
+/**
+ * Contains the details of an ephemeral cluster. An ephemeral cluster is a cluster that Aurora DSQL deletes automatically after a set
+ * time.
+ *
+ * @public
+ */
+export interface EphemeralDetails {
+  /**
+   * The time when Aurora DSQL deletes the cluster automatically.
+   *
+   * @public
+   */
+  clusterWillBeDeletedAt: Date | undefined;
 }
 
 /**
@@ -450,6 +537,77 @@ export namespace ClusterSourceDetails {
 }
 
 /**
+ * A major version of a cluster, with the most recent action for that version and the status of the action.
+ *
+ * @public
+ */
+export interface VersionEntryResponse {
+  /**
+   * The major version, such as `MVR.2026.1`.
+   *
+   * @public
+   */
+  version: string | undefined;
+
+  /**
+   * The most recent action for the version. The following actions are available:
+   *
+   * - **DEFAULT**
+   *
+   *   The version accepts connections and is the default for new connections.
+   *
+   * - **ALLOW**
+   *
+   *   The version accepts connections that request it, but isn't the default.
+   *
+   * - **DRAIN**
+   *
+   *   The version stops accepting new connections and ends existing connections.
+   *
+   * - **CANCEL**
+   *
+   *   Aurora DSQL removes the version because the upgrade to it was canceled.
+   *
+   * - **DECOMMISSION**
+   *
+   *   Aurora DSQL retires the version permanently.
+   *
+   * @public
+   */
+  action: VersionAction | undefined;
+
+  /**
+   * The status of the action. The following statuses are available:
+   *
+   * - **IN_PROGRESS**
+   *
+   *   The action is in progress.
+   *
+   * - **PENDING_MULTI_REGION_SYNC**
+   *
+   *   In a multi-Region cluster, the action is waiting for the peer clusters.
+   *
+   * - **COMPLETE**
+   *
+   *   The action is complete.
+   *
+   * - **FAILED**
+   *
+   *   The action failed.
+   *
+   * @public
+   */
+  status: VersionStatus | undefined;
+
+  /**
+   * More information about the status, such as why the action failed.
+   *
+   * @public
+   */
+  statusReason?: string | undefined;
+}
+
+/**
  * The output of a created cluster.
  *
  * @public
@@ -532,6 +690,27 @@ export interface CreateClusterOutput {
    * @public
    */
   metricGroups?: MetricGroupResponse[] | undefined;
+
+  /**
+   * The major versions of the created cluster, with the action and status of each.
+   *
+   * @public
+   */
+  versions?: VersionEntryResponse[] | undefined;
+
+  /**
+   * When Aurora DSQL deletes the created cluster automatically. Absent if the cluster isn't ephemeral.
+   *
+   * @public
+   */
+  ephemeral?: EphemeralDetails | undefined;
+
+  /**
+   * The early-access features that you requested for the created cluster.
+   *
+   * @public
+   */
+  earlyAccess?: string[] | undefined;
 }
 
 /**
@@ -739,7 +918,7 @@ export interface GetClusterOutput {
   deletionTime?: Date | undefined;
 
   /**
-   * The current multi-Region cluster configuration, which includes the linked clusters and, for a cluster that has a witness Region, the
+   * The current multi-Region cluster configuration, which includes the peer clusters and, for a cluster that has a witness Region, the
    * witness Region.
    *
    * @public
@@ -802,6 +981,27 @@ export interface GetClusterOutput {
    * @public
    */
   metricGroups?: MetricGroupResponse[] | undefined;
+
+  /**
+   * The major versions of the cluster. Each entry shows the version, the most recent action for it, and the status of that action.
+   *
+   * @public
+   */
+  versions?: VersionEntryResponse[] | undefined;
+
+  /**
+   * When Aurora DSQL deletes the cluster automatically. Present only on ephemeral clusters.
+   *
+   * @public
+   */
+  ephemeral?: EphemeralDetails | undefined;
+
+  /**
+   * The early-access features that are in effect on the cluster.
+   *
+   * @public
+   */
+  earlyAccess?: string[] | undefined;
 }
 
 /**
@@ -1040,6 +1240,8 @@ export interface UpdateClusterInput {
   /**
    * The number of days that you can recover the cluster to an earlier point in time. To opt the cluster out of point-in-time recovery,
    * specify 0. If you omit this parameter, the recovery period doesn't change.
+   *
+   * You can't specify a value greater than 0 for an ephemeral cluster.
    *
    * @public
    */

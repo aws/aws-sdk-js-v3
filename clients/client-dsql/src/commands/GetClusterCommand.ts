@@ -81,6 +81,20 @@ export interface GetClusterCommandOutput extends GetClusterOutput, __MetadataBea
  * //       metricGroup: "STATEMENT_STATISTICS", // required
  * //     },
  * //   ],
+ * //   versions: [ // VersionEntryResponseList
+ * //     { // VersionEntryResponse
+ * //       version: "STRING_VALUE", // required
+ * //       action: "DEFAULT" || "ALLOW" || "DRAIN" || "CANCEL" || "DECOMMISSION", // required
+ * //       status: "IN_PROGRESS" || "PENDING_MULTI_REGION_SYNC" || "COMPLETE" || "FAILED", // required
+ * //       statusReason: "STRING_VALUE",
+ * //     },
+ * //   ],
+ * //   ephemeral: { // EphemeralDetails
+ * //     clusterWillBeDeletedAt: new Date("TIMESTAMP"), // required
+ * //   },
+ * //   earlyAccess: [ // EarlyAccessFeatureList
+ * //     "STRING_VALUE",
+ * //   ],
  * // };
  *
  * ```

@@ -2,6 +2,7 @@ const _ADE = "AccessDeniedException";
 const _CC = "CreateCluster";
 const _CCI = "CreateClusterInput";
 const _CCO = "CreateClusterOutput";
+const _CCVE = "CreateClusterVersionEntry";
 const _CE = "ConflictException";
 const _CL = "ClusterList";
 const _CS = "ClusterSummary";
@@ -21,6 +22,7 @@ const _DS = "DeleteStream";
 const _DSI = "DeleteStreamInput";
 const _DSO = "DeleteStreamOutput";
 const _ED = "EncryptionDetails";
+const _EDp = "EphemeralDetails";
 const _GC = "GetCluster";
 const _GCI = "GetClusterInput";
 const _GCO = "GetClusterOutput";
@@ -75,7 +77,11 @@ const _URI = "UntagResourceInput";
 const _VE = "ValidationException";
 const _VEF = "ValidationExceptionField";
 const _VEFL = "ValidationExceptionFieldList";
+const _VER = "VersionEntryResponse";
+const _VERL = "VersionEntryResponseList";
+const _VL = "VersionList";
 const _a = "arn";
+const _ac = "action";
 const _bPLSC = "bypassPolicyLockoutSafetyCheck";
 const _c = "client";
 const _cI = "clusterIdentifier";
@@ -83,17 +89,20 @@ const _cPP = "creationProgressPercent";
 const _cT = "clientToken";
 const _cTr = "creationTime";
 const _cVE = "clusterVpcEndpoint";
+const _cWBDA = "clusterWillBeDeletedAt";
 const _cl = "clusters";
 const _ct = "client-token";
 const _dPE = "deletionProtectionEnabled";
 const _dT = "deletionTime";
 const _e = "error";
+const _eA = "earlyAccess";
 const _eD = "encryptionDetails";
 const _ePV = "expectedPolicyVersion";
 const _eRT = "earliestRecoverableTime";
 const _eS = "encryptionStatus";
 const _eT = "encryptionType";
 const _en = "endpoint";
+const _ep = "ephemeral";
 const _epv = "expected-policy-version";
 const _f = "format";
 const _fL = "fieldList";
@@ -153,6 +162,8 @@ const _ta = "target";
 const _ti = "timestamp";
 const _tim = "timespec";
 const _uA = "updatedAt";
+const _v = "versions";
+const _ve = "version";
 const _wR = "witnessRegion";
 const n0 = "com.amazonaws.dsql";
 
@@ -246,13 +257,18 @@ export var ClusterSummary$: StaticStructureSchema = [3, n0, _CS,
 ];
 export var CreateClusterInput$: StaticStructureSchema = [3, n0, _CCI,
   0,
-  [_dPE, _kEK, _t, _cT, _mRP, _p, _rPID, _so, _mG, _bPLSC],
-  [2, 0, 128 | 0, [0, 4], () => MultiRegionProperties$, 0, 1, () => ClusterSource$, () => MetricGroupRequestList, 2]
+  [_dPE, _kEK, _t, _cT, _mRP, _p, _rPID, _so, _mG, _bPLSC, _ep, _eA, _v],
+  [2, 0, 128 | 0, [0, 4], () => MultiRegionProperties$, 0, 1, () => ClusterSource$, () => MetricGroupRequestList, 2, 0, 64 | 0, () => VersionList]
 ];
 export var CreateClusterOutput$: StaticStructureSchema = [3, n0, _CCO,
   0,
-  [_i, _a, _st, _cTr, _dPE, _mRP, _eD, _en, _rD, _so, _mG],
-  [0, 0, 0, 4, 2, () => MultiRegionProperties$, () => EncryptionDetails$, 0, () => RecoveryDetails$, () => ClusterSourceDetails$, () => MetricGroupResponseList], 5
+  [_i, _a, _st, _cTr, _dPE, _mRP, _eD, _en, _rD, _so, _mG, _v, _ep, _eA],
+  [0, 0, 0, 4, 2, () => MultiRegionProperties$, () => EncryptionDetails$, 0, () => RecoveryDetails$, () => ClusterSourceDetails$, () => MetricGroupResponseList, () => VersionEntryResponseList, () => EphemeralDetails$, 64 | 0], 5
+];
+export var CreateClusterVersionEntry$: StaticStructureSchema = [3, n0, _CCVE,
+  0,
+  [_ve],
+  [0], 1
 ];
 export var CreateStreamInput$: StaticStructureSchema = [3, n0, _CSI,
   0,
@@ -299,6 +315,11 @@ export var EncryptionDetails$: StaticStructureSchema = [3, n0, _ED,
   [_eT, _eS, _kKA],
   [0, 0, 0], 2
 ];
+export var EphemeralDetails$: StaticStructureSchema = [3, n0, _EDp,
+  0,
+  [_cWBDA],
+  [4], 1
+];
 export var GetClusterInput$: StaticStructureSchema = [3, n0, _GCI,
   0,
   [_i, _iD],
@@ -306,8 +327,8 @@ export var GetClusterInput$: StaticStructureSchema = [3, n0, _GCI,
 ];
 export var GetClusterOutput$: StaticStructureSchema = [3, n0, _GCO,
   0,
-  [_i, _a, _st, _cTr, _dPE, _dT, _mRP, _t, _eD, _en, _rD, _so, _cPP, _sR, _mG],
-  [0, 0, 0, 4, 2, 4, () => MultiRegionProperties$, 128 | 0, () => EncryptionDetails$, 0, () => RecoveryDetails$, () => ClusterSourceDetails$, 1, () => ClusterStatusReason$, () => MetricGroupResponseList], 5
+  [_i, _a, _st, _cTr, _dPE, _dT, _mRP, _t, _eD, _en, _rD, _so, _cPP, _sR, _mG, _v, _ep, _eA],
+  [0, 0, 0, 4, 2, 4, () => MultiRegionProperties$, 128 | 0, () => EncryptionDetails$, 0, () => RecoveryDetails$, () => ClusterSourceDetails$, 1, () => ClusterStatusReason$, () => MetricGroupResponseList, () => VersionEntryResponseList, () => EphemeralDetails$, 64 | 0], 5
 ];
 export var GetClusterPolicyInput$: StaticStructureSchema = [3, n0, _GCPI,
   0,
@@ -454,11 +475,17 @@ export var ValidationExceptionField$: StaticStructureSchema = [3, n0, _VEF,
   [_na, _m],
   [0, 0], 2
 ];
+export var VersionEntryResponse$: StaticStructureSchema = [3, n0, _VER,
+  0,
+  [_ve, _ac, _st, _sR],
+  [0, 0, 0, 0], 3
+];
 var __Unit = "unit" as const;
 var ClusterArnList = 64 | 0;
 var ClusterList: StaticListSchema = [1, n0, _CL,
   0, () => ClusterSummary$
 ];
+var EarlyAccessFeatureList = 64 | 0;
 var MetricGroupRequestList: StaticListSchema = [1, n0, _MGRL,
   0, () => MetricGroupRequest$
 ];
@@ -471,6 +498,12 @@ var StreamList: StaticListSchema = [1, n0, _SL,
 var TagKeyList = 64 | 0;
 var ValidationExceptionFieldList: StaticListSchema = [1, n0, _VEFL,
   0, () => ValidationExceptionField$
+];
+var VersionEntryResponseList: StaticListSchema = [1, n0, _VERL,
+  0, () => VersionEntryResponse$
+];
+var VersionList: StaticListSchema = [1, n0, _VL,
+  0, () => CreateClusterVersionEntry$
 ];
 var TagMap = 128 | 0;
 export var ClusterSource$: StaticUnionSchema = [4, n0, _CSl,

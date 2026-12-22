@@ -13,6 +13,7 @@ import {
   CreateClusterCommand,
   CreateClusterInput$,
   CreateClusterOutput$,
+  CreateClusterVersionEntry$,
   CreateStream$,
   CreateStreamCommand,
   CreateStreamInput$,
@@ -35,6 +36,7 @@ import {
   EncryptionDetails$,
   EncryptionStatus,
   EncryptionType,
+  EphemeralDetails$,
   GetCluster$,
   GetClusterCommand,
   GetClusterInput$,
@@ -108,6 +110,9 @@ import {
   ValidationException$,
   ValidationExceptionField$,
   ValidationExceptionReason,
+  VersionAction,
+  VersionEntryResponse$,
+  VersionStatus,
   waitForClusterActive,
   waitForClusterNotExists,
   waitForStreamActive,
@@ -161,6 +166,7 @@ assert(typeof ClusterStatusReason$ === "object");
 assert(typeof ClusterSummary$ === "object");
 assert(typeof CreateClusterInput$ === "object");
 assert(typeof CreateClusterOutput$ === "object");
+assert(typeof CreateClusterVersionEntry$ === "object");
 assert(typeof CreateStreamInput$ === "object");
 assert(typeof CreateStreamOutput$ === "object");
 assert(typeof DeleteClusterInput$ === "object");
@@ -170,6 +176,7 @@ assert(typeof DeleteClusterPolicyOutput$ === "object");
 assert(typeof DeleteStreamInput$ === "object");
 assert(typeof DeleteStreamOutput$ === "object");
 assert(typeof EncryptionDetails$ === "object");
+assert(typeof EphemeralDetails$ === "object");
 assert(typeof GetClusterInput$ === "object");
 assert(typeof GetClusterOutput$ === "object");
 assert(typeof GetClusterPolicyInput$ === "object");
@@ -203,6 +210,7 @@ assert(typeof UntagResourceInput$ === "object");
 assert(typeof UpdateClusterInput$ === "object");
 assert(typeof UpdateClusterOutput$ === "object");
 assert(typeof ValidationExceptionField$ === "object");
+assert(typeof VersionEntryResponse$ === "object");
 // enums
 assert(typeof ClusterStatus === "object");
 assert(typeof ClusterStatusReasonCode === "object");
@@ -214,6 +222,8 @@ assert(typeof StreamFormat === "object");
 assert(typeof StreamOrdering === "object");
 assert(typeof StreamStatus === "object");
 assert(typeof ValidationExceptionReason === "object");
+assert(typeof VersionAction === "object");
+assert(typeof VersionStatus === "object");
 // errors
 assert(AccessDeniedException.prototype instanceof DSQLServiceException);
 assert(typeof AccessDeniedException$ === "object");

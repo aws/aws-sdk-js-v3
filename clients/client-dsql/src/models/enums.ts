@@ -67,6 +67,64 @@ export type EncryptionType = (typeof EncryptionType)[keyof typeof EncryptionType
  * @public
  * @enum
  */
+export const VersionAction = {
+  /**
+   * The version accepts connections that request it, but isn't the default.
+   */
+  ALLOW: "ALLOW",
+  /**
+   * Aurora DSQL removes the version because the upgrade to it was canceled.
+   */
+  CANCEL: "CANCEL",
+  /**
+   * Aurora DSQL retires the version permanently.
+   */
+  DECOMMISSION: "DECOMMISSION",
+  /**
+   * The version accepts connections and is the default for new connections.
+   */
+  DEFAULT: "DEFAULT",
+  /**
+   * The version stops accepting new connections and ends existing connections.
+   */
+  DRAIN: "DRAIN",
+} as const;
+/**
+ * @public
+ */
+export type VersionAction = (typeof VersionAction)[keyof typeof VersionAction];
+
+/**
+ * @public
+ * @enum
+ */
+export const VersionStatus = {
+  /**
+   * The action is complete.
+   */
+  COMPLETE: "COMPLETE",
+  /**
+   * The action failed.
+   */
+  FAILED: "FAILED",
+  /**
+   * The action is in progress.
+   */
+  IN_PROGRESS: "IN_PROGRESS",
+  /**
+   * In a multi-Region cluster, the action is waiting for the peer clusters.
+   */
+  PENDING_MULTI_REGION_SYNC: "PENDING_MULTI_REGION_SYNC",
+} as const;
+/**
+ * @public
+ */
+export type VersionStatus = (typeof VersionStatus)[keyof typeof VersionStatus];
+
+/**
+ * @public
+ * @enum
+ */
 export const ValidationExceptionReason = {
   CANNOT_PARSE: "cannotParse",
   DELETION_PROTECTION_ENABLED: "deletionProtectionEnabled",
