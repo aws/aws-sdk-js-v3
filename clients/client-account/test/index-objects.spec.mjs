@@ -12,12 +12,17 @@ import {
   AlternateContact$,
   AlternateContactType,
   AwsAccountState,
+  ConfigurationRequestDetails$,
   ConflictException,
   ConflictException$,
   ContactInformation$,
   DeleteAlternateContact$,
   DeleteAlternateContactCommand,
   DeleteAlternateContactRequest$,
+  DeleteMpaConfiguration$,
+  DeleteMpaConfigurationCommand,
+  DeleteMpaConfigurationRequest$,
+  DeleteMpaConfigurationResponse$,
   DisableRegion$,
   DisableRegionCommand,
   DisableRegionRequest$,
@@ -40,6 +45,10 @@ import {
   GetGovCloudAccountInformationCommand,
   GetGovCloudAccountInformationRequest$,
   GetGovCloudAccountInformationResponse$,
+  GetMpaConfiguration$,
+  GetMpaConfigurationCommand,
+  GetMpaConfigurationRequest$,
+  GetMpaConfigurationResponse$,
   GetPrimaryEmail$,
   GetPrimaryEmailCommand,
   GetPrimaryEmailRequest$,
@@ -58,9 +67,13 @@ import {
   ListRegionsCommand,
   ListRegionsRequest$,
   ListRegionsResponse$,
+  Operation,
   paginateListRegions,
   PhoneNumberVerificationStatus,
+  PrimaryEmailMpaSessionStatus,
+  PrimaryEmailMpaStatus$,
   PrimaryEmailUpdateStatus,
+  ProtectedActionsVersion,
   PutAccountName$,
   PutAccountNameCommand,
   PutAccountNameRequest$,
@@ -70,8 +83,13 @@ import {
   PutContactInformation$,
   PutContactInformationCommand,
   PutContactInformationRequest$,
+  PutMpaConfiguration$,
+  PutMpaConfigurationCommand,
+  PutMpaConfigurationRequest$,
+  PutMpaConfigurationResponse$,
   Region$,
   RegionOptStatus,
+  RequestStatus,
   ResourceNotFoundException,
   ResourceNotFoundException$,
   ResourceUnavailableException,
@@ -104,6 +122,8 @@ assert(typeof AcceptPrimaryEmailUpdateCommand === "function");
 assert(typeof AcceptPrimaryEmailUpdate$ === "object");
 assert(typeof DeleteAlternateContactCommand === "function");
 assert(typeof DeleteAlternateContact$ === "object");
+assert(typeof DeleteMpaConfigurationCommand === "function");
+assert(typeof DeleteMpaConfiguration$ === "object");
 assert(typeof DisableRegionCommand === "function");
 assert(typeof DisableRegion$ === "object");
 assert(typeof EnableRegionCommand === "function");
@@ -116,6 +136,8 @@ assert(typeof GetContactInformationCommand === "function");
 assert(typeof GetContactInformation$ === "object");
 assert(typeof GetGovCloudAccountInformationCommand === "function");
 assert(typeof GetGovCloudAccountInformation$ === "object");
+assert(typeof GetMpaConfigurationCommand === "function");
+assert(typeof GetMpaConfiguration$ === "object");
 assert(typeof GetPrimaryEmailCommand === "function");
 assert(typeof GetPrimaryEmail$ === "object");
 assert(typeof GetPrimaryEmailUpdateStatusCommand === "function");
@@ -130,6 +152,8 @@ assert(typeof PutAlternateContactCommand === "function");
 assert(typeof PutAlternateContact$ === "object");
 assert(typeof PutContactInformationCommand === "function");
 assert(typeof PutContactInformation$ === "object");
+assert(typeof PutMpaConfigurationCommand === "function");
+assert(typeof PutMpaConfiguration$ === "object");
 assert(typeof SendPhoneNumberVerificationCommand === "function");
 assert(typeof SendPhoneNumberVerification$ === "object");
 assert(typeof StartPrimaryEmailUpdateCommand === "function");
@@ -140,8 +164,11 @@ assert(typeof VerifyPhoneNumber$ === "object");
 assert(typeof AcceptPrimaryEmailUpdateRequest$ === "object");
 assert(typeof AcceptPrimaryEmailUpdateResponse$ === "object");
 assert(typeof AlternateContact$ === "object");
+assert(typeof ConfigurationRequestDetails$ === "object");
 assert(typeof ContactInformation$ === "object");
 assert(typeof DeleteAlternateContactRequest$ === "object");
+assert(typeof DeleteMpaConfigurationRequest$ === "object");
+assert(typeof DeleteMpaConfigurationResponse$ === "object");
 assert(typeof DisableRegionRequest$ === "object");
 assert(typeof EnableRegionRequest$ === "object");
 assert(typeof GetAccountInformationRequest$ === "object");
@@ -152,6 +179,8 @@ assert(typeof GetContactInformationRequest$ === "object");
 assert(typeof GetContactInformationResponse$ === "object");
 assert(typeof GetGovCloudAccountInformationRequest$ === "object");
 assert(typeof GetGovCloudAccountInformationResponse$ === "object");
+assert(typeof GetMpaConfigurationRequest$ === "object");
+assert(typeof GetMpaConfigurationResponse$ === "object");
 assert(typeof GetPrimaryEmailRequest$ === "object");
 assert(typeof GetPrimaryEmailResponse$ === "object");
 assert(typeof GetPrimaryEmailUpdateStatusRequest$ === "object");
@@ -160,9 +189,12 @@ assert(typeof GetRegionOptStatusRequest$ === "object");
 assert(typeof GetRegionOptStatusResponse$ === "object");
 assert(typeof ListRegionsRequest$ === "object");
 assert(typeof ListRegionsResponse$ === "object");
+assert(typeof PrimaryEmailMpaStatus$ === "object");
 assert(typeof PutAccountNameRequest$ === "object");
 assert(typeof PutAlternateContactRequest$ === "object");
 assert(typeof PutContactInformationRequest$ === "object");
+assert(typeof PutMpaConfigurationRequest$ === "object");
+assert(typeof PutMpaConfigurationResponse$ === "object");
 assert(typeof Region$ === "object");
 assert(typeof SendPhoneNumberVerificationRequest$ === "object");
 assert(typeof SendPhoneNumberVerificationResponse$ === "object");
@@ -175,9 +207,13 @@ assert(typeof VerifyPhoneNumberResponse$ === "object");
 assert(typeof AccountState === "object");
 assert(typeof AlternateContactType === "object");
 assert(typeof AwsAccountState === "object");
+assert(typeof Operation === "object");
 assert(typeof PhoneNumberVerificationStatus === "object");
+assert(typeof PrimaryEmailMpaSessionStatus === "object");
 assert(typeof PrimaryEmailUpdateStatus === "object");
+assert(typeof ProtectedActionsVersion === "object");
 assert(typeof RegionOptStatus === "object");
+assert(typeof RequestStatus === "object");
 assert(typeof ValidationExceptionReason === "object");
 // errors
 assert(AccessDeniedException.prototype instanceof AccountServiceException);

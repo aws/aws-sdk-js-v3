@@ -23,8 +23,10 @@ export interface SendPhoneNumberVerificationCommandInput extends SendPhoneNumber
 export interface SendPhoneNumberVerificationCommandOutput extends SendPhoneNumberVerificationResponse, __MetadataBearer {}
 
 /**
- * Sends a one-time passcode to the phone number in the primary contact information of an Amazon Web Services account. Use
- * VerifyPhoneNumber to submit the passcode and complete the verification.
+ * Sends a one-time passcode (OTP) by SMS to the primary contact phone number that is currently associated with the specified Amazon Web
+ * Services account, to begin verifying that phone number. You do not supply a phone number in the request; the operation uses the number
+ * currently on file for the account. To use this operation, you must have the `account:SendPhoneNumberVerification` IAM permission. After
+ * the code is delivered, call VerifyPhoneNumber with that code to complete verification.
  *
  * For complete details about how to use the primary contact operations, see [Update the primary contact for your Amazon Web Services
  * account](https://docs.aws.amazon.com/accounts/latest/reference/manage-acct-update-contact-primary.html).
@@ -60,9 +62,14 @@ export interface SendPhoneNumberVerificationCommandOutput extends SendPhoneNumbe
  *
  * @throws {@link ConflictException} (client fault)
  *
- * The request could not be processed because of a conflict in the current status of the resource. For example, this happens if you try to
- * enable a Region that is currently being disabled (in a status of DISABLING) or if you try to change an account’s root user email to an
- * email address which is already in use.
+ * The request could not be processed because of a conflict in the current status of the resource. This happens in cases such as the
+ * following:
+ *
+ * - You try to enable a Region that is currently being disabled (in a status of DISABLING).
+ * - You try to change an account’s root user email to an email address that is already in use.
+ * - The primary contact phone number changes after you call `SendPhoneNumberVerification` and before you call `VerifyPhoneNumber`.
+ * - You call `PutMpaConfiguration` or `DeleteMpaConfiguration` while the account has a pending multi-party approval configuration
+ *   request.
  *
  * @throws {@link InternalServerException} (server fault)
  *

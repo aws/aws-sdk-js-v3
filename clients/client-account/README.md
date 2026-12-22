@@ -6,7 +6,7 @@
 
 AWS SDK for JavaScript Account Client for Node.js, Browser and React Native.
 
-<p>Operations for Amazon Web Services Account Management</p>
+<p>Amazon Web Services Account Management provides operations to view and modify the settings of an Amazon Web Services account. You can manage the account name and the primary contact information, and verify the contact phone number. You can also set the alternate contacts for billing, operations, and security. You can update the primary email address and control the Amazon Web Services Regions available to the account.</p> <p>By default, an operation applies to the account that calls it. If you are in an Organizations management account or a delegated administrator account, you can specify the account ID of a member account in the same organization.</p>
 
 ## Installing
 
@@ -195,6 +195,13 @@ DeleteAlternateContact
 </details>
 <details>
 <summary>
+DeleteMpaConfiguration
+</summary>
+
+[Command API Reference](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/client/account/command/DeleteMpaConfigurationCommand/) / [Input](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-account/Interface/DeleteMpaConfigurationCommandInput/) / [Output](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-account/Interface/DeleteMpaConfigurationCommandOutput/)
+</details>
+<details>
+<summary>
 DisableRegion
 </summary>
 
@@ -234,6 +241,13 @@ GetGovCloudAccountInformation
 </summary>
 
 [Command API Reference](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/client/account/command/GetGovCloudAccountInformationCommand/) / [Input](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-account/Interface/GetGovCloudAccountInformationCommandInput/) / [Output](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-account/Interface/GetGovCloudAccountInformationCommandOutput/)
+</details>
+<details>
+<summary>
+GetMpaConfiguration
+</summary>
+
+[Command API Reference](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/client/account/command/GetMpaConfigurationCommand/) / [Input](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-account/Interface/GetMpaConfigurationCommandInput/) / [Output](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-account/Interface/GetMpaConfigurationCommandOutput/)
 </details>
 <details>
 <summary>
@@ -283,6 +297,13 @@ PutContactInformation
 </summary>
 
 [Command API Reference](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/client/account/command/PutContactInformationCommand/) / [Input](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-account/Interface/PutContactInformationCommandInput/) / [Output](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-account/Interface/PutContactInformationCommandOutput/)
+</details>
+<details>
+<summary>
+PutMpaConfiguration
+</summary>
+
+[Command API Reference](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/client/account/command/PutMpaConfigurationCommand/) / [Input](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-account/Interface/PutMpaConfigurationCommandInput/) / [Output](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-account/Interface/PutMpaConfigurationCommandOutput/)
 </details>
 <details>
 <summary>

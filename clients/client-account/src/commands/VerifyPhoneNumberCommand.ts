@@ -23,8 +23,13 @@ export interface VerifyPhoneNumberCommandInput extends VerifyPhoneNumberRequest 
 export interface VerifyPhoneNumberCommandOutput extends VerifyPhoneNumberResponse, __MetadataBearer {}
 
 /**
- * Verifies the phone number in the primary contact information of an Amazon Web Services account by submitting the one-time passcode that
- * SendPhoneNumberVerification sent to that phone number.
+ * Completes verification of the primary contact phone number for the specified Amazon Web Services account by submitting the one-time
+ * passcode (OTP) that was delivered by SendPhoneNumberVerification. You do not supply a phone number in the request; the operation
+ * verifies the number that the code was sent to. To use this operation, you must have the `account:VerifyPhoneNumber` IAM permission.
+ *
+ * If the primary contact phone number changes after you call SendPhoneNumberVerification, this operation returns a `ConflictException`.
+ * Call SendPhoneNumberVerification again to send a code to the current phone number. If the code is incorrect or has expired, request a
+ * new code and try again.
  *
  * For complete details about how to use the primary contact operations, see [Update the primary contact for your Amazon Web Services
  * account](https://docs.aws.amazon.com/accounts/latest/reference/manage-acct-update-contact-primary.html).
@@ -61,9 +66,14 @@ export interface VerifyPhoneNumberCommandOutput extends VerifyPhoneNumberRespons
  *
  * @throws {@link ConflictException} (client fault)
  *
- * The request could not be processed because of a conflict in the current status of the resource. For example, this happens if you try to
- * enable a Region that is currently being disabled (in a status of DISABLING) or if you try to change an account’s root user email to an
- * email address which is already in use.
+ * The request could not be processed because of a conflict in the current status of the resource. This happens in cases such as the
+ * following:
+ *
+ * - You try to enable a Region that is currently being disabled (in a status of DISABLING).
+ * - You try to change an account’s root user email to an email address that is already in use.
+ * - The primary contact phone number changes after you call `SendPhoneNumberVerification` and before you call `VerifyPhoneNumber`.
+ * - You call `PutMpaConfiguration` or `DeleteMpaConfiguration` while the account has a pending multi-party approval configuration
+ *   request.
  *
  * @throws {@link InternalServerException} (server fault)
  *

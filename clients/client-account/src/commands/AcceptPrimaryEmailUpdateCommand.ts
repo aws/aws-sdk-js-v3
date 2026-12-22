@@ -35,14 +35,16 @@ export interface AcceptPrimaryEmailUpdateCommandOutput extends AcceptPrimaryEmai
  * const config = {}; // type is AccountClientConfig
  * const client = new AccountClient(config);
  * const input = { // AcceptPrimaryEmailUpdateRequest
- *   AccountId: "STRING_VALUE", // required
+ *   AccountId: "STRING_VALUE",
  *   PrimaryEmail: "STRING_VALUE", // required
  *   Otp: "STRING_VALUE", // required
+ *   RequesterComment: "STRING_VALUE",
  * };
  * const command = new AcceptPrimaryEmailUpdateCommand(input);
  * const response = await client.send(command);
  * // { // AcceptPrimaryEmailUpdateResponse
  * //   Status: "STRING_VALUE",
+ * //   MpaSessionArn: "STRING_VALUE",
  * // };
  *
  * ```
@@ -59,9 +61,14 @@ export interface AcceptPrimaryEmailUpdateCommandOutput extends AcceptPrimaryEmai
  *
  * @throws {@link ConflictException} (client fault)
  *
- * The request could not be processed because of a conflict in the current status of the resource. For example, this happens if you try to
- * enable a Region that is currently being disabled (in a status of DISABLING) or if you try to change an account’s root user email to an
- * email address which is already in use.
+ * The request could not be processed because of a conflict in the current status of the resource. This happens in cases such as the
+ * following:
+ *
+ * - You try to enable a Region that is currently being disabled (in a status of DISABLING).
+ * - You try to change an account’s root user email to an email address that is already in use.
+ * - The primary contact phone number changes after you call `SendPhoneNumberVerification` and before you call `VerifyPhoneNumber`.
+ * - You call `PutMpaConfiguration` or `DeleteMpaConfiguration` while the account has a pending multi-party approval configuration
+ *   request.
  *
  * @throws {@link InternalServerException} (server fault)
  *

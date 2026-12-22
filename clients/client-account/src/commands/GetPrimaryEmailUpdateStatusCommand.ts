@@ -23,8 +23,8 @@ export interface GetPrimaryEmailUpdateStatusCommandInput extends GetPrimaryEmail
 export interface GetPrimaryEmailUpdateStatusCommandOutput extends GetPrimaryEmailUpdateStatusResponse, __MetadataBearer {}
 
 /**
- * Retrieves the status of the most recent primary email update for the specified account. For complete details about how to update the
- * primary email address, see [Update the primary email address for your AWS
+ * Retrieves the status of the most recent primary email update for the specified account. For more information about updating the primary
+ * email address, see [Update the primary email address for your AWS
  * account](https://docs.aws.amazon.com/accounts/latest/reference/manage-acct-update-root-user-email.html).
  *
  * @example
@@ -43,6 +43,10 @@ export interface GetPrimaryEmailUpdateStatusCommandOutput extends GetPrimaryEmai
  * // { // GetPrimaryEmailUpdateStatusResponse
  * //   Status: "STRING_VALUE", // required
  * //   UpdatedAt: new Date("TIMESTAMP"),
+ * //   MpaStatus: { // PrimaryEmailMpaStatus
+ * //     SessionArn: "STRING_VALUE",
+ * //     Status: "STRING_VALUE",
+ * //   },
  * // };
  *
  * ```

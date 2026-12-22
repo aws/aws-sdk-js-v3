@@ -34,7 +34,7 @@ export interface GetPrimaryEmailCommandOutput extends GetPrimaryEmailResponse, _
  * const config = {}; // type is AccountClientConfig
  * const client = new AccountClient(config);
  * const input = { // GetPrimaryEmailRequest
- *   AccountId: "STRING_VALUE", // required
+ *   AccountId: "STRING_VALUE",
  * };
  * const command = new GetPrimaryEmailCommand(input);
  * const response = await client.send(command);

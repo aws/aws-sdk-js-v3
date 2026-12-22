@@ -62,6 +62,10 @@ import type {
   DeleteAlternateContactCommandInput,
   DeleteAlternateContactCommandOutput,
 } from "./commands/DeleteAlternateContactCommand";
+import type {
+  DeleteMpaConfigurationCommandInput,
+  DeleteMpaConfigurationCommandOutput,
+} from "./commands/DeleteMpaConfigurationCommand";
 import type { DisableRegionCommandInput, DisableRegionCommandOutput } from "./commands/DisableRegionCommand";
 import type { EnableRegionCommandInput, EnableRegionCommandOutput } from "./commands/EnableRegionCommand";
 import type {
@@ -80,6 +84,10 @@ import type {
   GetGovCloudAccountInformationCommandInput,
   GetGovCloudAccountInformationCommandOutput,
 } from "./commands/GetGovCloudAccountInformationCommand";
+import type {
+  GetMpaConfigurationCommandInput,
+  GetMpaConfigurationCommandOutput,
+} from "./commands/GetMpaConfigurationCommand";
 import type { GetPrimaryEmailCommandInput, GetPrimaryEmailCommandOutput } from "./commands/GetPrimaryEmailCommand";
 import type {
   GetPrimaryEmailUpdateStatusCommandInput,
@@ -99,6 +107,10 @@ import type {
   PutContactInformationCommandInput,
   PutContactInformationCommandOutput,
 } from "./commands/PutContactInformationCommand";
+import type {
+  PutMpaConfigurationCommandInput,
+  PutMpaConfigurationCommandOutput,
+} from "./commands/PutMpaConfigurationCommand";
 import type {
   SendPhoneNumberVerificationCommandInput,
   SendPhoneNumberVerificationCommandOutput,
@@ -128,12 +140,14 @@ export { __Client };
 export type ServiceInputTypes =
   | AcceptPrimaryEmailUpdateCommandInput
   | DeleteAlternateContactCommandInput
+  | DeleteMpaConfigurationCommandInput
   | DisableRegionCommandInput
   | EnableRegionCommandInput
   | GetAccountInformationCommandInput
   | GetAlternateContactCommandInput
   | GetContactInformationCommandInput
   | GetGovCloudAccountInformationCommandInput
+  | GetMpaConfigurationCommandInput
   | GetPrimaryEmailCommandInput
   | GetPrimaryEmailUpdateStatusCommandInput
   | GetRegionOptStatusCommandInput
@@ -141,6 +155,7 @@ export type ServiceInputTypes =
   | PutAccountNameCommandInput
   | PutAlternateContactCommandInput
   | PutContactInformationCommandInput
+  | PutMpaConfigurationCommandInput
   | SendPhoneNumberVerificationCommandInput
   | StartPrimaryEmailUpdateCommandInput
   | VerifyPhoneNumberCommandInput;
@@ -151,12 +166,14 @@ export type ServiceInputTypes =
 export type ServiceOutputTypes =
   | AcceptPrimaryEmailUpdateCommandOutput
   | DeleteAlternateContactCommandOutput
+  | DeleteMpaConfigurationCommandOutput
   | DisableRegionCommandOutput
   | EnableRegionCommandOutput
   | GetAccountInformationCommandOutput
   | GetAlternateContactCommandOutput
   | GetContactInformationCommandOutput
   | GetGovCloudAccountInformationCommandOutput
+  | GetMpaConfigurationCommandOutput
   | GetPrimaryEmailCommandOutput
   | GetPrimaryEmailUpdateStatusCommandOutput
   | GetRegionOptStatusCommandOutput
@@ -164,6 +181,7 @@ export type ServiceOutputTypes =
   | PutAccountNameCommandOutput
   | PutAlternateContactCommandOutput
   | PutContactInformationCommandOutput
+  | PutMpaConfigurationCommandOutput
   | SendPhoneNumberVerificationCommandOutput
   | StartPrimaryEmailUpdateCommandOutput
   | VerifyPhoneNumberCommandOutput;
@@ -362,7 +380,13 @@ export type AccountClientResolvedConfigType = __SmithyResolvedConfiguration<__Ht
 export interface AccountClientResolvedConfig extends AccountClientResolvedConfigType {}
 
 /**
- * Operations for Amazon Web Services Account Management
+ * Amazon Web Services Account Management provides operations to view and modify the settings of an Amazon Web Services account. You can
+ * manage the account name and the primary contact information, and verify the contact phone number. You can also set the alternate
+ * contacts for billing, operations, and security. You can update the primary email address and control the Amazon Web Services Regions
+ * available to the account.
+ *
+ * By default, an operation applies to the account that calls it. If you are in an Organizations management account or a delegated
+ * administrator account, you can specify the account ID of a member account in the same organization.
  *
  * @public
  */

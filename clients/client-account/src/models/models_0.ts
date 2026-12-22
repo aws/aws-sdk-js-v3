@@ -3,9 +3,13 @@ import type {
   AccountState,
   AlternateContactType,
   AwsAccountState,
+  Operation,
   PhoneNumberVerificationStatus,
+  PrimaryEmailMpaSessionStatus,
   PrimaryEmailUpdateStatus,
+  ProtectedActionsVersion,
   RegionOptStatus,
+  RequestStatus,
 } from "./enums";
 
 /**
@@ -25,11 +29,14 @@ export interface AcceptPrimaryEmailUpdateRequest {
    * This operation can only be called from the management account or the delegated administrator account of an organization for a member
    * account.
    *
+   * The `AccountId` is optional. If you omit it, the operation applies to the calling account. Omitting `AccountId` is supported when the
+   * caller is the management account of an organization that has multi-party approval enabled.
+   *
    * > **Note:** The management account can't specify its own `AccountId`.
    *
    * @public
    */
-  AccountId: string | undefined;
+  AccountId?: string | undefined;
 
   /**
    * The new primary email address for use with the specified account. This must match the `PrimaryEmail` from the `StartPrimaryEmailUpdate`
@@ -45,6 +52,14 @@ export interface AcceptPrimaryEmailUpdateRequest {
    * @public
    */
   Otp: string | undefined;
+
+  /**
+   * An optional comment, up to 200 characters. When multi-party approval protects the account, accepting the update starts an approval
+   * session for the associated team, and the approvers see this comment with the approval request.
+   *
+   * @public
+   */
+  RequesterComment?: string | undefined;
 }
 
 /**
@@ -52,11 +67,22 @@ export interface AcceptPrimaryEmailUpdateRequest {
  */
 export interface AcceptPrimaryEmailUpdateResponse {
   /**
-   * Retrieves the status of the accepted primary email update request.
+   * Retrieves the status of the accepted primary email update request. When the account is protected by multi-party approval, accepting the
+   * update starts an approval session and the status is `PENDING_APPROVAL`, which means the update is waiting for approval from the
+   * account's multi-party approval team. The primary email address changes only after the approval session is approved.
    *
    * @public
    */
   Status?: PrimaryEmailUpdateStatus | undefined;
+
+  /**
+   * The Amazon Resource Name (ARN) of the approval session started for the associated team. This member is present only when the update
+   * requires approval. When the update requires approval, the `Status` is `PENDING_APPROVAL` and the primary email address changes only
+   * after the session is approved.
+   *
+   * @public
+   */
+  MpaSessionArn?: string | undefined;
 }
 
 /**
@@ -150,8 +176,6 @@ export interface GetAccountInformationResponse {
   /**
    * The state of the account. Each account state represents a specific phase in the account lifecycle. Use this information to manage
    * account access, automate workflows, or trigger actions based on account state changes.
-   *
-   * Valid values: `PENDING_ACTIVATION | ACTIVE | SUSPENDED | CLOSED`
    *
    * @public
    */
@@ -568,13 +592,14 @@ export interface GetContactInformationResponse {
   ContactInformation?: ContactInformation | undefined;
 
   /**
-   * The verification status of the phone number in the primary contact information associated with an Amazon Web Services account. Valid
-   * values:
+   * The verification status of the primary contact phone number that is currently associated with the account. Valid values:
    *
-   * - `PENDING` – A one-time passcode has been sent and is waiting to be submitted.
-   * - `VERIFIED` – The phone number has been verified.
-   * - `UNVERIFIED` – The phone number has not been verified.
-   * - `NOT_SUPPORTED` – Phone number verification isn't available for this account.
+   * - `VERIFIED`: The phone number currently on file is verified.
+   * - `UNVERIFIED`: The phone number currently on file isn't verified. If you change the phone number, the status describes the new number.
+   * - `NOT_SUPPORTED`: Phone number verification isn't available for this account.
+   *
+   * This operation doesn't return `PENDING`. After you call SendPhoneNumberVerification, the status remains `UNVERIFIED` until
+   * VerifyPhoneNumber succeeds. In partitions where phone number verification isn't offered, the response doesn't include this field.
    *
    * @public
    */
@@ -619,6 +644,204 @@ export interface PutContactInformationRequest {
 /**
  * @public
  */
+export interface DeleteMpaConfigurationRequest {
+  /**
+   * A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If you retry a request with the same
+   * client token and the same parameters, the operation returns the result of the original request without an error and doesn't start a new
+   * approval session. If you use the same client token with different parameters, the operation returns a `ConflictException`. Amazon Web
+   * Services SDKs generate a client token for you if you don't specify one.
+   *
+   * @public
+   */
+  ClientToken?: string | undefined;
+
+  /**
+   * An optional comment, up to 200 characters, that the approvers see with the approval request. Use it to explain why you're removing
+   * multi-party approval.
+   *
+   * @public
+   */
+  RequesterComment?: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface DeleteMpaConfigurationResponse {
+  /**
+   * The Amazon Resource Name (ARN) of the approval session for the currently associated team.
+   *
+   * @public
+   */
+  MpaSessionArn?: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface GetMpaConfigurationRequest {}
+
+/**
+ * Describes a request to change the multi-party approval configuration of an account.
+ *
+ * @public
+ */
+export interface ConfigurationRequestDetails {
+  /**
+   * The Amazon Resource Name (ARN) of the approval session for the team that was associated with the account when the request started. This
+   * member is omitted when the request enables multi-party approval.
+   *
+   * @public
+   */
+  CurrentTeamSessionArn?: string | undefined;
+
+  /**
+   * The Amazon Resource Name (ARN) of the approval session for the requested team. This member is omitted for `DeleteMpaConfiguration`.
+   *
+   * @public
+   */
+  NewTeamSessionArn?: string | undefined;
+
+  /**
+   * The operation that created the request, either `PutMpaConfiguration` or `DeleteMpaConfiguration`.
+   *
+   * @public
+   */
+  Operation?: Operation | undefined;
+
+  /**
+   * The status of the configuration request. Valid values:
+   *
+   * - `PENDING`: The request is waiting for one or more approvals.
+   * - `APPROVED`: The request received every required approval, and the change took effect.
+   * - `FAILED` or `CANCELLED`: The request ended without the change taking effect.
+   *
+   * @public
+   */
+  Status?: RequestStatus | undefined;
+
+  /**
+   * For `PutMpaConfiguration`, the Amazon Resource Name (ARN) of the team that the request associates with the account. This member is
+   * omitted for `DeleteMpaConfiguration`.
+   *
+   * @public
+   */
+  RequestedTeamArn?: string | undefined;
+
+  /**
+   * For `PutMpaConfiguration`, the version of protected actions that the request applies.
+   *
+   * @public
+   */
+  RequestedProtectedActionsVersion?: ProtectedActionsVersion | undefined;
+
+  /**
+   * The date and time when the request started, in ISO 8601 format.
+   *
+   * @public
+   */
+  StartedAt?: Date | undefined;
+
+  /**
+   * The date and time when the request ended, in ISO 8601 format. This member is omitted while the request is pending.
+   *
+   * @public
+   */
+  CompletedAt?: Date | undefined;
+}
+
+/**
+ * @public
+ */
+export interface GetMpaConfigurationResponse {
+  /**
+   * The Amazon Resource Name (ARN) of the multi-party approval team associated with the account. This member is omitted when multi-party
+   * approval isn't enabled.
+   *
+   * @public
+   */
+  MpaApprovalTeamArn?: string | undefined;
+
+  /**
+   * The version of protected actions in effect for the account. This member is omitted when multi-party approval isn't enabled.
+   *
+   * @public
+   */
+  ProtectedActionsVersion?: ProtectedActionsVersion | undefined;
+
+  /**
+   * The pending configuration request, if one exists. Otherwise, the most recent completed configuration request. This member is omitted if
+   * the account has never made a configuration request.
+   *
+   * @public
+   */
+  ConfigurationRequest?: ConfigurationRequestDetails | undefined;
+}
+
+/**
+ * @public
+ */
+export interface PutMpaConfigurationRequest {
+  /**
+   * The Amazon Resource Name (ARN) of the multi-party approval team to associate with the account. The team must be an
+   * `AWS::MPA::ApprovalTeam` in the calling account, must be active, and must not be pending deletion. It must be different from the team
+   * that is currently associated with the account.
+   *
+   * @public
+   */
+  MpaApprovalTeamArn: string | undefined;
+
+  /**
+   * The version of protected actions to apply to the account. When you enable multi-party approval, including when you re-enable it after
+   * removing it, you must specify the newest version (`V1`). When you change an existing configuration, you can keep the current version or
+   * move to a newer version. You can't move to an older version.
+   *
+   * @public
+   */
+  ProtectedActionsVersion: ProtectedActionsVersion | undefined;
+
+  /**
+   * A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If you retry a request with the same
+   * client token and the same parameters, the operation returns the result of the original request without an error and doesn't start new
+   * approval sessions. If you use the same client token with different parameters, the operation returns a `ConflictException`. Amazon Web
+   * Services SDKs generate a client token for you if you don't specify one.
+   *
+   * @public
+   */
+  ClientToken?: string | undefined;
+
+  /**
+   * An optional comment, up to 200 characters, that the approvers see with the approval request. Use it to explain why you're making the
+   * change.
+   *
+   * @public
+   */
+  RequesterComment?: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface PutMpaConfigurationResponse {
+  /**
+   * The Amazon Resource Name (ARN) of the approval session for the currently associated team. This member is present only when you change
+   * an existing team.
+   *
+   * @public
+   */
+  CurrentTeamSessionArn?: string | undefined;
+
+  /**
+   * The Amazon Resource Name (ARN) of the approval session for the new team.
+   *
+   * @public
+   */
+  NewTeamSessionArn?: string | undefined;
+}
+
+/**
+ * @public
+ */
 export interface SendPhoneNumberVerificationRequest {
   /**
    * Specifies the 12 digit account ID number of the Amazon Web Services account that you want to access or modify with this operation.
@@ -651,12 +874,8 @@ export interface SendPhoneNumberVerificationRequest {
  */
 export interface SendPhoneNumberVerificationResponse {
   /**
-   * The verification status of the phone number in the primary contact information after the one-time passcode is sent. Valid values:
-   *
-   * - `PENDING` – A one-time passcode has been sent and is waiting to be submitted.
-   * - `VERIFIED` – The phone number has been verified.
-   * - `UNVERIFIED` – The phone number has not been verified.
-   * - `NOT_SUPPORTED` – Phone number verification isn't available for this account.
+   * The verification status of the phone number. On a successful call, the value is `PENDING`: a verification code has been sent to the
+   * account's primary contact phone number and is awaiting entry through VerifyPhoneNumber.
    *
    * @public
    */
@@ -693,7 +912,9 @@ export interface VerifyPhoneNumberRequest {
   AccountId?: string | undefined;
 
   /**
-   * The one-time passcode sent to the phone number in the primary contact information by the `SendPhoneNumberVerification` operation.
+   * The one-time passcode (OTP) that was sent by SMS to the account's primary contact phone number by a call to
+   * SendPhoneNumberVerification. The code expires 5 minutes after it is sent. If you call SendPhoneNumberVerification again, codes that
+   * were sent earlier no longer work.
    *
    * @public
    */
@@ -705,13 +926,8 @@ export interface VerifyPhoneNumberRequest {
  */
 export interface VerifyPhoneNumberResponse {
   /**
-   * The verification status of the phone number in the primary contact information after the submitted one-time passcode is evaluated.
-   * Valid values:
-   *
-   * - `PENDING` – A one-time passcode has been sent and is waiting to be submitted.
-   * - `VERIFIED` – The phone number has been verified.
-   * - `UNVERIFIED` – The phone number has not been verified.
-   * - `NOT_SUPPORTED` – Phone number verification isn't available for this account.
+   * The verification status of the phone number. On a successful call, the value is `VERIFIED`: the passcode matched and the account's
+   * primary contact phone number is now verified.
    *
    * @public
    */
@@ -735,11 +951,14 @@ export interface GetPrimaryEmailRequest {
    * This operation can only be called from the management account or the delegated administrator account of an organization for a member
    * account.
    *
+   * The `AccountId` is optional. If you omit it, the operation returns the primary email address of the calling account. Omitting
+   * `AccountId` is supported when the caller is the management account of an organization that has multi-party approval enabled.
+   *
    * > **Note:** The management account can't specify its own `AccountId`.
    *
    * @public
    */
-  AccountId: string | undefined;
+  AccountId?: string | undefined;
 }
 
 /**
@@ -771,6 +990,9 @@ export interface GetPrimaryEmailUpdateStatusRequest {
    * This operation can only be called from the management account or the delegated administrator account of an organization for a member
    * account.
    *
+   * The `AccountId` is optional. If you omit it, the operation returns the status of the most recent primary email update request for the
+   * calling account.
+   *
    * > **Note:** The management account can't specify its own `AccountId`.
    *
    * @public
@@ -779,11 +1001,39 @@ export interface GetPrimaryEmailUpdateStatusRequest {
 }
 
 /**
+ * Describes the multi-party approval status of a primary email update. This structure is present only when the update required
+ * multi-party approval.
+ *
+ * @public
+ */
+export interface PrimaryEmailMpaStatus {
+  /**
+   * The Amazon Resource Name (ARN) of the approval session.
+   *
+   * @public
+   */
+  SessionArn?: string | undefined;
+
+  /**
+   * The status of the approval session. Valid values:
+   *
+   * - `PENDING_APPROVAL`: The approval session is waiting for a decision from the account's multi-party approval team.
+   * - `APPROVED`: The approval session ended with the team's approval.
+   * - `CANCELLED`: The approval session was canceled.
+   * - `FAILED`: The approval session failed.
+   *
+   * @public
+   */
+  Status?: PrimaryEmailMpaSessionStatus | undefined;
+}
+
+/**
  * @public
  */
 export interface GetPrimaryEmailUpdateStatusResponse {
   /**
-   * The status of the most recent primary email update request.
+   * The status of the most recent primary email update request. A status of `PENDING_APPROVAL` means the update is waiting for approval
+   * from the account's multi-party approval team.
    *
    * @public
    */
@@ -795,6 +1045,14 @@ export interface GetPrimaryEmailUpdateStatusResponse {
    * @public
    */
   UpdatedAt?: Date | undefined;
+
+  /**
+   * The approval session for the primary email update, with its Amazon Resource Name (ARN) and status. This member is present only when the
+   * update required multi-party approval.
+   *
+   * @public
+   */
+  MpaStatus?: PrimaryEmailMpaStatus | undefined;
 }
 
 /**
@@ -814,11 +1072,14 @@ export interface StartPrimaryEmailUpdateRequest {
    * This operation can only be called from the management account or the delegated administrator account of an organization for a member
    * account.
    *
+   * The `AccountId` is optional. If you omit it, the operation applies to the calling account. Omitting `AccountId` is supported when the
+   * caller is the management account of an organization that has multi-party approval enabled.
+   *
    * > **Note:** The management account can't specify its own `AccountId`.
    *
    * @public
    */
-  AccountId: string | undefined;
+  AccountId?: string | undefined;
 
   /**
    * The new primary email address (also known as the root user email address) to use in the specified account.

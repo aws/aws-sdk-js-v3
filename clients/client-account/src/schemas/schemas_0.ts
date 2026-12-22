@@ -13,13 +13,21 @@ const _APEUR = "AcceptPrimaryEmailUpdateRequest";
 const _APEURc = "AcceptPrimaryEmailUpdateResponse";
 const _AS = "AccountState";
 const _C = "City";
+const _CA = "CompletedAt";
 const _CC = "CountryCode";
 const _CE = "ConflictException";
 const _CI = "ContactInformation";
 const _CIPN = "ContactInformationPhoneNumber";
 const _CN = "CompanyName";
+const _CR = "ConfigurationRequest";
+const _CRD = "ConfigurationRequestDetails";
+const _CT = "ClientToken";
+const _CTSA = "CurrentTeamSessionArn";
 const _DAC = "DeleteAlternateContact";
 const _DACR = "DeleteAlternateContactRequest";
+const _DMC = "DeleteMpaConfiguration";
+const _DMCR = "DeleteMpaConfigurationRequest";
+const _DMCRe = "DeleteMpaConfigurationResponse";
 const _DOC = "DistrictOrCounty";
 const _DR = "DisableRegion";
 const _DRR = "DisableRegionRequest";
@@ -40,6 +48,9 @@ const _GCIRe = "GetContactInformationResponse";
 const _GGCAI = "GetGovCloudAccountInformation";
 const _GGCAIR = "GetGovCloudAccountInformationRequest";
 const _GGCAIRe = "GetGovCloudAccountInformationResponse";
+const _GMC = "GetMpaConfiguration";
+const _GMCR = "GetMpaConfigurationRequest";
+const _GMCRe = "GetMpaConfigurationResponse";
 const _GPE = "GetPrimaryEmail";
 const _GPER = "GetPrimaryEmailRequest";
 const _GPERe = "GetPrimaryEmailResponse";
@@ -53,30 +64,45 @@ const _ISE = "InternalServerException";
 const _LR = "ListRegions";
 const _LRR = "ListRegionsRequest";
 const _LRRi = "ListRegionsResponse";
+const _MATA = "MpaApprovalTeamArn";
 const _MR = "MaxResults";
+const _MS = "MpaStatus";
+const _MSA = "MpaSessionArn";
 const _N = "Name";
 const _NT = "NextToken";
+const _NTSA = "NewTeamSessionArn";
 const _O = "Otp";
+const _Op = "Operation";
 const _PAC = "PutAlternateContact";
 const _PACR = "PutAlternateContactRequest";
 const _PAN = "PutAccountName";
 const _PANR = "PutAccountNameRequest";
+const _PAV = "ProtectedActionsVersion";
 const _PC = "PostalCode";
 const _PCI = "PutContactInformation";
 const _PCIR = "PutContactInformationRequest";
 const _PE = "PrimaryEmail";
 const _PEA = "PrimaryEmailAddress";
+const _PEMS = "PrimaryEmailMpaStatus";
+const _PMC = "PutMpaConfiguration";
+const _PMCR = "PutMpaConfigurationRequest";
+const _PMCRu = "PutMpaConfigurationResponse";
 const _PN = "PhoneNumber";
 const _R = "Regions";
+const _RC = "RequesterComment";
 const _RN = "RegionName";
 const _RNFE = "ResourceNotFoundException";
 const _ROL = "RegionOptList";
 const _ROS = "RegionOptStatus";
 const _ROSC = "RegionOptStatusContains";
+const _RPAV = "RequestedProtectedActionsVersion";
+const _RTA = "RequestedTeamArn";
 const _RUE = "ResourceUnavailableException";
 const _Re = "Region";
 const _S = "Status";
+const _SA = "StartedAt";
 const _SAI = "StandardAccountId";
+const _SAe = "SessionArn";
 const _SOR = "StateOrRegion";
 const _SPEU = "StartPrimaryEmailUpdate";
 const _SPEUR = "StartPrimaryEmailUpdateRequest";
@@ -202,24 +228,30 @@ var Otp: StaticSimpleSchema = [0, n0, _O, 8, 0];
 var PhoneNumber: StaticSimpleSchema = [0, n0, _PN, 8, 0];
 var PostalCode: StaticSimpleSchema = [0, n0, _PC, 8, 0];
 var PrimaryEmailAddress: StaticSimpleSchema = [0, n0, _PEA, 8, 0];
+var RequesterComment: StaticSimpleSchema = [0, n0, _RC, 8, 0];
 var SensitiveString: StaticSimpleSchema = [0, n0, _SS, 8, 0];
 var StateOrRegion: StaticSimpleSchema = [0, n0, _SOR, 8, 0];
 var Title: StaticSimpleSchema = [0, n0, _T, 8, 0];
 var WebsiteUrl: StaticSimpleSchema = [0, n0, _WU, 8, 0];
 export var AcceptPrimaryEmailUpdateRequest$: StaticStructureSchema = [3, n0, _APEUR,
   0,
-  [_AI, _PE, _O],
-  [0, [() => PrimaryEmailAddress, 0], [() => Otp, 0]], 3
+  [_PE, _O, _AI, _RC],
+  [[() => PrimaryEmailAddress, 0], [() => Otp, 0], 0, [() => RequesterComment, 0]], 2
 ];
 export var AcceptPrimaryEmailUpdateResponse$: StaticStructureSchema = [3, n0, _APEURc,
   0,
-  [_S],
-  [0]
+  [_S, _MSA],
+  [0, 0]
 ];
 export var AlternateContact$: StaticStructureSchema = [3, n0, _AC,
   0,
   [_N, _T, _EA, _PN, _ACT],
   [[() => Name, 0], [() => Title, 0], [() => EmailAddress, 0], [() => PhoneNumber, 0], 0]
+];
+export var ConfigurationRequestDetails$: StaticStructureSchema = [3, n0, _CRD,
+  0,
+  [_CTSA, _NTSA, _Op, _S, _RTA, _RPAV, _SA, _CA],
+  [0, 0, 0, 0, 0, 0, 5, 5]
 ];
 export var ContactInformation$: StaticStructureSchema = [3, n0, _CI,
   0,
@@ -230,6 +262,16 @@ export var DeleteAlternateContactRequest$: StaticStructureSchema = [3, n0, _DACR
   0,
   [_ACT, _AI],
   [0, 0], 1
+];
+export var DeleteMpaConfigurationRequest$: StaticStructureSchema = [3, n0, _DMCR,
+  0,
+  [_CT, _RC],
+  [[0, 4], [() => RequesterComment, 0]]
+];
+export var DeleteMpaConfigurationResponse$: StaticStructureSchema = [3, n0, _DMCRe,
+  0,
+  [_MSA],
+  [0]
 ];
 export var DisableRegionRequest$: StaticStructureSchema = [3, n0, _DRR,
   0,
@@ -281,10 +323,20 @@ export var GetGovCloudAccountInformationResponse$: StaticStructureSchema = [3, n
   [_GCAI, _AS],
   [0, 0], 2
 ];
+export var GetMpaConfigurationRequest$: StaticStructureSchema = [3, n0, _GMCR,
+  0,
+  [],
+  []
+];
+export var GetMpaConfigurationResponse$: StaticStructureSchema = [3, n0, _GMCRe,
+  0,
+  [_MATA, _PAV, _CR],
+  [0, 0, () => ConfigurationRequestDetails$]
+];
 export var GetPrimaryEmailRequest$: StaticStructureSchema = [3, n0, _GPER,
   0,
   [_AI],
-  [0], 1
+  [0]
 ];
 export var GetPrimaryEmailResponse$: StaticStructureSchema = [3, n0, _GPERe,
   0,
@@ -298,8 +350,8 @@ export var GetPrimaryEmailUpdateStatusRequest$: StaticStructureSchema = [3, n0, 
 ];
 export var GetPrimaryEmailUpdateStatusResponse$: StaticStructureSchema = [3, n0, _GPEUSRe,
   0,
-  [_S, _UA],
-  [0, 4], 1
+  [_S, _UA, _MS],
+  [0, 4, () => PrimaryEmailMpaStatus$], 1
 ];
 export var GetRegionOptStatusRequest$: StaticStructureSchema = [3, n0, _GROSR,
   0,
@@ -321,6 +373,11 @@ export var ListRegionsResponse$: StaticStructureSchema = [3, n0, _LRRi,
   [_NT, _R],
   [0, () => RegionOptList]
 ];
+export var PrimaryEmailMpaStatus$: StaticStructureSchema = [3, n0, _PEMS,
+  0,
+  [_SAe, _S],
+  [0, 0]
+];
 export var PutAccountNameRequest$: StaticStructureSchema = [3, n0, _PANR,
   0,
   [_AN, _AI],
@@ -335,6 +392,16 @@ export var PutContactInformationRequest$: StaticStructureSchema = [3, n0, _PCIR,
   0,
   [_CI, _AI],
   [[() => ContactInformation$, 0], 0], 1
+];
+export var PutMpaConfigurationRequest$: StaticStructureSchema = [3, n0, _PMCR,
+  0,
+  [_MATA, _PAV, _CT, _RC],
+  [0, 0, [0, 4], [() => RequesterComment, 0]], 2
+];
+export var PutMpaConfigurationResponse$: StaticStructureSchema = [3, n0, _PMCRu,
+  0,
+  [_CTSA, _NTSA],
+  [0, 0]
 ];
 export var Region$: StaticStructureSchema = [3, n0, _Re,
   0,
@@ -353,8 +420,8 @@ export var SendPhoneNumberVerificationResponse$: StaticStructureSchema = [3, n0,
 ];
 export var StartPrimaryEmailUpdateRequest$: StaticStructureSchema = [3, n0, _SPEUR,
   0,
-  [_AI, _PE],
-  [0, [() => PrimaryEmailAddress, 0]], 2
+  [_PE, _AI],
+  [[() => PrimaryEmailAddress, 0], 0], 1
 ];
 export var StartPrimaryEmailUpdateResponse$: StaticStructureSchema = [3, n0, _SPEURt,
   0,
@@ -391,6 +458,9 @@ export var AcceptPrimaryEmailUpdate$: StaticOperationSchema = [9, n0, _APEU,
 export var DeleteAlternateContact$: StaticOperationSchema = [9, n0, _DAC,
   { [_h]: ["POST", "/deleteAlternateContact", 200] }, () => DeleteAlternateContactRequest$, () => __Unit
 ];
+export var DeleteMpaConfiguration$: StaticOperationSchema = [9, n0, _DMC,
+  { [_h]: ["POST", "/deleteMpaConfiguration", 202] }, () => DeleteMpaConfigurationRequest$, () => DeleteMpaConfigurationResponse$
+];
 export var DisableRegion$: StaticOperationSchema = [9, n0, _DR,
   { [_h]: ["POST", "/disableRegion", 200] }, () => DisableRegionRequest$, () => __Unit
 ];
@@ -408,6 +478,9 @@ export var GetContactInformation$: StaticOperationSchema = [9, n0, _GCI,
 ];
 export var GetGovCloudAccountInformation$: StaticOperationSchema = [9, n0, _GGCAI,
   { [_h]: ["POST", "/getGovCloudAccountInformation", 200] }, () => GetGovCloudAccountInformationRequest$, () => GetGovCloudAccountInformationResponse$
+];
+export var GetMpaConfiguration$: StaticOperationSchema = [9, n0, _GMC,
+  { [_h]: ["POST", "/getMpaConfiguration", 200] }, () => GetMpaConfigurationRequest$, () => GetMpaConfigurationResponse$
 ];
 export var GetPrimaryEmail$: StaticOperationSchema = [9, n0, _GPE,
   { [_h]: ["POST", "/getPrimaryEmail", 200] }, () => GetPrimaryEmailRequest$, () => GetPrimaryEmailResponse$
@@ -429,6 +502,9 @@ export var PutAlternateContact$: StaticOperationSchema = [9, n0, _PAC,
 ];
 export var PutContactInformation$: StaticOperationSchema = [9, n0, _PCI,
   { [_h]: ["POST", "/putContactInformation", 200] }, () => PutContactInformationRequest$, () => __Unit
+];
+export var PutMpaConfiguration$: StaticOperationSchema = [9, n0, _PMC,
+  { [_h]: ["POST", "/putMpaConfiguration", 202] }, () => PutMpaConfigurationRequest$, () => PutMpaConfigurationResponse$
 ];
 export var SendPhoneNumberVerification$: StaticOperationSchema = [9, n0, _SPNV,
   { [_h]: ["POST", "/sendPhoneNumberVerification", 200] }, () => SendPhoneNumberVerificationRequest$, () => SendPhoneNumberVerificationResponse$

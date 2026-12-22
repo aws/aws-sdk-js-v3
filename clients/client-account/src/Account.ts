@@ -19,6 +19,11 @@ import {
   DeleteAlternateContactCommand,
 } from "./commands/DeleteAlternateContactCommand";
 import {
+  type DeleteMpaConfigurationCommandInput,
+  type DeleteMpaConfigurationCommandOutput,
+  DeleteMpaConfigurationCommand,
+} from "./commands/DeleteMpaConfigurationCommand";
+import {
   type DisableRegionCommandInput,
   type DisableRegionCommandOutput,
   DisableRegionCommand,
@@ -48,6 +53,11 @@ import {
   type GetGovCloudAccountInformationCommandOutput,
   GetGovCloudAccountInformationCommand,
 } from "./commands/GetGovCloudAccountInformationCommand";
+import {
+  type GetMpaConfigurationCommandInput,
+  type GetMpaConfigurationCommandOutput,
+  GetMpaConfigurationCommand,
+} from "./commands/GetMpaConfigurationCommand";
 import {
   type GetPrimaryEmailCommandInput,
   type GetPrimaryEmailCommandOutput,
@@ -84,6 +94,11 @@ import {
   PutContactInformationCommand,
 } from "./commands/PutContactInformationCommand";
 import {
+  type PutMpaConfigurationCommandInput,
+  type PutMpaConfigurationCommandOutput,
+  PutMpaConfigurationCommand,
+} from "./commands/PutMpaConfigurationCommand";
+import {
   type SendPhoneNumberVerificationCommandInput,
   type SendPhoneNumberVerificationCommandOutput,
   SendPhoneNumberVerificationCommand,
@@ -103,12 +118,14 @@ import { paginateListRegions } from "./pagination/ListRegionsPaginator";
 const commands = {
   AcceptPrimaryEmailUpdateCommand,
   DeleteAlternateContactCommand,
+  DeleteMpaConfigurationCommand,
   DisableRegionCommand,
   EnableRegionCommand,
   GetAccountInformationCommand,
   GetAlternateContactCommand,
   GetContactInformationCommand,
   GetGovCloudAccountInformationCommand,
+  GetMpaConfigurationCommand,
   GetPrimaryEmailCommand,
   GetPrimaryEmailUpdateStatusCommand,
   GetRegionOptStatusCommand,
@@ -116,6 +133,7 @@ const commands = {
   PutAccountNameCommand,
   PutAlternateContactCommand,
   PutContactInformationCommand,
+  PutMpaConfigurationCommand,
   SendPhoneNumberVerificationCommand,
   StartPrimaryEmailUpdateCommand,
   VerifyPhoneNumberCommand,
@@ -164,6 +182,24 @@ export interface Account {
     args: DeleteAlternateContactCommandInput,
     options: AccountRequestOptions,
     cb: (err: any, data?: DeleteAlternateContactCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link DeleteMpaConfigurationCommand}
+   */
+  deleteMpaConfiguration(): Promise<DeleteMpaConfigurationCommandOutput>;
+  deleteMpaConfiguration(
+    args: DeleteMpaConfigurationCommandInput,
+    options?: AccountRequestOptions
+  ): Promise<DeleteMpaConfigurationCommandOutput>;
+  deleteMpaConfiguration(
+    args: DeleteMpaConfigurationCommandInput,
+    cb: (err: any, data?: DeleteMpaConfigurationCommandOutput) => void
+  ): void;
+  deleteMpaConfiguration(
+    args: DeleteMpaConfigurationCommandInput,
+    options: AccountRequestOptions,
+    cb: (err: any, data?: DeleteMpaConfigurationCommandOutput) => void
   ): void;
 
   /**
@@ -272,8 +308,27 @@ export interface Account {
   ): void;
 
   /**
+   * @see {@link GetMpaConfigurationCommand}
+   */
+  getMpaConfiguration(): Promise<GetMpaConfigurationCommandOutput>;
+  getMpaConfiguration(
+    args: GetMpaConfigurationCommandInput,
+    options?: AccountRequestOptions
+  ): Promise<GetMpaConfigurationCommandOutput>;
+  getMpaConfiguration(
+    args: GetMpaConfigurationCommandInput,
+    cb: (err: any, data?: GetMpaConfigurationCommandOutput) => void
+  ): void;
+  getMpaConfiguration(
+    args: GetMpaConfigurationCommandInput,
+    options: AccountRequestOptions,
+    cb: (err: any, data?: GetMpaConfigurationCommandOutput) => void
+  ): void;
+
+  /**
    * @see {@link GetPrimaryEmailCommand}
    */
+  getPrimaryEmail(): Promise<GetPrimaryEmailCommandOutput>;
   getPrimaryEmail(
     args: GetPrimaryEmailCommandInput,
     options?: AccountRequestOptions
@@ -393,6 +448,23 @@ export interface Account {
   ): void;
 
   /**
+   * @see {@link PutMpaConfigurationCommand}
+   */
+  putMpaConfiguration(
+    args: PutMpaConfigurationCommandInput,
+    options?: AccountRequestOptions
+  ): Promise<PutMpaConfigurationCommandOutput>;
+  putMpaConfiguration(
+    args: PutMpaConfigurationCommandInput,
+    cb: (err: any, data?: PutMpaConfigurationCommandOutput) => void
+  ): void;
+  putMpaConfiguration(
+    args: PutMpaConfigurationCommandInput,
+    options: AccountRequestOptions,
+    cb: (err: any, data?: PutMpaConfigurationCommandOutput) => void
+  ): void;
+
+  /**
    * @see {@link SendPhoneNumberVerificationCommand}
    */
   sendPhoneNumberVerification(): Promise<SendPhoneNumberVerificationCommandOutput>;
@@ -457,7 +529,13 @@ export interface Account {
 }
 
 /**
- * Operations for Amazon Web Services Account Management
+ * Amazon Web Services Account Management provides operations to view and modify the settings of an Amazon Web Services account. You can
+ * manage the account name and the primary contact information, and verify the contact phone number. You can also set the alternate
+ * contacts for billing, operations, and security. You can update the primary email address and control the Amazon Web Services Regions
+ * available to the account.
+ *
+ * By default, an operation applies to the account that calls it. If you are in an Organizations management account or a delegated
+ * administrator account, you can specify the account ID of a member account in the same organization.
  *
  * @public
  */
