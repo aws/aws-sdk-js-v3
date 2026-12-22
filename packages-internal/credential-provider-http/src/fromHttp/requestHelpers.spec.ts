@@ -27,8 +27,28 @@ describe(getCredentials.name, () => {
       accessKeyId: data.AccessKeyId,
       secretAccessKey: data.SecretAccessKey,
       sessionToken: data.Token,
+      accountId: data.AccountId,
       expiration: parseRfc3339DateTime(data.Expiration),
     });
+  });
+
+  it("omits accountId when the response body does not include one", async () => {
+    const { AccountId, ...dataWithoutAccountId } = data;
+    const response = new HttpResponse({
+      statusCode: 200,
+      headers: {
+        "content-type": "application/json",
+      },
+      body: Readable.from(JSON.stringify(dataWithoutAccountId)),
+    });
+    const credentials = await getCredentials(response);
+    expect(credentials).toEqual({
+      accessKeyId: data.AccessKeyId,
+      secretAccessKey: data.SecretAccessKey,
+      sessionToken: data.Token,
+      expiration: parseRfc3339DateTime(data.Expiration),
+    });
+    expect(credentials).not.toHaveProperty("accountId");
   });
 
   it("throws CredentialsProviderError for status 4xx and tries to parse the error body", async () => {
