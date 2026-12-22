@@ -50,7 +50,7 @@ export class S3ExpressIdentityProviderImpl implements S3ExpressIdentityProvider 
       return entry.identity.then((identity) => {
         const isExpired = (identity.expiration?.getTime() ?? 0) < Date.now();
         if (isExpired) {
-          return cache.set(bucket, new S3ExpressIdentityCacheEntry(this.getIdentity(bucket))).identity;
+          return this.setEntry(bucket, this.getIdentity(bucket));
         }
 
         const isExpiringSoon =
@@ -71,7 +71,22 @@ export class S3ExpressIdentityProviderImpl implements S3ExpressIdentityProvider 
       });
     }
 
-    return cache.set(bucket, new S3ExpressIdentityCacheEntry(this.getIdentity(bucket))).identity;
+    return this.setEntry(bucket, this.getIdentity(bucket));
+  }
+
+  /**
+   * Caches a pending identity. If it rejects, the entry is removed so that
+   * the next call for this bucket retries instead of reusing the failure.
+   */
+  private setEntry(bucket: string, identity: Promise<S3ExpressIdentity>): Promise<S3ExpressIdentity> {
+    const { cache } = this;
+    const entry = cache.set(bucket, new S3ExpressIdentityCacheEntry(identity));
+    identity.catch(() => {
+      if (cache.get(bucket) === entry) {
+        cache.delete(bucket);
+      }
+    });
+    return entry.identity;
   }
 
   private async getIdentity(bucket: string): Promise<S3ExpressIdentity> {

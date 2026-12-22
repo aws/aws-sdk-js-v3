@@ -42,6 +42,7 @@ export class S3ExpressIdentityCache {
       return Promise.resolve();
     }
 
+    // Limits purges to once per interval.
     this.lastPurgeTime = now;
 
     // Do not await in this method because a pending entry may itself be waiting on this purge.

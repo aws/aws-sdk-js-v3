@@ -117,9 +117,7 @@ describe(S3ExpressIdentityProviderImpl.name, () => {
     });
 
     it("refreshes an expired entry while the cache holds other expired entries", async () => {
-      const realNow = Date.now.bind(Date);
-      let offset = 0;
-      const dateNow = vi.spyOn(Date, "now").mockImplementation(() => realNow() + offset);
+      vi.useFakeTimers();
       try {
         const createSessionFn = vi.fn().mockImplementation(async () => ({
           Credentials: { ...Credentials, Expiration: new Date(Date.now() + 5 * 60_000) },
@@ -129,10 +127,14 @@ describe(S3ExpressIdentityProviderImpl.name, () => {
         await identityProvider.getS3ExpressIdentity(awsCredentials, { Bucket: "bucket-x" });
         await identityProvider.getS3ExpressIdentity(awsCredentials, { Bucket: "bucket-a" });
 
-        offset = 10 * 60_000;
+        vi.setSystemTime(Date.now() + 10 * 60_000);
 
         const TIMEOUT = Symbol("timeout");
-        const race = (p: Promise<unknown>) => Promise.race([p, new Promise((r) => setTimeout(() => r(TIMEOUT), 1000))]);
+        const race = async (p: Promise<unknown>) => {
+          const result = Promise.race([p, new Promise((r) => setTimeout(() => r(TIMEOUT), 1000))]);
+          await vi.advanceTimersByTimeAsync(1000);
+          return result;
+        };
 
         const identityA = await race(identityProvider.getS3ExpressIdentity(awsCredentials, { Bucket: "bucket-a" }));
         expect(identityA).not.toBe(TIMEOUT);
@@ -142,8 +144,24 @@ describe(S3ExpressIdentityProviderImpl.name, () => {
         expect(identityB).not.toBe(TIMEOUT);
         expect(createSessionFn).toHaveBeenLastCalledWith("bucket-b");
       } finally {
-        dateNow.mockRestore();
+        vi.useRealTimers();
       }
+    });
+
+    it("drops a rejected entry so the next call retries", async () => {
+      const createSessionFn = vi
+        .fn()
+        .mockRejectedValueOnce(new Error("CreateSession failed"))
+        .mockImplementation(async () => ({ Credentials }));
+      const identityProvider = new S3ExpressIdentityProviderImpl(createSessionFn);
+
+      await expect(identityProvider.getS3ExpressIdentity(awsCredentials, { Bucket: "Bucky" })).rejects.toThrow(
+        "CreateSession failed"
+      );
+
+      const identity = await identityProvider.getS3ExpressIdentity(awsCredentials, { Bucket: "Bucky" });
+      expect(identity).toEqual(s3ExpressCredentials);
+      expect(createSessionFn).toHaveBeenCalledTimes(2);
     });
   });
 });
