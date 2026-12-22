@@ -24,7 +24,7 @@ export interface SearchHoursOfOperationsCommandInput extends SearchHoursOfOperat
 export interface SearchHoursOfOperationsCommandOutput extends SearchHoursOfOperationsResponse, __MetadataBearer {}
 
 /**
- * Searches the hours of operation in an Connect Customer instance, with optional filtering.
+ * Searches the hours of operation in a Connect Customer instance, with optional filtering.
  *
  * @example
  * Use a bare-bones client and the command you need to make an API call.

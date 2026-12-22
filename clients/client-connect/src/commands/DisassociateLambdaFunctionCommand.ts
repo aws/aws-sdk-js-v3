@@ -2,7 +2,7 @@
 import type { MetadataBearer as __MetadataBearer } from "@smithy/types";
 
 import { _ep0, _mw0, command } from "../commandBuilder";
-import type { DisassociateLambdaFunctionRequest } from "../models/models_1";
+import type { DisassociateLambdaFunctionRequest } from "../models/models_2";
 import { DisassociateLambdaFunction$ } from "../schemas/schemas_0";
 
 /**

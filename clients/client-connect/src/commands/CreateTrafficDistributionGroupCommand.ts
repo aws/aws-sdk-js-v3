@@ -23,7 +23,7 @@ export interface CreateTrafficDistributionGroupCommandInput extends CreateTraffi
 export interface CreateTrafficDistributionGroupCommandOutput extends CreateTrafficDistributionGroupResponse, __MetadataBearer {}
 
 /**
- * Creates a traffic distribution group given an Connect Customer instance that has been replicated.
+ * Creates a traffic distribution group given a Connect Customer instance that has been replicated.
  *
  * > **Note:** The `SignInConfig` distribution is available only on a default `TrafficDistributionGroup` (see the `IsDefault` parameter in
  * > the [TrafficDistributionGroup](https://docs.aws.amazon.com/connect/latest/APIReference/API_TrafficDistributionGroup.html) data type).

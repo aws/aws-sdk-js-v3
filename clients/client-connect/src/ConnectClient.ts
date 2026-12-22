@@ -172,6 +172,14 @@ import type {
   CreateAgentStatusCommandOutput,
 } from "./commands/CreateAgentStatusCommand";
 import type {
+  CreateAnalyticsDashboardCommandInput,
+  CreateAnalyticsDashboardCommandOutput,
+} from "./commands/CreateAnalyticsDashboardCommand";
+import type {
+  CreateAnalyticsWidgetCommandInput,
+  CreateAnalyticsWidgetCommandOutput,
+} from "./commands/CreateAnalyticsWidgetCommand";
+import type {
   CreateAttachedFileCommandInput,
   CreateAttachedFileCommandOutput,
 } from "./commands/CreateAttachedFileCommand";
@@ -302,6 +310,14 @@ import type {
   DeleteAllEntitySessionsCommandOutput,
 } from "./commands/DeleteAllEntitySessionsCommand";
 import type {
+  DeleteAnalyticsDashboardCommandInput,
+  DeleteAnalyticsDashboardCommandOutput,
+} from "./commands/DeleteAnalyticsDashboardCommand";
+import type {
+  DeleteAnalyticsWidgetCommandInput,
+  DeleteAnalyticsWidgetCommandOutput,
+} from "./commands/DeleteAnalyticsWidgetCommand";
+import type {
   DeleteAttachedFileCommandInput,
   DeleteAttachedFileCommandOutput,
 } from "./commands/DeleteAttachedFileCommand";
@@ -430,6 +446,14 @@ import type {
   DescribeAgentStatusCommandInput,
   DescribeAgentStatusCommandOutput,
 } from "./commands/DescribeAgentStatusCommand";
+import type {
+  DescribeAnalyticsDashboardCommandInput,
+  DescribeAnalyticsDashboardCommandOutput,
+} from "./commands/DescribeAnalyticsDashboardCommand";
+import type {
+  DescribeAnalyticsWidgetCommandInput,
+  DescribeAnalyticsWidgetCommandOutput,
+} from "./commands/DescribeAnalyticsWidgetCommand";
 import type {
   DescribeAttachedFilesConfigurationCommandInput,
   DescribeAttachedFilesConfigurationCommandOutput,
@@ -683,6 +707,10 @@ import type {
   ListAgentStatusesCommandOutput,
 } from "./commands/ListAgentStatusesCommand";
 import type {
+  ListAnalyticsDashboardsCommandInput,
+  ListAnalyticsDashboardsCommandOutput,
+} from "./commands/ListAnalyticsDashboardsCommand";
+import type {
   ListAnalyticsDataAssociationsCommandInput,
   ListAnalyticsDataAssociationsCommandOutput,
 } from "./commands/ListAnalyticsDataAssociationsCommand";
@@ -690,6 +718,10 @@ import type {
   ListAnalyticsDataLakeDataSetsCommandInput,
   ListAnalyticsDataLakeDataSetsCommandOutput,
 } from "./commands/ListAnalyticsDataLakeDataSetsCommand";
+import type {
+  ListAnalyticsWidgetsCommandInput,
+  ListAnalyticsWidgetsCommandOutput,
+} from "./commands/ListAnalyticsWidgetsCommand";
 import type {
   ListApprovedOriginsCommandInput,
   ListApprovedOriginsCommandOutput,
@@ -948,6 +980,14 @@ import type {
   SearchAgentStatusesCommandOutput,
 } from "./commands/SearchAgentStatusesCommand";
 import type {
+  SearchAnalyticsDashboardsCommandInput,
+  SearchAnalyticsDashboardsCommandOutput,
+} from "./commands/SearchAnalyticsDashboardsCommand";
+import type {
+  SearchAnalyticsWidgetsCommandInput,
+  SearchAnalyticsWidgetsCommandOutput,
+} from "./commands/SearchAnalyticsWidgetsCommand";
+import type {
   SearchAvailablePhoneNumbersCommandInput,
   SearchAvailablePhoneNumbersCommandOutput,
 } from "./commands/SearchAvailablePhoneNumbersCommand";
@@ -1133,6 +1173,22 @@ import type {
   UpdateAgentStatusCommandInput,
   UpdateAgentStatusCommandOutput,
 } from "./commands/UpdateAgentStatusCommand";
+import type {
+  UpdateAnalyticsDashboardContentCommandInput,
+  UpdateAnalyticsDashboardContentCommandOutput,
+} from "./commands/UpdateAnalyticsDashboardContentCommand";
+import type {
+  UpdateAnalyticsDashboardMetadataCommandInput,
+  UpdateAnalyticsDashboardMetadataCommandOutput,
+} from "./commands/UpdateAnalyticsDashboardMetadataCommand";
+import type {
+  UpdateAnalyticsWidgetContentCommandInput,
+  UpdateAnalyticsWidgetContentCommandOutput,
+} from "./commands/UpdateAnalyticsWidgetContentCommand";
+import type {
+  UpdateAnalyticsWidgetMetadataCommandInput,
+  UpdateAnalyticsWidgetMetadataCommandOutput,
+} from "./commands/UpdateAnalyticsWidgetMetadataCommand";
 import type {
   UpdateAttachedFilesConfigurationCommandInput,
   UpdateAttachedFilesConfigurationCommandOutput,
@@ -1443,6 +1499,8 @@ export type ServiceInputTypes =
   | ClaimPhoneNumberCommandInput
   | CompleteAttachedFileUploadCommandInput
   | CreateAgentStatusCommandInput
+  | CreateAnalyticsDashboardCommandInput
+  | CreateAnalyticsWidgetCommandInput
   | CreateAttachedFileCommandInput
   | CreateAuthCodeCommandInput
   | CreateContactCommandInput
@@ -1486,6 +1544,8 @@ export type ServiceInputTypes =
   | CreateWorkspacePageCommandInput
   | DeactivateEvaluationFormCommandInput
   | DeleteAllEntitySessionsCommandInput
+  | DeleteAnalyticsDashboardCommandInput
+  | DeleteAnalyticsWidgetCommandInput
   | DeleteAttachedFileCommandInput
   | DeleteContactDataCommandInput
   | DeleteContactEvaluationCommandInput
@@ -1528,6 +1588,8 @@ export type ServiceInputTypes =
   | DeleteWorkspaceMediaCommandInput
   | DeleteWorkspacePageCommandInput
   | DescribeAgentStatusCommandInput
+  | DescribeAnalyticsDashboardCommandInput
+  | DescribeAnalyticsWidgetCommandInput
   | DescribeAttachedFilesConfigurationCommandInput
   | DescribeAuthenticationProfileCommandInput
   | DescribeContactCommandInput
@@ -1603,8 +1665,10 @@ export type ServiceInputTypes =
   | ImportPhoneNumberCommandInput
   | ImportWorkspaceMediaCommandInput
   | ListAgentStatusesCommandInput
+  | ListAnalyticsDashboardsCommandInput
   | ListAnalyticsDataAssociationsCommandInput
   | ListAnalyticsDataLakeDataSetsCommandInput
+  | ListAnalyticsWidgetsCommandInput
   | ListApprovedOriginsCommandInput
   | ListAssociatedContactsCommandInput
   | ListAttachedFilesConfigurationsCommandInput
@@ -1685,6 +1749,8 @@ export type ServiceInputTypes =
   | ResumeContactCommandInput
   | ResumeContactRecordingCommandInput
   | SearchAgentStatusesCommandInput
+  | SearchAnalyticsDashboardsCommandInput
+  | SearchAnalyticsWidgetsCommandInput
   | SearchAvailablePhoneNumbersCommandInput
   | SearchContactEvaluationsCommandInput
   | SearchContactFlowModulesCommandInput
@@ -1745,6 +1811,10 @@ export type ServiceInputTypes =
   | UntagContactCommandInput
   | UntagResourceCommandInput
   | UpdateAgentStatusCommandInput
+  | UpdateAnalyticsDashboardContentCommandInput
+  | UpdateAnalyticsDashboardMetadataCommandInput
+  | UpdateAnalyticsWidgetContentCommandInput
+  | UpdateAnalyticsWidgetMetadataCommandInput
   | UpdateAttachedFilesConfigurationCommandInput
   | UpdateAuthenticationProfileCommandInput
   | UpdateContactAttributesCommandInput
@@ -1853,6 +1923,8 @@ export type ServiceOutputTypes =
   | ClaimPhoneNumberCommandOutput
   | CompleteAttachedFileUploadCommandOutput
   | CreateAgentStatusCommandOutput
+  | CreateAnalyticsDashboardCommandOutput
+  | CreateAnalyticsWidgetCommandOutput
   | CreateAttachedFileCommandOutput
   | CreateAuthCodeCommandOutput
   | CreateContactCommandOutput
@@ -1896,6 +1968,8 @@ export type ServiceOutputTypes =
   | CreateWorkspacePageCommandOutput
   | DeactivateEvaluationFormCommandOutput
   | DeleteAllEntitySessionsCommandOutput
+  | DeleteAnalyticsDashboardCommandOutput
+  | DeleteAnalyticsWidgetCommandOutput
   | DeleteAttachedFileCommandOutput
   | DeleteContactDataCommandOutput
   | DeleteContactEvaluationCommandOutput
@@ -1938,6 +2012,8 @@ export type ServiceOutputTypes =
   | DeleteWorkspaceMediaCommandOutput
   | DeleteWorkspacePageCommandOutput
   | DescribeAgentStatusCommandOutput
+  | DescribeAnalyticsDashboardCommandOutput
+  | DescribeAnalyticsWidgetCommandOutput
   | DescribeAttachedFilesConfigurationCommandOutput
   | DescribeAuthenticationProfileCommandOutput
   | DescribeContactCommandOutput
@@ -2013,8 +2089,10 @@ export type ServiceOutputTypes =
   | ImportPhoneNumberCommandOutput
   | ImportWorkspaceMediaCommandOutput
   | ListAgentStatusesCommandOutput
+  | ListAnalyticsDashboardsCommandOutput
   | ListAnalyticsDataAssociationsCommandOutput
   | ListAnalyticsDataLakeDataSetsCommandOutput
+  | ListAnalyticsWidgetsCommandOutput
   | ListApprovedOriginsCommandOutput
   | ListAssociatedContactsCommandOutput
   | ListAttachedFilesConfigurationsCommandOutput
@@ -2095,6 +2173,8 @@ export type ServiceOutputTypes =
   | ResumeContactCommandOutput
   | ResumeContactRecordingCommandOutput
   | SearchAgentStatusesCommandOutput
+  | SearchAnalyticsDashboardsCommandOutput
+  | SearchAnalyticsWidgetsCommandOutput
   | SearchAvailablePhoneNumbersCommandOutput
   | SearchContactEvaluationsCommandOutput
   | SearchContactFlowModulesCommandOutput
@@ -2155,6 +2235,10 @@ export type ServiceOutputTypes =
   | UntagContactCommandOutput
   | UntagResourceCommandOutput
   | UpdateAgentStatusCommandOutput
+  | UpdateAnalyticsDashboardContentCommandOutput
+  | UpdateAnalyticsDashboardMetadataCommandOutput
+  | UpdateAnalyticsWidgetContentCommandOutput
+  | UpdateAnalyticsWidgetMetadataCommandOutput
   | UpdateAttachedFilesConfigurationCommandOutput
   | UpdateAuthenticationProfileCommandOutput
   | UpdateContactAttributesCommandOutput

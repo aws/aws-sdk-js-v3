@@ -173,6 +173,16 @@ import {
   CreateAgentStatusCommand,
 } from "./commands/CreateAgentStatusCommand";
 import {
+  type CreateAnalyticsDashboardCommandInput,
+  type CreateAnalyticsDashboardCommandOutput,
+  CreateAnalyticsDashboardCommand,
+} from "./commands/CreateAnalyticsDashboardCommand";
+import {
+  type CreateAnalyticsWidgetCommandInput,
+  type CreateAnalyticsWidgetCommandOutput,
+  CreateAnalyticsWidgetCommand,
+} from "./commands/CreateAnalyticsWidgetCommand";
+import {
   type CreateAttachedFileCommandInput,
   type CreateAttachedFileCommandOutput,
   CreateAttachedFileCommand,
@@ -388,6 +398,16 @@ import {
   DeleteAllEntitySessionsCommand,
 } from "./commands/DeleteAllEntitySessionsCommand";
 import {
+  type DeleteAnalyticsDashboardCommandInput,
+  type DeleteAnalyticsDashboardCommandOutput,
+  DeleteAnalyticsDashboardCommand,
+} from "./commands/DeleteAnalyticsDashboardCommand";
+import {
+  type DeleteAnalyticsWidgetCommandInput,
+  type DeleteAnalyticsWidgetCommandOutput,
+  DeleteAnalyticsWidgetCommand,
+} from "./commands/DeleteAnalyticsWidgetCommand";
+import {
   type DeleteAttachedFileCommandInput,
   type DeleteAttachedFileCommandOutput,
   DeleteAttachedFileCommand,
@@ -597,6 +617,16 @@ import {
   type DescribeAgentStatusCommandOutput,
   DescribeAgentStatusCommand,
 } from "./commands/DescribeAgentStatusCommand";
+import {
+  type DescribeAnalyticsDashboardCommandInput,
+  type DescribeAnalyticsDashboardCommandOutput,
+  DescribeAnalyticsDashboardCommand,
+} from "./commands/DescribeAnalyticsDashboardCommand";
+import {
+  type DescribeAnalyticsWidgetCommandInput,
+  type DescribeAnalyticsWidgetCommandOutput,
+  DescribeAnalyticsWidgetCommand,
+} from "./commands/DescribeAnalyticsWidgetCommand";
 import {
   type DescribeAttachedFilesConfigurationCommandInput,
   type DescribeAttachedFilesConfigurationCommandOutput,
@@ -973,6 +1003,11 @@ import {
   ListAgentStatusesCommand,
 } from "./commands/ListAgentStatusesCommand";
 import {
+  type ListAnalyticsDashboardsCommandInput,
+  type ListAnalyticsDashboardsCommandOutput,
+  ListAnalyticsDashboardsCommand,
+} from "./commands/ListAnalyticsDashboardsCommand";
+import {
   type ListAnalyticsDataAssociationsCommandInput,
   type ListAnalyticsDataAssociationsCommandOutput,
   ListAnalyticsDataAssociationsCommand,
@@ -982,6 +1017,11 @@ import {
   type ListAnalyticsDataLakeDataSetsCommandOutput,
   ListAnalyticsDataLakeDataSetsCommand,
 } from "./commands/ListAnalyticsDataLakeDataSetsCommand";
+import {
+  type ListAnalyticsWidgetsCommandInput,
+  type ListAnalyticsWidgetsCommandOutput,
+  ListAnalyticsWidgetsCommand,
+} from "./commands/ListAnalyticsWidgetsCommand";
 import {
   type ListApprovedOriginsCommandInput,
   type ListApprovedOriginsCommandOutput,
@@ -1367,6 +1407,16 @@ import {
   SearchAgentStatusesCommand,
 } from "./commands/SearchAgentStatusesCommand";
 import {
+  type SearchAnalyticsDashboardsCommandInput,
+  type SearchAnalyticsDashboardsCommandOutput,
+  SearchAnalyticsDashboardsCommand,
+} from "./commands/SearchAnalyticsDashboardsCommand";
+import {
+  type SearchAnalyticsWidgetsCommandInput,
+  type SearchAnalyticsWidgetsCommandOutput,
+  SearchAnalyticsWidgetsCommand,
+} from "./commands/SearchAnalyticsWidgetsCommand";
+import {
   type SearchAvailablePhoneNumbersCommandInput,
   type SearchAvailablePhoneNumbersCommandOutput,
   SearchAvailablePhoneNumbersCommand,
@@ -1666,6 +1716,26 @@ import {
   type UpdateAgentStatusCommandOutput,
   UpdateAgentStatusCommand,
 } from "./commands/UpdateAgentStatusCommand";
+import {
+  type UpdateAnalyticsDashboardContentCommandInput,
+  type UpdateAnalyticsDashboardContentCommandOutput,
+  UpdateAnalyticsDashboardContentCommand,
+} from "./commands/UpdateAnalyticsDashboardContentCommand";
+import {
+  type UpdateAnalyticsDashboardMetadataCommandInput,
+  type UpdateAnalyticsDashboardMetadataCommandOutput,
+  UpdateAnalyticsDashboardMetadataCommand,
+} from "./commands/UpdateAnalyticsDashboardMetadataCommand";
+import {
+  type UpdateAnalyticsWidgetContentCommandInput,
+  type UpdateAnalyticsWidgetContentCommandOutput,
+  UpdateAnalyticsWidgetContentCommand,
+} from "./commands/UpdateAnalyticsWidgetContentCommand";
+import {
+  type UpdateAnalyticsWidgetMetadataCommandInput,
+  type UpdateAnalyticsWidgetMetadataCommandOutput,
+  UpdateAnalyticsWidgetMetadataCommand,
+} from "./commands/UpdateAnalyticsWidgetMetadataCommand";
 import {
   type UpdateAttachedFilesConfigurationCommandInput,
   type UpdateAttachedFilesConfigurationCommandOutput,
@@ -2023,6 +2093,8 @@ import { paginateGetCurrentUserData } from "./pagination/GetCurrentUserDataPagin
 import { paginateGetMetricData } from "./pagination/GetMetricDataPaginator";
 import { paginateGetMetricDataV2 } from "./pagination/GetMetricDataV2Paginator";
 import { paginateListAgentStatuses } from "./pagination/ListAgentStatusesPaginator";
+import { paginateListAnalyticsDashboards } from "./pagination/ListAnalyticsDashboardsPaginator";
+import { paginateListAnalyticsWidgets } from "./pagination/ListAnalyticsWidgetsPaginator";
 import { paginateListApprovedOrigins } from "./pagination/ListApprovedOriginsPaginator";
 import { paginateListAttachedFilesConfigurations } from "./pagination/ListAttachedFilesConfigurationsPaginator";
 import { paginateListAuthenticationProfiles } from "./pagination/ListAuthenticationProfilesPaginator";
@@ -2092,6 +2164,8 @@ import { paginateListViewVersions } from "./pagination/ListViewVersionsPaginator
 import { paginateListWorkspacePages } from "./pagination/ListWorkspacePagesPaginator";
 import { paginateListWorkspaces } from "./pagination/ListWorkspacesPaginator";
 import { paginateSearchAgentStatuses } from "./pagination/SearchAgentStatusesPaginator";
+import { paginateSearchAnalyticsDashboards } from "./pagination/SearchAnalyticsDashboardsPaginator";
+import { paginateSearchAnalyticsWidgets } from "./pagination/SearchAnalyticsWidgetsPaginator";
 import { paginateSearchAvailablePhoneNumbers } from "./pagination/SearchAvailablePhoneNumbersPaginator";
 import { paginateSearchContactFlowModules } from "./pagination/SearchContactFlowModulesPaginator";
 import { paginateSearchContactFlows } from "./pagination/SearchContactFlowsPaginator";
@@ -2150,6 +2224,8 @@ const commands = {
   ClaimPhoneNumberCommand,
   CompleteAttachedFileUploadCommand,
   CreateAgentStatusCommand,
+  CreateAnalyticsDashboardCommand,
+  CreateAnalyticsWidgetCommand,
   CreateAttachedFileCommand,
   CreateAuthCodeCommand,
   CreateContactCommand,
@@ -2193,6 +2269,8 @@ const commands = {
   CreateWorkspacePageCommand,
   DeactivateEvaluationFormCommand,
   DeleteAllEntitySessionsCommand,
+  DeleteAnalyticsDashboardCommand,
+  DeleteAnalyticsWidgetCommand,
   DeleteAttachedFileCommand,
   DeleteContactDataCommand,
   DeleteContactEvaluationCommand,
@@ -2235,6 +2313,8 @@ const commands = {
   DeleteWorkspaceMediaCommand,
   DeleteWorkspacePageCommand,
   DescribeAgentStatusCommand,
+  DescribeAnalyticsDashboardCommand,
+  DescribeAnalyticsWidgetCommand,
   DescribeAttachedFilesConfigurationCommand,
   DescribeAuthenticationProfileCommand,
   DescribeContactCommand,
@@ -2310,8 +2390,10 @@ const commands = {
   ImportPhoneNumberCommand,
   ImportWorkspaceMediaCommand,
   ListAgentStatusesCommand,
+  ListAnalyticsDashboardsCommand,
   ListAnalyticsDataAssociationsCommand,
   ListAnalyticsDataLakeDataSetsCommand,
+  ListAnalyticsWidgetsCommand,
   ListApprovedOriginsCommand,
   ListAssociatedContactsCommand,
   ListAttachedFilesConfigurationsCommand,
@@ -2392,6 +2474,8 @@ const commands = {
   ResumeContactCommand,
   ResumeContactRecordingCommand,
   SearchAgentStatusesCommand,
+  SearchAnalyticsDashboardsCommand,
+  SearchAnalyticsWidgetsCommand,
   SearchAvailablePhoneNumbersCommand,
   SearchContactEvaluationsCommand,
   SearchContactFlowModulesCommand,
@@ -2452,6 +2536,10 @@ const commands = {
   UntagContactCommand,
   UntagResourceCommand,
   UpdateAgentStatusCommand,
+  UpdateAnalyticsDashboardContentCommand,
+  UpdateAnalyticsDashboardMetadataCommand,
+  UpdateAnalyticsWidgetContentCommand,
+  UpdateAnalyticsWidgetMetadataCommand,
   UpdateAttachedFilesConfigurationCommand,
   UpdateAuthenticationProfileCommand,
   UpdateContactCommand,
@@ -2530,6 +2618,8 @@ const paginators = {
   paginateGetMetricData,
   paginateGetMetricDataV2,
   paginateListAgentStatuses,
+  paginateListAnalyticsDashboards,
+  paginateListAnalyticsWidgets,
   paginateListApprovedOrigins,
   paginateListAttachedFilesConfigurations,
   paginateListAuthenticationProfiles,
@@ -2595,6 +2685,8 @@ const paginators = {
   paginateListWorkspacePages,
   paginateListWorkspaces,
   paginateSearchAgentStatuses,
+  paginateSearchAnalyticsDashboards,
+  paginateSearchAnalyticsWidgets,
   paginateSearchAvailablePhoneNumbers,
   paginateSearchContactFlowModules,
   paginateSearchContactFlows,
@@ -3187,6 +3279,40 @@ export interface Connect {
     args: CreateAgentStatusCommandInput,
     options: ConnectRequestOptions,
     cb: (err: any, data?: CreateAgentStatusCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link CreateAnalyticsDashboardCommand}
+   */
+  createAnalyticsDashboard(
+    args: CreateAnalyticsDashboardCommandInput,
+    options?: ConnectRequestOptions
+  ): Promise<CreateAnalyticsDashboardCommandOutput>;
+  createAnalyticsDashboard(
+    args: CreateAnalyticsDashboardCommandInput,
+    cb: (err: any, data?: CreateAnalyticsDashboardCommandOutput) => void
+  ): void;
+  createAnalyticsDashboard(
+    args: CreateAnalyticsDashboardCommandInput,
+    options: ConnectRequestOptions,
+    cb: (err: any, data?: CreateAnalyticsDashboardCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link CreateAnalyticsWidgetCommand}
+   */
+  createAnalyticsWidget(
+    args: CreateAnalyticsWidgetCommandInput,
+    options?: ConnectRequestOptions
+  ): Promise<CreateAnalyticsWidgetCommandOutput>;
+  createAnalyticsWidget(
+    args: CreateAnalyticsWidgetCommandInput,
+    cb: (err: any, data?: CreateAnalyticsWidgetCommandOutput) => void
+  ): void;
+  createAnalyticsWidget(
+    args: CreateAnalyticsWidgetCommandInput,
+    options: ConnectRequestOptions,
+    cb: (err: any, data?: CreateAnalyticsWidgetCommandOutput) => void
   ): void;
 
   /**
@@ -3921,6 +4047,40 @@ export interface Connect {
   ): void;
 
   /**
+   * @see {@link DeleteAnalyticsDashboardCommand}
+   */
+  deleteAnalyticsDashboard(
+    args: DeleteAnalyticsDashboardCommandInput,
+    options?: ConnectRequestOptions
+  ): Promise<DeleteAnalyticsDashboardCommandOutput>;
+  deleteAnalyticsDashboard(
+    args: DeleteAnalyticsDashboardCommandInput,
+    cb: (err: any, data?: DeleteAnalyticsDashboardCommandOutput) => void
+  ): void;
+  deleteAnalyticsDashboard(
+    args: DeleteAnalyticsDashboardCommandInput,
+    options: ConnectRequestOptions,
+    cb: (err: any, data?: DeleteAnalyticsDashboardCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link DeleteAnalyticsWidgetCommand}
+   */
+  deleteAnalyticsWidget(
+    args: DeleteAnalyticsWidgetCommandInput,
+    options?: ConnectRequestOptions
+  ): Promise<DeleteAnalyticsWidgetCommandOutput>;
+  deleteAnalyticsWidget(
+    args: DeleteAnalyticsWidgetCommandInput,
+    cb: (err: any, data?: DeleteAnalyticsWidgetCommandOutput) => void
+  ): void;
+  deleteAnalyticsWidget(
+    args: DeleteAnalyticsWidgetCommandInput,
+    options: ConnectRequestOptions,
+    cb: (err: any, data?: DeleteAnalyticsWidgetCommandOutput) => void
+  ): void;
+
+  /**
    * @see {@link DeleteAttachedFileCommand}
    */
   deleteAttachedFile(
@@ -4632,6 +4792,40 @@ export interface Connect {
     args: DescribeAgentStatusCommandInput,
     options: ConnectRequestOptions,
     cb: (err: any, data?: DescribeAgentStatusCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link DescribeAnalyticsDashboardCommand}
+   */
+  describeAnalyticsDashboard(
+    args: DescribeAnalyticsDashboardCommandInput,
+    options?: ConnectRequestOptions
+  ): Promise<DescribeAnalyticsDashboardCommandOutput>;
+  describeAnalyticsDashboard(
+    args: DescribeAnalyticsDashboardCommandInput,
+    cb: (err: any, data?: DescribeAnalyticsDashboardCommandOutput) => void
+  ): void;
+  describeAnalyticsDashboard(
+    args: DescribeAnalyticsDashboardCommandInput,
+    options: ConnectRequestOptions,
+    cb: (err: any, data?: DescribeAnalyticsDashboardCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link DescribeAnalyticsWidgetCommand}
+   */
+  describeAnalyticsWidget(
+    args: DescribeAnalyticsWidgetCommandInput,
+    options?: ConnectRequestOptions
+  ): Promise<DescribeAnalyticsWidgetCommandOutput>;
+  describeAnalyticsWidget(
+    args: DescribeAnalyticsWidgetCommandInput,
+    cb: (err: any, data?: DescribeAnalyticsWidgetCommandOutput) => void
+  ): void;
+  describeAnalyticsWidget(
+    args: DescribeAnalyticsWidgetCommandInput,
+    options: ConnectRequestOptions,
+    cb: (err: any, data?: DescribeAnalyticsWidgetCommandOutput) => void
   ): void;
 
   /**
@@ -5910,6 +6104,23 @@ export interface Connect {
   ): void;
 
   /**
+   * @see {@link ListAnalyticsDashboardsCommand}
+   */
+  listAnalyticsDashboards(
+    args: ListAnalyticsDashboardsCommandInput,
+    options?: ConnectRequestOptions
+  ): Promise<ListAnalyticsDashboardsCommandOutput>;
+  listAnalyticsDashboards(
+    args: ListAnalyticsDashboardsCommandInput,
+    cb: (err: any, data?: ListAnalyticsDashboardsCommandOutput) => void
+  ): void;
+  listAnalyticsDashboards(
+    args: ListAnalyticsDashboardsCommandInput,
+    options: ConnectRequestOptions,
+    cb: (err: any, data?: ListAnalyticsDashboardsCommandOutput) => void
+  ): void;
+
+  /**
    * @see {@link ListAnalyticsDataAssociationsCommand}
    */
   listAnalyticsDataAssociations(
@@ -5941,6 +6152,23 @@ export interface Connect {
     args: ListAnalyticsDataLakeDataSetsCommandInput,
     options: ConnectRequestOptions,
     cb: (err: any, data?: ListAnalyticsDataLakeDataSetsCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link ListAnalyticsWidgetsCommand}
+   */
+  listAnalyticsWidgets(
+    args: ListAnalyticsWidgetsCommandInput,
+    options?: ConnectRequestOptions
+  ): Promise<ListAnalyticsWidgetsCommandOutput>;
+  listAnalyticsWidgets(
+    args: ListAnalyticsWidgetsCommandInput,
+    cb: (err: any, data?: ListAnalyticsWidgetsCommandOutput) => void
+  ): void;
+  listAnalyticsWidgets(
+    args: ListAnalyticsWidgetsCommandInput,
+    options: ConnectRequestOptions,
+    cb: (err: any, data?: ListAnalyticsWidgetsCommandOutput) => void
   ): void;
 
   /**
@@ -7307,6 +7535,40 @@ export interface Connect {
   ): void;
 
   /**
+   * @see {@link SearchAnalyticsDashboardsCommand}
+   */
+  searchAnalyticsDashboards(
+    args: SearchAnalyticsDashboardsCommandInput,
+    options?: ConnectRequestOptions
+  ): Promise<SearchAnalyticsDashboardsCommandOutput>;
+  searchAnalyticsDashboards(
+    args: SearchAnalyticsDashboardsCommandInput,
+    cb: (err: any, data?: SearchAnalyticsDashboardsCommandOutput) => void
+  ): void;
+  searchAnalyticsDashboards(
+    args: SearchAnalyticsDashboardsCommandInput,
+    options: ConnectRequestOptions,
+    cb: (err: any, data?: SearchAnalyticsDashboardsCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link SearchAnalyticsWidgetsCommand}
+   */
+  searchAnalyticsWidgets(
+    args: SearchAnalyticsWidgetsCommandInput,
+    options?: ConnectRequestOptions
+  ): Promise<SearchAnalyticsWidgetsCommandOutput>;
+  searchAnalyticsWidgets(
+    args: SearchAnalyticsWidgetsCommandInput,
+    cb: (err: any, data?: SearchAnalyticsWidgetsCommandOutput) => void
+  ): void;
+  searchAnalyticsWidgets(
+    args: SearchAnalyticsWidgetsCommandInput,
+    options: ConnectRequestOptions,
+    cb: (err: any, data?: SearchAnalyticsWidgetsCommandOutput) => void
+  ): void;
+
+  /**
    * @see {@link SearchAvailablePhoneNumbersCommand}
    */
   searchAvailablePhoneNumbers(
@@ -8326,6 +8588,74 @@ export interface Connect {
     args: UpdateAgentStatusCommandInput,
     options: ConnectRequestOptions,
     cb: (err: any, data?: UpdateAgentStatusCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link UpdateAnalyticsDashboardContentCommand}
+   */
+  updateAnalyticsDashboardContent(
+    args: UpdateAnalyticsDashboardContentCommandInput,
+    options?: ConnectRequestOptions
+  ): Promise<UpdateAnalyticsDashboardContentCommandOutput>;
+  updateAnalyticsDashboardContent(
+    args: UpdateAnalyticsDashboardContentCommandInput,
+    cb: (err: any, data?: UpdateAnalyticsDashboardContentCommandOutput) => void
+  ): void;
+  updateAnalyticsDashboardContent(
+    args: UpdateAnalyticsDashboardContentCommandInput,
+    options: ConnectRequestOptions,
+    cb: (err: any, data?: UpdateAnalyticsDashboardContentCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link UpdateAnalyticsDashboardMetadataCommand}
+   */
+  updateAnalyticsDashboardMetadata(
+    args: UpdateAnalyticsDashboardMetadataCommandInput,
+    options?: ConnectRequestOptions
+  ): Promise<UpdateAnalyticsDashboardMetadataCommandOutput>;
+  updateAnalyticsDashboardMetadata(
+    args: UpdateAnalyticsDashboardMetadataCommandInput,
+    cb: (err: any, data?: UpdateAnalyticsDashboardMetadataCommandOutput) => void
+  ): void;
+  updateAnalyticsDashboardMetadata(
+    args: UpdateAnalyticsDashboardMetadataCommandInput,
+    options: ConnectRequestOptions,
+    cb: (err: any, data?: UpdateAnalyticsDashboardMetadataCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link UpdateAnalyticsWidgetContentCommand}
+   */
+  updateAnalyticsWidgetContent(
+    args: UpdateAnalyticsWidgetContentCommandInput,
+    options?: ConnectRequestOptions
+  ): Promise<UpdateAnalyticsWidgetContentCommandOutput>;
+  updateAnalyticsWidgetContent(
+    args: UpdateAnalyticsWidgetContentCommandInput,
+    cb: (err: any, data?: UpdateAnalyticsWidgetContentCommandOutput) => void
+  ): void;
+  updateAnalyticsWidgetContent(
+    args: UpdateAnalyticsWidgetContentCommandInput,
+    options: ConnectRequestOptions,
+    cb: (err: any, data?: UpdateAnalyticsWidgetContentCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link UpdateAnalyticsWidgetMetadataCommand}
+   */
+  updateAnalyticsWidgetMetadata(
+    args: UpdateAnalyticsWidgetMetadataCommandInput,
+    options?: ConnectRequestOptions
+  ): Promise<UpdateAnalyticsWidgetMetadataCommandOutput>;
+  updateAnalyticsWidgetMetadata(
+    args: UpdateAnalyticsWidgetMetadataCommandInput,
+    cb: (err: any, data?: UpdateAnalyticsWidgetMetadataCommandOutput) => void
+  ): void;
+  updateAnalyticsWidgetMetadata(
+    args: UpdateAnalyticsWidgetMetadataCommandInput,
+    options: ConnectRequestOptions,
+    cb: (err: any, data?: UpdateAnalyticsWidgetMetadataCommandOutput) => void
   ): void;
 
   /**
@@ -9585,6 +9915,28 @@ export interface Connect {
   ): Paginator<ListAgentStatusesCommandOutput>;
 
   /**
+   * @see {@link ListAnalyticsDashboardsCommand}
+   * @param args - command input.
+   * @param paginationConfig - optional pagination config.
+   * @returns AsyncIterable of {@link ListAnalyticsDashboardsCommandOutput}.
+   */
+  paginateListAnalyticsDashboards(
+    args: ListAnalyticsDashboardsCommandInput,
+    paginationConfig?: Omit<PaginationConfiguration, "client">
+  ): Paginator<ListAnalyticsDashboardsCommandOutput>;
+
+  /**
+   * @see {@link ListAnalyticsWidgetsCommand}
+   * @param args - command input.
+   * @param paginationConfig - optional pagination config.
+   * @returns AsyncIterable of {@link ListAnalyticsWidgetsCommandOutput}.
+   */
+  paginateListAnalyticsWidgets(
+    args: ListAnalyticsWidgetsCommandInput,
+    paginationConfig?: Omit<PaginationConfiguration, "client">
+  ): Paginator<ListAnalyticsWidgetsCommandOutput>;
+
+  /**
    * @see {@link ListApprovedOriginsCommand}
    * @param args - command input.
    * @param paginationConfig - optional pagination config.
@@ -10298,6 +10650,28 @@ export interface Connect {
     args: SearchAgentStatusesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
   ): Paginator<SearchAgentStatusesCommandOutput>;
+
+  /**
+   * @see {@link SearchAnalyticsDashboardsCommand}
+   * @param args - command input.
+   * @param paginationConfig - optional pagination config.
+   * @returns AsyncIterable of {@link SearchAnalyticsDashboardsCommandOutput}.
+   */
+  paginateSearchAnalyticsDashboards(
+    args: SearchAnalyticsDashboardsCommandInput,
+    paginationConfig?: Omit<PaginationConfiguration, "client">
+  ): Paginator<SearchAnalyticsDashboardsCommandOutput>;
+
+  /**
+   * @see {@link SearchAnalyticsWidgetsCommand}
+   * @param args - command input.
+   * @param paginationConfig - optional pagination config.
+   * @returns AsyncIterable of {@link SearchAnalyticsWidgetsCommandOutput}.
+   */
+  paginateSearchAnalyticsWidgets(
+    args: SearchAnalyticsWidgetsCommandInput,
+    paginationConfig?: Omit<PaginationConfiguration, "client">
+  ): Paginator<SearchAnalyticsWidgetsCommandOutput>;
 
   /**
    * @see {@link SearchAvailablePhoneNumbersCommand}

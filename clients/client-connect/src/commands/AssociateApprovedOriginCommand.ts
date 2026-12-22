@@ -25,7 +25,7 @@ export interface AssociateApprovedOriginCommandOutput extends __MetadataBearer {
 /**
  * This API is in preview release for Connect Customer and is subject to change.
  *
- * Associates an approved origin to an Connect Customer instance.
+ * Associates an approved origin to a Connect Customer instance.
  *
  * @example
  * Use a bare-bones client and the command you need to make an API call.

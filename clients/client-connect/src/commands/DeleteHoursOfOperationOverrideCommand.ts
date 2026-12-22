@@ -23,7 +23,7 @@ export interface DeleteHoursOfOperationOverrideCommandInput extends DeleteHoursO
 export interface DeleteHoursOfOperationOverrideCommandOutput extends __MetadataBearer {}
 
 /**
- * Deletes an hours of operation override in an Connect Customer hours of operation resource.
+ * Deletes an hours of operation override in a Connect Customer hours of operation resource.
  *
  * @example
  * Use a bare-bones client and the command you need to make an API call.

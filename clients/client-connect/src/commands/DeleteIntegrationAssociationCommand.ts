@@ -23,7 +23,7 @@ export interface DeleteIntegrationAssociationCommandInput extends DeleteIntegrat
 export interface DeleteIntegrationAssociationCommandOutput extends __MetadataBearer {}
 
 /**
- * Deletes an Amazon Web Services resource association from an Connect Customer instance. The association must not have any use cases
+ * Deletes an Amazon Web Services resource association from a Connect Customer instance. The association must not have any use cases
  * associated with it.
  *
  * @example

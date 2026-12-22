@@ -1,7 +1,11 @@
 // smithy-typescript generated code
 import type {
   AgentStatusType,
+  AnalyticsDashboardStatus,
+  AnalyticsDashboardType,
   AnalyticsMode,
+  AnalyticsWidgetStatus,
+  AnalyticsWidgetType,
   ArtifactStatus,
   AttachmentScope,
   AutoEvaluationStatus,
@@ -26,8 +30,6 @@ import type {
   EvaluationFormVersionStatus,
   EvaluationStatus,
   EvaluationType,
-  EventSourceName,
-  ExecutionRecordStatus,
   FileStatusType,
   FileUseCaseType,
   FilterV2StringConditionComparisonOperator,
@@ -57,39 +59,35 @@ import type {
   RealTimeContactAnalysisSentimentLabel,
   RealTimeContactAnalysisStatus,
   RealTimeContactAnalysisSupportedChannel,
-  RecordType,
   ReferenceStatus,
   ReferenceType,
-  RuleCapabilityTier,
-  RulePublishStatus,
-  SecurityProfileType,
   SortOrder,
   SourceType,
   Statistic,
   TaskTemplateStatus,
   TestCaseExecutionStatus,
   Unit,
+  Visibility,
   VocabularyLanguageCode,
+  VocabularyState,
 } from "./enums";
 import type {
-  ActionSummary,
   AgentConfig,
   AgentContactReference,
   AgentStatusIdentifier,
   AgentStatusReference,
   AgentStatusSummary,
-  AIAgent,
+  AliasConfiguration,
   AnalyticsDataAssociationResult,
-  Application,
   CreatedByInfo,
   DataTableLockVersion,
   Distribution,
   FailedBatchAssociationSummary,
   FlowAssociationSummary,
-  FlowModule,
   InstanceStorageConfig,
   LexBot,
   LexV2Bot,
+  MetricFilterV2,
   OverrideTimeSlice,
   PrimaryValue,
   PrimaryValueResponse,
@@ -98,8 +96,6 @@ import type {
   SecurityProfileItem,
   SuccessfulBatchAssociationSummary,
   TagCondition,
-  TaskTemplateConstraints,
-  TaskTemplateContactHooks,
 } from "./models_0";
 import type {
   Attribute,
@@ -107,12 +103,684 @@ import type {
   EvaluationContactParticipant,
   EvaluationScore,
   ExtensionConfiguration,
+  HierarchyGroup,
   HoursOfOperationOverride,
   HoursOfOperationsIdentifier,
   Notification,
+  TaskTemplateConstraints,
+  TaskTemplateContactHooks,
   TaskTemplateDefaults,
   TaskTemplateField,
+  View,
+  WorkspaceTheme,
 } from "./models_1";
+
+/**
+ * @public
+ */
+export interface DescribeUserHierarchyGroupResponse {
+  /**
+   * Information about the hierarchy group.
+   *
+   * @public
+   */
+  HierarchyGroup?: HierarchyGroup | undefined;
+}
+
+/**
+ * @public
+ */
+export interface DescribeUserHierarchyStructureRequest {
+  /**
+   * The identifier of the Connect Customer instance. You can [find the instance
+   * ID](https://docs.aws.amazon.com/connect/latest/adminguide/find-instance-arn.html) in the Amazon Resource Name (ARN) of the instance.
+   *
+   * @public
+   */
+  InstanceId: string | undefined;
+}
+
+/**
+ * Contains information about a hierarchy level.
+ *
+ * @public
+ */
+export interface HierarchyLevel {
+  /**
+   * The identifier of the hierarchy level.
+   *
+   * @public
+   */
+  Id?: string | undefined;
+
+  /**
+   * The Amazon Resource Name (ARN) of the hierarchy level.
+   *
+   * @public
+   */
+  Arn?: string | undefined;
+
+  /**
+   * The name of the hierarchy level.
+   *
+   * @public
+   */
+  Name?: string | undefined;
+
+  /**
+   * The timestamp when this resource was last modified.
+   *
+   * @public
+   */
+  LastModifiedTime?: Date | undefined;
+
+  /**
+   * The Amazon Web Services Region where this resource was last modified.
+   *
+   * @public
+   */
+  LastModifiedRegion?: string | undefined;
+}
+
+/**
+ * Contains information about a hierarchy structure.
+ *
+ * @public
+ */
+export interface HierarchyStructure {
+  /**
+   * Information about level one.
+   *
+   * @public
+   */
+  LevelOne?: HierarchyLevel | undefined;
+
+  /**
+   * Information about level two.
+   *
+   * @public
+   */
+  LevelTwo?: HierarchyLevel | undefined;
+
+  /**
+   * Information about level three.
+   *
+   * @public
+   */
+  LevelThree?: HierarchyLevel | undefined;
+
+  /**
+   * Information about level four.
+   *
+   * @public
+   */
+  LevelFour?: HierarchyLevel | undefined;
+
+  /**
+   * Information about level five.
+   *
+   * @public
+   */
+  LevelFive?: HierarchyLevel | undefined;
+}
+
+/**
+ * @public
+ */
+export interface DescribeUserHierarchyStructureResponse {
+  /**
+   * Information about the hierarchy structure.
+   *
+   * @public
+   */
+  HierarchyStructure?: HierarchyStructure | undefined;
+}
+
+/**
+ * @public
+ */
+export interface DescribeViewRequest {
+  /**
+   * The identifier of the Connect Customer instance. You can find the instanceId in the ARN of the instance.
+   *
+   * @public
+   */
+  InstanceId: string | undefined;
+
+  /**
+   * The ViewId of the view. This must be an ARN for Amazon Web Services managed views.
+   *
+   * @public
+   */
+  ViewId: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface DescribeViewResponse {
+  /**
+   * All view data is contained within the View object.
+   *
+   * @public
+   */
+  View?: View | undefined;
+}
+
+/**
+ * @public
+ */
+export interface DescribeVocabularyRequest {
+  /**
+   * The identifier of the Connect Customer instance. You can [find the instance
+   * ID](https://docs.aws.amazon.com/connect/latest/adminguide/find-instance-arn.html) in the Amazon Resource Name (ARN) of the instance.
+   *
+   * @public
+   */
+  InstanceId: string | undefined;
+
+  /**
+   * The identifier of the custom vocabulary.
+   *
+   * @public
+   */
+  VocabularyId: string | undefined;
+}
+
+/**
+ * Contains information about a custom vocabulary.
+ *
+ * @public
+ */
+export interface Vocabulary {
+  /**
+   * A unique name of the custom vocabulary.
+   *
+   * @public
+   */
+  Name: string | undefined;
+
+  /**
+   * The identifier of the custom vocabulary.
+   *
+   * @public
+   */
+  Id: string | undefined;
+
+  /**
+   * The Amazon Resource Name (ARN) of the custom vocabulary.
+   *
+   * @public
+   */
+  Arn: string | undefined;
+
+  /**
+   * The language code of the vocabulary entries. For a list of languages and their corresponding language codes, see [What is Amazon
+   * Transcribe?](https://docs.aws.amazon.com/transcribe/latest/dg/transcribe-whatis.html)
+   *
+   * @public
+   */
+  LanguageCode: VocabularyLanguageCode | undefined;
+
+  /**
+   * The current state of the custom vocabulary.
+   *
+   * @public
+   */
+  State: VocabularyState | undefined;
+
+  /**
+   * The timestamp when the custom vocabulary was last modified.
+   *
+   * @public
+   */
+  LastModifiedTime: Date | undefined;
+
+  /**
+   * The reason why the custom vocabulary was not created.
+   *
+   * @public
+   */
+  FailureReason?: string | undefined;
+
+  /**
+   * The content of the custom vocabulary in plain-text format with a table of values. Each row in the table represents a word or a phrase,
+   * described with `Phrase`, `IPA`, `SoundsLike`, and `DisplayAs` fields. Separate the fields with TAB characters. For more information,
+   * see [Create a custom vocabulary using a
+   * table](https://docs.aws.amazon.com/transcribe/latest/dg/custom-vocabulary.html#create-vocabulary-table).
+   *
+   * @public
+   */
+  Content?: string | undefined;
+
+  /**
+   * The tags used to organize, track, or control access for this resource. For example, \{ "Tags": \{"key1":"value1", "key2":"value2"\} \}.
+   *
+   * @public
+   */
+  Tags?: Record<string, string> | undefined;
+}
+
+/**
+ * @public
+ */
+export interface DescribeVocabularyResponse {
+  /**
+   * A list of specific words that you want Contact Lens for Connect Customer to recognize in your audio input. They are generally
+   * domain-specific words and phrases, words that Contact Lens is not recognizing, or proper nouns.
+   *
+   * @public
+   */
+  Vocabulary: Vocabulary | undefined;
+}
+
+/**
+ * @public
+ */
+export interface DescribeWorkspaceRequest {
+  /**
+   * The identifier of the Amazon Connect instance. You can [find the instance
+   * ID](https://docs.aws.amazon.com/connect/latest/adminguide/find-instance-arn.html) in the Amazon Resource Name (ARN) of the instance.
+   *
+   * @public
+   */
+  InstanceId: string | undefined;
+
+  /**
+   * The identifier of the workspace.
+   *
+   * @public
+   */
+  WorkspaceId: string | undefined;
+}
+
+/**
+ * Contains information about a workspace, which defines the user experience by mapping views to pages.
+ *
+ * @public
+ */
+export interface Workspace {
+  /**
+   * Controls who can access the workspace. Valid values are: `ALL` (all users), `ASSIGNED` (only assigned users and routing profiles),
+   * `PUBLIC` (end customers who sign in with a customer profile), and `NONE` (not visible).
+   *
+   * @public
+   */
+  Visibility?: Visibility | undefined;
+
+  /**
+   * The unique identifier of the workspace.
+   *
+   * @public
+   */
+  Id: string | undefined;
+
+  /**
+   * The name of the workspace.
+   *
+   * @public
+   */
+  Name: string | undefined;
+
+  /**
+   * The Amazon Resource Name (ARN) of the workspace.
+   *
+   * @public
+   */
+  Arn: string | undefined;
+
+  /**
+   * The description of the workspace.
+   *
+   * @public
+   */
+  Description?: string | undefined;
+
+  /**
+   * The theme configuration for the workspace, including colors and styling.
+   *
+   * @public
+   */
+  Theme?: WorkspaceTheme | undefined;
+
+  /**
+   * The title displayed for the workspace.
+   *
+   * @public
+   */
+  Title?: string | undefined;
+
+  /**
+   * The timestamp when the workspace was last modified.
+   *
+   * @public
+   */
+  LastModifiedTime: Date | undefined;
+
+  /**
+   * The Amazon Web Services Region where the workspace was last modified.
+   *
+   * @public
+   */
+  LastModifiedRegion?: string | undefined;
+
+  /**
+   * The tags used to organize, track, or control access for the workspace.
+   *
+   * @public
+   */
+  Tags?: Record<string, string> | undefined;
+}
+
+/**
+ * @public
+ */
+export interface DescribeWorkspaceResponse {
+  /**
+   * Information about the workspace.
+   *
+   * @public
+   */
+  Workspace: Workspace | undefined;
+}
+
+/**
+ * @public
+ */
+export interface DisassociateAnalyticsDataSetRequest {
+  /**
+   * The identifier of the Connect Customer instance. You can [find the instance
+   * ID](https://docs.aws.amazon.com/connect/latest/adminguide/find-instance-arn.html) in the Amazon Resource Name (ARN) of the instance.
+   *
+   * @public
+   */
+  InstanceId: string | undefined;
+
+  /**
+   * The identifier of the dataset to remove.
+   *
+   * @public
+   */
+  DataSetId: string | undefined;
+
+  /**
+   * The identifier of the target account. Use to associate a dataset to a different account than the one containing the Connect Customer
+   * instance. If not specified, by default this value is the Amazon Web Services account that has the Connect Customer instance.
+   *
+   * @public
+   */
+  TargetAccountId?: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface DisassociateApprovedOriginRequest {
+  /**
+   * The identifier of the Connect Customer instance. You can [find the instance
+   * ID](https://docs.aws.amazon.com/connect/latest/adminguide/find-instance-arn.html) in the Amazon Resource Name (ARN) of the instance.
+   *
+   * @public
+   */
+  InstanceId: string | undefined;
+
+  /**
+   * The domain URL of the integrated application.
+   *
+   * @public
+   */
+  Origin: string | undefined;
+
+  /**
+   * A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If not provided, the Amazon Web Services
+   * SDK populates this field. For more information about idempotency, see [Making retries safe with idempotent
+   * APIs](https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/).
+   *
+   * @public
+   */
+  ClientToken?: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface DisassociateBotRequest {
+  /**
+   * The identifier of the Connect Customer instance. You can [find the instance
+   * ID](https://docs.aws.amazon.com/connect/latest/adminguide/find-instance-arn.html) in the Amazon Resource Name (ARN) of the instance.
+   *
+   * @public
+   */
+  InstanceId: string | undefined;
+
+  /**
+   * Configuration information of an Amazon Lex bot.
+   *
+   * @public
+   */
+  LexBot?: LexBot | undefined;
+
+  /**
+   * The Amazon Lex V2 bot to disassociate from the instance.
+   *
+   * @public
+   */
+  LexV2Bot?: LexV2Bot | undefined;
+
+  /**
+   * A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If not provided, the Amazon Web Services
+   * SDK populates this field. For more information about idempotency, see [Making retries safe with idempotent
+   * APIs](https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/).
+   *
+   * @public
+   */
+  ClientToken?: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface DisassociateEmailAddressAliasRequest {
+  /**
+   * The identifier of the email address.
+   *
+   * @public
+   */
+  EmailAddressId: string | undefined;
+
+  /**
+   * The identifier of the Connect Customer instance. You can [find the instance
+   * ID](https://docs.aws.amazon.com/connect/latest/adminguide/find-instance-arn.html) in the Amazon Resource Name (ARN) of the instance.
+   *
+   * @public
+   */
+  InstanceId: string | undefined;
+
+  /**
+   * Configuration object that specifies which alias relationship to remove. The alias association must currently exist between the primary
+   * email address and the specified alias email address.
+   *
+   * @public
+   */
+  AliasConfiguration: AliasConfiguration | undefined;
+
+  /**
+   * A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If not provided, the Amazon Web Services
+   * SDK populates this field. For more information about idempotency, see [Making retries safe with idempotent
+   * APIs](https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/).
+   *
+   * @public
+   */
+  ClientToken?: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface DisassociateEmailAddressAliasResponse {}
+
+/**
+ * @public
+ */
+export interface DisassociateFlowRequest {
+  /**
+   * The identifier of the Connect Customer instance. You can [find the instance
+   * ID](https://docs.aws.amazon.com/connect/latest/adminguide/find-instance-arn.html) in the Amazon Resource Name (ARN) of the instance.
+   *
+   * @public
+   */
+  InstanceId: string | undefined;
+
+  /**
+   * The identifier of the resource.
+   *
+   * - Amazon Web Services End User Messaging SMS phone number ARN when using `SMS_PHONE_NUMBER`
+   * - Amazon Web Services End User Messaging Social phone number ARN when using `WHATSAPP_MESSAGING_PHONE_NUMBER`
+   *
+   * @public
+   */
+  ResourceId: string | undefined;
+
+  /**
+   * A valid resource type.
+   *
+   * @public
+   */
+  ResourceType: FlowAssociationResourceType | undefined;
+}
+
+/**
+ * @public
+ */
+export interface DisassociateFlowResponse {}
+
+/**
+ * @public
+ */
+export interface DisassociateHoursOfOperationsRequest {
+  /**
+   * The identifier of the Amazon Connect instance. You can [find the instance
+   * ID](https://docs.aws.amazon.com/connect/latest/adminguide/find-instance-arn.html) in the Amazon Resource Name (ARN) of the instance.
+   *
+   * @public
+   */
+  InstanceId: string | undefined;
+
+  /**
+   * The identifier of the child hours of operation.
+   *
+   * @public
+   */
+  HoursOfOperationId: string | undefined;
+
+  /**
+   * The Amazon Resource Names (ARNs) of the parent hours of operation resources to disassociate with the child hours of operation resource.
+   *
+   * @public
+   */
+  ParentHoursOfOperationIds: string[] | undefined;
+}
+
+/**
+ * @public
+ */
+export interface DisassociateInstanceStorageConfigRequest {
+  /**
+   * The identifier of the Connect Customer instance. You can [find the instance
+   * ID](https://docs.aws.amazon.com/connect/latest/adminguide/find-instance-arn.html) in the Amazon Resource Name (ARN) of the instance.
+   *
+   * @public
+   */
+  InstanceId: string | undefined;
+
+  /**
+   * The existing association identifier that uniquely identifies the resource type and storage config for the given instance ID.
+   *
+   * @public
+   */
+  AssociationId: string | undefined;
+
+  /**
+   * A valid resource type.
+   *
+   * @public
+   */
+  ResourceType: InstanceStorageResourceType | undefined;
+
+  /**
+   * A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If not provided, the Amazon Web Services
+   * SDK populates this field. For more information about idempotency, see [Making retries safe with idempotent
+   * APIs](https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/).
+   *
+   * @public
+   */
+  ClientToken?: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface DisassociateLambdaFunctionRequest {
+  /**
+   * The identifier of the Connect Customer instance. You can [find the instance
+   * ID](https://docs.aws.amazon.com/connect/latest/adminguide/find-instance-arn.html) in the Amazon Resource Name (ARN) of the instance..
+   *
+   * @public
+   */
+  InstanceId: string | undefined;
+
+  /**
+   * The Amazon Resource Name (ARN) of the Lambda function being disassociated.
+   *
+   * @public
+   */
+  FunctionArn: string | undefined;
+
+  /**
+   * A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If not provided, the Amazon Web Services
+   * SDK populates this field. For more information about idempotency, see [Making retries safe with idempotent
+   * APIs](https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/).
+   *
+   * @public
+   */
+  ClientToken?: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface DisassociateLexBotRequest {
+  /**
+   * The identifier of the Connect Customer instance. You can [find the instance
+   * ID](https://docs.aws.amazon.com/connect/latest/adminguide/find-instance-arn.html) in the Amazon Resource Name (ARN) of the instance.
+   *
+   * @public
+   */
+  InstanceId: string | undefined;
+
+  /**
+   * The name of the Amazon Lex bot. Maximum character limit of 50.
+   *
+   * @public
+   */
+  BotName: string | undefined;
+
+  /**
+   * The Amazon Web Services Region in which the Amazon Lex bot has been created.
+   *
+   * @public
+   */
+  LexRegion: string | undefined;
+
+  /**
+   * A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If not provided, the Amazon Web Services
+   * SDK populates this field. For more information about idempotency, see [Making retries safe with idempotent
+   * APIs](https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/).
+   *
+   * @public
+   */
+  ClientToken?: string | undefined;
+}
 
 /**
  * @public
@@ -2906,64 +3574,6 @@ export interface IntervalDetails {
 }
 
 /**
- * Contains information about the filter used when retrieving metrics. `MetricFiltersV2` can be used on the following metrics:
- * `AVG_AGENT_CONNECTING_TIME`, `CONTACTS_CREATED`, `CONTACTS_HANDLED`, `SUM_CONTACTS_DISCONNECTED`.
- *
- * @public
- */
-export interface MetricFilterV2 {
-  /**
-   * The key to use for filtering data.
-   *
-   * Valid metric filter keys:
-   *
-   * - ANSWERING_MACHINE_DETECTION_STATUS
-   * - CASE_STATUS
-   * - DISCONNECT_REASON
-   * - FLOWS_ACTION_IDENTIFIER
-   * - FLOWS_NEXT_ACTION_IDENTIFIER
-   * - FLOWS_OUTCOME_TYPE
-   * - FLOWS_RESOURCE_TYPE
-   * - INITIATION_METHOD
-   *
-   * @public
-   */
-  MetricFilterKey?: string | undefined;
-
-  /**
-   * The values to use for filtering data. Values for metric-level filters can be either a fixed set of values or a customized list,
-   * depending on the use case.
-   *
-   * For valid values of metric-level filters `INITIATION_METHOD`, `DISCONNECT_REASON`, and `ANSWERING_MACHINE_DETECTION_STATUS`, see
-   * [ContactTraceRecord](https://docs.aws.amazon.com/connect/latest/adminguide/ctr-data-model.html#ctr-ContactTraceRecord) in the *Connect
-   * Customer Administrator Guide*.
-   *
-   * For valid values of the metric-level filter `FLOWS_OUTCOME_TYPE`, see the description for the [Flow
-   * outcome](https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#flows-outcome) metric in the *Connect Customer
-   * Administrator Guide*.
-   *
-   * For valid values of the metric-level filter `BOT_CONVERSATION_OUTCOME_TYPE`, see the description for the [Bot conversations
-   * completed](https://docs.aws.amazon.com/connect/latest/adminguide/bot-metrics.html#bot-conversations-completed-metric) in the *Connect
-   * Customer Administrator Guide*.
-   *
-   * For valid values of the metric-level filter `BOT_INTENT_OUTCOME_TYPE`, see the description for the [Bot intents
-   * completed](https://docs.aws.amazon.com/connect/latest/adminguide/bot-metrics.html#bot-intents-completed-metric) metric in the *Connect
-   * Customer Administrator Guide*.
-   *
-   * @public
-   */
-  MetricFilterValues?: string[] | undefined;
-
-  /**
-   * If set to `true`, the API response contains results that filter out the results matched by the metric-level filters condition. By
-   * default, `Negate` is set to `false`.
-   *
-   * @public
-   */
-  Negate?: boolean | undefined;
-}
-
-/**
  * Contains information about the threshold for service level metrics.
  *
  * @public
@@ -3026,7 +3636,7 @@ export interface MetricV2 {
  */
 export interface GetMetricDataV2Request {
   /**
-   * The Amazon Resource Name (ARN) of the resource. This includes the `instanceId` an Connect Customer instance.
+   * The Amazon Resource Name (ARN) of the resource. This includes the `instanceId` a Connect Customer instance.
    *
    * @public
    */
@@ -5763,6 +6373,116 @@ export interface ListAgentStatusResponse {
 /**
  * @public
  */
+export interface ListAnalyticsDashboardsRequest {
+  /**
+   * The identifier of the Connect Customer instance. You can [find the instance
+   * ID](https://docs.aws.amazon.com/connect/latest/adminguide/find-instance-arn.html) in the Amazon Resource Name (ARN) of the instance.
+   *
+   * @public
+   */
+  InstanceId: string | undefined;
+
+  /**
+   * The type of dashboards to list. Valid values: `CUSTOMER_MANAGED` | `AWS_MANAGED`.
+   *
+   * @public
+   */
+  Type?: AnalyticsDashboardType | undefined;
+
+  /**
+   * The maximum number of results to return per page.
+   *
+   * @public
+   */
+  MaxResults?: number | undefined;
+
+  /**
+   * The token for the next set of results. Use the value returned in the previous response in the next request to retrieve the next set of
+   * results.
+   *
+   * @public
+   */
+  NextToken?: string | undefined;
+}
+
+/**
+ * Contains summary information about an analytics dashboard.
+ *
+ * @public
+ */
+export interface AnalyticsDashboardSummary {
+  /**
+   * The Amazon Resource Name (ARN) of the dashboard.
+   *
+   * @public
+   */
+  Arn: string | undefined;
+
+  /**
+   * The identifier of the dashboard.
+   *
+   * @public
+   */
+  Id: string | undefined;
+
+  /**
+   * The name of the dashboard.
+   *
+   * @public
+   */
+  Name: string | undefined;
+
+  /**
+   * The status of the dashboard.
+   *
+   * @public
+   */
+  Status: AnalyticsDashboardStatus | undefined;
+
+  /**
+   * The type of the dashboard.
+   *
+   * @public
+   */
+  Type: AnalyticsDashboardType | undefined;
+
+  /**
+   * The Region where the dashboard was last modified.
+   *
+   * @public
+   */
+  LastModifiedRegion?: string | undefined;
+
+  /**
+   * The timestamp of when the dashboard was last modified.
+   *
+   * @public
+   */
+  LastModifiedTime?: Date | undefined;
+}
+
+/**
+ * @public
+ */
+export interface ListAnalyticsDashboardsResponse {
+  /**
+   * The list of dashboard summaries.
+   *
+   * @public
+   */
+  DashboardSummaryList: AnalyticsDashboardSummary[] | undefined;
+
+  /**
+   * If there are additional results, this is the token for the next set of results.
+   *
+   * @public
+   */
+  NextToken?: string | undefined;
+}
+
+/**
+ * @public
+ */
 export interface ListAnalyticsDataAssociationsRequest {
   /**
    * The identifier of the Connect Customer instance. You can [find the instance
@@ -5875,6 +6595,116 @@ export interface ListAnalyticsDataLakeDataSetsResponse {
    * @public
    */
   Results?: AnalyticsDataSetsResult[] | undefined;
+
+  /**
+   * If there are additional results, this is the token for the next set of results.
+   *
+   * @public
+   */
+  NextToken?: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface ListAnalyticsWidgetsRequest {
+  /**
+   * The identifier of the Connect Customer instance. You can [find the instance
+   * ID](https://docs.aws.amazon.com/connect/latest/adminguide/find-instance-arn.html) in the Amazon Resource Name (ARN) of the instance.
+   *
+   * @public
+   */
+  InstanceId: string | undefined;
+
+  /**
+   * The type of widgets to list. Valid values: `CUSTOMER_MANAGED` | `AWS_MANAGED`.
+   *
+   * @public
+   */
+  Type?: AnalyticsWidgetType | undefined;
+
+  /**
+   * The maximum number of results to return per page.
+   *
+   * @public
+   */
+  MaxResults?: number | undefined;
+
+  /**
+   * The token for the next set of results. Use the value returned in the previous response in the next request to retrieve the next set of
+   * results.
+   *
+   * @public
+   */
+  NextToken?: string | undefined;
+}
+
+/**
+ * Contains summary information about an analytics widget.
+ *
+ * @public
+ */
+export interface AnalyticsWidgetSummary {
+  /**
+   * The Amazon Resource Name (ARN) of the widget.
+   *
+   * @public
+   */
+  Arn: string | undefined;
+
+  /**
+   * The identifier of the widget.
+   *
+   * @public
+   */
+  Id: string | undefined;
+
+  /**
+   * The name of the widget.
+   *
+   * @public
+   */
+  Name: string | undefined;
+
+  /**
+   * The status of the widget.
+   *
+   * @public
+   */
+  Status: AnalyticsWidgetStatus | undefined;
+
+  /**
+   * The type of the widget.
+   *
+   * @public
+   */
+  Type: AnalyticsWidgetType | undefined;
+
+  /**
+   * The Region where the widget was last modified.
+   *
+   * @public
+   */
+  LastModifiedRegion?: string | undefined;
+
+  /**
+   * The timestamp of when the widget was last modified.
+   *
+   * @public
+   */
+  LastModifiedTime?: Date | undefined;
+}
+
+/**
+ * @public
+ */
+export interface ListAnalyticsWidgetsResponse {
+  /**
+   * The list of widget summaries.
+   *
+   * @public
+   */
+  WidgetSummaryList: AnalyticsWidgetSummary[] | undefined;
 
   /**
    * If there are additional results, this is the token for the next set of results.
@@ -6198,7 +7028,7 @@ export interface AuthenticationProfileSummary {
 
   /**
    * Shows whether the authentication profile is the default authentication profile for the Connect Customer instance. The default
-   * authentication profile applies to all agents in an Connect Customer instance, unless overridden by another authentication profile.
+   * authentication profile applies to all agents in a Connect Customer instance, unless overridden by another authentication profile.
    *
    * @public
    */
@@ -11911,1004 +12741,4 @@ export interface ListRoutingProfilesResponse {
    * @public
    */
   NextToken?: string | undefined;
-}
-
-/**
- * @public
- */
-export interface ListRulesRequest {
-  /**
-   * The identifier of the Connect Customer instance. You can [find the instance
-   * ID](https://docs.aws.amazon.com/connect/latest/adminguide/find-instance-arn.html) in the Amazon Resource Name (ARN) of the instance.
-   *
-   * @public
-   */
-  InstanceId: string | undefined;
-
-  /**
-   * The publish status of the rule.
-   *
-   * @public
-   */
-  PublishStatus?: RulePublishStatus | undefined;
-
-  /**
-   * The name of the event source.
-   *
-   * @public
-   */
-  EventSourceName?: EventSourceName | undefined;
-
-  /**
-   * The maximum number of results to return per page.
-   *
-   * @public
-   */
-  MaxResults?: number | undefined;
-
-  /**
-   * The token for the next set of results. Use the value returned in the previous response in the next request to retrieve the next set of
-   * results.
-   *
-   * @public
-   */
-  NextToken?: string | undefined;
-}
-
-/**
- * A list of `ActionTypes` associated with a rule.
- *
- * @public
- */
-export interface RuleSummary {
-  /**
-   * The name of the rule.
-   *
-   * @public
-   */
-  Name: string | undefined;
-
-  /**
-   * A unique identifier for the rule.
-   *
-   * @public
-   */
-  RuleId: string | undefined;
-
-  /**
-   * The Amazon Resource Name (ARN) of the rule.
-   *
-   * @public
-   */
-  RuleArn: string | undefined;
-
-  /**
-   * The name of the event source.
-   *
-   * @public
-   */
-  EventSourceName: EventSourceName | undefined;
-
-  /**
-   * The publish status of the rule.
-   *
-   * @public
-   */
-  PublishStatus: RulePublishStatus | undefined;
-
-  /**
-   * The list of capability tiers associated with the rule. Used for categorizing rules by capability (for example, `GenerativeAI`).
-   *
-   * @public
-   */
-  RuleCapabilityTiers?: RuleCapabilityTier[] | undefined;
-
-  /**
-   * A list of ActionTypes associated with a rule.
-   *
-   * @public
-   */
-  ActionSummaries: ActionSummary[] | undefined;
-
-  /**
-   * The timestamp for when the rule was created.
-   *
-   * @public
-   */
-  CreatedTime: Date | undefined;
-
-  /**
-   * The timestamp for when the rule was last updated.
-   *
-   * @public
-   */
-  LastUpdatedTime: Date | undefined;
-}
-
-/**
- * @public
- */
-export interface ListRulesResponse {
-  /**
-   * Summary information about a rule.
-   *
-   * @public
-   */
-  RuleSummaryList: RuleSummary[] | undefined;
-
-  /**
-   * If there are additional results, this is the token for the next set of results.
-   *
-   * @public
-   */
-  NextToken?: string | undefined;
-}
-
-/**
- * @public
- */
-export interface ListSecurityKeysRequest {
-  /**
-   * The identifier of the Connect Customer instance. You can [find the instance
-   * ID](https://docs.aws.amazon.com/connect/latest/adminguide/find-instance-arn.html) in the Amazon Resource Name (ARN) of the instance.
-   *
-   * @public
-   */
-  InstanceId: string | undefined;
-
-  /**
-   * The token for the next set of results. Use the value returned in the previous response in the next request to retrieve the next set of
-   * results.
-   *
-   * @public
-   */
-  NextToken?: string | undefined;
-
-  /**
-   * The maximum number of results to return per page.
-   *
-   * @public
-   */
-  MaxResults?: number | undefined;
-}
-
-/**
- * Configuration information of the security key.
- *
- * @public
- */
-export interface SecurityKey {
-  /**
-   * The existing association identifier that uniquely identifies the resource type and storage config for the given instance ID.
-   *
-   * @public
-   */
-  AssociationId?: string | undefined;
-
-  /**
-   * The key of the security key.
-   *
-   * @public
-   */
-  Key?: string | undefined;
-
-  /**
-   * When the security key was created.
-   *
-   * @public
-   */
-  CreationTime?: Date | undefined;
-}
-
-/**
- * @public
- */
-export interface ListSecurityKeysResponse {
-  /**
-   * The security keys.
-   *
-   * @public
-   */
-  SecurityKeys?: SecurityKey[] | undefined;
-
-  /**
-   * If there are additional results, this is the token for the next set of results.
-   *
-   * @public
-   */
-  NextToken?: string | undefined;
-}
-
-/**
- * @public
- */
-export interface ListSecurityProfileAIAgentsRequest {
-  /**
-   * The identifier for the security profle.
-   *
-   * @public
-   */
-  SecurityProfileId: string | undefined;
-
-  /**
-   * The identifier of the Connect Customer instance. You can [find the instance
-   * ID](https://docs.aws.amazon.com/connect/latest/adminguide/find-instance-arn.html) in the Amazon Resource Name (ARN) of the instance.
-   *
-   * @public
-   */
-  InstanceId: string | undefined;
-
-  /**
-   * The token for the next set of results. Use the value returned in the previous response in the next request to retrieve the next set of
-   * results.
-   *
-   * @public
-   */
-  NextToken?: string | undefined;
-
-  /**
-   * The maximum number of results to return per page.
-   *
-   * @public
-   */
-  MaxResults?: number | undefined;
-}
-
-/**
- * @public
- */
-export interface ListSecurityProfileAIAgentsResponse {
-  /**
-   * A list of the allowed AI agents and their types.
-   *
-   * @public
-   */
-  AllowedAIAgents?: AIAgent[] | undefined;
-
-  /**
-   * If there are additional results, this is the token for the next set of results.
-   *
-   * @public
-   */
-  NextToken?: string | undefined;
-
-  /**
-   * The timestamp when this resource was last modified.
-   *
-   * @public
-   */
-  LastModifiedTime?: Date | undefined;
-
-  /**
-   * The Amazon Web Services Region where this resource was last modified.
-   *
-   * @public
-   */
-  LastModifiedRegion?: string | undefined;
-}
-
-/**
- * @public
- */
-export interface ListSecurityProfileApplicationsRequest {
-  /**
-   * The identifier for the security profle.
-   *
-   * @public
-   */
-  SecurityProfileId: string | undefined;
-
-  /**
-   * The identifier of the Connect Customer instance. You can [find the instance
-   * ID](https://docs.aws.amazon.com/connect/latest/adminguide/find-instance-arn.html) in the Amazon Resource Name (ARN) of the instance.
-   *
-   * @public
-   */
-  InstanceId: string | undefined;
-
-  /**
-   * The token for the next set of results. Use the value returned in the previous response in the next request to retrieve the next set of
-   * results.
-   *
-   * @public
-   */
-  NextToken?: string | undefined;
-
-  /**
-   * The maximum number of results to return per page.
-   *
-   * @public
-   */
-  MaxResults?: number | undefined;
-}
-
-/**
- * @public
- */
-export interface ListSecurityProfileApplicationsResponse {
-  /**
-   * A list of the third-party application's metadata.
-   *
-   * @public
-   */
-  Applications?: Application[] | undefined;
-
-  /**
-   * If there are additional results, this is the token for the next set of results.
-   *
-   * @public
-   */
-  NextToken?: string | undefined;
-
-  /**
-   * The timestamp when this resource was last modified.
-   *
-   * @public
-   */
-  LastModifiedTime?: Date | undefined;
-
-  /**
-   * The Amazon Web Services Region where this resource was last modified.
-   *
-   * @public
-   */
-  LastModifiedRegion?: string | undefined;
-}
-
-/**
- * @public
- */
-export interface ListSecurityProfileFlowModulesRequest {
-  /**
-   * The identifier for the security profile.
-   *
-   * @public
-   */
-  SecurityProfileId: string | undefined;
-
-  /**
-   * The identifier of the Connect Customer instance. You can [find the instance
-   * ID](https://docs.aws.amazon.com/connect/latest/adminguide/find-instance-arn.html) in the Amazon Resource Name (ARN) of the instance.
-   *
-   * @public
-   */
-  InstanceId: string | undefined;
-
-  /**
-   * The token for the next set of results. Use the value returned in the previous response in the next request to retrieve the next set of
-   * results.
-   *
-   * @public
-   */
-  NextToken?: string | undefined;
-
-  /**
-   * The maximum number of results to return per page. The default MaxResult size is 100.
-   *
-   * @public
-   */
-  MaxResults?: number | undefined;
-}
-
-/**
- * @public
- */
-export interface ListSecurityProfileFlowModulesResponse {
-  /**
-   * A list of Flow Modules an AI Agent can invoke as a tool.
-   *
-   * @public
-   */
-  AllowedFlowModules?: FlowModule[] | undefined;
-
-  /**
-   * The token for the next set of results. Use the value returned in the previous response in the next request to retrieve the next set of
-   * results.
-   *
-   * @public
-   */
-  NextToken?: string | undefined;
-
-  /**
-   * The time the flow module was last modified.
-   *
-   * @public
-   */
-  LastModifiedTime?: Date | undefined;
-
-  /**
-   * The Region that flow module was last modified in.
-   *
-   * @public
-   */
-  LastModifiedRegion?: string | undefined;
-}
-
-/**
- * @public
- */
-export interface ListSecurityProfilePermissionsRequest {
-  /**
-   * The identifier for the security profle.
-   *
-   * @public
-   */
-  SecurityProfileId: string | undefined;
-
-  /**
-   * The identifier of the Connect Customer instance. You can [find the instance
-   * ID](https://docs.aws.amazon.com/connect/latest/adminguide/find-instance-arn.html) in the Amazon Resource Name (ARN) of the instance.
-   *
-   * @public
-   */
-  InstanceId: string | undefined;
-
-  /**
-   * The token for the next set of results. Use the value returned in the previous response in the next request to retrieve the next set of
-   * results.
-   *
-   * @public
-   */
-  NextToken?: string | undefined;
-
-  /**
-   * The maximum number of results to return per page.
-   *
-   * @public
-   */
-  MaxResults?: number | undefined;
-}
-
-/**
- * @public
- */
-export interface ListSecurityProfilePermissionsResponse {
-  /**
-   * The permissions granted to the security profile. For a complete list of valid permissions, see [List of security profile
-   * permissions](https://docs.aws.amazon.com/connect/latest/adminguide/security-profile-list.html).
-   *
-   * @public
-   */
-  Permissions?: string[] | undefined;
-
-  /**
-   * If there are additional results, this is the token for the next set of results.
-   *
-   * @public
-   */
-  NextToken?: string | undefined;
-
-  /**
-   * The timestamp when this resource was last modified.
-   *
-   * @public
-   */
-  LastModifiedTime?: Date | undefined;
-
-  /**
-   * The Amazon Web Services Region where this resource was last modified.
-   *
-   * @public
-   */
-  LastModifiedRegion?: string | undefined;
-}
-
-/**
- * @public
- */
-export interface ListSecurityProfilesRequest {
-  /**
-   * The identifier of the Connect Customer instance. You can [find the instance
-   * ID](https://docs.aws.amazon.com/connect/latest/adminguide/find-instance-arn.html) in the Amazon Resource Name (ARN) of the instance.
-   *
-   * @public
-   */
-  InstanceId: string | undefined;
-
-  /**
-   * The token for the next set of results. Use the value returned in the previous response in the next request to retrieve the next set of
-   * results.
-   *
-   * @public
-   */
-  NextToken?: string | undefined;
-
-  /**
-   * The maximum number of results to return per page. The default MaxResult size is 100.
-   *
-   * @public
-   */
-  MaxResults?: number | undefined;
-}
-
-/**
- * Contains information about a security profile.
- *
- * @public
- */
-export interface SecurityProfileSummary {
-  /**
-   * The identifier of the security profile.
-   *
-   * @public
-   */
-  Id?: string | undefined;
-
-  /**
-   * The Amazon Resource Name (ARN) of the security profile.
-   *
-   * @public
-   */
-  Arn?: string | undefined;
-
-  /**
-   * The name of the security profile.
-   *
-   * @public
-   */
-  Name?: string | undefined;
-
-  /**
-   * The timestamp when this resource was last modified.
-   *
-   * @public
-   */
-  LastModifiedTime?: Date | undefined;
-
-  /**
-   * The Amazon Web Services Region where this resource was last modified.
-   *
-   * @public
-   */
-  LastModifiedRegion?: string | undefined;
-
-  /**
-   * The type of the security profile: `AWS_MANAGED` or `CUSTOMER_MANAGED`.
-   *
-   * @public
-   */
-  Type?: SecurityProfileType | undefined;
-}
-
-/**
- * @public
- */
-export interface ListSecurityProfilesResponse {
-  /**
-   * Information about the security profiles.
-   *
-   * @public
-   */
-  SecurityProfileSummaryList?: SecurityProfileSummary[] | undefined;
-
-  /**
-   * If there are additional results, this is the token for the next set of results.
-   *
-   * @public
-   */
-  NextToken?: string | undefined;
-}
-
-/**
- * @public
- */
-export interface ListTagsForResourceRequest {
-  /**
-   * The Amazon Resource Name (ARN) of the resource. All Connect Customer resources (instances, queues, flows, routing profiles, etc) have
-   * an ARN. To locate the ARN for an instance, for example, see [Find your Connect Customer instance
-   * ID/ARN](https://docs.aws.amazon.com/connect/latest/adminguide/find-instance-arn.html).
-   *
-   * @public
-   */
-  resourceArn: string | undefined;
-}
-
-/**
- * @public
- */
-export interface ListTagsForResourceResponse {
-  /**
-   * Information about the tags.
-   *
-   * @public
-   */
-  tags?: Record<string, string> | undefined;
-}
-
-/**
- * @public
- */
-export interface ListTaskTemplatesRequest {
-  /**
-   * The identifier of the Connect Customer instance. You can [find the instance
-   * ID](https://docs.aws.amazon.com/connect/latest/adminguide/find-instance-arn.html) in the Amazon Resource Name (ARN) of the instance.
-   *
-   * @public
-   */
-  InstanceId: string | undefined;
-
-  /**
-   * The token for the next set of results. Use the value returned in the previous response in the next request to retrieve the next set of
-   * results.
-   *
-   * > **Important:** It is not expected that you set this because the value returned in the previous response is always null.
-   *
-   * @public
-   */
-  NextToken?: string | undefined;
-
-  /**
-   * The maximum number of results to return per page.
-   *
-   * > **Important:** It is not expected that you set this.
-   *
-   * @public
-   */
-  MaxResults?: number | undefined;
-
-  /**
-   * Marks a template as `ACTIVE` or `INACTIVE` for a task to refer to it. Tasks can only be created from `ACTIVE` templates. If a template
-   * is marked as `INACTIVE`, then a task that refers to this template cannot be created.
-   *
-   * @public
-   */
-  Status?: TaskTemplateStatus | undefined;
-
-  /**
-   * The name of the task template.
-   *
-   * @public
-   */
-  Name?: string | undefined;
-}
-
-/**
- * Contains summary information about the task template.
- *
- * @public
- */
-export interface TaskTemplateMetadata {
-  /**
-   * A unique identifier for the task template.
-   *
-   * @public
-   */
-  Id?: string | undefined;
-
-  /**
-   * The Amazon Resource Name (ARN) of the task template.
-   *
-   * @public
-   */
-  Arn?: string | undefined;
-
-  /**
-   * The name of the task template.
-   *
-   * @public
-   */
-  Name?: string | undefined;
-
-  /**
-   * The description of the task template.
-   *
-   * @public
-   */
-  Description?: string | undefined;
-
-  /**
-   * Marks a template as `ACTIVE` or `INACTIVE` for a task to refer to it. Tasks can only be created from `ACTIVE` templates. If a template
-   * is marked as `INACTIVE`, then a task that refers to this template cannot be created.
-   *
-   * @public
-   */
-  Status?: TaskTemplateStatus | undefined;
-
-  /**
-   * The timestamp when the task template was last modified.
-   *
-   * @public
-   */
-  LastModifiedTime?: Date | undefined;
-
-  /**
-   * The timestamp when the task template was created.
-   *
-   * @public
-   */
-  CreatedTime?: Date | undefined;
-}
-
-/**
- * @public
- */
-export interface ListTaskTemplatesResponse {
-  /**
-   * Provides details about a list of task templates belonging to an instance.
-   *
-   * @public
-   */
-  TaskTemplates?: TaskTemplateMetadata[] | undefined;
-
-  /**
-   * If there are additional results, this is the token for the next set of results.
-   *
-   * > **Important:** This is always returned as a null in the response.
-   *
-   * @public
-   */
-  NextToken?: string | undefined;
-}
-
-/**
- * @public
- */
-export interface ListTestCaseExecutionRecordsRequest {
-  /**
-   * The identifier of the Amazon Connect instance.
-   *
-   * @public
-   */
-  InstanceId: string | undefined;
-
-  /**
-   * The identifier of the test case.
-   *
-   * @public
-   */
-  TestCaseId: string | undefined;
-
-  /**
-   * The identifier of the test case execution.
-   *
-   * @public
-   */
-  TestCaseExecutionId: string | undefined;
-
-  /**
-   * Filter execution records by status.
-   *
-   * @public
-   */
-  Status?: TestCaseExecutionStatus | undefined;
-
-  /**
-   * The token for the next set of results. Use the value returned in the previous response in the next request to retrieve the next set of
-   * results.
-   *
-   * @public
-   */
-  NextToken?: string | undefined;
-
-  /**
-   * The maximum number of results to return per page.
-   *
-   * @public
-   */
-  MaxResults?: number | undefined;
-}
-
-/**
- * Contains information about a test case execution record.
- *
- * @public
- */
-export interface ExecutionRecord {
-  /**
-   * The identifier of the execution record.
-   *
-   * @public
-   */
-  ObservationId?: string | undefined;
-
-  /**
-   * The status of the action execution.
-   *
-   * @public
-   */
-  Status?: ExecutionRecordStatus | undefined;
-
-  /**
-   * The timestamp when the action was executed.
-   *
-   * @public
-   */
-  Timestamp?: Date | undefined;
-
-  /**
-   * The details of the executed record.
-   *
-   * @public
-   */
-  Record?: string | undefined;
-
-  /**
-   * The type of the execution record. Valid values:
-   *
-   * - `INITIATION` - The test case execution was requested. If the execution couldn't start, the record includes an error message.
-   * - `EXECUTION_START` - The test case execution started.
-   * - `OBSERVATION` - An observation in the test case was evaluated.
-   * - `MESSAGE` - A message was exchanged during the test, such as a turn between the synthetic customer and your flow.
-   * - `COMPLETION` - The test case execution ended. This includes executions that passed, failed, timed out, or were stopped. The record
-   *   includes the final status.
-   *
-   * @public
-   */
-  RecordType?: RecordType | undefined;
-}
-
-/**
- * @public
- */
-export interface ListTestCaseExecutionRecordsResponse {
-  /**
-   * An array of test case execution record objects.
-   *
-   * @public
-   */
-  ExecutionRecords?: ExecutionRecord[] | undefined;
-
-  /**
-   * If there are additional results, this is the token for the next set of results.
-   *
-   * @public
-   */
-  NextToken?: string | undefined;
-}
-
-/**
- * @public
- */
-export interface ListTestCaseExecutionsRequest {
-  /**
-   * The identifier of the Amazon Connect instance.
-   *
-   * @public
-   */
-  InstanceId: string | undefined;
-
-  /**
-   * Filter executions by test case identifier.
-   *
-   * @public
-   */
-  TestCaseId?: string | undefined;
-
-  /**
-   * Filter executions by test case name.
-   *
-   * @public
-   */
-  TestCaseName?: string | undefined;
-
-  /**
-   * Filter executions that started after this time.
-   *
-   * @public
-   */
-  StartTime?: number | undefined;
-
-  /**
-   * Filter executions that started before this time.
-   *
-   * @public
-   */
-  EndTime?: number | undefined;
-
-  /**
-   * Filter executions by status.
-   *
-   * @public
-   */
-  Status?: TestCaseExecutionStatus | undefined;
-
-  /**
-   * The token for the next set of results. Use the value returned in the previous response in the next request to retrieve the next set of
-   * results.
-   *
-   * @public
-   */
-  NextToken?: string | undefined;
-
-  /**
-   * The maximum number of results to return per page.
-   *
-   * @public
-   */
-  MaxResults?: number | undefined;
-}
-
-/**
- * Contains information about a test case execution.
- *
- * @public
- */
-export interface TestCaseExecution {
-  /**
-   * The timestamp when the test case execution started.
-   *
-   * @public
-   */
-  StartTime?: Date | undefined;
-
-  /**
-   * The timestamp when the test case execution ended.
-   *
-   * @public
-   */
-  EndTime?: Date | undefined;
-
-  /**
-   * The identifier of the test case execution.
-   *
-   * @public
-   */
-  TestCaseExecutionId?: string | undefined;
-
-  /**
-   * The identifier of the test case.
-   *
-   * @public
-   */
-  TestCaseId?: string | undefined;
-
-  /**
-   * The status of the test case execution.
-   *
-   * @public
-   */
-  TestCaseExecutionStatus?: TestCaseExecutionStatus | undefined;
-
-  /**
-   * The tags used to organize, track, or control access for this resource.
-   *
-   * @public
-   */
-  Tags?: Record<string, string> | undefined;
-}
-
-/**
- * @public
- */
-export interface ListTestCaseExecutionsResponse {
-  /**
-   * An array of test case execution summary objects.
-   *
-   * @public
-   */
-  TestCaseExecutions?: TestCaseExecution[] | undefined;
-
-  /**
-   * If there are additional results, this is the token for the next set of results.
-   *
-   * @public
-   */
-  NextToken?: string | undefined;
-}
-
-/**
- * @public
- */
-export interface ListTestCasesRequest {
-  /**
-   * The identifier of the Amazon Connect instance.
-   *
-   * @public
-   */
-  InstanceId: string | undefined;
-
-  /**
-   * The token for the next set of results. Use the value returned in the previous response in the next request to retrieve the next set of
-   * results.
-   *
-   * @public
-   */
-  NextToken?: string | undefined;
-
-  /**
-   * The maximum number of results to return per page.
-   *
-   * @public
-   */
-  MaxResults?: number | undefined;
 }

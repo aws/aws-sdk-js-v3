@@ -24,7 +24,7 @@ export interface SearchRoutingProfilesCommandInput extends SearchRoutingProfiles
 export interface SearchRoutingProfilesCommandOutput extends SearchRoutingProfilesResponse, __MetadataBearer {}
 
 /**
- * Searches routing profiles in an Connect Customer instance, with optional filtering.
+ * Searches routing profiles in a Connect Customer instance, with optional filtering.
  *
  * > **Note:** `SearchRoutingProfiles` does not populate LastModifiedRegion, LastModifiedTime, MediaConcurrencies.CrossChannelBehavior,
  * > and AgentAvailabilityTimer in its response, but

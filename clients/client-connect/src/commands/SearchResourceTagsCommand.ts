@@ -23,7 +23,7 @@ export interface SearchResourceTagsCommandInput extends SearchResourceTagsReques
 export interface SearchResourceTagsCommandOutput extends SearchResourceTagsResponse, __MetadataBearer {}
 
 /**
- * Searches tags used in an Connect Customer instance using optional search criteria.
+ * Searches tags used in a Connect Customer instance using optional search criteria.
  *
  * @example
  * Use a bare-bones client and the command you need to make an API call.

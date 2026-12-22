@@ -24,7 +24,7 @@ export interface SearchQueuesCommandInput extends SearchQueuesRequest {}
 export interface SearchQueuesCommandOutput extends SearchQueuesResponse, __MetadataBearer {}
 
 /**
- * Searches queues in an Connect Customer instance, with optional filtering.
+ * Searches queues in a Connect Customer instance, with optional filtering.
  *
  * @example
  * Use a bare-bones client and the command you need to make an API call.

@@ -2,8 +2,7 @@
 import type { MetadataBearer as __MetadataBearer } from "@smithy/types";
 
 import { _ep0, _mw0, command } from "../commandBuilder";
-import type { UpdateContactRoutingDataResponse } from "../models/models_3";
-import type { UpdateContactRoutingDataRequest } from "../models/models_4";
+import type { UpdateContactRoutingDataRequest, UpdateContactRoutingDataResponse } from "../models/models_4";
 import { UpdateContactRoutingData$ } from "../schemas/schemas_0";
 
 /**

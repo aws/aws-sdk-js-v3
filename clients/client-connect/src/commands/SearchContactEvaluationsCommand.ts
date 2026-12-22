@@ -24,7 +24,7 @@ export interface SearchContactEvaluationsCommandInput extends SearchContactEvalu
 export interface SearchContactEvaluationsCommandOutput extends SearchContactEvaluationsResponse, __MetadataBearer {}
 
 /**
- * Searches contact evaluations in an Connect Customer instance, with optional filtering.
+ * Searches contact evaluations in a Connect Customer instance, with optional filtering.
  *
  * **Use cases**
  *

@@ -2,7 +2,7 @@
 import type { MetadataBearer as __MetadataBearer } from "@smithy/types";
 
 import { _ep0, _mw0, command } from "../commandBuilder";
-import type { DisassociateApprovedOriginRequest } from "../models/models_1";
+import type { DisassociateApprovedOriginRequest } from "../models/models_2";
 import { DisassociateApprovedOrigin$ } from "../schemas/schemas_0";
 
 /**

@@ -24,7 +24,7 @@ export interface SearchEvaluationFormsCommandInput extends SearchEvaluationForms
 export interface SearchEvaluationFormsCommandOutput extends SearchEvaluationFormsResponse, __MetadataBearer {}
 
 /**
- * Searches evaluation forms in an Connect Customer instance, with optional filtering.
+ * Searches evaluation forms in a Connect Customer instance, with optional filtering.
  *
  * **Use cases**
  *

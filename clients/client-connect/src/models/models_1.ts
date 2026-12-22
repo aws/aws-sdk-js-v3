@@ -1,6 +1,8 @@
 // smithy-typescript generated code
 import type {
+  AccessType,
   AgentAvailabilityTimer,
+  ApplicationType,
   AttachmentScope,
   AutoEvaluationStatus,
   AvailableFilterType,
@@ -24,7 +26,7 @@ import type {
   EvaluationSuggestedAnswerStatus,
   EvaluationTranscriptType,
   EvaluationType,
-  FlowAssociationResourceType,
+  EventSourceName,
   InstanceAttributeType,
   InstanceReplicationStatus,
   InstanceStatus,
@@ -49,6 +51,9 @@ import type {
   PhoneNumberType,
   PhoneNumberWorkflowStatus,
   PhoneType,
+  PreEvaluationFilterOperator,
+  PreEvaluationFilterResourceType,
+  PreEvaluationFilterType,
   PropertyValidationExceptionReason,
   QuestionRuleCategoryAutomationCondition,
   QueueStatus,
@@ -69,7 +74,6 @@ import type {
   UseCaseType,
   ViewStatus,
   ViewType,
-  Visibility,
   VocabularyLanguageCode,
   VocabularyState,
   VoiceEnhancementMode,
@@ -80,6 +84,7 @@ import type {
   AgentQualityMetrics,
   AgentsCriteria,
   AgentStatus,
+  AIAgent,
   AiAgentInfo,
   AliasConfiguration,
   AllowedExtension,
@@ -92,28 +97,519 @@ import type {
   ExternalInvocationConfiguration,
   ExtractionConfiguration,
   ExtractionDefinitionDisplay,
-  GranularAccessControlConfiguration,
+  FlowModule,
   HoursOfOperationConfig,
   HoursOfOperationOverrideConfig,
   InstanceStorageConfig,
-  LexBot,
-  LexV2Bot,
   MediaConcurrency,
   MetricCalculation,
   OutboundCallerConfig,
   OutboundEmailConfig,
   ParticipantCapabilities,
   PredefinedAttributeValues,
-  PreEvaluationFilters,
   QuickConnectConfig,
   RecurrenceConfig,
   RuleAction,
-  RuleTriggerEventSource,
-  TaskTemplateConstraints,
-  TaskTemplateContactHooks,
-  TaskTemplateFieldIdentifier,
   Validation,
 } from "./models_0";
+
+/**
+ * A single pre-evaluation filter condition. Specifies a resource type, filter type, key, value, and operator to match against a resource
+ * attribute.
+ *
+ * @public
+ */
+export interface PreEvaluationFilter {
+  /**
+   * The type of resource to filter on. Valid values:
+   *
+   * - `CONTACT` - Filter on attributes of the contact, such as tags assigned to the contact.
+   * - `CONTACT_EVALUATION` - Filter on attributes of the contact evaluation, such as tags assigned to the contact evaluation, for rules
+   *   triggered on the `OnContactEvaluationSubmit` event source.
+   *
+   * @public
+   */
+  ResourceType: PreEvaluationFilterResourceType | undefined;
+
+  /**
+   * The type of filter to apply. Valid values: `TAG`.
+   *
+   * @public
+   */
+  FilterType: PreEvaluationFilterType | undefined;
+
+  /**
+   * The key of the attribute to filter on. For tag filters, this is the tag key.
+   *
+   * @public
+   */
+  FilterKey: string | undefined;
+
+  /**
+   * The value to match against. For tag filters, this is the tag value.
+   *
+   * @public
+   */
+  FilterValue: string | undefined;
+
+  /**
+   * The comparison operator for the filter condition. Valid values: `EQUALS`.
+   *
+   * @public
+   */
+  Operator: PreEvaluationFilterOperator | undefined;
+}
+
+/**
+ * The pre-evaluation filters for a rule, that restrict a rule to be applied to only certain resources based on the resource's attributes,
+ * such as tags assigned to a contact. The pre-evaluation filters are applied even before rule conditions are evaluated and are used to
+ * enforce tag-based-access-control while applying rules.
+ *
+ * @public
+ */
+export interface PreEvaluationFilters {
+  /**
+   * A list of conditions that the rule evaluates together using AND logic. All conditions must be met for the event to be evaluated by the
+   * rule.
+   *
+   * @public
+   */
+  AndConditions?: PreEvaluationFilter[] | undefined;
+}
+
+/**
+ * The name of the event source. This field is required if `TriggerEventSource` is one of the following values: `OnZendeskTicketCreate` |
+ * `OnZendeskTicketStatusUpdate` | `OnSalesforceCaseCreate` | `OnContactEvaluationSubmit` | `OnMetricDataUpdate`.
+ *
+ * @public
+ */
+export interface RuleTriggerEventSource {
+  /**
+   * The name of the event source.
+   *
+   * @public
+   */
+  EventSourceName: EventSourceName | undefined;
+
+  /**
+   * The identifier for the integration association.
+   *
+   * @public
+   */
+  IntegrationAssociationId?: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface CreateRuleRequest {
+  /**
+   * The identifier of the Connect Customer instance. You can [find the instance
+   * ID](https://docs.aws.amazon.com/connect/latest/adminguide/find-instance-arn.html) in the Amazon Resource Name (ARN) of the instance.
+   *
+   * @public
+   */
+  InstanceId: string | undefined;
+
+  /**
+   * A unique name for the rule.
+   *
+   * @public
+   */
+  Name: string | undefined;
+
+  /**
+   * The event source to trigger the rule.
+   *
+   * @public
+   */
+  TriggerEventSource: RuleTriggerEventSource | undefined;
+
+  /**
+   * The conditions of the rule.
+   *
+   * @public
+   */
+  Function: string | undefined;
+
+  /**
+   * A list of actions to be run when the rule is triggered.
+   *
+   * @public
+   */
+  Actions: RuleAction[] | undefined;
+
+  /**
+   * The publish status of the rule.
+   *
+   * @public
+   */
+  PublishStatus: RulePublishStatus | undefined;
+
+  /**
+   * The pre-evaluation filters for the rule, that restrict the rule to be applied to only certain resources based on the resource's
+   * attributes, such as tags assigned to a contact. The pre-evaluation filters are applied even before rule conditions are evaluated and
+   * are used to enforce tag-based-access-control while applying rules.
+   *
+   * @public
+   */
+  PreEvaluationFilters?: PreEvaluationFilters | undefined;
+
+  /**
+   * A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If not provided, the Amazon Web Services
+   * SDK populates this field. For more information about idempotency, see [Making retries safe with idempotent
+   * APIs](https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/).
+   *
+   * @public
+   */
+  ClientToken?: string | undefined;
+
+  /**
+   * The tags used to organize, track, or control access for this resource. For example, \{ "Tags": \{"key1":"value1", "key2":"value2"\} \}.
+   *
+   * @public
+   */
+  Tags?: Record<string, string> | undefined;
+}
+
+/**
+ * @public
+ */
+export interface CreateRuleResponse {
+  /**
+   * The Amazon Resource Name (ARN) of the rule.
+   *
+   * @public
+   */
+  RuleArn: string | undefined;
+
+  /**
+   * A unique identifier for the rule.
+   *
+   * @public
+   */
+  RuleId: string | undefined;
+}
+
+/**
+ * This API is in preview release for Connect Customer and is subject to change.
+ *
+ * A third-party application's metadata.
+ *
+ * @public
+ */
+export interface Application {
+  /**
+   * Namespace of the application that you want to give access to.
+   *
+   * @public
+   */
+  Namespace?: string | undefined;
+
+  /**
+   * The permissions that the agent is granted on the application. For third-party applications, only the `ACCESS` permission is supported.
+   * For MCP Servers, the permissions are tool Identifiers accepted by MCP Server.
+   *
+   * @public
+   */
+  ApplicationPermissions?: string[] | undefined;
+
+  /**
+   * Type of Application.
+   *
+   * @public
+   */
+  Type?: ApplicationType | undefined;
+}
+
+/**
+ * A primary attribute value.
+ *
+ * @public
+ */
+export interface PrimaryAttributeValue {
+  /**
+   * The value's access type.
+   *
+   * @public
+   */
+  AccessType?: AccessType | undefined;
+
+  /**
+   * The value's attribute name.
+   *
+   * @public
+   */
+  AttributeName?: string | undefined;
+
+  /**
+   * The value's values.
+   *
+   * @public
+   */
+  Values?: string[] | undefined;
+}
+
+/**
+ * A primary attribute access control configuration item.
+ *
+ * @public
+ */
+export interface PrimaryAttributeAccessControlConfigurationItem {
+  /**
+   * The item's primary attribute values.
+   *
+   * @public
+   */
+  PrimaryAttributeValues?: PrimaryAttributeValue[] | undefined;
+}
+
+/**
+ * A data table access control configuration.
+ *
+ * @public
+ */
+export interface DataTableAccessControlConfiguration {
+  /**
+   * The configuration's primary attribute access control configuration.
+   *
+   * @public
+   */
+  PrimaryAttributeAccessControlConfiguration?: PrimaryAttributeAccessControlConfigurationItem | undefined;
+}
+
+/**
+ * Contains granular access control configuration for security profiles, including data table access permissions.
+ *
+ * @public
+ */
+export interface GranularAccessControlConfiguration {
+  /**
+   * The access control configuration for data tables.
+   *
+   * @public
+   */
+  DataTableAccessControlConfiguration?: DataTableAccessControlConfiguration | undefined;
+}
+
+/**
+ * @public
+ */
+export interface CreateSecurityProfileRequest {
+  /**
+   * The name of the security profile.
+   *
+   * @public
+   */
+  SecurityProfileName: string | undefined;
+
+  /**
+   * The description of the security profile.
+   *
+   * @public
+   */
+  Description?: string | undefined;
+
+  /**
+   * Permissions assigned to the security profile. For a list of valid permissions, see [List of security profile
+   * permissions](https://docs.aws.amazon.com/connect/latest/adminguide/security-profile-list.html).
+   *
+   * @public
+   */
+  Permissions?: string[] | undefined;
+
+  /**
+   * The identifier of the Connect Customer instance. You can [find the instance
+   * ID](https://docs.aws.amazon.com/connect/latest/adminguide/find-instance-arn.html) in the Amazon Resource Name (ARN) of the instance.
+   *
+   * @public
+   */
+  InstanceId: string | undefined;
+
+  /**
+   * The tags used to organize, track, or control access for this resource. For example, \{ "Tags": \{"key1":"value1", "key2":"value2"\} \}.
+   *
+   * @public
+   */
+  Tags?: Record<string, string> | undefined;
+
+  /**
+   * The list of tags that a security profile uses to restrict access to resources in Connect Customer.
+   *
+   * @public
+   */
+  AllowedAccessControlTags?: Record<string, string> | undefined;
+
+  /**
+   * The list of resources that a security profile applies tag restrictions to in Connect Customer. For a list of Connect Customer resources
+   * that you can tag, see [Add tags to resources in Connect Customer](https://docs.aws.amazon.com/connect/latest/adminguide/tagging.html)
+   * in the *Connect Customer Administrator Guide*.
+   *
+   * @public
+   */
+  TagRestrictedResources?: string[] | undefined;
+
+  /**
+   * A list of third-party applications or MCP Servers that the security profile will give access to.
+   *
+   * @public
+   */
+  Applications?: Application[] | undefined;
+
+  /**
+   * The list of resources that a security profile applies hierarchy restrictions to in Connect Customer. Following are acceptable
+   * ResourceNames: `User`.
+   *
+   * @public
+   */
+  HierarchyRestrictedResources?: string[] | undefined;
+
+  /**
+   * The identifier of the hierarchy group that a security profile uses to restrict access to resources in Connect Customer.
+   *
+   * @public
+   */
+  AllowedAccessControlHierarchyGroupId?: string | undefined;
+
+  /**
+   * A list of Flow Modules an AI Agent can invoke as a tool.
+   *
+   * @public
+   */
+  AllowedFlowModules?: FlowModule[] | undefined;
+
+  /**
+   * A list of AI agents that the security profile will give access to.
+   *
+   * @public
+   */
+  AllowedAIAgents?: AIAgent[] | undefined;
+
+  /**
+   * The granular access control configuration for the security profile, including data table permissions.
+   *
+   * @public
+   */
+  GranularAccessControlConfiguration?: GranularAccessControlConfiguration | undefined;
+}
+
+/**
+ * @public
+ */
+export interface CreateSecurityProfileResponse {
+  /**
+   * The identifier for the security profle.
+   *
+   * @public
+   */
+  SecurityProfileId?: string | undefined;
+
+  /**
+   * The Amazon Resource Name (ARN) for the security profile.
+   *
+   * @public
+   */
+  SecurityProfileArn?: string | undefined;
+}
+
+/**
+ * The identifier of the task template field.
+ *
+ * @public
+ */
+export interface TaskTemplateFieldIdentifier {
+  /**
+   * The name of the task template field.
+   *
+   * @public
+   */
+  Name?: string | undefined;
+}
+
+/**
+ * A field that is invisible to an agent.
+ *
+ * @public
+ */
+export interface InvisibleFieldInfo {
+  /**
+   * Identifier of the invisible field.
+   *
+   * @public
+   */
+  Id?: TaskTemplateFieldIdentifier | undefined;
+}
+
+/**
+ * Indicates a field that is read-only to an agent.
+ *
+ * @public
+ */
+export interface ReadOnlyFieldInfo {
+  /**
+   * Identifier of the read-only field.
+   *
+   * @public
+   */
+  Id?: TaskTemplateFieldIdentifier | undefined;
+}
+
+/**
+ * Information about a required field.
+ *
+ * @public
+ */
+export interface RequiredFieldInfo {
+  /**
+   * The unique identifier for the field.
+   *
+   * @public
+   */
+  Id?: TaskTemplateFieldIdentifier | undefined;
+}
+
+/**
+ * Describes constraints that apply to the template fields.
+ *
+ * @public
+ */
+export interface TaskTemplateConstraints {
+  /**
+   * Lists the fields that are required to be filled by agents.
+   *
+   * @public
+   */
+  RequiredFields?: RequiredFieldInfo[] | undefined;
+
+  /**
+   * Lists the fields that are read-only to agents, and cannot be edited.
+   *
+   * @public
+   */
+  ReadOnlyFields?: ReadOnlyFieldInfo[] | undefined;
+
+  /**
+   * Lists the fields that are invisible to agents.
+   *
+   * @public
+   */
+  InvisibleFields?: InvisibleFieldInfo[] | undefined;
+}
+
+/**
+ * The event hooks that are set on tasks created by using this template.
+ *
+ * @public
+ */
+export interface TaskTemplateContactHooks {
+  /**
+   * The identifier of the flow module that runs when an agent attempts to disconnect from a task created by referencing this template. If
+   * no agent ever connects to the task, the flow module runs when the task is terminated.
+   *
+   * @public
+   */
+  WrapUpFlowId?: string | undefined;
+}
 
 /**
  * Describes a default field and its corresponding value.
@@ -2056,6 +2552,56 @@ export interface DeleteAllEntitySessionsRequest {
 export interface DeleteAllEntitySessionsResponse {}
 
 /**
+ * @public
+ */
+export interface DeleteAnalyticsDashboardRequest {
+  /**
+   * The identifier of the Connect Customer instance. You can [find the instance
+   * ID](https://docs.aws.amazon.com/connect/latest/adminguide/find-instance-arn.html) in the Amazon Resource Name (ARN) of the instance.
+   *
+   * @public
+   */
+  InstanceId: string | undefined;
+
+  /**
+   * The identifier of the dashboard to delete.
+   *
+   * @public
+   */
+  DashboardId: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface DeleteAnalyticsDashboardResponse {}
+
+/**
+ * @public
+ */
+export interface DeleteAnalyticsWidgetRequest {
+  /**
+   * The identifier of the Connect Customer instance. You can [find the instance
+   * ID](https://docs.aws.amazon.com/connect/latest/adminguide/find-instance-arn.html) in the Amazon Resource Name (ARN) of the instance.
+   *
+   * @public
+   */
+  InstanceId: string | undefined;
+
+  /**
+   * The identifier of the widget to delete.
+   *
+   * @public
+   */
+  WidgetId: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface DeleteAnalyticsWidgetResponse {}
+
+/**
  * Request to DeleteAttachedFile API
  * @public
  */
@@ -3161,6 +3707,46 @@ export interface DescribeAgentStatusResponse {
 /**
  * @public
  */
+export interface DescribeAnalyticsDashboardRequest {
+  /**
+   * The identifier of the Connect Customer instance. You can [find the instance
+   * ID](https://docs.aws.amazon.com/connect/latest/adminguide/find-instance-arn.html) in the Amazon Resource Name (ARN) of the instance.
+   *
+   * @public
+   */
+  InstanceId: string | undefined;
+
+  /**
+   * The identifier of the dashboard.
+   *
+   * @public
+   */
+  DashboardId: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface DescribeAnalyticsWidgetRequest {
+  /**
+   * The identifier of the Connect Customer instance. You can [find the instance
+   * ID](https://docs.aws.amazon.com/connect/latest/adminguide/find-instance-arn.html) in the Amazon Resource Name (ARN) of the instance.
+   *
+   * @public
+   */
+  InstanceId: string | undefined;
+
+  /**
+   * The identifier of the widget.
+   *
+   * @public
+   */
+  WidgetId: string | undefined;
+}
+
+/**
+ * @public
+ */
 export interface DescribeAttachedFilesConfigurationRequest {
   /**
    * The identifier of the Connect Customer instance. You can [find the instance
@@ -3328,7 +3914,7 @@ export interface AuthenticationProfile {
 
   /**
    * Shows whether the authentication profile is the default authentication profile for the Connect Customer instance. The default
-   * authentication profile applies to all agents in an Connect Customer instance, unless overridden by another authentication profile.
+   * authentication profile applies to all agents in a Connect Customer instance, unless overridden by another authentication profile.
    *
    * @public
    */
@@ -6683,7 +7269,7 @@ export interface DescribeInstanceResponse {
 
   /**
    * Status information about the replication process. This field is included only when you are using the
-   * [ReplicateInstance](https://docs.aws.amazon.com/connect/latest/APIReference/API_ReplicateInstance.html) API to replicate an Connect
+   * [ReplicateInstance](https://docs.aws.amazon.com/connect/latest/APIReference/API_ReplicateInstance.html) API to replicate a Connect
    * Customer instance across Amazon Web Services Regions. For information about replicating Connect Customer instances, see [Create a
    * replica of your existing Connect Customer
    * instance](https://docs.aws.amazon.com/connect/latest/adminguide/create-replica-connect-instance.html) in the *Connect Customer
@@ -8429,7 +9015,7 @@ export interface DescribeUserRequest {
 }
 
 /**
- * Contains information about a user account for an Connect Customer instance.
+ * Contains information about a user account for a Connect Customer instance.
  *
  * @public
  */
@@ -8731,671 +9317,4 @@ export interface HierarchyGroup {
    * @public
    */
   LastModifiedRegion?: string | undefined;
-}
-
-/**
- * @public
- */
-export interface DescribeUserHierarchyGroupResponse {
-  /**
-   * Information about the hierarchy group.
-   *
-   * @public
-   */
-  HierarchyGroup?: HierarchyGroup | undefined;
-}
-
-/**
- * @public
- */
-export interface DescribeUserHierarchyStructureRequest {
-  /**
-   * The identifier of the Connect Customer instance. You can [find the instance
-   * ID](https://docs.aws.amazon.com/connect/latest/adminguide/find-instance-arn.html) in the Amazon Resource Name (ARN) of the instance.
-   *
-   * @public
-   */
-  InstanceId: string | undefined;
-}
-
-/**
- * Contains information about a hierarchy level.
- *
- * @public
- */
-export interface HierarchyLevel {
-  /**
-   * The identifier of the hierarchy level.
-   *
-   * @public
-   */
-  Id?: string | undefined;
-
-  /**
-   * The Amazon Resource Name (ARN) of the hierarchy level.
-   *
-   * @public
-   */
-  Arn?: string | undefined;
-
-  /**
-   * The name of the hierarchy level.
-   *
-   * @public
-   */
-  Name?: string | undefined;
-
-  /**
-   * The timestamp when this resource was last modified.
-   *
-   * @public
-   */
-  LastModifiedTime?: Date | undefined;
-
-  /**
-   * The Amazon Web Services Region where this resource was last modified.
-   *
-   * @public
-   */
-  LastModifiedRegion?: string | undefined;
-}
-
-/**
- * Contains information about a hierarchy structure.
- *
- * @public
- */
-export interface HierarchyStructure {
-  /**
-   * Information about level one.
-   *
-   * @public
-   */
-  LevelOne?: HierarchyLevel | undefined;
-
-  /**
-   * Information about level two.
-   *
-   * @public
-   */
-  LevelTwo?: HierarchyLevel | undefined;
-
-  /**
-   * Information about level three.
-   *
-   * @public
-   */
-  LevelThree?: HierarchyLevel | undefined;
-
-  /**
-   * Information about level four.
-   *
-   * @public
-   */
-  LevelFour?: HierarchyLevel | undefined;
-
-  /**
-   * Information about level five.
-   *
-   * @public
-   */
-  LevelFive?: HierarchyLevel | undefined;
-}
-
-/**
- * @public
- */
-export interface DescribeUserHierarchyStructureResponse {
-  /**
-   * Information about the hierarchy structure.
-   *
-   * @public
-   */
-  HierarchyStructure?: HierarchyStructure | undefined;
-}
-
-/**
- * @public
- */
-export interface DescribeViewRequest {
-  /**
-   * The identifier of the Connect Customer instance. You can find the instanceId in the ARN of the instance.
-   *
-   * @public
-   */
-  InstanceId: string | undefined;
-
-  /**
-   * The ViewId of the view. This must be an ARN for Amazon Web Services managed views.
-   *
-   * @public
-   */
-  ViewId: string | undefined;
-}
-
-/**
- * @public
- */
-export interface DescribeViewResponse {
-  /**
-   * All view data is contained within the View object.
-   *
-   * @public
-   */
-  View?: View | undefined;
-}
-
-/**
- * @public
- */
-export interface DescribeVocabularyRequest {
-  /**
-   * The identifier of the Connect Customer instance. You can [find the instance
-   * ID](https://docs.aws.amazon.com/connect/latest/adminguide/find-instance-arn.html) in the Amazon Resource Name (ARN) of the instance.
-   *
-   * @public
-   */
-  InstanceId: string | undefined;
-
-  /**
-   * The identifier of the custom vocabulary.
-   *
-   * @public
-   */
-  VocabularyId: string | undefined;
-}
-
-/**
- * Contains information about a custom vocabulary.
- *
- * @public
- */
-export interface Vocabulary {
-  /**
-   * A unique name of the custom vocabulary.
-   *
-   * @public
-   */
-  Name: string | undefined;
-
-  /**
-   * The identifier of the custom vocabulary.
-   *
-   * @public
-   */
-  Id: string | undefined;
-
-  /**
-   * The Amazon Resource Name (ARN) of the custom vocabulary.
-   *
-   * @public
-   */
-  Arn: string | undefined;
-
-  /**
-   * The language code of the vocabulary entries. For a list of languages and their corresponding language codes, see [What is Amazon
-   * Transcribe?](https://docs.aws.amazon.com/transcribe/latest/dg/transcribe-whatis.html)
-   *
-   * @public
-   */
-  LanguageCode: VocabularyLanguageCode | undefined;
-
-  /**
-   * The current state of the custom vocabulary.
-   *
-   * @public
-   */
-  State: VocabularyState | undefined;
-
-  /**
-   * The timestamp when the custom vocabulary was last modified.
-   *
-   * @public
-   */
-  LastModifiedTime: Date | undefined;
-
-  /**
-   * The reason why the custom vocabulary was not created.
-   *
-   * @public
-   */
-  FailureReason?: string | undefined;
-
-  /**
-   * The content of the custom vocabulary in plain-text format with a table of values. Each row in the table represents a word or a phrase,
-   * described with `Phrase`, `IPA`, `SoundsLike`, and `DisplayAs` fields. Separate the fields with TAB characters. For more information,
-   * see [Create a custom vocabulary using a
-   * table](https://docs.aws.amazon.com/transcribe/latest/dg/custom-vocabulary.html#create-vocabulary-table).
-   *
-   * @public
-   */
-  Content?: string | undefined;
-
-  /**
-   * The tags used to organize, track, or control access for this resource. For example, \{ "Tags": \{"key1":"value1", "key2":"value2"\} \}.
-   *
-   * @public
-   */
-  Tags?: Record<string, string> | undefined;
-}
-
-/**
- * @public
- */
-export interface DescribeVocabularyResponse {
-  /**
-   * A list of specific words that you want Contact Lens for Connect Customer to recognize in your audio input. They are generally
-   * domain-specific words and phrases, words that Contact Lens is not recognizing, or proper nouns.
-   *
-   * @public
-   */
-  Vocabulary: Vocabulary | undefined;
-}
-
-/**
- * @public
- */
-export interface DescribeWorkspaceRequest {
-  /**
-   * The identifier of the Amazon Connect instance. You can [find the instance
-   * ID](https://docs.aws.amazon.com/connect/latest/adminguide/find-instance-arn.html) in the Amazon Resource Name (ARN) of the instance.
-   *
-   * @public
-   */
-  InstanceId: string | undefined;
-
-  /**
-   * The identifier of the workspace.
-   *
-   * @public
-   */
-  WorkspaceId: string | undefined;
-}
-
-/**
- * Contains information about a workspace, which defines the user experience by mapping views to pages.
- *
- * @public
- */
-export interface Workspace {
-  /**
-   * Controls who can access the workspace. Valid values are: `ALL` (all users), `ASSIGNED` (only assigned users and routing profiles),
-   * `PUBLIC` (end customers who sign in with a customer profile), and `NONE` (not visible).
-   *
-   * @public
-   */
-  Visibility?: Visibility | undefined;
-
-  /**
-   * The unique identifier of the workspace.
-   *
-   * @public
-   */
-  Id: string | undefined;
-
-  /**
-   * The name of the workspace.
-   *
-   * @public
-   */
-  Name: string | undefined;
-
-  /**
-   * The Amazon Resource Name (ARN) of the workspace.
-   *
-   * @public
-   */
-  Arn: string | undefined;
-
-  /**
-   * The description of the workspace.
-   *
-   * @public
-   */
-  Description?: string | undefined;
-
-  /**
-   * The theme configuration for the workspace, including colors and styling.
-   *
-   * @public
-   */
-  Theme?: WorkspaceTheme | undefined;
-
-  /**
-   * The title displayed for the workspace.
-   *
-   * @public
-   */
-  Title?: string | undefined;
-
-  /**
-   * The timestamp when the workspace was last modified.
-   *
-   * @public
-   */
-  LastModifiedTime: Date | undefined;
-
-  /**
-   * The Amazon Web Services Region where the workspace was last modified.
-   *
-   * @public
-   */
-  LastModifiedRegion?: string | undefined;
-
-  /**
-   * The tags used to organize, track, or control access for the workspace.
-   *
-   * @public
-   */
-  Tags?: Record<string, string> | undefined;
-}
-
-/**
- * @public
- */
-export interface DescribeWorkspaceResponse {
-  /**
-   * Information about the workspace.
-   *
-   * @public
-   */
-  Workspace: Workspace | undefined;
-}
-
-/**
- * @public
- */
-export interface DisassociateAnalyticsDataSetRequest {
-  /**
-   * The identifier of the Connect Customer instance. You can [find the instance
-   * ID](https://docs.aws.amazon.com/connect/latest/adminguide/find-instance-arn.html) in the Amazon Resource Name (ARN) of the instance.
-   *
-   * @public
-   */
-  InstanceId: string | undefined;
-
-  /**
-   * The identifier of the dataset to remove.
-   *
-   * @public
-   */
-  DataSetId: string | undefined;
-
-  /**
-   * The identifier of the target account. Use to associate a dataset to a different account than the one containing the Connect Customer
-   * instance. If not specified, by default this value is the Amazon Web Services account that has the Connect Customer instance.
-   *
-   * @public
-   */
-  TargetAccountId?: string | undefined;
-}
-
-/**
- * @public
- */
-export interface DisassociateApprovedOriginRequest {
-  /**
-   * The identifier of the Connect Customer instance. You can [find the instance
-   * ID](https://docs.aws.amazon.com/connect/latest/adminguide/find-instance-arn.html) in the Amazon Resource Name (ARN) of the instance.
-   *
-   * @public
-   */
-  InstanceId: string | undefined;
-
-  /**
-   * The domain URL of the integrated application.
-   *
-   * @public
-   */
-  Origin: string | undefined;
-
-  /**
-   * A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If not provided, the Amazon Web Services
-   * SDK populates this field. For more information about idempotency, see [Making retries safe with idempotent
-   * APIs](https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/).
-   *
-   * @public
-   */
-  ClientToken?: string | undefined;
-}
-
-/**
- * @public
- */
-export interface DisassociateBotRequest {
-  /**
-   * The identifier of the Connect Customer instance. You can [find the instance
-   * ID](https://docs.aws.amazon.com/connect/latest/adminguide/find-instance-arn.html) in the Amazon Resource Name (ARN) of the instance.
-   *
-   * @public
-   */
-  InstanceId: string | undefined;
-
-  /**
-   * Configuration information of an Amazon Lex bot.
-   *
-   * @public
-   */
-  LexBot?: LexBot | undefined;
-
-  /**
-   * The Amazon Lex V2 bot to disassociate from the instance.
-   *
-   * @public
-   */
-  LexV2Bot?: LexV2Bot | undefined;
-
-  /**
-   * A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If not provided, the Amazon Web Services
-   * SDK populates this field. For more information about idempotency, see [Making retries safe with idempotent
-   * APIs](https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/).
-   *
-   * @public
-   */
-  ClientToken?: string | undefined;
-}
-
-/**
- * @public
- */
-export interface DisassociateEmailAddressAliasRequest {
-  /**
-   * The identifier of the email address.
-   *
-   * @public
-   */
-  EmailAddressId: string | undefined;
-
-  /**
-   * The identifier of the Connect Customer instance. You can [find the instance
-   * ID](https://docs.aws.amazon.com/connect/latest/adminguide/find-instance-arn.html) in the Amazon Resource Name (ARN) of the instance.
-   *
-   * @public
-   */
-  InstanceId: string | undefined;
-
-  /**
-   * Configuration object that specifies which alias relationship to remove. The alias association must currently exist between the primary
-   * email address and the specified alias email address.
-   *
-   * @public
-   */
-  AliasConfiguration: AliasConfiguration | undefined;
-
-  /**
-   * A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If not provided, the Amazon Web Services
-   * SDK populates this field. For more information about idempotency, see [Making retries safe with idempotent
-   * APIs](https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/).
-   *
-   * @public
-   */
-  ClientToken?: string | undefined;
-}
-
-/**
- * @public
- */
-export interface DisassociateEmailAddressAliasResponse {}
-
-/**
- * @public
- */
-export interface DisassociateFlowRequest {
-  /**
-   * The identifier of the Connect Customer instance. You can [find the instance
-   * ID](https://docs.aws.amazon.com/connect/latest/adminguide/find-instance-arn.html) in the Amazon Resource Name (ARN) of the instance.
-   *
-   * @public
-   */
-  InstanceId: string | undefined;
-
-  /**
-   * The identifier of the resource.
-   *
-   * - Amazon Web Services End User Messaging SMS phone number ARN when using `SMS_PHONE_NUMBER`
-   * - Amazon Web Services End User Messaging Social phone number ARN when using `WHATSAPP_MESSAGING_PHONE_NUMBER`
-   *
-   * @public
-   */
-  ResourceId: string | undefined;
-
-  /**
-   * A valid resource type.
-   *
-   * @public
-   */
-  ResourceType: FlowAssociationResourceType | undefined;
-}
-
-/**
- * @public
- */
-export interface DisassociateFlowResponse {}
-
-/**
- * @public
- */
-export interface DisassociateHoursOfOperationsRequest {
-  /**
-   * The identifier of the Amazon Connect instance. You can [find the instance
-   * ID](https://docs.aws.amazon.com/connect/latest/adminguide/find-instance-arn.html) in the Amazon Resource Name (ARN) of the instance.
-   *
-   * @public
-   */
-  InstanceId: string | undefined;
-
-  /**
-   * The identifier of the child hours of operation.
-   *
-   * @public
-   */
-  HoursOfOperationId: string | undefined;
-
-  /**
-   * The Amazon Resource Names (ARNs) of the parent hours of operation resources to disassociate with the child hours of operation resource.
-   *
-   * @public
-   */
-  ParentHoursOfOperationIds: string[] | undefined;
-}
-
-/**
- * @public
- */
-export interface DisassociateInstanceStorageConfigRequest {
-  /**
-   * The identifier of the Connect Customer instance. You can [find the instance
-   * ID](https://docs.aws.amazon.com/connect/latest/adminguide/find-instance-arn.html) in the Amazon Resource Name (ARN) of the instance.
-   *
-   * @public
-   */
-  InstanceId: string | undefined;
-
-  /**
-   * The existing association identifier that uniquely identifies the resource type and storage config for the given instance ID.
-   *
-   * @public
-   */
-  AssociationId: string | undefined;
-
-  /**
-   * A valid resource type.
-   *
-   * @public
-   */
-  ResourceType: InstanceStorageResourceType | undefined;
-
-  /**
-   * A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If not provided, the Amazon Web Services
-   * SDK populates this field. For more information about idempotency, see [Making retries safe with idempotent
-   * APIs](https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/).
-   *
-   * @public
-   */
-  ClientToken?: string | undefined;
-}
-
-/**
- * @public
- */
-export interface DisassociateLambdaFunctionRequest {
-  /**
-   * The identifier of the Connect Customer instance. You can [find the instance
-   * ID](https://docs.aws.amazon.com/connect/latest/adminguide/find-instance-arn.html) in the Amazon Resource Name (ARN) of the instance..
-   *
-   * @public
-   */
-  InstanceId: string | undefined;
-
-  /**
-   * The Amazon Resource Name (ARN) of the Lambda function being disassociated.
-   *
-   * @public
-   */
-  FunctionArn: string | undefined;
-
-  /**
-   * A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If not provided, the Amazon Web Services
-   * SDK populates this field. For more information about idempotency, see [Making retries safe with idempotent
-   * APIs](https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/).
-   *
-   * @public
-   */
-  ClientToken?: string | undefined;
-}
-
-/**
- * @public
- */
-export interface DisassociateLexBotRequest {
-  /**
-   * The identifier of the Connect Customer instance. You can [find the instance
-   * ID](https://docs.aws.amazon.com/connect/latest/adminguide/find-instance-arn.html) in the Amazon Resource Name (ARN) of the instance.
-   *
-   * @public
-   */
-  InstanceId: string | undefined;
-
-  /**
-   * The name of the Amazon Lex bot. Maximum character limit of 50.
-   *
-   * @public
-   */
-  BotName: string | undefined;
-
-  /**
-   * The Amazon Web Services Region in which the Amazon Lex bot has been created.
-   *
-   * @public
-   */
-  LexRegion: string | undefined;
-
-  /**
-   * A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If not provided, the Amazon Web Services
-   * SDK populates this field. For more information about idempotency, see [Making retries safe with idempotent
-   * APIs](https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/).
-   *
-   * @public
-   */
-  ClientToken?: string | undefined;
 }

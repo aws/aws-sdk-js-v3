@@ -2,7 +2,7 @@
 import type { MetadataBearer as __MetadataBearer } from "@smithy/types";
 
 import { _ep0, _mw0, command } from "../commandBuilder";
-import type { DisassociateEmailAddressAliasRequest, DisassociateEmailAddressAliasResponse } from "../models/models_1";
+import type { DisassociateEmailAddressAliasRequest, DisassociateEmailAddressAliasResponse } from "../models/models_2";
 import { DisassociateEmailAddressAlias$ } from "../schemas/schemas_0";
 
 /**
@@ -23,7 +23,7 @@ export interface DisassociateEmailAddressAliasCommandInput extends DisassociateE
 export interface DisassociateEmailAddressAliasCommandOutput extends DisassociateEmailAddressAliasResponse, __MetadataBearer {}
 
 /**
- * Removes the alias association between two email addresses in an Connect Customer instance. After disassociation, emails sent to the
+ * Removes the alias association between two email addresses in a Connect Customer instance. After disassociation, emails sent to the
  * former alias email address are no longer forwarded to the primary email address. Both email addresses continue to exist independently
  * and can receive emails directly.
  *
@@ -55,7 +55,7 @@ export interface DisassociateEmailAddressAliasCommandOutput extends Disassociate
  * **Related operations**
  *
  * - [AssociateEmailAddressAlias](https://docs.aws.amazon.com/connect/latest/APIReference/API_AssociateEmailAddressAlias.html): Associates
- *   an email address alias with an existing email address in an Connect Customer instance.
+ *   an email address alias with an existing email address in a Connect Customer instance.
  * - [DescribeEmailAddress](https://docs.aws.amazon.com/connect/latest/APIReference/API_DescribeEmailAddress.html): View current alias
  *   configurations for an email address.
  * - [SearchEmailAddresses](https://docs.aws.amazon.com/connect/latest/APIReference/API_SearchEmailAddresses.html): Find email addresses

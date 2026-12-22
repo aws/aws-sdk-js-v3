@@ -24,7 +24,7 @@ export interface SearchRulesCommandInput extends SearchRulesRequest {}
 export interface SearchRulesCommandOutput extends SearchRulesResponse, __MetadataBearer {}
 
 /**
- * Searches rules in an Connect Customer instance, with optional filtering.
+ * Searches rules in a Connect Customer instance, with optional filtering.
  *
  * @example
  * Use a bare-bones client and the command you need to make an API call.

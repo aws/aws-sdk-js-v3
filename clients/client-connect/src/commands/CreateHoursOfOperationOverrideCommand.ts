@@ -23,7 +23,7 @@ export interface CreateHoursOfOperationOverrideCommandInput extends CreateHoursO
 export interface CreateHoursOfOperationOverrideCommandOutput extends CreateHoursOfOperationOverrideResponse, __MetadataBearer {}
 
 /**
- * Creates an hours of operation override in an Connect Customer hours of operation resource.
+ * Creates an hours of operation override in a Connect Customer hours of operation resource.
  *
  * @example
  * Use a bare-bones client and the command you need to make an API call.

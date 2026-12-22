@@ -24,7 +24,7 @@ export interface SearchAgentStatusesCommandInput extends SearchAgentStatusesRequ
 export interface SearchAgentStatusesCommandOutput extends SearchAgentStatusesResponse, __MetadataBearer {}
 
 /**
- * Searches AgentStatuses in an Connect Customer instance, with optional filtering.
+ * Searches AgentStatuses in a Connect Customer instance, with optional filtering.
  *
  * @example
  * Use a bare-bones client and the command you need to make an API call.

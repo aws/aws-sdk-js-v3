@@ -23,8 +23,8 @@ export interface AssociateEmailAddressAliasCommandInput extends AssociateEmailAd
 export interface AssociateEmailAddressAliasCommandOutput extends AssociateEmailAddressAliasResponse, __MetadataBearer {}
 
 /**
- * Associates an email address alias with an existing email address in an Connect Customer instance. This creates a forwarding
- * relationship where emails sent to the alias email address are automatically forwarded to the primary email address.
+ * Associates an email address alias with an existing email address in a Connect Customer instance. This creates a forwarding relationship
+ * where emails sent to the alias email address are automatically forwarded to the primary email address.
  *
  * **Use cases**
  *
@@ -55,7 +55,7 @@ export interface AssociateEmailAddressAliasCommandOutput extends AssociateEmailA
  * **Related operations**
  *
  * - [DisassociateEmailAddressAlias](https://docs.aws.amazon.com/connect/latest/APIReference/API_DisassociateEmailAddressAlias.html):
- *   Removes the alias association between two email addresses in an Connect Customer instance.
+ *   Removes the alias association between two email addresses in a Connect Customer instance.
  * - [DescribeEmailAddress](https://docs.aws.amazon.com/connect/latest/APIReference/API_DescribeEmailAddress.html): View current alias
  *   configurations for an email address.
  * - [SearchEmailAddresses](https://docs.aws.amazon.com/connect/latest/APIReference/API_SearchEmailAddresses.html): Find email addresses

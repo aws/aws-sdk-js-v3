@@ -2,7 +2,8 @@
 import type { MetadataBearer as __MetadataBearer } from "@smithy/types";
 
 import { _ep0, _mw0, command } from "../commandBuilder";
-import type { DescribeUserHierarchyGroupRequest, DescribeUserHierarchyGroupResponse } from "../models/models_1";
+import type { DescribeUserHierarchyGroupRequest } from "../models/models_1";
+import type { DescribeUserHierarchyGroupResponse } from "../models/models_2";
 import { DescribeUserHierarchyGroup$ } from "../schemas/schemas_0";
 
 /**

@@ -526,6 +526,139 @@ export type FailureReasonCode = (typeof FailureReasonCode)[keyof typeof FailureR
  * @public
  * @enum
  */
+export const AnalyticsBooleanConditionComparison = {
+  IS_FALSE: "IS_FALSE",
+  IS_TRUE: "IS_TRUE",
+} as const;
+/**
+ * @public
+ */
+export type AnalyticsBooleanConditionComparison =
+  (typeof AnalyticsBooleanConditionComparison)[keyof typeof AnalyticsBooleanConditionComparison];
+
+/**
+ * @public
+ * @enum
+ */
+export const AnalyticsMetricConditionComparison = {
+  EQUAL: "EQUAL",
+  GREATER: "GREATER",
+  GREATER_OR_EQUAL: "GREATER_OR_EQUAL",
+  LESSER: "LESSER",
+  LESSER_OR_EQUAL: "LESSER_OR_EQUAL",
+  NOT_APPLICABLE: "NOT_APPLICABLE",
+} as const;
+/**
+ * @public
+ */
+export type AnalyticsMetricConditionComparison =
+  (typeof AnalyticsMetricConditionComparison)[keyof typeof AnalyticsMetricConditionComparison];
+
+/**
+ * @public
+ * @enum
+ */
+export const AnalyticsNumberConditionComparison = {
+  BETWEEN: "BETWEEN",
+  EQUAL: "EQUAL",
+  GREATER: "GREATER",
+  GREATER_OR_EQUAL: "GREATER_OR_EQUAL",
+  LESSER: "LESSER",
+  LESSER_OR_EQUAL: "LESSER_OR_EQUAL",
+} as const;
+/**
+ * @public
+ */
+export type AnalyticsNumberConditionComparison =
+  (typeof AnalyticsNumberConditionComparison)[keyof typeof AnalyticsNumberConditionComparison];
+
+/**
+ * @public
+ * @enum
+ */
+export const AnalyticsWidgetUnit = {
+  DAYS: "DAYS",
+  HOURS: "HOURS",
+  MINUTES: "MINUTES",
+  SECONDS: "SECONDS",
+} as const;
+/**
+ * @public
+ */
+export type AnalyticsWidgetUnit = (typeof AnalyticsWidgetUnit)[keyof typeof AnalyticsWidgetUnit];
+
+/**
+ * @public
+ * @enum
+ */
+export const AnalyticsStringConditionComparison = {
+  MATCHES_ANY: "MATCHES_ANY",
+  NOT_EXISTS: "NOT_EXISTS",
+} as const;
+/**
+ * @public
+ */
+export type AnalyticsStringConditionComparison =
+  (typeof AnalyticsStringConditionComparison)[keyof typeof AnalyticsStringConditionComparison];
+
+/**
+ * @public
+ * @enum
+ */
+export const AnalyticsDashboardStatus = {
+  PUBLISHED: "PUBLISHED",
+  SAVED: "SAVED",
+} as const;
+/**
+ * @public
+ */
+export type AnalyticsDashboardStatus = (typeof AnalyticsDashboardStatus)[keyof typeof AnalyticsDashboardStatus];
+
+/**
+ * @public
+ * @enum
+ */
+export const MetricThresholdComparison = {
+  GREATER: "GREATER",
+  LESSER: "LESSER",
+  LESSER_OR_EQUAL: "LESSER_OR_EQUAL",
+} as const;
+/**
+ * @public
+ */
+export type MetricThresholdComparison = (typeof MetricThresholdComparison)[keyof typeof MetricThresholdComparison];
+
+/**
+ * @public
+ * @enum
+ */
+export const AnalyticsWidgetSortDirection = {
+  ASC: "ASC",
+  DESC: "DESC",
+} as const;
+/**
+ * @public
+ */
+export type AnalyticsWidgetSortDirection =
+  (typeof AnalyticsWidgetSortDirection)[keyof typeof AnalyticsWidgetSortDirection];
+
+/**
+ * @public
+ * @enum
+ */
+export const AnalyticsWidgetStatus = {
+  PUBLISHED: "PUBLISHED",
+  SAVED: "SAVED",
+} as const;
+/**
+ * @public
+ */
+export type AnalyticsWidgetStatus = (typeof AnalyticsWidgetStatus)[keyof typeof AnalyticsWidgetStatus];
+
+/**
+ * @public
+ * @enum
+ */
 export const AuthCodeEntityType = {
   CUSTOMER_PROFILE: "CUSTOMER_PROFILE",
 } as const;
@@ -1961,6 +2094,32 @@ export type MediaType = (typeof MediaType)[keyof typeof MediaType];
  * @public
  * @enum
  */
+export const AnalyticsDashboardType = {
+  AWS_MANAGED: "AWS_MANAGED",
+  CUSTOMER_MANAGED: "CUSTOMER_MANAGED",
+} as const;
+/**
+ * @public
+ */
+export type AnalyticsDashboardType = (typeof AnalyticsDashboardType)[keyof typeof AnalyticsDashboardType];
+
+/**
+ * @public
+ * @enum
+ */
+export const AnalyticsWidgetType = {
+  AWS_MANAGED: "AWS_MANAGED",
+  CUSTOMER_MANAGED: "CUSTOMER_MANAGED",
+} as const;
+/**
+ * @public
+ */
+export type AnalyticsWidgetType = (typeof AnalyticsWidgetType)[keyof typeof AnalyticsWidgetType];
+
+/**
+ * @public
+ * @enum
+ */
 export const AttachmentScope = {
   CASE: "CASE",
   CHAT: "CHAT",
@@ -3258,19 +3417,6 @@ export type ContactRecordingType = (typeof ContactRecordingType)[keyof typeof Co
  * @public
  * @enum
  */
-export const BooleanComparisonType = {
-  IS_FALSE: "IS_FALSE",
-  IS_TRUE: "IS_TRUE",
-} as const;
-/**
- * @public
- */
-export type BooleanComparisonType = (typeof BooleanComparisonType)[keyof typeof BooleanComparisonType];
-
-/**
- * @public
- * @enum
- */
 export const DateTimeComparisonType = {
   EQUAL_TO: "EQUAL_TO",
   GREATER_THAN: "GREATER_THAN",
@@ -3283,6 +3429,19 @@ export const DateTimeComparisonType = {
  * @public
  */
 export type DateTimeComparisonType = (typeof DateTimeComparisonType)[keyof typeof DateTimeComparisonType];
+
+/**
+ * @public
+ * @enum
+ */
+export const BooleanComparisonType = {
+  IS_FALSE: "IS_FALSE",
+  IS_TRUE: "IS_TRUE",
+} as const;
+/**
+ * @public
+ */
+export type BooleanComparisonType = (typeof BooleanComparisonType)[keyof typeof BooleanComparisonType];
 
 /**
  * @public

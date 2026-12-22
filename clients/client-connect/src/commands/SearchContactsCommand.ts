@@ -24,7 +24,7 @@ export interface SearchContactsCommandInput extends SearchContactsRequest {}
 export interface SearchContactsCommandOutput extends SearchContactsResponse, __MetadataBearer {}
 
 /**
- * Searches contacts in an Connect Customer instance.
+ * Searches contacts in a Connect Customer instance.
  *
  * @example
  * Use a bare-bones client and the command you need to make an API call.

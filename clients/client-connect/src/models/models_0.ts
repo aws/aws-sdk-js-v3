@@ -1,6 +1,5 @@
 // smithy-typescript generated code
 import type {
-  AccessType,
   ActionType,
   AgentAvailabilityTimer,
   AgentStatusState,
@@ -8,7 +7,12 @@ import type {
   AIAgentType,
   AiUseCase,
   AllowedUserAction,
-  ApplicationType,
+  AnalyticsBooleanConditionComparison,
+  AnalyticsMetricConditionComparison,
+  AnalyticsNumberConditionComparison,
+  AnalyticsStringConditionComparison,
+  AnalyticsWidgetSortDirection,
+  AnalyticsWidgetUnit,
   AttachedFileInvalidRequestExceptionReason,
   AttachedFileServiceQuotaExceededExceptionReason,
   AuthCodeEntityType,
@@ -45,7 +49,6 @@ import type {
   EvaluationFormScoringMode,
   EvaluationFormScoringStatus,
   EvaluationReviewNotificationRecipientType,
-  EventSourceName,
   FailureReasonCode,
   FileStatusType,
   FileUseCaseType,
@@ -60,6 +63,7 @@ import type {
   MetricFilterNumberConditionComparison,
   MetricFilterStringConditionComparison,
   MetricStatus,
+  MetricThresholdComparison,
   MetricUnit,
   MultiSelectQuestionRuleCategoryAutomationCondition,
   NotFoundBehaviorType,
@@ -72,15 +76,11 @@ import type {
   ParticipantRole,
   ParticipantState,
   PerformanceCategoryName,
-  PreEvaluationFilterOperator,
-  PreEvaluationFilterResourceType,
-  PreEvaluationFilterType,
   QuickConnectType,
   RecurrenceFrequency,
   ReferenceStatus,
   ReferenceType,
   RehydrationType,
-  RulePublishStatus,
   ScreenShareCapability,
   SingleSelectQuestionRuleCategoryAutomationCondition,
   SlaAssignmentType,
@@ -3906,6 +3906,572 @@ export interface CreateAgentStatusResponse {
    * @public
    */
   AgentStatusId?: string | undefined;
+}
+
+/**
+ * A condition on a boolean value.
+ *
+ * @public
+ */
+export interface AnalyticsBooleanFilterCondition {
+  /**
+   * The filter key.
+   *
+   * @public
+   */
+  Key: string | undefined;
+
+  /**
+   * The comparison operator. Valid values: `IS_TRUE` | `IS_FALSE`.
+   *
+   * @public
+   */
+  Comparison: AnalyticsBooleanConditionComparison | undefined;
+}
+
+/**
+ * A condition on a metric value.
+ *
+ * @public
+ */
+export interface AnalyticsMetricFilterCondition {
+  /**
+   * The alias of the metric.
+   *
+   * @public
+   */
+  MetricAlias: string | undefined;
+
+  /**
+   * The comparison operator. Valid values: `LESSER` | `LESSER_OR_EQUAL` | `GREATER` | `GREATER_OR_EQUAL` | `EQUAL` | `NOT_APPLICABLE`.
+   *
+   * @public
+   */
+  Comparison: AnalyticsMetricConditionComparison | undefined;
+
+  /**
+   * The values to compare against.
+   *
+   * @public
+   */
+  Values?: number[] | undefined;
+}
+
+/**
+ * A condition on a number value.
+ *
+ * @public
+ */
+export interface AnalyticsNumberFilterCondition {
+  /**
+   * The filter key.
+   *
+   * @public
+   */
+  Key: string | undefined;
+
+  /**
+   * The comparison operator. Valid values: `LESSER` | `LESSER_OR_EQUAL` | `GREATER` | `GREATER_OR_EQUAL` | `BETWEEN` | `EQUAL`.
+   *
+   * @public
+   */
+  Comparison: AnalyticsNumberConditionComparison | undefined;
+
+  /**
+   * The values to compare against.
+   *
+   * @public
+   */
+  Values: number[] | undefined;
+
+  /**
+   * The type of the filter key.
+   *
+   * @public
+   */
+  FilterKeyType?: string | undefined;
+
+  /**
+   * The unit of the values. Valid values: `SECONDS` | `MINUTES` | `HOURS` | `DAYS`.
+   *
+   * @public
+   */
+  Unit?: AnalyticsWidgetUnit | undefined;
+}
+
+/**
+ * A condition on a string value.
+ *
+ * @public
+ */
+export interface AnalyticsStringFilterCondition {
+  /**
+   * The filter key.
+   *
+   * @public
+   */
+  Key: string | undefined;
+
+  /**
+   * The comparison operator. Valid values: `MATCHES_ANY` | `NOT_EXISTS`.
+   *
+   * @public
+   */
+  Comparison: AnalyticsStringConditionComparison | undefined;
+
+  /**
+   * The values to compare against.
+   *
+   * @public
+   */
+  Values?: string[] | undefined;
+
+  /**
+   * The type of the filter key.
+   *
+   * @public
+   */
+  FilterKeyType?: string | undefined;
+}
+
+/**
+ * A tag key and value.
+ *
+ * @public
+ */
+export interface AnalyticsTagFilterValue {
+  /**
+   * The tag key.
+   *
+   * @public
+   */
+  Key: string | undefined;
+
+  /**
+   * The tag value.
+   *
+   * @public
+   */
+  Value: string | undefined;
+}
+
+/**
+ * A condition on resource tags.
+ *
+ * @public
+ */
+export interface AnalyticsTagFilterCondition {
+  /**
+   * The resource type that the tags belong to.
+   *
+   * @public
+   */
+  ResourceType: string | undefined;
+
+  /**
+   * The tags to match.
+   *
+   * @public
+   */
+  Values?: AnalyticsTagFilterValue[] | undefined;
+}
+
+/**
+ * The time range of a data segment.
+ *
+ * @public
+ */
+export interface AnalyticsTimeRangeSegment {
+  /**
+   * The start of the time range, for example `now-15m`.
+   *
+   * @public
+   */
+  Start: string | undefined;
+
+  /**
+   * The end of the time range, for example `now`.
+   *
+   * @public
+   */
+  End?: string | undefined;
+
+  /**
+   * The time zone of the time range, for example `America/Los_Angeles`.
+   *
+   * @public
+   */
+  Timezone?: string | undefined;
+}
+
+/**
+ * A filter that users viewing a dashboard or widget can change.
+ *
+ * @public
+ */
+export interface AnalyticsFilterOption {
+  /**
+   * The identifier of the filter.
+   *
+   * @public
+   */
+  Id?: string | undefined;
+}
+
+/**
+ * A grouping of the widget data.
+ *
+ * @public
+ */
+export interface AnalyticsWidgetGrouping {
+  /**
+   * The identifier of the grouping.
+   *
+   * @public
+   */
+  Id?: string | undefined;
+
+  /**
+   * The display properties of the grouping, as a JSON string.
+   *
+   * - `RenderForm`: The way the grouping will be rendered. Valid values are: `TEXT` | `LINK`.
+   *
+   * @public
+   */
+  DisplayProperties?: string | undefined;
+}
+
+/**
+ * Contains information about the filter used when retrieving metrics. `MetricFiltersV2` can be used on the following metrics:
+ * `AVG_AGENT_CONNECTING_TIME`, `CONTACTS_CREATED`, `CONTACTS_HANDLED`, `SUM_CONTACTS_DISCONNECTED`.
+ *
+ * @public
+ */
+export interface MetricFilterV2 {
+  /**
+   * The key to use for filtering data.
+   *
+   * Valid metric filter keys:
+   *
+   * - ANSWERING_MACHINE_DETECTION_STATUS
+   * - CASE_STATUS
+   * - DISCONNECT_REASON
+   * - FLOWS_ACTION_IDENTIFIER
+   * - FLOWS_NEXT_ACTION_IDENTIFIER
+   * - FLOWS_OUTCOME_TYPE
+   * - FLOWS_RESOURCE_TYPE
+   * - INITIATION_METHOD
+   *
+   * @public
+   */
+  MetricFilterKey?: string | undefined;
+
+  /**
+   * The values to use for filtering data. Values for metric-level filters can be either a fixed set of values or a customized list,
+   * depending on the use case.
+   *
+   * For valid values of metric-level filters `INITIATION_METHOD`, `DISCONNECT_REASON`, and `ANSWERING_MACHINE_DETECTION_STATUS`, see
+   * [ContactTraceRecord](https://docs.aws.amazon.com/connect/latest/adminguide/ctr-data-model.html#ctr-ContactTraceRecord) in the *Connect
+   * Customer Administrator Guide*.
+   *
+   * For valid values of the metric-level filter `FLOWS_OUTCOME_TYPE`, see the description for the [Flow
+   * outcome](https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#flows-outcome) metric in the *Connect Customer
+   * Administrator Guide*.
+   *
+   * For valid values of the metric-level filter `BOT_CONVERSATION_OUTCOME_TYPE`, see the description for the [Bot conversations
+   * completed](https://docs.aws.amazon.com/connect/latest/adminguide/bot-metrics.html#bot-conversations-completed-metric) in the *Connect
+   * Customer Administrator Guide*.
+   *
+   * For valid values of the metric-level filter `BOT_INTENT_OUTCOME_TYPE`, see the description for the [Bot intents
+   * completed](https://docs.aws.amazon.com/connect/latest/adminguide/bot-metrics.html#bot-intents-completed-metric) metric in the *Connect
+   * Customer Administrator Guide*.
+   *
+   * @public
+   */
+  MetricFilterValues?: string[] | undefined;
+
+  /**
+   * If set to `true`, the API response contains results that filter out the results matched by the metric-level filters condition. By
+   * default, `Negate` is set to `false`.
+   *
+   * @public
+   */
+  Negate?: boolean | undefined;
+}
+
+/**
+ * A threshold on a metric.
+ *
+ * @public
+ */
+export interface MetricThreshold {
+  /**
+   * The comparison operator. Valid values: `LESSER` | `LESSER_OR_EQUAL` | `GREATER`.
+   *
+   * @public
+   */
+  Comparison: MetricThresholdComparison | undefined;
+
+  /**
+   * The threshold value.
+   *
+   * @public
+   */
+  ThresholdValue: number | undefined;
+
+  /**
+   * The unit of the threshold value. Valid values: `SECONDS` | `MINUTES` | `HOURS` | `DAYS`.
+   *
+   * @public
+   */
+  Unit?: AnalyticsWidgetUnit | undefined;
+}
+
+/**
+ * A metric that is used inside a metric expression.
+ *
+ * @public
+ */
+export interface AnalyticsMetricExpressionComponent {
+  /**
+   * The identifier of the metric.
+   *
+   * @public
+   */
+  MetricId?: string | undefined;
+
+  /**
+   * The data segment that the metric reads.
+   *
+   * @public
+   */
+  SegmentId?: string | undefined;
+
+  /**
+   * The alias that is used for the metric in the expression.
+   *
+   * @public
+   */
+  Alias?: string | undefined;
+
+  /**
+   * The thresholds of the metric.
+   *
+   * @public
+   */
+  Thresholds?: MetricThreshold[] | undefined;
+
+  /**
+   * The filters of the metric.
+   *
+   * @public
+   */
+  MetricFilters?: MetricFilterV2[] | undefined;
+
+  /**
+   * Specifies whether to drop the last grouping for this component.
+   *
+   * @public
+   */
+  DropLastGrouping?: boolean | undefined;
+}
+
+/**
+ * The metric to show, as a metric ID or a metric expression.
+ *
+ * @public
+ */
+export interface AnalyticsMetricDefinition {
+  /**
+   * The identifier of the metric.
+   *
+   * @public
+   */
+  MetricId?: string | undefined;
+
+  /**
+   * A metric expression that combines the metrics in `MetricExpressionComponents`, for example `PERCENTAGE(m0, m1)`.
+   *
+   * @public
+   */
+  MetricExpression?: string | undefined;
+
+  /**
+   * The metrics that are used in the expression.
+   *
+   * @public
+   */
+  MetricExpressionComponents?: AnalyticsMetricExpressionComponent[] | undefined;
+
+  /**
+   * The data segment that the metric reads.
+   *
+   * @public
+   */
+  SegmentId?: string | undefined;
+
+  /**
+   * The alias of the metric.
+   *
+   * @public
+   */
+  Alias?: string | undefined;
+
+  /**
+   * The filters of the metric.
+   *
+   * @public
+   */
+  MetricFilters?: MetricFilterV2[] | undefined;
+
+  /**
+   * The thresholds of the metric.
+   *
+   * @public
+   */
+  Thresholds?: MetricThreshold[] | undefined;
+}
+
+/**
+ * Overrides for a widget metric.
+ *
+ * @public
+ */
+export interface AnalyticsWidgetMetricOverrides {
+  /**
+   * The display name of the metric.
+   *
+   * @public
+   */
+  Name?: string | undefined;
+}
+
+/**
+ * A metric shown in a widget.
+ *
+ * @public
+ */
+export interface AnalyticsWidgetMetric {
+  /**
+   * The metric to show, as a metric ID or a metric expression.
+   *
+   * @public
+   */
+  MetricDefinition: AnalyticsMetricDefinition | undefined;
+
+  /**
+   * The display properties of the metric, as a JSON string.
+   *
+   * - `Mark`: The mark applied to this metric. It applies to widget presentation type `CHART`. Valid values are: `BAR` | `LINE`.
+   * - `CellType`: The cell format for the specified metric, for a `TABLE` presentation type. Valid values are: `MINI_BAR_CHART` |
+   *   `MINI_PROGRESS_BAR`.
+   * - `Width`: The width for the specified metric, for a `TABLE` presentation type.
+   * - `ConditionalFormats`: The conditional formats for the widget, defined as a list. Each list item includes the following:
+   *
+   *   - `Color`: The color for the conditional format. Valid values are: `RED` | `YELLOW` | `GREEN`.
+   *
+   *     Required: Yes
+   *   - `AndConditions`: The list of conditions (defined by Condition below) to match in order to display the above color.
+   *
+   *     Required: Yes if Condition is not defined
+   *   - `Condition`: The condition to meet to display the above color. It includes the following:
+   *
+   *     - `MetricAlias`: The point on the x-axis. Can be set to `\{now\}` for when `LAST_UPDATE` is set for the type.
+   *     - `MetricAlias`: The alias for the metric set in `Metrics`.
+   *
+   *       Required: Yes
+   *     - `Comparison`: The comparison to use for the metric. Valid values are: `MATCHES_ANY` | `LESSER` | `LESSER_OR_EQUAL` | `GREATER` |
+   *       `GREATER_OR_EQUAL` | `BETWEEN`.
+   *
+   *       Required: Yes
+   *     - `Values`: The value(s) set for comparison. It should include two values when using a comparison of `BETWEEN`.
+   *
+   *       Required: Yes
+   *     - `Unit`: The unit to use for comparison. Can be set to `\{now\}` for when `LAST_UPDATE` is set for the type.
+   *
+   *       Required: No
+   *
+   *     Required: Yes if AndConditions is not defined
+   * - `Tooltip`: The tooltip displayed next to the metric header. It includes the following:
+   *
+   *   - `Content`: The content to be displayed in the tooltip.
+   *
+   * @public
+   */
+  DisplayProperties?: string | undefined;
+
+  /**
+   * Overrides for the metric.
+   *
+   * @public
+   */
+  Overrides?: AnalyticsWidgetMetricOverrides | undefined;
+
+  /**
+   * The visibility of the metric.
+   *
+   * @public
+   */
+  Visibility?: string | undefined;
+}
+
+/**
+ * The sort order of the widget data.
+ *
+ * @public
+ */
+export interface AnalyticsWidgetSortOrder {
+  /**
+   * The alias of the metric to sort by.
+   *
+   * @public
+   */
+  MetricAlias?: string | undefined;
+
+  /**
+   * The sort direction. Valid values: `ASC` | `DESC`.
+   *
+   * @public
+   */
+  Direction?: AnalyticsWidgetSortDirection | undefined;
+}
+
+/**
+ * @public
+ */
+export interface CreateAnalyticsDashboardResponse {
+  /**
+   * The Amazon Resource Name (ARN) of the dashboard.
+   *
+   * @public
+   */
+  DashboardArn: string | undefined;
+
+  /**
+   * The identifier of the dashboard.
+   *
+   * @public
+   */
+  DashboardId: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface CreateAnalyticsWidgetResponse {
+  /**
+   * The Amazon Resource Name (ARN) of the widget.
+   *
+   * @public
+   */
+  WidgetArn: string | undefined;
+
+  /**
+   * The identifier of the widget. Use it as the `Id` of a dashboard widget to link this widget from a dashboard.
+   *
+   * @public
+   */
+  WidgetId: string | undefined;
 }
 
 /**
@@ -8367,502 +8933,4 @@ export interface RuleAction {
    * @public
    */
   SendInAppNotificationAction?: SendInAppNotificationActionDefinition | undefined;
-}
-
-/**
- * A single pre-evaluation filter condition. Specifies a resource type, filter type, key, value, and operator to match against a resource
- * attribute.
- *
- * @public
- */
-export interface PreEvaluationFilter {
-  /**
-   * The type of resource to filter on. Valid values:
-   *
-   * - `CONTACT` - Filter on attributes of the contact, such as tags assigned to the contact.
-   * - `CONTACT_EVALUATION` - Filter on attributes of the contact evaluation, such as tags assigned to the contact evaluation, for rules
-   *   triggered on the `OnContactEvaluationSubmit` event source.
-   *
-   * @public
-   */
-  ResourceType: PreEvaluationFilterResourceType | undefined;
-
-  /**
-   * The type of filter to apply. Valid values: `TAG`.
-   *
-   * @public
-   */
-  FilterType: PreEvaluationFilterType | undefined;
-
-  /**
-   * The key of the attribute to filter on. For tag filters, this is the tag key.
-   *
-   * @public
-   */
-  FilterKey: string | undefined;
-
-  /**
-   * The value to match against. For tag filters, this is the tag value.
-   *
-   * @public
-   */
-  FilterValue: string | undefined;
-
-  /**
-   * The comparison operator for the filter condition. Valid values: `EQUALS`.
-   *
-   * @public
-   */
-  Operator: PreEvaluationFilterOperator | undefined;
-}
-
-/**
- * The pre-evaluation filters for a rule, that restrict a rule to be applied to only certain resources based on the resource's attributes,
- * such as tags assigned to a contact. The pre-evaluation filters are applied even before rule conditions are evaluated and are used to
- * enforce tag-based-access-control while applying rules.
- *
- * @public
- */
-export interface PreEvaluationFilters {
-  /**
-   * A list of conditions that the rule evaluates together using AND logic. All conditions must be met for the event to be evaluated by the
-   * rule.
-   *
-   * @public
-   */
-  AndConditions?: PreEvaluationFilter[] | undefined;
-}
-
-/**
- * The name of the event source. This field is required if `TriggerEventSource` is one of the following values: `OnZendeskTicketCreate` |
- * `OnZendeskTicketStatusUpdate` | `OnSalesforceCaseCreate` | `OnContactEvaluationSubmit` | `OnMetricDataUpdate`.
- *
- * @public
- */
-export interface RuleTriggerEventSource {
-  /**
-   * The name of the event source.
-   *
-   * @public
-   */
-  EventSourceName: EventSourceName | undefined;
-
-  /**
-   * The identifier for the integration association.
-   *
-   * @public
-   */
-  IntegrationAssociationId?: string | undefined;
-}
-
-/**
- * @public
- */
-export interface CreateRuleRequest {
-  /**
-   * The identifier of the Connect Customer instance. You can [find the instance
-   * ID](https://docs.aws.amazon.com/connect/latest/adminguide/find-instance-arn.html) in the Amazon Resource Name (ARN) of the instance.
-   *
-   * @public
-   */
-  InstanceId: string | undefined;
-
-  /**
-   * A unique name for the rule.
-   *
-   * @public
-   */
-  Name: string | undefined;
-
-  /**
-   * The event source to trigger the rule.
-   *
-   * @public
-   */
-  TriggerEventSource: RuleTriggerEventSource | undefined;
-
-  /**
-   * The conditions of the rule.
-   *
-   * @public
-   */
-  Function: string | undefined;
-
-  /**
-   * A list of actions to be run when the rule is triggered.
-   *
-   * @public
-   */
-  Actions: RuleAction[] | undefined;
-
-  /**
-   * The publish status of the rule.
-   *
-   * @public
-   */
-  PublishStatus: RulePublishStatus | undefined;
-
-  /**
-   * The pre-evaluation filters for the rule, that restrict the rule to be applied to only certain resources based on the resource's
-   * attributes, such as tags assigned to a contact. The pre-evaluation filters are applied even before rule conditions are evaluated and
-   * are used to enforce tag-based-access-control while applying rules.
-   *
-   * @public
-   */
-  PreEvaluationFilters?: PreEvaluationFilters | undefined;
-
-  /**
-   * A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If not provided, the Amazon Web Services
-   * SDK populates this field. For more information about idempotency, see [Making retries safe with idempotent
-   * APIs](https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/).
-   *
-   * @public
-   */
-  ClientToken?: string | undefined;
-
-  /**
-   * The tags used to organize, track, or control access for this resource. For example, \{ "Tags": \{"key1":"value1", "key2":"value2"\} \}.
-   *
-   * @public
-   */
-  Tags?: Record<string, string> | undefined;
-}
-
-/**
- * @public
- */
-export interface CreateRuleResponse {
-  /**
-   * The Amazon Resource Name (ARN) of the rule.
-   *
-   * @public
-   */
-  RuleArn: string | undefined;
-
-  /**
-   * A unique identifier for the rule.
-   *
-   * @public
-   */
-  RuleId: string | undefined;
-}
-
-/**
- * This API is in preview release for Connect Customer and is subject to change.
- *
- * A third-party application's metadata.
- *
- * @public
- */
-export interface Application {
-  /**
-   * Namespace of the application that you want to give access to.
-   *
-   * @public
-   */
-  Namespace?: string | undefined;
-
-  /**
-   * The permissions that the agent is granted on the application. For third-party applications, only the `ACCESS` permission is supported.
-   * For MCP Servers, the permissions are tool Identifiers accepted by MCP Server.
-   *
-   * @public
-   */
-  ApplicationPermissions?: string[] | undefined;
-
-  /**
-   * Type of Application.
-   *
-   * @public
-   */
-  Type?: ApplicationType | undefined;
-}
-
-/**
- * A primary attribute value.
- *
- * @public
- */
-export interface PrimaryAttributeValue {
-  /**
-   * The value's access type.
-   *
-   * @public
-   */
-  AccessType?: AccessType | undefined;
-
-  /**
-   * The value's attribute name.
-   *
-   * @public
-   */
-  AttributeName?: string | undefined;
-
-  /**
-   * The value's values.
-   *
-   * @public
-   */
-  Values?: string[] | undefined;
-}
-
-/**
- * A primary attribute access control configuration item.
- *
- * @public
- */
-export interface PrimaryAttributeAccessControlConfigurationItem {
-  /**
-   * The item's primary attribute values.
-   *
-   * @public
-   */
-  PrimaryAttributeValues?: PrimaryAttributeValue[] | undefined;
-}
-
-/**
- * A data table access control configuration.
- *
- * @public
- */
-export interface DataTableAccessControlConfiguration {
-  /**
-   * The configuration's primary attribute access control configuration.
-   *
-   * @public
-   */
-  PrimaryAttributeAccessControlConfiguration?: PrimaryAttributeAccessControlConfigurationItem | undefined;
-}
-
-/**
- * Contains granular access control configuration for security profiles, including data table access permissions.
- *
- * @public
- */
-export interface GranularAccessControlConfiguration {
-  /**
-   * The access control configuration for data tables.
-   *
-   * @public
-   */
-  DataTableAccessControlConfiguration?: DataTableAccessControlConfiguration | undefined;
-}
-
-/**
- * @public
- */
-export interface CreateSecurityProfileRequest {
-  /**
-   * The name of the security profile.
-   *
-   * @public
-   */
-  SecurityProfileName: string | undefined;
-
-  /**
-   * The description of the security profile.
-   *
-   * @public
-   */
-  Description?: string | undefined;
-
-  /**
-   * Permissions assigned to the security profile. For a list of valid permissions, see [List of security profile
-   * permissions](https://docs.aws.amazon.com/connect/latest/adminguide/security-profile-list.html).
-   *
-   * @public
-   */
-  Permissions?: string[] | undefined;
-
-  /**
-   * The identifier of the Connect Customer instance. You can [find the instance
-   * ID](https://docs.aws.amazon.com/connect/latest/adminguide/find-instance-arn.html) in the Amazon Resource Name (ARN) of the instance.
-   *
-   * @public
-   */
-  InstanceId: string | undefined;
-
-  /**
-   * The tags used to organize, track, or control access for this resource. For example, \{ "Tags": \{"key1":"value1", "key2":"value2"\} \}.
-   *
-   * @public
-   */
-  Tags?: Record<string, string> | undefined;
-
-  /**
-   * The list of tags that a security profile uses to restrict access to resources in Connect Customer.
-   *
-   * @public
-   */
-  AllowedAccessControlTags?: Record<string, string> | undefined;
-
-  /**
-   * The list of resources that a security profile applies tag restrictions to in Connect Customer. For a list of Connect Customer resources
-   * that you can tag, see [Add tags to resources in Connect Customer](https://docs.aws.amazon.com/connect/latest/adminguide/tagging.html)
-   * in the *Connect Customer Administrator Guide*.
-   *
-   * @public
-   */
-  TagRestrictedResources?: string[] | undefined;
-
-  /**
-   * A list of third-party applications or MCP Servers that the security profile will give access to.
-   *
-   * @public
-   */
-  Applications?: Application[] | undefined;
-
-  /**
-   * The list of resources that a security profile applies hierarchy restrictions to in Connect Customer. Following are acceptable
-   * ResourceNames: `User`.
-   *
-   * @public
-   */
-  HierarchyRestrictedResources?: string[] | undefined;
-
-  /**
-   * The identifier of the hierarchy group that a security profile uses to restrict access to resources in Connect Customer.
-   *
-   * @public
-   */
-  AllowedAccessControlHierarchyGroupId?: string | undefined;
-
-  /**
-   * A list of Flow Modules an AI Agent can invoke as a tool.
-   *
-   * @public
-   */
-  AllowedFlowModules?: FlowModule[] | undefined;
-
-  /**
-   * A list of AI agents that the security profile will give access to.
-   *
-   * @public
-   */
-  AllowedAIAgents?: AIAgent[] | undefined;
-
-  /**
-   * The granular access control configuration for the security profile, including data table permissions.
-   *
-   * @public
-   */
-  GranularAccessControlConfiguration?: GranularAccessControlConfiguration | undefined;
-}
-
-/**
- * @public
- */
-export interface CreateSecurityProfileResponse {
-  /**
-   * The identifier for the security profle.
-   *
-   * @public
-   */
-  SecurityProfileId?: string | undefined;
-
-  /**
-   * The Amazon Resource Name (ARN) for the security profile.
-   *
-   * @public
-   */
-  SecurityProfileArn?: string | undefined;
-}
-
-/**
- * The identifier of the task template field.
- *
- * @public
- */
-export interface TaskTemplateFieldIdentifier {
-  /**
-   * The name of the task template field.
-   *
-   * @public
-   */
-  Name?: string | undefined;
-}
-
-/**
- * A field that is invisible to an agent.
- *
- * @public
- */
-export interface InvisibleFieldInfo {
-  /**
-   * Identifier of the invisible field.
-   *
-   * @public
-   */
-  Id?: TaskTemplateFieldIdentifier | undefined;
-}
-
-/**
- * Indicates a field that is read-only to an agent.
- *
- * @public
- */
-export interface ReadOnlyFieldInfo {
-  /**
-   * Identifier of the read-only field.
-   *
-   * @public
-   */
-  Id?: TaskTemplateFieldIdentifier | undefined;
-}
-
-/**
- * Information about a required field.
- *
- * @public
- */
-export interface RequiredFieldInfo {
-  /**
-   * The unique identifier for the field.
-   *
-   * @public
-   */
-  Id?: TaskTemplateFieldIdentifier | undefined;
-}
-
-/**
- * Describes constraints that apply to the template fields.
- *
- * @public
- */
-export interface TaskTemplateConstraints {
-  /**
-   * Lists the fields that are required to be filled by agents.
-   *
-   * @public
-   */
-  RequiredFields?: RequiredFieldInfo[] | undefined;
-
-  /**
-   * Lists the fields that are read-only to agents, and cannot be edited.
-   *
-   * @public
-   */
-  ReadOnlyFields?: ReadOnlyFieldInfo[] | undefined;
-
-  /**
-   * Lists the fields that are invisible to agents.
-   *
-   * @public
-   */
-  InvisibleFields?: InvisibleFieldInfo[] | undefined;
-}
-
-/**
- * The event hooks that are set on tasks created by using this template.
- *
- * @public
- */
-export interface TaskTemplateContactHooks {
-  /**
-   * The identifier of the flow module that runs when an agent attempts to disconnect from a task created by referencing this template. If
-   * no agent ever connects to the task, the flow module runs when the task is terminated.
-   *
-   * @public
-   */
-  WrapUpFlowId?: string | undefined;
 }

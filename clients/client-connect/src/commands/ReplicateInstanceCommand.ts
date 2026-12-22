@@ -23,10 +23,10 @@ export interface ReplicateInstanceCommandInput extends ReplicateInstanceRequest 
 export interface ReplicateInstanceCommandOutput extends ReplicateInstanceResponse, __MetadataBearer {}
 
 /**
- * Replicates an Connect Customer instance in the specified Amazon Web Services Region and copies configuration information for Connect
+ * Replicates a Connect Customer instance in the specified Amazon Web Services Region and copies configuration information for Connect
  * Customer resources across Amazon Web Services Regions.
  *
- * For more information about replicating an Connect Customer instance, see [Create a replica of your existing Connect Customer
+ * For more information about replicating a Connect Customer instance, see [Create a replica of your existing Connect Customer
  * instance](https://docs.aws.amazon.com/connect/latest/adminguide/create-replica-connect-instance.html) in the *Connect Customer
  * Administrator Guide*.
  *

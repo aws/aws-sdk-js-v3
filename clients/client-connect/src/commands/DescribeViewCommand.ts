@@ -2,7 +2,7 @@
 import type { MetadataBearer as __MetadataBearer } from "@smithy/types";
 
 import { _ep0, _mw0, command } from "../commandBuilder";
-import type { DescribeViewRequest, DescribeViewResponse } from "../models/models_1";
+import type { DescribeViewRequest, DescribeViewResponse } from "../models/models_2";
 import { DescribeView$ } from "../schemas/schemas_0";
 
 /**
@@ -29,7 +29,7 @@ export interface DescribeViewCommandOutput extends DescribeViewResponse, __Metad
  *
  * `$SAVED` needs to be supplied if a view is unpublished.
  *
- * The view identifier can contain an optional qualifier, for example, `<view-id>:$SAVED`, which is either an actual version number or an
+ * The view identifier can contain an optional qualifier, for example, `<view-id>:$SAVED`, which is either an actual version number or a
  * Connect Customer managed qualifier `$SAVED | $LATEST`. If it is not supplied, then `$LATEST` is assumed for customer managed views and
  * an error is returned if there is no published content available. Version 1 is assumed for Amazon Web Services managed views.
  *

@@ -24,7 +24,7 @@ export interface SearchQuickConnectsCommandInput extends SearchQuickConnectsRequ
 export interface SearchQuickConnectsCommandOutput extends SearchQuickConnectsResponse, __MetadataBearer {}
 
 /**
- * Searches quick connects in an Connect Customer instance, with optional filtering.
+ * Searches quick connects in a Connect Customer instance, with optional filtering.
  *
  * @example
  * Use a bare-bones client and the command you need to make an API call.

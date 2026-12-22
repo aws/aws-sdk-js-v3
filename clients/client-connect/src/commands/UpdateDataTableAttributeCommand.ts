@@ -2,7 +2,7 @@
 import type { MetadataBearer as __MetadataBearer } from "@smithy/types";
 
 import { _ep0, _mw0, command } from "../commandBuilder";
-import type { UpdateDataTableAttributeRequest, UpdateDataTableAttributeResponse } from "../models/models_3";
+import type { UpdateDataTableAttributeRequest, UpdateDataTableAttributeResponse } from "../models/models_4";
 import { UpdateDataTableAttribute$ } from "../schemas/schemas_0";
 
 /**

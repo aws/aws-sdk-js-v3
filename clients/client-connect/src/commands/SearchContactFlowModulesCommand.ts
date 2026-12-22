@@ -24,7 +24,7 @@ export interface SearchContactFlowModulesCommandInput extends SearchContactFlowM
 export interface SearchContactFlowModulesCommandOutput extends SearchContactFlowModulesResponse, __MetadataBearer {}
 
 /**
- * Searches the flow modules in an Connect Customer instance, with optional filtering.
+ * Searches the flow modules in a Connect Customer instance, with optional filtering.
  *
  * @example
  * Use a bare-bones client and the command you need to make an API call.

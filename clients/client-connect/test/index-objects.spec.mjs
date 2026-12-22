@@ -39,10 +39,48 @@ import {
   AllowedCapabilities$,
   AllowedExtension$,
   AllowedUserAction,
+  AnalyticsBooleanConditionComparison,
+  AnalyticsBooleanFilterCondition$,
   AnalyticsConfiguration$,
+  AnalyticsDashboardDefinition$,
+  AnalyticsDashboardMetricConfiguration$,
+  AnalyticsDashboardSearchCriteria$,
+  AnalyticsDashboardSearchFilter$,
+  AnalyticsDashboardStatus,
+  AnalyticsDashboardSummary$,
+  AnalyticsDashboardType,
+  AnalyticsDashboardWidget$,
   AnalyticsDataAssociationResult$,
+  AnalyticsDataSegment$,
   AnalyticsDataSetsResult$,
+  AnalyticsFilterOption$,
+  AnalyticsFilterSearchCriteria$,
+  AnalyticsMetricConditionComparison,
+  AnalyticsMetricConfigurationOverrides$,
+  AnalyticsMetricDefinition$,
+  AnalyticsMetricExpressionComponent$,
+  AnalyticsMetricFilterCondition$,
   AnalyticsMode,
+  AnalyticsNumberConditionComparison,
+  AnalyticsNumberFilterCondition$,
+  AnalyticsStringConditionComparison,
+  AnalyticsStringFilterCondition$,
+  AnalyticsTagFilterCondition$,
+  AnalyticsTagFilterValue$,
+  AnalyticsTimeRangeSegment$,
+  AnalyticsWidgetDefinition$,
+  AnalyticsWidgetGrouping$,
+  AnalyticsWidgetMetric$,
+  AnalyticsWidgetMetricConfiguration$,
+  AnalyticsWidgetMetricOverrides$,
+  AnalyticsWidgetSearchCriteria$,
+  AnalyticsWidgetSearchFilter$,
+  AnalyticsWidgetSortDirection,
+  AnalyticsWidgetSortOrder$,
+  AnalyticsWidgetStatus,
+  AnalyticsWidgetSummary$,
+  AnalyticsWidgetType,
+  AnalyticsWidgetUnit,
   AnsweringMachineDetectionStatus,
   AnswerMachineDetectionConfig$,
   Application$,
@@ -314,6 +352,14 @@ import {
   CreateAgentStatusCommand,
   CreateAgentStatusRequest$,
   CreateAgentStatusResponse$,
+  CreateAnalyticsDashboard$,
+  CreateAnalyticsDashboardCommand,
+  CreateAnalyticsDashboardRequest$,
+  CreateAnalyticsDashboardResponse$,
+  CreateAnalyticsWidget$,
+  CreateAnalyticsWidgetCommand,
+  CreateAnalyticsWidgetRequest$,
+  CreateAnalyticsWidgetResponse$,
   CreateAttachedFile$,
   CreateAttachedFileCommand,
   CreateAttachedFileRequest$,
@@ -522,6 +568,14 @@ import {
   DeleteAllEntitySessionsCommand,
   DeleteAllEntitySessionsRequest$,
   DeleteAllEntitySessionsResponse$,
+  DeleteAnalyticsDashboard$,
+  DeleteAnalyticsDashboardCommand,
+  DeleteAnalyticsDashboardRequest$,
+  DeleteAnalyticsDashboardResponse$,
+  DeleteAnalyticsWidget$,
+  DeleteAnalyticsWidgetCommand,
+  DeleteAnalyticsWidgetRequest$,
+  DeleteAnalyticsWidgetResponse$,
   DeleteAttachedFile$,
   DeleteAttachedFileCommand,
   DeleteAttachedFileRequest$,
@@ -674,6 +728,14 @@ import {
   DescribeAgentStatusCommand,
   DescribeAgentStatusRequest$,
   DescribeAgentStatusResponse$,
+  DescribeAnalyticsDashboard$,
+  DescribeAnalyticsDashboardCommand,
+  DescribeAnalyticsDashboardRequest$,
+  DescribeAnalyticsDashboardResponse$,
+  DescribeAnalyticsWidget$,
+  DescribeAnalyticsWidgetCommand,
+  DescribeAnalyticsWidgetRequest$,
+  DescribeAnalyticsWidgetResponse$,
   DescribeAttachedFilesConfiguration$,
   DescribeAttachedFilesConfigurationCommand,
   DescribeAttachedFilesConfigurationRequest$,
@@ -1206,6 +1268,10 @@ import {
   ListAgentStatusesCommand,
   ListAgentStatusRequest$,
   ListAgentStatusResponse$,
+  ListAnalyticsDashboards$,
+  ListAnalyticsDashboardsCommand,
+  ListAnalyticsDashboardsRequest$,
+  ListAnalyticsDashboardsResponse$,
   ListAnalyticsDataAssociations$,
   ListAnalyticsDataAssociationsCommand,
   ListAnalyticsDataAssociationsRequest$,
@@ -1214,6 +1280,10 @@ import {
   ListAnalyticsDataLakeDataSetsCommand,
   ListAnalyticsDataLakeDataSetsRequest$,
   ListAnalyticsDataLakeDataSetsResponse$,
+  ListAnalyticsWidgets$,
+  ListAnalyticsWidgetsCommand,
+  ListAnalyticsWidgetsRequest$,
+  ListAnalyticsWidgetsResponse$,
   ListApprovedOrigins$,
   ListApprovedOriginsCommand,
   ListApprovedOriginsRequest$,
@@ -1536,6 +1606,8 @@ import {
   MetricSearchFilter$,
   MetricStatus,
   MetricSummary$,
+  MetricThreshold$,
+  MetricThresholdComparison,
   MetricType,
   MetricUnit,
   MetricV2$,
@@ -1595,6 +1667,8 @@ import {
   paginateGetMetricData,
   paginateGetMetricDataV2,
   paginateListAgentStatuses,
+  paginateListAnalyticsDashboards,
+  paginateListAnalyticsWidgets,
   paginateListApprovedOrigins,
   paginateListAttachedFilesConfigurations,
   paginateListAuthenticationProfiles,
@@ -1660,6 +1734,8 @@ import {
   paginateListWorkspacePages,
   paginateListWorkspaces,
   paginateSearchAgentStatuses,
+  paginateSearchAnalyticsDashboards,
+  paginateSearchAnalyticsWidgets,
   paginateSearchAvailablePhoneNumbers,
   paginateSearchContactFlowModules,
   paginateSearchContactFlows,
@@ -1890,6 +1966,14 @@ import {
   SearchAgentStatusesCommand,
   SearchAgentStatusesRequest$,
   SearchAgentStatusesResponse$,
+  SearchAnalyticsDashboards$,
+  SearchAnalyticsDashboardsCommand,
+  SearchAnalyticsDashboardsRequest$,
+  SearchAnalyticsDashboardsResponse$,
+  SearchAnalyticsWidgets$,
+  SearchAnalyticsWidgetsCommand,
+  SearchAnalyticsWidgetsRequest$,
+  SearchAnalyticsWidgetsResponse$,
   SearchAvailablePhoneNumbers$,
   SearchAvailablePhoneNumbersCommand,
   SearchAvailablePhoneNumbersRequest$,
@@ -2223,6 +2307,22 @@ import {
   UpdateAgentStatus$,
   UpdateAgentStatusCommand,
   UpdateAgentStatusRequest$,
+  UpdateAnalyticsDashboardContent$,
+  UpdateAnalyticsDashboardContentCommand,
+  UpdateAnalyticsDashboardContentRequest$,
+  UpdateAnalyticsDashboardContentResponse$,
+  UpdateAnalyticsDashboardMetadata$,
+  UpdateAnalyticsDashboardMetadataCommand,
+  UpdateAnalyticsDashboardMetadataRequest$,
+  UpdateAnalyticsDashboardMetadataResponse$,
+  UpdateAnalyticsWidgetContent$,
+  UpdateAnalyticsWidgetContentCommand,
+  UpdateAnalyticsWidgetContentRequest$,
+  UpdateAnalyticsWidgetContentResponse$,
+  UpdateAnalyticsWidgetMetadata$,
+  UpdateAnalyticsWidgetMetadataCommand,
+  UpdateAnalyticsWidgetMetadataRequest$,
+  UpdateAnalyticsWidgetMetadataResponse$,
   UpdateAttachedFilesConfiguration$,
   UpdateAttachedFilesConfigurationCommand,
   UpdateAttachedFilesConfigurationRequest$,
@@ -2619,6 +2719,10 @@ assert(typeof CompleteAttachedFileUploadCommand === "function");
 assert(typeof CompleteAttachedFileUpload$ === "object");
 assert(typeof CreateAgentStatusCommand === "function");
 assert(typeof CreateAgentStatus$ === "object");
+assert(typeof CreateAnalyticsDashboardCommand === "function");
+assert(typeof CreateAnalyticsDashboard$ === "object");
+assert(typeof CreateAnalyticsWidgetCommand === "function");
+assert(typeof CreateAnalyticsWidget$ === "object");
 assert(typeof CreateAttachedFileCommand === "function");
 assert(typeof CreateAttachedFile$ === "object");
 assert(typeof CreateAuthCodeCommand === "function");
@@ -2705,6 +2809,10 @@ assert(typeof DeactivateEvaluationFormCommand === "function");
 assert(typeof DeactivateEvaluationForm$ === "object");
 assert(typeof DeleteAllEntitySessionsCommand === "function");
 assert(typeof DeleteAllEntitySessions$ === "object");
+assert(typeof DeleteAnalyticsDashboardCommand === "function");
+assert(typeof DeleteAnalyticsDashboard$ === "object");
+assert(typeof DeleteAnalyticsWidgetCommand === "function");
+assert(typeof DeleteAnalyticsWidget$ === "object");
 assert(typeof DeleteAttachedFileCommand === "function");
 assert(typeof DeleteAttachedFile$ === "object");
 assert(typeof DeleteContactDataCommand === "function");
@@ -2789,6 +2897,10 @@ assert(typeof DeleteWorkspacePageCommand === "function");
 assert(typeof DeleteWorkspacePage$ === "object");
 assert(typeof DescribeAgentStatusCommand === "function");
 assert(typeof DescribeAgentStatus$ === "object");
+assert(typeof DescribeAnalyticsDashboardCommand === "function");
+assert(typeof DescribeAnalyticsDashboard$ === "object");
+assert(typeof DescribeAnalyticsWidgetCommand === "function");
+assert(typeof DescribeAnalyticsWidget$ === "object");
 assert(typeof DescribeAttachedFilesConfigurationCommand === "function");
 assert(typeof DescribeAttachedFilesConfiguration$ === "object");
 assert(typeof DescribeAuthenticationProfileCommand === "function");
@@ -2939,10 +3051,14 @@ assert(typeof ImportWorkspaceMediaCommand === "function");
 assert(typeof ImportWorkspaceMedia$ === "object");
 assert(typeof ListAgentStatusesCommand === "function");
 assert(typeof ListAgentStatuses$ === "object");
+assert(typeof ListAnalyticsDashboardsCommand === "function");
+assert(typeof ListAnalyticsDashboards$ === "object");
 assert(typeof ListAnalyticsDataAssociationsCommand === "function");
 assert(typeof ListAnalyticsDataAssociations$ === "object");
 assert(typeof ListAnalyticsDataLakeDataSetsCommand === "function");
 assert(typeof ListAnalyticsDataLakeDataSets$ === "object");
+assert(typeof ListAnalyticsWidgetsCommand === "function");
+assert(typeof ListAnalyticsWidgets$ === "object");
 assert(typeof ListApprovedOriginsCommand === "function");
 assert(typeof ListApprovedOrigins$ === "object");
 assert(typeof ListAssociatedContactsCommand === "function");
@@ -3103,6 +3219,10 @@ assert(typeof ResumeContactRecordingCommand === "function");
 assert(typeof ResumeContactRecording$ === "object");
 assert(typeof SearchAgentStatusesCommand === "function");
 assert(typeof SearchAgentStatuses$ === "object");
+assert(typeof SearchAnalyticsDashboardsCommand === "function");
+assert(typeof SearchAnalyticsDashboards$ === "object");
+assert(typeof SearchAnalyticsWidgetsCommand === "function");
+assert(typeof SearchAnalyticsWidgets$ === "object");
 assert(typeof SearchAvailablePhoneNumbersCommand === "function");
 assert(typeof SearchAvailablePhoneNumbers$ === "object");
 assert(typeof SearchContactEvaluationsCommand === "function");
@@ -3223,6 +3343,14 @@ assert(typeof UntagResourceCommand === "function");
 assert(typeof UntagResource$ === "object");
 assert(typeof UpdateAgentStatusCommand === "function");
 assert(typeof UpdateAgentStatus$ === "object");
+assert(typeof UpdateAnalyticsDashboardContentCommand === "function");
+assert(typeof UpdateAnalyticsDashboardContent$ === "object");
+assert(typeof UpdateAnalyticsDashboardMetadataCommand === "function");
+assert(typeof UpdateAnalyticsDashboardMetadata$ === "object");
+assert(typeof UpdateAnalyticsWidgetContentCommand === "function");
+assert(typeof UpdateAnalyticsWidgetContent$ === "object");
+assert(typeof UpdateAnalyticsWidgetMetadataCommand === "function");
+assert(typeof UpdateAnalyticsWidgetMetadata$ === "object");
 assert(typeof UpdateAttachedFilesConfigurationCommand === "function");
 assert(typeof UpdateAttachedFilesConfiguration$ === "object");
 assert(typeof UpdateAuthenticationProfileCommand === "function");
@@ -3392,9 +3520,37 @@ assert(typeof AiAgentSearchCriteria$ === "object");
 assert(typeof AliasConfiguration$ === "object");
 assert(typeof AllowedCapabilities$ === "object");
 assert(typeof AllowedExtension$ === "object");
+assert(typeof AnalyticsBooleanFilterCondition$ === "object");
 assert(typeof AnalyticsConfiguration$ === "object");
+assert(typeof AnalyticsDashboardDefinition$ === "object");
+assert(typeof AnalyticsDashboardMetricConfiguration$ === "object");
+assert(typeof AnalyticsDashboardSearchCriteria$ === "object");
+assert(typeof AnalyticsDashboardSearchFilter$ === "object");
+assert(typeof AnalyticsDashboardSummary$ === "object");
+assert(typeof AnalyticsDashboardWidget$ === "object");
 assert(typeof AnalyticsDataAssociationResult$ === "object");
+assert(typeof AnalyticsDataSegment$ === "object");
 assert(typeof AnalyticsDataSetsResult$ === "object");
+assert(typeof AnalyticsFilterOption$ === "object");
+assert(typeof AnalyticsFilterSearchCriteria$ === "object");
+assert(typeof AnalyticsMetricConfigurationOverrides$ === "object");
+assert(typeof AnalyticsMetricDefinition$ === "object");
+assert(typeof AnalyticsMetricExpressionComponent$ === "object");
+assert(typeof AnalyticsMetricFilterCondition$ === "object");
+assert(typeof AnalyticsNumberFilterCondition$ === "object");
+assert(typeof AnalyticsStringFilterCondition$ === "object");
+assert(typeof AnalyticsTagFilterCondition$ === "object");
+assert(typeof AnalyticsTagFilterValue$ === "object");
+assert(typeof AnalyticsTimeRangeSegment$ === "object");
+assert(typeof AnalyticsWidgetDefinition$ === "object");
+assert(typeof AnalyticsWidgetGrouping$ === "object");
+assert(typeof AnalyticsWidgetMetric$ === "object");
+assert(typeof AnalyticsWidgetMetricConfiguration$ === "object");
+assert(typeof AnalyticsWidgetMetricOverrides$ === "object");
+assert(typeof AnalyticsWidgetSearchCriteria$ === "object");
+assert(typeof AnalyticsWidgetSearchFilter$ === "object");
+assert(typeof AnalyticsWidgetSortOrder$ === "object");
+assert(typeof AnalyticsWidgetSummary$ === "object");
 assert(typeof AnswerMachineDetectionConfig$ === "object");
 assert(typeof Application$ === "object");
 assert(typeof ApproximateDriftedResourceCount$ === "object");
@@ -3553,6 +3709,10 @@ assert(typeof ConversationalAnalytics$ === "object");
 assert(typeof ConversationalAnalyticsConfiguration$ === "object");
 assert(typeof CreateAgentStatusRequest$ === "object");
 assert(typeof CreateAgentStatusResponse$ === "object");
+assert(typeof CreateAnalyticsDashboardRequest$ === "object");
+assert(typeof CreateAnalyticsDashboardResponse$ === "object");
+assert(typeof CreateAnalyticsWidgetRequest$ === "object");
+assert(typeof CreateAnalyticsWidgetResponse$ === "object");
 assert(typeof CreateAttachedFileRequest$ === "object");
 assert(typeof CreateAttachedFileResponse$ === "object");
 assert(typeof CreateAuthCodeRequest$ === "object");
@@ -3668,6 +3828,10 @@ assert(typeof DecimalCondition$ === "object");
 assert(typeof DefaultVocabulary$ === "object");
 assert(typeof DeleteAllEntitySessionsRequest$ === "object");
 assert(typeof DeleteAllEntitySessionsResponse$ === "object");
+assert(typeof DeleteAnalyticsDashboardRequest$ === "object");
+assert(typeof DeleteAnalyticsDashboardResponse$ === "object");
+assert(typeof DeleteAnalyticsWidgetRequest$ === "object");
+assert(typeof DeleteAnalyticsWidgetResponse$ === "object");
 assert(typeof DeleteAttachedFileRequest$ === "object");
 assert(typeof DeleteAttachedFileResponse$ === "object");
 assert(typeof DeleteContactDataRequest$ === "object");
@@ -3736,6 +3900,10 @@ assert(typeof DeleteWorkspaceRequest$ === "object");
 assert(typeof DeleteWorkspaceResponse$ === "object");
 assert(typeof DescribeAgentStatusRequest$ === "object");
 assert(typeof DescribeAgentStatusResponse$ === "object");
+assert(typeof DescribeAnalyticsDashboardRequest$ === "object");
+assert(typeof DescribeAnalyticsDashboardResponse$ === "object");
+assert(typeof DescribeAnalyticsWidgetRequest$ === "object");
+assert(typeof DescribeAnalyticsWidgetResponse$ === "object");
 assert(typeof DescribeAttachedFilesConfigurationRequest$ === "object");
 assert(typeof DescribeAttachedFilesConfigurationResponse$ === "object");
 assert(typeof DescribeAuthenticationProfileRequest$ === "object");
@@ -4038,10 +4206,14 @@ assert(typeof LexBotConfig$ === "object");
 assert(typeof LexV2Bot$ === "object");
 assert(typeof ListAgentStatusRequest$ === "object");
 assert(typeof ListAgentStatusResponse$ === "object");
+assert(typeof ListAnalyticsDashboardsRequest$ === "object");
+assert(typeof ListAnalyticsDashboardsResponse$ === "object");
 assert(typeof ListAnalyticsDataAssociationsRequest$ === "object");
 assert(typeof ListAnalyticsDataAssociationsResponse$ === "object");
 assert(typeof ListAnalyticsDataLakeDataSetsRequest$ === "object");
 assert(typeof ListAnalyticsDataLakeDataSetsResponse$ === "object");
+assert(typeof ListAnalyticsWidgetsRequest$ === "object");
+assert(typeof ListAnalyticsWidgetsResponse$ === "object");
 assert(typeof ListApprovedOriginsRequest$ === "object");
 assert(typeof ListApprovedOriginsResponse$ === "object");
 assert(typeof ListAssociatedContactsRequest$ === "object");
@@ -4207,6 +4379,7 @@ assert(typeof MetricResultV2$ === "object");
 assert(typeof MetricSearchCriteria$ === "object");
 assert(typeof MetricSearchFilter$ === "object");
 assert(typeof MetricSummary$ === "object");
+assert(typeof MetricThreshold$ === "object");
 assert(typeof MetricV2$ === "object");
 assert(typeof MonitorContactRequest$ === "object");
 assert(typeof MonitorContactResponse$ === "object");
@@ -4374,6 +4547,10 @@ assert(typeof SearchableSegmentAttributes$ === "object");
 assert(typeof SearchableSegmentAttributesCriteria$ === "object");
 assert(typeof SearchAgentStatusesRequest$ === "object");
 assert(typeof SearchAgentStatusesResponse$ === "object");
+assert(typeof SearchAnalyticsDashboardsRequest$ === "object");
+assert(typeof SearchAnalyticsDashboardsResponse$ === "object");
+assert(typeof SearchAnalyticsWidgetsRequest$ === "object");
+assert(typeof SearchAnalyticsWidgetsResponse$ === "object");
 assert(typeof SearchAvailablePhoneNumbersRequest$ === "object");
 assert(typeof SearchAvailablePhoneNumbersResponse$ === "object");
 assert(typeof SearchContactEvaluationsRequest$ === "object");
@@ -4554,6 +4731,14 @@ assert(typeof UntagContactRequest$ === "object");
 assert(typeof UntagContactResponse$ === "object");
 assert(typeof UntagResourceRequest$ === "object");
 assert(typeof UpdateAgentStatusRequest$ === "object");
+assert(typeof UpdateAnalyticsDashboardContentRequest$ === "object");
+assert(typeof UpdateAnalyticsDashboardContentResponse$ === "object");
+assert(typeof UpdateAnalyticsDashboardMetadataRequest$ === "object");
+assert(typeof UpdateAnalyticsDashboardMetadataResponse$ === "object");
+assert(typeof UpdateAnalyticsWidgetContentRequest$ === "object");
+assert(typeof UpdateAnalyticsWidgetContentResponse$ === "object");
+assert(typeof UpdateAnalyticsWidgetMetadataRequest$ === "object");
+assert(typeof UpdateAnalyticsWidgetMetadataResponse$ === "object");
 assert(typeof UpdateAttachedFilesConfigurationRequest$ === "object");
 assert(typeof UpdateAttachedFilesConfigurationResponse$ === "object");
 assert(typeof UpdateAuthenticationProfileRequest$ === "object");
@@ -4734,7 +4919,17 @@ assert(typeof AgentStatusType === "object");
 assert(typeof AIAgentType === "object");
 assert(typeof AiUseCase === "object");
 assert(typeof AllowedUserAction === "object");
+assert(typeof AnalyticsBooleanConditionComparison === "object");
+assert(typeof AnalyticsDashboardStatus === "object");
+assert(typeof AnalyticsDashboardType === "object");
+assert(typeof AnalyticsMetricConditionComparison === "object");
 assert(typeof AnalyticsMode === "object");
+assert(typeof AnalyticsNumberConditionComparison === "object");
+assert(typeof AnalyticsStringConditionComparison === "object");
+assert(typeof AnalyticsWidgetSortDirection === "object");
+assert(typeof AnalyticsWidgetStatus === "object");
+assert(typeof AnalyticsWidgetType === "object");
+assert(typeof AnalyticsWidgetUnit === "object");
 assert(typeof AnsweringMachineDetectionStatus === "object");
 assert(typeof ApplicationType === "object");
 assert(typeof ArtifactStatus === "object");
@@ -4847,6 +5042,7 @@ assert(typeof MetricFilterBooleanConditionComparison === "object");
 assert(typeof MetricFilterNumberConditionComparison === "object");
 assert(typeof MetricFilterStringConditionComparison === "object");
 assert(typeof MetricStatus === "object");
+assert(typeof MetricThresholdComparison === "object");
 assert(typeof MetricType === "object");
 assert(typeof MetricUnit === "object");
 assert(typeof MonitorCapability === "object");
@@ -5015,6 +5211,8 @@ assert(typeof paginateGetCurrentUserData === "function");
 assert(typeof paginateGetMetricData === "function");
 assert(typeof paginateGetMetricDataV2 === "function");
 assert(typeof paginateListAgentStatuses === "function");
+assert(typeof paginateListAnalyticsDashboards === "function");
+assert(typeof paginateListAnalyticsWidgets === "function");
 assert(typeof paginateListApprovedOrigins === "function");
 assert(typeof paginateListAttachedFilesConfigurations === "function");
 assert(typeof paginateListAuthenticationProfiles === "function");
@@ -5080,6 +5278,8 @@ assert(typeof paginateListViews === "function");
 assert(typeof paginateListWorkspacePages === "function");
 assert(typeof paginateListWorkspaces === "function");
 assert(typeof paginateSearchAgentStatuses === "function");
+assert(typeof paginateSearchAnalyticsDashboards === "function");
+assert(typeof paginateSearchAnalyticsWidgets === "function");
 assert(typeof paginateSearchAvailablePhoneNumbers === "function");
 assert(typeof paginateSearchContactFlowModules === "function");
 assert(typeof paginateSearchContactFlows === "function");

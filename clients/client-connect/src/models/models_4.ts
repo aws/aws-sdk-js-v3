@@ -1,6 +1,10 @@
 // smithy-typescript generated code
 import type {
   AgentAvailabilityTimer,
+  AnalyticsDashboardStatus,
+  AnalyticsDashboardType,
+  AnalyticsWidgetStatus,
+  AnalyticsWidgetType,
   AnsweringMachineDetectionStatus,
   Channel,
   ConnectionType,
@@ -10,6 +14,8 @@ import type {
   ContactFlowStatus,
   ContactFlowType,
   ContactInitiationMethod,
+  DataTableAttributeValueType,
+  DataTableLockLevel,
   DisconnectOnCustomerExitParticipantType,
   EvaluationFormItemEnablementAction,
   EvaluationFormItemEnablementOperator,
@@ -47,8 +53,19 @@ import type {
   AgentStatusSearchFilter,
   AIAgent,
   AllowedCapabilities,
-  Application,
+  AnalyticsBooleanFilterCondition,
+  AnalyticsFilterOption,
+  AnalyticsMetricFilterCondition,
+  AnalyticsNumberFilterCondition,
+  AnalyticsStringFilterCondition,
+  AnalyticsTagFilterCondition,
+  AnalyticsTimeRangeSegment,
+  AnalyticsWidgetGrouping,
+  AnalyticsWidgetMetric,
+  AnalyticsWidgetSortOrder,
   Campaign,
+  CreatedByInfo,
+  DataTableLockVersion,
   Endpoint,
   EvaluationFormAutoEvaluationConfiguration,
   EvaluationFormItemEnablementExpression,
@@ -67,7 +84,6 @@ import type {
   ExtractionConfiguration,
   ExtractionDefinitionDisplay,
   FlowModule,
-  GranularAccessControlConfiguration,
   HoursOfOperationConfig,
   HoursOfOperationOverrideConfig,
   InputPredefinedAttributeConfiguration,
@@ -78,7 +94,7 @@ import type {
   OutboundEmailConfig,
   OutboundStrategy,
   PredefinedAttributeValues,
-  PreEvaluationFilters,
+  PrimaryValue,
   QuickConnectConfig,
   RecurrenceConfig,
   Reference,
@@ -86,12 +102,12 @@ import type {
   RuleAction,
   SingleSelectQuestionRuleCategoryAutomation,
   StringCondition,
-  TaskTemplateConstraints,
-  TaskTemplateContactHooks,
   UserInfo,
   UserProficiency,
+  Validation,
 } from "./models_0";
 import type {
+  Application,
   AttributeCondition,
   AutoAcceptConfig,
   CaseEntry,
@@ -104,15 +120,20 @@ import type {
   DisconnectDetails,
   EndpointInfo,
   Evaluation,
+  EvaluationNote,
   Expiry,
   GlobalResiliencyMetadata,
+  GranularAccessControlConfiguration,
   NextContactEntry,
   PersistentConnectionConfig,
   PhoneNumberConfig,
+  PreEvaluationFilters,
   QualityMetrics,
   QueueInfo,
   RecordingInfo,
   SyntheticCustomerConfiguration,
+  TaskTemplateConstraints,
+  TaskTemplateContactHooks,
   TaskTemplateDefaults,
   TaskTemplateField,
   TaskTemplateInfoV2,
@@ -128,6 +149,8 @@ import type {
 } from "./models_1";
 import type { ChannelsConfig, SignInConfig, TelephonyConfig } from "./models_2";
 import type {
+  AnalyticsDashboardSearchFilter,
+  AnalyticsWidgetSearchFilter,
   BooleanCondition,
   ChatMessage,
   ChatStreamingConfiguration,
@@ -143,8 +166,10 @@ import type {
   EmailAddressInfo,
   EmailAddressSearchFilter,
   EmailAttachment,
+  EvaluationAnswerInput,
   EvaluationFormSearchFilter,
   EvaluationSearchFilter,
+  EvaluatorUserUnion,
   HierarchyGroupCondition,
   HoursOfOperationSearchFilter,
   InboundAdditionalRecipients,
@@ -152,16 +177,13 @@ import type {
   ListCondition,
   MetricSearchFilter,
   NotificationSearchFilter,
-  NullableAdditionalRecipients,
   NumberCondition,
   ParticipantConfiguration,
   ParticipantDetails,
   PersistentChat,
   PromptSearchFilter,
-  QueueInfoInput,
   QueueSearchFilter,
   QuickConnectSearchFilter,
-  RoutingCriteriaInputStepExpiry,
   RoutingProfileSearchFilter,
   RulesSearchFilter,
   SecurityProfilesSearchFilter,
@@ -174,6 +196,829 @@ import type {
   WorkspaceAssociationSearchFilter,
   WorkspaceSearchFilter,
 } from "./models_3";
+
+/**
+ * The additional recipients of an outbound email that you can update. An empty list of `CcEmailAddresses` clears the existing CC
+ * recipients.
+ *
+ * @public
+ */
+export interface NullableAdditionalRecipients {
+  /**
+   * The additional CC email address recipients. You can specify up to 50 addresses. Provide an empty list to clear the existing CC
+   * recipients.
+   *
+   * @public
+   */
+  CcEmailAddresses?: EmailAddressInfo[] | undefined;
+}
+
+/**
+ * Information about a queue.
+ *
+ * @public
+ */
+export interface QueueInfoInput {
+  /**
+   * The identifier of the queue.
+   *
+   * @public
+   */
+  Id?: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface UpdateContactResponse {}
+
+/**
+ * @public
+ */
+export interface UpdateContactAttributesRequest {
+  /**
+   * The identifier of the contact. This is the identifier of the contact associated with the first interaction with the contact center.
+   *
+   * @public
+   */
+  InitialContactId: string | undefined;
+
+  /**
+   * The identifier of the Connect Customer instance. You can [find the instance
+   * ID](https://docs.aws.amazon.com/connect/latest/adminguide/find-instance-arn.html) in the Amazon Resource Name (ARN) of the instance.
+   *
+   * @public
+   */
+  InstanceId: string | undefined;
+
+  /**
+   * The Connect Customer attributes. These attributes can be accessed in flows just like any other contact attributes.
+   *
+   * You can have up to 32,768 UTF-8 bytes across all attributes for a contact. Attribute keys can include only alphanumeric, dash, and
+   * underscore characters.
+   *
+   * In the [Set contact attributes](https://docs.aws.amazon.com/connect/latest/adminguide/set-contact-attributes.html) block, when the
+   * attributes for a contact exceed 32 KB, the contact is routed down the Error branch of the flow. As a mitigation, consider the following
+   * options:
+   *
+   * - Remove unnecessary attributes by setting their values to empty.
+   * - If the attributes are only used in one flow and don't need to be referred to outside of that flow (for example, by a Lambda or
+   *   another flow), then use flow attributes. This way you aren't needlessly persisting the 32 KB of information from one flow to another.
+   *   For more information, see [Flow block: Set contact
+   *   attributes](https://docs.aws.amazon.com/connect/latest/adminguide/set-contact-attributes.html) in the *Connect Customer Administrator
+   *   Guide*.
+   *
+   * @public
+   */
+  Attributes: Record<string, string> | undefined;
+}
+
+/**
+ * @public
+ */
+export interface UpdateContactAttributesResponse {}
+
+/**
+ * @public
+ */
+export interface UpdateContactEvaluationRequest {
+  /**
+   * The identifier of the Connect Customer instance. You can [find the instance
+   * ID](https://docs.aws.amazon.com/connect/latest/adminguide/find-instance-arn.html) in the Amazon Resource Name (ARN) of the instance.
+   *
+   * @public
+   */
+  InstanceId: string | undefined;
+
+  /**
+   * A unique identifier for the contact evaluation.
+   *
+   * @public
+   */
+  EvaluationId: string | undefined;
+
+  /**
+   * A map of question identifiers to answer value.
+   *
+   * @public
+   */
+  Answers?: Record<string, EvaluationAnswerInput> | undefined;
+
+  /**
+   * A map of question identifiers to note value.
+   *
+   * @public
+   */
+  Notes?: Record<string, EvaluationNote> | undefined;
+
+  /**
+   * The ID of the user who updated the contact evaluation.
+   *
+   * @public
+   */
+  UpdatedBy?: EvaluatorUserUnion | undefined;
+}
+
+/**
+ * @public
+ */
+export interface UpdateContactEvaluationResponse {
+  /**
+   * A unique identifier for the contact evaluation.
+   *
+   * @public
+   */
+  EvaluationId: string | undefined;
+
+  /**
+   * The Amazon Resource Name (ARN) for the contact evaluation resource.
+   *
+   * @public
+   */
+  EvaluationArn: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface UpdateContactFlowAliasRequest {
+  /**
+   * The identifier of the Connect Customer instance. You can [find the instance
+   * ID](https://docs.aws.amazon.com/connect/latest/adminguide/find-instance-arn.html) in the Amazon Resource Name (ARN) of the instance.
+   *
+   * @public
+   */
+  InstanceId: string | undefined;
+
+  /**
+   * The identifier of the flow.
+   *
+   * @public
+   */
+  ContactFlowId: string | undefined;
+
+  /**
+   * The identifier of the alias.
+   *
+   * @public
+   */
+  AliasId: string | undefined;
+
+  /**
+   * The name of the alias.
+   *
+   * @public
+   */
+  Name?: string | undefined;
+
+  /**
+   * The description of the alias.
+   *
+   * @public
+   */
+  Description?: string | undefined;
+
+  /**
+   * The version of the flow.
+   *
+   * @public
+   */
+  ContactFlowVersion?: number | undefined;
+}
+
+/**
+ * @public
+ */
+export interface UpdateContactFlowAliasResponse {}
+
+/**
+ * @public
+ */
+export interface UpdateContactFlowContentRequest {
+  /**
+   * The identifier of the Connect Customer instance.
+   *
+   * @public
+   */
+  InstanceId: string | undefined;
+
+  /**
+   * The identifier of the flow.
+   *
+   * @public
+   */
+  ContactFlowId: string | undefined;
+
+  /**
+   * The JSON string that represents the content of the flow. For an example, see [Example flow in Connect Customer Flow
+   * language](https://docs.aws.amazon.com/connect/latest/APIReference/flow-language-example.html).
+   *
+   * Length Constraints: Minimum length of 1. Maximum length of 256000.
+   *
+   * @public
+   */
+  Content: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface UpdateContactFlowContentResponse {}
+
+/**
+ * @public
+ */
+export interface UpdateContactFlowMetadataRequest {
+  /**
+   * The identifier of the Connect Customer instance. You can [find the instance
+   * ID](https://docs.aws.amazon.com/connect/latest/adminguide/find-instance-arn.html) in the Amazon Resource Name (ARN) of the instance.
+   *
+   * @public
+   */
+  InstanceId: string | undefined;
+
+  /**
+   * The identifier of the flow.
+   *
+   * @public
+   */
+  ContactFlowId: string | undefined;
+
+  /**
+   * The name of the flow.
+   *
+   * @public
+   */
+  Name?: string | undefined;
+
+  /**
+   * The description of the flow.
+   *
+   * @public
+   */
+  Description?: string | undefined;
+
+  /**
+   * The state of flow.
+   *
+   * @public
+   */
+  ContactFlowState?: ContactFlowState | undefined;
+}
+
+/**
+ * @public
+ */
+export interface UpdateContactFlowMetadataResponse {}
+
+/**
+ * @public
+ */
+export interface UpdateContactFlowModuleAliasRequest {
+  /**
+   * The identifier of the Connect Customer instance. You can [find the instance
+   * ID](https://docs.aws.amazon.com/connect/latest/adminguide/find-instance-arn.html) in the Amazon Resource Name (ARN) of the instance.
+   *
+   * @public
+   */
+  InstanceId: string | undefined;
+
+  /**
+   * The identifier of the flow module.
+   *
+   * @public
+   */
+  ContactFlowModuleId: string | undefined;
+
+  /**
+   * The identifier of the alias.
+   *
+   * @public
+   */
+  AliasId: string | undefined;
+
+  /**
+   * The name of the alias.
+   *
+   * @public
+   */
+  Name?: string | undefined;
+
+  /**
+   * The description of the alias.
+   *
+   * @public
+   */
+  Description?: string | undefined;
+
+  /**
+   * The version of the flow module.
+   *
+   * @public
+   */
+  ContactFlowModuleVersion?: number | undefined;
+}
+
+/**
+ * @public
+ */
+export interface UpdateContactFlowModuleAliasResponse {}
+
+/**
+ * @public
+ */
+export interface UpdateContactFlowModuleContentRequest {
+  /**
+   * The identifier of the Connect Customer instance. You can [find the instance
+   * ID](https://docs.aws.amazon.com/connect/latest/adminguide/find-instance-arn.html) in the Amazon Resource Name (ARN) of the instance.
+   *
+   * @public
+   */
+  InstanceId: string | undefined;
+
+  /**
+   * The identifier of the flow module.
+   *
+   * @public
+   */
+  ContactFlowModuleId: string | undefined;
+
+  /**
+   * The JSON string that represents the content of the flow. For an example, see [Example flow in Connect Customer Flow
+   * language](https://docs.aws.amazon.com/connect/latest/APIReference/flow-language-example.html).
+   *
+   * @public
+   */
+  Content?: string | undefined;
+
+  /**
+   * Serialized JSON string of the flow module Settings schema.
+   *
+   * @public
+   */
+  Settings?: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface UpdateContactFlowModuleContentResponse {}
+
+/**
+ * @public
+ */
+export interface UpdateContactFlowModuleMetadataRequest {
+  /**
+   * The identifier of the Connect Customer instance. You can [find the instance
+   * ID](https://docs.aws.amazon.com/connect/latest/adminguide/find-instance-arn.html) in the Amazon Resource Name (ARN) of the instance.
+   *
+   * @public
+   */
+  InstanceId: string | undefined;
+
+  /**
+   * The identifier of the flow module.
+   *
+   * @public
+   */
+  ContactFlowModuleId: string | undefined;
+
+  /**
+   * The name of the flow module.
+   *
+   * @public
+   */
+  Name?: string | undefined;
+
+  /**
+   * The description of the flow module.
+   *
+   * @public
+   */
+  Description?: string | undefined;
+
+  /**
+   * The state of flow module.
+   *
+   * @public
+   */
+  State?: ContactFlowModuleState | undefined;
+}
+
+/**
+ * @public
+ */
+export interface UpdateContactFlowModuleMetadataResponse {}
+
+/**
+ * @public
+ */
+export interface UpdateContactFlowNameRequest {
+  /**
+   * The identifier of the Connect Customer instance.
+   *
+   * @public
+   */
+  InstanceId: string | undefined;
+
+  /**
+   * The identifier of the flow.
+   *
+   * @public
+   */
+  ContactFlowId: string | undefined;
+
+  /**
+   * The name of the flow.
+   *
+   * @public
+   */
+  Name?: string | undefined;
+
+  /**
+   * The description of the flow.
+   *
+   * @public
+   */
+  Description?: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface UpdateContactFlowNameResponse {}
+
+/**
+ * Specify whether this routing criteria step should apply for only a limited amount of time, or if it should never expire.
+ *
+ * @public
+ */
+export interface RoutingCriteriaInputStepExpiry {
+  /**
+   * The number of seconds that the contact will be routed only to agents matching this routing step, if expiry was configured for this
+   * routing step.
+   *
+   * @public
+   */
+  DurationInSeconds?: number | undefined;
+}
+
+/**
+ * @public
+ */
+export interface UpdateContactRoutingDataResponse {}
+
+/**
+ * @public
+ */
+export interface UpdateContactScheduleRequest {
+  /**
+   * The identifier of the Connect Customer instance. You can [find the instance
+   * ID](https://docs.aws.amazon.com/connect/latest/adminguide/find-instance-arn.html) in the Amazon Resource Name (ARN) of the instance.
+   *
+   * @public
+   */
+  InstanceId: string | undefined;
+
+  /**
+   * The identifier of the contact.
+   *
+   * @public
+   */
+  ContactId: string | undefined;
+
+  /**
+   * The timestamp, in Unix Epoch seconds format, at which to start running the inbound flow. The scheduled time cannot be in the past. It
+   * must be within up to 6 days in future.
+   *
+   * @public
+   */
+  ScheduledTime: Date | undefined;
+}
+
+/**
+ * @public
+ */
+export interface UpdateContactScheduleResponse {}
+
+/**
+ * @public
+ */
+export interface UpdateContactTaskTemplateRequest {
+  /**
+   * The identifier of the Connect Customer instance. You can [find the instance
+   * ID](https://docs.aws.amazon.com/connect/latest/adminguide/find-instance-arn.html) in the Amazon Resource Name (ARN) of the instance.
+   *
+   * @public
+   */
+  InstanceId: string | undefined;
+
+  /**
+   * A unique identifier for the task template. For more information about task templates, see [Task
+   * templates](https://docs.aws.amazon.com/connect/latest/adminguide/task-templates.html) in the *Connect Customer Administrator Guide*.
+   *
+   * @public
+   */
+  TaskTemplateId: string | undefined;
+
+  /**
+   * The identifier of the contact in this instance of Connect Customer.
+   *
+   * @public
+   */
+  ContactId: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface UpdateContactTaskTemplateResponse {}
+
+/**
+ * @public
+ */
+export interface UpdateCrossRegionRoutingRequest {
+  /**
+   * The identifier of the Connect Customer instance. You can [find the instance
+   * ID](https://docs.aws.amazon.com/connect/latest/adminguide/find-instance-arn.html) in the Amazon Resource Name (ARN) of the instance.
+   *
+   * @public
+   */
+  InstanceId: string | undefined;
+
+  /**
+   * Set to `true` to disable cross-region routing for all Regions associated with this instance. Set to `false` to re-enable cross-region
+   * routing.
+   *
+   * @public
+   */
+  IsolatedAll: boolean | undefined;
+}
+
+/**
+ * @public
+ */
+export interface UpdateCrossRegionRoutingResponse {}
+
+/**
+ * @public
+ */
+export interface UpdateDataTableAttributeRequest {
+  /**
+   * The unique identifier for the Amazon Connect instance.
+   *
+   * @public
+   */
+  InstanceId: string | undefined;
+
+  /**
+   * The unique identifier for the data table. Must also accept the table ARN with or without a version alias.
+   *
+   * @public
+   */
+  DataTableId: string | undefined;
+
+  /**
+   * The current name of the attribute to update. Used as an identifier since attribute names can be changed.
+   *
+   * @public
+   */
+  AttributeName: string | undefined;
+
+  /**
+   * The new name for the attribute. Must conform to Connect human readable string specification and be unique within the data table.
+   *
+   * @public
+   */
+  Name: string | undefined;
+
+  /**
+   * The updated value type for the attribute. When changing value types, existing values are not deleted but may return default values if
+   * incompatible.
+   *
+   * @public
+   */
+  ValueType: DataTableAttributeValueType | undefined;
+
+  /**
+   * The updated description for the attribute.
+   *
+   * @public
+   */
+  Description?: string | undefined;
+
+  /**
+   * Whether the attribute should be treated as a primary key. Converting to primary attribute requires existing values to maintain
+   * uniqueness.
+   *
+   * @public
+   */
+  Primary?: boolean | undefined;
+
+  /**
+   * The updated validation rules for the attribute. Changes do not affect existing values until they are modified.
+   *
+   * @public
+   */
+  Validation?: Validation | undefined;
+}
+
+/**
+ * @public
+ */
+export interface UpdateDataTableAttributeResponse {
+  /**
+   * The trimmed name and identifier for the updated attribute.
+   *
+   * @public
+   */
+  Name: string | undefined;
+
+  /**
+   * The new lock version for the attribute after the update.
+   *
+   * @public
+   */
+  LockVersion: DataTableLockVersion | undefined;
+}
+
+/**
+ * @public
+ */
+export interface UpdateDataTableMetadataRequest {
+  /**
+   * The unique identifier for the Amazon Connect instance.
+   *
+   * @public
+   */
+  InstanceId: string | undefined;
+
+  /**
+   * The unique identifier for the data table. Must also accept the table ARN with or without a version alias. If the version is provided as
+   * part of the identifier or ARN, the version must be $LATEST. Providing any other alias fails with an error.
+   *
+   * @public
+   */
+  DataTableId: string | undefined;
+
+  /**
+   * The updated name for the data table. Must conform to Connect human readable string specification and have 1-127 characters. Must be
+   * unique for the instance using case-insensitive comparison.
+   *
+   * @public
+   */
+  Name: string | undefined;
+
+  /**
+   * The updated description for the data table. Must conform to Connect human readable string specification and have 0-250 characters.
+   *
+   * @public
+   */
+  Description?: string | undefined;
+
+  /**
+   * The updated value lock level for the data table. One of DATA_TABLE, PRIMARY_VALUE, ATTRIBUTE, VALUE, and NONE.
+   *
+   * @public
+   */
+  ValueLockLevel: DataTableLockLevel | undefined;
+
+  /**
+   * The updated IANA timezone identifier to use when resolving time based dynamic values.
+   *
+   * @public
+   */
+  TimeZone: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface UpdateDataTableMetadataResponse {
+  /**
+   * The new lock version for the data table after the update.
+   *
+   * @public
+   */
+  LockVersion: DataTableLockVersion | undefined;
+}
+
+/**
+ * @public
+ */
+export interface UpdateDataTablePrimaryValuesRequest {
+  /**
+   * The unique identifier for the Amazon Connect instance.
+   *
+   * @public
+   */
+  InstanceId: string | undefined;
+
+  /**
+   * The unique identifier for the data table. Must also accept the table ARN with or without a version alias. If the version is provided as
+   * part of the identifier or ARN, the version must be one of the two available system managed aliases, $SAVED or $LATEST.
+   *
+   * @public
+   */
+  DataTableId: string | undefined;
+
+  /**
+   * The current primary values for the record. Required and must include values for all primary attributes. Fails if the table has primary
+   * attributes and some primary values are omitted.
+   *
+   * @public
+   */
+  PrimaryValues: PrimaryValue[] | undefined;
+
+  /**
+   * The new primary values for the record. Required and must include values for all primary attributes. The combination must be unique
+   * within the table.
+   *
+   * @public
+   */
+  NewPrimaryValues: PrimaryValue[] | undefined;
+
+  /**
+   * The lock version information required for optimistic locking to prevent concurrent modifications.
+   *
+   * @public
+   */
+  LockVersion: DataTableLockVersion | undefined;
+}
+
+/**
+ * @public
+ */
+export interface UpdateDataTablePrimaryValuesResponse {
+  /**
+   * The updated lock version information for the data table and affected components after the primary values change.
+   *
+   * @public
+   */
+  LockVersion: DataTableLockVersion | undefined;
+}
+
+/**
+ * @public
+ */
+export interface UpdateEmailAddressMetadataRequest {
+  /**
+   * The identifier of the Connect Customer instance. You can [find the instance
+   * ID](https://docs.aws.amazon.com/connect/latest/adminguide/find-instance-arn.html) in the Amazon Resource Name (ARN) of the instance.
+   *
+   * @public
+   */
+  InstanceId: string | undefined;
+
+  /**
+   * The identifier of the email address.
+   *
+   * @public
+   */
+  EmailAddressId: string | undefined;
+
+  /**
+   * The description of the email address.
+   *
+   * @public
+   */
+  Description?: string | undefined;
+
+  /**
+   * The display name of email address.
+   *
+   * @public
+   */
+  DisplayName?: string | undefined;
+
+  /**
+   * A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If not provided, the Amazon Web Services
+   * SDK populates this field. For more information about idempotency, see [Making retries safe with idempotent
+   * APIs](https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/).
+   *
+   * @public
+   */
+  ClientToken?: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface UpdateEmailAddressMetadataResponse {
+  /**
+   * The identifier of the email address.
+   *
+   * @public
+   */
+  EmailAddressId?: string | undefined;
+
+  /**
+   * The Amazon Resource Name (ARN) of the email address.
+   *
+   * @public
+   */
+  EmailAddressArn?: string | undefined;
+}
 
 /**
  * @public
@@ -2719,6 +3564,138 @@ export interface AgentStatusSearchCriteria {
 }
 
 /**
+ * The search criteria to be used to return analytics dashboards.
+ *
+ * @public
+ */
+export interface AnalyticsDashboardSearchCriteria {
+  /**
+   * A list of conditions which would be applied together with an `OR` condition.
+   *
+   * @public
+   */
+  OrConditions?: AnalyticsDashboardSearchCriteria[] | undefined;
+
+  /**
+   * A list of conditions which would be applied together with an `AND` condition.
+   *
+   * @public
+   */
+  AndConditions?: AnalyticsDashboardSearchCriteria[] | undefined;
+
+  /**
+   * A leaf node condition which can be used to specify a string condition.
+   *
+   * > **Note:** The currently supported values for `FieldName` are `name`, `description`, `status`, `type`, `createdUser`,
+   * > `lastModifiedUser`, and `ownerId`.
+   *
+   * @public
+   */
+  StringCondition?: StringCondition | undefined;
+
+  /**
+   * A leaf node condition which can be used to specify a date and time condition.
+   *
+   * @public
+   */
+  DateTimeCondition?: DateTimeCondition | undefined;
+}
+
+/**
+ * Filter criteria. Combine conditions with `AndConditions` and `OrConditions`. Set one condition type, or one combination, per criteria.
+ *
+ * @public
+ */
+export interface AnalyticsFilterSearchCriteria {
+  /**
+   * Criteria of which at least one must match.
+   *
+   * @public
+   */
+  OrConditions?: AnalyticsFilterSearchCriteria[] | undefined;
+
+  /**
+   * Criteria that must all match.
+   *
+   * @public
+   */
+  AndConditions?: AnalyticsFilterSearchCriteria[] | undefined;
+
+  /**
+   * A condition on a number value.
+   *
+   * @public
+   */
+  NumberCondition?: AnalyticsNumberFilterCondition | undefined;
+
+  /**
+   * A condition on a string value.
+   *
+   * @public
+   */
+  StringCondition?: AnalyticsStringFilterCondition | undefined;
+
+  /**
+   * A condition on a boolean value.
+   *
+   * @public
+   */
+  BooleanCondition?: AnalyticsBooleanFilterCondition | undefined;
+
+  /**
+   * A condition on a metric value.
+   *
+   * @public
+   */
+  MetricCondition?: AnalyticsMetricFilterCondition | undefined;
+
+  /**
+   * A condition on resource tags.
+   *
+   * @public
+   */
+  TagCondition?: AnalyticsTagFilterCondition | undefined;
+}
+
+/**
+ * The search criteria to be used to return analytics widgets.
+ *
+ * @public
+ */
+export interface AnalyticsWidgetSearchCriteria {
+  /**
+   * A list of conditions which would be applied together with an `OR` condition.
+   *
+   * @public
+   */
+  OrConditions?: AnalyticsWidgetSearchCriteria[] | undefined;
+
+  /**
+   * A list of conditions which would be applied together with an `AND` condition.
+   *
+   * @public
+   */
+  AndConditions?: AnalyticsWidgetSearchCriteria[] | undefined;
+
+  /**
+   * A leaf node condition which can be used to specify a string condition.
+   *
+   * > **Note:** The currently supported values for `FieldName` are `name`, `description`, `status`, `type`, `createdUser`, and
+   * > `lastModifiedUser`.
+   *
+   * @public
+   */
+  StringCondition?: StringCondition | undefined;
+
+  /**
+   * A leaf node condition which can be used to specify a date and time condition.
+   *
+   * @public
+   */
+  DateTimeCondition?: DateTimeCondition | undefined;
+}
+
+/**
  * The search criteria to be used to return flow modules.
  *
  * @public
@@ -3724,6 +4701,55 @@ export namespace EvaluationFormSingleSelectQuestionAutomationOption {
 }
 
 /**
+ * A data segment. A data segment has a time range or filters, which the metrics in a widget read from.
+ *
+ * @public
+ */
+export interface AnalyticsDataSegment {
+  /**
+   * The identifier of the data segment. Valid values: `Initial` | `Benchmark`.
+   *
+   * @public
+   */
+  Id?: string | undefined;
+
+  /**
+   * The time range of the data segment.
+   *
+   * @public
+   */
+  TimeRange?: AnalyticsTimeRangeSegment | undefined;
+
+  /**
+   * The filters of the data segment.
+   *
+   * @public
+   */
+  Filters?: AnalyticsFilterSearchCriteria | undefined;
+}
+
+/**
+ * Overrides for the metric configuration of a linked saved widget.
+ *
+ * @public
+ */
+export interface AnalyticsMetricConfigurationOverrides {
+  /**
+   * The sort order to use instead of the sort order of the saved widget.
+   *
+   * @public
+   */
+  SortOrder?: AnalyticsWidgetSortOrder | undefined;
+
+  /**
+   * The filters to use instead of the filters of the saved widget.
+   *
+   * @public
+   */
+  Filters?: AnalyticsFilterSearchCriteria | undefined;
+}
+
+/**
  * Step defines the list of agents to be routed or route based on the agent requirements such as ProficiencyLevel, Name, or Value.
  *
  * @public
@@ -3783,6 +4809,90 @@ export interface SearchAgentStatusesRequest {
    * @public
    */
   SearchCriteria?: AgentStatusSearchCriteria | undefined;
+}
+
+/**
+ * @public
+ */
+export interface SearchAnalyticsDashboardsRequest {
+  /**
+   * The identifier of the Connect Customer instance. You can [find the instance
+   * ID](https://docs.aws.amazon.com/connect/latest/adminguide/find-instance-arn.html) in the Amazon Resource Name (ARN) of the instance.
+   *
+   * @public
+   */
+  InstanceId: string | undefined;
+
+  /**
+   * The token for the next set of results. Use the value returned in the previous response in the next request to retrieve the next set of
+   * results.
+   *
+   * @public
+   */
+  NextToken?: string | undefined;
+
+  /**
+   * The maximum number of results to return per page.
+   *
+   * @public
+   */
+  MaxResults?: number | undefined;
+
+  /**
+   * Filters to be applied to search results.
+   *
+   * @public
+   */
+  SearchFilter?: AnalyticsDashboardSearchFilter | undefined;
+
+  /**
+   * The search criteria to be used to return dashboards.
+   *
+   * @public
+   */
+  SearchCriteria?: AnalyticsDashboardSearchCriteria | undefined;
+}
+
+/**
+ * @public
+ */
+export interface SearchAnalyticsWidgetsRequest {
+  /**
+   * The identifier of the Connect Customer instance. You can [find the instance
+   * ID](https://docs.aws.amazon.com/connect/latest/adminguide/find-instance-arn.html) in the Amazon Resource Name (ARN) of the instance.
+   *
+   * @public
+   */
+  InstanceId: string | undefined;
+
+  /**
+   * The token for the next set of results. Use the value returned in the previous response in the next request to retrieve the next set of
+   * results.
+   *
+   * @public
+   */
+  NextToken?: string | undefined;
+
+  /**
+   * The maximum number of results to return per page.
+   *
+   * @public
+   */
+  MaxResults?: number | undefined;
+
+  /**
+   * Filters to be applied to search results.
+   *
+   * @public
+   */
+  SearchFilter?: AnalyticsWidgetSearchFilter | undefined;
+
+  /**
+   * The search criteria to be used to return widgets.
+   *
+   * @public
+   */
+  SearchCriteria?: AnalyticsWidgetSearchCriteria | undefined;
 }
 
 /**
@@ -5097,7 +6207,7 @@ export interface StartChatContactRequest {
   PersistentChat?: PersistentChat | undefined;
 
   /**
-   * The unique identifier for an Connect Customer contact. This identifier is related to the chat starting.
+   * The unique identifier for a Connect Customer contact. This identifier is related to the chat starting.
    *
    * > **Note:** You cannot provide data for both RelatedContactId and PersistentChat.
    *
@@ -5388,7 +6498,7 @@ export interface StartOutboundChatContactRequest {
   InitialTemplatedSystemMessage?: TemplatedMessageConfig | undefined;
 
   /**
-   * The unique identifier for an Connect Customer contact. This identifier is related to the contact starting.
+   * The unique identifier for a Connect Customer contact. This identifier is related to the contact starting.
    *
    * @public
    */
@@ -5621,7 +6731,7 @@ export interface StartWebRTCContactRequest {
   ParticipantDetails: ParticipantDetails | undefined;
 
   /**
-   * The unique identifier for an Connect Customer contact. This identifier is related to the contact starting.
+   * The unique identifier for a Connect Customer contact. This identifier is related to the contact starting.
    *
    * @public
    */
@@ -6019,6 +7129,234 @@ export interface EvaluationFormQuestion {
 }
 
 /**
+ * The metric configuration of a widget.
+ *
+ * @public
+ */
+export interface AnalyticsWidgetMetricConfiguration {
+  /**
+   * The metrics shown in the widget.
+   *
+   * @public
+   */
+  Metrics: AnalyticsWidgetMetric[] | undefined;
+
+  /**
+   * The data segments of the widget.
+   *
+   * @public
+   */
+  DataSegments?: AnalyticsDataSegment[] | undefined;
+
+  /**
+   * The groupings of the widget data.
+   *
+   * @public
+   */
+  Groupings?: AnalyticsWidgetGrouping[] | undefined;
+
+  /**
+   * The sort order of the widget data.
+   *
+   * @public
+   */
+  SortOrder?: AnalyticsWidgetSortOrder | undefined;
+
+  /**
+   * The filters applied to the widget data.
+   *
+   * @public
+   */
+  Filters?: AnalyticsFilterSearchCriteria | undefined;
+
+  /**
+   * The default resource type of the widget.
+   *
+   * @public
+   */
+  DefaultResourceType?: string | undefined;
+}
+
+/**
+ * Contains the full definition of an analytics widget.
+ *
+ * @public
+ */
+export interface AnalyticsWidgetDefinition {
+  /**
+   * The Amazon Resource Name (ARN) of the widget.
+   *
+   * @public
+   */
+  Arn: string | undefined;
+
+  /**
+   * The identifier of the widget.
+   *
+   * @public
+   */
+  Id: string | undefined;
+
+  /**
+   * The name of the widget.
+   *
+   * @public
+   */
+  Name: string | undefined;
+
+  /**
+   * The description of the widget.
+   *
+   * @public
+   */
+  Description?: string | undefined;
+
+  /**
+   * The status of the widget. Valid values: `PUBLISHED` | `SAVED`.
+   *
+   * @public
+   */
+  Status: AnalyticsWidgetStatus | undefined;
+
+  /**
+   * The type of the widget. Valid values: `CUSTOMER_MANAGED` | `AWS_MANAGED`.
+   *
+   * @public
+   */
+  Type: AnalyticsWidgetType | undefined;
+
+  /**
+   * The category of the widget.
+   *
+   * @public
+   */
+  Category?: string | undefined;
+
+  /**
+   * The presentation of the widget, as a JSON string.
+   *
+   * - `Type`: The presentation type for the widget. Valid values are: `SUMMARY_ROW` | `TABLE` | `CHART`.
+   *
+   *   Required: Yes
+   * - `ColSpan`: The column span of the widget.
+   *
+   *   Valid Range: Minimum value of 1. Maximum value of 6.
+   *
+   *   Required: Yes
+   * - `RowSpan`: The row span of the widget.
+   *
+   *   Valid Range: Minimum value of 1. Maximum value of 100.
+   *
+   *   Required: Yes
+   * - `PageSize`: The page size of the widget, for a `TABLE` or `CHART` type.
+   *
+   *   Valid Range: Minimum value of 1. Maximum value of 200.
+   *
+   *   Required: No
+   * - `Layout`: The layout for the widget. It applies to type `CHART`. Valid values are: `VERTICAL` | `HORIZONTAL`. It defaults to
+   *   `VERTICAL`.
+   *
+   *   Required: No
+   * - `StackingProperties`: The stacking properties for the widget, which enables series stacking. It applies to type `CHART`. It includes
+   *   the following:
+   *
+   *   - `Id`: The identifier of the second grouping set to enable stacking on.
+   *
+   *   Required: No
+   * - `Mark`: The mark applied to all data for the widget. It applies to type `CHART`. Valid values are: `BAR` | `LINE`.
+   *
+   *   Required: No
+   * - `ExpandAll`: The display setting for rows to be all expanded, for a `TABLE` type. Valid values are: `true` | `false`. It defaults to
+   *   `false`.
+   *
+   *   Required: No
+   * - `Annotations`: The annotations for the widget. It applies to type `CHART`. It includes the following:
+   *
+   *   - `Mark`: The mark for the annotation. Valid values are: `LINE`.
+   *
+   *     Required: Yes
+   *   - `AnnotationType`: The type for the annotation. Valid values are:
+   *
+   *     - `LAST_UPDATE`: The most recent metric update. Useful for intraday timeseries charts.
+   *
+   *     Required: Yes
+   *   - `Points`: The points for the annotation. It includes the following:
+   *
+   *     - `X`: The point on the x-axis. Can be set to `\{now\}` for when `LAST_UPDATE` is set for the type.
+   *
+   *     Required: Yes
+   *
+   *   Required: No
+   *
+   * @public
+   */
+  Presentation: string | undefined;
+
+  /**
+   * The metric configuration of the widget.
+   *
+   * @public
+   */
+  MetricConfiguration: AnalyticsWidgetMetricConfiguration | undefined;
+
+  /**
+   * The timestamp of when the widget was created.
+   *
+   * @public
+   */
+  CreatedTime?: Date | undefined;
+
+  /**
+   * The user or identity that created the widget.
+   *
+   * @public
+   */
+  CreatedUser?: CreatedByInfo | undefined;
+
+  /**
+   * The Region where the widget was last modified.
+   *
+   * @public
+   */
+  LastModifiedRegion?: string | undefined;
+
+  /**
+   * The timestamp of when the widget was last modified.
+   *
+   * @public
+   */
+  LastModifiedTime?: Date | undefined;
+
+  /**
+   * The user or identity that last modified the widget.
+   *
+   * @public
+   */
+  LastModifiedUser?: CreatedByInfo | undefined;
+
+  /**
+   * The template type that the widget was created from. This is mostly relevant for Amazon Web Services managed widget templates.
+   *
+   * @public
+   */
+  TemplateType?: string | undefined;
+
+  /**
+   * The template version that the widget was created from. This is mostly relevant for Amazon Web Services managed widget templates.
+   *
+   * @public
+   */
+  TemplateVersion?: number | undefined;
+
+  /**
+   * The tags used to organize, track, or control access for this resource. For example, \{ "Tags": \{"key1":"value1", "key2":"value2"\} \}.
+   *
+   * @public
+   */
+  Tags?: Record<string, string> | undefined;
+}
+
+/**
  * Contains information about a contact.
  *
  * @public
@@ -6095,7 +7433,8 @@ export interface Contact {
   QueueInfo?: QueueInfo | undefined;
 
   /**
-   * Information about the agent who accepted the contact.
+   * This field contains information about the agent who connected to the contact or, for outbound campaign contacts in preview dialing
+   * mode, the agent who accepted the contact.
    *
    * @public
    */
@@ -6403,6 +7742,133 @@ export interface Contact {
 }
 
 /**
+ * @public
+ */
+export interface CreateAnalyticsWidgetRequest {
+  /**
+   * The identifier of the Connect Customer instance. You can [find the instance
+   * ID](https://docs.aws.amazon.com/connect/latest/adminguide/find-instance-arn.html) in the Amazon Resource Name (ARN) of the instance.
+   *
+   * @public
+   */
+  InstanceId: string | undefined;
+
+  /**
+   * The name of the widget.
+   *
+   * @public
+   */
+  Name: string | undefined;
+
+  /**
+   * The description of the widget.
+   *
+   * @public
+   */
+  Description?: string | undefined;
+
+  /**
+   * The status of the widget. Valid values: `PUBLISHED` | `SAVED`. Set to `PUBLISHED` to make the widget available for use in dashboards,
+   * or `SAVED` to keep it in draft state.
+   *
+   * @public
+   */
+  Status: AnalyticsWidgetStatus | undefined;
+
+  /**
+   * The presentation of the widget, as a JSON string.
+   *
+   * @public
+   */
+  Presentation: string | undefined;
+
+  /**
+   * The metric configuration of the widget, including its metrics, groupings, data segments, sort order, and filters.
+   *
+   * @public
+   */
+  MetricConfiguration: AnalyticsWidgetMetricConfiguration | undefined;
+
+  /**
+   * The tags used to organize, track, or control access for this resource. For example, \{ "Tags": \{"key1":"value1", "key2":"value2"\} \}.
+   *
+   * @public
+   */
+  Tags?: Record<string, string> | undefined;
+
+  /**
+   * The template type that the widget is created from. This is mostly relevant for Amazon Web Services managed widget templates.
+   *
+   * @public
+   */
+  TemplateType?: string | undefined;
+
+  /**
+   * The template version that the widget is created from. This is mostly relevant for Amazon Web Services managed widget templates.
+   *
+   * @public
+   */
+  TemplateVersion?: number | undefined;
+
+  /**
+   * A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If not provided, the Amazon Web Services
+   * SDK populates this field. For more information about idempotency, see [Making retries safe with idempotent
+   * APIs](https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/).
+   *
+   * @public
+   */
+  ClientToken?: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface UpdateAnalyticsWidgetContentRequest {
+  /**
+   * The identifier of the Connect Customer instance. You can [find the instance
+   * ID](https://docs.aws.amazon.com/connect/latest/adminguide/find-instance-arn.html) in the Amazon Resource Name (ARN) of the instance.
+   *
+   * @public
+   */
+  InstanceId: string | undefined;
+
+  /**
+   * The identifier of the widget to update.
+   *
+   * @public
+   */
+  WidgetId: string | undefined;
+
+  /**
+   * The updated presentation of the widget, as a JSON string.
+   *
+   * @public
+   */
+  Presentation?: string | undefined;
+
+  /**
+   * The updated metric configuration of the widget.
+   *
+   * @public
+   */
+  MetricConfiguration?: AnalyticsWidgetMetricConfiguration | undefined;
+
+  /**
+   * The updated template type of the widget. This is mostly relevant for Amazon Web Services managed widget templates.
+   *
+   * @public
+   */
+  TemplateType?: string | undefined;
+
+  /**
+   * The updated template version of the widget. This is mostly relevant for Amazon Web Services managed widget templates.
+   *
+   * @public
+   */
+  TemplateVersion?: number | undefined;
+}
+
+/**
  * Information of returned contact.
  *
  * @public
@@ -6532,6 +7998,75 @@ export interface ContactSearchSummary {
 }
 
 /**
+ * The metric configuration of a dashboard widget. An inline widget sets `Metrics` and the other fields. A linked saved widget sets only
+ * `Overrides`.
+ *
+ * @public
+ */
+export interface AnalyticsDashboardMetricConfiguration {
+  /**
+   * The data segments of the widget.
+   *
+   * @public
+   */
+  DataSegments?: AnalyticsDataSegment[] | undefined;
+
+  /**
+   * The groupings of the widget data.
+   *
+   * @public
+   */
+  Groupings?: AnalyticsWidgetGrouping[] | undefined;
+
+  /**
+   * The metrics shown in the widget.
+   *
+   * @public
+   */
+  Metrics?: AnalyticsWidgetMetric[] | undefined;
+
+  /**
+   * The sort order of the widget data.
+   *
+   * @public
+   */
+  SortOrder?: AnalyticsWidgetSortOrder | undefined;
+
+  /**
+   * The filters applied to the widget data.
+   *
+   * @public
+   */
+  Filters?: AnalyticsFilterSearchCriteria | undefined;
+
+  /**
+   * The default resource type of the widget.
+   *
+   * @public
+   */
+  DefaultResourceType?: string | undefined;
+
+  /**
+   * Overrides for the metric configuration of a linked saved widget.
+   *
+   * @public
+   */
+  Overrides?: AnalyticsMetricConfigurationOverrides | undefined;
+}
+
+/**
+ * @public
+ */
+export interface DescribeAnalyticsWidgetResponse {
+  /**
+   * The definition of the widget.
+   *
+   * @public
+   */
+  Widget: AnalyticsWidgetDefinition | undefined;
+}
+
+/**
  * @public
  */
 export interface DescribeContactResponse {
@@ -6600,6 +8135,32 @@ export namespace EvaluationFormItem {
 }
 
 /**
+ * @public
+ */
+export interface SearchAnalyticsWidgetsResponse {
+  /**
+   * The widgets that matched the search criteria.
+   *
+   * @public
+   */
+  Widgets: AnalyticsWidgetDefinition[] | undefined;
+
+  /**
+   * If there are additional results, this is the token for the next set of results.
+   *
+   * @public
+   */
+  NextToken?: string | undefined;
+
+  /**
+   * The approximate total number of widgets that matched your search criteria.
+   *
+   * @public
+   */
+  ApproximateTotalCount?: number | undefined;
+}
+
+/**
  * Information about a section from an evaluation form. A section can contain sections and/or questions. Evaluation forms can only contain
  * sections and subsections (two level nesting).
  *
@@ -6661,6 +8222,153 @@ export interface EvaluationFormSection {
    * @public
    */
   Enablement?: EvaluationFormItemEnablementConfiguration | undefined;
+}
+
+/**
+ * A widget on a dashboard. A widget is either a link to a saved analytics widget or an inline widget. To link a saved widget, set `Id`,
+ * and optionally `RefId`, `Overrides`, and `MetricConfiguration.Overrides`. To define an inline widget, leave out `Id` and set `Name`,
+ * `Presentation`, and `MetricConfiguration`. The inline widget can also optionally include `Description`, `FilterOptions`, `RefId`,
+ * `TemplateType`, and `TemplateVersion`.
+ *
+ * @public
+ */
+export interface AnalyticsDashboardWidget {
+  /**
+   * The identifier of the saved widget to link.
+   *
+   * @public
+   */
+  Id?: string | undefined;
+
+  /**
+   * The name of an inline widget.
+   *
+   * @public
+   */
+  Name?: string | undefined;
+
+  /**
+   * The description of an inline widget.
+   *
+   * @public
+   */
+  Description?: string | undefined;
+
+  /**
+   * The presentation of an inline widget, as a JSON string. Some presentation properties are required as indicated below.
+   *
+   * - `Type`: The presentation type for the widget. Valid values are: `SUMMARY_ROW` | `TABLE` | `CHART`.
+   *
+   *   Required: Yes
+   * - `ColSpan`: The column span of the widget.
+   *
+   *   Valid Range: Minimum value of 1. Maximum value of 6.
+   *
+   *   Required: Yes
+   * - `RowSpan`: The row span of the widget.
+   *
+   *   Valid Range: Minimum value of 1. Maximum value of 100.
+   *
+   *   Required: Yes
+   * - `PageSize`: The page size of the widget, for a `TABLE` or `CHART` type.
+   *
+   *   Valid Range: Minimum value of 1. Maximum value of 200.
+   *
+   *   Required: No
+   * - `Layout`: The layout for the widget. It applies to type `CHART`. Valid values are: `VERTICAL` | `HORIZONTAL`. It defaults to
+   *   `VERTICAL`.
+   *
+   *   Required: No
+   * - `StackingProperties`: The stacking properties for the widget, which enables series stacking. It applies to type `CHART`. It includes
+   *   the following:
+   *
+   *   - `Id`: The identifier of the second grouping set to enable stacking on.
+   *
+   *   Required: No
+   * - `Mark`: The mark applied to all data for the widget. It applies to type `CHART`. Valid values are: `BAR` | `LINE`.
+   *
+   *   Required: No
+   * - `ExpandAll`: The display setting for rows to be all expanded, for a `TABLE` type. Valid values are: `true` | `false`. It defaults to
+   *   `false`.
+   *
+   *   Required: No
+   * - `Annotations`: The annotations for the widget. It applies to type `CHART`. It includes the following:
+   *
+   *   - `Mark`: The mark for the annotation. Valid values are: `LINE`.
+   *
+   *     Required: Yes
+   *   - `AnnotationType`: The type for the annotation. Valid values are:
+   *
+   *     - `LAST_UPDATE`: The most recent metric update. Useful for intraday timeseries charts.
+   *
+   *     Required: Yes
+   *   - `Points`: The points for the annotation. It includes the following:
+   *
+   *     - `X`: The point on the x-axis. Can be set to `\{now\}` for when `LAST_UPDATE` is set for the type.
+   *
+   *     Required: Yes
+   *
+   *   Required: No
+   *
+   * @public
+   */
+  Presentation?: string | undefined;
+
+  /**
+   * The filters that users viewing an inline widget can change.
+   *
+   * @public
+   */
+  FilterOptions?: AnalyticsFilterOption[] | undefined;
+
+  /**
+   * The metric configuration of the widget. For an inline widget, this defines the metrics. For a linked widget, set only `Overrides`.
+   *
+   * @public
+   */
+  MetricConfiguration?: AnalyticsDashboardMetricConfiguration | undefined;
+
+  /**
+   * The template type of an inline widget. This is only relevant for Amazon Web Services managed widget templates.
+   *
+   * @public
+   */
+  TemplateType?: string | undefined;
+
+  /**
+   * The template version of an inline widget. This is only relevant for Amazon Web Services managed widget templates.
+   *
+   * @public
+   */
+  TemplateVersion?: number | undefined;
+
+  /**
+   * The reference ID of the widget on this dashboard. If you leave it out, Connect Customer generates a new one on every create and update,
+   * so set it when the reference ID must stay stable.
+   *
+   * @public
+   */
+  RefId?: string | undefined;
+
+  /**
+   * Overrides for a linked saved widget, as a JSON string.
+   *
+   * - `Name`: The name for the widget.
+   * - `ColSpan`: The column span of the widget.
+   *
+   *   Valid Range: Minimum value of 1. Maximum value of 6.
+   * - `RowSpan`: The row span of the widget.
+   *
+   *   Valid Range: Minimum value of 1. Maximum value of 100.
+   * - `PageSize`: The page size of the widget, for a `TABLE` or `CHART` type.
+   *
+   *   Valid Range: Minimum value of 1. Maximum value of 200.
+   * - `ExpandAll`: The display setting for rows to be all expanded, for a `TABLE` type. Valid values are: `true` | `false`. It defaults to
+   *   `false`.
+   *
+   * @public
+   */
+  Overrides?: string | undefined;
 }
 
 /**
@@ -7179,4 +8887,345 @@ export interface DescribeEvaluationFormResponse {
    * @public
    */
   EvaluationForm: EvaluationForm | undefined;
+}
+
+/**
+ * The full definition of an analytics dashboard.
+ *
+ * @public
+ */
+export interface AnalyticsDashboardDefinition {
+  /**
+   * The Amazon Resource Name (ARN) of the dashboard.
+   *
+   * @public
+   */
+  Arn: string | undefined;
+
+  /**
+   * The identifier of the dashboard.
+   *
+   * @public
+   */
+  Id: string | undefined;
+
+  /**
+   * The name of the dashboard.
+   *
+   * @public
+   */
+  Name: string | undefined;
+
+  /**
+   * The description of the dashboard.
+   *
+   * @public
+   */
+  Description?: string | undefined;
+
+  /**
+   * The status of the dashboard. Valid values: `PUBLISHED` | `SAVED`.
+   *
+   * @public
+   */
+  Status: AnalyticsDashboardStatus | undefined;
+
+  /**
+   * The identifier of the owner of the dashboard.
+   *
+   * @public
+   */
+  OwnerId?: string | undefined;
+
+  /**
+   * The type of the dashboard. Valid values: `CUSTOMER_MANAGED` | `AWS_MANAGED`.
+   *
+   * @public
+   */
+  Type: AnalyticsDashboardType | undefined;
+
+  /**
+   * The template type that the dashboard was created from.
+   *
+   * @public
+   */
+  TemplateType?: string | undefined;
+
+  /**
+   * The template version that the dashboard was created from.
+   *
+   * @public
+   */
+  TemplateVersion?: number | undefined;
+
+  /**
+   * The data segments of the dashboard.
+   *
+   * @public
+   */
+  DataSegments: AnalyticsDataSegment[] | undefined;
+
+  /**
+   * The filters that users viewing the dashboard can change.
+   *
+   * @public
+   */
+  FilterOptions?: AnalyticsFilterOption[] | undefined;
+
+  /**
+   * The filters applied to all widgets on the dashboard.
+   *
+   * @public
+   */
+  Filters?: AnalyticsFilterSearchCriteria | undefined;
+
+  /**
+   * The widgets on the dashboard.
+   *
+   * @public
+   */
+  Widgets: AnalyticsDashboardWidget[] | undefined;
+
+  /**
+   * The timestamp of when the dashboard was created.
+   *
+   * @public
+   */
+  CreatedTime?: Date | undefined;
+
+  /**
+   * The user or identity that created the dashboard.
+   *
+   * @public
+   */
+  CreatedUser?: CreatedByInfo | undefined;
+
+  /**
+   * The Region where the dashboard was last modified.
+   *
+   * @public
+   */
+  LastModifiedRegion?: string | undefined;
+
+  /**
+   * The timestamp of when the dashboard was last modified.
+   *
+   * @public
+   */
+  LastModifiedTime?: Date | undefined;
+
+  /**
+   * The user or identity that last modified the dashboard.
+   *
+   * @public
+   */
+  LastModifiedUser?: CreatedByInfo | undefined;
+
+  /**
+   * The tags used to organize, track, or control access for this resource. For example, \{ "Tags": \{"key1":"value1", "key2":"value2"\} \}.
+   *
+   * @public
+   */
+  Tags?: Record<string, string> | undefined;
+}
+
+/**
+ * @public
+ */
+export interface CreateAnalyticsDashboardRequest {
+  /**
+   * The identifier of the Connect Customer instance. You can [find the instance
+   * ID](https://docs.aws.amazon.com/connect/latest/adminguide/find-instance-arn.html) in the Amazon Resource Name (ARN) of the instance.
+   *
+   * @public
+   */
+  InstanceId: string | undefined;
+
+  /**
+   * The name of the dashboard.
+   *
+   * @public
+   */
+  Name: string | undefined;
+
+  /**
+   * The description of the dashboard.
+   *
+   * @public
+   */
+  Description?: string | undefined;
+
+  /**
+   * The status of the dashboard. Valid values: `PUBLISHED` | `SAVED`. Set to `PUBLISHED` to make the dashboard available to users, or
+   * `SAVED` to keep it in draft state.
+   *
+   * @public
+   */
+  Status: AnalyticsDashboardStatus | undefined;
+
+  /**
+   * The identifier of the owner of the dashboard. This would correspond to a Connect Customer user id.
+   *
+   * @public
+   */
+  OwnerId?: string | undefined;
+
+  /**
+   * The data segments of the dashboard, which narrows the set of data to retrieve to a specified time range or filters. A dashboard has one
+   * or two data segments, and one of them must have the `Id` `Initial` with a time range set.
+   *
+   * @public
+   */
+  DataSegments?: AnalyticsDataSegment[] | undefined;
+
+  /**
+   * The filters applied to all widgets on the dashboard.
+   *
+   * @public
+   */
+  Filters?: AnalyticsFilterSearchCriteria | undefined;
+
+  /**
+   * The filters that users viewing the dashboard can change.
+   *
+   * @public
+   */
+  FilterOptions?: AnalyticsFilterOption[] | undefined;
+
+  /**
+   * The template type that the dashboard is created from.
+   *
+   * @public
+   */
+  TemplateType?: string | undefined;
+
+  /**
+   * The template version that the dashboard is created from.
+   *
+   * @public
+   */
+  TemplateVersion?: number | undefined;
+
+  /**
+   * The tags used to organize, track, or control access for this resource. For example, \{ "Tags": \{"key1":"value1", "key2":"value2"\} \}.
+   *
+   * @public
+   */
+  Tags?: Record<string, string> | undefined;
+
+  /**
+   * The widgets on the dashboard. A dashboard can have 1 to 11 widgets.
+   *
+   * @public
+   */
+  Widgets?: AnalyticsDashboardWidget[] | undefined;
+
+  /**
+   * A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If not provided, the Amazon Web Services
+   * SDK populates this field. For more information about idempotency, see [Making retries safe with idempotent
+   * APIs](https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/).
+   *
+   * @public
+   */
+  ClientToken?: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface UpdateAnalyticsDashboardContentRequest {
+  /**
+   * The identifier of the Connect Customer instance. You can [find the instance
+   * ID](https://docs.aws.amazon.com/connect/latest/adminguide/find-instance-arn.html) in the Amazon Resource Name (ARN) of the instance.
+   *
+   * @public
+   */
+  InstanceId: string | undefined;
+
+  /**
+   * The identifier of the dashboard to update.
+   *
+   * @public
+   */
+  DashboardId: string | undefined;
+
+  /**
+   * The updated data segments of the dashboard. One of them must have the `Id` `Initial`.
+   *
+   * @public
+   */
+  DataSegments?: AnalyticsDataSegment[] | undefined;
+
+  /**
+   * The updated filters applied to all widgets on the dashboard.
+   *
+   * @public
+   */
+  Filters?: AnalyticsFilterSearchCriteria | undefined;
+
+  /**
+   * The updated filters that users viewing the dashboard can change.
+   *
+   * @public
+   */
+  FilterOptions?: AnalyticsFilterOption[] | undefined;
+
+  /**
+   * The updated template type of the dashboard.
+   *
+   * @public
+   */
+  TemplateType?: string | undefined;
+
+  /**
+   * The updated template version of the dashboard.
+   *
+   * @public
+   */
+  TemplateVersion?: number | undefined;
+
+  /**
+   * The updated widgets on the dashboard. A dashboard can have 1 to 11 widgets.
+   *
+   * @public
+   */
+  Widgets?: AnalyticsDashboardWidget[] | undefined;
+}
+
+/**
+ * @public
+ */
+export interface DescribeAnalyticsDashboardResponse {
+  /**
+   * The definition of the dashboard.
+   *
+   * @public
+   */
+  Dashboard: AnalyticsDashboardDefinition | undefined;
+}
+
+/**
+ * @public
+ */
+export interface SearchAnalyticsDashboardsResponse {
+  /**
+   * The dashboards that matched the search criteria.
+   *
+   * @public
+   */
+  Dashboards: AnalyticsDashboardDefinition[] | undefined;
+
+  /**
+   * If there are additional results, this is the token for the next set of results.
+   *
+   * @public
+   */
+  NextToken?: string | undefined;
+
+  /**
+   * The approximate total number of dashboards that matched your search criteria.
+   *
+   * @public
+   */
+  ApproximateTotalCount?: number | undefined;
 }

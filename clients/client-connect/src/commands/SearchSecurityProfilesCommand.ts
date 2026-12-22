@@ -24,7 +24,7 @@ export interface SearchSecurityProfilesCommandInput extends SearchSecurityProfil
 export interface SearchSecurityProfilesCommandOutput extends SearchSecurityProfilesResponse, __MetadataBearer {}
 
 /**
- * Searches security profiles in an Connect Customer instance, with optional filtering.
+ * Searches security profiles in a Connect Customer instance, with optional filtering.
  *
  * For information about security profiles, see [Security
  * Profiles](https://docs.aws.amazon.com/connect/latest/adminguide/connect-security-profiles.html) in the *Connect Customer Administrator

@@ -24,7 +24,7 @@ export interface SearchUsersCommandInput extends SearchUsersRequest {}
 export interface SearchUsersCommandOutput extends SearchUsersResponse, __MetadataBearer {}
 
 /**
- * Searches users in an Connect Customer instance, with optional filtering.
+ * Searches users in a Connect Customer instance, with optional filtering.
  *
  * > **Note:** `AfterContactWorkTimeLimit` is returned in milliseconds.
  *

@@ -23,7 +23,7 @@ export interface CreateIntegrationAssociationCommandInput extends CreateIntegrat
 export interface CreateIntegrationAssociationCommandOutput extends CreateIntegrationAssociationResponse, __MetadataBearer {}
 
 /**
- * Creates an Amazon Web Services resource association with an Connect Customer instance.
+ * Creates an Amazon Web Services resource association with a Connect Customer instance.
  *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
