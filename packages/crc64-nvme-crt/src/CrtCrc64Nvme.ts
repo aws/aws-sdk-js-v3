@@ -1,5 +1,4 @@
 import { checksums } from "@aws-sdk/crt-loader";
-import { toUint8Array } from "@smithy/core/serde";
 import type { Checksum } from "@smithy/types";
 
 export class CrtCrc64Nvme implements Checksum {
@@ -10,7 +9,10 @@ export class CrtCrc64Nvme implements Checksum {
   }
 
   async digest(): Promise<Uint8Array> {
-    return toUint8Array(this.checksum);
+    const digest = new Uint8Array(8);
+    // See https://github.com/aws/aws-sdk-js-v3/issues/8513
+    new DataView(digest.buffer).setBigUint64(0, this.checksum.getBigUint64(0));
+    return digest;
   }
 
   reset() {
