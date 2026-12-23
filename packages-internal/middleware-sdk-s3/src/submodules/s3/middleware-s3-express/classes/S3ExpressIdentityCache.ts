@@ -1,3 +1,5 @@
+import { hasOwn } from "@aws-sdk/core/util";
+
 import type { S3ExpressIdentityCacheEntry } from "./S3ExpressIdentityCacheEntry";
 
 /**
@@ -34,23 +36,30 @@ export class S3ExpressIdentityCache {
     this.data = {};
   }
 
-  public async purgeExpired(): Promise<void> {
+  public purgeExpired(): Promise<void> {
     const now = Date.now();
     if (this.lastPurgeTime + S3ExpressIdentityCache.EXPIRED_CREDENTIAL_PURGE_INTERVAL_MS > now) {
-      return;
+      return Promise.resolve();
     }
 
+    // Limits purges to once per interval.
+    this.lastPurgeTime = now;
+
+    // Do not await in this method because a pending entry may itself be waiting on this purge.
     const data = this.data;
     for (const key in data) {
+      if (!hasOwn(data, key)) {
+        continue;
+      }
       const entry = data[key];
-      if (!entry.isRefreshing) {
-        const credential = await entry.identity;
-        if (credential.expiration) {
-          if (credential.expiration.getTime() < now && data[key] === entry) {
-            delete data[key];
-          }
-        }
+      if (entry.isRefreshing) {
+        continue;
+      }
+      const credential = entry.settledIdentity;
+      if (credential?.expiration && credential.expiration.getTime() < now) {
+        delete data[key];
       }
     }
+    return Promise.resolve();
   }
 }
