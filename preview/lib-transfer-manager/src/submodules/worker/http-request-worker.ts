@@ -891,9 +891,12 @@ if (parentPort) {
         return;
       }
 
-      // 2. Acquire a buffer for assembling the response body
-      const ab = acquireTransferBuffer(expectedSize);
-      const view = new Uint8Array(ab, 0, expectedSize);
+      // 2. Acquire a buffer for assembling the response body. Use the response's own length,
+      // since a part can differ in size from the expected (Part 1) size.
+      const contentLength = Number(response.headers["content-length"]);
+      const bufferSize = Number.isSafeInteger(contentLength) && contentLength >= 0 ? contentLength : expectedSize;
+      const ab = acquireTransferBuffer(bufferSize);
+      const view = new Uint8Array(ab, 0, bufferSize);
 
       // 3. Initialize inline checksum computation with the algorithm S3 returned.
       // Undefined means S3 sent no checksum header, so validation is skipped.
@@ -911,11 +914,11 @@ if (parentPort) {
           const buf: Uint8Array = typeof chunk === "string" ? Buffer.from(chunk) : chunk;
 
           // Guard against writing beyond buffer boundary
-          if (bytesWritten + buf.length > expectedSize) {
+          if (bytesWritten + buf.length > bufferSize) {
             port.postMessage({
               type: "httpDownloadError",
               id,
-              error: `Bytes received (${bytesWritten + buf.length}) exceeds expected size (${expectedSize}) for range index ${rangeIndex}`,
+              error: `Bytes received (${bytesWritten + buf.length}) exceeds expected size (${bufferSize}) for range index ${rangeIndex}`,
               code: "BYTES_EXCEEDED",
               name: "DownloadValidationError",
             } satisfies HttpWorkerDownloadErrorMessage);

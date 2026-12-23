@@ -627,71 +627,51 @@ describe("S3TransferManager Unit Tests", () => {
       tm = new S3TransferManager() as any;
     }, 120_000);
 
-    it("Should pass correct ranges based on part number without throwing an error", () => {
-      const partSize = 5242880;
-      const ranges = [
-        { partNumber: 1, range: "bytes 0-5242879/13631488" },
-        { partNumber: 2, range: "bytes 5242880-10485759/13631488" },
-        { partNumber: 3, range: "bytes 10485760-13631487/13631488" },
-      ];
+    const total = 13631488;
 
-      for (const { partNumber, range } of ranges) {
-        expect(() => {
-          tm.validatePartDownload(range, partNumber, partSize);
-        }).not.toThrow();
-      }
+    it("returns the next part's start for contiguous parts of equal size", () => {
+      expect(tm.validatePartDownload("bytes 5242880-10485759/13631488", 2, 5242880, total, false)).toBe(10485760);
+      expect(tm.validatePartDownload("bytes 10485760-13631487/13631488", 3, 10485760, total, true)).toBe(total);
     });
 
-    it("Should throw error for incorrect start position", () => {
-      const partSize = 5242880;
-
-      expect(() => {
-        tm.validatePartDownload("bytes 5242881-10485759/13631488", 2, partSize);
-      }).toThrow("Expected part 2 to start at 5242880 but got 5242881");
-
-      expect(() => {
-        tm.validatePartDownload("bytes 5242879-10485759/13631488", 2, partSize);
-      }).toThrow("Expected part 2 to start at 5242880 but got 5242879");
-
-      expect(() => {
-        tm.validatePartDownload("bytes 0-5242879/13631488", 2, partSize);
-      }).toThrow("Expected part 2 to start at 5242880 but got 0");
+    it("accepts parts of different sizes", () => {
+      // Parts of 5, 7 and 1 MiB.
+      const MiB = 1024 * 1024;
+      const size = 13 * MiB;
+      expect(tm.validatePartDownload(`bytes ${5 * MiB}-${12 * MiB - 1}/${size}`, 2, 5 * MiB, size, false)).toBe(
+        12 * MiB
+      );
+      expect(tm.validatePartDownload(`bytes ${12 * MiB}-${size - 1}/${size}`, 3, 12 * MiB, size, true)).toBe(size);
     });
 
-    it("Should throw error for incorrect end position", () => {
-      const partSize = 5242880;
-
-      expect(() => {
-        tm.validatePartDownload("bytes 5242880-10485760/13631488", 2, partSize);
-      }).toThrow("Expected part 2 to end at 10485759 but got 10485760");
-
-      expect(() => {
-        tm.validatePartDownload("bytes 10485760-13631480/13631488", 3, partSize);
-      }).toThrow("Expected part 3 to end at 13631487 but got 13631480");
+    it("throws when a part doesn't start where the previous part ended", () => {
+      expect(() => tm.validatePartDownload("bytes 5242881-10485759/13631488", 2, 5242880, total, false)).toThrow(
+        "Expected part 2 to start at 5242880 but got 5242881"
+      );
+      expect(() => tm.validatePartDownload("bytes 0-5242879/13631488", 2, 5242880, total, false)).toThrow(
+        "Expected part 2 to start at 5242880 but got 0"
+      );
     });
 
-    it("Should handle last part correctly when not a full part size", () => {
-      const partSize = 5242880;
-
-      expect(() => {
-        tm.validatePartDownload("bytes 10485760-13631487/13631488", 3, partSize);
-      }).not.toThrow();
+    it("throws when the last part doesn't end at the last byte", () => {
+      expect(() => tm.validatePartDownload("bytes 10485760-13631480/13631488", 3, 10485760, total, true)).toThrow(
+        "Expected part 3 to end at 13631487 but got 13631480"
+      );
     });
 
-    it("Should throw error for invalid ContentRange format", () => {
-      const partSize = 5242880;
-
-      expect(() => {
-        tm.validatePartDownload("invalid-format", 2, partSize);
-      }).toThrow("Invalid ContentRange format: invalid-format");
+    it("throws when a part ends past the object", () => {
+      expect(() => tm.validatePartDownload("bytes 5242880-13631488/13631488", 2, 5242880, total, false)).toThrow(
+        "Expected part 2 to end before 13631487 but got 13631488"
+      );
     });
 
-    it("Should throw error for missing ContentRange", () => {
-      const partSize = 5242880;
-
-      expect(() => {
-        tm.validatePartDownload(undefined, 2, partSize);
-      }).toThrow("Missing ContentRange for part 2.");
+    it("throws for an invalid or missing ContentRange", () => {
+      expect(() => tm.validatePartDownload("invalid-format", 2, 5242880, total, false)).toThrow(
+        "Invalid ContentRange format: invalid-format"
+      );
+      expect(() => tm.validatePartDownload(undefined, 2, 5242880, total, false)).toThrow(
+        "Missing ContentRange for part 2."
+      );
     });
   });
 
@@ -1559,11 +1539,11 @@ describe("S3TransferManager Unit Tests", () => {
     const MiB = 1024 * 1024;
     const PART_SIZE = 5 * MiB;
 
-    // Bytes differ between any two parts, so a part sent under the wrong number is detected.
+    // Byte i is i % 251. 5 MiB isn't a multiple of 251, so each part starts at a different value and a misplaced part changes the object.
     const createSourceBytes = (length: number) => {
       const bytes = new Uint8Array(length);
       for (let i = 0; i < length; i++) {
-        bytes[i] = (i + (i >>> 16) * 13) & 0xff;
+        bytes[i] = i % 251;
       }
       return bytes;
     };
@@ -3104,6 +3084,240 @@ describe("S3TransferManager Unit Tests", () => {
       expect(result.objectsFailed).toBe(0);
       expect((await stat(join(destination, "report.pdf"))).size).toBe(1048576);
       expect((await stat(join(destination, "data/metrics.csv"))).size).toBe(2048576);
+    });
+  });
+
+  describe("S3 directory buckets (upload-single-object, download-single-object, upload-directory conformance)", () => {
+    const Bucket = "example-directory-bucket--use1-az1--x-s3";
+    let tmpDir: string;
+    let sendCalls: any[];
+
+    function createMockClient() {
+      sendCalls = [];
+      const send = vi.fn().mockImplementation((command: any) => {
+        sendCalls.push(command);
+        if (command.constructor.name === "GetObjectCommand") {
+          return Promise.resolve({
+            Body: Readable.from(Buffer.alloc(5242880, 1)),
+            ContentLength: 5242880,
+            ContentRange: "bytes 0-5242879/5242880",
+            PartsCount: 1,
+            ETag: '"dir789abc"',
+            $metadata: { httpStatusCode: 200 },
+          });
+        }
+        if (command.constructor.name === "CreateMultipartUploadCommand") {
+          return Promise.resolve({ UploadId: "dir-upload-id", $metadata: { httpStatusCode: 200 } });
+        }
+        if (command.constructor.name === "UploadPartCommand") {
+          return Promise.resolve({
+            ETag: `"dir-etag-${command.input.PartNumber}"`,
+            ChecksumCRC32: "abc123==",
+            $metadata: { httpStatusCode: 200 },
+          });
+        }
+        return Promise.resolve({ ETag: '"dir789abc"', $metadata: { httpStatusCode: 200 } });
+      });
+      return { send, config: { maxAttempts: () => 3 } } as any;
+    }
+
+    const commandNames = () => sendCalls.map((c: any) => c.constructor.name);
+
+    beforeEach(async () => {
+      tmpDir = await mkdtemp(join(tmpdir(), "tm-directory-bucket-"));
+    });
+
+    afterEach(async () => {
+      await rm(tmpDir, { recursive: true, force: true });
+    });
+
+    it("uploads a single object below the multipart threshold with one PutObject", async () => {
+      const source = join(tmpDir, "document.pdf");
+      await writeFile(source, Buffer.alloc(5242880, 1));
+      const tm = new S3TransferManager({
+        s3: createMockClient(),
+        targetPartSizeBytes: 8388608,
+        multipartUploadThresholdBytes: 16777216,
+        maxConcurrentUploads: 10,
+      });
+
+      await tm.upload({ Bucket, Key: "document.pdf", Body: createReadStream(source) });
+
+      expect(commandNames()).toEqual(["PutObjectCommand"]);
+      expect(sendCalls[0].input).toMatchObject({ Bucket, Key: "document.pdf" });
+    });
+
+    it("uploads a single object above the multipart threshold with a multipart upload", async () => {
+      const source = join(tmpDir, "large-file.bin");
+      await writeFile(source, Buffer.alloc(20971520, 1));
+      const tm = new S3TransferManager({
+        s3: createMockClient(),
+        targetPartSizeBytes: 8388608,
+        multipartUploadThresholdBytes: 16777216,
+        maxConcurrentUploads: 10,
+        workerThreadCount: 8,
+      });
+
+      await tm.upload({ Bucket, Key: "large-file.bin", Body: createReadStream(source) });
+
+      const uploadParts = sendCalls.filter((c: any) => c.constructor.name === "UploadPartCommand");
+      const complete = sendCalls.find((c: any) => c.constructor.name === "CompleteMultipartUploadCommand");
+      expect(commandNames()[0]).toBe("CreateMultipartUploadCommand");
+      expect(commandNames().at(-1)).toBe("CompleteMultipartUploadCommand");
+      expect(uploadParts.map((c: any) => c.input.PartNumber).sort()).toEqual([1, 2, 3]);
+      expect(sendCalls.map((c: any) => c.input.Bucket)).toEqual(Array(5).fill(Bucket));
+      expect(complete.input).toMatchObject({ Key: "large-file.bin", UploadId: "dir-upload-id" });
+      expect(complete.input.MultipartUpload.Parts.map((p: any) => [p.PartNumber, p.ETag])).toEqual([
+        [1, '"dir-etag-1"'],
+        [2, '"dir-etag-2"'],
+        [3, '"dir-etag-3"'],
+      ]);
+    });
+
+    it("downloads a single object to a file with one GetObject", async () => {
+      const destination = join(tmpDir, "document.pdf");
+      const tm = new S3TransferManager({
+        s3: createMockClient(),
+        targetPartSizeBytes: 8388608,
+        multipartDownloadType: "PART",
+        maxConcurrentDownloads: 10,
+      });
+
+      const response = await tm.downloadToFile({ Bucket, Key: "document.pdf", destination });
+
+      expect(commandNames()).toEqual(["GetObjectCommand"]);
+      expect(sendCalls[0].input).toMatchObject({ Bucket, Key: "document.pdf" });
+      expect(response.bytesWritten).toBe(5242880);
+      expect((await stat(destination)).size).toBe(5242880);
+    });
+
+    it("uploads a directory recursively, including nested keys", async () => {
+      const source = join(tmpDir, "docs");
+      await mkdir(join(source, "data"), { recursive: true });
+      await writeFile(join(source, "report.pdf"), Buffer.alloc(1048576, 1));
+      await writeFile(join(source, "data", "metrics.csv"), Buffer.alloc(2048576, 1));
+      const tm = new S3TransferManager({
+        s3: createMockClient(),
+        targetPartSizeBytes: 8388608,
+        multipartUploadThresholdBytes: 16777216,
+        maxConcurrentUploads: 10,
+      });
+
+      const result = await tm.uploadDirectory({ bucket: Bucket, source, recursive: true, followSymbolicLinks: false });
+
+      expect(result).toMatchObject({ objectsUploaded: 2, objectsFailed: 0 });
+      expect(commandNames()).toEqual(["PutObjectCommand", "PutObjectCommand"]);
+      expect(sendCalls.map((c: any) => c.input.Bucket)).toEqual([Bucket, Bucket]);
+      expect(sendCalls.map((c: any) => c.input.Key).sort()).toEqual(["data/metrics.csv", "report.pdf"]);
+    });
+  });
+
+  describe("PART downloads of objects with unequal part sizes", () => {
+    let tmpDir: string;
+
+    // Each part has its own byte value, so a part placed at the wrong offset changes the object.
+    const createObject = (sizes: number[]) => {
+      const parts = sizes.map((size, i) => Buffer.alloc(size, 0x41 + i));
+      return { parts, body: Buffer.concat(parts) };
+    };
+
+    // Answers part requests with each part's real ContentRange. `delays` makes later parts finish first.
+    const createClient = (
+      parts: Buffer[],
+      { delays = [] as number[], badRange = {} as Record<number, string> } = {}
+    ) => {
+      const total = parts.reduce((sum, part) => sum + part.length, 0);
+      const starts = parts.map((_, i) => parts.slice(0, i).reduce((sum, part) => sum + part.length, 0));
+      const send = vi.fn(async (command: any) => {
+        const partNumber = command.input.PartNumber ?? 1;
+        const index = partNumber - 1;
+        await new Promise((resolve) => setTimeout(resolve, delays[index] ?? 0));
+        const start = starts[index];
+        return {
+          Body: Readable.from(parts[index]),
+          ContentLength: parts[index].length,
+          ContentRange: badRange[partNumber] ?? `bytes ${start}-${start + parts[index].length - 1}/${total}`,
+          PartsCount: parts.length,
+          ETag: '"etag"',
+          $metadata: { httpStatusCode: 206 },
+        };
+      });
+      return { send, config: { maxAttempts: () => 3 } } as any;
+    };
+
+    beforeEach(async () => {
+      tmpDir = await mkdtemp(join(tmpdir(), "tm-unequal-parts-"));
+    });
+
+    afterEach(async () => {
+      await rm(tmpDir, { recursive: true, force: true });
+    });
+
+    const cases = [
+      { name: "a smaller middle part", sizes: [2048, 1024, 3072] },
+      { name: "the largest part in the middle", sizes: [2048, 9216, 1024, 4096] },
+    ];
+
+    for (const { name, sizes } of cases) {
+      it(`streams an object with ${name}, with later parts finishing first`, async () => {
+        const { parts, body } = createObject(sizes);
+        const tm = new S3TransferManager({
+          s3: createClient(parts, { delays: sizes.map((_, i) => (sizes.length - i) * 5) }),
+          workerThreadCount: 1,
+          multipartDownloadType: "PART",
+        });
+
+        const download = await tm.download({ Bucket: "test-bucket", Key: "unequal" });
+
+        expect(Buffer.from(await download.Body!.transformToByteArray()).equals(body)).toBe(true);
+      });
+
+      it(`downloads an object with ${name} to a file, with later parts finishing first`, async () => {
+        const { parts, body } = createObject(sizes);
+        const destination = join(tmpDir, "unequal.bin");
+        const tm = new S3TransferManager({
+          s3: createClient(parts, { delays: sizes.map((_, i) => (sizes.length - i) * 5) }),
+          workerThreadCount: 1,
+          multipartDownloadType: "PART",
+        });
+
+        const transferred: number[] = [];
+
+        await tm.downloadToFile(
+          { Bucket: "test-bucket", Key: "unequal", destination },
+          { eventListeners: { bytesTransferred: [({ snapshot }) => transferred.push(snapshot.transferredBytes)] } }
+        );
+
+        expect((await readFile(destination)).equals(body)).toBe(true);
+        expect(transferred).toHaveLength(sizes.length);
+        expect(transferred.at(-1)).toBe(body.length);
+      });
+    }
+
+    it("fails a stream download when a part doesn't start where the previous part ended", async () => {
+      const { parts } = createObject([2048, 1024, 3072]);
+      const tm = new S3TransferManager({
+        s3: createClient(parts, { badRange: { 3: "bytes 3000-6143/6144" } }),
+        workerThreadCount: 1,
+        multipartDownloadType: "PART",
+      });
+
+      await expect(
+        tm.download({ Bucket: "test-bucket", Key: "unequal" }).then((d) => d.Body!.transformToByteArray())
+      ).rejects.toThrow("Expected part 3 to start at 3072 but got 3000");
+    });
+
+    it("fails a file download when the last part doesn't reach the end of the object", async () => {
+      const { parts } = createObject([2048, 1024, 3072]);
+      const tm = new S3TransferManager({
+        s3: createClient(parts, { badRange: { 3: "bytes 3072-6000/6144" } }),
+        workerThreadCount: 1,
+        multipartDownloadType: "PART",
+      });
+
+      await expect(
+        tm.downloadToFile({ Bucket: "test-bucket", Key: "unequal", destination: join(tmpDir, "bad.bin") })
+      ).rejects.toThrow("Expected part 3 to end at 6143 but got 6000");
     });
   });
 

@@ -806,6 +806,7 @@ abstract class S3TransferManagerBase implements IS3TransferManager {
       }
 
       const remainingPartTasks: Promise<void>[] = [];
+      const validatePart = this.createPartRangeValidator(partSize, totalSize, partsCount);
 
       for (let part = 2; part <= partsCount; part++) {
         if (failed || abortController.signal.aborted) {
@@ -837,6 +838,7 @@ abstract class S3TransferManagerBase implements IS3TransferManager {
 
         const task = (async () => {
           try {
+            let bytesWritten: number;
             if (this.workerHttpHandler) {
               // Worker-thread path: dispatch via WorkerHttpHandler for direct file-offset write
               const resultToken = `download-${partNumber}-${Date.now()}`;
@@ -866,18 +868,14 @@ abstract class S3TransferManagerBase implements IS3TransferManager {
                 throw new Error(`Missing download result for part ${partNumber}`);
               }
 
-              partResults.push({
-                partNumber,
-                bytesWritten: downloadResult.bytesWritten,
-              });
+              bytesWritten = downloadResult.bytesWritten;
             } else {
               // Main-thread fallback (workerThreadCount === 1)
               const partResponse = await this.send(new GetObjectCommand(partGetRequest), transferOptions);
               if (partResponse.Body && partResponse.Body instanceof Readable) {
                 partResponse.Body.on("error", () => {});
               }
-              // Validate ContentRange aligns with expected part boundaries
-              this.validatePartDownload(partResponse.ContentRange, partNumber, partSize);
+              await validatePart(partNumber, Promise.resolve(partResponse.ContentRange));
               await this.writeResponseBodyToFile(
                 partResponse.Body,
                 tempFilePath!,
@@ -885,14 +883,12 @@ abstract class S3TransferManagerBase implements IS3TransferManager {
                 partOffset
               );
 
-              partResults.push({
-                partNumber,
-                bytesWritten: partResponse.ContentLength ?? expectedLength,
-              });
+              bytesWritten = partResponse.ContentLength ?? expectedLength;
             }
+            partResults.push({ partNumber, bytesWritten });
 
             // Dispatch cumulative bytesTransferred event
-            transferredBytes += expectedLength;
+            transferredBytes += bytesWritten;
             if (emitEvents) {
               this.dispatchEvent(
                 Object.assign(new Event("bytesTransferred"), {
@@ -1815,6 +1811,7 @@ abstract class S3TransferManagerBase implements IS3TransferManager {
         if (initialPart.PartsCount! > 1) {
           const partTasks: (() => Promise<StreamingBlobPayloadOutputTypes>)[] = [];
           const partRequests: GetObjectCommandInput[] = [];
+          const validatePart = this.createPartRangeValidator(partSize ?? 0, totalSize, initialPart.PartsCount!);
 
           for (let part = 2; part <= initialPart.PartsCount!; part++) {
             const getObjectRequest = {
@@ -1829,9 +1826,13 @@ abstract class S3TransferManagerBase implements IS3TransferManager {
 
             partTasks.push(() => {
               this.checkAborted(transferOptions);
-              return this.send(new GetObjectCommand(getObjectRequest), transferOptions)
+              const sent = this.send(new GetObjectCommand(getObjectRequest), transferOptions);
+              return validatePart(
+                part,
+                sent.then((response) => response.ContentRange)
+              )
+                .then(() => sent)
                 .then((response) => {
-                  this.validatePartDownload(response.ContentRange, part, partSize ?? 0);
                   if (response.Body && typeof (response.Body as any).getReader === "function") {
                     const reader = (response.Body as any).getReader();
                     (response.Body as any).getReader = function () {
@@ -2139,6 +2140,7 @@ abstract class S3TransferManagerBase implements IS3TransferManager {
     // (zero-copy). The OrderedPartQueue delivers parts sequentially to the consumer stream.
     const remainingParts = partsCount - 1;
     const queue = new OrderedPartQueue(remainingParts, this.maxInMemoryBytes);
+    const validatePart = this.createPartRangeValidator(partSize, totalSize, partsCount);
 
     const abortController = new AbortController();
     const userSignal = transferOptions?.abortSignal as AbortSignal | undefined;
@@ -2218,23 +2220,24 @@ abstract class S3TransferManagerBase implements IS3TransferManager {
         // Send through SDK pipeline — WorkerHttpHandler.handle() intercepts downloadStream
         // and dispatches to a worker. The worker assembles data into an ArrayBuffer and transfers
         // ownership back to main (zero-copy). Fire-and-forget; completion tracked via queue.
-        this.send(new GetObjectCommand(partGetRequest), {
+        const sent = this.send(new GetObjectCommand(partGetRequest), {
           ...transferOptions,
           downloadStream: transferOptions_,
-        } as any)
-          .then(() => {
-            const transferResult = (
-              this.s3.config.requestHandler as unknown as IWorkerHttpHandler
-            ).getStreamDownloadResult(resultToken);
-            if (!transferResult) {
-              queue.setError(new Error(`Missing download result for part ${partNumber}`));
-              abortController.abort();
-              return;
-            }
-
-            // Validate ContentRange matches expected part boundaries
-            this.validatePartDownload(transferResult.headers["content-range"], partNumber, partSize);
-
+        } as any).then(() => {
+          const transferResult = (
+            this.s3.config.requestHandler as unknown as IWorkerHttpHandler
+          ).getStreamDownloadResult(resultToken);
+          if (!transferResult) {
+            throw new Error(`Missing download result for part ${partNumber}`);
+          }
+          return transferResult;
+        });
+        validatePart(
+          partNumber,
+          sent.then((transferResult) => transferResult.headers["content-range"])
+        )
+          .then(() => sent)
+          .then((transferResult) => {
             queue.enqueue(rangeIndex, transferResult.buffer, transferResult.byteLength, partSize);
 
             // No per-part bytesTransferred here: download() reports cumulative
@@ -2838,7 +2841,13 @@ abstract class S3TransferManagerBase implements IS3TransferManager {
    * Validates part download ContentRange matches expected part boundaries.
    *
    */
-  private validatePartDownload(contentRange: string | undefined, partNumber: number, partSize: number) {
+  private validatePartDownload(
+    contentRange: string | undefined,
+    partNumber: number,
+    expectedStart: number,
+    totalSize: number,
+    isLastPart: boolean
+  ): number {
     if (!contentRange) {
       throw new Error(`Missing ContentRange for part ${partNumber}.`);
     }
@@ -2850,18 +2859,59 @@ abstract class S3TransferManagerBase implements IS3TransferManager {
 
     const start = Number.parseInt(match[1]);
     const end = Number.parseInt(match[2]);
-    const total = Number.parseInt(match[3]) - 1;
+    const lastByte = totalSize - 1;
 
-    const expectedStart = (partNumber - 1) * partSize;
-    const expectedEnd = Math.min(expectedStart + partSize - 1, total);
-
+    // Parts can have different sizes, so each part must start where the previous one ended.
     if (start !== expectedStart) {
       throw new Error(`Expected part ${partNumber} to start at ${expectedStart} but got ${start}`);
     }
-
-    if (end !== expectedEnd) {
-      throw new Error(`Expected part ${partNumber} to end at ${expectedEnd} but got ${end}`);
+    if (end < start || end > lastByte || (isLastPart && end !== lastByte)) {
+      throw new Error(`Expected part ${partNumber} to end ${isLastPart ? "at" : "before"} ${lastByte} but got ${end}`);
     }
+    return end + 1;
+  }
+
+  /**
+   * Returns a function that validates each part's ContentRange once the previous part's is known.
+   * Parts can arrive in any order, so a part waits for the previous part's end before it is checked.
+   * A part fails if its own response fails or an earlier part fails validation.
+   */
+  private createPartRangeValidator(
+    firstPartLength: number,
+    totalSize: number,
+    partsCount: number
+  ): (partNumber: number, contentRange: Promise<string | undefined>) => Promise<void> {
+    const ends = new Map<
+      number,
+      { promise: Promise<number>; resolve: (end: number) => void; reject: (e: unknown) => void }
+    >();
+    const endOf = (partNumber: number) => {
+      let entry = ends.get(partNumber);
+      if (!entry) {
+        let resolve!: (end: number) => void;
+        let reject!: (e: unknown) => void;
+        const promise = new Promise<number>((res, rej) => {
+          resolve = res;
+          reject = rej;
+        });
+        promise.catch(() => {});
+        entry = { promise, resolve, reject };
+        ends.set(partNumber, entry);
+      }
+      return entry;
+    };
+    endOf(1).resolve(firstPartLength);
+
+    return async (partNumber, contentRange) => {
+      const end = endOf(partNumber);
+      try {
+        const [range, start] = await Promise.all([contentRange, endOf(partNumber - 1).promise]);
+        end.resolve(this.validatePartDownload(range, partNumber, start, totalSize, partNumber === partsCount));
+      } catch (error) {
+        end.reject(error);
+        throw error;
+      }
+    };
   }
 
   /**
