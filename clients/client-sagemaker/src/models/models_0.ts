@@ -4098,6 +4098,11 @@ export interface TransformResources {
    *   - Accelerator: GPU
    *   - NVIDIA driver version: 535
    *
+   * - **al2-ami-sagemaker-batch-gpu-580**
+   *
+   *   - Accelerator: GPU
+   *   - NVIDIA driver version: 580
+   *
    * @public
    */
   TransformAmiVersion?: string | undefined;
@@ -8093,7 +8098,7 @@ export interface BatchReplaceClusterNodesRequest {
   ClusterName: string | undefined;
 
   /**
-   * A list of EC2 instance IDs to replace with new hardware. You can specify between 1 and 25 instance IDs.
+   * A list of EC2 instance IDs to replace with new instances. You can specify between 1 and 25 instance IDs.
    *
    * > **Important:** Replace operations destroy all instance volumes (root and secondary). Ensure you have backed up any important data
    * > before proceeding.
@@ -8110,7 +8115,7 @@ export interface BatchReplaceClusterNodesRequest {
   NodeIds?: string[] | undefined;
 
   /**
-   * A list of logical node IDs to replace with new hardware. You can specify between 1 and 25 logical node IDs.
+   * A list of logical node IDs to replace with new instances. You can specify between 1 and 25 logical node IDs.
    *
    * The `NodeLogicalId` is a unique identifier that persists throughout the node's lifecycle and can be used to track nodes that are still
    * being provisioned and don't yet have an EC2 instance ID assigned.
