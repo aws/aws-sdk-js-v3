@@ -21,6 +21,7 @@ const _ACt = "AttachedChannels";
 const _ACv = "AvailConfiguration";
 const _AD = "AdditionalDestinations";
 const _ADAD = "AdditionalDestinationsAlternateDestinations";
+const _ADAT = "AribDynamicAudioTrack";
 const _ADED = "AudioDolbyEDecode";
 const _ADN = "AudioDescriptionNames";
 const _ADR = "AudioDashRoles";
@@ -1552,6 +1553,7 @@ const _aCt = "attachedChannels";
 const _aCv = "availConfiguration";
 const _aD = "alternateDestination";
 const _aDAD = "additionalDestinationsAlternateDestinations";
+const _aDAT = "aribDynamicAudioTrack";
 const _aDN = "audioDescriptionNames";
 const _aDR = "audioDashRoles";
 const _aDS = "aribDestinationSettings";
@@ -2785,8 +2787,8 @@ export var AudioCodecSettings$: StaticStructureSchema = [3, n0, _ACSu,
 ];
 export var AudioDescription$: StaticStructureSchema = [3, n0, _ADu,
   0,
-  [_ASN, _N, _ANS, _AT, _ATC, _AWS, _CSo, _LC, _LCC, _RSe, _SN, _ADR, _DDA],
-  [[0, { [_jN]: _aSN }], [0, { [_jN]: _n }], [() => AudioNormalizationSettings$, { [_jN]: _aNS }], [0, { [_jN]: _aT }], [0, { [_jN]: _aTC }], [() => AudioWatermarkSettings$, { [_jN]: _aWS }], [() => AudioCodecSettings$, { [_jN]: _cSo }], [0, { [_jN]: _lC }], [0, { [_jN]: _lCC }], [() => RemixSettings$, { [_jN]: _rSe }], [0, { [_jN]: _sN }], [64 | 0, { [_jN]: _aDR }], [0, { [_jN]: _dDA }]], 2
+  [_ASN, _N, _ANS, _AT, _ATC, _AWS, _CSo, _LC, _LCC, _RSe, _SN, _ADR, _DDA, _ADAT],
+  [[0, { [_jN]: _aSN }], [0, { [_jN]: _n }], [() => AudioNormalizationSettings$, { [_jN]: _aNS }], [0, { [_jN]: _aT }], [0, { [_jN]: _aTC }], [() => AudioWatermarkSettings$, { [_jN]: _aWS }], [() => AudioCodecSettings$, { [_jN]: _cSo }], [0, { [_jN]: _lC }], [0, { [_jN]: _lCC }], [() => RemixSettings$, { [_jN]: _rSe }], [0, { [_jN]: _sN }], [64 | 0, { [_jN]: _aDR }], [0, { [_jN]: _dDA }], [1, { [_jN]: _aDAT }]], 2
 ];
 export var AudioDolbyEDecode$: StaticStructureSchema = [3, n0, _ADED,
   0,

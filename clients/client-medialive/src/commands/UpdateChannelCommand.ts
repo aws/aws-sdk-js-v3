@@ -203,6 +203,7 @@ export interface UpdateChannelCommandOutput extends UpdateChannelResponse, __Met
  *           "ALTERNATE" || "COMMENTARY" || "DESCRIPTION" || "DUB" || "EMERGENCY" || "ENHANCED-AUDIO-INTELLIGIBILITY" || "KARAOKE" || "MAIN" || "SUPPLEMENTARY",
  *         ],
  *         DvbDashAccessibility: "DVBDASH_1_VISUALLY_IMPAIRED" || "DVBDASH_2_HARD_OF_HEARING" || "DVBDASH_3_SUPPLEMENTAL_COMMENTARY" || "DVBDASH_4_DIRECTORS_COMMENTARY" || "DVBDASH_5_EDUCATIONAL_NOTES" || "DVBDASH_6_MAIN_PROGRAM" || "DVBDASH_7_CLEAN_FEED",
+ *         AribDynamicAudioTrack: Number("int"),
  *       },
  *     ],
  *     AvailBlanking: { // AvailBlanking
@@ -1766,6 +1767,7 @@ export interface UpdateChannelCommandOutput extends UpdateChannelResponse, __Met
  * //             "ALTERNATE" || "COMMENTARY" || "DESCRIPTION" || "DUB" || "EMERGENCY" || "ENHANCED-AUDIO-INTELLIGIBILITY" || "KARAOKE" || "MAIN" || "SUPPLEMENTARY",
  * //           ],
  * //           DvbDashAccessibility: "DVBDASH_1_VISUALLY_IMPAIRED" || "DVBDASH_2_HARD_OF_HEARING" || "DVBDASH_3_SUPPLEMENTAL_COMMENTARY" || "DVBDASH_4_DIRECTORS_COMMENTARY" || "DVBDASH_5_EDUCATIONAL_NOTES" || "DVBDASH_6_MAIN_PROGRAM" || "DVBDASH_7_CLEAN_FEED",
+ * //           AribDynamicAudioTrack: Number("int"),
  * //         },
  * //       ],
  * //       AvailBlanking: { // AvailBlanking

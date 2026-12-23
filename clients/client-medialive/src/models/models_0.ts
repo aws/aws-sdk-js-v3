@@ -1032,6 +1032,14 @@ export interface AudioDescription {
    * @public
    */
   DvbDashAccessibility?: DvbDashAccessibility | undefined;
+
+  /**
+   * When set to a non-zero value, input audio channel selection and AAC settings will be
+   * dynamically updated based on the encoding of 'audio mode' found in ARIB STD B-39 VANC.
+   * 0 = disabled, 1 = Track 1, 2 = Track 2, 3 = Forced Stereo.
+   * @public
+   */
+  AribDynamicAudioTrack?: number | undefined;
 }
 
 /**
