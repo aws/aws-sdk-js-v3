@@ -3,6 +3,17 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [3.1197.0](https://github.com/aws/aws-sdk-js-v3/compare/v3.1196.0...v3.1197.0) (2026-12-23)
+
+
+### Features
+
+* **client-connectcampaignsv2:** Amazon Connect Campaigns SDK update for task campaigns ([66c96c0](https://github.com/aws/aws-sdk-js-v3/commit/66c96c0f893967287aff6696c703f0f2218e837b))
+
+
+
+
+
 # [3.1196.0](https://github.com/aws/aws-sdk-js-v3/compare/v3.1195.0...v3.1196.0) (2026-12-22)
 
 **Note:** Version bump only for package @aws-sdk/client-connectcampaignsv2

@@ -3,6 +3,31 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [3.1197.0](https://github.com/aws/aws-sdk-js-v3/compare/v3.1196.0...v3.1197.0) (2026-12-23)
+
+
+### Bug Fixes
+
+* **lib-transfer-manager:** support PART downloads of objects with unequal part sizes ([#8508](https://github.com/aws/aws-sdk-js-v3/issues/8508)) ([99957d4](https://github.com/aws/aws-sdk-js-v3/commit/99957d4c82e1d7e9ad2becf85d767cd95886695b))
+* **middleware-sdk-s3:** stop S3 Express cache purge deadlock ([#8467](https://github.com/aws/aws-sdk-js-v3/issues/8467)) ([550c7e1](https://github.com/aws/aws-sdk-js-v3/commit/550c7e1e729f171f33b4950cb165056da5831e97))
+
+
+### Features
+
+* **client-cognito-identity-provider:** This release adds APIs that associate managed login branding and terms with multiple user pool clients and a MessageAction parameter on AdminResetUserPassword that lets administrators suppress the password-reset message so users receive a reset code only when they start password recovery themselves. ([ecfb1fc](https://github.com/aws/aws-sdk-js-v3/commit/ecfb1fca54c8056531dd0daaacf74ddff3c50c1d))
+* **client-connectcampaignsv2:** Amazon Connect Campaigns SDK update for task campaigns ([66c96c0](https://github.com/aws/aws-sdk-js-v3/commit/66c96c0f893967287aff6696c703f0f2218e837b))
+* **client-ec2:** Adds new instance types to the InstanceType enum. T9g are burstable general-purpose instances. I9g and I9ge are storage-optimized and X9g and X9gd are memory-optimized. G7, Trn3, and P7 are accelerated computing instances. All are built on the AWS Nitro System. ([d03ebd9](https://github.com/aws/aws-sdk-js-v3/commit/d03ebd9196f9b4d99985b7d9635dd94296b7567e))
+* **client-lightsail:** This release adds the fullSnapshotSizeInBytes field to the GetDiskSnapshot, GetDiskSnapshots, GetInstanceSnapshot, and GetInstanceSnapshots API responses, which reports the full stored size of a snapshot in bytes. ([5f18691](https://github.com/aws/aws-sdk-js-v3/commit/5f18691884b30a89da00a5249b11552995d0aa6c))
+* **client-medialive:** This release adds the AribDynamicAudioTrack setting to AWS Elemental MediaLive audio descriptions, which updates input audio channel selection and AAC settings dynamically based on the audio mode signaled in ARIB STD-B39 VANC. ([ab8041d](https://github.com/aws/aws-sdk-js-v3/commit/ab8041dfa4bda374d6451796381f28ef226ef0c2))
+* **client-mediatailor:** Add DASH tag processor function ([1148040](https://github.com/aws/aws-sdk-js-v3/commit/1148040b26d4fe467f3918839a3e47832957cc57))
+* **client-resiliencehubv2:** AWS Resilience Hub adds attributed resources to ListDependencies, the busiest resources whose DNS queries are attributed to each dependency, with the number of attributed resources per dependency and per data point. ([24c5899](https://github.com/aws/aws-sdk-js-v3/commit/24c589977fdcc6d3f72b945556d9423d85c9dd61))
+* **client-sagemaker:** Amazon SageMaker Batch Transform now supports G7 instances, powered by NVIDIA RTX PRO 4500 Blackwell Server Edition GPUs. They deliver highly cost-effective and powerful performance for generative AI inference. ([1f8f6c9](https://github.com/aws/aws-sdk-js-v3/commit/1f8f6c9680112798ed5963ccdb0ac019076c8132))
+* **clients:** update client endpoints as of 2026-12-23 ([25364cf](https://github.com/aws/aws-sdk-js-v3/commit/25364cfc7c314ae1c1bffee8f64fe05db5eac3e6))
+
+
+
+
+
 # [3.1196.0](https://github.com/aws/aws-sdk-js-v3/compare/v3.1195.0...v3.1196.0) (2026-12-22)
 
 

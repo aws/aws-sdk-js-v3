@@ -31,6 +31,13 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 
 
 
+
+# 0.4.1 (2026-12-23)
+### Bug Fixes
+* **lib-transfer-manager:** support PART downloads of objects with unequal part sizes ([#8508](https://github.com/aws/aws-sdk-js-v3/issues/8508)) ([99957d4](https://github.com/aws/aws-sdk-js-v3/commit/99957d4c82e1d7e9ad2becf85d767cd95886695b))
+
+
+
 # 0.4.0 (2026-12-18)
 ### Features
 * **lib-transfer-manager:** use worker threads for multipart uploads of stream bodies ([#8485](https://github.com/aws/aws-sdk-js-v3/issues/8485)) ([f60c01b](https://github.com/aws/aws-sdk-js-v3/commit/f60c01bce5c78007ed53ffb9ef938375e465016b))

@@ -3,6 +3,17 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [3.1197.0](https://github.com/aws/aws-sdk-js-v3/compare/v3.1196.0...v3.1197.0) (2026-12-23)
+
+
+### Features
+
+* **client-cognito-identity-provider:** This release adds APIs that associate managed login branding and terms with multiple user pool clients and a MessageAction parameter on AdminResetUserPassword that lets administrators suppress the password-reset message so users receive a reset code only when they start password recovery themselves. ([ecfb1fc](https://github.com/aws/aws-sdk-js-v3/commit/ecfb1fca54c8056531dd0daaacf74ddff3c50c1d))
+
+
+
+
+
 # [3.1196.0](https://github.com/aws/aws-sdk-js-v3/compare/v3.1195.0...v3.1196.0) (2026-12-22)
 
 **Note:** Version bump only for package @aws-sdk/client-cognito-identity-provider

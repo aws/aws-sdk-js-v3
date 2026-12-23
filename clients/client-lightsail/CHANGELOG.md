@@ -3,6 +3,17 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [3.1197.0](https://github.com/aws/aws-sdk-js-v3/compare/v3.1196.0...v3.1197.0) (2026-12-23)
+
+
+### Features
+
+* **client-lightsail:** This release adds the fullSnapshotSizeInBytes field to the GetDiskSnapshot, GetDiskSnapshots, GetInstanceSnapshot, and GetInstanceSnapshots API responses, which reports the full stored size of a snapshot in bytes. ([5f18691](https://github.com/aws/aws-sdk-js-v3/commit/5f18691884b30a89da00a5249b11552995d0aa6c))
+
+
+
+
+
 # [3.1196.0](https://github.com/aws/aws-sdk-js-v3/compare/v3.1195.0...v3.1196.0) (2026-12-22)
 
 **Note:** Version bump only for package @aws-sdk/client-lightsail

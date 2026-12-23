@@ -74,6 +74,13 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 
 
 
+
+# 3.972.72 (2026-12-23)
+### Chores
+* **middleware-bucket-endpoint:** update dependencies.
+
+
+
 # 3.972.71 (2026-12-17)
 ### Chores
 * **middleware-bucket-endpoint:** update dependencies.

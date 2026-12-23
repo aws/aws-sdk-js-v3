@@ -3,6 +3,17 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [3.1197.0](https://github.com/aws/aws-sdk-js-v3/compare/v3.1196.0...v3.1197.0) (2026-12-23)
+
+
+### Features
+
+* **client-sagemaker:** Amazon SageMaker Batch Transform now supports G7 instances, powered by NVIDIA RTX PRO 4500 Blackwell Server Edition GPUs. They deliver highly cost-effective and powerful performance for generative AI inference. ([1f8f6c9](https://github.com/aws/aws-sdk-js-v3/commit/1f8f6c9680112798ed5963ccdb0ac019076c8132))
+
+
+
+
+
 # [3.1196.0](https://github.com/aws/aws-sdk-js-v3/compare/v3.1195.0...v3.1196.0) (2026-12-22)
 
 **Note:** Version bump only for package @aws-sdk/client-sagemaker

@@ -3,6 +3,17 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [3.1197.0](https://github.com/aws/aws-sdk-js-v3/compare/v3.1196.0...v3.1197.0) (2026-12-23)
+
+
+### Features
+
+* **client-mediatailor:** Add DASH tag processor function ([1148040](https://github.com/aws/aws-sdk-js-v3/commit/1148040b26d4fe467f3918839a3e47832957cc57))
+
+
+
+
+
 # [3.1196.0](https://github.com/aws/aws-sdk-js-v3/compare/v3.1195.0...v3.1196.0) (2026-12-22)
 
 **Note:** Version bump only for package @aws-sdk/client-mediatailor

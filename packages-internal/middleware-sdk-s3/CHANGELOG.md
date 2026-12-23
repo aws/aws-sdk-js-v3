@@ -101,6 +101,13 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 
 
 
+
+# 3.972.99 (2026-12-23)
+### Bug Fixes
+* **middleware-sdk-s3:** stop S3 Express cache purge deadlock ([#8467](https://github.com/aws/aws-sdk-js-v3/issues/8467)) ([550c7e1](https://github.com/aws/aws-sdk-js-v3/commit/550c7e1e729f171f33b4950cb165056da5831e97))
+
+
+
 # 3.972.98 (2026-12-17)
 ### Chores
 * **codegen:** sync for event stream header bounds checks ([#8487](https://github.com/aws/aws-sdk-js-v3/issues/8487)) ([84ae176](https://github.com/aws/aws-sdk-js-v3/commit/84ae17607fe678d5bae88f666060a80280925e21))
