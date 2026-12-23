@@ -932,6 +932,7 @@ const _fRDSN = "finalRelationalDatabaseSnapshotName";
 const _fRN = "fromResourceName";
 const _fSHA = "fingerprintSHA1";
 const _fSHAi = "fingerprintSHA256";
+const _fSSIB = "fullSnapshotSizeInBytes";
 const _fi = "fingerprint";
 const _fq = "fqdn";
 const _g = "group";
@@ -2201,8 +2202,8 @@ export var DiskMap$: StaticStructureSchema = [3, n0, _DM,
 ];
 export var DiskSnapshot$: StaticStructureSchema = [3, n0, _DS,
   0,
-  [_n, _a, _sC, _cA, _l, _rT, _ta, _sIG, _stat, _prog, _fDN, _fDA, _fIN, _fIA, _iFAS],
-  [0, 0, 0, 4, () => ResourceLocation$, 0, () => TagList, 1, 0, 0, 0, 0, 0, 0, 2]
+  [_n, _a, _sC, _cA, _l, _rT, _ta, _sIG, _stat, _prog, _fDN, _fDA, _fIN, _fIA, _iFAS, _fSSIB],
+  [0, 0, 0, 4, () => ResourceLocation$, 0, () => TagList, 1, 0, 0, 0, 0, 0, 0, 2, 1]
 ];
 export var DiskSnapshotInfo$: StaticStructureSchema = [3, n0, _DSI,
   0,
@@ -3041,8 +3042,8 @@ export var InstancePortState$: StaticStructureSchema = [3, n0, _IPS,
 ];
 export var InstanceSnapshot$: StaticStructureSchema = [3, n0, _IS,
   0,
-  [_n, _a, _sC, _cA, _l, _rT, _ta, _stat, _prog, _fAD, _fIN, _fIA, _fBI, _fBIr, _iFAS, _sIG],
-  [0, 0, 0, 4, () => ResourceLocation$, 0, () => TagList, 0, 0, () => DiskList, 0, 0, 0, 0, 2, 1]
+  [_n, _a, _sC, _cA, _l, _rT, _ta, _stat, _prog, _fAD, _fIN, _fIA, _fBI, _fBIr, _iFAS, _sIG, _fSSIB],
+  [0, 0, 0, 4, () => ResourceLocation$, 0, () => TagList, 0, 0, () => DiskList, 0, 0, 0, 0, 2, 1, 1]
 ];
 export var InstanceSnapshotInfo$: StaticStructureSchema = [3, n0, _ISI,
   0,

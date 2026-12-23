@@ -2752,6 +2752,9 @@ export interface Container {
    *
    * Container images sourced from a public registry like Docker Hub don't start with a colon. For example, `nginx:latest` or `nginx`.
    *
+   * > **Important:** The container image must be built for the `linux/amd64` platform, because Amazon Lightsail container services run on
+   * > the `x86_64` architecture. An image built for another platform fails to start, and the deployment fails.
+   *
    * @public
    */
   image?: string | undefined;
@@ -7456,6 +7459,19 @@ export interface DiskSnapshot {
    * @public
    */
   isFromAutoSnapshot?: boolean | undefined;
+
+  /**
+   * The full size of the disk snapshot, in bytes. This is the total amount of data stored for the snapshot, including the data that it
+   * references from earlier snapshots of the same disk.
+   *
+   * > **Important:** This is **not** the incremental size of the snapshot. This is the full snapshot size and represents the size of all
+   * > the blocks that were written to the source volume at the time the snapshot was created.
+   *
+   * This value is not returned while the snapshot is being created.
+   *
+   * @public
+   */
+  fullSnapshotSizeInBytes?: number | undefined;
 }
 
 /**

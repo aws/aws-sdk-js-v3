@@ -64,6 +64,7 @@ export interface GetDiskSnapshotsCommandOutput extends GetDiskSnapshotsResult, _
  * //       fromInstanceName: "STRING_VALUE",
  * //       fromInstanceArn: "STRING_VALUE",
  * //       isFromAutoSnapshot: true || false,
+ * //       fullSnapshotSizeInBytes: Number("long"),
  * //     },
  * //   ],
  * //   nextPageToken: "STRING_VALUE",

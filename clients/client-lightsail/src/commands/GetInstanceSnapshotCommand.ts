@@ -102,6 +102,7 @@ export interface GetInstanceSnapshotCommandOutput extends GetInstanceSnapshotRes
  * //     fromBundleId: "STRING_VALUE",
  * //     isFromAutoSnapshot: true || false,
  * //     sizeInGb: Number("int"),
+ * //     fullSnapshotSizeInBytes: Number("long"),
  * //   },
  * // };
  *

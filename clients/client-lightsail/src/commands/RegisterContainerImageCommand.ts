@@ -30,6 +30,11 @@ export interface RegisterContainerImageCommandOutput extends RegisterContainerIm
  * > services](https://docs.aws.amazon.com/lightsail/latest/userguide/amazon-lightsail-pushing-container-images) in the *Amazon Lightsail
  * > Developer Guide*.
  *
+ * > **Important:** Amazon Lightsail container services run on the `x86_64` architecture. You must build a `linux/amd64` image. This
+ * > matters most if you build on an `arm64` machine, such as a Mac with Apple silicon or a Graviton instance. Add the
+ * > `--platform linux/amd64` option to your `docker build` command. Containers built for another platform fail to start, and the
+ * > deployment fails.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript

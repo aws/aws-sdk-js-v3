@@ -267,6 +267,20 @@ export interface InstanceSnapshot {
    * @public
    */
   sizeInGb?: number | undefined;
+
+  /**
+   * The full size of the instance snapshot, in bytes. This is the sum of the full snapshot sizes of the instance's system disk and any
+   * attached disks included in the snapshot. Each full snapshot size includes the data that the snapshot references from earlier snapshots
+   * of the same disk.
+   *
+   * > **Important:** This is **not** the incremental size of the snapshot. This is the full snapshot size and represents the size of all
+   * > the blocks that were written to the source volume at the time the snapshot was created.
+   *
+   * This value is not returned while the snapshot is being created.
+   *
+   * @public
+   */
+  fullSnapshotSizeInBytes?: number | undefined;
 }
 
 /**
