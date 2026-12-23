@@ -69,6 +69,8 @@ import {
   CustomOutputConfiguration$,
   DashConfiguration$,
   DashConfigurationForPut$,
+  DashNodeFilter,
+  DashNodeProcessorConfiguration$,
   DashPlaylistSettings$,
   DefaultSegmentDeliveryConfiguration$,
   DeleteChannel$,
@@ -462,6 +464,7 @@ assert(typeof CreateVodSourceResponse$ === "object");
 assert(typeof CustomOutputConfiguration$ === "object");
 assert(typeof DashConfiguration$ === "object");
 assert(typeof DashConfigurationForPut$ === "object");
+assert(typeof DashNodeProcessorConfiguration$ === "object");
 assert(typeof DashPlaylistSettings$ === "object");
 assert(typeof DefaultSegmentDeliveryConfiguration$ === "object");
 assert(typeof DeleteChannelPolicyRequest$ === "object");
@@ -605,6 +608,7 @@ assert(typeof BeaconEventType === "object");
 assert(typeof ChannelState === "object");
 assert(typeof ClientSideBeaconingMode === "object");
 assert(typeof CompressionMethod === "object");
+assert(typeof DashNodeFilter === "object");
 assert(typeof EventName === "object");
 assert(typeof FillPolicy === "object");
 assert(typeof FunctionType === "object");

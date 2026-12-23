@@ -174,10 +174,24 @@ export type RuntimeType = (typeof RuntimeType)[keyof typeof RuntimeType];
  * @public
  * @enum
  */
+export const DashNodeFilter = {
+  EVENT_SCTE_35_BINARY: "EVENT_SCTE_35_BINARY",
+  EVENT_SCTE_35_SPLICE_INFO: "EVENT_SCTE_35_SPLICE_INFO",
+} as const;
+/**
+ * @public
+ */
+export type DashNodeFilter = (typeof DashNodeFilter)[keyof typeof DashNodeFilter];
+
+/**
+ * @public
+ * @enum
+ */
 export const FunctionType = {
   AWS_SERVICE_REQUEST: "AWS_SERVICE_REQUEST",
   CONCURRENT_EXECUTOR: "CONCURRENT_EXECUTOR",
   CUSTOM_OUTPUT: "CUSTOM_OUTPUT",
+  DASH_NODE_PROCESSOR: "DASH_NODE_PROCESSOR",
   HLS_TAG_PROCESSOR: "HLS_TAG_PROCESSOR",
   HTTP_REQUEST: "HTTP_REQUEST",
   SEQUENTIAL_EXECUTOR: "SEQUENTIAL_EXECUTOR",

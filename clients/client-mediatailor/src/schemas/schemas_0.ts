@@ -105,6 +105,7 @@ const _DLSResc = "DescribeLiveSourceResponse";
 const _DLSe = "DescribeLiveSource";
 const _DM = "DurationMillis";
 const _DMu = "DurationMinutes";
+const _DNPC = "DashNodeProcessorConfiguration";
 const _DP = "DeleteProgram";
 const _DPC = "DeletePlaybackConfiguration";
 const _DPCR = "DeletePlaybackConfigurationRequest";
@@ -237,6 +238,7 @@ const _MWS = "ManifestWindowSeconds";
 const _Me = "Method";
 const _Mo = "Mode";
 const _N = "Name";
+const _NF = "NodeFilter";
 const _NT = "NextToken";
 const _O = "Operator";
 const _OM = "OffsetMillis";
@@ -660,6 +662,11 @@ export var DashConfigurationForPut$: StaticStructureSchema = [3, n0, _DCFP,
   [_ML, _OMT],
   [0, 0]
 ];
+export var DashNodeProcessorConfiguration$: StaticStructureSchema = [3, n0, _DNPC,
+  0,
+  [_R, _NF, _Ou, _RC],
+  [0, 64 | 0, 128 | 0, 0], 2
+];
 export var DashPlaylistSettings$: StaticStructureSchema = [3, n0, _DPS,
   0,
   [_MWS, _MBTS, _MUPS, _SPDS],
@@ -812,8 +819,8 @@ export var DescribeVodSourceResponse$: StaticStructureSchema = [3, n0, _DVSResc,
 ];
 export var Function$: StaticStructureSchema = [3, n0, _F,
   0,
-  [_FI, _FT, _D, _HRC, _ASRC, _COC, _CEC, _SEC, _VRC, _HTPC, _Ta, _Ar],
-  [0, 0, 0, () => HttpRequestConfiguration$, () => AwsServiceRequestConfiguration$, () => CustomOutputConfiguration$, () => ConcurrentExecutorConfiguration$, () => SequentialExecutorConfiguration$, () => VastRequestConfiguration$, () => HlsTagProcessorConfiguration$, [128 | 0, { [_jN]: _t }], 0], 2
+  [_FI, _FT, _D, _HRC, _ASRC, _COC, _CEC, _SEC, _VRC, _HTPC, _DNPC, _Ta, _Ar],
+  [0, 0, 0, () => HttpRequestConfiguration$, () => AwsServiceRequestConfiguration$, () => CustomOutputConfiguration$, () => ConcurrentExecutorConfiguration$, () => SequentialExecutorConfiguration$, () => VastRequestConfiguration$, () => HlsTagProcessorConfiguration$, () => DashNodeProcessorConfiguration$, [128 | 0, { [_jN]: _t }], 0], 2
 ];
 export var FunctionRef$: StaticStructureSchema = [3, n0, _FR,
   0,
@@ -847,8 +854,8 @@ export var GetFunctionRequest$: StaticStructureSchema = [3, n0, _GFR,
 ];
 export var GetFunctionResponse$: StaticStructureSchema = [3, n0, _GFRe,
   0,
-  [_FI, _FT, _D, _HRC, _ASRC, _COC, _CEC, _SEC, _VRC, _HTPC, _Ta, _Ar],
-  [0, 0, 0, () => HttpRequestConfiguration$, () => AwsServiceRequestConfiguration$, () => CustomOutputConfiguration$, () => ConcurrentExecutorConfiguration$, () => SequentialExecutorConfiguration$, () => VastRequestConfiguration$, () => HlsTagProcessorConfiguration$, [128 | 0, { [_jN]: _t }], 0], 2
+  [_FI, _FT, _D, _HRC, _ASRC, _COC, _CEC, _SEC, _VRC, _HTPC, _DNPC, _Ta, _Ar],
+  [0, 0, 0, () => HttpRequestConfiguration$, () => AwsServiceRequestConfiguration$, () => CustomOutputConfiguration$, () => ConcurrentExecutorConfiguration$, () => SequentialExecutorConfiguration$, () => VastRequestConfiguration$, () => HlsTagProcessorConfiguration$, () => DashNodeProcessorConfiguration$, [128 | 0, { [_jN]: _t }], 0], 2
 ];
 export var GetPlaybackConfigurationRequest$: StaticStructureSchema = [3, n0, _GPCR,
   0,
@@ -1082,13 +1089,13 @@ export var PutChannelPolicyResponse$: StaticStructureSchema = [3, n0, _PCPRu,
 ];
 export var PutFunctionRequest$: StaticStructureSchema = [3, n0, _PFR,
   0,
-  [_FI, _FT, _D, _HRC, _ASRC, _COC, _CEC, _SEC, _VRC, _HTPC, _Ta],
-  [[0, 1], 0, 0, () => HttpRequestConfiguration$, () => AwsServiceRequestConfiguration$, () => CustomOutputConfiguration$, () => ConcurrentExecutorConfiguration$, () => SequentialExecutorConfiguration$, () => VastRequestConfiguration$, () => HlsTagProcessorConfiguration$, [128 | 0, { [_jN]: _t }]], 2
+  [_FI, _FT, _D, _HRC, _ASRC, _COC, _CEC, _SEC, _VRC, _HTPC, _DNPC, _Ta],
+  [[0, 1], 0, 0, () => HttpRequestConfiguration$, () => AwsServiceRequestConfiguration$, () => CustomOutputConfiguration$, () => ConcurrentExecutorConfiguration$, () => SequentialExecutorConfiguration$, () => VastRequestConfiguration$, () => HlsTagProcessorConfiguration$, () => DashNodeProcessorConfiguration$, [128 | 0, { [_jN]: _t }]], 2
 ];
 export var PutFunctionResponse$: StaticStructureSchema = [3, n0, _PFRu,
   0,
-  [_FI, _FT, _D, _HRC, _ASRC, _COC, _CEC, _SEC, _VRC, _HTPC, _Ta, _Ar],
-  [0, 0, 0, () => HttpRequestConfiguration$, () => AwsServiceRequestConfiguration$, () => CustomOutputConfiguration$, () => ConcurrentExecutorConfiguration$, () => SequentialExecutorConfiguration$, () => VastRequestConfiguration$, () => HlsTagProcessorConfiguration$, [128 | 0, { [_jN]: _t }], 0], 2
+  [_FI, _FT, _D, _HRC, _ASRC, _COC, _CEC, _SEC, _VRC, _HTPC, _DNPC, _Ta, _Ar],
+  [0, 0, 0, () => HttpRequestConfiguration$, () => AwsServiceRequestConfiguration$, () => CustomOutputConfiguration$, () => ConcurrentExecutorConfiguration$, () => SequentialExecutorConfiguration$, () => VastRequestConfiguration$, () => HlsTagProcessorConfiguration$, () => DashNodeProcessorConfiguration$, [128 | 0, { [_jN]: _t }], 0], 2
 ];
 export var PutPlaybackConfigurationRequest$: StaticStructureSchema = [3, n0, _PPCR,
   0,
@@ -1386,6 +1393,7 @@ var AdBreakOpportunities: StaticListSchema = [1, n0, _ABOd,
 var adMarkupTypes = 64 | 0;
 var Audiences = 64 | 0;
 var BeaconEventTypeList = 64 | 0;
+var DashNodeFilterList = 64 | 0;
 var HttpPackageConfigurations: StaticListSchema = [1, n0, _HPC,
   0, () => HttpPackageConfiguration$
 ];
