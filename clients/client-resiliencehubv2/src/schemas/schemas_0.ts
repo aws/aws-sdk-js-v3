@@ -4,6 +4,7 @@ const _ACM = "AssertionCreatedMetadata";
 const _ADE = "AccessDeniedException";
 const _ADM = "AssertionDeletedMetadata";
 const _AL = "AssertionList";
+const _AR = "AttributedResource";
 const _AS = "AssessmentSummary";
 const _ASCD = "AlarmStateChangeDetail";
 const _ASL = "AssessmentSummaryList";
@@ -371,6 +372,7 @@ const _Sy = "System";
 const _T = "Test";
 const _TA = "TestAction";
 const _TAL = "TestActionList";
+const _TARL = "TopAttributedResourceList";
 const _TE = "ThrottlingException";
 const _TKL = "TagKeyList";
 const _TM = "TagMap";
@@ -470,6 +472,7 @@ const _aN = "assertionName";
 const _aNc = "actionName";
 const _aNl = "alarmName";
 const _aR = "awsRegion";
+const _aRC = "attributedResourceCount";
 const _aS = "availabilitySlo";
 const _aSA = "agentSpaceArn";
 const _aSAD = "associatedServicesAtDeletion";
@@ -577,14 +580,14 @@ const _go = "good";
 const _h = "http";
 const _hE = "httpError";
 const _hQ = "httpQuery";
-const _i = "insights";
+const _i = "identifier";
 const _iACR = "infrastructureAndCodeRecommendations";
 const _iDL = "investigationDeepLink";
 const _iRN = "invokerRoleName";
 const _iS = "inputSource";
 const _iSI = "inputSourceId";
 const _iSS = "inputSourceSummaries";
-const _id = "identifier";
+const _in = "insights";
 const _jD = "journeyDescription";
 const _k = "key";
 const _kKI = "kmsKeyId";
@@ -778,6 +781,7 @@ const _sta = "status";
 const _su = "summary";
 const _sy = "system";
 const _t = "text";
+const _tAR = "topAttributedResources";
 const _tB = "testBoundary";
 const _tBBIM = "timeBetweenBackupsInMinutes";
 const _tF = "totalFindings";
@@ -954,6 +958,11 @@ export var AssociatedSystem$: StaticStructureSchema = [3, n0, _ASs,
   0,
   [_sAy, _sN, _uJI],
   [0, 0, 64 | 0], 1
+];
+export var AttributedResource$: StaticStructureSchema = [3, n0, _AR,
+  0,
+  [_i, _rT, _aR, _qC, _n],
+  [0, 0, 0, 1, 0], 4
 ];
 export var AvailabilitySlo$: StaticStructureSchema = [3, n0, _ASv,
   0,
@@ -1212,8 +1221,8 @@ export var DependencyInsight$: StaticStructureSchema = [3, n0, _DI,
 ];
 export var DependencySummary$: StaticStructureSchema = [3, n0, _DS,
   0,
-  [_dI, _sA, _dN, _dNn, _l, _lDT, _sR, _qR, _cr, _pr, _co],
-  [0, 0, 0, 0, 0, 4, 64 | 0, () => QueryRange$, 0, 0, 0], 9
+  [_dI, _sA, _dN, _dNn, _l, _lDT, _sR, _qR, _cr, _pr, _co, _tAR, _aRC],
+  [0, 0, 0, 0, 0, 4, 64 | 0, () => QueryRange$, 0, 0, 0, () => TopAttributedResourceList, 1], 9
 ];
 export var DevOpsAgentConfiguration$: StaticStructureSchema = [3, n0, _DOAC,
   0,
@@ -1322,7 +1331,7 @@ export var GetDependencyInsightsRequest$: StaticStructureSchema = [3, n0, _GDIR,
 ];
 export var GetDependencyInsightsResponse$: StaticStructureSchema = [3, n0, _GDIRe,
   0,
-  [_sta, _ov, _i, _cA, _eC, _eM],
+  [_sta, _ov, _in, _cA, _eC, _eM],
   [0, 0, () => DependencyInsightsList, 4, 0, 0], 1
 ];
 export var GetFailureModeFindingRequest$: StaticStructureSchema = [3, n0, _GFMFR,
@@ -1452,7 +1461,7 @@ export var InfrastructureAndCodeRecommendation$: StaticStructureSchema = [3, n0,
 ];
 export var InputSource$: StaticStructureSchema = [3, n0, _IS,
   0,
-  [_id, _ty],
+  [_i, _ty],
   [0, 0], 2
 ];
 export var InputSourceSummary$: StaticStructureSchema = [3, n0, _ISS,
@@ -1842,8 +1851,8 @@ export var PutTestSourcesResponse$: StaticStructureSchema = [3, n0, _PTSRu,
 ];
 export var QueryDataPoint$: StaticStructureSchema = [3, n0, _QDP,
   0,
-  [_ti, _qC],
-  [4, 1], 2
+  [_ti, _qC, _aRC],
+  [4, 1, 1], 2
 ];
 export var QueryRange$: StaticStructureSchema = [3, n0, _QR,
   0,
@@ -1877,7 +1886,7 @@ export var ResolvedTargetResource$: StaticStructureSchema = [3, n0, _RTR,
 ];
 export var Resource$: StaticStructureSchema = [3, n0, _R,
   0,
-  [_id, _aR, _aAI, _rT, _aZI, _aZN, _cPI, _lRGI],
+  [_i, _aR, _aAI, _rT, _aZI, _aZN, _cPI, _lRGI],
   [0, 0, 0, 0, 0, 0, 0, 0], 1
 ];
 export var ResourceDiscoveryStatus$: StaticStructureSchema = [3, n0, _RDS,
@@ -2600,6 +2609,9 @@ var TestTemplateSummaryList: StaticListSchema = [1, n0, _TTSL,
 ];
 var TestTemplateVersionSummaryList: StaticListSchema = [1, n0, _TTVSL,
   0, () => TestTemplateVersionSummary$
+];
+var TopAttributedResourceList: StaticListSchema = [1, n0, _TARL,
+  0, () => AttributedResource$
 ];
 var UserJourneyIdList = 64 | 0;
 var UserJourneyNameList = 64 | 0;

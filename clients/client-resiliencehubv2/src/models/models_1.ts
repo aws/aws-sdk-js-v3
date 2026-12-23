@@ -6,6 +6,7 @@ import type {
   ServiceFunctionCriticality,
 } from "./enums";
 import type {
+  Assertion,
   AssociatedSystem,
   AvailabilitySlo,
   DataRecoveryTargets,
@@ -25,6 +26,18 @@ import type {
   TestTemplate,
   UserJourney,
 } from "./models_0";
+
+/**
+ * @public
+ */
+export interface UpdateAssertionResponse {
+  /**
+   * The updated assertion.
+   *
+   * @public
+   */
+  assertion: Assertion | undefined;
+}
 
 /**
  * @public

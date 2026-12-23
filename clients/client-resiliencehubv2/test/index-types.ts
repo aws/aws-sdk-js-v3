@@ -323,6 +323,7 @@ export type {
   AssessmentCost,
   AssessmentSummary,
   AssociatedSystem,
+  AttributedResource,
   AvailabilitySlo,
   CreateAssertionRequest,
   CreateAssertionResponse,

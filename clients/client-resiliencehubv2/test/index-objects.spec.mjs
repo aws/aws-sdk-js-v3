@@ -19,6 +19,7 @@ import {
   AssessmentStep,
   AssessmentSummary$,
   AssociatedSystem$,
+  AttributedResource$,
   AvailabilitySlo$,
   ConflictException,
   ConflictException$,
@@ -779,6 +780,7 @@ assert(typeof AssertionUpdatedMetadata$ === "object");
 assert(typeof AssessmentCost$ === "object");
 assert(typeof AssessmentSummary$ === "object");
 assert(typeof AssociatedSystem$ === "object");
+assert(typeof AttributedResource$ === "object");
 assert(typeof AvailabilitySlo$ === "object");
 assert(typeof CreateAssertionRequest$ === "object");
 assert(typeof CreateAssertionResponse$ === "object");

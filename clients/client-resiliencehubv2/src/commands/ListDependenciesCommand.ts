@@ -64,11 +64,22 @@ export interface ListDependenciesCommandOutput extends ListDependenciesResponse,
  * //           { // QueryDataPoint
  * //             timestamp: new Date("TIMESTAMP"), // required
  * //             queryCount: Number("long"), // required
+ * //             attributedResourceCount: Number("int"),
  * //           },
  * //         ],
  * //       },
  * //       criticality: "HARD" || "SOFT" || "UNKNOWN", // required
  * //       comment: "STRING_VALUE",
+ * //       topAttributedResources: [ // TopAttributedResourceList
+ * //         { // AttributedResource
+ * //           identifier: "STRING_VALUE", // required
+ * //           resourceType: "STRING_VALUE", // required
+ * //           awsRegion: "STRING_VALUE", // required
+ * //           name: "STRING_VALUE",
+ * //           queryCount: Number("long"), // required
+ * //         },
+ * //       ],
+ * //       attributedResourceCount: Number("int"),
  * //     },
  * //   ],
  * //   nextToken: "STRING_VALUE",
