@@ -308,7 +308,8 @@ public final class AwsSdkCustomizeEndpointRuleSetHttpAuthSchemeProvider implemen
                             const endpointParameters = await resolveParams(
                               input as Record<string, unknown>,
                               { getEndpointParameterInstructions: instructionsFn! },
-                              config as Record<string, unknown>
+                              config as Record<string, unknown>,
+                              context
                             );
                             return Object.assign(defaultParameters, endpointParameters) as TParameters;
                           };"""

@@ -175,7 +175,6 @@ export const _mw7 = (Command: any, cs: any, config: any, o: any) => [
  * @internal
  */
 export const _mw8 = (Command: any, cs: any, config: any, o: any) => [
-  getThrow200ExceptionsPlugin(config),
   getSsecPlugin(config),
   getS3ExpiresMiddlewarePlugin(config),
 ];

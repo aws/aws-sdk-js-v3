@@ -33,6 +33,11 @@ jobs:
         working-directory: packages-internal/xml-builder
         run: yarn install
 
+      # The spec compares against @aws-sdk/core source, which resolves @aws-sdk/xml-builder through its dist entry.
+      - name: Build xml-builder
+        working-directory: packages-internal/xml-builder
+        run: yarn build
+
       - name: Run fuzz tests
         working-directory: packages-internal/xml-builder
         run: npx vitest run tests/xml-parser.fuzz.spec.ts --reporter=verbose

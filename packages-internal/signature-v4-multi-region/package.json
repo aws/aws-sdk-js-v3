@@ -42,6 +42,7 @@
     "test:browser": "yarn build:browser && yarn g:vitest run -c vitest.config.browser.mts"
   },
   "dependencies": {
+    "@aws-sdk/core": "workspace:^3.982.2",
     "@aws-sdk/types": "workspace:^3.975.2",
     "@smithy/signature-v4": "^5.7.6",
     "@smithy/types": "^4.21.0",

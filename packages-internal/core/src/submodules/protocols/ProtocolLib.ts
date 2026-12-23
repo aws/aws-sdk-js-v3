@@ -30,32 +30,20 @@ export class ProtocolLib {
    * @returns content-type header value or undefined when not applicable.
    */
   public resolveRestContentType(defaultContentType: string, inputSchema: NormalizedSchema): string | undefined {
-    const members = inputSchema.getMemberSchemas();
-    const httpPayloadMember = Object.values(members).find((m) => {
-      return !!m.getMergedTraits().httpPayload;
-    });
-
-    if (httpPayloadMember) {
-      const mediaType = httpPayloadMember.getMergedTraits().mediaType as string;
-      if (mediaType) {
-        return mediaType;
-      } else if (httpPayloadMember.isStringSchema()) {
-        return "text/plain";
-      } else if (httpPayloadMember.isBlobSchema()) {
-        return "application/octet-stream";
-      } else {
-        return defaultContentType;
-      }
-    } else if (!inputSchema.isUnitSchema()) {
-      const hasBody = Object.values(members).find((m) => {
-        const { httpQuery, httpQueryParams, httpHeader, httpLabel, httpPrefixHeaders } = m.getMergedTraits();
-        const noPrefixHeaders = httpPrefixHeaders === void 0;
-        return !httpQuery && !httpQueryParams && !httpHeader && !httpLabel && noPrefixHeaders;
-      });
-      if (hasBody) {
-        return defaultContentType;
-      }
+    // The result depends only on the schema and the protocol's default content type.
+    const schema = inputSchema.getSchema();
+    const cache =
+      typeof schema === "object" && schema !== null
+        ? ((schema as { [contentTypeCache]?: Record<string, string | undefined> })[contentTypeCache] ??= {})
+        : undefined;
+    if (cache && defaultContentType in cache) {
+      return cache[defaultContentType];
     }
+    const contentType = this.computeRestContentType(defaultContentType, inputSchema);
+    if (cache) {
+      cache[defaultContentType] = contentType;
+    }
+    return contentType;
   }
 
   /**
@@ -230,4 +218,35 @@ export class ProtocolLib {
       ) as StaticErrorSchema;
     }
   }
+
+  private computeRestContentType(defaultContentType: string, inputSchema: NormalizedSchema): string | undefined {
+    const members = inputSchema.getMemberSchemas();
+    const httpPayloadMember = Object.values(members).find((m) => {
+      return !!m.getMergedTraits().httpPayload;
+    });
+
+    if (httpPayloadMember) {
+      const mediaType = httpPayloadMember.getMergedTraits().mediaType as string;
+      if (mediaType) {
+        return mediaType;
+      } else if (httpPayloadMember.isStringSchema()) {
+        return "text/plain";
+      } else if (httpPayloadMember.isBlobSchema()) {
+        return "application/octet-stream";
+      } else {
+        return defaultContentType;
+      }
+    } else if (!inputSchema.isUnitSchema()) {
+      const hasBody = Object.values(members).find((m) => {
+        const { httpQuery, httpQueryParams, httpHeader, httpLabel, httpPrefixHeaders } = m.getMergedTraits();
+        const noPrefixHeaders = httpPrefixHeaders === void 0;
+        return !httpQuery && !httpQueryParams && !httpHeader && !httpLabel && noPrefixHeaders;
+      });
+      if (hasBody) {
+        return defaultContentType;
+      }
+    }
+  }
 }
+
+const contentTypeCache = Symbol.for("@aws-sdk/core/rest-content-type");

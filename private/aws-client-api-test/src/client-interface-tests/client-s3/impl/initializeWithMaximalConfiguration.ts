@@ -58,6 +58,7 @@ export const initializeWithMaximalConfiguration = () => {
     credentials: defaultProvider({}),
     endpoint: "endpoint",
     ignoreConfiguredEndpointUrls: true,
+    cacheEndpoints: true,
     cacheMiddleware: true,
     requestHandler: new NodeHttpHandler({
       httpsAgent: new https.Agent({

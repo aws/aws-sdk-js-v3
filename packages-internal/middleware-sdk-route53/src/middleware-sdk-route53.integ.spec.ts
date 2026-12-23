@@ -1,7 +1,15 @@
 import { requireRequestsFrom } from "@aws-sdk/aws-util-test/src";
 import { Route53 } from "@aws-sdk/client-route-53";
-import { parseXML } from "@aws-sdk/xml-builder";
+import { XmlShapeDeserializer2 } from "@aws-sdk/core/protocols";
+import type { DocumentSchema } from "@smithy/types";
 import { describe, expect, test as it } from "vitest";
+
+const xml = new XmlShapeDeserializer2({
+  httpBindings: true,
+  timestampFormat: { useTrait: true, default: 5 },
+  xmlNamespace: "",
+  serviceNamespace: "",
+});
 
 describe("middleware-sdk-route53", () => {
   describe(Route53.name, () => {
@@ -66,10 +74,8 @@ describe("middleware-sdk-route53", () => {
 
       requireRequestsFrom(client).toMatch({
         body(raw) {
-          const parsed = parseXML(raw);
-          expect(
-            parsed.ChangeResourceRecordSetsRequest.ChangeBatch.Changes.Change.ResourceRecordSet.AliasTarget.HostedZoneId
-          ).toMatch(/^my-zone$/);
+          const parsed = xml.read(15 satisfies DocumentSchema, raw);
+          expect(parsed.ChangeBatch.Changes.Change.ResourceRecordSet.AliasTarget.HostedZoneId).toMatch(/^my-zone$/);
         },
       });
 

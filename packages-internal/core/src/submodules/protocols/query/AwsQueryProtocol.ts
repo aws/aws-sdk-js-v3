@@ -17,7 +17,7 @@ import type {
 } from "@smithy/types";
 
 import { ProtocolLib } from "../ProtocolLib";
-import { XmlShapeDeserializer } from "../xml/XmlShapeDeserializer";
+import { XmlShapeDeserializer2 } from "../xml/XmlShapeDeserializer2";
 import { QueryShapeSerializer } from "./QueryShapeSerializer";
 
 /**
@@ -25,7 +25,7 @@ import { QueryShapeSerializer } from "./QueryShapeSerializer";
  */
 export class AwsQueryProtocol extends RpcProtocol {
   protected serializer: QueryShapeSerializer;
-  protected deserializer: XmlShapeDeserializer;
+  protected deserializer: XmlShapeDeserializer2;
   private readonly mixin = new ProtocolLib();
 
   public constructor(
@@ -51,7 +51,7 @@ export class AwsQueryProtocol extends RpcProtocol {
       serializeEmptyLists: true,
     };
     this.serializer = new QueryShapeSerializer(settings);
-    this.deserializer = new XmlShapeDeserializer(settings);
+    this.deserializer = new XmlShapeDeserializer2(settings);
   }
 
   public getShapeId(): string {
