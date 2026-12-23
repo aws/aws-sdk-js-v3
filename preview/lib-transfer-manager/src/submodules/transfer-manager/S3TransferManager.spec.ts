@@ -3281,9 +3281,16 @@ describe("S3TransferManager Unit Tests", () => {
           multipartDownloadType: "PART",
         });
 
-        await tm.downloadToFile({ Bucket: "test-bucket", Key: "unequal", destination });
+        const transferred: number[] = [];
+
+        await tm.downloadToFile(
+          { Bucket: "test-bucket", Key: "unequal", destination },
+          { eventListeners: { bytesTransferred: [({ snapshot }) => transferred.push(snapshot.transferredBytes)] } }
+        );
 
         expect((await readFile(destination)).equals(body)).toBe(true);
+        expect(transferred).toHaveLength(sizes.length);
+        expect(transferred.at(-1)).toBe(body.length);
       });
     }
 

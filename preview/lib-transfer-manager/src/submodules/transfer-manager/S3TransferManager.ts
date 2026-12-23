@@ -838,6 +838,7 @@ abstract class S3TransferManagerBase implements IS3TransferManager {
 
         const task = (async () => {
           try {
+            let bytesWritten: number;
             if (this.workerHttpHandler) {
               // Worker-thread path: dispatch via WorkerHttpHandler for direct file-offset write
               const resultToken = `download-${partNumber}-${Date.now()}`;
@@ -867,10 +868,7 @@ abstract class S3TransferManagerBase implements IS3TransferManager {
                 throw new Error(`Missing download result for part ${partNumber}`);
               }
 
-              partResults.push({
-                partNumber,
-                bytesWritten: downloadResult.bytesWritten,
-              });
+              bytesWritten = downloadResult.bytesWritten;
             } else {
               // Main-thread fallback (workerThreadCount === 1)
               const partResponse = await this.send(new GetObjectCommand(partGetRequest), transferOptions);
@@ -885,14 +883,12 @@ abstract class S3TransferManagerBase implements IS3TransferManager {
                 partOffset
               );
 
-              partResults.push({
-                partNumber,
-                bytesWritten: partResponse.ContentLength ?? expectedLength,
-              });
+              bytesWritten = partResponse.ContentLength ?? expectedLength;
             }
+            partResults.push({ partNumber, bytesWritten });
 
             // Dispatch cumulative bytesTransferred event
-            transferredBytes += expectedLength;
+            transferredBytes += bytesWritten;
             if (emitEvents) {
               this.dispatchEvent(
                 Object.assign(new Event("bytesTransferred"), {
