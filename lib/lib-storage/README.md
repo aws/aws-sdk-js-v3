@@ -64,3 +64,19 @@ try {
   console.log(e);
 }
 ```
+
+### Amazon S3 documentation
+
+`Upload` is a wrapper over the Amazon S3 upload API operations, so the service limits and
+permissions that apply to it are maintained in the _Amazon S3 User Guide_ rather than here.
+
+- [Uploading objects](https://docs.aws.amazon.com/AmazonS3/latest/userguide/upload-objects.html)
+  covers the single-request upload that `Upload` uses when the body fits in one part.
+- [Uploading and copying objects using multipart upload in Amazon S3](https://docs.aws.amazon.com/AmazonS3/latest/userguide/mpuoverview.html)
+  covers the multipart flow that `partSize` and `queueSize` configure.
+- [Amazon S3 multipart upload limits](https://docs.aws.amazon.com/AmazonS3/latest/userguide/qfacts.html)
+  lists the 5 MiB minimum part size and the 10,000 part maximum that `Upload` enforces.
+- [Configuring a bucket lifecycle configuration to delete incomplete multipart uploads](https://docs.aws.amazon.com/AmazonS3/latest/userguide/mpu-abort-incomplete-mpu-lifecycle-config.html)
+  is the recommended way to clean up the parts left behind when `leavePartsOnError` is `true`.
+- [Identity and Access Management for Amazon S3](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-access-control.html)
+  covers the permissions an upload requires.
