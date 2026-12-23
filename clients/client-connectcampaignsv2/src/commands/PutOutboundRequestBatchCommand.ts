@@ -75,6 +75,38 @@ export interface PutOutboundRequestBatchCommandOutput extends PutOutboundRequest
  *             "<keys>": "STRING_VALUE",
  *           },
  *         },
+ *         task: { // TaskChannelSubtypeParameters
+ *           taskName: "STRING_VALUE", // required
+ *           taskDescription: "STRING_VALUE",
+ *           contactFlowId: "STRING_VALUE",
+ *           quickConnectId: "STRING_VALUE",
+ *           taskTemplateId: "STRING_VALUE",
+ *           attributes: {
+ *             "<keys>": "STRING_VALUE",
+ *           },
+ *           references: { // TaskReferences
+ *             "<keys>": { // TaskReference
+ *               value: "STRING_VALUE", // required
+ *               type: "STRING_VALUE", // required
+ *             },
+ *           },
+ *           scheduledTime: new Date("TIMESTAMP"),
+ *           previousContactId: "STRING_VALUE",
+ *           relatedContactId: "STRING_VALUE",
+ *           segmentAttributes: { // SegmentAttributes
+ *             "<keys>": { // SegmentAttributeValue
+ *               valueString: "STRING_VALUE",
+ *               valueInteger: Number("int"),
+ *               valueMap: {
+ *                 "<keys>": {
+ *                   valueString: "STRING_VALUE",
+ *                   valueInteger: Number("int"),
+ *                   valueMap: "<SegmentAttributes>",
+ *                 },
+ *               },
+ *             },
+ *           },
+ *         },
  *       },
  *     },
  *   ],

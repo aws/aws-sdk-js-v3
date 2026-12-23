@@ -107,6 +107,17 @@ export interface UpdateCampaignChannelSubtypeConfigCommandOutput extends __Metad
  *         wisdomTemplateArn: "STRING_VALUE", // required
  *       },
  *     },
+ *     task: { // TaskChannelSubtypeConfig
+ *       capacity: Number("double"),
+ *       connectQueueId: "STRING_VALUE",
+ *       outboundMode: { // TaskOutboundMode Union: only one key present
+ *         agentless: {},
+ *       },
+ *       defaultOutboundConfig: { // TaskOutboundConfig
+ *         contactFlowId: "STRING_VALUE",
+ *         taskTemplateId: "STRING_VALUE",
+ *       },
+ *     },
  *   },
  * };
  * const command = new UpdateCampaignChannelSubtypeConfigCommand(input);

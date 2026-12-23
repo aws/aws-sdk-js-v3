@@ -297,6 +297,7 @@ export const EventType = {
   CAMPAIGN_EMAIL: "Campaign-Email",
   CAMPAIGN_ORCHESTRATION: "Campaign-Orchestration",
   CAMPAIGN_SMS: "Campaign-SMS",
+  CAMPAIGN_TASK: "Campaign-Task",
   CAMPAIGN_TELEPHONY: "Campaign-Telephony",
   CAMPAIGN_WEB_NOTIFICATION: "Campaign-WebNotification",
   CAMPAIGN_WHATS_APP: "Campaign-WhatsApp",
@@ -305,6 +306,22 @@ export const EventType = {
  * @public
  */
 export type EventType = (typeof EventType)[keyof typeof EventType];
+
+/**
+ * @public
+ * @enum
+ */
+export const ReferenceType = {
+  DATE: "DATE",
+  EMAIL: "EMAIL",
+  NUMBER: "NUMBER",
+  STRING: "STRING",
+  URL: "URL",
+} as const;
+/**
+ * @public
+ */
+export type ReferenceType = (typeof ReferenceType)[keyof typeof ReferenceType];
 
 /**
  * @public

@@ -130,6 +130,8 @@ const _RP = "RestrictedPeriod";
 const _RPL = "RestrictedPeriodList";
 const _RPe = "RestrictedPeriods";
 const _S = "Schedule";
+const _SA = "SegmentAttributes";
+const _SAV = "SegmentAttributeValue";
 const _SC = "StartCampaign";
 const _SCR = "StartCampaignRequest";
 const _SCRt = "StopCampaignRequest";
@@ -150,15 +152,21 @@ const _SR = "SuccessfulRequest";
 const _SRL = "SuccessfulRequestList";
 const _So = "Source";
 const _TC = "TimeoutConfig";
-const _TCSC = "TelephonyChannelSubtypeConfig";
-const _TCSP = "TelephonyChannelSubtypeParameters";
+const _TCSC = "TaskChannelSubtypeConfig";
+const _TCSCe = "TelephonyChannelSubtypeConfig";
+const _TCSP = "TaskChannelSubtypeParameters";
+const _TCSPe = "TelephonyChannelSubtypeParameters";
 const _TE = "ThrottlingException";
-const _TOC = "TelephonyOutboundConfig";
-const _TOM = "TelephonyOutboundMode";
-const _TR = "TimeRange";
+const _TOC = "TaskOutboundConfig";
+const _TOCe = "TelephonyOutboundConfig";
+const _TOM = "TaskOutboundMode";
+const _TOMe = "TelephonyOutboundMode";
+const _TR = "TaskReference";
 const _TRL = "TimeRangeList";
 const _TRR = "TagResourceRequest";
-const _TRa = "TagResource";
+const _TRa = "TaskReferences";
+const _TRag = "TagResource";
+const _TRi = "TimeRange";
 const _TW = "TimeWindow";
 const _UCCL = "UpdateCampaignCommunicationLimits";
 const _UCCLR = "UpdateCampaignCommunicationLimitsRequest";
@@ -199,6 +207,7 @@ const _cC = "channelContext";
 const _cCFA = "connectCampaignFlowArn";
 const _cCFI = "connectContactFlowId";
 const _cDP = "campaignDeletionPolicy";
+const _cFI = "contactFlowId";
 const _cI = "campaignId";
 const _cIC = "connectInstanceConfig";
 const _cII = "connectInstanceId";
@@ -281,17 +290,22 @@ const _oM = "outboundMode";
 const _oR = "outboundRequests";
 const _oTN = "objectTypeNames";
 const _p = "progressive";
+const _pCI = "previousContactId";
 const _pI = "profileId";
 const _pOR = "profileOutboundRequests";
 const _pS = "pacingStrategies";
 const _pr = "predictive";
 const _pre = "preview";
 const _qC = "qConnect";
+const _qCI = "quickConnectId";
+const _r = "references";
+const _rCI = "relatedContactId";
 const _rF = "refreshFrequency";
 const _rP = "restrictedPeriods";
 const _rPL = "restrictedPeriodList";
 const _rT = "ringTimeout";
 const _s = "smithy.ts.sdk.synthetic.com.amazonaws.connectcampaignsv2";
+const _sA = "segmentAttributes";
 const _sD = "startDate";
 const _sE = "sourceEvent";
 const _sEADN = "sourceEmailAddressDisplayName";
@@ -299,6 +313,7 @@ const _sI = "sessionId";
 const _sLRA = "serviceLinkedRoleArn";
 const _sR = "successfulRequests";
 const _sT = "startTime";
+const _sTc = "scheduledTime";
 const _sc = "schedule";
 const _se = "server";
 const _sm = "sms";
@@ -308,13 +323,20 @@ const _sta = "status";
 const _t = "type";
 const _tA = "templateArn";
 const _tC = "timeoutConfig";
+const _tD = "taskDescription";
 const _tK = "tagKeys";
+const _tN = "taskName";
 const _tP = "templateParameters";
 const _tR = "targetRate";
+const _tTI = "taskTemplateId";
 const _ta = "tags";
+const _tas = "task";
 const _te = "telephony";
 const _u = "unit";
 const _v = "value";
+const _vI = "valueInteger";
+const _vM = "valueMap";
+const _vS = "valueString";
 const _wA = "whatsApp";
 const _wNC = "webNotificationContext";
 const _wTA = "wisdomTemplateArn";
@@ -455,8 +477,8 @@ export var ChannelContext$: StaticStructureSchema = [3, n0, _CC,
 ];
 export var ChannelSubtypeConfig$: StaticStructureSchema = [3, n0, _CSC,
   0,
-  [_te, _sm, _em, _wA],
-  [() => TelephonyChannelSubtypeConfig$, () => SmsChannelSubtypeConfig$, [() => EmailChannelSubtypeConfig$, 0], () => WhatsAppChannelSubtypeConfig$]
+  [_te, _sm, _em, _wA, _tas],
+  [() => TelephonyChannelSubtypeConfig$, () => SmsChannelSubtypeConfig$, [() => EmailChannelSubtypeConfig$, 0], () => WhatsAppChannelSubtypeConfig$, () => TaskChannelSubtypeConfig$]
 ];
 export var CommunicationLimit$: StaticStructureSchema = [3, n0, _CL,
   0,
@@ -808,6 +830,11 @@ export var Schedule$: StaticStructureSchema = [3, n0, _S,
   [_sT, _eTn, _rF],
   [5, 5, 0], 2
 ];
+export var SegmentAttributeValue$: StaticStructureSchema = [3, n0, _SAV,
+  0,
+  [_vS, _vI, _vM],
+  [0, 1, () => SegmentAttributes]
+];
 export var SmsChannelSubtypeConfig$: StaticStructureSchema = [3, n0, _SCSC,
   0,
   [_oM, _dOC, _cap],
@@ -863,17 +890,37 @@ export var TagResourceRequest$: StaticStructureSchema = [3, n0, _TRR,
   [_a, _ta],
   [[0, 1], 128 | 0], 2
 ];
-export var TelephonyChannelSubtypeConfig$: StaticStructureSchema = [3, n0, _TCSC,
+export var TaskChannelSubtypeConfig$: StaticStructureSchema = [3, n0, _TCSC,
+  0,
+  [_oM, _dOC, _cap, _cQI],
+  [() => TaskOutboundMode$, () => TaskOutboundConfig$, 1, 0], 2
+];
+export var TaskChannelSubtypeParameters$: StaticStructureSchema = [3, n0, _TCSP,
+  0,
+  [_tN, _tD, _cFI, _qCI, _tTI, _at, _r, _sTc, _pCI, _rCI, _sA],
+  [0, 0, 0, 0, 0, [() => Attributes, 0], () => TaskReferences, 5, 0, 0, () => SegmentAttributes], 1
+];
+export var TaskOutboundConfig$: StaticStructureSchema = [3, n0, _TOC,
+  0,
+  [_cFI, _tTI],
+  [0, 0]
+];
+export var TaskReference$: StaticStructureSchema = [3, n0, _TR,
+  0,
+  [_v, _t],
+  [0, 0], 2
+];
+export var TelephonyChannelSubtypeConfig$: StaticStructureSchema = [3, n0, _TCSCe,
   0,
   [_oM, _dOC, _cap, _cQI],
   [() => TelephonyOutboundMode$, () => TelephonyOutboundConfig$, 1, 0], 2
 ];
-export var TelephonyChannelSubtypeParameters$: StaticStructureSchema = [3, n0, _TCSP,
+export var TelephonyChannelSubtypeParameters$: StaticStructureSchema = [3, n0, _TCSPe,
   0,
   [_dPN, _at, _cSPN, _aMDC, _rT],
   [[() => DestinationPhoneNumber, 0], [() => Attributes, 0], 0, () => AnswerMachineDetectionConfig$, 1], 2
 ];
-export var TelephonyOutboundConfig$: StaticStructureSchema = [3, n0, _TOC,
+export var TelephonyOutboundConfig$: StaticStructureSchema = [3, n0, _TOCe,
   0,
   [_cCFI, _cSPN, _aMDC, _rT],
   [0, 0, () => AnswerMachineDetectionConfig$, 1], 1
@@ -883,7 +930,7 @@ export var TimeoutConfig$: StaticStructureSchema = [3, n0, _TC,
   [_dIS],
   [1], 1
 ];
-export var TimeRange$: StaticStructureSchema = [3, n0, _TR,
+export var TimeRange$: StaticStructureSchema = [3, n0, _TRi,
   0,
   [_sT, _eTn],
   [0, 0], 2
@@ -1014,11 +1061,17 @@ var DailyHours: StaticMapSchema = [2, n0, _DH,
   0, 0, () => TimeRangeList
 ];
 var ObjectTypeNamesMap = 128 | 0;
+var SegmentAttributes: StaticMapSchema = [2, n0, _SA,
+  0, 0, () => SegmentAttributeValue$
+];
 var TagMap = 128 | 0;
+var TaskReferences: StaticMapSchema = [2, n0, _TRa,
+  0, 0, () => TaskReference$
+];
 export var ChannelSubtypeParameters$: StaticUnionSchema = [4, n0, _CSP,
   0,
-  [_te, _sm, _em, _wA],
-  [[() => TelephonyChannelSubtypeParameters$, 0], [() => SmsChannelSubtypeParameters$, 0], [() => EmailChannelSubtypeParameters$, 0], [() => WhatsAppChannelSubtypeParameters$, 0]]
+  [_te, _sm, _em, _wA, _tas],
+  [[() => TelephonyChannelSubtypeParameters$, 0], [() => SmsChannelSubtypeParameters$, 0], [() => EmailChannelSubtypeParameters$, 0], [() => WhatsAppChannelSubtypeParameters$, 0], [() => TaskChannelSubtypeParameters$, 0]]
 ];
 export var CommunicationLimits$: StaticUnionSchema = [4, n0, _CLo,
   0,
@@ -1070,7 +1123,12 @@ export var Source$: StaticUnionSchema = [4, n0, _So,
   [_cPSA, _eTv],
   [0, () => EventTrigger$]
 ];
-export var TelephonyOutboundMode$: StaticUnionSchema = [4, n0, _TOM,
+export var TaskOutboundMode$: StaticUnionSchema = [4, n0, _TOM,
+  0,
+  [_ag],
+  [() => AgentlessConfig$]
+];
+export var TelephonyOutboundMode$: StaticUnionSchema = [4, n0, _TOMe,
   0,
   [_p, _pr, _ag, _pre],
   [() => ProgressiveConfig$, () => PredictiveConfig$, () => AgentlessConfig$, () => PreviewConfig$]
@@ -1161,7 +1219,7 @@ export var StartInstanceOnboardingJob$: StaticOperationSchema = [9, n0, _SIOJ,
 export var StopCampaign$: StaticOperationSchema = [9, n0, _SCt,
   { [_h]: ["POST", "/v2/campaigns/{id}/stop", 200] }, () => StopCampaignRequest$, () => __Unit
 ];
-export var TagResource$: StaticOperationSchema = [9, n0, _TRa,
+export var TagResource$: StaticOperationSchema = [9, n0, _TRag,
   { [_h]: ["POST", "/v2/tags/{arn}", 200] }, () => TagResourceRequest$, () => __Unit
 ];
 export var UntagResource$: StaticOperationSchema = [9, n0, _UR,

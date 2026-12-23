@@ -108,6 +108,17 @@ export interface CreateCampaignCommandOutput extends CreateCampaignResponse, __M
  *         wisdomTemplateArn: "STRING_VALUE", // required
  *       },
  *     },
+ *     task: { // TaskChannelSubtypeConfig
+ *       capacity: Number("double"),
+ *       connectQueueId: "STRING_VALUE",
+ *       outboundMode: { // TaskOutboundMode Union: only one key present
+ *         agentless: {},
+ *       },
+ *       defaultOutboundConfig: { // TaskOutboundConfig
+ *         contactFlowId: "STRING_VALUE",
+ *         taskTemplateId: "STRING_VALUE",
+ *       },
+ *     },
  *   },
  *   type: "STRING_VALUE",
  *   source: { // Source Union: only one key present

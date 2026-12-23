@@ -21,6 +21,7 @@ import type {
   LocalTimeZoneDetectionScope,
   LocalTimeZoneDetectionType,
   ProfileOutboundRequestFailureCode,
+  ReferenceType,
 } from "./enums";
 
 /**
@@ -225,6 +226,97 @@ export interface SmsChannelSubtypeConfig {
    * @public
    */
   defaultOutboundConfig: SmsOutboundConfig | undefined;
+}
+
+/**
+ * Default Task Outbound config. At least one of contactFlowId or taskTemplateId must be provided at task creation time; a contact flow is
+ * not required when a task template is supplied.
+ * @public
+ */
+export interface TaskOutboundConfig {
+  /**
+   * The identifier of the contact flow for the outbound call.
+   * @public
+   */
+  contactFlowId?: string | undefined;
+
+  /**
+   * The identifier of the task template.
+   * @public
+   */
+  taskTemplateId?: string | undefined;
+}
+
+/**
+ * Task Outbound Mode
+ * @public
+ */
+export type TaskOutboundMode =
+  | TaskOutboundMode.AgentlessMember
+  | TaskOutboundMode.$UnknownMember;
+
+/**
+ * @public
+ */
+export namespace TaskOutboundMode {
+  /**
+   * Agentless config
+   * @public
+   */
+  export interface AgentlessMember {
+    agentless: AgentlessConfig;
+    $unknown?: never;
+  }
+
+  /**
+   * @public
+   */
+  export interface $UnknownMember {
+    agentless?: never;
+    $unknown: [string, any];
+  }
+
+  /**
+   * @deprecated unused in schema-serde mode.
+   *
+   */
+  export interface Visitor<T> {
+    agentless: (value: AgentlessConfig) => T;
+    _: (name: string, value: any) => T;
+  }
+}
+
+/**
+ * Task Channel Subtype config
+ * @public
+ */
+export interface TaskChannelSubtypeConfig {
+  /**
+   * Allocates outbound capacity for the specific channel subtype of this campaign between multiple active campaigns
+   * @public
+   */
+  capacity?: number | undefined;
+
+  /**
+   * The queue for the call. If you specify a queue, the phone displayed for caller ID is the phone number specified in the queue. If you do
+   * not specify a queue, the queue defined in the contact flow is used. If you do not specify a queue, you must specify a source phone
+   * number.
+   * @public
+   */
+  connectQueueId?: string | undefined;
+
+  /**
+   * Task Outbound Mode
+   * @public
+   */
+  outboundMode: TaskOutboundMode | undefined;
+
+  /**
+   * Default Task Outbound config. At least one of contactFlowId or taskTemplateId must be provided at task creation time; a contact flow is
+   * not required when a task template is supplied.
+   * @public
+   */
+  defaultOutboundConfig: TaskOutboundConfig | undefined;
 }
 
 /**
@@ -609,6 +701,12 @@ export interface ChannelSubtypeConfig {
    * @public
    */
   whatsApp?: WhatsAppChannelSubtypeConfig | undefined;
+
+  /**
+   * Task Channel Subtype config
+   * @public
+   */
+  task?: TaskChannelSubtypeConfig | undefined;
 }
 
 /**
@@ -2230,6 +2328,24 @@ export interface SmsChannelSubtypeParameters {
 }
 
 /**
+ * A reference attached to a task
+ * @public
+ */
+export interface TaskReference {
+  /**
+   * Reference value
+   * @public
+   */
+  value: string | undefined;
+
+  /**
+   * Reference type
+   * @public
+   */
+  type: ReferenceType | undefined;
+}
+
+/**
  * Parameters for the Telephony Channel Subtype
  * @public
  */
@@ -2296,135 +2412,6 @@ export interface WhatsAppChannelSubtypeParameters {
    * @public
    */
   templateParameters: Record<string, string> | undefined;
-}
-
-/**
- * ChannelSubtypeParameters for an outbound request
- * @public
- */
-export type ChannelSubtypeParameters =
-  | ChannelSubtypeParameters.EmailMember
-  | ChannelSubtypeParameters.SmsMember
-  | ChannelSubtypeParameters.TelephonyMember
-  | ChannelSubtypeParameters.WhatsAppMember
-  | ChannelSubtypeParameters.$UnknownMember;
-
-/**
- * @public
- */
-export namespace ChannelSubtypeParameters {
-  /**
-   * Parameters for the Telephony Channel Subtype
-   * @public
-   */
-  export interface TelephonyMember {
-    telephony: TelephonyChannelSubtypeParameters;
-    sms?: never;
-    email?: never;
-    whatsApp?: never;
-    $unknown?: never;
-  }
-
-  /**
-   * Parameters for the SMS Channel Subtype
-   * @public
-   */
-  export interface SmsMember {
-    telephony?: never;
-    sms: SmsChannelSubtypeParameters;
-    email?: never;
-    whatsApp?: never;
-    $unknown?: never;
-  }
-
-  /**
-   * Parameters for the Email Channel Subtype
-   * @public
-   */
-  export interface EmailMember {
-    telephony?: never;
-    sms?: never;
-    email: EmailChannelSubtypeParameters;
-    whatsApp?: never;
-    $unknown?: never;
-  }
-
-  /**
-   * Parameters for the WhatsApp Channel Subtype
-   * @public
-   */
-  export interface WhatsAppMember {
-    telephony?: never;
-    sms?: never;
-    email?: never;
-    whatsApp: WhatsAppChannelSubtypeParameters;
-    $unknown?: never;
-  }
-
-  /**
-   * @public
-   */
-  export interface $UnknownMember {
-    telephony?: never;
-    sms?: never;
-    email?: never;
-    whatsApp?: never;
-    $unknown: [string, any];
-  }
-
-  /**
-   * @deprecated unused in schema-serde mode.
-   *
-   */
-  export interface Visitor<T> {
-    telephony: (value: TelephonyChannelSubtypeParameters) => T;
-    sms: (value: SmsChannelSubtypeParameters) => T;
-    email: (value: EmailChannelSubtypeParameters) => T;
-    whatsApp: (value: WhatsAppChannelSubtypeParameters) => T;
-    _: (name: string, value: any) => T;
-  }
-}
-
-/**
- * An outbound request for a campaign.
- * @public
- */
-export interface OutboundRequest {
-  /**
-   * Client provided parameter used for idempotency. Its value must be unique for each request.
-   * @public
-   */
-  clientToken: string | undefined;
-
-  /**
-   * Timestamp with no UTC offset or timezone
-   * @public
-   */
-  expirationTime: Date | undefined;
-
-  /**
-   * ChannelSubtypeParameters for an outbound request
-   * @public
-   */
-  channelSubtypeParameters: ChannelSubtypeParameters | undefined;
-}
-
-/**
- * The request for PutOutboundRequestBatch API.
- * @public
- */
-export interface PutOutboundRequestBatchRequest {
-  /**
-   * Identifier representing a Campaign
-   * @public
-   */
-  id: string | undefined;
-
-  /**
-   * A list of outbound requests.
-   * @public
-   */
-  outboundRequests: OutboundRequest[] | undefined;
 }
 
 /**
@@ -2890,4 +2877,250 @@ export interface UpdateCampaignSourceRequest {
    * @public
    */
   source: Source | undefined;
+}
+
+/**
+ * A segment attribute value. valueMap enables nested values such as ContactExpiry.ExpiryDuration.
+ * @public
+ */
+export interface SegmentAttributeValue {
+  /**
+   * A string value.
+   * @public
+   */
+  valueString?: string | undefined;
+
+  /**
+   * An integer value, e.g. ContactExpiry.ExpiryDuration in minutes.
+   * @public
+   */
+  valueInteger?: number | undefined;
+
+  /**
+   * A nested map of segment attribute values.
+   * @public
+   */
+  valueMap?: Record<string, SegmentAttributeValue> | undefined;
+}
+
+/**
+ * Parameters for the Task Channel Subtype
+ * @public
+ */
+export interface TaskChannelSubtypeParameters {
+  /**
+   * The name of the task shown to the agent in CCP.
+   * @public
+   */
+  taskName: string | undefined;
+
+  /**
+   * The description of the task shown to the agent in CCP.
+   * @public
+   */
+  taskDescription?: string | undefined;
+
+  /**
+   * The identifier of the contact flow for the outbound call.
+   * @public
+   */
+  contactFlowId?: string | undefined;
+
+  /**
+   * The identifier of the quick connect used to initiate the task. Mutually exclusive with contactFlowId/taskTemplateId.
+   * @public
+   */
+  quickConnectId?: string | undefined;
+
+  /**
+   * The identifier of the task template.
+   * @public
+   */
+  taskTemplateId?: string | undefined;
+
+  /**
+   * A custom key-value pair using an attribute map. The attributes are standard Amazon Connect attributes, and can be accessed in contact
+   * flows just like any other contact attributes.
+   * @public
+   */
+  attributes?: Record<string, string> | undefined;
+
+  /**
+   * References attached to the task, shown in agent CCP.
+   * @public
+   */
+  references?: Record<string, TaskReference> | undefined;
+
+  /**
+   * Timestamp with no UTC offset or timezone
+   * @public
+   */
+  scheduledTime?: Date | undefined;
+
+  /**
+   * The identifier of a Connect contact. Matches Connect's ContactId, which is a string with no UUID pattern enforced.
+   * @public
+   */
+  previousContactId?: string | undefined;
+
+  /**
+   * The identifier of a Connect contact. Matches Connect's ContactId, which is a string with no UUID pattern enforced.
+   * @public
+   */
+  relatedContactId?: string | undefined;
+
+  /**
+   * System-defined segment attributes passed through to StartTaskContact, e.g. connect:ContactExpiry.
+   * @public
+   */
+  segmentAttributes?: Record<string, SegmentAttributeValue> | undefined;
+}
+
+/**
+ * ChannelSubtypeParameters for an outbound request
+ * @public
+ */
+export type ChannelSubtypeParameters =
+  | ChannelSubtypeParameters.EmailMember
+  | ChannelSubtypeParameters.SmsMember
+  | ChannelSubtypeParameters.TaskMember
+  | ChannelSubtypeParameters.TelephonyMember
+  | ChannelSubtypeParameters.WhatsAppMember
+  | ChannelSubtypeParameters.$UnknownMember;
+
+/**
+ * @public
+ */
+export namespace ChannelSubtypeParameters {
+  /**
+   * Parameters for the Telephony Channel Subtype
+   * @public
+   */
+  export interface TelephonyMember {
+    telephony: TelephonyChannelSubtypeParameters;
+    sms?: never;
+    email?: never;
+    whatsApp?: never;
+    task?: never;
+    $unknown?: never;
+  }
+
+  /**
+   * Parameters for the SMS Channel Subtype
+   * @public
+   */
+  export interface SmsMember {
+    telephony?: never;
+    sms: SmsChannelSubtypeParameters;
+    email?: never;
+    whatsApp?: never;
+    task?: never;
+    $unknown?: never;
+  }
+
+  /**
+   * Parameters for the Email Channel Subtype
+   * @public
+   */
+  export interface EmailMember {
+    telephony?: never;
+    sms?: never;
+    email: EmailChannelSubtypeParameters;
+    whatsApp?: never;
+    task?: never;
+    $unknown?: never;
+  }
+
+  /**
+   * Parameters for the WhatsApp Channel Subtype
+   * @public
+   */
+  export interface WhatsAppMember {
+    telephony?: never;
+    sms?: never;
+    email?: never;
+    whatsApp: WhatsAppChannelSubtypeParameters;
+    task?: never;
+    $unknown?: never;
+  }
+
+  /**
+   * Parameters for the Task Channel Subtype
+   * @public
+   */
+  export interface TaskMember {
+    telephony?: never;
+    sms?: never;
+    email?: never;
+    whatsApp?: never;
+    task: TaskChannelSubtypeParameters;
+    $unknown?: never;
+  }
+
+  /**
+   * @public
+   */
+  export interface $UnknownMember {
+    telephony?: never;
+    sms?: never;
+    email?: never;
+    whatsApp?: never;
+    task?: never;
+    $unknown: [string, any];
+  }
+
+  /**
+   * @deprecated unused in schema-serde mode.
+   *
+   */
+  export interface Visitor<T> {
+    telephony: (value: TelephonyChannelSubtypeParameters) => T;
+    sms: (value: SmsChannelSubtypeParameters) => T;
+    email: (value: EmailChannelSubtypeParameters) => T;
+    whatsApp: (value: WhatsAppChannelSubtypeParameters) => T;
+    task: (value: TaskChannelSubtypeParameters) => T;
+    _: (name: string, value: any) => T;
+  }
+}
+
+/**
+ * An outbound request for a campaign.
+ * @public
+ */
+export interface OutboundRequest {
+  /**
+   * Client provided parameter used for idempotency. Its value must be unique for each request.
+   * @public
+   */
+  clientToken: string | undefined;
+
+  /**
+   * Timestamp with no UTC offset or timezone
+   * @public
+   */
+  expirationTime: Date | undefined;
+
+  /**
+   * ChannelSubtypeParameters for an outbound request
+   * @public
+   */
+  channelSubtypeParameters: ChannelSubtypeParameters | undefined;
+}
+
+/**
+ * The request for PutOutboundRequestBatch API.
+ * @public
+ */
+export interface PutOutboundRequestBatchRequest {
+  /**
+   * Identifier representing a Campaign
+   * @public
+   */
+  id: string | undefined;
+
+  /**
+   * A list of outbound requests.
+   * @public
+   */
+  outboundRequests: OutboundRequest[] | undefined;
 }

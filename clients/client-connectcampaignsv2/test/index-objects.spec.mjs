@@ -164,6 +164,7 @@ import {
   QConnectIntegrationConfig$,
   QConnectIntegrationIdentifier$,
   QConnectIntegrationSummary$,
+  ReferenceType,
   ResourceNotFoundException,
   ResourceNotFoundException$,
   RestrictedPeriod$,
@@ -172,6 +173,7 @@ import {
   ResumeCampaignCommand,
   ResumeCampaignRequest$,
   Schedule$,
+  SegmentAttributeValue$,
   ServiceQuotaExceededException,
   ServiceQuotaExceededException$,
   SmsChannelSubtypeConfig$,
@@ -195,6 +197,11 @@ import {
   TagResource$,
   TagResourceCommand,
   TagResourceRequest$,
+  TaskChannelSubtypeConfig$,
+  TaskChannelSubtypeParameters$,
+  TaskOutboundConfig$,
+  TaskOutboundMode$,
+  TaskReference$,
   TelephonyChannelSubtypeConfig$,
   TelephonyChannelSubtypeParameters$,
   TelephonyOutboundConfig$,
@@ -406,6 +413,7 @@ assert(typeof RestrictedPeriod$ === "object");
 assert(typeof RestrictedPeriods$ === "object");
 assert(typeof ResumeCampaignRequest$ === "object");
 assert(typeof Schedule$ === "object");
+assert(typeof SegmentAttributeValue$ === "object");
 assert(typeof SmsChannelSubtypeConfig$ === "object");
 assert(typeof SmsChannelSubtypeParameters$ === "object");
 assert(typeof SmsOutboundConfig$ === "object");
@@ -419,6 +427,11 @@ assert(typeof SuccessfulCampaignStateResponse$ === "object");
 assert(typeof SuccessfulProfileOutboundRequest$ === "object");
 assert(typeof SuccessfulRequest$ === "object");
 assert(typeof TagResourceRequest$ === "object");
+assert(typeof TaskChannelSubtypeConfig$ === "object");
+assert(typeof TaskChannelSubtypeParameters$ === "object");
+assert(typeof TaskOutboundConfig$ === "object");
+assert(typeof TaskOutboundMode$ === "object");
+assert(typeof TaskReference$ === "object");
 assert(typeof TelephonyChannelSubtypeConfig$ === "object");
 assert(typeof TelephonyChannelSubtypeParameters$ === "object");
 assert(typeof TelephonyOutboundConfig$ === "object");
@@ -462,6 +475,7 @@ assert(typeof InstanceOnboardingJobStatusCode === "object");
 assert(typeof LocalTimeZoneDetectionScope === "object");
 assert(typeof LocalTimeZoneDetectionType === "object");
 assert(typeof ProfileOutboundRequestFailureCode === "object");
+assert(typeof ReferenceType === "object");
 // errors
 assert(AccessDeniedException.prototype instanceof ConnectCampaignsV2ServiceException);
 assert(typeof AccessDeniedException$ === "object");
