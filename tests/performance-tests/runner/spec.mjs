@@ -13,19 +13,23 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const DIST_DIR = path.join(__dirname, "..", "dist-perf");
 
 const bundles = [
-  { name: "rollup", file: "rollup-sdk-s3-single-command.ts.js" },
-  { name: "webpack", file: "webpack-sdk-s3-single-command.ts.js" },
-  { name: "esbuild", file: "esbuild-sdk-s3-single-command.ts.js" },
+  { name: "rollup", dir: "rollup-sdk-s3-single-command.ts" },
+  { name: "webpack", dir: "webpack-sdk-s3-single-command.ts" },
+  { name: "esbuild", dir: "esbuild-sdk-s3-single-command.ts" },
 ];
 
-for (const { name, file } of bundles) {
-  const filePath = path.join(DIST_DIR, file);
-  if (!fs.existsSync(filePath)) {
-    process.stderr.write(`ERROR: bundle not found for spec check: ${filePath}\n`);
+for (const { name, dir } of bundles) {
+  const dirPath = path.join(DIST_DIR, dir);
+  if (!fs.existsSync(dirPath)) {
+    process.stderr.write(`ERROR: bundle not found for spec check: ${dirPath}\n`);
     process.exit(1);
   }
 
-  const content = fs.readFileSync(filePath, "utf-8");
+  const content = fs
+    .readdirSync(dirPath, { recursive: true, withFileTypes: true })
+    .filter((e) => e.isFile())
+    .map((e) => fs.readFileSync(path.join(e.parentPath, e.name), "utf-8"))
+    .join("\n");
   const contentSize = content.replaceAll(/\s+/g, "").length;
   const callsToClassBuilder = content.match(/\.classBuilder\(\)/g) || [];
 

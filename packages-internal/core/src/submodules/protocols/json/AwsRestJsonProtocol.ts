@@ -72,10 +72,7 @@ export class AwsRestJsonProtocol extends HttpBindingProtocol {
     super.setSerdeContext(serdeContext);
   }
 
-  /**
-   * @override
-   */
-  public async serializeRequest<Input extends object>(
+  public override async serializeRequest<Input extends object>(
     operationSchema: OperationSchema,
     input: Input,
     context: HandlerExecutionContext & SerdeFunctions & EndpointBearer
@@ -100,10 +97,7 @@ export class AwsRestJsonProtocol extends HttpBindingProtocol {
     return request;
   }
 
-  /**
-   * @override
-   */
-  public async deserializeResponse<Output extends MetadataBearer>(
+  public override async deserializeResponse<Output extends MetadataBearer>(
     operationSchema: OperationSchema,
     context: HandlerExecutionContext & SerdeFunctions,
     response: HttpResponse
@@ -118,10 +112,7 @@ export class AwsRestJsonProtocol extends HttpBindingProtocol {
     return output;
   }
 
-  /**
-   * @override
-   */
-  protected async handleError(
+  protected override async handleError(
     operationSchema: OperationSchema,
     context: HandlerExecutionContext & SerdeFunctions,
     response: HttpResponse,
@@ -166,10 +157,7 @@ export class AwsRestJsonProtocol extends HttpBindingProtocol {
     );
   }
 
-  /**
-   * @override
-   */
-  protected getDefaultContentType(): string {
+  protected override getDefaultContentType(): string {
     return "application/json";
   }
 }

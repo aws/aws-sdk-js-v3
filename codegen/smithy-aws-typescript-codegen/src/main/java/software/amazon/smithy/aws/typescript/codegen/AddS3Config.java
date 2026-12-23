@@ -424,6 +424,10 @@ public final class AddS3Config implements TypeScriptIntegration {
                     if (!isS3(s)) {
                         return false;
                     }
+                    // A HEAD response has no body to carry an error.
+                    if (o.getTrait(HttpTrait.class).map(t -> t.getMethod().equals("HEAD")).orElse(false)) {
+                        return false;
+                    }
                     Optional<ShapeId> output = o.getOutput();
                     if (output.isPresent()) {
                         Shape outputShape = m.expectShape(output.get());

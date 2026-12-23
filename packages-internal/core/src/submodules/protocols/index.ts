@@ -28,15 +28,24 @@ export type { JsonSettings } from "@smithy/core/protocols";
 // Query
 export { AwsEc2QueryProtocol } from "./query/AwsEc2QueryProtocol";
 export { AwsQueryProtocol } from "./query/AwsQueryProtocol";
+export type { AwsEc2QueryProtocolDeclClass } from "./query/AwsEc2QueryProtocolDeclClass";
+export type { AwsEc2QueryProtocolConstructor, AwsEc2QueryProtocolOptions } from "./query/bindAwsEc2QueryProtocol";
+export type { AwsQueryProtocolDeclClass } from "./query/AwsQueryProtocolDeclClass";
+export type { AwsQueryProtocolConstructor, AwsQueryProtocolOptions } from "./query/bindAwsQueryProtocol";
 export type { QuerySerializerSettings } from "./query/QuerySerializerSettings";
 export { QueryShapeSerializer } from "./query/QueryShapeSerializer";
 
 // XML
 export { AwsRestXmlProtocol } from "./xml/AwsRestXmlProtocol";
+export type { AwsRestXmlProtocolDeclClass } from "./xml/AwsRestXmlProtocolDeclClass";
+export type { AwsRestXmlProtocolConstructor, AwsRestXmlProtocolOptions } from "./xml/bindAwsRestXmlProtocol";
 export { XmlCodec } from "./xml/XmlCodec";
 export type { XmlSettings } from "./xml/XmlCodec";
+export { XmlCodec2 } from "./xml/XmlCodec2";
 export { XmlShapeDeserializer } from "./xml/XmlShapeDeserializer";
+export { XmlShapeDeserializer2 } from "./xml/XmlShapeDeserializer2";
 export { XmlShapeSerializer } from "./xml/XmlShapeSerializer";
+export { XmlShapeSerializer2 } from "./xml/XmlShapeSerializer2";
 
 export { parseXmlBody, parseXmlErrorBody, loadRestXmlErrorCode } from "./xml/parseXmlBody";
 

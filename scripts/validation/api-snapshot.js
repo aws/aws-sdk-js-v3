@@ -159,13 +159,19 @@ function getTypeExports(dtsPath) {
       resolved = checker.getAliasedSymbol(resolved);
     }
     const flags = resolved.flags;
+    const isTypeOnlyClassExport =
+      !!(flags & ts.SymbolFlags.Class) &&
+      !!sym.declarations?.some((d) => ts.isExportSpecifier(d) && d.parent.parent.isTypeOnly);
     const isTypeOnly =
+      isTypeOnlyClassExport ||
       !!(flags & ts.SymbolFlags.Interface) ||
       !!(flags & ts.SymbolFlags.TypeAlias) ||
       (!!(flags & ts.SymbolFlags.Enum) && !(flags & ts.SymbolFlags.RegularEnum));
     if (isTypeOnly) {
       let kind = "type";
-      if (flags & ts.SymbolFlags.Interface) {
+      if (isTypeOnlyClassExport) {
+        kind = "type(class)";
+      } else if (flags & ts.SymbolFlags.Interface) {
         kind = "type(interface)";
       } else if (flags & ts.SymbolFlags.TypeAlias) {
         const type = checker.getDeclaredTypeOfSymbol(resolved);

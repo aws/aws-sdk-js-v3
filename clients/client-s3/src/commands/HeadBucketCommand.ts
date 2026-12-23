@@ -1,7 +1,7 @@
 // smithy-typescript generated code
 import type { MetadataBearer as __MetadataBearer } from "@smithy/types";
 
-import { _ep5, _mw0, command } from "../commandBuilder";
+import { _ep5, _mw4, command } from "../commandBuilder";
 import type { HeadBucketOutput, HeadBucketRequest } from "../models/models_0";
 import { HeadBucket$ } from "../schemas/schemas_0";
 
@@ -126,7 +126,7 @@ export interface HeadBucketCommandOutput extends HeadBucketOutput, __MetadataBea
  */
 export class HeadBucketCommand extends command<HeadBucketCommandInput, HeadBucketCommandOutput>(
   _ep5,
-  _mw0,
+  _mw4,
   "HeadBucket",
   HeadBucket$
 ) {

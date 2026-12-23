@@ -147,5 +147,37 @@ describe("throw200ExceptionsMiddlewareOptions", () => {
       // @ts-ignore
       expect(response.statusCode).toBeGreaterThanOrEqual(400);
     });
+
+    it("passes the collected bytes on as the response body", async () => {
+      mockNextHandler.mockReturnValue({
+        response: new HttpResponse({
+          statusCode: 200,
+          headers: {},
+          body: Readable.from(Buffer.from("<ListBucketResult></ListBucketResult>")),
+        }),
+      });
+      const handler = throw200ExceptionsMiddleware(mockConfig)(mockNextHandler, {} as any);
+      const { response } = await handler({
+        input: {},
+        request: new HttpRequest({
+          hostname: "s3.us-east-1.amazonaws.com",
+        }),
+      });
+      expect((response as HttpResponse).body).toBeInstanceOf(Uint8Array);
+      expect(toUtf8((response as HttpResponse).body)).toEqual("<ListBucketResult></ListBucketResult>");
+      expect((response as HttpResponse).statusCode).toEqual(200);
+    });
+
+    it("does not rewrite the status when the body is shorter than the closing tag", async () => {
+      mockNextHandler.mockReturnValue({
+        response: new HttpResponse({ statusCode: 200, headers: {}, body: Readable.from(Buffer.from("<a/>")) }),
+      });
+      const handler = throw200ExceptionsMiddleware(mockConfig)(mockNextHandler, {} as any);
+      const { response } = await handler({
+        input: {},
+        request: new HttpRequest({ hostname: "s3.us-east-1.amazonaws.com" }),
+      });
+      expect((response as HttpResponse).statusCode).toEqual(200);
+    });
   });
 });

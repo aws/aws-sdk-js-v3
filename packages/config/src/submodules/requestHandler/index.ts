@@ -12,3 +12,4 @@ export {
   NodeHttp2Handler,
   type NodeHttp2HandlerOptions,
 } from "@smithy/node-http-handler";
+export { UndiciHttpHandler, type UndiciHttpHandlerOptions } from "@smithy/undici-http-handler";

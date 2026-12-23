@@ -130,7 +130,8 @@ export function loadAuthSchemes(
         const endpointParameters = await resolveParams(
           input as Record<string, unknown>,
           { getEndpointParameterInstructions: instructionsFn },
-          config
+          config,
+          context
         );
         return Object.assign(parameters, endpointParameters);
       }

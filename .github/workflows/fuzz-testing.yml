@@ -5,11 +5,13 @@ on:
     paths:
       - "packages-internal/xml-builder/src/xml-parser*"
       - "packages-internal/xml-builder/tests/xml-parser*"
+      - "packages-internal/core/src/submodules/protocols/xml/**"
   push:
     branches: [main]
     paths:
       - "packages-internal/xml-builder/src/xml-parser*"
       - "packages-internal/xml-builder/tests/xml-parser*"
+      - "packages-internal/core/src/submodules/protocols/xml/**"
 
 permissions:
   contents: read
@@ -32,6 +34,11 @@ jobs:
       - name: Install dependencies
         working-directory: packages-internal/xml-builder
         run: yarn install
+
+      # The spec compares against @aws-sdk/core source, which resolves @aws-sdk/xml-builder through its dist entry.
+      - name: Build xml-builder
+        working-directory: packages-internal/xml-builder
+        run: yarn build
 
       - name: Run fuzz tests
         working-directory: packages-internal/xml-builder
@@ -56,6 +63,14 @@ jobs:
 
       - name: Build parser
         working-directory: packages-internal/xml-builder
+        run: yarn build
+
+      - name: Build types
+        working-directory: packages-internal/types
+        run: yarn build
+
+      - name: Build XmlCodec2
+        working-directory: packages-internal/core
         run: yarn build
 
       - name: Restore fuzz corpus

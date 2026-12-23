@@ -193,15 +193,24 @@ export const bindResolveAwsSdkSigV4Config =
     // invoke setter so that resolvedCredentials is set.
     config.credentials = inputCredentials;
 
-    // Populate sigv4 arguments
-    const {
-      // Default for signingEscapePath
-      signingEscapePath = true,
-      // Default for systemClockOffset
-      systemClockOffset = config.systemClockOffset || 0,
-      // No default for sha256 since it is platform dependent
-      sha256,
-    } = config;
+    const { signingEscapePath = true, systemClockOffset = config.systemClockOffset || 0, sha256 } = config;
+
+    const createSignerInit = (initv?: number): SignatureV4Init & SignatureV4CryptoInit => {
+      const init = {} as SignatureV4Init & SignatureV4CryptoInit & { runtime?: string };
+      if (initv === 2) {
+        init.runtime = (config as { runtime?: string }).runtime;
+        // A reduced init is kept by the resolver, so credentials are read through the live config to see a later
+        // `config.credentials = ...` without rebuilding the signer.
+        init.credentials = () => (config.credentials as AwsSdkSigV4AuthResolvedConfig["credentials"])();
+      } else {
+        Object.assign(init, config);
+      }
+      init.region = config.signingRegion!;
+      init.service = config.signingName!;
+      init.sha256 = sha256;
+      init.uriEscapePath = signingEscapePath;
+      return init;
+    };
 
     // Resolve signer
     let signer: (authScheme?: AuthScheme) => Promise<RequestSigner>;
@@ -225,31 +234,31 @@ export const bindResolveAwsSdkSigV4Config =
           )
           .then(([regionInfo, region]) => {
             const { signingRegion, signingService } = regionInfo;
-            // update client's singing region and signing service config if they are resolved.
+            // update client's signing region and signing service config if they are resolved.
             // signing region resolving order: user supplied signingRegion -> endpoints.json inferred region -> client region
             config.signingRegion = config.signingRegion || signingRegion || region;
             // signing name resolving order:
             // user supplied signingName -> endpoints.json inferred (credential scope -> model arnNamespace) -> model service id
             config.signingName = config.signingName || signingService || config.serviceId;
 
-            const params: SignatureV4Init & SignatureV4CryptoInit = {
-              ...config,
-              credentials: config.credentials as AwsSdkSigV4AuthResolvedConfig["credentials"],
-              region: config.signingRegion,
-              service: config.signingName,
-              sha256,
-              uriEscapePath: signingEscapePath,
-            };
             const SignerCtor = config.signerConstructor || SignatureV4;
-            return new SignerCtor(params);
+            return new SignerCtor(createSignerInit());
           });
     } else {
       // This branch is for endpoints V2.
-      // Handle endpoints v2 that resolved per-command
-      // TODO: need total refactor for reference auth architecture.
+      let cachedSigner: CachedSigner | undefined;
+
       signer = async (authScheme?: AuthScheme) => {
+        if (
+          cachedSigner != null &&
+          cachedSigner.ctor === config.signerConstructor &&
+          cachedSigner.region === config.signingRegion &&
+          cachedSigner.service === config.signingName
+        ) {
+          return cachedSigner.signer;
+        }
+
         authScheme = Object.assign(
-          {},
           {
             name: "sigv4",
             signingName: config.signingName || config.defaultSigningName!,
@@ -261,24 +270,27 @@ export const bindResolveAwsSdkSigV4Config =
 
         const signingRegion = authScheme.signingRegion;
         const signingService = authScheme.signingName;
-        // update client's singing region and signing service config if they are resolved.
+        // update client's signing region and signing service config if they are resolved.
         // signing region resolving order: user supplied signingRegion -> endpoints.json inferred region -> client region
         config.signingRegion = config.signingRegion || signingRegion;
         // signing name resolving order:
         // user supplied signingName -> endpoints.json inferred (credential scope -> model arnNamespace) -> model service id
         config.signingName = config.signingName || signingService || config.serviceId;
 
-        const params: SignatureV4Init & SignatureV4CryptoInit = {
-          ...config,
-          credentials: config.credentials as AwsSdkSigV4AuthResolvedConfig["credentials"],
-          region: config.signingRegion,
-          service: config.signingName,
-          sha256,
-          uriEscapePath: signingEscapePath,
-        };
-
         const SignerCtor = config.signerConstructor || SignatureV4;
-        return new SignerCtor(params);
+
+        const initv = (SignerCtor as { initv?: number }).initv;
+        const initv2 = initv === 2;
+        const instance = new SignerCtor(createSignerInit(initv));
+        if (initv2) {
+          cachedSigner = {
+            signer: instance,
+            ctor: config.signerConstructor,
+            region: config.signingRegion,
+            service: config.signingName,
+          };
+        }
+        return instance;
       };
     }
 
@@ -314,6 +326,16 @@ export interface AWSSDKSigV4PreviouslyResolved extends AwsSdkSigV4PreviouslyReso
  * @deprecated renamed to {@link AwsSdkSigV4AuthResolvedConfig}
  */
 export interface AWSSDKSigV4AuthResolvedConfig extends AwsSdkSigV4AuthResolvedConfig {}
+
+/**
+ * @internal
+ */
+interface CachedSigner {
+  signer: RequestSigner;
+  ctor: unknown;
+  region: string | undefined;
+  service: string | undefined;
+}
 
 /**
  * Normalizes the credentials to a memoized provider and sets memoized=true on the function

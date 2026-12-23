@@ -39,10 +39,7 @@ export class AwsJson1_0Protocol extends AwsJsonRpcProtocol {
     return "1.0" as const;
   }
 
-  /**
-   * @override
-   */
-  protected getDefaultContentType(): string {
+  protected override getDefaultContentType(): string {
     return "application/x-amz-json-1.0";
   }
 }

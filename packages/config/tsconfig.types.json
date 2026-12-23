@@ -9,7 +9,8 @@
       "@aws-sdk/config/requestHandler": ["./src/submodules/requestHandler/index.ts"],
       "@aws-sdk/config/retryStrategy": ["./src/submodules/retryStrategy/index.ts"],
       "@aws-sdk/config/typecheck": ["./src/submodules/typecheck/index.ts"],
-      "@aws-sdk/config/logger": ["./src/submodules/logger/index.ts"]
+      "@aws-sdk/config/logger": ["./src/submodules/logger/index.ts"],
+      "@aws-sdk/config/signer": ["./src/submodules/signer/index.ts"]
     }
   },
   "extends": "../../tsconfig.types.json",

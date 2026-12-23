@@ -160,7 +160,9 @@
     "NodeHttp2Handler": "function",
     "NodeHttp2HandlerOptions": "type(interface)",
     "NodeHttpHandler": "function",
-    "NodeHttpHandlerOptions": "type(interface)"
+    "NodeHttpHandlerOptions": "type(interface)",
+    "UndiciHttpHandler": "function",
+    "UndiciHttpHandlerOptions": "type(interface)"
   },
   "@aws-sdk/config/retryStrategy": {
     "AdaptiveRetryStrategy": "function",
@@ -171,6 +173,13 @@
     "DefaultRateLimiterOptions": "type(interface)",
     "RETRY_MODES": "object",
     "StandardRetryStrategy": "function"
+  },
+  "@aws-sdk/config/signer": {
+    "AwsSignatureV4": "function",
+    "AwsSignatureV4Constructor": "type(interface)",
+    "AwsSignatureV4Init": "type(intersection)",
+    "AwsSignatureV4S3": "function",
+    "AwsSignatureV4Signer": "type(interface)"
   },
   "@aws-sdk/config/typecheck": {
     "AssertiveClient": "type(intersection)",
@@ -373,13 +382,22 @@
     "_toNum": "function",
     "_toStr": "function",
     "AwsEc2QueryProtocol": "function",
+    "AwsEc2QueryProtocolConstructor": "type(interface)",
+    "AwsEc2QueryProtocolDeclClass": "type(class)",
+    "AwsEc2QueryProtocolOptions": "type(interface)",
     "awsExpectUnion": "function",
     "AwsJson1_0Protocol": "function",
     "AwsJson1_1Protocol": "function",
     "AwsJsonRpcProtocol": "function",
     "AwsQueryProtocol": "function",
+    "AwsQueryProtocolConstructor": "type(interface)",
+    "AwsQueryProtocolDeclClass": "type(class)",
+    "AwsQueryProtocolOptions": "type(interface)",
     "AwsRestJsonProtocol": "function",
     "AwsRestXmlProtocol": "function",
+    "AwsRestXmlProtocolConstructor": "type(interface)",
+    "AwsRestXmlProtocolDeclClass": "type(class)",
+    "AwsRestXmlProtocolOptions": "type(interface)",
     "AwsSmithyRpcV2CborProtocol": "function",
     "AwsSmithyRpcV2JsonProtocol": "function",
     "JsonCodec": "function",
@@ -399,9 +417,18 @@
     "QuerySerializerSettings": "type(intersection)",
     "QueryShapeSerializer": "function",
     "XmlCodec": "function",
+    "XmlCodec2": "function",
     "XmlSettings": "type(intersection)",
     "XmlShapeDeserializer": "function",
-    "XmlShapeSerializer": "function"
+    "XmlShapeDeserializer2": "function",
+    "XmlShapeSerializer": "function",
+    "XmlShapeSerializer2": "function"
+  },
+  "@aws-sdk/core/sigv4": {
+    "AwsSignatureV4": "function",
+    "AwsSignatureV4Constructor": "type(interface)",
+    "AwsSignatureV4Init": "type(intersection)",
+    "AwsSignatureV4Signer": "type(interface)"
   },
   "@aws-sdk/core/util": {
     "ARN": "type(interface)",
@@ -1416,6 +1443,8 @@
     "CrtSignerV4Init": "type(interface)"
   },
   "@aws-sdk/signature-v4-multi-region": {
+    "AwsSignatureV4MultiRegion": "function",
+    "AwsSignatureV4S3": "function",
     "OptionalCrtSignerV4": "type(object)",
     "signatureV4CrtContainer": "object",
     "SignatureV4MultiRegion": "function",
