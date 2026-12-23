@@ -265,6 +265,20 @@ export type SessionTypeType = (typeof SessionTypeType)[keyof typeof SessionTypeT
  * @public
  * @enum
  */
+export const AdminResetUserPasswordMessageActionType = {
+  SEND: "SEND",
+  SUPPRESS: "SUPPRESS",
+} as const;
+/**
+ * @public
+ */
+export type AdminResetUserPasswordMessageActionType =
+  (typeof AdminResetUserPasswordMessageActionType)[keyof typeof AdminResetUserPasswordMessageActionType];
+
+/**
+ * @public
+ * @enum
+ */
 export const RevokeAssociatedSessionsType = {
   LINKED: "LINKED",
   NONE: "NONE",

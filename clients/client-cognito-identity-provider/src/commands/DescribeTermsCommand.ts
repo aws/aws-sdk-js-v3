@@ -55,7 +55,7 @@ export interface DescribeTermsCommandOutput extends DescribeTermsResponse, __Met
  * //   Terms: { // TermsType
  * //     TermsId: "STRING_VALUE", // required
  * //     UserPoolId: "STRING_VALUE", // required
- * //     ClientId: "STRING_VALUE", // required
+ * //     ClientId: "STRING_VALUE",
  * //     TermsName: "STRING_VALUE", // required
  * //     TermsSource: "LINK", // required
  * //     Enforcement: "NONE", // required

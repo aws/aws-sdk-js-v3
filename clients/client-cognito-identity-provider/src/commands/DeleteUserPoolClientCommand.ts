@@ -25,6 +25,9 @@ export interface DeleteUserPoolClientCommandOutput extends __MetadataBearer {}
 /**
  * Deletes a user pool app client. After you delete an app client, users can no longer sign in to the associated application.
  *
+ * > **Note:** Deleting an app client doesn't delete the managed login branding style or the terms documents that the app client
+ * > displayed. Those resources remain in your user pool, and you can assign them to other app clients or delete them.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript

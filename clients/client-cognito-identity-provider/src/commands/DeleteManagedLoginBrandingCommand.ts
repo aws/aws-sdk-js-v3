@@ -27,6 +27,9 @@ export interface DeleteManagedLoginBrandingCommandOutput extends __MetadataBeare
  * client doesn't have a style assigned, your managed login pages for that app client are nonfunctional until you create a new style or
  * switch the domain branding version.
  *
+ * > **Note:** You can't delete a style that more than one app client displays. Remove the additional assignments with before you delete
+ * > the style.
+ *
  * > **Note:**
  * >
  * > Amazon Cognito evaluates Identity and Access Management (IAM) policies in requests for this API operation. For this operation, you

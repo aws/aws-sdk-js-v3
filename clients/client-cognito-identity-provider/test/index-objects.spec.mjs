@@ -94,6 +94,7 @@ import {
   AdminRemoveUserFromGroupRequest$,
   AdminResetUserPassword$,
   AdminResetUserPasswordCommand,
+  AdminResetUserPasswordMessageActionType,
   AdminResetUserPasswordRequest$,
   AdminResetUserPasswordResponse$,
   AdminRespondToAuthChallenge$,
@@ -143,10 +144,18 @@ import {
   AssetCategoryType,
   AssetExtensionType,
   AssetType$,
+  AssociateManagedLoginBranding$,
+  AssociateManagedLoginBrandingCommand,
+  AssociateManagedLoginBrandingRequest$,
+  AssociateManagedLoginBrandingResponse$,
   AssociateSoftwareToken$,
   AssociateSoftwareTokenCommand,
   AssociateSoftwareTokenRequest$,
   AssociateSoftwareTokenResponse$,
+  AssociateTerms$,
+  AssociateTermsCommand,
+  AssociateTermsRequest$,
+  AssociateTermsResponse$,
   AttributeDataType,
   AttributeType$,
   AuthenticationResultType$,
@@ -366,6 +375,14 @@ import {
   DeviceRememberedStatusType,
   DeviceSecretVerifierConfigType$,
   DeviceType$,
+  DisassociateManagedLoginBranding$,
+  DisassociateManagedLoginBrandingCommand,
+  DisassociateManagedLoginBrandingRequest$,
+  DisassociateManagedLoginBrandingResponse$,
+  DisassociateTerms$,
+  DisassociateTermsCommand,
+  DisassociateTermsRequest$,
+  DisassociateTermsResponse$,
   DomainDescriptionType$,
   DomainStatusType,
   DuplicateProviderException,
@@ -541,6 +558,14 @@ import {
   ListIdentityProvidersCommand,
   ListIdentityProvidersRequest$,
   ListIdentityProvidersResponse$,
+  ListManagedLoginBrandingAssociations$,
+  ListManagedLoginBrandingAssociationsCommand,
+  ListManagedLoginBrandingAssociationsRequest$,
+  ListManagedLoginBrandingAssociationsResponse$,
+  ListManagedLoginBrandings$,
+  ListManagedLoginBrandingsCommand,
+  ListManagedLoginBrandingsRequest$,
+  ListManagedLoginBrandingsResponse$,
   ListPointInTimeRecoveries$,
   ListPointInTimeRecoveriesCommand,
   ListPointInTimeRecoveriesRequest$,
@@ -554,6 +579,10 @@ import {
   ListTagsForResourceRequest$,
   ListTagsForResourceResponse$,
   ListTerms$,
+  ListTermsAssociations$,
+  ListTermsAssociationsCommand,
+  ListTermsAssociationsRequest$,
+  ListTermsAssociationsResponse$,
   ListTermsCommand,
   ListTermsRequest$,
   ListTermsResponse$,
@@ -596,8 +625,10 @@ import {
   LogConfigurationType$,
   LogDeliveryConfigurationType$,
   LogLevel,
+  ManagedLoginBrandingAssociationType$,
   ManagedLoginBrandingExistsException,
   ManagedLoginBrandingExistsException$,
+  ManagedLoginBrandingsDescriptionType$,
   ManagedLoginBrandingType$,
   MessageActionType,
   MessageTemplateType$,
@@ -752,6 +783,7 @@ import {
   TagResourceCommand,
   TagResourceRequest$,
   TagResourceResponse$,
+  TermsAssociationType$,
   TermsDescriptionType$,
   TermsEnforcementType,
   TermsExistsException,
@@ -978,8 +1010,12 @@ assert(typeof AdminUpdateUserAttributesCommand === "function");
 assert(typeof AdminUpdateUserAttributes$ === "object");
 assert(typeof AdminUserGlobalSignOutCommand === "function");
 assert(typeof AdminUserGlobalSignOut$ === "object");
+assert(typeof AssociateManagedLoginBrandingCommand === "function");
+assert(typeof AssociateManagedLoginBranding$ === "object");
 assert(typeof AssociateSoftwareTokenCommand === "function");
 assert(typeof AssociateSoftwareToken$ === "object");
+assert(typeof AssociateTermsCommand === "function");
+assert(typeof AssociateTerms$ === "object");
 assert(typeof CancelPointInTimeRecoveryCommand === "function");
 assert(typeof CancelPointInTimeRecovery$ === "object");
 assert(typeof ChangePasswordCommand === "function");
@@ -1068,6 +1104,10 @@ assert(typeof DescribeUserPoolClientCommand === "function");
 assert(typeof DescribeUserPoolClient$ === "object");
 assert(typeof DescribeUserPoolDomainCommand === "function");
 assert(typeof DescribeUserPoolDomain$ === "object");
+assert(typeof DisassociateManagedLoginBrandingCommand === "function");
+assert(typeof DisassociateManagedLoginBranding$ === "object");
+assert(typeof DisassociateTermsCommand === "function");
+assert(typeof DisassociateTerms$ === "object");
 assert(typeof ForgetDeviceCommand === "function");
 assert(typeof ForgetDevice$ === "object");
 assert(typeof ForgotPasswordCommand === "function");
@@ -1122,6 +1162,10 @@ assert(typeof ListGroupsCommand === "function");
 assert(typeof ListGroups$ === "object");
 assert(typeof ListIdentityProvidersCommand === "function");
 assert(typeof ListIdentityProviders$ === "object");
+assert(typeof ListManagedLoginBrandingAssociationsCommand === "function");
+assert(typeof ListManagedLoginBrandingAssociations$ === "object");
+assert(typeof ListManagedLoginBrandingsCommand === "function");
+assert(typeof ListManagedLoginBrandings$ === "object");
 assert(typeof ListPointInTimeRecoveriesCommand === "function");
 assert(typeof ListPointInTimeRecoveries$ === "object");
 assert(typeof ListResourceServersCommand === "function");
@@ -1130,6 +1174,8 @@ assert(typeof ListTagsForResourceCommand === "function");
 assert(typeof ListTagsForResource$ === "object");
 assert(typeof ListTermsCommand === "function");
 assert(typeof ListTerms$ === "object");
+assert(typeof ListTermsAssociationsCommand === "function");
+assert(typeof ListTermsAssociations$ === "object");
 assert(typeof ListUserImportJobsCommand === "function");
 assert(typeof ListUserImportJobs$ === "object");
 assert(typeof ListUserPoolClientsCommand === "function");
@@ -1291,8 +1337,12 @@ assert(typeof AdvancedSecurityAdditionalFlowsType$ === "object");
 assert(typeof AnalyticsConfigurationType$ === "object");
 assert(typeof AnalyticsMetadataType$ === "object");
 assert(typeof AssetType$ === "object");
+assert(typeof AssociateManagedLoginBrandingRequest$ === "object");
+assert(typeof AssociateManagedLoginBrandingResponse$ === "object");
 assert(typeof AssociateSoftwareTokenRequest$ === "object");
 assert(typeof AssociateSoftwareTokenResponse$ === "object");
+assert(typeof AssociateTermsRequest$ === "object");
+assert(typeof AssociateTermsResponse$ === "object");
 assert(typeof AttributeType$ === "object");
 assert(typeof AuthenticationResultType$ === "object");
 assert(typeof AuthEventType$ === "object");
@@ -1395,6 +1445,10 @@ assert(typeof DescribeUserPoolResponse$ === "object");
 assert(typeof DeviceConfigurationType$ === "object");
 assert(typeof DeviceSecretVerifierConfigType$ === "object");
 assert(typeof DeviceType$ === "object");
+assert(typeof DisassociateManagedLoginBrandingRequest$ === "object");
+assert(typeof DisassociateManagedLoginBrandingResponse$ === "object");
+assert(typeof DisassociateTermsRequest$ === "object");
+assert(typeof DisassociateTermsResponse$ === "object");
 assert(typeof DomainDescriptionType$ === "object");
 assert(typeof EmailConfigurationType$ === "object");
 assert(typeof EmailMfaConfigType$ === "object");
@@ -1467,12 +1521,18 @@ assert(typeof ListGroupsRequest$ === "object");
 assert(typeof ListGroupsResponse$ === "object");
 assert(typeof ListIdentityProvidersRequest$ === "object");
 assert(typeof ListIdentityProvidersResponse$ === "object");
+assert(typeof ListManagedLoginBrandingAssociationsRequest$ === "object");
+assert(typeof ListManagedLoginBrandingAssociationsResponse$ === "object");
+assert(typeof ListManagedLoginBrandingsRequest$ === "object");
+assert(typeof ListManagedLoginBrandingsResponse$ === "object");
 assert(typeof ListPointInTimeRecoveriesRequest$ === "object");
 assert(typeof ListPointInTimeRecoveriesResponse$ === "object");
 assert(typeof ListResourceServersRequest$ === "object");
 assert(typeof ListResourceServersResponse$ === "object");
 assert(typeof ListTagsForResourceRequest$ === "object");
 assert(typeof ListTagsForResourceResponse$ === "object");
+assert(typeof ListTermsAssociationsRequest$ === "object");
+assert(typeof ListTermsAssociationsResponse$ === "object");
 assert(typeof ListTermsRequest$ === "object");
 assert(typeof ListTermsResponse$ === "object");
 assert(typeof ListUserImportJobsRequest$ === "object");
@@ -1495,6 +1555,8 @@ assert(typeof ListWebAuthnCredentialsRequest$ === "object");
 assert(typeof ListWebAuthnCredentialsResponse$ === "object");
 assert(typeof LogConfigurationType$ === "object");
 assert(typeof LogDeliveryConfigurationType$ === "object");
+assert(typeof ManagedLoginBrandingAssociationType$ === "object");
+assert(typeof ManagedLoginBrandingsDescriptionType$ === "object");
 assert(typeof ManagedLoginBrandingType$ === "object");
 assert(typeof MessageTemplateType$ === "object");
 assert(typeof MFAOptionType$ === "object");
@@ -1563,6 +1625,7 @@ assert(typeof StopUserImportJobResponse$ === "object");
 assert(typeof StringAttributeConstraintsType$ === "object");
 assert(typeof TagResourceRequest$ === "object");
 assert(typeof TagResourceResponse$ === "object");
+assert(typeof TermsAssociationType$ === "object");
 assert(typeof TermsDescriptionType$ === "object");
 assert(typeof TermsType$ === "object");
 assert(typeof TokenValidityUnitsType$ === "object");
@@ -1622,6 +1685,7 @@ assert(typeof WebAuthnCredentialDescription$ === "object");
 assert(typeof WebAuthnMfaSettingsType$ === "object");
 // enums
 assert(typeof AccountTakeoverEventActionType === "object");
+assert(typeof AdminResetUserPasswordMessageActionType === "object");
 assert(typeof AdvancedSecurityEnabledModeType === "object");
 assert(typeof AdvancedSecurityModeType === "object");
 assert(typeof AliasAttributeType === "object");

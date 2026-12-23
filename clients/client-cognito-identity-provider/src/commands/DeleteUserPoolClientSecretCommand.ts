@@ -25,6 +25,9 @@ export interface DeleteUserPoolClientSecretCommandOutput extends DeleteUserPoolC
 /**
  * Deletes a specific client secret from a user pool app client. You cannot delete the last remaining secret for an app client.
  *
+ * When you delete the secret that the app client had when you created it, `DescribeUserPoolClient` and `UpdateUserPoolClient` no longer
+ * return `ClientSecret` for the app client.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript

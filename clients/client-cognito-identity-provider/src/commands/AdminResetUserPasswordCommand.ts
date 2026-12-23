@@ -71,6 +71,7 @@ export interface AdminResetUserPasswordCommandOutput extends AdminResetUserPassw
  *   ClientMetadata: { // ClientMetadataType
  *     "<keys>": "STRING_VALUE",
  *   },
+ *   MessageAction: "SEND" || "SUPPRESS",
  * };
  * const command = new AdminResetUserPasswordCommand(input);
  * const response = await client.send(command);

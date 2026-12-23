@@ -2,7 +2,8 @@
 import type { MetadataBearer as __MetadataBearer } from "@smithy/types";
 
 import { _ep0, _mw0, command } from "../commandBuilder";
-import type { ListDevicesRequest, ListDevicesResponse } from "../models/models_0";
+import type { ListDevicesRequest } from "../models/models_0";
+import type { ListDevicesResponse } from "../models/models_1";
 import { ListDevices$ } from "../schemas/schemas_0";
 
 /**

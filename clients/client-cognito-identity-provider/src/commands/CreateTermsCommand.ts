@@ -23,8 +23,11 @@ export interface CreateTermsCommandInput extends CreateTermsRequest {}
 export interface CreateTermsCommandOutput extends CreateTermsResponse, __MetadataBearer {}
 
 /**
- * Creates terms documents for the requested app client. When Terms and conditions and Privacy policy documents are configured, the app
- * client displays links to them in the sign-up page of managed login for the app client.
+ * Creates terms documents in an Amazon Cognito user pool. When Terms and conditions and Privacy policy documents are configured, an app
+ * client that is assigned them displays links to them in the sign-up page of managed login for the app client.
+ *
+ * To assign the new terms documents to an app client immediately, provide a `ClientId`. To create terms documents that you want to assign
+ * to app clients later, omit `ClientId` and then assign them with .
  *
  * You can provide URLs for terms documents in the languages that are supported by [managed login
  * localization](https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-managed-login.html#managed-login-localization).
@@ -58,7 +61,7 @@ export interface CreateTermsCommandOutput extends CreateTermsResponse, __Metadat
  * const client = new CognitoIdentityProviderClient(config);
  * const input = { // CreateTermsRequest
  *   UserPoolId: "STRING_VALUE", // required
- *   ClientId: "STRING_VALUE", // required
+ *   ClientId: "STRING_VALUE",
  *   TermsName: "STRING_VALUE", // required
  *   TermsSource: "LINK", // required
  *   Enforcement: "NONE", // required
@@ -72,7 +75,7 @@ export interface CreateTermsCommandOutput extends CreateTermsResponse, __Metadat
  * //   Terms: { // TermsType
  * //     TermsId: "STRING_VALUE", // required
  * //     UserPoolId: "STRING_VALUE", // required
- * //     ClientId: "STRING_VALUE", // required
+ * //     ClientId: "STRING_VALUE",
  * //     TermsName: "STRING_VALUE", // required
  * //     TermsSource: "LINK", // required
  * //     Enforcement: "NONE", // required

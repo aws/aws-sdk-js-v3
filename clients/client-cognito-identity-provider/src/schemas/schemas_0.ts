@@ -82,6 +82,9 @@ const _ALUS = "AdminListUserSessions";
 const _ALUSR = "AdminListUserSessionsRequest";
 const _ALUSRd = "AdminListUserSessionsResponse";
 const _AM = "AnalyticsMetadata";
+const _AMLB = "AssociateManagedLoginBranding";
+const _AMLBR = "AssociateManagedLoginBrandingRequest";
+const _AMLBRs = "AssociateManagedLoginBrandingResponse";
 const _AMT = "AnalyticsMetadataType";
 const _AMc = "AcrMapping";
 const _AMt = "AttributeMapping";
@@ -129,12 +132,15 @@ const _ATAT = "AccountTakeoverActionsType";
 const _ATATc = "AccountTakeoverActionType";
 const _ATG = "AttributesToGet";
 const _ATPN = "ActorTokenProviderName";
+const _ATR = "AssociateTermsRequest";
 const _ATRC = "AccountTakeoverRiskConfiguration";
 const _ATRCT = "AccountTakeoverRiskConfigurationType";
+const _ATRs = "AssociateTermsResponse";
 const _ATT = "ActorTokenType";
 const _ATV = "AccessTokenValidity";
 const _ATc = "AccessToken";
 const _ATct = "ActorToken";
+const _ATs = "AssociateTerms";
 const _ATt = "AttributeType";
 const _ATu = "AuthenticatorTransports";
 const _AUAEF = "AdminUpdateAuthEventFeedback";
@@ -351,7 +357,10 @@ const _DMLBBCRe = "DescribeManagedLoginBrandingByClientResponse";
 const _DMLBR = "DeleteManagedLoginBrandingRequest";
 const _DMLBRe = "DescribeManagedLoginBrandingRequest";
 const _DMLBRes = "DescribeManagedLoginBrandingResponse";
+const _DMLBRi = "DisassociateManagedLoginBrandingRequest";
+const _DMLBRis = "DisassociateManagedLoginBrandingResponse";
 const _DMLBe = "DescribeManagedLoginBranding";
+const _DMLBi = "DisassociateManagedLoginBranding";
 const _DN = "DeviceName";
 const _DOA = "DeveloperOnlyAttribute";
 const _DOROUP = "DeviceOnlyRememberedOnUserPrompt";
@@ -379,8 +388,11 @@ const _DTBCRe = "DescribeTermsByClientResponse";
 const _DTR = "DeleteTermsRequest";
 const _DTRe = "DescribeTermsRequest";
 const _DTRes = "DescribeTermsResponse";
+const _DTRi = "DisassociateTermsRequest";
+const _DTRis = "DisassociateTermsResponse";
 const _DTe = "DeleteTerms";
 const _DTes = "DescribeTerms";
+const _DTi = "DisassociateTerms";
 const _DU = "DestinationUser";
 const _DUA = "DeleteUserAttributes";
 const _DUAR = "DeleteUserAttributesRequest";
@@ -632,6 +644,12 @@ const _LIPRi = "ListIdentityProvidersResponse";
 const _LL = "LogLevel";
 const _LLa = "LastLocation";
 const _LMD = "LastModifiedDate";
+const _LMLB = "ListManagedLoginBrandings";
+const _LMLBA = "ListManagedLoginBrandingAssociations";
+const _LMLBAR = "ListManagedLoginBrandingAssociationsRequest";
+const _LMLBARi = "ListManagedLoginBrandingAssociationsResponse";
+const _LMLBR = "ListManagedLoginBrandingsRequest";
+const _LMLBRi = "ListManagedLoginBrandingsResponse";
 const _LPITR = "ListPointInTimeRecoveries";
 const _LPITRR = "ListPointInTimeRecoveriesRequest";
 const _LPITRRi = "ListPointInTimeRecoveriesResponse";
@@ -639,6 +657,9 @@ const _LRS = "ListResourceServers";
 const _LRSR = "ListResourceServersRequest";
 const _LRSRi = "ListResourceServersResponse";
 const _LT = "LimitType";
+const _LTA = "ListTermsAssociations";
+const _LTAR = "ListTermsAssociationsRequest";
+const _LTARi = "ListTermsAssociationsResponse";
 const _LTFR = "ListTagsForResource";
 const _LTFRR = "ListTagsForResourceRequest";
 const _LTFRRi = "ListTagsForResourceResponse";
@@ -687,9 +708,17 @@ const _MFAOLT = "MFAOptionListType";
 const _MFAOT = "MFAOptionType";
 const _ML = "MinimumLength";
 const _MLB = "ManagedLoginBranding";
+const _MLBA = "ManagedLoginBrandingAssociation";
+const _MLBALT = "ManagedLoginBrandingAssociationListType";
+const _MLBAT = "ManagedLoginBrandingAssociationType";
+const _MLBAa = "ManagedLoginBrandingAssociations";
+const _MLBDLT = "ManagedLoginBrandingsDescriptionListType";
+const _MLBDT = "ManagedLoginBrandingsDescriptionType";
 const _MLBEE = "ManagedLoginBrandingExistsException";
 const _MLBI = "ManagedLoginBrandingId";
+const _MLBN = "ManagedLoginBrandingName";
 const _MLBT = "ManagedLoginBrandingType";
+const _MLBa = "ManagedLoginBrandings";
 const _MLV = "ManagedLoginVersion";
 const _MLa = "MaxLength";
 const _MLi = "MinLength";
@@ -935,6 +964,10 @@ const _Set = "Settings";
 const _St = "Status";
 const _Su = "Subject";
 const _T = "Terms";
+const _TA = "TermsAssociation";
+const _TALT = "TermsAssociationListType";
+const _TAT = "TermsAssociationType";
+const _TAe = "TermsAssociations";
 const _TB = "TextBody";
 const _TCNAE = "TierChangeNotAllowedException";
 const _TDLT = "TermsDescriptionListType";
@@ -1813,8 +1846,8 @@ export var AdminRemoveUserFromGroupRequest$: StaticStructureSchema = [3, n0, _AR
 ];
 export var AdminResetUserPasswordRequest$: StaticStructureSchema = [3, n0, _ARUPR,
   0,
-  [_UPI, _U, _CM],
-  [0, [() => UsernameType, 0], 128 | 0], 2
+  [_UPI, _U, _CM, _MAe],
+  [0, [() => UsernameType, 0], 128 | 0, 0], 2
 ];
 export var AdminResetUserPasswordResponse$: StaticStructureSchema = [3, n0, _ARUPRd,
   0,
@@ -1931,6 +1964,16 @@ export var AssetType$: StaticStructureSchema = [3, n0, _AT,
   [_C, _CMo, _Ex, _B, _RI],
   [0, 0, 0, 21, 0], 3
 ];
+export var AssociateManagedLoginBrandingRequest$: StaticStructureSchema = [3, n0, _AMLBR,
+  0,
+  [_UPI, _MLBI, _CI],
+  [0, 0, [() => ClientIdType, 0]], 3
+];
+export var AssociateManagedLoginBrandingResponse$: StaticStructureSchema = [3, n0, _AMLBRs,
+  0,
+  [_MLBA],
+  [[() => ManagedLoginBrandingAssociationType$, 0]], 1
+];
 export var AssociateSoftwareTokenRequest$: StaticStructureSchema = [3, n0, _ASTR,
   0,
   [_ATc, _S],
@@ -1940,6 +1983,16 @@ export var AssociateSoftwareTokenResponse$: StaticStructureSchema = [3, n0, _AST
   0,
   [_SC, _S],
   [[() => SecretCodeType, 0], [() => SessionType, 0]]
+];
+export var AssociateTermsRequest$: StaticStructureSchema = [3, n0, _ATR,
+  0,
+  [_UPI, _TI, _CI],
+  [0, 0, [() => ClientIdType, 0]], 3
+];
+export var AssociateTermsResponse$: StaticStructureSchema = [3, n0, _ATRs,
+  0,
+  [_TA],
+  [[() => TermsAssociationType$, 0]], 1
 ];
 export var AttributeType$: StaticStructureSchema = [3, n0, _ATt,
   0,
@@ -2108,8 +2161,8 @@ export var CreateIdentityProviderResponse$: StaticStructureSchema = [3, n0, _CIP
 ];
 export var CreateManagedLoginBrandingRequest$: StaticStructureSchema = [3, n0, _CMLBR,
   0,
-  [_UPI, _CI, _UCPV, _Set, _As],
-  [0, [() => ClientIdType, 0], 2, 15, () => AssetListType], 2
+  [_UPI, _CI, _MLBN, _UCPV, _Set, _As],
+  [0, 0, 0, 2, 15, () => AssetListType], 1
 ];
 export var CreateManagedLoginBrandingResponse$: StaticStructureSchema = [3, n0, _CMLBRr,
   0,
@@ -2128,13 +2181,13 @@ export var CreateResourceServerResponse$: StaticStructureSchema = [3, n0, _CRSRr
 ];
 export var CreateTermsRequest$: StaticStructureSchema = [3, n0, _CTR,
   0,
-  [_UPI, _CI, _TN, _TS, _En, _Li],
-  [0, [() => ClientIdType, 0], 0, 0, 0, 128 | 0], 5
+  [_UPI, _TN, _TS, _En, _CI, _Li],
+  [0, 0, 0, 0, 0, 128 | 0], 4
 ];
 export var CreateTermsResponse$: StaticStructureSchema = [3, n0, _CTRr,
   0,
   [_T],
-  [[() => TermsType$, 0]]
+  [() => TermsType$]
 ];
 export var CreateUserImportJobRequest$: StaticStructureSchema = [3, n0, _CUIJR,
   0,
@@ -2384,7 +2437,7 @@ export var DescribeTermsByClientRequest$: StaticStructureSchema = [3, n0, _DTBCR
 export var DescribeTermsByClientResponse$: StaticStructureSchema = [3, n0, _DTBCRe,
   0,
   [_T],
-  [[() => TermsType$, 0]]
+  [() => TermsType$]
 ];
 export var DescribeTermsRequest$: StaticStructureSchema = [3, n0, _DTRe,
   0,
@@ -2394,7 +2447,7 @@ export var DescribeTermsRequest$: StaticStructureSchema = [3, n0, _DTRe,
 export var DescribeTermsResponse$: StaticStructureSchema = [3, n0, _DTRes,
   0,
   [_T],
-  [[() => TermsType$, 0]]
+  [() => TermsType$]
 ];
 export var DescribeUserImportJobRequest$: StaticStructureSchema = [3, n0, _DUIJR,
   0,
@@ -2450,6 +2503,26 @@ export var DeviceType$: StaticStructureSchema = [3, n0, _DT,
   0,
   [_DK, _DA, _DCD, _DLMD, _DLAD],
   [0, [() => AttributeListType, 0], 4, 4, 4]
+];
+export var DisassociateManagedLoginBrandingRequest$: StaticStructureSchema = [3, n0, _DMLBRi,
+  0,
+  [_UPI, _MLBI, _CI],
+  [0, 0, [() => ClientIdType, 0]], 3
+];
+export var DisassociateManagedLoginBrandingResponse$: StaticStructureSchema = [3, n0, _DMLBRis,
+  0,
+  [],
+  []
+];
+export var DisassociateTermsRequest$: StaticStructureSchema = [3, n0, _DTRi,
+  0,
+  [_UPI, _TI, _CI],
+  [0, 0, [() => ClientIdType, 0]], 3
+];
+export var DisassociateTermsResponse$: StaticStructureSchema = [3, n0, _DTRis,
+  0,
+  [],
+  []
 ];
 export var DomainDescriptionType$: StaticStructureSchema = [3, n0, _DDT,
   0,
@@ -2811,6 +2884,26 @@ export var ListIdentityProvidersResponse$: StaticStructureSchema = [3, n0, _LIPR
   [_Prov, _NT],
   [() => ProvidersListType, 0], 1
 ];
+export var ListManagedLoginBrandingAssociationsRequest$: StaticStructureSchema = [3, n0, _LMLBAR,
+  0,
+  [_UPI, _MLBI, _MR, _NT],
+  [0, 0, 1, 0], 2
+];
+export var ListManagedLoginBrandingAssociationsResponse$: StaticStructureSchema = [3, n0, _LMLBARi,
+  0,
+  [_MLBAa, _NT],
+  [[() => ManagedLoginBrandingAssociationListType, 0], 0], 1
+];
+export var ListManagedLoginBrandingsRequest$: StaticStructureSchema = [3, n0, _LMLBR,
+  0,
+  [_UPI, _MR, _NT],
+  [0, 1, 0], 1
+];
+export var ListManagedLoginBrandingsResponse$: StaticStructureSchema = [3, n0, _LMLBRi,
+  0,
+  [_MLBa, _NT],
+  [() => ManagedLoginBrandingsDescriptionListType, 0], 1
+];
 export var ListPointInTimeRecoveriesRequest$: StaticStructureSchema = [3, n0, _LPITRR,
   0,
   [_UPI, _NT, _MR],
@@ -2840,6 +2933,16 @@ export var ListTagsForResourceResponse$: StaticStructureSchema = [3, n0, _LTFRRi
   0,
   [_Ta],
   [128 | 0]
+];
+export var ListTermsAssociationsRequest$: StaticStructureSchema = [3, n0, _LTAR,
+  0,
+  [_UPI, _TI, _MR, _NT],
+  [0, 0, 1, 0], 2
+];
+export var ListTermsAssociationsResponse$: StaticStructureSchema = [3, n0, _LTARi,
+  0,
+  [_TAe, _NT],
+  [[() => TermsAssociationListType, 0], 0], 1
 ];
 export var ListTermsRequest$: StaticStructureSchema = [3, n0, _LTR,
   0,
@@ -2951,10 +3054,20 @@ export var LogDeliveryConfigurationType$: StaticStructureSchema = [3, n0, _LDCT,
   [_UPI, _LCo],
   [0, () => LogConfigurationListType], 2
 ];
+export var ManagedLoginBrandingAssociationType$: StaticStructureSchema = [3, n0, _MLBAT,
+  0,
+  [_UPI, _MLBI, _CI, _CDr],
+  [0, 0, [() => ClientIdType, 0], 4], 4
+];
+export var ManagedLoginBrandingsDescriptionType$: StaticStructureSchema = [3, n0, _MLBDT,
+  0,
+  [_MLBI, _MLBN, _UPI, _UCPV, _CDr, _LMD],
+  [0, 0, 0, 2, 4, 4]
+];
 export var ManagedLoginBrandingType$: StaticStructureSchema = [3, n0, _MLBT,
   0,
-  [_MLBI, _UPI, _UCPV, _Set, _As, _CDr, _LMD],
-  [0, 0, 2, 15, () => AssetListType, 4, 4]
+  [_MLBI, _MLBN, _UPI, _UCPV, _Set, _As, _CDr, _LMD],
+  [0, 0, 0, 2, 15, () => AssetListType, 4, 4]
 ];
 export var MessageTemplateType$: StaticStructureSchema = [3, n0, _MTT,
   0,
@@ -3291,6 +3404,11 @@ export var TagResourceResponse$: StaticStructureSchema = [3, n0, _TRRa,
   [],
   []
 ];
+export var TermsAssociationType$: StaticStructureSchema = [3, n0, _TAT,
+  0,
+  [_UPI, _TI, _CI, _CDr],
+  [0, 0, [() => ClientIdType, 0], 4], 4
+];
 export var TermsDescriptionType$: StaticStructureSchema = [3, n0, _TDT,
   0,
   [_TI, _TN, _En, _CDr, _LMD],
@@ -3298,8 +3416,8 @@ export var TermsDescriptionType$: StaticStructureSchema = [3, n0, _TDT,
 ];
 export var TermsType$: StaticStructureSchema = [3, n0, _TTe,
   0,
-  [_TI, _UPI, _CI, _TN, _TS, _En, _Li, _CDr, _LMD],
-  [0, 0, [() => ClientIdType, 0], 0, 0, 0, 128 | 0, 4, 4], 9
+  [_TI, _UPI, _TN, _TS, _En, _Li, _CDr, _LMD, _CI],
+  [0, 0, 0, 0, 0, 128 | 0, 4, 4, 0], 8
 ];
 export var TokenValidityUnitsType$: StaticStructureSchema = [3, n0, _TVUT,
   0,
@@ -3383,8 +3501,8 @@ export var UpdateIdentityProviderResponse$: StaticStructureSchema = [3, n0, _UIP
 ];
 export var UpdateManagedLoginBrandingRequest$: StaticStructureSchema = [3, n0, _UMLBR,
   0,
-  [_UPI, _MLBI, _UCPV, _Set, _As],
-  [0, 0, 2, 15, () => AssetListType]
+  [_UPI, _MLBI, _MLBN, _UCPV, _Set, _As],
+  [0, 0, 0, 2, 15, () => AssetListType]
 ];
 export var UpdateManagedLoginBrandingResponse$: StaticStructureSchema = [3, n0, _UMLBRp,
   0,
@@ -3419,7 +3537,7 @@ export var UpdateTermsRequest$: StaticStructureSchema = [3, n0, _UTR,
 export var UpdateTermsResponse$: StaticStructureSchema = [3, n0, _UTRp,
   0,
   [_T],
-  [[() => TermsType$, 0]]
+  [() => TermsType$]
 ];
 export var UpdateUserAttributesRequest$: StaticStructureSchema = [3, n0, _UUAR,
   0,
@@ -3636,6 +3754,13 @@ var LogConfigurationListType: StaticListSchema = [1, n0, _LCLT,
   0, () => LogConfigurationType$
 ];
 var LogoutURLsListType = 64 | 0;
+var ManagedLoginBrandingAssociationListType: StaticListSchema = [1, n0, _MLBALT,
+  0, [() => ManagedLoginBrandingAssociationType$,
+    0]
+];
+var ManagedLoginBrandingsDescriptionListType: StaticListSchema = [1, n0, _MLBDLT,
+  0, () => ManagedLoginBrandingsDescriptionType$
+];
 var MFAOptionListType: StaticListSchema = [1, n0, _MFAOLT,
   0, () => MFAOptionType$
 ];
@@ -3671,6 +3796,10 @@ var SessionsListType: StaticListSchema = [1, n0, _SLTe,
 ];
 var SkippedIPRangeListType = 64 | 0;
 var SupportedIdentityProvidersListType = 64 | 0;
+var TermsAssociationListType: StaticListSchema = [1, n0, _TALT,
+  0, [() => TermsAssociationType$,
+    0]
+];
 var TermsDescriptionListType: StaticListSchema = [1, n0, _TDLT,
   0, () => TermsDescriptionType$
 ];
@@ -3813,8 +3942,14 @@ export var AdminUpdateUserAttributes$: StaticOperationSchema = [9, n0, _AUUA,
 export var AdminUserGlobalSignOut$: StaticOperationSchema = [9, n0, _AUGSO,
   0, () => AdminUserGlobalSignOutRequest$, () => AdminUserGlobalSignOutResponse$
 ];
+export var AssociateManagedLoginBranding$: StaticOperationSchema = [9, n0, _AMLB,
+  0, () => AssociateManagedLoginBrandingRequest$, () => AssociateManagedLoginBrandingResponse$
+];
 export var AssociateSoftwareToken$: StaticOperationSchema = [9, n0, _AST,
   0, () => AssociateSoftwareTokenRequest$, () => AssociateSoftwareTokenResponse$
+];
+export var AssociateTerms$: StaticOperationSchema = [9, n0, _ATs,
+  0, () => AssociateTermsRequest$, () => AssociateTermsResponse$
 ];
 export var CancelPointInTimeRecovery$: StaticOperationSchema = [9, n0, _CPITR,
   0, () => CancelPointInTimeRecoveryRequest$, () => CancelPointInTimeRecoveryResponse$
@@ -3948,6 +4083,12 @@ export var DescribeUserPoolClient$: StaticOperationSchema = [9, n0, _DUPCe,
 export var DescribeUserPoolDomain$: StaticOperationSchema = [9, n0, _DUPDe,
   0, () => DescribeUserPoolDomainRequest$, () => DescribeUserPoolDomainResponse$
 ];
+export var DisassociateManagedLoginBranding$: StaticOperationSchema = [9, n0, _DMLBi,
+  0, () => DisassociateManagedLoginBrandingRequest$, () => DisassociateManagedLoginBrandingResponse$
+];
+export var DisassociateTerms$: StaticOperationSchema = [9, n0, _DTi,
+  0, () => DisassociateTermsRequest$, () => DisassociateTermsResponse$
+];
 export var ForgetDevice$: StaticOperationSchema = [9, n0, _FDo,
   0, () => ForgetDeviceRequest$, () => __Unit
 ];
@@ -4029,6 +4170,12 @@ export var ListGroups$: StaticOperationSchema = [9, n0, _LG,
 export var ListIdentityProviders$: StaticOperationSchema = [9, n0, _LIP,
   0, () => ListIdentityProvidersRequest$, () => ListIdentityProvidersResponse$
 ];
+export var ListManagedLoginBrandingAssociations$: StaticOperationSchema = [9, n0, _LMLBA,
+  0, () => ListManagedLoginBrandingAssociationsRequest$, () => ListManagedLoginBrandingAssociationsResponse$
+];
+export var ListManagedLoginBrandings$: StaticOperationSchema = [9, n0, _LMLB,
+  0, () => ListManagedLoginBrandingsRequest$, () => ListManagedLoginBrandingsResponse$
+];
 export var ListPointInTimeRecoveries$: StaticOperationSchema = [9, n0, _LPITR,
   0, () => ListPointInTimeRecoveriesRequest$, () => ListPointInTimeRecoveriesResponse$
 ];
@@ -4040,6 +4187,9 @@ export var ListTagsForResource$: StaticOperationSchema = [9, n0, _LTFR,
 ];
 export var ListTerms$: StaticOperationSchema = [9, n0, _LTi,
   0, () => ListTermsRequest$, () => ListTermsResponse$
+];
+export var ListTermsAssociations$: StaticOperationSchema = [9, n0, _LTA,
+  0, () => ListTermsAssociationsRequest$, () => ListTermsAssociationsResponse$
 ];
 export var ListUserImportJobs$: StaticOperationSchema = [9, n0, _LUIJ,
   0, () => ListUserImportJobsRequest$, () => ListUserImportJobsResponse$

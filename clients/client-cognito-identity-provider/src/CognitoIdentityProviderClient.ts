@@ -162,9 +162,14 @@ import type {
   AdminUserGlobalSignOutCommandOutput,
 } from "./commands/AdminUserGlobalSignOutCommand";
 import type {
+  AssociateManagedLoginBrandingCommandInput,
+  AssociateManagedLoginBrandingCommandOutput,
+} from "./commands/AssociateManagedLoginBrandingCommand";
+import type {
   AssociateSoftwareTokenCommandInput,
   AssociateSoftwareTokenCommandOutput,
 } from "./commands/AssociateSoftwareTokenCommand";
+import type { AssociateTermsCommandInput, AssociateTermsCommandOutput } from "./commands/AssociateTermsCommand";
 import type {
   CancelPointInTimeRecoveryCommandInput,
   CancelPointInTimeRecoveryCommandOutput,
@@ -299,6 +304,14 @@ import type {
   DescribeUserPoolDomainCommandInput,
   DescribeUserPoolDomainCommandOutput,
 } from "./commands/DescribeUserPoolDomainCommand";
+import type {
+  DisassociateManagedLoginBrandingCommandInput,
+  DisassociateManagedLoginBrandingCommandOutput,
+} from "./commands/DisassociateManagedLoginBrandingCommand";
+import type {
+  DisassociateTermsCommandInput,
+  DisassociateTermsCommandOutput,
+} from "./commands/DisassociateTermsCommand";
 import type { ForgetDeviceCommandInput, ForgetDeviceCommandOutput } from "./commands/ForgetDeviceCommand";
 import type { ForgotPasswordCommandInput, ForgotPasswordCommandOutput } from "./commands/ForgotPasswordCommand";
 import type { GetClientTokenCommandInput, GetClientTokenCommandOutput } from "./commands/GetClientTokenCommand";
@@ -369,6 +382,14 @@ import type {
   ListIdentityProvidersCommandOutput,
 } from "./commands/ListIdentityProvidersCommand";
 import type {
+  ListManagedLoginBrandingAssociationsCommandInput,
+  ListManagedLoginBrandingAssociationsCommandOutput,
+} from "./commands/ListManagedLoginBrandingAssociationsCommand";
+import type {
+  ListManagedLoginBrandingsCommandInput,
+  ListManagedLoginBrandingsCommandOutput,
+} from "./commands/ListManagedLoginBrandingsCommand";
+import type {
   ListPointInTimeRecoveriesCommandInput,
   ListPointInTimeRecoveriesCommandOutput,
 } from "./commands/ListPointInTimeRecoveriesCommand";
@@ -380,6 +401,10 @@ import type {
   ListTagsForResourceCommandInput,
   ListTagsForResourceCommandOutput,
 } from "./commands/ListTagsForResourceCommand";
+import type {
+  ListTermsAssociationsCommandInput,
+  ListTermsAssociationsCommandOutput,
+} from "./commands/ListTermsAssociationsCommand";
 import type { ListTermsCommandInput, ListTermsCommandOutput } from "./commands/ListTermsCommand";
 import type {
   ListUserImportJobsCommandInput,
@@ -569,7 +594,9 @@ export type ServiceInputTypes =
   | AdminUpdateDeviceStatusCommandInput
   | AdminUpdateUserAttributesCommandInput
   | AdminUserGlobalSignOutCommandInput
+  | AssociateManagedLoginBrandingCommandInput
   | AssociateSoftwareTokenCommandInput
+  | AssociateTermsCommandInput
   | CancelPointInTimeRecoveryCommandInput
   | ChangePasswordCommandInput
   | CompleteWebAuthnRegistrationCommandInput
@@ -614,6 +641,8 @@ export type ServiceInputTypes =
   | DescribeUserPoolClientCommandInput
   | DescribeUserPoolCommandInput
   | DescribeUserPoolDomainCommandInput
+  | DisassociateManagedLoginBrandingCommandInput
+  | DisassociateTermsCommandInput
   | ForgetDeviceCommandInput
   | ForgotPasswordCommandInput
   | GetCSVHeaderCommandInput
@@ -641,9 +670,12 @@ export type ServiceInputTypes =
   | ListDevicesCommandInput
   | ListGroupsCommandInput
   | ListIdentityProvidersCommandInput
+  | ListManagedLoginBrandingAssociationsCommandInput
+  | ListManagedLoginBrandingsCommandInput
   | ListPointInTimeRecoveriesCommandInput
   | ListResourceServersCommandInput
   | ListTagsForResourceCommandInput
+  | ListTermsAssociationsCommandInput
   | ListTermsCommandInput
   | ListUserImportJobsCommandInput
   | ListUserPoolClientSecretsCommandInput
@@ -727,7 +759,9 @@ export type ServiceOutputTypes =
   | AdminUpdateDeviceStatusCommandOutput
   | AdminUpdateUserAttributesCommandOutput
   | AdminUserGlobalSignOutCommandOutput
+  | AssociateManagedLoginBrandingCommandOutput
   | AssociateSoftwareTokenCommandOutput
+  | AssociateTermsCommandOutput
   | CancelPointInTimeRecoveryCommandOutput
   | ChangePasswordCommandOutput
   | CompleteWebAuthnRegistrationCommandOutput
@@ -772,6 +806,8 @@ export type ServiceOutputTypes =
   | DescribeUserPoolClientCommandOutput
   | DescribeUserPoolCommandOutput
   | DescribeUserPoolDomainCommandOutput
+  | DisassociateManagedLoginBrandingCommandOutput
+  | DisassociateTermsCommandOutput
   | ForgetDeviceCommandOutput
   | ForgotPasswordCommandOutput
   | GetCSVHeaderCommandOutput
@@ -799,9 +835,12 @@ export type ServiceOutputTypes =
   | ListDevicesCommandOutput
   | ListGroupsCommandOutput
   | ListIdentityProvidersCommandOutput
+  | ListManagedLoginBrandingAssociationsCommandOutput
+  | ListManagedLoginBrandingsCommandOutput
   | ListPointInTimeRecoveriesCommandOutput
   | ListResourceServersCommandOutput
   | ListTagsForResourceCommandOutput
+  | ListTermsAssociationsCommandOutput
   | ListTermsCommandOutput
   | ListUserImportJobsCommandOutput
   | ListUserPoolClientSecretsCommandOutput

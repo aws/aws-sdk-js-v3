@@ -3,6 +3,7 @@ import type { DocumentType as __DocumentType } from "@smithy/types";
 
 import type {
   AccountTakeoverEventActionType,
+  AdminResetUserPasswordMessageActionType,
   AdvancedSecurityEnabledModeType,
   AdvancedSecurityModeType,
   AliasAttributeType,
@@ -2742,6 +2743,14 @@ export interface AdminResetUserPasswordRequest {
    * @public
    */
   ClientMetadata?: Record<string, string> | undefined;
+
+  /**
+   * Set to `SUPPRESS` to suppress sending the password-reset message. Set to `SEND`, or omit this parameter, to send the user a message
+   * with a password-reset code. You can specify only one value.
+   *
+   * @public
+   */
+  MessageAction?: AdminResetUserPasswordMessageActionType | undefined;
 }
 
 /**
@@ -3660,6 +3669,81 @@ export interface AssetType {
 /**
  * @public
  */
+export interface AssociateManagedLoginBrandingRequest {
+  /**
+   * The ID of the user pool that contains the branding style and the app client.
+   *
+   * @public
+   */
+  UserPoolId: string | undefined;
+
+  /**
+   * The ID of the branding style that you want the app client to display.
+   *
+   * @public
+   */
+  ManagedLoginBrandingId: string | undefined;
+
+  /**
+   * The ID of the app client that you want to display the requested branding style. Must be an app client in the requested user pool.
+   *
+   * @public
+   */
+  ClientId: string | undefined;
+}
+
+/**
+ * The assignment between a managed login branding style and a user pool app client. The app client displays the style that it's assigned.
+ *
+ * @public
+ */
+export interface ManagedLoginBrandingAssociationType {
+  /**
+   * The ID of the user pool that contains the branding style and the app client.
+   *
+   * @public
+   */
+  UserPoolId: string | undefined;
+
+  /**
+   * The ID of the branding style that the app client displays.
+   *
+   * @public
+   */
+  ManagedLoginBrandingId: string | undefined;
+
+  /**
+   * The ID of the app client that displays the branding style.
+   *
+   * @public
+   */
+  ClientId: string | undefined;
+
+  /**
+   * The date and time when the app client was assigned the branding style. When you move an app client from one style to another, this is
+   * the date and time of the move. Amazon Cognito returns this timestamp in UNIX epoch time format. Your SDK might render the output in a
+   * human-readable format like ISO 8601.
+   *
+   * @public
+   */
+  CreationDate: Date | undefined;
+}
+
+/**
+ * @public
+ */
+export interface AssociateManagedLoginBrandingResponse {
+  /**
+   * The details of the assignment between the branding style and the app client.
+   *
+   * @public
+   */
+  ManagedLoginBrandingAssociation: ManagedLoginBrandingAssociationType | undefined;
+}
+
+/**
+ * @public
+ */
 export interface AssociateSoftwareTokenRequest {
   /**
    * A valid access token that Amazon Cognito issued to the currently signed-in user. Must include a scope claim for
@@ -3697,6 +3781,83 @@ export interface AssociateSoftwareTokenResponse {
    * @public
    */
   Session?: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface AssociateTermsRequest {
+  /**
+   * The ID of the user pool that contains the terms documents and the app client.
+   *
+   * @public
+   */
+  UserPoolId: string | undefined;
+
+  /**
+   * The ID of the terms documents that you want the app client to display.
+   *
+   * @public
+   */
+  TermsId: string | undefined;
+
+  /**
+   * The ID of the app client that you want to display the requested terms documents. Must be an app client in the requested user pool.
+   *
+   * @public
+   */
+  ClientId: string | undefined;
+}
+
+/**
+ * The assignment between a set of terms documents and a user pool app client. The sign-up page of managed login for the app client
+ * displays links to the documents that it's assigned. For more information, see [Terms
+ * documents](https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-managed-login.html#managed-login-terms-documents).
+ *
+ * @public
+ */
+export interface TermsAssociationType {
+  /**
+   * The ID of the user pool that contains the terms documents and the app client.
+   *
+   * @public
+   */
+  UserPoolId: string | undefined;
+
+  /**
+   * The ID of the terms documents that the app client displays.
+   *
+   * @public
+   */
+  TermsId: string | undefined;
+
+  /**
+   * The ID of the app client that displays the terms documents.
+   *
+   * @public
+   */
+  ClientId: string | undefined;
+
+  /**
+   * The date and time when the app client was assigned the terms documents. When you move an app client from one set of terms documents to
+   * another with the same `TermsName`, this is the date and time of the move. Amazon Cognito returns this timestamp in UNIX epoch time
+   * format. Your SDK might render the output in a human-readable format like ISO 8601.
+   *
+   * @public
+   */
+  CreationDate: Date | undefined;
+}
+
+/**
+ * @public
+ */
+export interface AssociateTermsResponse {
+  /**
+   * The details of the assignment between the terms documents and the app client.
+   *
+   * @public
+   */
+  TermsAssociation: TermsAssociationType | undefined;
 }
 
 /**
@@ -4283,8 +4444,10 @@ export interface CreateCIMDPolicyRequest {
   PolicyName: string | undefined;
 
   /**
-   * The length of time, in seconds, that Amazon Cognito caches a client metadata document that it retrieved from a URL that matches the
-   * policy. The value must be between 86,400 seconds (one day) and 31,556,952 seconds (one year).
+   * The length of time, in seconds, that Amazon Cognito caches a client metadata document when the document's `Cache-Control` header
+   * doesn't set a `max-age` between one day and one year. When the header sets a `max-age` in that range, Amazon Cognito uses the header
+   * value instead. The value must be between 86,400 seconds (one day) and 31,556,952 seconds (one year). If you don't set a value, the
+   * default is 86,400 seconds.
    *
    * @public
    */
@@ -4292,7 +4455,8 @@ export interface CreateCIMDPolicyRequest {
 
   /**
    * One to five HTTPS URL patterns. Amazon Cognito accepts a client ID metadata document URL only when it matches one of these patterns.
-   * Patterns can contain the `*` wildcard character.
+   * Each pattern can contain at most one `*` wildcard, which must replace a whole domain label or path segment. For example,
+   * `https://*.example.com/client.json` or `https://client.example.com/cimd/*`.
    *
    * @public
    */
@@ -4300,7 +4464,7 @@ export interface CreateCIMDPolicyRequest {
 }
 
 /**
- * The configuration of a Client ID Metadata Document (CIMD) policy.
+ * The configuration of a Client ID Metadata Document (CIMD) policy, including its app client, name, cache duration, and URL patterns.
  *
  * @public
  */
@@ -4334,29 +4498,32 @@ export interface CIMDPolicyType {
   PolicyName: string | undefined;
 
   /**
-   * The length of time, in seconds, that Amazon Cognito caches a client metadata document that it retrieved from a URL that matches the
-   * policy.
+   * The length of time, in seconds, that Amazon Cognito caches a client metadata document when the document's `Cache-Control` header
+   * doesn't set a `max-age` between one day and one year. When the header sets a `max-age` in that range, Amazon Cognito uses the header
+   * value instead.
    *
    * @public
    */
   CacheDuration?: number | undefined;
 
   /**
-   * The HTTPS URL patterns that a client ID metadata document URL must match.
+   * The HTTPS URL patterns that a client ID metadata document URL must match. Each pattern contains at most one `*` wildcard.
    *
    * @public
    */
   URLPatterns?: string[] | undefined;
 
   /**
-   * The date and time when the CIMD policy was created.
+   * The date and time when the item was created. Amazon Cognito returns this timestamp in UNIX epoch time format. Your SDK might render the
+   * output in a human-readable format like ISO 8601 or a Java `Date` object.
    *
    * @public
    */
   CreationDate?: Date | undefined;
 
   /**
-   * The date and time when the CIMD policy was last modified.
+   * The date and time when the item was modified. Amazon Cognito returns this timestamp in UNIX epoch time format. Your SDK might render
+   * the output in a human-readable format like ISO 8601 or a Java `Date` object.
    *
    * @public
    */
@@ -4725,11 +4892,21 @@ export interface CreateManagedLoginBrandingRequest {
   UserPoolId: string | undefined;
 
   /**
-   * The app client that you want to create the branding style for. Each style is linked to an app client until you delete it.
+   * The app client that you want to display the new branding style. Must be an app client in the requested user pool.
+   *
+   * When you omit this parameter, Amazon Cognito creates the style without an app client. Assign it to app clients later with .
    *
    * @public
    */
-  ClientId: string | undefined;
+  ClientId?: string | undefined;
+
+  /**
+   * A friendly name that identifies the new branding style in responses and in the branding editor. When you reuse a style across app
+   * clients, a name tells you what the style is for.
+   *
+   * @public
+   */
+  ManagedLoginBrandingName?: string | undefined;
 
   /**
    * When true, applies the default branding style options. These default options are managed by Amazon Cognito. You can modify them later
@@ -4766,7 +4943,7 @@ export interface CreateManagedLoginBrandingRequest {
 }
 
 /**
- * A managed login branding style that's assigned to a user pool app client.
+ * A managed login branding style in a user pool. You can assign a style to multiple app clients, and a style can have no app clients.
  *
  * @public
  */
@@ -4777,6 +4954,13 @@ export interface ManagedLoginBrandingType {
    * @public
    */
   ManagedLoginBrandingId?: string | undefined;
+
+  /**
+   * The friendly name of the branding style. Amazon Cognito returns this name in responses and displays it in the branding editor.
+   *
+   * @public
+   */
+  ManagedLoginBrandingName?: string | undefined;
 
   /**
    * The user pool where the branding style is assigned.
@@ -4980,11 +5164,13 @@ export interface CreateTermsRequest {
   UserPoolId: string | undefined;
 
   /**
-   * The ID of the app client where you want to create terms documents. Must be an app client in the requested user pool.
+   * The ID of the app client that you want to display the new terms documents. Must be an app client in the requested user pool.
+   *
+   * When you omit this parameter, Amazon Cognito creates the terms documents without an app client. Assign them to app clients later with .
    *
    * @public
    */
-  ClientId: string | undefined;
+  ClientId?: string | undefined;
 
   /**
    * A friendly name for the document that you want to create in the current request. Must begin with `terms-of-use` or `privacy-policy` as
@@ -5041,11 +5227,12 @@ export interface TermsType {
   UserPoolId: string | undefined;
 
   /**
-   * The ID of the app client that the terms documents are assigned to.
+   * The ID of the app client that displays the terms documents. When the terms documents have no app client, Amazon Cognito returns an
+   * empty string.
    *
    * @public
    */
-  ClientId: string | undefined;
+  ClientId?: string | undefined;
 
   /**
    * The type and friendly name of the terms documents.
@@ -6986,9 +7173,14 @@ export interface CreateUserPoolClientRequest {
    * The list of user attributes that you want your app client to have write access to. After your user authenticates in your app, their
    * access token authorizes them to set or modify their own attribute value for any attribute in this list.
    *
-   * When you don't specify the `WriteAttributes` for your app client, your app can write the values of the Standard attributes of your user
-   * pool. When your user pool has write access to these default attributes, `WriteAttributes` doesn't return any information. Amazon
-   * Cognito only populates `WriteAttributes` in the API response if you have specified your own custom set of write attributes.
+   * When you don't specify the `WriteAttributes` for your app client, your app can write the values of all standard and custom attributes
+   * of your user pool. When your user pool has write access to these default attributes, `WriteAttributes` doesn't return any information.
+   * Amazon Cognito only populates `WriteAttributes` in the API response if you have specified your own custom set of write attributes.
+   *
+   * User attributes are shared by all app clients in a user pool. A value that a user writes through one app client appears in the tokens
+   * that every app client issues for that user. If you use an attribute for authorization decisions, for example as a principal tag in an
+   * identity pool, remove that attribute from the `WriteAttributes` of every app client in your user pool. For more information, see [Using
+   * attributes for access control](https://docs.aws.amazon.com/cognito/latest/developerguide/attributes-for-access-control.html).
    *
    * If your app client allows users to sign in through an IdP, this array must include all attributes that you have mapped to IdP
    * attributes. Amazon Cognito updates mapped attributes when users sign in to your application through an IdP. If your app client does not
@@ -7254,7 +7446,16 @@ export interface UserPoolClientType {
   ClientId?: string | undefined;
 
   /**
-   * The app client secret.
+   * The app client secret. Amazon Cognito returns this value only for the secret that it generated when you created the app client, and
+   * only until you delete that secret. Amazon Cognito doesn't return this value in the following cases:
+   *
+   * - You provided a custom `ClientSecret` when you created the app client.
+   * - You deleted the app client's original secret with `DeleteUserPoolClientSecret`.
+   * - Amazon Cognito manages the app client's secret in Amazon Web Services Secrets Manager. Amazon Cognito returns `ClientSecretArn`
+   *   instead.
+   *
+   * Amazon Cognito never returns a secret that you added with `AddUserPoolClientSecret` in this field. When an app client has two active
+   * secrets, this field contains the original secret.
    *
    * @public
    */
@@ -7358,9 +7559,14 @@ export interface UserPoolClientType {
    * The list of user attributes that you want your app client to have write access to. After your user authenticates in your app, their
    * access token authorizes them to set or modify their own attribute value for any attribute in this list.
    *
-   * When you don't specify the `WriteAttributes` for your app client, your app can write the values of the Standard attributes of your user
-   * pool. When your user pool has write access to these default attributes, `WriteAttributes` doesn't return any information. Amazon
-   * Cognito only populates `WriteAttributes` in the API response if you have specified your own custom set of write attributes.
+   * When you don't specify the `WriteAttributes` for your app client, your app can write the values of all standard and custom attributes
+   * of your user pool. When your user pool has write access to these default attributes, `WriteAttributes` doesn't return any information.
+   * Amazon Cognito only populates `WriteAttributes` in the API response if you have specified your own custom set of write attributes.
+   *
+   * User attributes are shared by all app clients in a user pool. A value that a user writes through one app client appears in the tokens
+   * that every app client issues for that user. If you use an attribute for authorization decisions, for example as a principal tag in an
+   * identity pool, remove that attribute from the `WriteAttributes` of every app client in your user pool. For more information, see [Using
+   * attributes for access control](https://docs.aws.amazon.com/cognito/latest/developerguide/attributes-for-access-control.html).
    *
    * If your app client allows users to sign in through an IdP, this array must include all attributes that you have mapped to IdP
    * attributes. Amazon Cognito updates mapped attributes when users sign in to your application through an IdP. If your app client does not
@@ -8832,6 +9038,68 @@ export interface DescribeUserPoolDomainResponse {
 }
 
 /**
+ * @public
+ */
+export interface DisassociateManagedLoginBrandingRequest {
+  /**
+   * The ID of the user pool that contains the branding style and the app client.
+   *
+   * @public
+   */
+  UserPoolId: string | undefined;
+
+  /**
+   * The ID of the branding style that you want the app client to stop displaying.
+   *
+   * @public
+   */
+  ManagedLoginBrandingId: string | undefined;
+
+  /**
+   * The ID of the app client that you want to stop displaying the requested branding style.
+   *
+   * @public
+   */
+  ClientId: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface DisassociateManagedLoginBrandingResponse {}
+
+/**
+ * @public
+ */
+export interface DisassociateTermsRequest {
+  /**
+   * The ID of the user pool that contains the terms documents and the app client.
+   *
+   * @public
+   */
+  UserPoolId: string | undefined;
+
+  /**
+   * The ID of the terms documents that you want the app client to stop displaying.
+   *
+   * @public
+   */
+  TermsId: string | undefined;
+
+  /**
+   * The ID of the app client that you want to stop displaying the requested terms documents.
+   *
+   * @public
+   */
+  ClientId: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface DisassociateTermsResponse {}
+
+/**
  * Represents the request to forget the device.
  *
  * @public
@@ -9125,7 +9393,8 @@ export interface GetDerivedTokenRequest {
 
   /**
    * The token that you want to exchange for a new token. This is the credential that represents the identity of the party on behalf of whom
-   * the request is being made.
+   * the request is being made. If you use a Amazon Cognito token, use one that belongs to the user pool of the app client that you use to
+   * make the request.
    *
    * @public
    */
@@ -9154,7 +9423,8 @@ export interface GetDerivedTokenRequest {
   /**
    * A token that identifies the intermediary service that is exchanging the token on behalf of the user. When you provide an `ActorToken`,
    * the token that Amazon Cognito issues carries an `act` claim that identifies the intermediary, so that downstream services can
-   * distinguish a user acting directly from an intermediary acting on the user's behalf.
+   * distinguish a user acting directly from an intermediary acting on the user's behalf. This token is subject to the same user pool
+   * restriction as `SubjectToken`.
    *
    * @public
    */
@@ -9518,8 +9788,8 @@ export interface LimitDefinitionType {
   LimitClass: LimitClass | undefined;
 
   /**
-   * The attributes that identify the specific limit. For API rate limits, specify the `Category` key with a value like `UserAuthentication`
-   * or `UserCreation`.
+   * The attributes that identify the specific limit. For API rate limits, specify the `Category` key with a value like
+   * `UserAuthentication`, `UserFederation`, or `UserCreation`.
    *
    * @public
    */
@@ -10628,22 +10898,25 @@ export interface CIMDPolicySummaryType {
   PolicyName: string | undefined;
 
   /**
-   * The length of time, in seconds, that Amazon Cognito caches a client metadata document that it retrieved from a URL that matches the
-   * policy.
+   * The length of time, in seconds, that Amazon Cognito caches a client metadata document when the document's `Cache-Control` header
+   * doesn't set a `max-age` between one day and one year. When the header sets a `max-age` in that range, Amazon Cognito uses the header
+   * value instead.
    *
    * @public
    */
   CacheDuration?: number | undefined;
 
   /**
-   * The date and time when the CIMD policy was created.
+   * The date and time when the item was created. Amazon Cognito returns this timestamp in UNIX epoch time format. Your SDK might render the
+   * output in a human-readable format like ISO 8601 or a Java `Date` object.
    *
    * @public
    */
   CreationDate?: Date | undefined;
 
   /**
-   * The date and time when the CIMD policy was last modified.
+   * The date and time when the item was modified. Amazon Cognito returns this timestamp in UNIX epoch time format. Your SDK might render
+   * the output in a human-readable format like ISO 8601 or a Java `Date` object.
    *
    * @public
    */
@@ -10720,14 +10993,16 @@ export interface ClientMetadataURLType {
   URL: string | undefined;
 
   /**
-   * The date and time when Amazon Cognito cached the client metadata document from this URL.
+   * The date and time when Amazon Cognito cached the client metadata document from this URL. Amazon Cognito returns this timestamp in UNIX
+   * epoch time format. Your SDK might render the output in a human-readable format like ISO 8601 or a Java `Date` object.
    *
    * @public
    */
   CachedDate?: Date | undefined;
 
   /**
-   * The date and time when the cached client metadata document expires.
+   * The date and time when the cached client metadata document expires. Amazon Cognito returns this timestamp in UNIX epoch time format.
+   * Your SDK might render the output in a human-readable format like ISO 8601 or a Java `Date` object.
    *
    * @public
    */
@@ -10784,271 +11059,4 @@ export interface ListDevicesRequest {
    * @public
    */
   PaginationToken?: string | undefined;
-}
-
-/**
- * Represents the response to list devices.
- *
- * @public
- */
-export interface ListDevicesResponse {
-  /**
-   * An array of devices and their details. Each entry that's returned includes device information, last-accessed and created dates, and the
-   * device key.
-   *
-   * @public
-   */
-  Devices?: DeviceType[] | undefined;
-
-  /**
-   * The identifier that Amazon Cognito returned with the previous request to this operation. When you include a pagination token in your
-   * request, Amazon Cognito returns the next set of items in the list. By use of this token, you can paginate through the full list of
-   * items.
-   *
-   * @public
-   */
-  PaginationToken?: string | undefined;
-}
-
-/**
- * @public
- */
-export interface ListGroupsRequest {
-  /**
-   * The ID of the user pool where you want to list user groups.
-   *
-   * @public
-   */
-  UserPoolId: string | undefined;
-
-  /**
-   * The maximum number of groups that you want Amazon Cognito to return in the response.
-   *
-   * @public
-   */
-  Limit?: number | undefined;
-
-  /**
-   * This API operation returns a limited number of results. The pagination token is an identifier that you can present in an additional API
-   * request with the same parameters. When you include the pagination token, Amazon Cognito returns the next set of items after the current
-   * list. Subsequent requests return a new pagination token. By use of this token, you can paginate through the full list of items.
-   *
-   * @public
-   */
-  NextToken?: string | undefined;
-}
-
-/**
- * @public
- */
-export interface ListGroupsResponse {
-  /**
-   * An array of groups and their details. Each entry that's returned includes description, precedence, and IAM role values.
-   *
-   * @public
-   */
-  Groups?: GroupType[] | undefined;
-
-  /**
-   * The identifier that Amazon Cognito returned with the previous request to this operation. When you include a pagination token in your
-   * request, Amazon Cognito returns the next set of items in the list. By use of this token, you can paginate through the full list of
-   * items.
-   *
-   * @public
-   */
-  NextToken?: string | undefined;
-}
-
-/**
- * @public
- */
-export interface ListIdentityProvidersRequest {
-  /**
-   * The ID of the user pool where you want to list IdPs.
-   *
-   * @public
-   */
-  UserPoolId: string | undefined;
-
-  /**
-   * The maximum number of IdPs that you want Amazon Cognito to return in the response.
-   *
-   * @public
-   */
-  MaxResults?: number | undefined;
-
-  /**
-   * This API operation returns a limited number of results. The pagination token is an identifier that you can present in an additional API
-   * request with the same parameters. When you include the pagination token, Amazon Cognito returns the next set of items after the current
-   * list. Subsequent requests return a new pagination token. By use of this token, you can paginate through the full list of items.
-   *
-   * @public
-   */
-  NextToken?: string | undefined;
-}
-
-/**
- * The details of a user pool identity provider (IdP), including name and type.
- *
- * @public
- */
-export interface ProviderDescription {
-  /**
-   * The name of the IdP, for example `MySAMLProvider`.
-   *
-   * @public
-   */
-  ProviderName?: string | undefined;
-
-  /**
-   * The type of the provider, for example `SAML`. Amazon Cognito supports SAML 2.0, OIDC, and social IdPs. User pools list supported social
-   * IdPs by name in this response parameter: Facebook, Google, Login with Amazon, and Sign in with Apple.
-   *
-   * @public
-   */
-  ProviderType?: IdentityProviderTypeType | undefined;
-
-  /**
-   * The date and time when the item was modified. Amazon Cognito returns this timestamp in UNIX epoch time format. Your SDK might render
-   * the output in a human-readable format like ISO 8601 or a Java `Date` object.
-   *
-   * @public
-   */
-  LastModifiedDate?: Date | undefined;
-
-  /**
-   * The date and time when the item was created. Amazon Cognito returns this timestamp in UNIX epoch time format. Your SDK might render the
-   * output in a human-readable format like ISO 8601 or a Java `Date` object.
-   *
-   * @public
-   */
-  CreationDate?: Date | undefined;
-}
-
-/**
- * @public
- */
-export interface ListIdentityProvidersResponse {
-  /**
-   * An array of the IdPs in your user pool. For each, the response includes identifiers, the IdP name and type, and trust-relationship
-   * details like the issuer URL.
-   *
-   * @public
-   */
-  Providers: ProviderDescription[] | undefined;
-
-  /**
-   * The identifier that Amazon Cognito returned with the previous request to this operation. When you include a pagination token in your
-   * request, Amazon Cognito returns the next set of items in the list. By use of this token, you can paginate through the full list of
-   * items.
-   *
-   * @public
-   */
-  NextToken?: string | undefined;
-}
-
-/**
- * @public
- */
-export interface ListPointInTimeRecoveriesRequest {
-  /**
-   * The ID of the user pool where you want to list point-in-time recoveries.
-   *
-   * @public
-   */
-  UserPoolId: string | undefined;
-
-  /**
-   * This API operation returns a limited number of results. The pagination token is an identifier that you can present in an additional API
-   * request with the same parameters. When you include the pagination token, Amazon Cognito returns the next set of items after the current
-   * list. Subsequent requests return a new pagination token. By use of this token, you can paginate through the full list of items.
-   *
-   * @public
-   */
-  NextToken?: string | undefined;
-
-  /**
-   * The maximum number of recoveries that you want Amazon Cognito to return in the response. Valid values are 1 through 60. The default
-   * value is 60.
-   *
-   * @public
-   */
-  MaxResults?: number | undefined;
-}
-
-/**
- * A summary of a point-in-time recovery of a user pool.
- *
- * @public
- */
-export interface RestorationDescriptionType {
-  /**
-   * The ID of the recovery.
-   *
-   * @public
-   */
-  RestoreId?: string | undefined;
-
-  /**
-   * The status of the recovery. For a description of each status, see the `RestoreStatus` parameter of `RestorationType`.
-   *
-   * @public
-   */
-  RestoreStatus?: RestoreStatusType | undefined;
-
-  /**
-   * The point in time that the recovery restores the user pool to.
-   *
-   * @public
-   */
-  RestoreTimestamp?: Date | undefined;
-}
-
-/**
- * @public
- */
-export interface ListPointInTimeRecoveriesResponse {
-  /**
-   * A summary of each requested recovery, including its ID, status, and the point in time that it restores the user pool to.
-   *
-   * @public
-   */
-  Restorations?: RestorationDescriptionType[] | undefined;
-
-  /**
-   * The identifier that Amazon Cognito returned with the previous request to this operation. When you include a pagination token in your
-   * request, Amazon Cognito returns the next set of items in the list. By use of this token, you can paginate through the full list of
-   * items.
-   *
-   * @public
-   */
-  NextToken?: string | undefined;
-}
-
-/**
- * @public
- */
-export interface ListResourceServersRequest {
-  /**
-   * The ID of the user pool where you want to list resource servers.
-   *
-   * @public
-   */
-  UserPoolId: string | undefined;
-
-  /**
-   * The maximum number of resource servers that you want Amazon Cognito to return in the response.
-   *
-   * @public
-   */
-  MaxResults?: number | undefined;
-
-  /**
-   * This API operation returns a limited number of results. The pagination token is an identifier that you can present in an additional API
-   * request with the same parameters. When you include the pagination token, Amazon Cognito returns the next set of items after the current
-   * list. Subsequent requests return a new pagination token. By use of this token, you can paginate through the full list of items.
-   *
-   * @public
-   */
-  NextToken?: string | undefined;
 }

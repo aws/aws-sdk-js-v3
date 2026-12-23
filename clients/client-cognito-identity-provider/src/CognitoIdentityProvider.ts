@@ -169,10 +169,20 @@ import {
   AdminUserGlobalSignOutCommand,
 } from "./commands/AdminUserGlobalSignOutCommand";
 import {
+  type AssociateManagedLoginBrandingCommandInput,
+  type AssociateManagedLoginBrandingCommandOutput,
+  AssociateManagedLoginBrandingCommand,
+} from "./commands/AssociateManagedLoginBrandingCommand";
+import {
   type AssociateSoftwareTokenCommandInput,
   type AssociateSoftwareTokenCommandOutput,
   AssociateSoftwareTokenCommand,
 } from "./commands/AssociateSoftwareTokenCommand";
+import {
+  type AssociateTermsCommandInput,
+  type AssociateTermsCommandOutput,
+  AssociateTermsCommand,
+} from "./commands/AssociateTermsCommand";
 import {
   type CancelPointInTimeRecoveryCommandInput,
   type CancelPointInTimeRecoveryCommandOutput,
@@ -394,6 +404,16 @@ import {
   DescribeUserPoolDomainCommand,
 } from "./commands/DescribeUserPoolDomainCommand";
 import {
+  type DisassociateManagedLoginBrandingCommandInput,
+  type DisassociateManagedLoginBrandingCommandOutput,
+  DisassociateManagedLoginBrandingCommand,
+} from "./commands/DisassociateManagedLoginBrandingCommand";
+import {
+  type DisassociateTermsCommandInput,
+  type DisassociateTermsCommandOutput,
+  DisassociateTermsCommand,
+} from "./commands/DisassociateTermsCommand";
+import {
   type ForgetDeviceCommandInput,
   type ForgetDeviceCommandOutput,
   ForgetDeviceCommand,
@@ -517,6 +537,16 @@ import {
   ListIdentityProvidersCommand,
 } from "./commands/ListIdentityProvidersCommand";
 import {
+  type ListManagedLoginBrandingAssociationsCommandInput,
+  type ListManagedLoginBrandingAssociationsCommandOutput,
+  ListManagedLoginBrandingAssociationsCommand,
+} from "./commands/ListManagedLoginBrandingAssociationsCommand";
+import {
+  type ListManagedLoginBrandingsCommandInput,
+  type ListManagedLoginBrandingsCommandOutput,
+  ListManagedLoginBrandingsCommand,
+} from "./commands/ListManagedLoginBrandingsCommand";
+import {
   type ListPointInTimeRecoveriesCommandInput,
   type ListPointInTimeRecoveriesCommandOutput,
   ListPointInTimeRecoveriesCommand,
@@ -531,6 +561,11 @@ import {
   type ListTagsForResourceCommandOutput,
   ListTagsForResourceCommand,
 } from "./commands/ListTagsForResourceCommand";
+import {
+  type ListTermsAssociationsCommandInput,
+  type ListTermsAssociationsCommandOutput,
+  ListTermsAssociationsCommand,
+} from "./commands/ListTermsAssociationsCommand";
 import { type ListTermsCommandInput, type ListTermsCommandOutput, ListTermsCommand } from "./commands/ListTermsCommand";
 import {
   type ListUserImportJobsCommandInput,
@@ -794,7 +829,9 @@ const commands = {
   AdminUpdateDeviceStatusCommand,
   AdminUpdateUserAttributesCommand,
   AdminUserGlobalSignOutCommand,
+  AssociateManagedLoginBrandingCommand,
   AssociateSoftwareTokenCommand,
+  AssociateTermsCommand,
   CancelPointInTimeRecoveryCommand,
   ChangePasswordCommand,
   CompleteWebAuthnRegistrationCommand,
@@ -839,6 +876,8 @@ const commands = {
   DescribeUserPoolCommand,
   DescribeUserPoolClientCommand,
   DescribeUserPoolDomainCommand,
+  DisassociateManagedLoginBrandingCommand,
+  DisassociateTermsCommand,
   ForgetDeviceCommand,
   ForgotPasswordCommand,
   GetClientTokenCommand,
@@ -866,10 +905,13 @@ const commands = {
   ListDevicesCommand,
   ListGroupsCommand,
   ListIdentityProvidersCommand,
+  ListManagedLoginBrandingAssociationsCommand,
+  ListManagedLoginBrandingsCommand,
   ListPointInTimeRecoveriesCommand,
   ListResourceServersCommand,
   ListTagsForResourceCommand,
   ListTermsCommand,
+  ListTermsAssociationsCommand,
   ListUserImportJobsCommand,
   ListUserPoolClientsCommand,
   ListUserPoolClientSecretsCommand,
@@ -1483,6 +1525,23 @@ export interface CognitoIdentityProvider {
   ): void;
 
   /**
+   * @see {@link AssociateManagedLoginBrandingCommand}
+   */
+  associateManagedLoginBranding(
+    args: AssociateManagedLoginBrandingCommandInput,
+    options?: CognitoIdentityProviderRequestOptions
+  ): Promise<AssociateManagedLoginBrandingCommandOutput>;
+  associateManagedLoginBranding(
+    args: AssociateManagedLoginBrandingCommandInput,
+    cb: (err: any, data?: AssociateManagedLoginBrandingCommandOutput) => void
+  ): void;
+  associateManagedLoginBranding(
+    args: AssociateManagedLoginBrandingCommandInput,
+    options: CognitoIdentityProviderRequestOptions,
+    cb: (err: any, data?: AssociateManagedLoginBrandingCommandOutput) => void
+  ): void;
+
+  /**
    * @see {@link AssociateSoftwareTokenCommand}
    */
   associateSoftwareToken(): Promise<AssociateSoftwareTokenCommandOutput>;
@@ -1498,6 +1557,23 @@ export interface CognitoIdentityProvider {
     args: AssociateSoftwareTokenCommandInput,
     options: CognitoIdentityProviderRequestOptions,
     cb: (err: any, data?: AssociateSoftwareTokenCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link AssociateTermsCommand}
+   */
+  associateTerms(
+    args: AssociateTermsCommandInput,
+    options?: CognitoIdentityProviderRequestOptions
+  ): Promise<AssociateTermsCommandOutput>;
+  associateTerms(
+    args: AssociateTermsCommandInput,
+    cb: (err: any, data?: AssociateTermsCommandOutput) => void
+  ): void;
+  associateTerms(
+    args: AssociateTermsCommandInput,
+    options: CognitoIdentityProviderRequestOptions,
+    cb: (err: any, data?: AssociateTermsCommandOutput) => void
   ): void;
 
   /**
@@ -2249,6 +2325,40 @@ export interface CognitoIdentityProvider {
   ): void;
 
   /**
+   * @see {@link DisassociateManagedLoginBrandingCommand}
+   */
+  disassociateManagedLoginBranding(
+    args: DisassociateManagedLoginBrandingCommandInput,
+    options?: CognitoIdentityProviderRequestOptions
+  ): Promise<DisassociateManagedLoginBrandingCommandOutput>;
+  disassociateManagedLoginBranding(
+    args: DisassociateManagedLoginBrandingCommandInput,
+    cb: (err: any, data?: DisassociateManagedLoginBrandingCommandOutput) => void
+  ): void;
+  disassociateManagedLoginBranding(
+    args: DisassociateManagedLoginBrandingCommandInput,
+    options: CognitoIdentityProviderRequestOptions,
+    cb: (err: any, data?: DisassociateManagedLoginBrandingCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link DisassociateTermsCommand}
+   */
+  disassociateTerms(
+    args: DisassociateTermsCommandInput,
+    options?: CognitoIdentityProviderRequestOptions
+  ): Promise<DisassociateTermsCommandOutput>;
+  disassociateTerms(
+    args: DisassociateTermsCommandInput,
+    cb: (err: any, data?: DisassociateTermsCommandOutput) => void
+  ): void;
+  disassociateTerms(
+    args: DisassociateTermsCommandInput,
+    options: CognitoIdentityProviderRequestOptions,
+    cb: (err: any, data?: DisassociateTermsCommandOutput) => void
+  ): void;
+
+  /**
    * @see {@link ForgetDeviceCommand}
    */
   forgetDevice(
@@ -2708,6 +2818,40 @@ export interface CognitoIdentityProvider {
   ): void;
 
   /**
+   * @see {@link ListManagedLoginBrandingAssociationsCommand}
+   */
+  listManagedLoginBrandingAssociations(
+    args: ListManagedLoginBrandingAssociationsCommandInput,
+    options?: CognitoIdentityProviderRequestOptions
+  ): Promise<ListManagedLoginBrandingAssociationsCommandOutput>;
+  listManagedLoginBrandingAssociations(
+    args: ListManagedLoginBrandingAssociationsCommandInput,
+    cb: (err: any, data?: ListManagedLoginBrandingAssociationsCommandOutput) => void
+  ): void;
+  listManagedLoginBrandingAssociations(
+    args: ListManagedLoginBrandingAssociationsCommandInput,
+    options: CognitoIdentityProviderRequestOptions,
+    cb: (err: any, data?: ListManagedLoginBrandingAssociationsCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link ListManagedLoginBrandingsCommand}
+   */
+  listManagedLoginBrandings(
+    args: ListManagedLoginBrandingsCommandInput,
+    options?: CognitoIdentityProviderRequestOptions
+  ): Promise<ListManagedLoginBrandingsCommandOutput>;
+  listManagedLoginBrandings(
+    args: ListManagedLoginBrandingsCommandInput,
+    cb: (err: any, data?: ListManagedLoginBrandingsCommandOutput) => void
+  ): void;
+  listManagedLoginBrandings(
+    args: ListManagedLoginBrandingsCommandInput,
+    options: CognitoIdentityProviderRequestOptions,
+    cb: (err: any, data?: ListManagedLoginBrandingsCommandOutput) => void
+  ): void;
+
+  /**
    * @see {@link ListPointInTimeRecoveriesCommand}
    */
   listPointInTimeRecoveries(
@@ -2773,6 +2917,23 @@ export interface CognitoIdentityProvider {
     args: ListTermsCommandInput,
     options: CognitoIdentityProviderRequestOptions,
     cb: (err: any, data?: ListTermsCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link ListTermsAssociationsCommand}
+   */
+  listTermsAssociations(
+    args: ListTermsAssociationsCommandInput,
+    options?: CognitoIdentityProviderRequestOptions
+  ): Promise<ListTermsAssociationsCommandOutput>;
+  listTermsAssociations(
+    args: ListTermsAssociationsCommandInput,
+    cb: (err: any, data?: ListTermsAssociationsCommandOutput) => void
+  ): void;
+  listTermsAssociations(
+    args: ListTermsAssociationsCommandInput,
+    options: CognitoIdentityProviderRequestOptions,
+    cb: (err: any, data?: ListTermsAssociationsCommandOutput) => void
   ): void;
 
   /**

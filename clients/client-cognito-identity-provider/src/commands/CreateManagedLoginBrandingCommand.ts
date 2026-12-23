@@ -23,8 +23,11 @@ export interface CreateManagedLoginBrandingCommandInput extends CreateManagedLog
 export interface CreateManagedLoginBrandingCommandOutput extends CreateManagedLoginBrandingResponse, __MetadataBearer {}
 
 /**
- * Creates a new set of branding settings for a user pool style and associates it with an app client. This operation is the programmatic
- * option for the creation of a new style in the branding editor.
+ * Creates a new set of branding settings for a user pool style in Amazon Cognito. This operation programmatically creates a new style in
+ * the branding editor.
+ *
+ * To assign the new style to an app client immediately, provide a `ClientId`. To create a style that you want to assign to app clients
+ * later, omit `ClientId` and then assign the style with .
  *
  * Provides values for UI customization in a `Settings` JSON object and image files in an `Assets` array. To send the JSON object
  * `Document` type parameter in `Settings`, you might need to update to the most recent version of your Amazon Web Services SDK. To create
@@ -56,7 +59,8 @@ export interface CreateManagedLoginBrandingCommandOutput extends CreateManagedLo
  * const client = new CognitoIdentityProviderClient(config);
  * const input = { // CreateManagedLoginBrandingRequest
  *   UserPoolId: "STRING_VALUE", // required
- *   ClientId: "STRING_VALUE", // required
+ *   ClientId: "STRING_VALUE",
+ *   ManagedLoginBrandingName: "STRING_VALUE",
  *   UseCognitoProvidedValues: true || false,
  *   Settings: "DOCUMENT_VALUE",
  *   Assets: [ // AssetListType
@@ -74,6 +78,7 @@ export interface CreateManagedLoginBrandingCommandOutput extends CreateManagedLo
  * // { // CreateManagedLoginBrandingResponse
  * //   ManagedLoginBranding: { // ManagedLoginBrandingType
  * //     ManagedLoginBrandingId: "STRING_VALUE",
+ * //     ManagedLoginBrandingName: "STRING_VALUE",
  * //     UserPoolId: "STRING_VALUE",
  * //     UseCognitoProvidedValues: true || false,
  * //     Settings: "DOCUMENT_VALUE",

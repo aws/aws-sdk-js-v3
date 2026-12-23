@@ -23,9 +23,9 @@ export interface CreateCIMDPolicyCommandInput extends CreateCIMDPolicyRequest {}
 export interface CreateCIMDPolicyCommandOutput extends CreateCIMDPolicyResponse, __MetadataBearer {}
 
 /**
- * Creates a Client ID Metadata Document (CIMD) policy for an app client. A CIMD policy lets OAuth clients identify themselves to your
- * user pool with an HTTPS URL as their client ID. Amazon Cognito retrieves the client metadata document from that URL and accepts the
- * client only when the URL matches one of the URL patterns in the policy.
+ * Creates a Client ID Metadata Document (CIMD) policy for an app client. With a CIMD policy, OAuth clients can identify themselves to
+ * your user pool with an HTTPS URL as their client ID. Amazon Cognito retrieves the client metadata document from that URL and accepts
+ * the client only when the URL matches one of the URL patterns in the policy.
  *
  * > **Note:**
  * >

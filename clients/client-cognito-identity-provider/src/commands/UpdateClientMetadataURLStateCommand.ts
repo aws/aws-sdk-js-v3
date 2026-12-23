@@ -23,7 +23,7 @@ export interface UpdateClientMetadataURLStateCommandInput extends UpdateClientMe
 export interface UpdateClientMetadataURLStateCommandOutput extends UpdateClientMetadataURLStateResponse, __MetadataBearer {}
 
 /**
- * Changes the cache state of a client metadata document URL for a client ID metadata document (CIMD) policy. Refresh a URL to make Amazon
+ * Changes the cache state of a client metadata document URL for a Client ID Metadata Document (CIMD) policy. Refresh a URL to make Amazon
  * Cognito retrieve the client metadata document again, or invalidate it to remove the cached document.
  *
  * > **Note:**

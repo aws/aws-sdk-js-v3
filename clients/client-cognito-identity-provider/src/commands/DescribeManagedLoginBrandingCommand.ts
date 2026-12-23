@@ -43,6 +43,7 @@ export interface DescribeManagedLoginBrandingCommandOutput extends DescribeManag
  * // { // DescribeManagedLoginBrandingResponse
  * //   ManagedLoginBranding: { // ManagedLoginBrandingType
  * //     ManagedLoginBrandingId: "STRING_VALUE",
+ * //     ManagedLoginBrandingName: "STRING_VALUE",
  * //     UserPoolId: "STRING_VALUE",
  * //     UseCognitoProvidedValues: true || false,
  * //     Settings: "DOCUMENT_VALUE",

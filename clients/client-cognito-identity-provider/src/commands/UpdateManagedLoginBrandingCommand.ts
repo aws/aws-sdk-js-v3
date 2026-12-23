@@ -55,6 +55,7 @@ export interface UpdateManagedLoginBrandingCommandOutput extends UpdateManagedLo
  * const input = { // UpdateManagedLoginBrandingRequest
  *   UserPoolId: "STRING_VALUE",
  *   ManagedLoginBrandingId: "STRING_VALUE",
+ *   ManagedLoginBrandingName: "STRING_VALUE",
  *   UseCognitoProvidedValues: true || false,
  *   Settings: "DOCUMENT_VALUE",
  *   Assets: [ // AssetListType
@@ -72,6 +73,7 @@ export interface UpdateManagedLoginBrandingCommandOutput extends UpdateManagedLo
  * // { // UpdateManagedLoginBrandingResponse
  * //   ManagedLoginBranding: { // ManagedLoginBrandingType
  * //     ManagedLoginBrandingId: "STRING_VALUE",
+ * //     ManagedLoginBrandingName: "STRING_VALUE",
  * //     UserPoolId: "STRING_VALUE",
  * //     UseCognitoProvidedValues: true || false,
  * //     Settings: "DOCUMENT_VALUE",

@@ -25,6 +25,9 @@ export interface DeleteTermsCommandOutput extends __MetadataBearer {}
 /**
  * Deletes the terms documents with the requested ID from your app client.
  *
+ * > **Note:** You can't delete terms documents that more than one app client displays. Remove the additional assignments with before you
+ * > delete the documents.
+ *
  * > **Note:**
  * >
  * > Amazon Cognito evaluates Identity and Access Management (IAM) policies in requests for this API operation. For this operation, you

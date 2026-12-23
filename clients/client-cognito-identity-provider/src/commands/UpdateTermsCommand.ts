@@ -37,6 +37,9 @@ export interface UpdateTermsCommandOutput extends UpdateTermsResponse, __Metadat
  * For more information, see [Terms
  * documents](https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-managed-login.html#managed-login-terms-documents).
  *
+ * > **Note:** You can't rename terms documents that more than one app client displays. To give an app client terms documents with a
+ * > different name, assign it another set of documents with . To change where the current documents point, update `Links`.
+ *
  * > **Note:**
  * >
  * > Amazon Cognito evaluates Identity and Access Management (IAM) policies in requests for this API operation. For this operation, you
@@ -72,7 +75,7 @@ export interface UpdateTermsCommandOutput extends UpdateTermsResponse, __Metadat
  * //   Terms: { // TermsType
  * //     TermsId: "STRING_VALUE", // required
  * //     UserPoolId: "STRING_VALUE", // required
- * //     ClientId: "STRING_VALUE", // required
+ * //     ClientId: "STRING_VALUE",
  * //     TermsName: "STRING_VALUE", // required
  * //     TermsSource: "LINK", // required
  * //     Enforcement: "NONE", // required
