@@ -463,6 +463,17 @@ for await (const page of paginateListTables({ client }, {})) {
 ...
 ```
 
+To iterate the items on each page, call `items()`:
+
+```javascript
+...
+const tableNames = [];
+for await (const tableName of paginateListTables({ client }, {}).items()) {
+  tableNames.push(tableName);
+}
+...
+```
+
 ### Abort Controller
 
 In v3, we support the AbortController interface which allows you to abort requests as and when desired.
