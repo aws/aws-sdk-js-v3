@@ -60,4 +60,17 @@ describe(QueryShapeSerializer.name, () => {
       expect(serialization).toEqual(``);
     }
   });
+
+  it("resets state after a failed write", () => {
+    expect(() => serializer.write(widget, { list: ["a"], media: "A\ud800" })).toThrow(URIError);
+
+    serializer.write(widget, { scalar: 1 });
+    expect(serializer.flush()).toEqual(`&scalar=1`);
+  });
+
+  it("appends multiple writes until flush", () => {
+    serializer.write(widget, { scalar: 1 });
+    serializer.write(widget, { scalar: 2 });
+    expect(serializer.flush()).toEqual(`&scalar=1&scalar=2`);
+  });
 });
