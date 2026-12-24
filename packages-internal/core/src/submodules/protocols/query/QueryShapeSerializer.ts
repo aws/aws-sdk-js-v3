@@ -32,6 +32,15 @@ export class QueryShapeSerializer extends SerdeContextConfig implements ShapeSer
     if (this.buffer === undefined) {
       this.buffer = "";
     }
+    try {
+      this._write(schema, value, prefix);
+    } catch (e) {
+      delete this.buffer;
+      throw e;
+    }
+  }
+
+  private _write(schema: Schema, value: unknown, prefix = ""): void {
     const ns = NormalizedSchema.of(schema);
     if (prefix && !prefix.endsWith(".")) {
       prefix += ".";
@@ -78,13 +87,13 @@ export class QueryShapeSerializer extends SerdeContextConfig implements ShapeSer
       }
     } else if (ns.isDocumentSchema()) {
       if (Array.isArray(value)) {
-        this.write((64 satisfies ListSchemaModifier) | (15 satisfies DocumentSchema), value, prefix);
+        this._write((64 satisfies ListSchemaModifier) | (15 satisfies DocumentSchema), value, prefix);
       } else if (value instanceof Date) {
-        this.write(4 satisfies TimestampDefaultSchema, value, prefix);
+        this._write(4 satisfies TimestampDefaultSchema, value, prefix);
       } else if (value instanceof Uint8Array) {
-        this.write(21 satisfies BlobSchema, value, prefix);
+        this._write(21 satisfies BlobSchema, value, prefix);
       } else if (value && typeof value === "object") {
-        this.write((128 satisfies MapSchemaModifier) | (15 satisfies DocumentSchema), value, prefix);
+        this._write((128 satisfies MapSchemaModifier) | (15 satisfies DocumentSchema), value, prefix);
       } else {
         this.writeKey(prefix);
         this.writeValue(String(value));
@@ -107,7 +116,7 @@ export class QueryShapeSerializer extends SerdeContextConfig implements ShapeSer
             const traits = member.getMergedTraits();
             const suffix = this.getKey("member", traits.xmlName, traits.ec2QueryName);
             const key = flat ? `${prefix}${i}` : `${prefix}${suffix}.${i}`;
-            this.write(member, item, key);
+            this._write(member, item, key);
             ++i;
           }
         }
@@ -131,8 +140,8 @@ export class QueryShapeSerializer extends SerdeContextConfig implements ShapeSer
           const valueSuffix = this.getKey("value", valTraits.xmlName, valTraits.ec2QueryName);
           const valueKey = flat ? `${prefix}${i}.${valueSuffix}` : `${prefix}entry.${i}.${valueSuffix}`;
 
-          this.write(keySchema, k, key);
-          this.write(memberSchema, v, valueKey);
+          this._write(keySchema, k, key);
+          this._write(memberSchema, v, valueKey);
           ++i;
         }
       }
@@ -146,7 +155,7 @@ export class QueryShapeSerializer extends SerdeContextConfig implements ShapeSer
           const traits = member.getMergedTraits();
           const suffix = this.getKey(memberName, traits.xmlName, traits.ec2QueryName, "struct");
           const key = `${prefix}${suffix}`;
-          this.write(member, (value as any)[memberName], key);
+          this._write(member, (value as any)[memberName], key);
           didWriteMember = true;
         }
         if (!didWriteMember && ns.isUnionSchema()) {
@@ -154,7 +163,7 @@ export class QueryShapeSerializer extends SerdeContextConfig implements ShapeSer
           if (Array.isArray($unknown)) {
             const [k, v] = $unknown;
             const key = `${prefix}${k}`;
-            this.write(15 satisfies DocumentSchema, v, key);
+            this._write(15 satisfies DocumentSchema, v, key);
           }
         }
       }
