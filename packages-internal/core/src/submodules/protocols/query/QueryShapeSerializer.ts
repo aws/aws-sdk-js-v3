@@ -40,6 +40,44 @@ export class QueryShapeSerializer extends SerdeContextConfig implements ShapeSer
     }
   }
 
+  public flush(): string | Uint8Array {
+    if (this.buffer === undefined) {
+      throw new Error("@aws-sdk/core/protocols - QuerySerializer cannot flush with nothing written to buffer.");
+    }
+    const str = this.buffer;
+    delete this.buffer;
+    return str;
+  }
+
+  protected getKey(memberName: string, xmlName?: string, ec2QueryName?: unknown, keySource?: string): string {
+    const { ec2, capitalizeKeys } = this.settings;
+
+    if (ec2 && ec2QueryName) {
+      return ec2QueryName as string;
+    }
+
+    const key = xmlName ?? memberName;
+
+    // `keySource` is a technicality at this time.
+    // EC2 model has flattened lists and no maps, leaving
+    // no opportunity to miscapitalize a non-struct key.
+    if (capitalizeKeys && keySource === "struct") {
+      return key[0].toUpperCase() + key.slice(1);
+    }
+    return key;
+  }
+
+  protected writeKey(key: string) {
+    if (key.endsWith(".")) {
+      key = key.slice(0, key.length - 1);
+    }
+    this.buffer += `&${extendedEncodeURIComponent(key)}=`;
+  }
+
+  protected writeValue(value: string) {
+    this.buffer += extendedEncodeURIComponent(value);
+  }
+
   private _write(schema: Schema, value: unknown, prefix = ""): void {
     const ns = NormalizedSchema.of(schema);
     if (prefix && !prefix.endsWith(".")) {
@@ -171,43 +209,5 @@ export class QueryShapeSerializer extends SerdeContextConfig implements ShapeSer
     } else {
       throw new Error(`@aws-sdk/core/protocols - QuerySerializer unrecognized schema type ${ns.getName(true)}`);
     }
-  }
-
-  public flush(): string | Uint8Array {
-    if (this.buffer === undefined) {
-      throw new Error("@aws-sdk/core/protocols - QuerySerializer cannot flush with nothing written to buffer.");
-    }
-    const str = this.buffer;
-    delete this.buffer;
-    return str;
-  }
-
-  protected getKey(memberName: string, xmlName?: string, ec2QueryName?: unknown, keySource?: string): string {
-    const { ec2, capitalizeKeys } = this.settings;
-
-    if (ec2 && ec2QueryName) {
-      return ec2QueryName as string;
-    }
-
-    const key = xmlName ?? memberName;
-
-    // `keySource` is a technicality at this time.
-    // EC2 model has flattened lists and no maps, leaving
-    // no opportunity to miscapitalize a non-struct key.
-    if (capitalizeKeys && keySource === "struct") {
-      return key[0].toUpperCase() + key.slice(1);
-    }
-    return key;
-  }
-
-  protected writeKey(key: string) {
-    if (key.endsWith(".")) {
-      key = key.slice(0, key.length - 1);
-    }
-    this.buffer += `&${extendedEncodeURIComponent(key)}=`;
-  }
-
-  protected writeValue(value: string) {
-    this.buffer += extendedEncodeURIComponent(value);
   }
 }
