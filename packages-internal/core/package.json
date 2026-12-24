@@ -22,6 +22,8 @@
     "./httpAuthSchemes.js",
     "./protocols.d.ts",
     "./protocols.js",
+    "./sigv4.d.ts",
+    "./sigv4.js",
     "./util.d.ts",
     "./util.js",
     "dist-*/**"
@@ -34,7 +36,10 @@
   "module": "./dist-es/index.js",
   "browser": {
     "./dist-es/submodules/client/index.js": "./dist-es/submodules/client/index.browser.js",
-    "./dist-es/submodules/httpAuthSchemes/index.js": "./dist-es/submodules/httpAuthSchemes/index.browser.js"
+    "./dist-es/submodules/httpAuthSchemes/index.js": "./dist-es/submodules/httpAuthSchemes/index.browser.js",
+    "./dist-es/submodules/sigv4/index.js": "./dist-es/submodules/sigv4/index.browser.js",
+    "./dist-es/submodules/protocols/xml/XmlShapeDeserializer2.js": "./dist-es/submodules/protocols/xml/XmlShapeDeserializer2.browser.js",
+    "./dist-es/submodules/protocols/xml/XmlShapeSerializer2.js": "./dist-es/submodules/protocols/xml/XmlShapeSerializer2.browser.js"
   },
   "types": "./dist-types/index.d.ts",
   "typesVersions": {
@@ -49,7 +54,10 @@
   },
   "react-native": {
     "./dist-es/submodules/client/index.js": "./dist-es/submodules/client/index.native.js",
-    "./dist-es/submodules/httpAuthSchemes/index.js": "./dist-es/submodules/httpAuthSchemes/index.browser.js"
+    "./dist-es/submodules/httpAuthSchemes/index.js": "./dist-es/submodules/httpAuthSchemes/index.browser.js",
+    "./dist-es/submodules/sigv4/index.js": "./dist-es/submodules/sigv4/index.browser.js",
+    "./dist-es/submodules/protocols/xml/XmlShapeDeserializer2.js": "./dist-es/submodules/protocols/xml/XmlShapeDeserializer2.browser.js",
+    "./dist-es/submodules/protocols/xml/XmlShapeSerializer2.js": "./dist-es/submodules/protocols/xml/XmlShapeSerializer2.browser.js"
   },
   "exports": {
     ".": {
@@ -103,6 +111,15 @@
       "node": "./dist-cjs/submodules/util/index.js",
       "import": "./dist-es/submodules/util/index.js",
       "require": "./dist-cjs/submodules/util/index.js"
+    },
+    "./sigv4": {
+      "types": "./dist-types/submodules/sigv4/index.d.ts",
+      "react-native": "./dist-es/submodules/sigv4/index.browser.js",
+      "browser": "./dist-es/submodules/sigv4/index.browser.js",
+      "module": "./dist-es/submodules/sigv4/index.js",
+      "node": "./dist-cjs/submodules/sigv4/index.js",
+      "import": "./dist-es/submodules/sigv4/index.js",
+      "require": "./dist-cjs/submodules/sigv4/index.js"
     }
   },
   "scripts": {

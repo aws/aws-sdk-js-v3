@@ -9,12 +9,15 @@ import type {
   StreamCollector,
 } from "@smithy/types";
 
-import { toStream } from "../to-stream/toStream";
-
 type PreviouslyResolved = {
   streamCollector: StreamCollector;
   utf8Encoder: Encoder;
 };
+
+/**
+ * Bytes of "</Error>".
+ */
+const ERROR_CLOSE_TAG = [60, 47, 69, 114, 114, 111, 114, 62];
 
 /**
  * @internal
@@ -47,7 +50,8 @@ export const throw200ExceptionsMiddleware =
     }
 
     const bodyBytes: Uint8Array = await collectBody(body, config);
-    response.body = toStream(bodyBytes);
+    // The deserializer reads a Uint8Array body as is, so the collected bytes are passed on without a new stream.
+    response.body = bodyBytes;
 
     // Throw on 200 response with empty body, legacy behavior allowlist.
     if (bodyBytes.length === 0 && THROW_IF_EMPTY_BODY[context.commandName!]) {
@@ -59,16 +63,30 @@ export const throw200ExceptionsMiddleware =
       throw err;
     }
 
-    const bodyStringTail = config.utf8Encoder(bodyBytes.subarray(bodyBytes.length - 16));
-
     // Generalized throw-on-200 for top level Error element and non-streaming response.
-    if (bodyStringTail && bodyStringTail.endsWith("</Error>")) {
+    if (endsWithErrorCloseTag(bodyBytes)) {
       // Synthetic 503 to indicate retryable.
       response.statusCode = 503;
     }
 
     return result;
   };
+
+/**
+ * @internal
+ */
+const endsWithErrorCloseTag = (bytes: Uint8Array): boolean => {
+  const offset = bytes.length - ERROR_CLOSE_TAG.length;
+  if (offset < 0) {
+    return false;
+  }
+  for (let i = 0; i < ERROR_CLOSE_TAG.length; i++) {
+    if (bytes[offset + i] !== ERROR_CLOSE_TAG[i]) {
+      return false;
+    }
+  }
+  return true;
+};
 
 /**
  * @internal

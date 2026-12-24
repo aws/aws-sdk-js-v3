@@ -399,9 +399,15 @@
     "QuerySerializerSettings": "type(intersection)",
     "QueryShapeSerializer": "function",
     "XmlCodec": "function",
+    "XmlCodec2": "function",
     "XmlSettings": "type(intersection)",
     "XmlShapeDeserializer": "function",
-    "XmlShapeSerializer": "function"
+    "XmlShapeDeserializer2": "function",
+    "XmlShapeSerializer": "function",
+    "XmlShapeSerializer2": "function"
+  },
+  "@aws-sdk/core/sigv4": {
+    "AwsSignatureV4": "function"
   },
   "@aws-sdk/core/util": {
     "ARN": "type(interface)",
@@ -1416,6 +1422,8 @@
     "CrtSignerV4Init": "type(interface)"
   },
   "@aws-sdk/signature-v4-multi-region": {
+    "AwsSignatureV4MultiRegion": "function",
+    "AwsSignatureV4S3": "function",
     "OptionalCrtSignerV4": "type(object)",
     "signatureV4CrtContainer": "object",
     "SignatureV4MultiRegion": "function",

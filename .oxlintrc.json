@@ -148,6 +148,10 @@
           {
             "group": ["@aws-sdk/crc64-nvme", "@aws-sdk/middleware-flexible-checksums"],
             "message": "This package has been consolidated into @aws-sdk/checksums."
+          },
+          {
+            "group": ["@aws-sdk/xml-builder"],
+            "message": "Use XmlCodec2, XmlShapeSerializer2 or XmlShapeDeserializer2 from @aws-sdk/core/protocols. Read untyped XML with XmlShapeDeserializer2 and the document schema."
           }
         ]
       }

@@ -22,13 +22,13 @@ import type {
 import { ProtocolLib } from "../ProtocolLib";
 import { loadRestXmlErrorCode } from "./parseXmlBody";
 import type { XmlSettings } from "./XmlCodec";
-import { XmlCodec } from "./XmlCodec";
+import { XmlCodec2 } from "./XmlCodec2";
 
 /**
  * @public
  */
 export class AwsRestXmlProtocol extends HttpBindingProtocol {
-  private readonly codec: XmlCodec;
+  private readonly codec: XmlCodec2;
   protected serializer: ShapeSerializer<string | Uint8Array>;
   protected deserializer: ShapeDeserializer<string | Uint8Array>;
   private readonly mixin = new ProtocolLib();
@@ -48,12 +48,12 @@ export class AwsRestXmlProtocol extends HttpBindingProtocol {
       xmlNamespace: options.xmlNamespace,
       serviceNamespace: options.defaultNamespace,
     };
-    this.codec = new XmlCodec(settings);
+    this.codec = new XmlCodec2(settings);
     this.serializer = new HttpInterceptingShapeSerializer(this.codec.createSerializer(), settings);
     this.deserializer = new HttpInterceptingShapeDeserializer(this.codec.createDeserializer(), settings);
   }
 
-  public getPayloadCodec(): XmlCodec {
+  public getPayloadCodec(): XmlCodec2 {
     return this.codec;
   }
 

@@ -31,7 +31,17 @@ export interface PreviouslyResolved {
  */
 export const createDefaultUserAgentProvider = ({ serviceId, clientVersion }: DefaultUserAgentOptions) => {
   const runtimeUserAgentPair = getRuntimeUserAgentPair();
+  // The user agent only changes with these inputs, so the same array is returned while they stay the same.
+  let resolved: { key: string; userAgent: UserAgent } | undefined;
+
   return async (config?: PreviouslyResolved) => {
+    const crtAvailable = isCrtAvailable();
+    const appId = await config?.userAgentAppId?.();
+    const key = `${crtAvailable ? 1 : 0}\0${env.AWS_EXECUTION_ENV ?? ""}\0${appId ?? ""}`;
+    if (resolved?.key === key) {
+      return resolved.userAgent;
+    }
+
     const sections: UserAgent = [
       // sdk-metadata
       ["aws-sdk-js", clientVersion],
@@ -45,7 +55,6 @@ export const createDefaultUserAgentProvider = ({ serviceId, clientVersion }: Def
       runtimeUserAgentPair,
     ];
 
-    const crtAvailable = isCrtAvailable();
     if (crtAvailable) {
       sections.push(crtAvailable);
     }
@@ -61,9 +70,8 @@ export const createDefaultUserAgentProvider = ({ serviceId, clientVersion }: Def
       sections.push([`exec-env/${env.AWS_EXECUTION_ENV}`]);
     }
 
-    const appId = await config?.userAgentAppId?.();
-
     const resolvedUserAgent: UserAgent = appId ? [...sections, [`app/${appId}`]] : [...sections];
+    resolved = { key, userAgent: resolvedUserAgent };
     return resolvedUserAgent;
   };
 };

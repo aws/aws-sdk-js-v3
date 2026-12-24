@@ -35,8 +35,11 @@ export { QueryShapeSerializer } from "./query/QueryShapeSerializer";
 export { AwsRestXmlProtocol } from "./xml/AwsRestXmlProtocol";
 export { XmlCodec } from "./xml/XmlCodec";
 export type { XmlSettings } from "./xml/XmlCodec";
+export { XmlCodec2 } from "./xml/XmlCodec2";
 export { XmlShapeDeserializer } from "./xml/XmlShapeDeserializer";
+export { XmlShapeDeserializer2 } from "./xml/XmlShapeDeserializer2";
 export { XmlShapeSerializer } from "./xml/XmlShapeSerializer";
+export { XmlShapeSerializer2 } from "./xml/XmlShapeSerializer2";
 
 export { parseXmlBody, parseXmlErrorBody, loadRestXmlErrorCode } from "./xml/parseXmlBody";
 

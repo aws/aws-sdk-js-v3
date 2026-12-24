@@ -247,7 +247,21 @@ export const bindResolveAwsSdkSigV4Config =
       // This branch is for endpoints V2.
       // Handle endpoints v2 that resolved per-command
       // TODO: need total refactor for reference auth architecture.
+      const reusable = new WeakMap<object, ReusableSigner>();
+      let reusableWithoutScheme: ReusableSigner | undefined;
+
       signer = async (authScheme?: AuthScheme) => {
+        const originalAuthScheme = authScheme;
+        const cached = authScheme ? reusable.get(authScheme) : reusableWithoutScheme;
+        if (
+          cached !== undefined &&
+          cached.ctor === config.signerConstructor &&
+          cached.region === config.signingRegion &&
+          cached.service === config.signingName
+        ) {
+          return cached.signer;
+        }
+
         authScheme = Object.assign(
           {},
           {
@@ -268,6 +282,33 @@ export const bindResolveAwsSdkSigV4Config =
         // user supplied signingName -> endpoints.json inferred (credential scope -> model arnNamespace) -> model service id
         config.signingName = config.signingName || signingService || config.serviceId;
 
+        const SignerCtor = config.signerConstructor || SignatureV4;
+
+        if ((SignerCtor as { reusable?: boolean }).reusable === true) {
+          // The signer reads credentials through this closure, so a later `config.credentials = ...` is seen
+          // without rebuilding it.
+          const reusableSigner = new SignerCtor({
+            credentials: () => (config.credentials as AwsSdkSigV4AuthResolvedConfig["credentials"])(),
+            region: config.signingRegion,
+            service: config.signingName,
+            sha256,
+            uriEscapePath: signingEscapePath,
+            runtime: (config as { runtime?: string }).runtime,
+          } as SignatureV4Init & SignatureV4CryptoInit);
+          const entry: ReusableSigner = {
+            signer: reusableSigner,
+            ctor: config.signerConstructor,
+            region: config.signingRegion,
+            service: config.signingName,
+          };
+          if (originalAuthScheme) {
+            reusable.set(originalAuthScheme, entry);
+          } else {
+            reusableWithoutScheme = entry;
+          }
+          return reusableSigner;
+        }
+
         const params: SignatureV4Init & SignatureV4CryptoInit = {
           ...config,
           credentials: config.credentials as AwsSdkSigV4AuthResolvedConfig["credentials"],
@@ -277,7 +318,6 @@ export const bindResolveAwsSdkSigV4Config =
           uriEscapePath: signingEscapePath,
         };
 
-        const SignerCtor = config.signerConstructor || SignatureV4;
         return new SignerCtor(params);
       };
     }
@@ -314,6 +354,13 @@ export interface AWSSDKSigV4PreviouslyResolved extends AwsSdkSigV4PreviouslyReso
  * @deprecated renamed to {@link AwsSdkSigV4AuthResolvedConfig}
  */
 export interface AWSSDKSigV4AuthResolvedConfig extends AwsSdkSigV4AuthResolvedConfig {}
+
+interface ReusableSigner {
+  signer: RequestSigner;
+  ctor: unknown;
+  region: string | undefined;
+  service: string | undefined;
+}
 
 /**
  * Normalizes the credentials to a memoized provider and sets memoized=true on the function
