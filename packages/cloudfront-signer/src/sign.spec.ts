@@ -264,6 +264,32 @@ describe("getSignedUrl", () => {
     ).toBeTruthy();
   });
 
+  it("should throw an error when dateGreaterThan is invalid", () => {
+    expect(() =>
+      getSignedUrl({
+        url,
+        keyPairId,
+        dateLessThan,
+        dateGreaterThan: "not-a-date",
+        privateKey,
+        passphrase,
+      })
+    ).toThrow("dateGreaterThan is invalid. Ensure the date value is compatible with the Date constructor.");
+  });
+
+  it("should throw an error when dateGreaterThan is an empty string", () => {
+    expect(() =>
+      getSignedUrl({
+        url,
+        keyPairId,
+        dateLessThan,
+        dateGreaterThan: "",
+        privateKey,
+        passphrase,
+      })
+    ).toThrow("dateGreaterThan is invalid. Ensure the date value is compatible with the Date constructor.");
+  });
+
   it("should throw an error when the ip address is invalid", () => {
     const baseArgs = {
       url,
@@ -643,6 +669,32 @@ describe("getSignedCookies", () => {
         ipAddress: "10.0.0.0",
       })
     ).toBeTruthy();
+  });
+
+  it("should throw an error when dateGreaterThan is invalid", () => {
+    expect(() =>
+      getSignedCookies({
+        url,
+        keyPairId,
+        dateLessThan,
+        dateGreaterThan: "not-a-date",
+        privateKey,
+        passphrase,
+      })
+    ).toThrow("dateGreaterThan is invalid. Ensure the date value is compatible with the Date constructor.");
+  });
+
+  it("should throw an error when dateGreaterThan is an empty string", () => {
+    expect(() =>
+      getSignedCookies({
+        url,
+        keyPairId,
+        dateLessThan,
+        dateGreaterThan: "",
+        privateKey,
+        passphrase,
+      })
+    ).toThrow("dateGreaterThan is invalid. Ensure the date value is compatible with the Date constructor.");
   });
 
   it("should throw an error when the ip address is invalid", () => {
