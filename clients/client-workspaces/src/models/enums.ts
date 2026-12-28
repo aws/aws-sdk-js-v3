@@ -1088,6 +1088,18 @@ export type DeletableCertificateBasedAuthProperty =
  * @public
  * @enum
  */
+export const DeletableIamProperty = {
+  WORKSPACE_IAM_ROLE_ARN: "WORKSPACE_IAM_ROLE_ARN",
+} as const;
+/**
+ * @public
+ */
+export type DeletableIamProperty = (typeof DeletableIamProperty)[keyof typeof DeletableIamProperty];
+
+/**
+ * @public
+ * @enum
+ */
 export const DeletableSamlProperty = {
   SAML_PROPERTIES_RELAY_STATE_PARAMETER_NAME: "SAML_PROPERTIES_RELAY_STATE_PARAMETER_NAME",
   SAML_PROPERTIES_USER_ACCESS_URL: "SAML_PROPERTIES_USER_ACCESS_URL",

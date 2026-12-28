@@ -514,6 +514,7 @@ const _IN = "ImageName";
 const _IP = "ImagePermissions";
 const _IPCE = "InvalidParameterCombinationException";
 const _IPVE = "InvalidParameterValuesException";
+const _IPa = "IamProperties";
 const _IPm = "ImagePermission";
 const _IPn = "IngestionProcess";
 const _IRA = "ImageResourceAssociation";
@@ -621,6 +622,9 @@ const _MWAPRo = "ModifyWorkspaceAccessPropertiesResult";
 const _MWCP = "ModifyWorkspaceCreationProperties";
 const _MWCPR = "ModifyWorkspaceCreationPropertiesRequest";
 const _MWCPRo = "ModifyWorkspaceCreationPropertiesResult";
+const _MWIP = "ModifyWorkspaceIamProperties";
+const _MWIPR = "ModifyWorkspaceIamPropertiesRequest";
+const _MWIPRo = "ModifyWorkspaceIamPropertiesResult";
 const _MWP = "ModifyWorkspaceProperties";
 const _MWPR = "ModifyWorkspacePropertiesRequest";
 const _MWPRo = "ModifyWorkspacePropertiesResult";
@@ -895,6 +899,7 @@ const _WI = "WorkspaceId";
 const _WIG = "WorkspacesIpGroup";
 const _WIGL = "WorkspacesIpGroupsList";
 const _WIL = "WorkspaceImageList";
+const _WIRA = "WorkspaceIamRoleArn";
 const _WIo = "WorkspaceIds";
 const _WIor = "WorkspaceImage";
 const _WL = "WorkspaceList";
@@ -2255,6 +2260,11 @@ export var GlobalAcceleratorForWorkSpace$: StaticStructureSchema = [3, n0, _GAFW
   [_Mod, _PPr],
   [0, 0], 1
 ];
+export var IamProperties$: StaticStructureSchema = [3, n0, _IPa,
+  0,
+  [_WIRA],
+  [0]
+];
 export var IDCConfig$: StaticStructureSchema = [3, n0, _IDCC,
   0,
   [_IA, _AAp],
@@ -2531,6 +2541,16 @@ export var ModifyWorkspaceCreationPropertiesRequest$: StaticStructureSchema = [3
   [0, () => WorkspaceCreationProperties$], 2
 ];
 export var ModifyWorkspaceCreationPropertiesResult$: StaticStructureSchema = [3, n0, _MWCPRo,
+  0,
+  [],
+  []
+];
+export var ModifyWorkspaceIamPropertiesRequest$: StaticStructureSchema = [3, n0, _MWIPR,
+  0,
+  [_RI, _WIRA, _PTD],
+  [0, 0, 64 | 0], 1
+];
+export var ModifyWorkspaceIamPropertiesResult$: StaticStructureSchema = [3, n0, _MWIPRo,
   0,
   [],
   []
@@ -2892,8 +2912,8 @@ export var UserStorage$: StaticStructureSchema = [3, n0, _US,
 ];
 export var Workspace$: StaticStructureSchema = [3, n0, _Wo,
   0,
-  [_WI, _DI, _UN, _IAp, _IApv, _St, _BI, _SIu, _EM, _EC, _CN, _VEK, _UVEE, _RVEE, _WN, _WPor, _MSodi, _RWel, _DRS, _SWP, _WC],
-  [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 2, 0, () => WorkspaceProperties$, () => ModificationStateList, () => RelatedWorkspaces, () => DataReplicationSettings$, () => StandbyWorkspacesPropertiesList, 0]
+  [_WI, _DI, _UN, _IAp, _IApv, _St, _BI, _SIu, _EM, _EC, _CN, _VEK, _UVEE, _RVEE, _WN, _IPa, _WPor, _MSodi, _RWel, _DRS, _SWP, _WC],
+  [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 2, 0, () => IamProperties$, () => WorkspaceProperties$, () => ModificationStateList, () => RelatedWorkspaces, () => DataReplicationSettings$, () => StandbyWorkspacesPropertiesList, 0]
 ];
 export var WorkspaceAccessProperties$: StaticStructureSchema = [3, n0, _WAP,
   0,
@@ -2947,8 +2967,8 @@ export var WorkspaceCreationProperties$: StaticStructureSchema = [3, n0, _WCP,
 ];
 export var WorkspaceDirectory$: StaticStructureSchema = [3, n0, _WD,
   0,
-  [_DI, _Al, _DNir, _RC, _SI, _DIA, _DIAn, _CUN, _IRIa, _DT, _WSGI, _St, _WCP, _iGI, _WAP, _Te, _SPe, _SP, _CBAP, _EEM, _MEC, _WDNo, _WDD, _UIT, _WT, _IDCC, _ADC, _SPt, _WOUM, _EM],
-  [0, 0, 0, 0, 64 | 0, 64 | 0, 64 | 0, 0, 0, 0, 0, 0, () => DefaultWorkspaceCreationProperties$, 64 | 0, () => WorkspaceAccessProperties$, 0, () => SelfservicePermissions$, () => SamlProperties$, () => CertificateBasedAuthProperties$, 0, () => MicrosoftEntraConfig$, 0, 0, 0, 0, () => IDCConfig$, () => ActiveDirectoryConfig$, () => StreamingProperties$, 0, 0]
+  [_DI, _Al, _DNir, _RC, _SI, _DIA, _DIAn, _CUN, _IRIa, _DT, _WSGI, _St, _WCP, _iGI, _WAP, _Te, _SPe, _SP, _CBAP, _EEM, _MEC, _WDNo, _WDD, _UIT, _WT, _IDCC, _ADC, _SPt, _WOUM, _IPa, _EM],
+  [0, 0, 0, 0, 64 | 0, 64 | 0, 64 | 0, 0, 0, 0, 0, 0, () => DefaultWorkspaceCreationProperties$, 64 | 0, () => WorkspaceAccessProperties$, 0, () => SelfservicePermissions$, () => SamlProperties$, () => CertificateBasedAuthProperties$, 0, () => MicrosoftEntraConfig$, 0, 0, 0, 0, () => IDCConfig$, () => ActiveDirectoryConfig$, () => StreamingProperties$, 0, () => IamProperties$, 0]
 ];
 export var WorkspaceEnforcedPolicy$: StaticStructureSchema = [3, n0, _WEP,
   0,
@@ -2992,8 +3012,8 @@ export var WorkspaceProperties$: StaticStructureSchema = [3, n0, _WPor,
 ];
 export var WorkspaceRequest$: StaticStructureSchema = [3, n0, _WR,
   0,
-  [_DI, _UN, _BI, _VEK, _UVEE, _RVEE, _WPor, _T, _WN, _IApv, _APCI],
-  [0, 0, 0, 0, 2, 2, () => WorkspaceProperties$, () => TagList, 0, 0, 0], 3
+  [_DI, _UN, _BI, _VEK, _UVEE, _RVEE, _WPor, _T, _WN, _IApv, _APCI, _IPa],
+  [0, 0, 0, 0, 2, 2, () => WorkspaceProperties$, () => TagList, 0, 0, 0, () => IamProperties$], 3
 ];
 export var WorkspaceResourceAssociation$: StaticStructureSchema = [3, n0, _WRA,
   0,
@@ -3122,6 +3142,7 @@ var CustomWorkspaceImageImportErrorDetailsList: StaticListSchema = [1, n0, _CWII
 ];
 var DedicatedTenancyCidrRangeList = 64 | 0;
 var DeletableCertificateBasedAuthPropertiesList = 64 | 0;
+var DeletableIamPropertiesList = 64 | 0;
 var DeletableSamlPropertiesList = 64 | 0;
 var DescribeWorkspaceDirectoriesFilterList: StaticListSchema = [1, n0, _DWDFL,
   0, () => DescribeWorkspaceDirectoriesFilter$
@@ -3618,6 +3639,9 @@ export var ModifyWorkspaceAccessProperties$: StaticOperationSchema = [9, n0, _MW
 ];
 export var ModifyWorkspaceCreationProperties$: StaticOperationSchema = [9, n0, _MWCP,
   0, () => ModifyWorkspaceCreationPropertiesRequest$, () => ModifyWorkspaceCreationPropertiesResult$
+];
+export var ModifyWorkspaceIamProperties$: StaticOperationSchema = [9, n0, _MWIP,
+  0, () => ModifyWorkspaceIamPropertiesRequest$, () => ModifyWorkspaceIamPropertiesResult$
 ];
 export var ModifyWorkspaceProperties$: StaticOperationSchema = [9, n0, _MWP,
   0, () => ModifyWorkspacePropertiesRequest$, () => ModifyWorkspacePropertiesResult$

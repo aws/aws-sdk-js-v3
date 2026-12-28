@@ -971,6 +971,13 @@ ModifyWorkspaceCreationProperties
 </details>
 <details>
 <summary>
+ModifyWorkspaceIamProperties
+</summary>
+
+[Command API Reference](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/client/workspaces/command/ModifyWorkspaceIamPropertiesCommand/) / [Input](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-workspaces/Interface/ModifyWorkspaceIamPropertiesCommandInput/) / [Output](https://docs.aws.amazon.com/AWSJavaScriptSDK/v3/latest/Package/-aws-sdk-client-workspaces/Interface/ModifyWorkspaceIamPropertiesCommandOutput/)
+</details>
+<details>
+<summary>
 ModifyWorkspaceProperties
 </summary>
 

@@ -534,6 +534,11 @@ import {
   ModifyWorkspaceCreationPropertiesCommand,
 } from "./commands/ModifyWorkspaceCreationPropertiesCommand";
 import {
+  type ModifyWorkspaceIamPropertiesCommandInput,
+  type ModifyWorkspaceIamPropertiesCommandOutput,
+  ModifyWorkspaceIamPropertiesCommand,
+} from "./commands/ModifyWorkspaceIamPropertiesCommand";
+import {
   type ModifyWorkspacePropertiesCommandInput,
   type ModifyWorkspacePropertiesCommandOutput,
   ModifyWorkspacePropertiesCommand,
@@ -769,6 +774,7 @@ const commands = {
   ModifyStreamingPropertiesCommand,
   ModifyWorkspaceAccessPropertiesCommand,
   ModifyWorkspaceCreationPropertiesCommand,
+  ModifyWorkspaceIamPropertiesCommand,
   ModifyWorkspacePropertiesCommand,
   ModifyWorkspaceStateCommand,
   RebootWorkspacesCommand,
@@ -2623,6 +2629,23 @@ export interface WorkSpaces {
     args: ModifyWorkspaceCreationPropertiesCommandInput,
     options: WorkSpacesRequestOptions,
     cb: (err: any, data?: ModifyWorkspaceCreationPropertiesCommandOutput) => void
+  ): void;
+
+  /**
+   * @see {@link ModifyWorkspaceIamPropertiesCommand}
+   */
+  modifyWorkspaceIamProperties(
+    args: ModifyWorkspaceIamPropertiesCommandInput,
+    options?: WorkSpacesRequestOptions
+  ): Promise<ModifyWorkspaceIamPropertiesCommandOutput>;
+  modifyWorkspaceIamProperties(
+    args: ModifyWorkspaceIamPropertiesCommandInput,
+    cb: (err: any, data?: ModifyWorkspaceIamPropertiesCommandOutput) => void
+  ): void;
+  modifyWorkspaceIamProperties(
+    args: ModifyWorkspaceIamPropertiesCommandInput,
+    options: WorkSpacesRequestOptions,
+    cb: (err: any, data?: ModifyWorkspaceIamPropertiesCommandOutput) => void
   ): void;
 
   /**

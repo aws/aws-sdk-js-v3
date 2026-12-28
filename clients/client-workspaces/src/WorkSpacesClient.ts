@@ -433,6 +433,10 @@ import type {
   ModifyWorkspaceCreationPropertiesCommandOutput,
 } from "./commands/ModifyWorkspaceCreationPropertiesCommand";
 import type {
+  ModifyWorkspaceIamPropertiesCommandInput,
+  ModifyWorkspaceIamPropertiesCommandOutput,
+} from "./commands/ModifyWorkspaceIamPropertiesCommand";
+import type {
   ModifyWorkspacePropertiesCommandInput,
   ModifyWorkspacePropertiesCommandOutput,
 } from "./commands/ModifyWorkspacePropertiesCommand";
@@ -629,6 +633,7 @@ export type ServiceInputTypes =
   | ModifyStreamingPropertiesCommandInput
   | ModifyWorkspaceAccessPropertiesCommandInput
   | ModifyWorkspaceCreationPropertiesCommandInput
+  | ModifyWorkspaceIamPropertiesCommandInput
   | ModifyWorkspacePropertiesCommandInput
   | ModifyWorkspaceStateCommandInput
   | RebootWorkspacesCommandInput
@@ -762,6 +767,7 @@ export type ServiceOutputTypes =
   | ModifyStreamingPropertiesCommandOutput
   | ModifyWorkspaceAccessPropertiesCommandOutput
   | ModifyWorkspaceCreationPropertiesCommandOutput
+  | ModifyWorkspaceIamPropertiesCommandOutput
   | ModifyWorkspacePropertiesCommandOutput
   | ModifyWorkspaceStateCommandOutput
   | RebootWorkspacesCommandOutput

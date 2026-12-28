@@ -104,6 +104,7 @@ export * from "./ModifySelfservicePermissionsCommand";
 export * from "./ModifyStreamingPropertiesCommand";
 export * from "./ModifyWorkspaceAccessPropertiesCommand";
 export * from "./ModifyWorkspaceCreationPropertiesCommand";
+export * from "./ModifyWorkspaceIamPropertiesCommand";
 export * from "./ModifyWorkspacePropertiesCommand";
 export * from "./ModifyWorkspaceStateCommand";
 export * from "./RebootWorkspacesCommand";

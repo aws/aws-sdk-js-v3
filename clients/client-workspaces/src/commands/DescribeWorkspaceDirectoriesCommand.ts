@@ -164,6 +164,9 @@ export interface DescribeWorkspaceDirectoriesCommandOutput extends DescribeWorks
  * //         },
  * //       },
  * //       WorkspaceOsUserMode: "LOCAL_USER" || "DOMAIN_JOIN" || "ENTRA_JOIN" || "SELF_MANAGED",
+ * //       IamProperties: { // IamProperties
+ * //         WorkspaceIamRoleArn: "STRING_VALUE",
+ * //       },
  * //       ErrorMessage: "STRING_VALUE",
  * //     },
  * //   ],

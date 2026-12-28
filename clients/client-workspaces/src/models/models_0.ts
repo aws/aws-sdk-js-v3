@@ -3624,6 +3624,20 @@ export interface CreateWorkspaceImageResult {
 }
 
 /**
+ * Describes the IAM role that a WorkSpace uses to obtain short-lived credentials.
+ *
+ * @public
+ */
+export interface IamProperties {
+  /**
+   * The ARN of the IAM role that the WorkSpace assumes to obtain short-lived credentials.
+   *
+   * @public
+   */
+  WorkspaceIamRoleArn?: string | undefined;
+}
+
+/**
  * Describes the Global Accelerator for WorkSpaces.
  *
  * @public
@@ -3845,6 +3859,13 @@ export interface WorkspaceRequest {
    * @public
    */
   AgenticPersonaConfigurationId?: string | undefined;
+
+  /**
+   * The IAM role to associate with the WorkSpace. Omit this member to have the WorkSpace use the default role of its directory.
+   *
+   * @public
+   */
+  IamProperties?: IamProperties | undefined;
 }
 
 /**
@@ -4127,6 +4148,14 @@ export interface Workspace {
    * @public
    */
   WorkspaceName?: string | undefined;
+
+  /**
+   * The IAM role that is associated with the WorkSpace. This member is absent when the WorkSpace has no role of its own, in which case it
+   * uses the default role of its directory.
+   *
+   * @public
+   */
+  IamProperties?: IamProperties | undefined;
 
   /**
    * The properties of the WorkSpace.
@@ -6581,6 +6610,14 @@ export interface WorkspaceDirectory {
   WorkspaceOsUserMode?: WorkspaceOSUserMode | undefined;
 
   /**
+   * The default IAM role for the WorkSpaces in the directory. A WorkSpace that has a role of its own uses that role instead. This is not
+   * the role that Amazon WorkSpaces itself assumes to call other services on your behalf, which is reported by `IamRoleId`.
+   *
+   * @public
+   */
+  IamProperties?: IamProperties | undefined;
+
+  /**
    * The error message returned.
    *
    * @public
@@ -8379,23 +8416,4 @@ export interface ModelSummary {
    * @public
    */
   Name: string | undefined;
-}
-
-/**
- * @public
- */
-export interface ListSupportedModelsResult {
-  /**
-   * The model summaries.
-   *
-   * @public
-   */
-  ModelSummaries: ModelSummary[] | undefined;
-
-  /**
-   * The token to use to retrieve the next page of results, or null if there are no more results.
-   *
-   * @public
-   */
-  NextToken?: string | undefined;
 }

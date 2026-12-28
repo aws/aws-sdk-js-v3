@@ -80,6 +80,9 @@ export interface CreateWorkspacesCommandOutput extends CreateWorkspacesResult, _
  *       WorkspaceName: "STRING_VALUE",
  *       Ipv6Address: "STRING_VALUE",
  *       AgenticPersonaConfigurationId: "STRING_VALUE",
+ *       IamProperties: { // IamProperties
+ *         WorkspaceIamRoleArn: "STRING_VALUE",
+ *       },
  *     },
  *   ],
  * };
@@ -120,6 +123,9 @@ export interface CreateWorkspacesCommandOutput extends CreateWorkspacesResult, _
  * //         WorkspaceName: "STRING_VALUE",
  * //         Ipv6Address: "STRING_VALUE",
  * //         AgenticPersonaConfigurationId: "STRING_VALUE",
+ * //         IamProperties: { // IamProperties
+ * //           WorkspaceIamRoleArn: "STRING_VALUE",
+ * //         },
  * //       },
  * //       ErrorCode: "STRING_VALUE",
  * //       ErrorMessage: "STRING_VALUE",
@@ -142,6 +148,9 @@ export interface CreateWorkspacesCommandOutput extends CreateWorkspacesResult, _
  * //       UserVolumeEncryptionEnabled: true || false,
  * //       RootVolumeEncryptionEnabled: true || false,
  * //       WorkspaceName: "STRING_VALUE",
+ * //       IamProperties: {
+ * //         WorkspaceIamRoleArn: "STRING_VALUE",
+ * //       },
  * //       WorkspaceProperties: {
  * //         RunningMode: "AUTO_STOP" || "ALWAYS_ON" || "MANUAL",
  * //         RunningModeAutoStopTimeoutInMinutes: Number("int"),

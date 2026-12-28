@@ -67,6 +67,9 @@ export interface DescribeWorkspacesCommandOutput extends DescribeWorkspacesResul
  * //       UserVolumeEncryptionEnabled: true || false,
  * //       RootVolumeEncryptionEnabled: true || false,
  * //       WorkspaceName: "STRING_VALUE",
+ * //       IamProperties: { // IamProperties
+ * //         WorkspaceIamRoleArn: "STRING_VALUE",
+ * //       },
  * //       WorkspaceProperties: { // WorkspaceProperties
  * //         RunningMode: "AUTO_STOP" || "ALWAYS_ON" || "MANUAL",
  * //         RunningModeAutoStopTimeoutInMinutes: Number("int"),

@@ -4,6 +4,7 @@ import type {
   DataReplication,
   DedicatedTenancySupportEnum,
   DeletableCertificateBasedAuthProperty,
+  DeletableIamProperty,
   DeletableSamlProperty,
   EndpointEncryptionMode,
   PoolsRunningMode,
@@ -28,6 +29,7 @@ import type {
   FailedWorkspaceChangeRequest,
   IpRuleItem,
   MicrosoftEntraConfig,
+  ModelSummary,
   SamlProperties,
   SelfservicePermissions,
   StreamingProperties,
@@ -37,6 +39,25 @@ import type {
   WorkspaceProperties,
   WorkspacesPool,
 } from "./models_0";
+
+/**
+ * @public
+ */
+export interface ListSupportedModelsResult {
+  /**
+   * The model summaries.
+   *
+   * @public
+   */
+  ModelSummaries: ModelSummary[] | undefined;
+
+  /**
+   * The token to use to retrieve the next page of results, or null if there are no more results.
+   *
+   * @public
+   */
+  NextToken?: string | undefined;
+}
 
 /**
  * @public
@@ -456,6 +477,37 @@ export interface ModifyWorkspaceCreationPropertiesRequest {
  * @public
  */
 export interface ModifyWorkspaceCreationPropertiesResult {}
+
+/**
+ * @public
+ */
+export interface ModifyWorkspaceIamPropertiesRequest {
+  /**
+   * The identifier of the WorkSpace or of the WorkSpace directory.
+   *
+   * @public
+   */
+  ResourceId: string | undefined;
+
+  /**
+   * The ARN of the IAM role to associate. Omit this member when you are removing the role with `PropertiesToDelete`.
+   *
+   * @public
+   */
+  WorkspaceIamRoleArn?: string | undefined;
+
+  /**
+   * The IAM properties to remove.
+   *
+   * @public
+   */
+  PropertiesToDelete?: DeletableIamProperty[] | undefined;
+}
+
+/**
+ * @public
+ */
+export interface ModifyWorkspaceIamPropertiesResult {}
 
 /**
  * @public

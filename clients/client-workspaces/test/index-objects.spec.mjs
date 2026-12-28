@@ -235,6 +235,7 @@ import {
   DefaultImportClientBrandingAttributes$,
   DefaultWorkspaceCreationProperties$,
   DeletableCertificateBasedAuthProperty,
+  DeletableIamProperty,
   DeletableSamlProperty,
   DeleteAccountLinkInvitation$,
   DeleteAccountLinkInvitationCommand,
@@ -446,6 +447,7 @@ import {
   GetAgenticWorkspaceConfigurationResult$,
   GlobalAcceleratorForDirectory$,
   GlobalAcceleratorForWorkSpace$,
+  IamProperties$,
   IDCConfig$,
   ImageAssociatedResourceType,
   ImageComputeType,
@@ -566,6 +568,10 @@ import {
   ModifyWorkspaceCreationPropertiesCommand,
   ModifyWorkspaceCreationPropertiesRequest$,
   ModifyWorkspaceCreationPropertiesResult$,
+  ModifyWorkspaceIamProperties$,
+  ModifyWorkspaceIamPropertiesCommand,
+  ModifyWorkspaceIamPropertiesRequest$,
+  ModifyWorkspaceIamPropertiesResult$,
   ModifyWorkspaceProperties$,
   ModifyWorkspacePropertiesCommand,
   ModifyWorkspacePropertiesRequest$,
@@ -1013,6 +1019,8 @@ assert(typeof ModifyWorkspaceAccessPropertiesCommand === "function");
 assert(typeof ModifyWorkspaceAccessProperties$ === "object");
 assert(typeof ModifyWorkspaceCreationPropertiesCommand === "function");
 assert(typeof ModifyWorkspaceCreationProperties$ === "object");
+assert(typeof ModifyWorkspaceIamPropertiesCommand === "function");
+assert(typeof ModifyWorkspaceIamProperties$ === "object");
 assert(typeof ModifyWorkspacePropertiesCommand === "function");
 assert(typeof ModifyWorkspaceProperties$ === "object");
 assert(typeof ModifyWorkspaceStateCommand === "function");
@@ -1281,6 +1289,7 @@ assert(typeof GetAgenticWorkspaceConfigurationRequest$ === "object");
 assert(typeof GetAgenticWorkspaceConfigurationResult$ === "object");
 assert(typeof GlobalAcceleratorForDirectory$ === "object");
 assert(typeof GlobalAcceleratorForWorkSpace$ === "object");
+assert(typeof IamProperties$ === "object");
 assert(typeof IDCConfig$ === "object");
 assert(typeof ImagePermission$ === "object");
 assert(typeof ImageResourceAssociation$ === "object");
@@ -1338,6 +1347,8 @@ assert(typeof ModifyWorkspaceAccessPropertiesRequest$ === "object");
 assert(typeof ModifyWorkspaceAccessPropertiesResult$ === "object");
 assert(typeof ModifyWorkspaceCreationPropertiesRequest$ === "object");
 assert(typeof ModifyWorkspaceCreationPropertiesResult$ === "object");
+assert(typeof ModifyWorkspaceIamPropertiesRequest$ === "object");
+assert(typeof ModifyWorkspaceIamPropertiesResult$ === "object");
 assert(typeof ModifyWorkspacePropertiesRequest$ === "object");
 assert(typeof ModifyWorkspacePropertiesResult$ === "object");
 assert(typeof ModifyWorkspaceStateRequest$ === "object");
@@ -1481,6 +1492,7 @@ assert(typeof DedicatedTenancyModificationStateEnum === "object");
 assert(typeof DedicatedTenancySupportEnum === "object");
 assert(typeof DedicatedTenancySupportResultEnum === "object");
 assert(typeof DeletableCertificateBasedAuthProperty === "object");
+assert(typeof DeletableIamProperty === "object");
 assert(typeof DeletableSamlProperty === "object");
 assert(typeof DescribeWorkspaceDirectoriesFilterName === "object");
 assert(typeof DescribeWorkspacesPoolsFilterName === "object");
