@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListGlobalInferenceGatewaysCommand,
@@ -17,8 +17,9 @@ export const paginateListGlobalInferenceGateways: (
   config: SageMakerPaginationConfiguration,
   input: ListGlobalInferenceGatewaysCommandInput,
   ...rest: any[]
-) => Paginator<ListGlobalInferenceGatewaysCommandOutput> = createPaginator<
+) => ItemsPaginator<ListGlobalInferenceGatewaysCommandOutput, NonNullable<ListGlobalInferenceGatewaysCommandOutput["GlobalInferenceGatewaySummaries"]>[number]> = createPaginator<
   SageMakerPaginationConfiguration,
   ListGlobalInferenceGatewaysCommandInput,
-  ListGlobalInferenceGatewaysCommandOutput
->(SageMakerClient, ListGlobalInferenceGatewaysCommand, "NextToken", "NextToken", "MaxResults");
+  ListGlobalInferenceGatewaysCommandOutput,
+  NonNullable<ListGlobalInferenceGatewaysCommandOutput["GlobalInferenceGatewaySummaries"]>[number]
+>(SageMakerClient, ListGlobalInferenceGatewaysCommand, "NextToken", "NextToken", "MaxResults", "GlobalInferenceGatewaySummaries");

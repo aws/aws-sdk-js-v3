@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListEphemeridesCommand,
@@ -17,8 +17,9 @@ export const paginateListEphemerides: (
   config: GroundStationPaginationConfiguration,
   input: ListEphemeridesCommandInput,
   ...rest: any[]
-) => Paginator<ListEphemeridesCommandOutput> = createPaginator<
+) => ItemsPaginator<ListEphemeridesCommandOutput, NonNullable<ListEphemeridesCommandOutput["ephemerides"]>[number]> = createPaginator<
   GroundStationPaginationConfiguration,
   ListEphemeridesCommandInput,
-  ListEphemeridesCommandOutput
->(GroundStationClient, ListEphemeridesCommand, "nextToken", "nextToken", "maxResults");
+  ListEphemeridesCommandOutput,
+  NonNullable<ListEphemeridesCommandOutput["ephemerides"]>[number]
+>(GroundStationClient, ListEphemeridesCommand, "nextToken", "nextToken", "maxResults", "ephemerides");

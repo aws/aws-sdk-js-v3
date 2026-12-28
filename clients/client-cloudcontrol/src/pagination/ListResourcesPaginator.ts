@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import { CloudControlClient } from "../CloudControlClient";
 import {
@@ -17,8 +17,9 @@ export const paginateListResources: (
   config: CloudControlPaginationConfiguration,
   input: ListResourcesCommandInput,
   ...rest: any[]
-) => Paginator<ListResourcesCommandOutput> = createPaginator<
+) => ItemsPaginator<ListResourcesCommandOutput, NonNullable<ListResourcesCommandOutput["ResourceDescriptions"]>[number]> = createPaginator<
   CloudControlPaginationConfiguration,
   ListResourcesCommandInput,
-  ListResourcesCommandOutput
->(CloudControlClient, ListResourcesCommand, "NextToken", "NextToken", "MaxResults");
+  ListResourcesCommandOutput,
+  NonNullable<ListResourcesCommandOutput["ResourceDescriptions"]>[number]
+>(CloudControlClient, ListResourcesCommand, "NextToken", "NextToken", "MaxResults", "ResourceDescriptions");

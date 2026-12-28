@@ -2,9 +2,9 @@
 import { createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
-  Paginator,
 } from "@smithy/types";
 
 import { ApplicationDiscoveryServiceClient } from "./ApplicationDiscoveryServiceClient";
@@ -699,7 +699,7 @@ export interface ApplicationDiscoveryService {
   paginateDescribeAgents(
     args?: DescribeAgentsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeAgentsCommandOutput>;
+  ): ItemsPaginator<DescribeAgentsCommandOutput, NonNullable<DescribeAgentsCommandOutput["agentsInfo"]>[number]>;
 
   /**
    * @see {@link DescribeContinuousExportsCommand}
@@ -710,7 +710,7 @@ export interface ApplicationDiscoveryService {
   paginateDescribeContinuousExports(
     args?: DescribeContinuousExportsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeContinuousExportsCommandOutput>;
+  ): ItemsPaginator<DescribeContinuousExportsCommandOutput, NonNullable<DescribeContinuousExportsCommandOutput["descriptions"]>[number]>;
 
   /**
    * @see {@link DescribeExportConfigurationsCommand}
@@ -721,7 +721,7 @@ export interface ApplicationDiscoveryService {
   paginateDescribeExportConfigurations(
     args?: DescribeExportConfigurationsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeExportConfigurationsCommandOutput>;
+  ): ItemsPaginator<DescribeExportConfigurationsCommandOutput, NonNullable<DescribeExportConfigurationsCommandOutput["exportsInfo"]>[number]>;
 
   /**
    * @see {@link DescribeExportTasksCommand}
@@ -732,7 +732,7 @@ export interface ApplicationDiscoveryService {
   paginateDescribeExportTasks(
     args?: DescribeExportTasksCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeExportTasksCommandOutput>;
+  ): ItemsPaginator<DescribeExportTasksCommandOutput, NonNullable<DescribeExportTasksCommandOutput["exportsInfo"]>[number]>;
 
   /**
    * @see {@link DescribeImportTasksCommand}
@@ -743,7 +743,7 @@ export interface ApplicationDiscoveryService {
   paginateDescribeImportTasks(
     args?: DescribeImportTasksCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeImportTasksCommandOutput>;
+  ): ItemsPaginator<DescribeImportTasksCommandOutput, NonNullable<DescribeImportTasksCommandOutput["tasks"]>[number]>;
 
   /**
    * @see {@link DescribeTagsCommand}
@@ -754,7 +754,7 @@ export interface ApplicationDiscoveryService {
   paginateDescribeTags(
     args?: DescribeTagsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeTagsCommandOutput>;
+  ): ItemsPaginator<DescribeTagsCommandOutput, NonNullable<DescribeTagsCommandOutput["tags"]>[number]>;
 
   /**
    * @see {@link ListConfigurationsCommand}
@@ -765,7 +765,7 @@ export interface ApplicationDiscoveryService {
   paginateListConfigurations(
     args: ListConfigurationsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListConfigurationsCommandOutput>;
+  ): ItemsPaginator<ListConfigurationsCommandOutput, NonNullable<ListConfigurationsCommandOutput["configurations"]>[number]>;
 }
 
 /**

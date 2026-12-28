@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   GetChannelScheduleCommand,
@@ -17,8 +17,9 @@ export const paginateGetChannelSchedule: (
   config: MediaTailorPaginationConfiguration,
   input: GetChannelScheduleCommandInput,
   ...rest: any[]
-) => Paginator<GetChannelScheduleCommandOutput> = createPaginator<
+) => ItemsPaginator<GetChannelScheduleCommandOutput, NonNullable<GetChannelScheduleCommandOutput["Items"]>[number]> = createPaginator<
   MediaTailorPaginationConfiguration,
   GetChannelScheduleCommandInput,
-  GetChannelScheduleCommandOutput
->(MediaTailorClient, GetChannelScheduleCommand, "NextToken", "NextToken", "MaxResults");
+  GetChannelScheduleCommandOutput,
+  NonNullable<GetChannelScheduleCommandOutput["Items"]>[number]
+>(MediaTailorClient, GetChannelScheduleCommand, "NextToken", "NextToken", "MaxResults", "Items");

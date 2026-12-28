@@ -2,9 +2,9 @@
 import { createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
-  Paginator,
 } from "@smithy/types";
 
 import {
@@ -1521,7 +1521,7 @@ export interface Forecast {
   paginateListDatasetGroups(
     args?: ListDatasetGroupsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListDatasetGroupsCommandOutput>;
+  ): ItemsPaginator<ListDatasetGroupsCommandOutput, NonNullable<ListDatasetGroupsCommandOutput["DatasetGroups"]>[number]>;
 
   /**
    * @see {@link ListDatasetImportJobsCommand}
@@ -1532,7 +1532,7 @@ export interface Forecast {
   paginateListDatasetImportJobs(
     args?: ListDatasetImportJobsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListDatasetImportJobsCommandOutput>;
+  ): ItemsPaginator<ListDatasetImportJobsCommandOutput, NonNullable<ListDatasetImportJobsCommandOutput["DatasetImportJobs"]>[number]>;
 
   /**
    * @see {@link ListDatasetsCommand}
@@ -1543,7 +1543,7 @@ export interface Forecast {
   paginateListDatasets(
     args?: ListDatasetsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListDatasetsCommandOutput>;
+  ): ItemsPaginator<ListDatasetsCommandOutput, NonNullable<ListDatasetsCommandOutput["Datasets"]>[number]>;
 
   /**
    * @see {@link ListExplainabilitiesCommand}
@@ -1554,7 +1554,7 @@ export interface Forecast {
   paginateListExplainabilities(
     args?: ListExplainabilitiesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListExplainabilitiesCommandOutput>;
+  ): ItemsPaginator<ListExplainabilitiesCommandOutput, NonNullable<ListExplainabilitiesCommandOutput["Explainabilities"]>[number]>;
 
   /**
    * @see {@link ListExplainabilityExportsCommand}
@@ -1565,7 +1565,7 @@ export interface Forecast {
   paginateListExplainabilityExports(
     args?: ListExplainabilityExportsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListExplainabilityExportsCommandOutput>;
+  ): ItemsPaginator<ListExplainabilityExportsCommandOutput, NonNullable<ListExplainabilityExportsCommandOutput["ExplainabilityExports"]>[number]>;
 
   /**
    * @see {@link ListForecastExportJobsCommand}
@@ -1576,7 +1576,7 @@ export interface Forecast {
   paginateListForecastExportJobs(
     args?: ListForecastExportJobsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListForecastExportJobsCommandOutput>;
+  ): ItemsPaginator<ListForecastExportJobsCommandOutput, NonNullable<ListForecastExportJobsCommandOutput["ForecastExportJobs"]>[number]>;
 
   /**
    * @see {@link ListForecastsCommand}
@@ -1587,7 +1587,7 @@ export interface Forecast {
   paginateListForecasts(
     args?: ListForecastsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListForecastsCommandOutput>;
+  ): ItemsPaginator<ListForecastsCommandOutput, NonNullable<ListForecastsCommandOutput["Forecasts"]>[number]>;
 
   /**
    * @see {@link ListMonitorEvaluationsCommand}
@@ -1598,7 +1598,7 @@ export interface Forecast {
   paginateListMonitorEvaluations(
     args: ListMonitorEvaluationsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListMonitorEvaluationsCommandOutput>;
+  ): ItemsPaginator<ListMonitorEvaluationsCommandOutput, NonNullable<ListMonitorEvaluationsCommandOutput["PredictorMonitorEvaluations"]>[number]>;
 
   /**
    * @see {@link ListMonitorsCommand}
@@ -1609,7 +1609,7 @@ export interface Forecast {
   paginateListMonitors(
     args?: ListMonitorsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListMonitorsCommandOutput>;
+  ): ItemsPaginator<ListMonitorsCommandOutput, NonNullable<ListMonitorsCommandOutput["Monitors"]>[number]>;
 
   /**
    * @see {@link ListPredictorBacktestExportJobsCommand}
@@ -1620,7 +1620,7 @@ export interface Forecast {
   paginateListPredictorBacktestExportJobs(
     args?: ListPredictorBacktestExportJobsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListPredictorBacktestExportJobsCommandOutput>;
+  ): ItemsPaginator<ListPredictorBacktestExportJobsCommandOutput, NonNullable<ListPredictorBacktestExportJobsCommandOutput["PredictorBacktestExportJobs"]>[number]>;
 
   /**
    * @see {@link ListPredictorsCommand}
@@ -1631,7 +1631,7 @@ export interface Forecast {
   paginateListPredictors(
     args?: ListPredictorsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListPredictorsCommandOutput>;
+  ): ItemsPaginator<ListPredictorsCommandOutput, NonNullable<ListPredictorsCommandOutput["Predictors"]>[number]>;
 
   /**
    * @see {@link ListWhatIfAnalysesCommand}
@@ -1642,7 +1642,7 @@ export interface Forecast {
   paginateListWhatIfAnalyses(
     args?: ListWhatIfAnalysesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListWhatIfAnalysesCommandOutput>;
+  ): ItemsPaginator<ListWhatIfAnalysesCommandOutput, NonNullable<ListWhatIfAnalysesCommandOutput["WhatIfAnalyses"]>[number]>;
 
   /**
    * @see {@link ListWhatIfForecastExportsCommand}
@@ -1653,7 +1653,7 @@ export interface Forecast {
   paginateListWhatIfForecastExports(
     args?: ListWhatIfForecastExportsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListWhatIfForecastExportsCommandOutput>;
+  ): ItemsPaginator<ListWhatIfForecastExportsCommandOutput, NonNullable<ListWhatIfForecastExportsCommandOutput["WhatIfForecastExports"]>[number]>;
 
   /**
    * @see {@link ListWhatIfForecastsCommand}
@@ -1664,7 +1664,7 @@ export interface Forecast {
   paginateListWhatIfForecasts(
     args?: ListWhatIfForecastsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListWhatIfForecastsCommandOutput>;
+  ): ItemsPaginator<ListWhatIfForecastsCommandOutput, NonNullable<ListWhatIfForecastsCommandOutput["WhatIfForecasts"]>[number]>;
 }
 
 /**

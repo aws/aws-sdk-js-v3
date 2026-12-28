@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListManagedWorkgroupsCommand,
@@ -17,8 +17,9 @@ export const paginateListManagedWorkgroups: (
   config: RedshiftServerlessPaginationConfiguration,
   input: ListManagedWorkgroupsCommandInput,
   ...rest: any[]
-) => Paginator<ListManagedWorkgroupsCommandOutput> = createPaginator<
+) => ItemsPaginator<ListManagedWorkgroupsCommandOutput, NonNullable<ListManagedWorkgroupsCommandOutput["managedWorkgroups"]>[number]> = createPaginator<
   RedshiftServerlessPaginationConfiguration,
   ListManagedWorkgroupsCommandInput,
-  ListManagedWorkgroupsCommandOutput
->(RedshiftServerlessClient, ListManagedWorkgroupsCommand, "nextToken", "nextToken", "maxResults");
+  ListManagedWorkgroupsCommandOutput,
+  NonNullable<ListManagedWorkgroupsCommandOutput["managedWorkgroups"]>[number]
+>(RedshiftServerlessClient, ListManagedWorkgroupsCommand, "nextToken", "nextToken", "maxResults", "managedWorkgroups");

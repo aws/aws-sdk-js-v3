@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import { ListBrokersCommand, ListBrokersCommandInput, ListBrokersCommandOutput } from "../commands/ListBrokersCommand";
 import { MqClient } from "../MqClient";
@@ -13,8 +13,9 @@ export const paginateListBrokers: (
   config: MqPaginationConfiguration,
   input: ListBrokersCommandInput,
   ...rest: any[]
-) => Paginator<ListBrokersCommandOutput> = createPaginator<
+) => ItemsPaginator<ListBrokersCommandOutput, NonNullable<ListBrokersCommandOutput["BrokerSummaries"]>[number]> = createPaginator<
   MqPaginationConfiguration,
   ListBrokersCommandInput,
-  ListBrokersCommandOutput
->(MqClient, ListBrokersCommand, "NextToken", "NextToken", "MaxResults");
+  ListBrokersCommandOutput,
+  NonNullable<ListBrokersCommandOutput["BrokerSummaries"]>[number]
+>(MqClient, ListBrokersCommand, "NextToken", "NextToken", "MaxResults", "BrokerSummaries");

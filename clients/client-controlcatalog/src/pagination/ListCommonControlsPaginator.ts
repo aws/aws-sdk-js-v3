@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListCommonControlsCommand,
@@ -17,8 +17,9 @@ export const paginateListCommonControls: (
   config: ControlCatalogPaginationConfiguration,
   input: ListCommonControlsCommandInput,
   ...rest: any[]
-) => Paginator<ListCommonControlsCommandOutput> = createPaginator<
+) => ItemsPaginator<ListCommonControlsCommandOutput, NonNullable<ListCommonControlsCommandOutput["CommonControls"]>[number]> = createPaginator<
   ControlCatalogPaginationConfiguration,
   ListCommonControlsCommandInput,
-  ListCommonControlsCommandOutput
->(ControlCatalogClient, ListCommonControlsCommand, "NextToken", "NextToken", "MaxResults");
+  ListCommonControlsCommandOutput,
+  NonNullable<ListCommonControlsCommandOutput["CommonControls"]>[number]
+>(ControlCatalogClient, ListCommonControlsCommand, "NextToken", "NextToken", "MaxResults", "CommonControls");

@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListPodIdentityAssociationsCommand,
@@ -17,8 +17,9 @@ export const paginateListPodIdentityAssociations: (
   config: EKSPaginationConfiguration,
   input: ListPodIdentityAssociationsCommandInput,
   ...rest: any[]
-) => Paginator<ListPodIdentityAssociationsCommandOutput> = createPaginator<
+) => ItemsPaginator<ListPodIdentityAssociationsCommandOutput, NonNullable<ListPodIdentityAssociationsCommandOutput["associations"]>[number]> = createPaginator<
   EKSPaginationConfiguration,
   ListPodIdentityAssociationsCommandInput,
-  ListPodIdentityAssociationsCommandOutput
->(EKSClient, ListPodIdentityAssociationsCommand, "nextToken", "nextToken", "maxResults");
+  ListPodIdentityAssociationsCommandOutput,
+  NonNullable<ListPodIdentityAssociationsCommandOutput["associations"]>[number]
+>(EKSClient, ListPodIdentityAssociationsCommand, "nextToken", "nextToken", "maxResults", "associations");

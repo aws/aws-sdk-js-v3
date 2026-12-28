@@ -2,9 +2,9 @@
 import { createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
-  Paginator,
 } from "@smithy/types";
 
 import { CloudWatchOmniClient } from "./CloudWatchOmniClient";
@@ -2136,7 +2136,7 @@ export interface CloudWatchOmni {
   paginateGetContextGraph(
     args: GetContextGraphCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<GetContextGraphCommandOutput>;
+  ): ItemsPaginator<GetContextGraphCommandOutput, NonNullable<GetContextGraphCommandOutput["nodes"]>[number]>;
 
   /**
    * @see {@link GetTelemetryQueryResultsCommand}
@@ -2147,7 +2147,7 @@ export interface CloudWatchOmni {
   paginateGetTelemetryQueryResults(
     args: GetTelemetryQueryResultsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<GetTelemetryQueryResultsCommandOutput>;
+  ): ItemsPaginator<GetTelemetryQueryResultsCommandOutput, NonNullable<GetTelemetryQueryResultsCommandOutput["rows"]>[number]>;
 
   /**
    * @see {@link ListAccessGrantsCommand}
@@ -2158,7 +2158,7 @@ export interface CloudWatchOmni {
   paginateListAccessGrants(
     args?: ListAccessGrantsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListAccessGrantsCommandOutput>;
+  ): ItemsPaginator<ListAccessGrantsCommandOutput, NonNullable<ListAccessGrantsCommandOutput["items"]>[number]>;
 
   /**
    * @see {@link ListAccessProfilesCommand}
@@ -2169,7 +2169,7 @@ export interface CloudWatchOmni {
   paginateListAccessProfiles(
     args: ListAccessProfilesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListAccessProfilesCommandOutput>;
+  ): ItemsPaginator<ListAccessProfilesCommandOutput, NonNullable<ListAccessProfilesCommandOutput["items"]>[number]>;
 
   /**
    * @see {@link ListAlertsCommand}
@@ -2180,7 +2180,7 @@ export interface CloudWatchOmni {
   paginateListAlerts(
     args: ListAlertsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListAlertsCommandOutput>;
+  ): ItemsPaginator<ListAlertsCommandOutput, NonNullable<ListAlertsCommandOutput["items"]>[number]>;
 
   /**
    * @see {@link ListAnomaliesCommand}
@@ -2191,7 +2191,7 @@ export interface CloudWatchOmni {
   paginateListAnomalies(
     args?: ListAnomaliesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListAnomaliesCommandOutput>;
+  ): ItemsPaginator<ListAnomaliesCommandOutput, NonNullable<ListAnomaliesCommandOutput["items"]>[number]>;
 
   /**
    * @see {@link ListDomainAccessGrantsForOrganizationCommand}
@@ -2202,7 +2202,7 @@ export interface CloudWatchOmni {
   paginateListDomainAccessGrantsForOrganization(
     args?: ListDomainAccessGrantsForOrganizationCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListDomainAccessGrantsForOrganizationCommandOutput>;
+  ): ItemsPaginator<ListDomainAccessGrantsForOrganizationCommandOutput, NonNullable<ListDomainAccessGrantsForOrganizationCommandOutput["items"]>[number]>;
 
   /**
    * @see {@link ListDomainsCommand}
@@ -2213,7 +2213,7 @@ export interface CloudWatchOmni {
   paginateListDomains(
     args?: ListDomainsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListDomainsCommandOutput>;
+  ): ItemsPaginator<ListDomainsCommandOutput, NonNullable<ListDomainsCommandOutput["items"]>[number]>;
 
   /**
    * @see {@link ListExperimentRunsCommand}
@@ -2224,7 +2224,7 @@ export interface CloudWatchOmni {
   paginateListExperimentRuns(
     args: ListExperimentRunsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListExperimentRunsCommandOutput>;
+  ): ItemsPaginator<ListExperimentRunsCommandOutput, NonNullable<ListExperimentRunsCommandOutput["items"]>[number]>;
 
   /**
    * @see {@link ListExperimentsCommand}
@@ -2235,7 +2235,7 @@ export interface CloudWatchOmni {
   paginateListExperiments(
     args?: ListExperimentsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListExperimentsCommandOutput>;
+  ): ItemsPaginator<ListExperimentsCommandOutput, NonNullable<ListExperimentsCommandOutput["items"]>[number]>;
 
   /**
    * @see {@link ListIntegrationsCommand}
@@ -2246,7 +2246,7 @@ export interface CloudWatchOmni {
   paginateListIntegrations(
     args?: ListIntegrationsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListIntegrationsCommandOutput>;
+  ): ItemsPaginator<ListIntegrationsCommandOutput, NonNullable<ListIntegrationsCommandOutput["items"]>[number]>;
 
   /**
    * @see {@link ListLookupsCommand}
@@ -2257,7 +2257,7 @@ export interface CloudWatchOmni {
   paginateListLookups(
     args?: ListLookupsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListLookupsCommandOutput>;
+  ): ItemsPaginator<ListLookupsCommandOutput, NonNullable<ListLookupsCommandOutput["items"]>[number]>;
 
   /**
    * @see {@link ListObservationsCommand}
@@ -2268,7 +2268,7 @@ export interface CloudWatchOmni {
   paginateListObservations(
     args?: ListObservationsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListObservationsCommandOutput>;
+  ): ItemsPaginator<ListObservationsCommandOutput, NonNullable<ListObservationsCommandOutput["items"]>[number]>;
 
   /**
    * @see {@link ListOmniDashboardsCommand}
@@ -2279,7 +2279,7 @@ export interface CloudWatchOmni {
   paginateListOmniDashboards(
     args: ListOmniDashboardsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListOmniDashboardsCommandOutput>;
+  ): ItemsPaginator<ListOmniDashboardsCommandOutput, NonNullable<ListOmniDashboardsCommandOutput["items"]>[number]>;
 
   /**
    * @see {@link ListOmniSlosCommand}
@@ -2290,7 +2290,7 @@ export interface CloudWatchOmni {
   paginateListOmniSlos(
     args: ListOmniSlosCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListOmniSlosCommandOutput>;
+  ): ItemsPaginator<ListOmniSlosCommandOutput, NonNullable<ListOmniSlosCommandOutput["items"]>[number]>;
 
   /**
    * @see {@link ListSpacesCommand}
@@ -2301,7 +2301,7 @@ export interface CloudWatchOmni {
   paginateListSpaces(
     args?: ListSpacesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListSpacesCommandOutput>;
+  ): ItemsPaginator<ListSpacesCommandOutput, NonNullable<ListSpacesCommandOutput["items"]>[number]>;
 
   /**
    * @see {@link ListSpacesForOrganizationCommand}
@@ -2312,7 +2312,7 @@ export interface CloudWatchOmni {
   paginateListSpacesForOrganization(
     args?: ListSpacesForOrganizationCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListSpacesForOrganizationCommandOutput>;
+  ): ItemsPaginator<ListSpacesForOrganizationCommandOutput, NonNullable<ListSpacesForOrganizationCommandOutput["items"]>[number]>;
 
   /**
    * @see {@link ListTelemetryFieldsCommand}
@@ -2323,7 +2323,7 @@ export interface CloudWatchOmni {
   paginateListTelemetryFields(
     args: ListTelemetryFieldsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListTelemetryFieldsCommandOutput>;
+  ): ItemsPaginator<ListTelemetryFieldsCommandOutput, NonNullable<ListTelemetryFieldsCommandOutput["fields"]>[number]>;
 
   /**
    * @see {@link ListTelemetryQuerySessionsCommand}
@@ -2334,7 +2334,7 @@ export interface CloudWatchOmni {
   paginateListTelemetryQuerySessions(
     args?: ListTelemetryQuerySessionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListTelemetryQuerySessionsCommandOutput>;
+  ): ItemsPaginator<ListTelemetryQuerySessionsCommandOutput, NonNullable<ListTelemetryQuerySessionsCommandOutput["sessions"]>[number]>;
 
   /**
    * @see {@link ListViewsCommand}
@@ -2345,7 +2345,7 @@ export interface CloudWatchOmni {
   paginateListViews(
     args?: ListViewsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListViewsCommandOutput>;
+  ): ItemsPaginator<ListViewsCommandOutput, NonNullable<ListViewsCommandOutput["items"]>[number]>;
 
   /**
    * @see {@link SearchPrincipalsCommand}
@@ -2356,7 +2356,7 @@ export interface CloudWatchOmni {
   paginateSearchPrincipals(
     args: SearchPrincipalsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<SearchPrincipalsCommandOutput>;
+  ): ItemsPaginator<SearchPrincipalsCommandOutput, NonNullable<SearchPrincipalsCommandOutput["results"]>[number]>;
 }
 
 /**

@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListFraudstersCommand,
@@ -17,8 +17,9 @@ export const paginateListFraudsters: (
   config: VoiceIDPaginationConfiguration,
   input: ListFraudstersCommandInput,
   ...rest: any[]
-) => Paginator<ListFraudstersCommandOutput> = createPaginator<
+) => ItemsPaginator<ListFraudstersCommandOutput, NonNullable<ListFraudstersCommandOutput["FraudsterSummaries"]>[number]> = createPaginator<
   VoiceIDPaginationConfiguration,
   ListFraudstersCommandInput,
-  ListFraudstersCommandOutput
->(VoiceIDClient, ListFraudstersCommand, "NextToken", "NextToken", "MaxResults");
+  ListFraudstersCommandOutput,
+  NonNullable<ListFraudstersCommandOutput["FraudsterSummaries"]>[number]
+>(VoiceIDClient, ListFraudstersCommand, "NextToken", "NextToken", "MaxResults", "FraudsterSummaries");

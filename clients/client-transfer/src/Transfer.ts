@@ -2,9 +2,9 @@
 import { type WaiterResult, createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
-  Paginator,
   WaiterConfiguration,
 } from "@smithy/types";
 
@@ -1702,7 +1702,7 @@ export interface Transfer {
   paginateListAccesses(
     args: ListAccessesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListAccessesCommandOutput>;
+  ): ItemsPaginator<ListAccessesCommandOutput, NonNullable<ListAccessesCommandOutput["Accesses"]>[number]>;
 
   /**
    * @see {@link ListAgreementsCommand}
@@ -1713,7 +1713,7 @@ export interface Transfer {
   paginateListAgreements(
     args: ListAgreementsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListAgreementsCommandOutput>;
+  ): ItemsPaginator<ListAgreementsCommandOutput, NonNullable<ListAgreementsCommandOutput["Agreements"]>[number]>;
 
   /**
    * @see {@link ListCertificatesCommand}
@@ -1724,7 +1724,7 @@ export interface Transfer {
   paginateListCertificates(
     args?: ListCertificatesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListCertificatesCommandOutput>;
+  ): ItemsPaginator<ListCertificatesCommandOutput, NonNullable<ListCertificatesCommandOutput["Certificates"]>[number]>;
 
   /**
    * @see {@link ListConnectorsCommand}
@@ -1735,7 +1735,7 @@ export interface Transfer {
   paginateListConnectors(
     args?: ListConnectorsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListConnectorsCommandOutput>;
+  ): ItemsPaginator<ListConnectorsCommandOutput, NonNullable<ListConnectorsCommandOutput["Connectors"]>[number]>;
 
   /**
    * @see {@link ListExecutionsCommand}
@@ -1746,7 +1746,7 @@ export interface Transfer {
   paginateListExecutions(
     args: ListExecutionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListExecutionsCommandOutput>;
+  ): ItemsPaginator<ListExecutionsCommandOutput, NonNullable<ListExecutionsCommandOutput["Executions"]>[number]>;
 
   /**
    * @see {@link ListFileTransferResultsCommand}
@@ -1757,7 +1757,7 @@ export interface Transfer {
   paginateListFileTransferResults(
     args: ListFileTransferResultsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListFileTransferResultsCommandOutput>;
+  ): ItemsPaginator<ListFileTransferResultsCommandOutput, NonNullable<ListFileTransferResultsCommandOutput["FileTransferResults"]>[number]>;
 
   /**
    * @see {@link ListProfilesCommand}
@@ -1768,7 +1768,7 @@ export interface Transfer {
   paginateListProfiles(
     args?: ListProfilesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListProfilesCommandOutput>;
+  ): ItemsPaginator<ListProfilesCommandOutput, NonNullable<ListProfilesCommandOutput["Profiles"]>[number]>;
 
   /**
    * @see {@link ListSecurityPoliciesCommand}
@@ -1779,7 +1779,7 @@ export interface Transfer {
   paginateListSecurityPolicies(
     args?: ListSecurityPoliciesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListSecurityPoliciesCommandOutput>;
+  ): ItemsPaginator<ListSecurityPoliciesCommandOutput, NonNullable<ListSecurityPoliciesCommandOutput["SecurityPolicyNames"]>[number]>;
 
   /**
    * @see {@link ListServersCommand}
@@ -1790,7 +1790,7 @@ export interface Transfer {
   paginateListServers(
     args?: ListServersCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListServersCommandOutput>;
+  ): ItemsPaginator<ListServersCommandOutput, NonNullable<ListServersCommandOutput["Servers"]>[number]>;
 
   /**
    * @see {@link ListTagsForResourceCommand}
@@ -1801,7 +1801,7 @@ export interface Transfer {
   paginateListTagsForResource(
     args: ListTagsForResourceCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListTagsForResourceCommandOutput>;
+  ): ItemsPaginator<ListTagsForResourceCommandOutput, NonNullable<ListTagsForResourceCommandOutput["Tags"]>[number]>;
 
   /**
    * @see {@link ListUsersCommand}
@@ -1812,7 +1812,7 @@ export interface Transfer {
   paginateListUsers(
     args: ListUsersCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListUsersCommandOutput>;
+  ): ItemsPaginator<ListUsersCommandOutput, NonNullable<ListUsersCommandOutput["Users"]>[number]>;
 
   /**
    * @see {@link ListWebAppsCommand}
@@ -1823,7 +1823,7 @@ export interface Transfer {
   paginateListWebApps(
     args?: ListWebAppsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListWebAppsCommandOutput>;
+  ): ItemsPaginator<ListWebAppsCommandOutput, NonNullable<ListWebAppsCommandOutput["WebApps"]>[number]>;
 
   /**
    * @see {@link ListWorkflowsCommand}
@@ -1834,7 +1834,7 @@ export interface Transfer {
   paginateListWorkflows(
     args?: ListWorkflowsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListWorkflowsCommandOutput>;
+  ): ItemsPaginator<ListWorkflowsCommandOutput, NonNullable<ListWorkflowsCommandOutput["Workflows"]>[number]>;
 
   /**
    * @see {@link DescribeServerCommand}

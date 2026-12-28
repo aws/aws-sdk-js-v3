@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   SearchSessionsCommand,
@@ -17,8 +17,9 @@ export const paginateSearchSessions: (
   config: QConnectPaginationConfiguration,
   input: SearchSessionsCommandInput,
   ...rest: any[]
-) => Paginator<SearchSessionsCommandOutput> = createPaginator<
+) => ItemsPaginator<SearchSessionsCommandOutput, NonNullable<SearchSessionsCommandOutput["sessionSummaries"]>[number]> = createPaginator<
   QConnectPaginationConfiguration,
   SearchSessionsCommandInput,
-  SearchSessionsCommandOutput
->(QConnectClient, SearchSessionsCommand, "nextToken", "nextToken", "maxResults");
+  SearchSessionsCommandOutput,
+  NonNullable<SearchSessionsCommandOutput["sessionSummaries"]>[number]
+>(QConnectClient, SearchSessionsCommand, "nextToken", "nextToken", "maxResults", "sessionSummaries");

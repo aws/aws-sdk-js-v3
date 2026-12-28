@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   GetInterpolatedAssetPropertyValuesCommand,
@@ -17,8 +17,9 @@ export const paginateGetInterpolatedAssetPropertyValues: (
   config: IoTSiteWisePaginationConfiguration,
   input: GetInterpolatedAssetPropertyValuesCommandInput,
   ...rest: any[]
-) => Paginator<GetInterpolatedAssetPropertyValuesCommandOutput> = createPaginator<
+) => ItemsPaginator<GetInterpolatedAssetPropertyValuesCommandOutput, NonNullable<GetInterpolatedAssetPropertyValuesCommandOutput["interpolatedAssetPropertyValues"]>[number]> = createPaginator<
   IoTSiteWisePaginationConfiguration,
   GetInterpolatedAssetPropertyValuesCommandInput,
-  GetInterpolatedAssetPropertyValuesCommandOutput
->(IoTSiteWiseClient, GetInterpolatedAssetPropertyValuesCommand, "nextToken", "nextToken", "maxResults");
+  GetInterpolatedAssetPropertyValuesCommandOutput,
+  NonNullable<GetInterpolatedAssetPropertyValuesCommandOutput["interpolatedAssetPropertyValues"]>[number]
+>(IoTSiteWiseClient, GetInterpolatedAssetPropertyValuesCommand, "nextToken", "nextToken", "maxResults", "interpolatedAssetPropertyValues");

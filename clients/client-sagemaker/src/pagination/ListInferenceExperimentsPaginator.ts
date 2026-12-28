@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListInferenceExperimentsCommand,
@@ -17,8 +17,9 @@ export const paginateListInferenceExperiments: (
   config: SageMakerPaginationConfiguration,
   input: ListInferenceExperimentsCommandInput,
   ...rest: any[]
-) => Paginator<ListInferenceExperimentsCommandOutput> = createPaginator<
+) => ItemsPaginator<ListInferenceExperimentsCommandOutput, NonNullable<ListInferenceExperimentsCommandOutput["InferenceExperiments"]>[number]> = createPaginator<
   SageMakerPaginationConfiguration,
   ListInferenceExperimentsCommandInput,
-  ListInferenceExperimentsCommandOutput
->(SageMakerClient, ListInferenceExperimentsCommand, "NextToken", "NextToken", "MaxResults");
+  ListInferenceExperimentsCommandOutput,
+  NonNullable<ListInferenceExperimentsCommandOutput["InferenceExperiments"]>[number]
+>(SageMakerClient, ListInferenceExperimentsCommand, "NextToken", "NextToken", "MaxResults", "InferenceExperiments");

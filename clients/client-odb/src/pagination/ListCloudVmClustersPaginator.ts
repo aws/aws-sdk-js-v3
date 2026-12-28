@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListCloudVmClustersCommand,
@@ -17,8 +17,9 @@ export const paginateListCloudVmClusters: (
   config: OdbPaginationConfiguration,
   input: ListCloudVmClustersCommandInput,
   ...rest: any[]
-) => Paginator<ListCloudVmClustersCommandOutput> = createPaginator<
+) => ItemsPaginator<ListCloudVmClustersCommandOutput, NonNullable<ListCloudVmClustersCommandOutput["cloudVmClusters"]>[number]> = createPaginator<
   OdbPaginationConfiguration,
   ListCloudVmClustersCommandInput,
-  ListCloudVmClustersCommandOutput
->(OdbClient, ListCloudVmClustersCommand, "nextToken", "nextToken", "maxResults");
+  ListCloudVmClustersCommandOutput,
+  NonNullable<ListCloudVmClustersCommandOutput["cloudVmClusters"]>[number]
+>(OdbClient, ListCloudVmClustersCommand, "nextToken", "nextToken", "maxResults", "cloudVmClusters");

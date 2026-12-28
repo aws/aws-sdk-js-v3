@@ -2,9 +2,9 @@
 import { createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
-  Paginator,
 } from "@smithy/types";
 
 import {
@@ -606,7 +606,7 @@ export interface SecurityIR {
   paginateListCaseEdits(
     args: ListCaseEditsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListCaseEditsCommandOutput>;
+  ): ItemsPaginator<ListCaseEditsCommandOutput, NonNullable<ListCaseEditsCommandOutput["items"]>[number]>;
 
   /**
    * @see {@link ListCasesCommand}
@@ -617,7 +617,7 @@ export interface SecurityIR {
   paginateListCases(
     args?: ListCasesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListCasesCommandOutput>;
+  ): ItemsPaginator<ListCasesCommandOutput, NonNullable<ListCasesCommandOutput["items"]>[number]>;
 
   /**
    * @see {@link ListCommentsCommand}
@@ -628,7 +628,7 @@ export interface SecurityIR {
   paginateListComments(
     args: ListCommentsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListCommentsCommandOutput>;
+  ): ItemsPaginator<ListCommentsCommandOutput, NonNullable<ListCommentsCommandOutput["items"]>[number]>;
 
   /**
    * @see {@link ListInvestigationsCommand}
@@ -639,7 +639,7 @@ export interface SecurityIR {
   paginateListInvestigations(
     args: ListInvestigationsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListInvestigationsCommandOutput>;
+  ): ItemsPaginator<ListInvestigationsCommandOutput, NonNullable<ListInvestigationsCommandOutput["investigationActions"]>[number]>;
 
   /**
    * @see {@link ListMembershipsCommand}
@@ -650,7 +650,7 @@ export interface SecurityIR {
   paginateListMemberships(
     args?: ListMembershipsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListMembershipsCommandOutput>;
+  ): ItemsPaginator<ListMembershipsCommandOutput, NonNullable<ListMembershipsCommandOutput["items"]>[number]>;
 }
 
 /**

@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListPiiEntitiesDetectionJobsCommand,
@@ -17,8 +17,9 @@ export const paginateListPiiEntitiesDetectionJobs: (
   config: ComprehendPaginationConfiguration,
   input: ListPiiEntitiesDetectionJobsCommandInput,
   ...rest: any[]
-) => Paginator<ListPiiEntitiesDetectionJobsCommandOutput> = createPaginator<
+) => ItemsPaginator<ListPiiEntitiesDetectionJobsCommandOutput, NonNullable<ListPiiEntitiesDetectionJobsCommandOutput["PiiEntitiesDetectionJobPropertiesList"]>[number]> = createPaginator<
   ComprehendPaginationConfiguration,
   ListPiiEntitiesDetectionJobsCommandInput,
-  ListPiiEntitiesDetectionJobsCommandOutput
->(ComprehendClient, ListPiiEntitiesDetectionJobsCommand, "NextToken", "NextToken", "MaxResults");
+  ListPiiEntitiesDetectionJobsCommandOutput,
+  NonNullable<ListPiiEntitiesDetectionJobsCommandOutput["PiiEntitiesDetectionJobPropertiesList"]>[number]
+>(ComprehendClient, ListPiiEntitiesDetectionJobsCommand, "NextToken", "NextToken", "MaxResults", "PiiEntitiesDetectionJobPropertiesList");

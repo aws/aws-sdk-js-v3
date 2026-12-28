@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   GetOfferTermsCommand,
@@ -17,8 +17,9 @@ export const paginateGetOfferTerms: (
   config: MarketplaceDiscoveryPaginationConfiguration,
   input: GetOfferTermsCommandInput,
   ...rest: any[]
-) => Paginator<GetOfferTermsCommandOutput> = createPaginator<
+) => ItemsPaginator<GetOfferTermsCommandOutput, NonNullable<GetOfferTermsCommandOutput["offerTerms"]>[number]> = createPaginator<
   MarketplaceDiscoveryPaginationConfiguration,
   GetOfferTermsCommandInput,
-  GetOfferTermsCommandOutput
->(MarketplaceDiscoveryClient, GetOfferTermsCommand, "nextToken", "nextToken", "maxResults");
+  GetOfferTermsCommandOutput,
+  NonNullable<GetOfferTermsCommandOutput["offerTerms"]>[number]
+>(MarketplaceDiscoveryClient, GetOfferTermsCommand, "nextToken", "nextToken", "maxResults", "offerTerms");

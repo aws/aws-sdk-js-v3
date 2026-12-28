@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   BatchGetTracesCommand,
@@ -17,8 +17,9 @@ export const paginateBatchGetTraces: (
   config: XRayPaginationConfiguration,
   input: BatchGetTracesCommandInput,
   ...rest: any[]
-) => Paginator<BatchGetTracesCommandOutput> = createPaginator<
+) => ItemsPaginator<BatchGetTracesCommandOutput, NonNullable<BatchGetTracesCommandOutput["Traces"]>[number]> = createPaginator<
   XRayPaginationConfiguration,
   BatchGetTracesCommandInput,
-  BatchGetTracesCommandOutput
->(XRayClient, BatchGetTracesCommand, "NextToken", "NextToken", "");
+  BatchGetTracesCommandOutput,
+  NonNullable<BatchGetTracesCommandOutput["Traces"]>[number]
+>(XRayClient, BatchGetTracesCommand, "NextToken", "NextToken", "", "Traces");

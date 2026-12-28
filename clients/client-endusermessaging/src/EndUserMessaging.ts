@@ -2,9 +2,9 @@
 import { type WaiterResult, createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
-  Paginator,
   WaiterConfiguration,
 } from "@smithy/types";
 
@@ -832,7 +832,7 @@ export interface EndUserMessaging {
   paginateListAgreementAcceptances(
     args?: ListAgreementAcceptancesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListAgreementAcceptancesCommandOutput>;
+  ): ItemsPaginator<ListAgreementAcceptancesCommandOutput, NonNullable<ListAgreementAcceptancesCommandOutput["agreementAcceptances"]>[number]>;
 
   /**
    * @see {@link ListAgreementsCommand}
@@ -843,7 +843,7 @@ export interface EndUserMessaging {
   paginateListAgreements(
     args?: ListAgreementsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListAgreementsCommandOutput>;
+  ): ItemsPaginator<ListAgreementsCommandOutput, NonNullable<ListAgreementsCommandOutput["agreements"]>[number]>;
 
   /**
    * @see {@link ListBrandProfileAttributesCommand}
@@ -854,7 +854,7 @@ export interface EndUserMessaging {
   paginateListBrandProfileAttributes(
     args: ListBrandProfileAttributesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListBrandProfileAttributesCommandOutput>;
+  ): ItemsPaginator<ListBrandProfileAttributesCommandOutput, NonNullable<ListBrandProfileAttributesCommandOutput["brandProfileAttributes"]>[number]>;
 
   /**
    * @see {@link ListBrandProfilesCommand}
@@ -865,7 +865,7 @@ export interface EndUserMessaging {
   paginateListBrandProfiles(
     args?: ListBrandProfilesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListBrandProfilesCommandOutput>;
+  ): ItemsPaginator<ListBrandProfilesCommandOutput, NonNullable<ListBrandProfilesCommandOutput["brandProfiles"]>[number]>;
 
   /**
    * @see {@link ListJobsCommand}
@@ -876,7 +876,7 @@ export interface EndUserMessaging {
   paginateListJobs(
     args?: ListJobsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListJobsCommandOutput>;
+  ): ItemsPaginator<ListJobsCommandOutput, NonNullable<ListJobsCommandOutput["jobs"]>[number]>;
 
   /**
    * @see {@link ListNotifyCodeConfigurationsCommand}
@@ -887,7 +887,7 @@ export interface EndUserMessaging {
   paginateListNotifyCodeConfigurations(
     args?: ListNotifyCodeConfigurationsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListNotifyCodeConfigurationsCommandOutput>;
+  ): ItemsPaginator<ListNotifyCodeConfigurationsCommandOutput, NonNullable<ListNotifyCodeConfigurationsCommandOutput["notifyCodeConfigurations"]>[number]>;
 
   /**
    * @see {@link ListRegistrationsFromBrandProfileCommand}
@@ -898,7 +898,7 @@ export interface EndUserMessaging {
   paginateListRegistrationsFromBrandProfile(
     args: ListRegistrationsFromBrandProfileCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListRegistrationsFromBrandProfileCommandOutput>;
+  ): ItemsPaginator<ListRegistrationsFromBrandProfileCommandOutput, NonNullable<ListRegistrationsFromBrandProfileCommandOutput["registrationAssociations"]>[number]>;
 
   /**
    * @see {@link GetBrandProfileCommand}

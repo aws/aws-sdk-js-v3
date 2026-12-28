@@ -2,9 +2,9 @@
 import { createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
-  Paginator,
 } from "@smithy/types";
 
 import {
@@ -241,7 +241,7 @@ export interface NotificationsContacts {
   paginateListEmailContacts(
     args?: ListEmailContactsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListEmailContactsCommandOutput>;
+  ): ItemsPaginator<ListEmailContactsCommandOutput, NonNullable<ListEmailContactsCommandOutput["emailContacts"]>[number]>;
 }
 
 /**

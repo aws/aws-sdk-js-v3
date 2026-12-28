@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   GetSamplingRulesCommand,
@@ -17,8 +17,9 @@ export const paginateGetSamplingRules: (
   config: XRayPaginationConfiguration,
   input: GetSamplingRulesCommandInput,
   ...rest: any[]
-) => Paginator<GetSamplingRulesCommandOutput> = createPaginator<
+) => ItemsPaginator<GetSamplingRulesCommandOutput, NonNullable<GetSamplingRulesCommandOutput["SamplingRuleRecords"]>[number]> = createPaginator<
   XRayPaginationConfiguration,
   GetSamplingRulesCommandInput,
-  GetSamplingRulesCommandOutput
->(XRayClient, GetSamplingRulesCommand, "NextToken", "NextToken", "");
+  GetSamplingRulesCommandOutput,
+  NonNullable<GetSamplingRulesCommandOutput["SamplingRuleRecords"]>[number]
+>(XRayClient, GetSamplingRulesCommand, "NextToken", "NextToken", "", "SamplingRuleRecords");

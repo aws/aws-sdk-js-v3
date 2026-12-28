@@ -2,9 +2,9 @@
 import { createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
-  Paginator,
 } from "@smithy/types";
 
 import {
@@ -877,7 +877,7 @@ export interface DataExchange {
   paginateListDataGrants(
     args?: ListDataGrantsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListDataGrantsCommandOutput>;
+  ): ItemsPaginator<ListDataGrantsCommandOutput, NonNullable<ListDataGrantsCommandOutput["DataGrantSummaries"]>[number]>;
 
   /**
    * @see {@link ListDataSetRevisionsCommand}
@@ -888,7 +888,7 @@ export interface DataExchange {
   paginateListDataSetRevisions(
     args: ListDataSetRevisionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListDataSetRevisionsCommandOutput>;
+  ): ItemsPaginator<ListDataSetRevisionsCommandOutput, NonNullable<ListDataSetRevisionsCommandOutput["Revisions"]>[number]>;
 
   /**
    * @see {@link ListDataSetsCommand}
@@ -899,7 +899,7 @@ export interface DataExchange {
   paginateListDataSets(
     args?: ListDataSetsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListDataSetsCommandOutput>;
+  ): ItemsPaginator<ListDataSetsCommandOutput, NonNullable<ListDataSetsCommandOutput["DataSets"]>[number]>;
 
   /**
    * @see {@link ListEventActionsCommand}
@@ -910,7 +910,7 @@ export interface DataExchange {
   paginateListEventActions(
     args?: ListEventActionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListEventActionsCommandOutput>;
+  ): ItemsPaginator<ListEventActionsCommandOutput, NonNullable<ListEventActionsCommandOutput["EventActions"]>[number]>;
 
   /**
    * @see {@link ListJobsCommand}
@@ -921,7 +921,7 @@ export interface DataExchange {
   paginateListJobs(
     args?: ListJobsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListJobsCommandOutput>;
+  ): ItemsPaginator<ListJobsCommandOutput, NonNullable<ListJobsCommandOutput["Jobs"]>[number]>;
 
   /**
    * @see {@link ListReceivedDataGrantsCommand}
@@ -932,7 +932,7 @@ export interface DataExchange {
   paginateListReceivedDataGrants(
     args?: ListReceivedDataGrantsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListReceivedDataGrantsCommandOutput>;
+  ): ItemsPaginator<ListReceivedDataGrantsCommandOutput, NonNullable<ListReceivedDataGrantsCommandOutput["DataGrantSummaries"]>[number]>;
 
   /**
    * @see {@link ListRevisionAssetsCommand}
@@ -943,7 +943,7 @@ export interface DataExchange {
   paginateListRevisionAssets(
     args: ListRevisionAssetsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListRevisionAssetsCommandOutput>;
+  ): ItemsPaginator<ListRevisionAssetsCommandOutput, NonNullable<ListRevisionAssetsCommandOutput["Assets"]>[number]>;
 }
 
 /**

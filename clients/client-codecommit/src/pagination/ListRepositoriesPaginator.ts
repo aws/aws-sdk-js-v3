@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import { CodeCommitClient } from "../CodeCommitClient";
 import {
@@ -17,8 +17,9 @@ export const paginateListRepositories: (
   config: CodeCommitPaginationConfiguration,
   input: ListRepositoriesCommandInput,
   ...rest: any[]
-) => Paginator<ListRepositoriesCommandOutput> = createPaginator<
+) => ItemsPaginator<ListRepositoriesCommandOutput, NonNullable<ListRepositoriesCommandOutput["repositories"]>[number]> = createPaginator<
   CodeCommitPaginationConfiguration,
   ListRepositoriesCommandInput,
-  ListRepositoriesCommandOutput
->(CodeCommitClient, ListRepositoriesCommand, "nextToken", "nextToken", "");
+  ListRepositoriesCommandOutput,
+  NonNullable<ListRepositoriesCommandOutput["repositories"]>[number]
+>(CodeCommitClient, ListRepositoriesCommand, "nextToken", "nextToken", "", "repositories");

@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListScramSecretsCommand,
@@ -17,8 +17,9 @@ export const paginateListScramSecrets: (
   config: KafkaPaginationConfiguration,
   input: ListScramSecretsCommandInput,
   ...rest: any[]
-) => Paginator<ListScramSecretsCommandOutput> = createPaginator<
+) => ItemsPaginator<ListScramSecretsCommandOutput, NonNullable<ListScramSecretsCommandOutput["SecretArnList"]>[number]> = createPaginator<
   KafkaPaginationConfiguration,
   ListScramSecretsCommandInput,
-  ListScramSecretsCommandOutput
->(KafkaClient, ListScramSecretsCommand, "NextToken", "NextToken", "MaxResults");
+  ListScramSecretsCommandOutput,
+  NonNullable<ListScramSecretsCommandOutput["SecretArnList"]>[number]
+>(KafkaClient, ListScramSecretsCommand, "NextToken", "NextToken", "MaxResults", "SecretArnList");

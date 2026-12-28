@@ -2,6 +2,7 @@
 import { type WaiterResult, createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
   Paginator,
@@ -1492,7 +1493,7 @@ export interface ECR {
   paginateDescribeImages(
     args: DescribeImagesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeImagesCommandOutput>;
+  ): ItemsPaginator<DescribeImagesCommandOutput, NonNullable<DescribeImagesCommandOutput["imageDetails"]>[number]>;
 
   /**
    * @see {@link DescribeImageScanFindingsCommand}
@@ -1514,7 +1515,7 @@ export interface ECR {
   paginateDescribePullThroughCacheRules(
     args?: DescribePullThroughCacheRulesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribePullThroughCacheRulesCommandOutput>;
+  ): ItemsPaginator<DescribePullThroughCacheRulesCommandOutput, NonNullable<DescribePullThroughCacheRulesCommandOutput["pullThroughCacheRules"]>[number]>;
 
   /**
    * @see {@link DescribeReplicationBackfillResultsCommand}
@@ -1525,7 +1526,7 @@ export interface ECR {
   paginateDescribeReplicationBackfillResults(
     args: DescribeReplicationBackfillResultsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeReplicationBackfillResultsCommandOutput>;
+  ): ItemsPaginator<DescribeReplicationBackfillResultsCommandOutput, NonNullable<DescribeReplicationBackfillResultsCommandOutput["results"]>[number]>;
 
   /**
    * @see {@link DescribeRepositoriesCommand}
@@ -1536,7 +1537,7 @@ export interface ECR {
   paginateDescribeRepositories(
     args?: DescribeRepositoriesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeRepositoriesCommandOutput>;
+  ): ItemsPaginator<DescribeRepositoriesCommandOutput, NonNullable<DescribeRepositoriesCommandOutput["repositories"]>[number]>;
 
   /**
    * @see {@link DescribeRepositoryCreationTemplatesCommand}
@@ -1547,7 +1548,7 @@ export interface ECR {
   paginateDescribeRepositoryCreationTemplates(
     args?: DescribeRepositoryCreationTemplatesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeRepositoryCreationTemplatesCommandOutput>;
+  ): ItemsPaginator<DescribeRepositoryCreationTemplatesCommandOutput, NonNullable<DescribeRepositoryCreationTemplatesCommandOutput["repositoryCreationTemplates"]>[number]>;
 
   /**
    * @see {@link GetLifecyclePolicyPreviewCommand}
@@ -1558,7 +1559,7 @@ export interface ECR {
   paginateGetLifecyclePolicyPreview(
     args: GetLifecyclePolicyPreviewCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<GetLifecyclePolicyPreviewCommandOutput>;
+  ): ItemsPaginator<GetLifecyclePolicyPreviewCommandOutput, NonNullable<GetLifecyclePolicyPreviewCommandOutput["previewResults"]>[number]>;
 
   /**
    * @see {@link ListImagesCommand}
@@ -1569,7 +1570,7 @@ export interface ECR {
   paginateListImages(
     args: ListImagesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListImagesCommandOutput>;
+  ): ItemsPaginator<ListImagesCommandOutput, NonNullable<ListImagesCommandOutput["imageIds"]>[number]>;
 
   /**
    * @see {@link ListReplicationBackfillsCommand}
@@ -1580,7 +1581,7 @@ export interface ECR {
   paginateListReplicationBackfills(
     args?: ListReplicationBackfillsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListReplicationBackfillsCommandOutput>;
+  ): ItemsPaginator<ListReplicationBackfillsCommandOutput, NonNullable<ListReplicationBackfillsCommandOutput["backfills"]>[number]>;
 
   /**
    * @see {@link DescribeImageScanFindingsCommand}

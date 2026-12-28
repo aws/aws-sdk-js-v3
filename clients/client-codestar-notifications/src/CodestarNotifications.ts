@@ -2,9 +2,9 @@
 import { createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
-  Paginator,
 } from "@smithy/types";
 
 import { CodestarNotificationsClient } from "./CodestarNotificationsClient";
@@ -335,7 +335,7 @@ export interface CodestarNotifications {
   paginateListEventTypes(
     args?: ListEventTypesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListEventTypesCommandOutput>;
+  ): ItemsPaginator<ListEventTypesCommandOutput, NonNullable<ListEventTypesCommandOutput["EventTypes"]>[number]>;
 
   /**
    * @see {@link ListNotificationRulesCommand}
@@ -346,7 +346,7 @@ export interface CodestarNotifications {
   paginateListNotificationRules(
     args?: ListNotificationRulesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListNotificationRulesCommandOutput>;
+  ): ItemsPaginator<ListNotificationRulesCommandOutput, NonNullable<ListNotificationRulesCommandOutput["NotificationRules"]>[number]>;
 
   /**
    * @see {@link ListTargetsCommand}
@@ -357,7 +357,7 @@ export interface CodestarNotifications {
   paginateListTargets(
     args?: ListTargetsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListTargetsCommandOutput>;
+  ): ItemsPaginator<ListTargetsCommandOutput, NonNullable<ListTargetsCommandOutput["Targets"]>[number]>;
 }
 
 /**

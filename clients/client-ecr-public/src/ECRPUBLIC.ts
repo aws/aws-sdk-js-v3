@@ -2,9 +2,9 @@
 import { type WaiterResult, createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
-  Paginator,
   WaiterConfiguration,
 } from "@smithy/types";
 
@@ -1027,7 +1027,7 @@ export interface ECRPUBLIC {
   paginateDescribeEntitledImages(
     args: DescribeEntitledImagesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeEntitledImagesCommandOutput>;
+  ): ItemsPaginator<DescribeEntitledImagesCommandOutput, NonNullable<DescribeEntitledImagesCommandOutput["imageDetails"]>[number]>;
 
   /**
    * @see {@link DescribeEntitledImageTagsCommand}
@@ -1038,7 +1038,7 @@ export interface ECRPUBLIC {
   paginateDescribeEntitledImageTags(
     args: DescribeEntitledImageTagsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeEntitledImageTagsCommandOutput>;
+  ): ItemsPaginator<DescribeEntitledImageTagsCommandOutput, NonNullable<DescribeEntitledImageTagsCommandOutput["imageTagDetails"]>[number]>;
 
   /**
    * @see {@link DescribeEntitledRepositoriesCommand}
@@ -1049,7 +1049,7 @@ export interface ECRPUBLIC {
   paginateDescribeEntitledRepositories(
     args?: DescribeEntitledRepositoriesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeEntitledRepositoriesCommandOutput>;
+  ): ItemsPaginator<DescribeEntitledRepositoriesCommandOutput, NonNullable<DescribeEntitledRepositoriesCommandOutput["repositories"]>[number]>;
 
   /**
    * @see {@link DescribeImagesCommand}
@@ -1060,7 +1060,7 @@ export interface ECRPUBLIC {
   paginateDescribeImages(
     args: DescribeImagesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeImagesCommandOutput>;
+  ): ItemsPaginator<DescribeImagesCommandOutput, NonNullable<DescribeImagesCommandOutput["imageDetails"]>[number]>;
 
   /**
    * @see {@link DescribeImageScanFindingsCommand}
@@ -1071,7 +1071,7 @@ export interface ECRPUBLIC {
   paginateDescribeImageScanFindings(
     args: DescribeImageScanFindingsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeImageScanFindingsCommandOutput>;
+  ): ItemsPaginator<DescribeImageScanFindingsCommandOutput, NonNullable<NonNullable<DescribeImageScanFindingsCommandOutput["imageScanFindings"]>["findings"]>[number]>;
 
   /**
    * @see {@link DescribeImageTagsCommand}
@@ -1082,7 +1082,7 @@ export interface ECRPUBLIC {
   paginateDescribeImageTags(
     args: DescribeImageTagsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeImageTagsCommandOutput>;
+  ): ItemsPaginator<DescribeImageTagsCommandOutput, NonNullable<DescribeImageTagsCommandOutput["imageTagDetails"]>[number]>;
 
   /**
    * @see {@link DescribePremiumRepositoriesCommand}
@@ -1093,7 +1093,7 @@ export interface ECRPUBLIC {
   paginateDescribePremiumRepositories(
     args?: DescribePremiumRepositoriesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribePremiumRepositoriesCommandOutput>;
+  ): ItemsPaginator<DescribePremiumRepositoriesCommandOutput, NonNullable<DescribePremiumRepositoriesCommandOutput["repositories"]>[number]>;
 
   /**
    * @see {@link DescribeRegistriesCommand}
@@ -1104,7 +1104,7 @@ export interface ECRPUBLIC {
   paginateDescribeRegistries(
     args?: DescribeRegistriesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeRegistriesCommandOutput>;
+  ): ItemsPaginator<DescribeRegistriesCommandOutput, NonNullable<DescribeRegistriesCommandOutput["registries"]>[number]>;
 
   /**
    * @see {@link DescribeRepositoriesCommand}
@@ -1115,7 +1115,7 @@ export interface ECRPUBLIC {
   paginateDescribeRepositories(
     args?: DescribeRepositoriesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeRepositoriesCommandOutput>;
+  ): ItemsPaginator<DescribeRepositoriesCommandOutput, NonNullable<DescribeRepositoriesCommandOutput["repositories"]>[number]>;
 
   /**
    * @see {@link ListPublisherReportsCommand}
@@ -1126,7 +1126,7 @@ export interface ECRPUBLIC {
   paginateListPublisherReports(
     args?: ListPublisherReportsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListPublisherReportsCommandOutput>;
+  ): ItemsPaginator<ListPublisherReportsCommandOutput, NonNullable<ListPublisherReportsCommandOutput["reports"]>[number]>;
 
   /**
    * @see {@link DescribeImageScanFindingsCommand}

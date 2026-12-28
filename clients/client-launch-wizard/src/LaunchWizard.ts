@@ -2,9 +2,9 @@
 import { createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
-  Paginator,
 } from "@smithy/types";
 
 import {
@@ -388,7 +388,7 @@ export interface LaunchWizard {
   paginateListDeploymentEvents(
     args: ListDeploymentEventsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListDeploymentEventsCommandOutput>;
+  ): ItemsPaginator<ListDeploymentEventsCommandOutput, NonNullable<ListDeploymentEventsCommandOutput["deploymentEvents"]>[number]>;
 
   /**
    * @see {@link ListDeploymentPatternVersionsCommand}
@@ -399,7 +399,7 @@ export interface LaunchWizard {
   paginateListDeploymentPatternVersions(
     args: ListDeploymentPatternVersionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListDeploymentPatternVersionsCommandOutput>;
+  ): ItemsPaginator<ListDeploymentPatternVersionsCommandOutput, NonNullable<ListDeploymentPatternVersionsCommandOutput["deploymentPatternVersions"]>[number]>;
 
   /**
    * @see {@link ListDeploymentsCommand}
@@ -410,7 +410,7 @@ export interface LaunchWizard {
   paginateListDeployments(
     args?: ListDeploymentsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListDeploymentsCommandOutput>;
+  ): ItemsPaginator<ListDeploymentsCommandOutput, NonNullable<ListDeploymentsCommandOutput["deployments"]>[number]>;
 
   /**
    * @see {@link ListWorkloadDeploymentPatternsCommand}
@@ -421,7 +421,7 @@ export interface LaunchWizard {
   paginateListWorkloadDeploymentPatterns(
     args: ListWorkloadDeploymentPatternsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListWorkloadDeploymentPatternsCommandOutput>;
+  ): ItemsPaginator<ListWorkloadDeploymentPatternsCommandOutput, NonNullable<ListWorkloadDeploymentPatternsCommandOutput["workloadDeploymentPatterns"]>[number]>;
 
   /**
    * @see {@link ListWorkloadsCommand}
@@ -432,7 +432,7 @@ export interface LaunchWizard {
   paginateListWorkloads(
     args?: ListWorkloadsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListWorkloadsCommandOutput>;
+  ): ItemsPaginator<ListWorkloadsCommandOutput, NonNullable<ListWorkloadsCommandOutput["workloads"]>[number]>;
 }
 
 /**

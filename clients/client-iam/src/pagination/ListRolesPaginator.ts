@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import { ListRolesCommand, ListRolesCommandInput, ListRolesCommandOutput } from "../commands/ListRolesCommand";
 import { IAMClient } from "../IAMClient";
@@ -13,8 +13,9 @@ export const paginateListRoles: (
   config: IAMPaginationConfiguration,
   input: ListRolesCommandInput,
   ...rest: any[]
-) => Paginator<ListRolesCommandOutput> = createPaginator<
+) => ItemsPaginator<ListRolesCommandOutput, NonNullable<ListRolesCommandOutput["Roles"]>[number]> = createPaginator<
   IAMPaginationConfiguration,
   ListRolesCommandInput,
-  ListRolesCommandOutput
->(IAMClient, ListRolesCommand, "Marker", "Marker", "MaxItems");
+  ListRolesCommandOutput,
+  NonNullable<ListRolesCommandOutput["Roles"]>[number]
+>(IAMClient, ListRolesCommand, "Marker", "Marker", "MaxItems", "Roles");

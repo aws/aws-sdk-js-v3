@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListExportTasksCommand,
@@ -17,8 +17,9 @@ export const paginateListExportTasks: (
   config: NeptuneGraphPaginationConfiguration,
   input: ListExportTasksCommandInput,
   ...rest: any[]
-) => Paginator<ListExportTasksCommandOutput> = createPaginator<
+) => ItemsPaginator<ListExportTasksCommandOutput, NonNullable<ListExportTasksCommandOutput["tasks"]>[number]> = createPaginator<
   NeptuneGraphPaginationConfiguration,
   ListExportTasksCommandInput,
-  ListExportTasksCommandOutput
->(NeptuneGraphClient, ListExportTasksCommand, "nextToken", "nextToken", "maxResults");
+  ListExportTasksCommandOutput,
+  NonNullable<ListExportTasksCommandOutput["tasks"]>[number]
+>(NeptuneGraphClient, ListExportTasksCommand, "nextToken", "nextToken", "maxResults", "tasks");

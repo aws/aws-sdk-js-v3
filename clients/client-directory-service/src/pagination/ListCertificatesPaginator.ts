@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListCertificatesCommand,
@@ -17,8 +17,9 @@ export const paginateListCertificates: (
   config: DirectoryServicePaginationConfiguration,
   input: ListCertificatesCommandInput,
   ...rest: any[]
-) => Paginator<ListCertificatesCommandOutput> = createPaginator<
+) => ItemsPaginator<ListCertificatesCommandOutput, NonNullable<ListCertificatesCommandOutput["CertificatesInfo"]>[number]> = createPaginator<
   DirectoryServicePaginationConfiguration,
   ListCertificatesCommandInput,
-  ListCertificatesCommandOutput
->(DirectoryServiceClient, ListCertificatesCommand, "NextToken", "NextToken", "Limit");
+  ListCertificatesCommandOutput,
+  NonNullable<ListCertificatesCommandOutput["CertificatesInfo"]>[number]
+>(DirectoryServiceClient, ListCertificatesCommand, "NextToken", "NextToken", "Limit", "CertificatesInfo");

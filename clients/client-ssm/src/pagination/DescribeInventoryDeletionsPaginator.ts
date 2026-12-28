@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   DescribeInventoryDeletionsCommand,
@@ -17,8 +17,9 @@ export const paginateDescribeInventoryDeletions: (
   config: SSMPaginationConfiguration,
   input: DescribeInventoryDeletionsCommandInput,
   ...rest: any[]
-) => Paginator<DescribeInventoryDeletionsCommandOutput> = createPaginator<
+) => ItemsPaginator<DescribeInventoryDeletionsCommandOutput, NonNullable<DescribeInventoryDeletionsCommandOutput["InventoryDeletions"]>[number]> = createPaginator<
   SSMPaginationConfiguration,
   DescribeInventoryDeletionsCommandInput,
-  DescribeInventoryDeletionsCommandOutput
->(SSMClient, DescribeInventoryDeletionsCommand, "NextToken", "NextToken", "MaxResults");
+  DescribeInventoryDeletionsCommandOutput,
+  NonNullable<DescribeInventoryDeletionsCommandOutput["InventoryDeletions"]>[number]
+>(SSMClient, DescribeInventoryDeletionsCommand, "NextToken", "NextToken", "MaxResults", "InventoryDeletions");

@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import { CloudWatchClient } from "../CloudWatchClient";
 import {
@@ -17,8 +17,9 @@ export const paginateListDashboards: (
   config: CloudWatchPaginationConfiguration,
   input: ListDashboardsCommandInput,
   ...rest: any[]
-) => Paginator<ListDashboardsCommandOutput> = createPaginator<
+) => ItemsPaginator<ListDashboardsCommandOutput, NonNullable<ListDashboardsCommandOutput["DashboardEntries"]>[number]> = createPaginator<
   CloudWatchPaginationConfiguration,
   ListDashboardsCommandInput,
-  ListDashboardsCommandOutput
->(CloudWatchClient, ListDashboardsCommand, "NextToken", "NextToken", "");
+  ListDashboardsCommandOutput,
+  NonNullable<ListDashboardsCommandOutput["DashboardEntries"]>[number]
+>(CloudWatchClient, ListDashboardsCommand, "NextToken", "NextToken", "", "DashboardEntries");

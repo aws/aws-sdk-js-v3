@@ -2,6 +2,7 @@
 import { createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
   Paginator,
@@ -2526,7 +2527,7 @@ export interface ConfigService {
   paginateDescribeAggregateComplianceByConformancePacks(
     args: DescribeAggregateComplianceByConformancePacksCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeAggregateComplianceByConformancePacksCommandOutput>;
+  ): ItemsPaginator<DescribeAggregateComplianceByConformancePacksCommandOutput, NonNullable<DescribeAggregateComplianceByConformancePacksCommandOutput["AggregateComplianceByConformancePacks"]>[number]>;
 
   /**
    * @see {@link DescribeAggregationAuthorizationsCommand}
@@ -2537,7 +2538,7 @@ export interface ConfigService {
   paginateDescribeAggregationAuthorizations(
     args?: DescribeAggregationAuthorizationsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeAggregationAuthorizationsCommandOutput>;
+  ): ItemsPaginator<DescribeAggregationAuthorizationsCommandOutput, NonNullable<DescribeAggregationAuthorizationsCommandOutput["AggregationAuthorizations"]>[number]>;
 
   /**
    * @see {@link DescribeComplianceByConfigRuleCommand}
@@ -2548,7 +2549,7 @@ export interface ConfigService {
   paginateDescribeComplianceByConfigRule(
     args?: DescribeComplianceByConfigRuleCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeComplianceByConfigRuleCommandOutput>;
+  ): ItemsPaginator<DescribeComplianceByConfigRuleCommandOutput, NonNullable<DescribeComplianceByConfigRuleCommandOutput["ComplianceByConfigRules"]>[number]>;
 
   /**
    * @see {@link DescribeComplianceByResourceCommand}
@@ -2559,7 +2560,7 @@ export interface ConfigService {
   paginateDescribeComplianceByResource(
     args?: DescribeComplianceByResourceCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeComplianceByResourceCommandOutput>;
+  ): ItemsPaginator<DescribeComplianceByResourceCommandOutput, NonNullable<DescribeComplianceByResourceCommandOutput["ComplianceByResources"]>[number]>;
 
   /**
    * @see {@link DescribeConfigRuleEvaluationStatusCommand}
@@ -2570,7 +2571,7 @@ export interface ConfigService {
   paginateDescribeConfigRuleEvaluationStatus(
     args?: DescribeConfigRuleEvaluationStatusCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeConfigRuleEvaluationStatusCommandOutput>;
+  ): ItemsPaginator<DescribeConfigRuleEvaluationStatusCommandOutput, NonNullable<DescribeConfigRuleEvaluationStatusCommandOutput["ConfigRulesEvaluationStatus"]>[number]>;
 
   /**
    * @see {@link DescribeConfigRulesCommand}
@@ -2581,7 +2582,7 @@ export interface ConfigService {
   paginateDescribeConfigRules(
     args?: DescribeConfigRulesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeConfigRulesCommandOutput>;
+  ): ItemsPaginator<DescribeConfigRulesCommandOutput, NonNullable<DescribeConfigRulesCommandOutput["ConfigRules"]>[number]>;
 
   /**
    * @see {@link DescribeConfigurationAggregatorsCommand}
@@ -2592,7 +2593,7 @@ export interface ConfigService {
   paginateDescribeConfigurationAggregators(
     args?: DescribeConfigurationAggregatorsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeConfigurationAggregatorsCommandOutput>;
+  ): ItemsPaginator<DescribeConfigurationAggregatorsCommandOutput, NonNullable<DescribeConfigurationAggregatorsCommandOutput["ConfigurationAggregators"]>[number]>;
 
   /**
    * @see {@link DescribeConfigurationAggregatorSourcesStatusCommand}
@@ -2603,7 +2604,7 @@ export interface ConfigService {
   paginateDescribeConfigurationAggregatorSourcesStatus(
     args: DescribeConfigurationAggregatorSourcesStatusCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeConfigurationAggregatorSourcesStatusCommandOutput>;
+  ): ItemsPaginator<DescribeConfigurationAggregatorSourcesStatusCommandOutput, NonNullable<DescribeConfigurationAggregatorSourcesStatusCommandOutput["AggregatedSourceStatusList"]>[number]>;
 
   /**
    * @see {@link DescribeConformancePackComplianceCommand}
@@ -2614,7 +2615,7 @@ export interface ConfigService {
   paginateDescribeConformancePackCompliance(
     args: DescribeConformancePackComplianceCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeConformancePackComplianceCommandOutput>;
+  ): ItemsPaginator<DescribeConformancePackComplianceCommandOutput, NonNullable<DescribeConformancePackComplianceCommandOutput["ConformancePackRuleComplianceList"]>[number]>;
 
   /**
    * @see {@link DescribeConformancePacksCommand}
@@ -2625,7 +2626,7 @@ export interface ConfigService {
   paginateDescribeConformancePacks(
     args?: DescribeConformancePacksCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeConformancePacksCommandOutput>;
+  ): ItemsPaginator<DescribeConformancePacksCommandOutput, NonNullable<DescribeConformancePacksCommandOutput["ConformancePackDetails"]>[number]>;
 
   /**
    * @see {@link DescribeConformancePackStatusCommand}
@@ -2636,7 +2637,7 @@ export interface ConfigService {
   paginateDescribeConformancePackStatus(
     args?: DescribeConformancePackStatusCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeConformancePackStatusCommandOutput>;
+  ): ItemsPaginator<DescribeConformancePackStatusCommandOutput, NonNullable<DescribeConformancePackStatusCommandOutput["ConformancePackStatusDetails"]>[number]>;
 
   /**
    * @see {@link DescribeOrganizationConfigRulesCommand}
@@ -2647,7 +2648,7 @@ export interface ConfigService {
   paginateDescribeOrganizationConfigRules(
     args?: DescribeOrganizationConfigRulesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeOrganizationConfigRulesCommandOutput>;
+  ): ItemsPaginator<DescribeOrganizationConfigRulesCommandOutput, NonNullable<DescribeOrganizationConfigRulesCommandOutput["OrganizationConfigRules"]>[number]>;
 
   /**
    * @see {@link DescribeOrganizationConfigRuleStatusesCommand}
@@ -2658,7 +2659,7 @@ export interface ConfigService {
   paginateDescribeOrganizationConfigRuleStatuses(
     args?: DescribeOrganizationConfigRuleStatusesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeOrganizationConfigRuleStatusesCommandOutput>;
+  ): ItemsPaginator<DescribeOrganizationConfigRuleStatusesCommandOutput, NonNullable<DescribeOrganizationConfigRuleStatusesCommandOutput["OrganizationConfigRuleStatuses"]>[number]>;
 
   /**
    * @see {@link DescribeOrganizationConformancePacksCommand}
@@ -2669,7 +2670,7 @@ export interface ConfigService {
   paginateDescribeOrganizationConformancePacks(
     args?: DescribeOrganizationConformancePacksCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeOrganizationConformancePacksCommandOutput>;
+  ): ItemsPaginator<DescribeOrganizationConformancePacksCommandOutput, NonNullable<DescribeOrganizationConformancePacksCommandOutput["OrganizationConformancePacks"]>[number]>;
 
   /**
    * @see {@link DescribeOrganizationConformancePackStatusesCommand}
@@ -2680,7 +2681,7 @@ export interface ConfigService {
   paginateDescribeOrganizationConformancePackStatuses(
     args?: DescribeOrganizationConformancePackStatusesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeOrganizationConformancePackStatusesCommandOutput>;
+  ): ItemsPaginator<DescribeOrganizationConformancePackStatusesCommandOutput, NonNullable<DescribeOrganizationConformancePackStatusesCommandOutput["OrganizationConformancePackStatuses"]>[number]>;
 
   /**
    * @see {@link DescribePendingAggregationRequestsCommand}
@@ -2691,7 +2692,7 @@ export interface ConfigService {
   paginateDescribePendingAggregationRequests(
     args?: DescribePendingAggregationRequestsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribePendingAggregationRequestsCommandOutput>;
+  ): ItemsPaginator<DescribePendingAggregationRequestsCommandOutput, NonNullable<DescribePendingAggregationRequestsCommandOutput["PendingAggregationRequests"]>[number]>;
 
   /**
    * @see {@link DescribeRemediationExceptionsCommand}
@@ -2713,7 +2714,7 @@ export interface ConfigService {
   paginateDescribeRemediationExecutionStatus(
     args: DescribeRemediationExecutionStatusCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeRemediationExecutionStatusCommandOutput>;
+  ): ItemsPaginator<DescribeRemediationExecutionStatusCommandOutput, NonNullable<DescribeRemediationExecutionStatusCommandOutput["RemediationExecutionStatuses"]>[number]>;
 
   /**
    * @see {@link DescribeRetentionConfigurationsCommand}
@@ -2724,7 +2725,7 @@ export interface ConfigService {
   paginateDescribeRetentionConfigurations(
     args?: DescribeRetentionConfigurationsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeRetentionConfigurationsCommandOutput>;
+  ): ItemsPaginator<DescribeRetentionConfigurationsCommandOutput, NonNullable<DescribeRetentionConfigurationsCommandOutput["RetentionConfigurations"]>[number]>;
 
   /**
    * @see {@link GetAggregateComplianceDetailsByConfigRuleCommand}
@@ -2735,7 +2736,7 @@ export interface ConfigService {
   paginateGetAggregateComplianceDetailsByConfigRule(
     args: GetAggregateComplianceDetailsByConfigRuleCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<GetAggregateComplianceDetailsByConfigRuleCommandOutput>;
+  ): ItemsPaginator<GetAggregateComplianceDetailsByConfigRuleCommandOutput, NonNullable<GetAggregateComplianceDetailsByConfigRuleCommandOutput["AggregateEvaluationResults"]>[number]>;
 
   /**
    * @see {@link GetAggregateConfigRuleComplianceSummaryCommand}
@@ -2779,7 +2780,7 @@ export interface ConfigService {
   paginateGetComplianceDetailsByConfigRule(
     args: GetComplianceDetailsByConfigRuleCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<GetComplianceDetailsByConfigRuleCommandOutput>;
+  ): ItemsPaginator<GetComplianceDetailsByConfigRuleCommandOutput, NonNullable<GetComplianceDetailsByConfigRuleCommandOutput["EvaluationResults"]>[number]>;
 
   /**
    * @see {@link GetComplianceDetailsByResourceCommand}
@@ -2790,7 +2791,7 @@ export interface ConfigService {
   paginateGetComplianceDetailsByResource(
     args?: GetComplianceDetailsByResourceCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<GetComplianceDetailsByResourceCommandOutput>;
+  ): ItemsPaginator<GetComplianceDetailsByResourceCommandOutput, NonNullable<GetComplianceDetailsByResourceCommandOutput["EvaluationResults"]>[number]>;
 
   /**
    * @see {@link GetConformancePackComplianceDetailsCommand}
@@ -2812,7 +2813,7 @@ export interface ConfigService {
   paginateGetConformancePackComplianceSummary(
     args: GetConformancePackComplianceSummaryCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<GetConformancePackComplianceSummaryCommandOutput>;
+  ): ItemsPaginator<GetConformancePackComplianceSummaryCommandOutput, NonNullable<GetConformancePackComplianceSummaryCommandOutput["ConformancePackComplianceSummaryList"]>[number]>;
 
   /**
    * @see {@link GetDiscoveredResourceCountsCommand}
@@ -2834,7 +2835,7 @@ export interface ConfigService {
   paginateGetOrganizationConfigRuleDetailedStatus(
     args: GetOrganizationConfigRuleDetailedStatusCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<GetOrganizationConfigRuleDetailedStatusCommandOutput>;
+  ): ItemsPaginator<GetOrganizationConfigRuleDetailedStatusCommandOutput, NonNullable<GetOrganizationConfigRuleDetailedStatusCommandOutput["OrganizationConfigRuleDetailedStatus"]>[number]>;
 
   /**
    * @see {@link GetOrganizationConformancePackDetailedStatusCommand}
@@ -2845,7 +2846,7 @@ export interface ConfigService {
   paginateGetOrganizationConformancePackDetailedStatus(
     args: GetOrganizationConformancePackDetailedStatusCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<GetOrganizationConformancePackDetailedStatusCommandOutput>;
+  ): ItemsPaginator<GetOrganizationConformancePackDetailedStatusCommandOutput, NonNullable<GetOrganizationConformancePackDetailedStatusCommandOutput["OrganizationConformancePackDetailedStatuses"]>[number]>;
 
   /**
    * @see {@link GetResourceConfigHistoryCommand}
@@ -2856,7 +2857,7 @@ export interface ConfigService {
   paginateGetResourceConfigHistory(
     args: GetResourceConfigHistoryCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<GetResourceConfigHistoryCommandOutput>;
+  ): ItemsPaginator<GetResourceConfigHistoryCommandOutput, NonNullable<GetResourceConfigHistoryCommandOutput["configurationItems"]>[number]>;
 
   /**
    * @see {@link ListAggregateDiscoveredResourcesCommand}
@@ -2867,7 +2868,7 @@ export interface ConfigService {
   paginateListAggregateDiscoveredResources(
     args: ListAggregateDiscoveredResourcesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListAggregateDiscoveredResourcesCommandOutput>;
+  ): ItemsPaginator<ListAggregateDiscoveredResourcesCommandOutput, NonNullable<ListAggregateDiscoveredResourcesCommandOutput["ResourceIdentifiers"]>[number]>;
 
   /**
    * @see {@link ListConfigurationRecordersCommand}
@@ -2878,7 +2879,7 @@ export interface ConfigService {
   paginateListConfigurationRecorders(
     args?: ListConfigurationRecordersCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListConfigurationRecordersCommandOutput>;
+  ): ItemsPaginator<ListConfigurationRecordersCommandOutput, NonNullable<ListConfigurationRecordersCommandOutput["ConfigurationRecorderSummaries"]>[number]>;
 
   /**
    * @see {@link ListConformancePackComplianceScoresCommand}
@@ -2900,7 +2901,7 @@ export interface ConfigService {
   paginateListConnectors(
     args?: ListConnectorsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListConnectorsCommandOutput>;
+  ): ItemsPaginator<ListConnectorsCommandOutput, NonNullable<ListConnectorsCommandOutput["ConnectorSummaries"]>[number]>;
 
   /**
    * @see {@link ListDiscoveredResourcesCommand}
@@ -2911,7 +2912,7 @@ export interface ConfigService {
   paginateListDiscoveredResources(
     args: ListDiscoveredResourcesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListDiscoveredResourcesCommandOutput>;
+  ): ItemsPaginator<ListDiscoveredResourcesCommandOutput, NonNullable<ListDiscoveredResourcesCommandOutput["resourceIdentifiers"]>[number]>;
 
   /**
    * @see {@link ListResourceEvaluationsCommand}
@@ -2922,7 +2923,7 @@ export interface ConfigService {
   paginateListResourceEvaluations(
     args?: ListResourceEvaluationsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListResourceEvaluationsCommandOutput>;
+  ): ItemsPaginator<ListResourceEvaluationsCommandOutput, NonNullable<ListResourceEvaluationsCommandOutput["ResourceEvaluations"]>[number]>;
 
   /**
    * @see {@link ListStoredQueriesCommand}
@@ -2944,7 +2945,7 @@ export interface ConfigService {
   paginateListTagsForResource(
     args: ListTagsForResourceCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListTagsForResourceCommandOutput>;
+  ): ItemsPaginator<ListTagsForResourceCommandOutput, NonNullable<ListTagsForResourceCommandOutput["Tags"]>[number]>;
 
   /**
    * @see {@link SelectAggregateResourceConfigCommand}
@@ -2955,7 +2956,7 @@ export interface ConfigService {
   paginateSelectAggregateResourceConfig(
     args: SelectAggregateResourceConfigCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<SelectAggregateResourceConfigCommandOutput>;
+  ): ItemsPaginator<SelectAggregateResourceConfigCommandOutput, NonNullable<SelectAggregateResourceConfigCommandOutput["Results"]>[number]>;
 
   /**
    * @see {@link SelectResourceConfigCommand}
@@ -2966,7 +2967,7 @@ export interface ConfigService {
   paginateSelectResourceConfig(
     args: SelectResourceConfigCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<SelectResourceConfigCommandOutput>;
+  ): ItemsPaginator<SelectResourceConfigCommandOutput, NonNullable<SelectResourceConfigCommandOutput["Results"]>[number]>;
 }
 
 /**

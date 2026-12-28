@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   SearchResourcesCommand,
@@ -17,8 +17,9 @@ export const paginateSearchResources: (
   config: WorkDocsPaginationConfiguration,
   input: SearchResourcesCommandInput,
   ...rest: any[]
-) => Paginator<SearchResourcesCommandOutput> = createPaginator<
+) => ItemsPaginator<SearchResourcesCommandOutput, NonNullable<SearchResourcesCommandOutput["Items"]>[number]> = createPaginator<
   WorkDocsPaginationConfiguration,
   SearchResourcesCommandInput,
-  SearchResourcesCommandOutput
->(WorkDocsClient, SearchResourcesCommand, "Marker", "Marker", "Limit");
+  SearchResourcesCommandOutput,
+  NonNullable<SearchResourcesCommandOutput["Items"]>[number]
+>(WorkDocsClient, SearchResourcesCommand, "Marker", "Marker", "Limit", "Items");

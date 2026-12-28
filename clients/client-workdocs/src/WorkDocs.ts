@@ -2,6 +2,7 @@
 import { createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
   Paginator,
@@ -1064,7 +1065,7 @@ export interface WorkDocs {
   paginateDescribeActivities(
     args?: DescribeActivitiesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeActivitiesCommandOutput>;
+  ): ItemsPaginator<DescribeActivitiesCommandOutput, NonNullable<DescribeActivitiesCommandOutput["UserActivities"]>[number]>;
 
   /**
    * @see {@link DescribeCommentsCommand}
@@ -1075,7 +1076,7 @@ export interface WorkDocs {
   paginateDescribeComments(
     args: DescribeCommentsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeCommentsCommandOutput>;
+  ): ItemsPaginator<DescribeCommentsCommandOutput, NonNullable<DescribeCommentsCommandOutput["Comments"]>[number]>;
 
   /**
    * @see {@link DescribeDocumentVersionsCommand}
@@ -1086,7 +1087,7 @@ export interface WorkDocs {
   paginateDescribeDocumentVersions(
     args: DescribeDocumentVersionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeDocumentVersionsCommandOutput>;
+  ): ItemsPaginator<DescribeDocumentVersionsCommandOutput, NonNullable<DescribeDocumentVersionsCommandOutput["DocumentVersions"]>[number]>;
 
   /**
    * @see {@link DescribeFolderContentsCommand}
@@ -1108,7 +1109,7 @@ export interface WorkDocs {
   paginateDescribeGroups(
     args: DescribeGroupsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeGroupsCommandOutput>;
+  ): ItemsPaginator<DescribeGroupsCommandOutput, NonNullable<DescribeGroupsCommandOutput["Groups"]>[number]>;
 
   /**
    * @see {@link DescribeNotificationSubscriptionsCommand}
@@ -1119,7 +1120,7 @@ export interface WorkDocs {
   paginateDescribeNotificationSubscriptions(
     args: DescribeNotificationSubscriptionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeNotificationSubscriptionsCommandOutput>;
+  ): ItemsPaginator<DescribeNotificationSubscriptionsCommandOutput, NonNullable<DescribeNotificationSubscriptionsCommandOutput["Subscriptions"]>[number]>;
 
   /**
    * @see {@link DescribeResourcePermissionsCommand}
@@ -1130,7 +1131,7 @@ export interface WorkDocs {
   paginateDescribeResourcePermissions(
     args: DescribeResourcePermissionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeResourcePermissionsCommandOutput>;
+  ): ItemsPaginator<DescribeResourcePermissionsCommandOutput, NonNullable<DescribeResourcePermissionsCommandOutput["Principals"]>[number]>;
 
   /**
    * @see {@link DescribeRootFoldersCommand}
@@ -1141,7 +1142,7 @@ export interface WorkDocs {
   paginateDescribeRootFolders(
     args: DescribeRootFoldersCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeRootFoldersCommandOutput>;
+  ): ItemsPaginator<DescribeRootFoldersCommandOutput, NonNullable<DescribeRootFoldersCommandOutput["Folders"]>[number]>;
 
   /**
    * @see {@link DescribeUsersCommand}
@@ -1152,7 +1153,7 @@ export interface WorkDocs {
   paginateDescribeUsers(
     args?: DescribeUsersCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeUsersCommandOutput>;
+  ): ItemsPaginator<DescribeUsersCommandOutput, NonNullable<DescribeUsersCommandOutput["Users"]>[number]>;
 
   /**
    * @see {@link SearchResourcesCommand}
@@ -1163,7 +1164,7 @@ export interface WorkDocs {
   paginateSearchResources(
     args?: SearchResourcesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<SearchResourcesCommandOutput>;
+  ): ItemsPaginator<SearchResourcesCommandOutput, NonNullable<SearchResourcesCommandOutput["Items"]>[number]>;
 }
 
 /**

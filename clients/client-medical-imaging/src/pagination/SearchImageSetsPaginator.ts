@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   SearchImageSetsCommand,
@@ -17,8 +17,9 @@ export const paginateSearchImageSets: (
   config: MedicalImagingPaginationConfiguration,
   input: SearchImageSetsCommandInput,
   ...rest: any[]
-) => Paginator<SearchImageSetsCommandOutput> = createPaginator<
+) => ItemsPaginator<SearchImageSetsCommandOutput, NonNullable<SearchImageSetsCommandOutput["imageSetsMetadataSummaries"]>[number]> = createPaginator<
   MedicalImagingPaginationConfiguration,
   SearchImageSetsCommandInput,
-  SearchImageSetsCommandOutput
->(MedicalImagingClient, SearchImageSetsCommand, "nextToken", "nextToken", "maxResults");
+  SearchImageSetsCommandOutput,
+  NonNullable<SearchImageSetsCommandOutput["imageSetsMetadataSummaries"]>[number]
+>(MedicalImagingClient, SearchImageSetsCommand, "nextToken", "nextToken", "maxResults", "imageSetsMetadataSummaries");

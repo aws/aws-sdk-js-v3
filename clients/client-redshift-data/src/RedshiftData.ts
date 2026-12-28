@@ -2,9 +2,9 @@
 import { createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
-  Paginator,
 } from "@smithy/types";
 
 import {
@@ -326,7 +326,7 @@ export interface RedshiftData {
   paginateDescribeTable(
     args: DescribeTableCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeTableCommandOutput>;
+  ): ItemsPaginator<DescribeTableCommandOutput, NonNullable<DescribeTableCommandOutput["ColumnList"]>[number]>;
 
   /**
    * @see {@link GetStatementResultCommand}
@@ -337,7 +337,7 @@ export interface RedshiftData {
   paginateGetStatementResult(
     args: GetStatementResultCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<GetStatementResultCommandOutput>;
+  ): ItemsPaginator<GetStatementResultCommandOutput, NonNullable<GetStatementResultCommandOutput["Records"]>[number]>;
 
   /**
    * @see {@link GetStatementResultV2Command}
@@ -348,7 +348,7 @@ export interface RedshiftData {
   paginateGetStatementResultV2(
     args: GetStatementResultV2CommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<GetStatementResultV2CommandOutput>;
+  ): ItemsPaginator<GetStatementResultV2CommandOutput, NonNullable<GetStatementResultV2CommandOutput["Records"]>[number]>;
 
   /**
    * @see {@link ListDatabasesCommand}
@@ -359,7 +359,7 @@ export interface RedshiftData {
   paginateListDatabases(
     args?: ListDatabasesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListDatabasesCommandOutput>;
+  ): ItemsPaginator<ListDatabasesCommandOutput, NonNullable<ListDatabasesCommandOutput["Databases"]>[number]>;
 
   /**
    * @see {@link ListSchemasCommand}
@@ -370,7 +370,7 @@ export interface RedshiftData {
   paginateListSchemas(
     args: ListSchemasCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListSchemasCommandOutput>;
+  ): ItemsPaginator<ListSchemasCommandOutput, NonNullable<ListSchemasCommandOutput["Schemas"]>[number]>;
 
   /**
    * @see {@link ListSessionsCommand}
@@ -381,7 +381,7 @@ export interface RedshiftData {
   paginateListSessions(
     args?: ListSessionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListSessionsCommandOutput>;
+  ): ItemsPaginator<ListSessionsCommandOutput, NonNullable<ListSessionsCommandOutput["Sessions"]>[number]>;
 
   /**
    * @see {@link ListStatementsCommand}
@@ -392,7 +392,7 @@ export interface RedshiftData {
   paginateListStatements(
     args?: ListStatementsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListStatementsCommandOutput>;
+  ): ItemsPaginator<ListStatementsCommandOutput, NonNullable<ListStatementsCommandOutput["Statements"]>[number]>;
 
   /**
    * @see {@link ListTablesCommand}
@@ -403,7 +403,7 @@ export interface RedshiftData {
   paginateListTables(
     args: ListTablesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListTablesCommandOutput>;
+  ): ItemsPaginator<ListTablesCommandOutput, NonNullable<ListTablesCommandOutput["Tables"]>[number]>;
 }
 
 /**

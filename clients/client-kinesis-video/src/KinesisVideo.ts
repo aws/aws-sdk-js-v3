@@ -2,9 +2,9 @@
 import { createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
-  Paginator,
 } from "@smithy/types";
 
 import {
@@ -785,7 +785,7 @@ export interface KinesisVideo {
   paginateDescribeMappedResourceConfiguration(
     args?: DescribeMappedResourceConfigurationCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeMappedResourceConfigurationCommandOutput>;
+  ): ItemsPaginator<DescribeMappedResourceConfigurationCommandOutput, NonNullable<DescribeMappedResourceConfigurationCommandOutput["MappedResourceConfigurationList"]>[number]>;
 
   /**
    * @see {@link ListEdgeAgentConfigurationsCommand}
@@ -796,7 +796,7 @@ export interface KinesisVideo {
   paginateListEdgeAgentConfigurations(
     args: ListEdgeAgentConfigurationsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListEdgeAgentConfigurationsCommandOutput>;
+  ): ItemsPaginator<ListEdgeAgentConfigurationsCommandOutput, NonNullable<ListEdgeAgentConfigurationsCommandOutput["EdgeConfigs"]>[number]>;
 
   /**
    * @see {@link ListSignalingChannelsCommand}
@@ -807,7 +807,7 @@ export interface KinesisVideo {
   paginateListSignalingChannels(
     args?: ListSignalingChannelsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListSignalingChannelsCommandOutput>;
+  ): ItemsPaginator<ListSignalingChannelsCommandOutput, NonNullable<ListSignalingChannelsCommandOutput["ChannelInfoList"]>[number]>;
 
   /**
    * @see {@link ListStreamsCommand}
@@ -818,7 +818,7 @@ export interface KinesisVideo {
   paginateListStreams(
     args?: ListStreamsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListStreamsCommandOutput>;
+  ): ItemsPaginator<ListStreamsCommandOutput, NonNullable<ListStreamsCommandOutput["StreamInfoList"]>[number]>;
 }
 
 /**

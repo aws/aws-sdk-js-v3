@@ -2,9 +2,9 @@
 import { createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
-  Paginator,
 } from "@smithy/types";
 
 import {
@@ -1761,7 +1761,7 @@ export interface Route53Resolver {
   paginateListFirewallConfigs(
     args?: ListFirewallConfigsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListFirewallConfigsCommandOutput>;
+  ): ItemsPaginator<ListFirewallConfigsCommandOutput, NonNullable<ListFirewallConfigsCommandOutput["FirewallConfigs"]>[number]>;
 
   /**
    * @see {@link ListFirewallDomainListsCommand}
@@ -1772,7 +1772,7 @@ export interface Route53Resolver {
   paginateListFirewallDomainLists(
     args?: ListFirewallDomainListsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListFirewallDomainListsCommandOutput>;
+  ): ItemsPaginator<ListFirewallDomainListsCommandOutput, NonNullable<ListFirewallDomainListsCommandOutput["FirewallDomainLists"]>[number]>;
 
   /**
    * @see {@link ListFirewallDomainsCommand}
@@ -1783,7 +1783,7 @@ export interface Route53Resolver {
   paginateListFirewallDomains(
     args: ListFirewallDomainsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListFirewallDomainsCommandOutput>;
+  ): ItemsPaginator<ListFirewallDomainsCommandOutput, NonNullable<ListFirewallDomainsCommandOutput["Domains"]>[number]>;
 
   /**
    * @see {@link ListFirewallRuleDomainsCommand}
@@ -1794,7 +1794,7 @@ export interface Route53Resolver {
   paginateListFirewallRuleDomains(
     args: ListFirewallRuleDomainsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListFirewallRuleDomainsCommandOutput>;
+  ): ItemsPaginator<ListFirewallRuleDomainsCommandOutput, NonNullable<ListFirewallRuleDomainsCommandOutput["Domains"]>[number]>;
 
   /**
    * @see {@link ListFirewallRuleGroupAssociationsCommand}
@@ -1805,7 +1805,7 @@ export interface Route53Resolver {
   paginateListFirewallRuleGroupAssociations(
     args?: ListFirewallRuleGroupAssociationsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListFirewallRuleGroupAssociationsCommandOutput>;
+  ): ItemsPaginator<ListFirewallRuleGroupAssociationsCommandOutput, NonNullable<ListFirewallRuleGroupAssociationsCommandOutput["FirewallRuleGroupAssociations"]>[number]>;
 
   /**
    * @see {@link ListFirewallRuleGroupsCommand}
@@ -1816,7 +1816,7 @@ export interface Route53Resolver {
   paginateListFirewallRuleGroups(
     args?: ListFirewallRuleGroupsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListFirewallRuleGroupsCommandOutput>;
+  ): ItemsPaginator<ListFirewallRuleGroupsCommandOutput, NonNullable<ListFirewallRuleGroupsCommandOutput["FirewallRuleGroups"]>[number]>;
 
   /**
    * @see {@link ListFirewallRulesCommand}
@@ -1827,7 +1827,7 @@ export interface Route53Resolver {
   paginateListFirewallRules(
     args: ListFirewallRulesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListFirewallRulesCommandOutput>;
+  ): ItemsPaginator<ListFirewallRulesCommandOutput, NonNullable<ListFirewallRulesCommandOutput["FirewallRules"]>[number]>;
 
   /**
    * @see {@link ListFirewallRuleTypesCommand}
@@ -1838,7 +1838,7 @@ export interface Route53Resolver {
   paginateListFirewallRuleTypes(
     args?: ListFirewallRuleTypesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListFirewallRuleTypesCommandOutput>;
+  ): ItemsPaginator<ListFirewallRuleTypesCommandOutput, NonNullable<ListFirewallRuleTypesCommandOutput["FirewallRuleTypes"]>[number]>;
 
   /**
    * @see {@link ListOutpostResolversCommand}
@@ -1849,7 +1849,7 @@ export interface Route53Resolver {
   paginateListOutpostResolvers(
     args?: ListOutpostResolversCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListOutpostResolversCommandOutput>;
+  ): ItemsPaginator<ListOutpostResolversCommandOutput, NonNullable<ListOutpostResolversCommandOutput["OutpostResolvers"]>[number]>;
 
   /**
    * @see {@link ListResolverConfigsCommand}
@@ -1860,7 +1860,7 @@ export interface Route53Resolver {
   paginateListResolverConfigs(
     args?: ListResolverConfigsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListResolverConfigsCommandOutput>;
+  ): ItemsPaginator<ListResolverConfigsCommandOutput, NonNullable<ListResolverConfigsCommandOutput["ResolverConfigs"]>[number]>;
 
   /**
    * @see {@link ListResolverDnssecConfigsCommand}
@@ -1871,7 +1871,7 @@ export interface Route53Resolver {
   paginateListResolverDnssecConfigs(
     args?: ListResolverDnssecConfigsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListResolverDnssecConfigsCommandOutput>;
+  ): ItemsPaginator<ListResolverDnssecConfigsCommandOutput, NonNullable<ListResolverDnssecConfigsCommandOutput["ResolverDnssecConfigs"]>[number]>;
 
   /**
    * @see {@link ListResolverEndpointIpAddressesCommand}
@@ -1882,7 +1882,7 @@ export interface Route53Resolver {
   paginateListResolverEndpointIpAddresses(
     args: ListResolverEndpointIpAddressesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListResolverEndpointIpAddressesCommandOutput>;
+  ): ItemsPaginator<ListResolverEndpointIpAddressesCommandOutput, NonNullable<ListResolverEndpointIpAddressesCommandOutput["IpAddresses"]>[number]>;
 
   /**
    * @see {@link ListResolverEndpointsCommand}
@@ -1893,7 +1893,7 @@ export interface Route53Resolver {
   paginateListResolverEndpoints(
     args?: ListResolverEndpointsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListResolverEndpointsCommandOutput>;
+  ): ItemsPaginator<ListResolverEndpointsCommandOutput, NonNullable<ListResolverEndpointsCommandOutput["ResolverEndpoints"]>[number]>;
 
   /**
    * @see {@link ListResolverQueryLogConfigAssociationsCommand}
@@ -1904,7 +1904,7 @@ export interface Route53Resolver {
   paginateListResolverQueryLogConfigAssociations(
     args?: ListResolverQueryLogConfigAssociationsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListResolverQueryLogConfigAssociationsCommandOutput>;
+  ): ItemsPaginator<ListResolverQueryLogConfigAssociationsCommandOutput, NonNullable<ListResolverQueryLogConfigAssociationsCommandOutput["ResolverQueryLogConfigAssociations"]>[number]>;
 
   /**
    * @see {@link ListResolverQueryLogConfigsCommand}
@@ -1915,7 +1915,7 @@ export interface Route53Resolver {
   paginateListResolverQueryLogConfigs(
     args?: ListResolverQueryLogConfigsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListResolverQueryLogConfigsCommandOutput>;
+  ): ItemsPaginator<ListResolverQueryLogConfigsCommandOutput, NonNullable<ListResolverQueryLogConfigsCommandOutput["ResolverQueryLogConfigs"]>[number]>;
 
   /**
    * @see {@link ListResolverRuleAssociationsCommand}
@@ -1926,7 +1926,7 @@ export interface Route53Resolver {
   paginateListResolverRuleAssociations(
     args?: ListResolverRuleAssociationsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListResolverRuleAssociationsCommandOutput>;
+  ): ItemsPaginator<ListResolverRuleAssociationsCommandOutput, NonNullable<ListResolverRuleAssociationsCommandOutput["ResolverRuleAssociations"]>[number]>;
 
   /**
    * @see {@link ListResolverRulesCommand}
@@ -1937,7 +1937,7 @@ export interface Route53Resolver {
   paginateListResolverRules(
     args?: ListResolverRulesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListResolverRulesCommandOutput>;
+  ): ItemsPaginator<ListResolverRulesCommandOutput, NonNullable<ListResolverRulesCommandOutput["ResolverRules"]>[number]>;
 
   /**
    * @see {@link ListTagsForResourceCommand}
@@ -1948,7 +1948,7 @@ export interface Route53Resolver {
   paginateListTagsForResource(
     args: ListTagsForResourceCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListTagsForResourceCommandOutput>;
+  ): ItemsPaginator<ListTagsForResourceCommandOutput, NonNullable<ListTagsForResourceCommandOutput["Tags"]>[number]>;
 }
 
 /**

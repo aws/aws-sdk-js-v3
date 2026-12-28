@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import { ListPartsCommand, ListPartsCommandInput, ListPartsCommandOutput } from "../commands/ListPartsCommand";
 import { GlacierClient } from "../GlacierClient";
@@ -13,8 +13,9 @@ export const paginateListParts: (
   config: GlacierPaginationConfiguration,
   input: ListPartsCommandInput,
   ...rest: any[]
-) => Paginator<ListPartsCommandOutput> = createPaginator<
+) => ItemsPaginator<ListPartsCommandOutput, NonNullable<ListPartsCommandOutput["Parts"]>[number]> = createPaginator<
   GlacierPaginationConfiguration,
   ListPartsCommandInput,
-  ListPartsCommandOutput
->(GlacierClient, ListPartsCommand, "marker", "Marker", "limit");
+  ListPartsCommandOutput,
+  NonNullable<ListPartsCommandOutput["Parts"]>[number]
+>(GlacierClient, ListPartsCommand, "marker", "Marker", "limit", "Parts");

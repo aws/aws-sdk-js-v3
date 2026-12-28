@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   DescribeNetworkInterfacePermissionsCommand,
@@ -17,8 +17,9 @@ export const paginateDescribeNetworkInterfacePermissions: (
   config: EC2PaginationConfiguration,
   input: DescribeNetworkInterfacePermissionsCommandInput,
   ...rest: any[]
-) => Paginator<DescribeNetworkInterfacePermissionsCommandOutput> = createPaginator<
+) => ItemsPaginator<DescribeNetworkInterfacePermissionsCommandOutput, NonNullable<DescribeNetworkInterfacePermissionsCommandOutput["NetworkInterfacePermissions"]>[number]> = createPaginator<
   EC2PaginationConfiguration,
   DescribeNetworkInterfacePermissionsCommandInput,
-  DescribeNetworkInterfacePermissionsCommandOutput
->(EC2Client, DescribeNetworkInterfacePermissionsCommand, "NextToken", "NextToken", "MaxResults");
+  DescribeNetworkInterfacePermissionsCommandOutput,
+  NonNullable<DescribeNetworkInterfacePermissionsCommandOutput["NetworkInterfacePermissions"]>[number]
+>(EC2Client, DescribeNetworkInterfacePermissionsCommand, "NextToken", "NextToken", "MaxResults", "NetworkInterfacePermissions");

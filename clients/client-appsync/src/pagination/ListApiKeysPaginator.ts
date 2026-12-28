@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import { AppSyncClient } from "../AppSyncClient";
 import { ListApiKeysCommand, ListApiKeysCommandInput, ListApiKeysCommandOutput } from "../commands/ListApiKeysCommand";
@@ -13,8 +13,9 @@ export const paginateListApiKeys: (
   config: AppSyncPaginationConfiguration,
   input: ListApiKeysCommandInput,
   ...rest: any[]
-) => Paginator<ListApiKeysCommandOutput> = createPaginator<
+) => ItemsPaginator<ListApiKeysCommandOutput, NonNullable<ListApiKeysCommandOutput["apiKeys"]>[number]> = createPaginator<
   AppSyncPaginationConfiguration,
   ListApiKeysCommandInput,
-  ListApiKeysCommandOutput
->(AppSyncClient, ListApiKeysCommand, "nextToken", "nextToken", "maxResults");
+  ListApiKeysCommandOutput,
+  NonNullable<ListApiKeysCommandOutput["apiKeys"]>[number]
+>(AppSyncClient, ListApiKeysCommand, "nextToken", "nextToken", "maxResults", "apiKeys");

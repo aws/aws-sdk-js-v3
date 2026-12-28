@@ -54,9 +54,9 @@
     "@aws-sdk/credential-provider-web-identity": "workspace:^3.973.2",
     "@aws-sdk/nested-clients": "workspace:^3.998.10",
     "@aws-sdk/types": "workspace:^3.975.2",
-    "@smithy/core": "^3.43.2",
+    "@smithy/core": "^3.44.0",
     "@smithy/credential-provider-imds": "^4.6.0",
-    "@smithy/types": "^4.21.0",
+    "@smithy/types": "^4.22.0",
     "tslib": "^2.6.2"
   },
   "devDependencies": {

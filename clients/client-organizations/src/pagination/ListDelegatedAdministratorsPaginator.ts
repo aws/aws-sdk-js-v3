@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListDelegatedAdministratorsCommand,
@@ -17,8 +17,9 @@ export const paginateListDelegatedAdministrators: (
   config: OrganizationsPaginationConfiguration,
   input: ListDelegatedAdministratorsCommandInput,
   ...rest: any[]
-) => Paginator<ListDelegatedAdministratorsCommandOutput> = createPaginator<
+) => ItemsPaginator<ListDelegatedAdministratorsCommandOutput, NonNullable<ListDelegatedAdministratorsCommandOutput["DelegatedAdministrators"]>[number]> = createPaginator<
   OrganizationsPaginationConfiguration,
   ListDelegatedAdministratorsCommandInput,
-  ListDelegatedAdministratorsCommandOutput
->(OrganizationsClient, ListDelegatedAdministratorsCommand, "NextToken", "NextToken", "MaxResults");
+  ListDelegatedAdministratorsCommandOutput,
+  NonNullable<ListDelegatedAdministratorsCommandOutput["DelegatedAdministrators"]>[number]
+>(OrganizationsClient, ListDelegatedAdministratorsCommand, "NextToken", "NextToken", "MaxResults", "DelegatedAdministrators");

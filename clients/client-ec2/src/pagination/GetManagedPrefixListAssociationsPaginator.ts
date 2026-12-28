@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   GetManagedPrefixListAssociationsCommand,
@@ -17,8 +17,9 @@ export const paginateGetManagedPrefixListAssociations: (
   config: EC2PaginationConfiguration,
   input: GetManagedPrefixListAssociationsCommandInput,
   ...rest: any[]
-) => Paginator<GetManagedPrefixListAssociationsCommandOutput> = createPaginator<
+) => ItemsPaginator<GetManagedPrefixListAssociationsCommandOutput, NonNullable<GetManagedPrefixListAssociationsCommandOutput["PrefixListAssociations"]>[number]> = createPaginator<
   EC2PaginationConfiguration,
   GetManagedPrefixListAssociationsCommandInput,
-  GetManagedPrefixListAssociationsCommandOutput
->(EC2Client, GetManagedPrefixListAssociationsCommand, "NextToken", "NextToken", "MaxResults");
+  GetManagedPrefixListAssociationsCommandOutput,
+  NonNullable<GetManagedPrefixListAssociationsCommandOutput["PrefixListAssociations"]>[number]
+>(EC2Client, GetManagedPrefixListAssociationsCommand, "NextToken", "NextToken", "MaxResults", "PrefixListAssociations");

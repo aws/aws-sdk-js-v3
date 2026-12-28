@@ -2,9 +2,9 @@
 import { createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
-  Paginator,
 } from "@smithy/types";
 
 import {
@@ -313,7 +313,7 @@ export interface Scheduler {
   paginateListScheduleGroups(
     args?: ListScheduleGroupsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListScheduleGroupsCommandOutput>;
+  ): ItemsPaginator<ListScheduleGroupsCommandOutput, NonNullable<ListScheduleGroupsCommandOutput["ScheduleGroups"]>[number]>;
 
   /**
    * @see {@link ListSchedulesCommand}
@@ -324,7 +324,7 @@ export interface Scheduler {
   paginateListSchedules(
     args?: ListSchedulesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListSchedulesCommandOutput>;
+  ): ItemsPaginator<ListSchedulesCommandOutput, NonNullable<ListSchedulesCommandOutput["Schedules"]>[number]>;
 }
 
 /**

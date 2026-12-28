@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   DescribeTopicPartitionsCommand,
@@ -17,8 +17,9 @@ export const paginateDescribeTopicPartitions: (
   config: KafkaPaginationConfiguration,
   input: DescribeTopicPartitionsCommandInput,
   ...rest: any[]
-) => Paginator<DescribeTopicPartitionsCommandOutput> = createPaginator<
+) => ItemsPaginator<DescribeTopicPartitionsCommandOutput, NonNullable<DescribeTopicPartitionsCommandOutput["Partitions"]>[number]> = createPaginator<
   KafkaPaginationConfiguration,
   DescribeTopicPartitionsCommandInput,
-  DescribeTopicPartitionsCommandOutput
->(KafkaClient, DescribeTopicPartitionsCommand, "NextToken", "NextToken", "MaxResults");
+  DescribeTopicPartitionsCommandOutput,
+  NonNullable<DescribeTopicPartitionsCommandOutput["Partitions"]>[number]
+>(KafkaClient, DescribeTopicPartitionsCommand, "NextToken", "NextToken", "MaxResults", "Partitions");

@@ -2,9 +2,9 @@
 import { createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
-  Paginator,
 } from "@smithy/types";
 
 import { BackupSearchClient } from "./BackupSearchClient";
@@ -317,7 +317,7 @@ export interface BackupSearch {
   paginateListSearchJobBackups(
     args: ListSearchJobBackupsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListSearchJobBackupsCommandOutput>;
+  ): ItemsPaginator<ListSearchJobBackupsCommandOutput, NonNullable<ListSearchJobBackupsCommandOutput["Results"]>[number]>;
 
   /**
    * @see {@link ListSearchJobResultsCommand}
@@ -328,7 +328,7 @@ export interface BackupSearch {
   paginateListSearchJobResults(
     args: ListSearchJobResultsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListSearchJobResultsCommandOutput>;
+  ): ItemsPaginator<ListSearchJobResultsCommandOutput, NonNullable<ListSearchJobResultsCommandOutput["Results"]>[number]>;
 
   /**
    * @see {@link ListSearchJobsCommand}
@@ -339,7 +339,7 @@ export interface BackupSearch {
   paginateListSearchJobs(
     args?: ListSearchJobsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListSearchJobsCommandOutput>;
+  ): ItemsPaginator<ListSearchJobsCommandOutput, NonNullable<ListSearchJobsCommandOutput["SearchJobs"]>[number]>;
 
   /**
    * @see {@link ListSearchResultExportJobsCommand}
@@ -350,7 +350,7 @@ export interface BackupSearch {
   paginateListSearchResultExportJobs(
     args?: ListSearchResultExportJobsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListSearchResultExportJobsCommandOutput>;
+  ): ItemsPaginator<ListSearchResultExportJobsCommandOutput, NonNullable<ListSearchResultExportJobsCommandOutput["ExportJobs"]>[number]>;
 }
 
 /**

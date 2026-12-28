@@ -2,9 +2,9 @@
 import { createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
-  Paginator,
 } from "@smithy/types";
 
 import {
@@ -4600,7 +4600,7 @@ export interface DataZone {
   paginateListAccountPools(
     args: ListAccountPoolsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListAccountPoolsCommandOutput>;
+  ): ItemsPaginator<ListAccountPoolsCommandOutput, NonNullable<ListAccountPoolsCommandOutput["items"]>[number]>;
 
   /**
    * @see {@link ListAccountsInAccountPoolCommand}
@@ -4611,7 +4611,7 @@ export interface DataZone {
   paginateListAccountsInAccountPool(
     args: ListAccountsInAccountPoolCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListAccountsInAccountPoolCommandOutput>;
+  ): ItemsPaginator<ListAccountsInAccountPoolCommandOutput, NonNullable<ListAccountsInAccountPoolCommandOutput["items"]>[number]>;
 
   /**
    * @see {@link ListAssetFiltersCommand}
@@ -4622,7 +4622,7 @@ export interface DataZone {
   paginateListAssetFilters(
     args: ListAssetFiltersCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListAssetFiltersCommandOutput>;
+  ): ItemsPaginator<ListAssetFiltersCommandOutput, NonNullable<ListAssetFiltersCommandOutput["items"]>[number]>;
 
   /**
    * @see {@link ListAssetRevisionsCommand}
@@ -4633,7 +4633,7 @@ export interface DataZone {
   paginateListAssetRevisions(
     args: ListAssetRevisionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListAssetRevisionsCommandOutput>;
+  ): ItemsPaginator<ListAssetRevisionsCommandOutput, NonNullable<ListAssetRevisionsCommandOutput["items"]>[number]>;
 
   /**
    * @see {@link ListConnectionsCommand}
@@ -4644,7 +4644,7 @@ export interface DataZone {
   paginateListConnections(
     args: ListConnectionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListConnectionsCommandOutput>;
+  ): ItemsPaginator<ListConnectionsCommandOutput, NonNullable<ListConnectionsCommandOutput["items"]>[number]>;
 
   /**
    * @see {@link ListDataProductRevisionsCommand}
@@ -4655,7 +4655,7 @@ export interface DataZone {
   paginateListDataProductRevisions(
     args: ListDataProductRevisionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListDataProductRevisionsCommandOutput>;
+  ): ItemsPaginator<ListDataProductRevisionsCommandOutput, NonNullable<ListDataProductRevisionsCommandOutput["items"]>[number]>;
 
   /**
    * @see {@link ListDataSourceRunActivitiesCommand}
@@ -4666,7 +4666,7 @@ export interface DataZone {
   paginateListDataSourceRunActivities(
     args: ListDataSourceRunActivitiesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListDataSourceRunActivitiesCommandOutput>;
+  ): ItemsPaginator<ListDataSourceRunActivitiesCommandOutput, NonNullable<ListDataSourceRunActivitiesCommandOutput["items"]>[number]>;
 
   /**
    * @see {@link ListDataSourceRunsCommand}
@@ -4677,7 +4677,7 @@ export interface DataZone {
   paginateListDataSourceRuns(
     args: ListDataSourceRunsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListDataSourceRunsCommandOutput>;
+  ): ItemsPaginator<ListDataSourceRunsCommandOutput, NonNullable<ListDataSourceRunsCommandOutput["items"]>[number]>;
 
   /**
    * @see {@link ListDataSourcesCommand}
@@ -4688,7 +4688,7 @@ export interface DataZone {
   paginateListDataSources(
     args: ListDataSourcesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListDataSourcesCommandOutput>;
+  ): ItemsPaginator<ListDataSourcesCommandOutput, NonNullable<ListDataSourcesCommandOutput["items"]>[number]>;
 
   /**
    * @see {@link ListDesignationsCommand}
@@ -4699,7 +4699,7 @@ export interface DataZone {
   paginateListDesignations(
     args: ListDesignationsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListDesignationsCommandOutput>;
+  ): ItemsPaginator<ListDesignationsCommandOutput, NonNullable<ListDesignationsCommandOutput["items"]>[number]>;
 
   /**
    * @see {@link ListDomainsCommand}
@@ -4710,7 +4710,7 @@ export interface DataZone {
   paginateListDomains(
     args?: ListDomainsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListDomainsCommandOutput>;
+  ): ItemsPaginator<ListDomainsCommandOutput, NonNullable<ListDomainsCommandOutput["items"]>[number]>;
 
   /**
    * @see {@link ListDomainUnitsForParentCommand}
@@ -4721,7 +4721,7 @@ export interface DataZone {
   paginateListDomainUnitsForParent(
     args: ListDomainUnitsForParentCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListDomainUnitsForParentCommandOutput>;
+  ): ItemsPaginator<ListDomainUnitsForParentCommandOutput, NonNullable<ListDomainUnitsForParentCommandOutput["items"]>[number]>;
 
   /**
    * @see {@link ListEntityOwnersCommand}
@@ -4732,7 +4732,7 @@ export interface DataZone {
   paginateListEntityOwners(
     args: ListEntityOwnersCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListEntityOwnersCommandOutput>;
+  ): ItemsPaginator<ListEntityOwnersCommandOutput, NonNullable<ListEntityOwnersCommandOutput["owners"]>[number]>;
 
   /**
    * @see {@link ListEnvironmentActionsCommand}
@@ -4743,7 +4743,7 @@ export interface DataZone {
   paginateListEnvironmentActions(
     args: ListEnvironmentActionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListEnvironmentActionsCommandOutput>;
+  ): ItemsPaginator<ListEnvironmentActionsCommandOutput, NonNullable<ListEnvironmentActionsCommandOutput["items"]>[number]>;
 
   /**
    * @see {@link ListEnvironmentBlueprintConfigurationsCommand}
@@ -4754,7 +4754,7 @@ export interface DataZone {
   paginateListEnvironmentBlueprintConfigurations(
     args: ListEnvironmentBlueprintConfigurationsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListEnvironmentBlueprintConfigurationsCommandOutput>;
+  ): ItemsPaginator<ListEnvironmentBlueprintConfigurationsCommandOutput, NonNullable<ListEnvironmentBlueprintConfigurationsCommandOutput["items"]>[number]>;
 
   /**
    * @see {@link ListEnvironmentBlueprintsCommand}
@@ -4765,7 +4765,7 @@ export interface DataZone {
   paginateListEnvironmentBlueprints(
     args: ListEnvironmentBlueprintsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListEnvironmentBlueprintsCommandOutput>;
+  ): ItemsPaginator<ListEnvironmentBlueprintsCommandOutput, NonNullable<ListEnvironmentBlueprintsCommandOutput["items"]>[number]>;
 
   /**
    * @see {@link ListEnvironmentProfilesCommand}
@@ -4776,7 +4776,7 @@ export interface DataZone {
   paginateListEnvironmentProfiles(
     args: ListEnvironmentProfilesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListEnvironmentProfilesCommandOutput>;
+  ): ItemsPaginator<ListEnvironmentProfilesCommandOutput, NonNullable<ListEnvironmentProfilesCommandOutput["items"]>[number]>;
 
   /**
    * @see {@link ListEnvironmentsCommand}
@@ -4787,7 +4787,7 @@ export interface DataZone {
   paginateListEnvironments(
     args: ListEnvironmentsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListEnvironmentsCommandOutput>;
+  ): ItemsPaginator<ListEnvironmentsCommandOutput, NonNullable<ListEnvironmentsCommandOutput["items"]>[number]>;
 
   /**
    * @see {@link ListJobRunsCommand}
@@ -4798,7 +4798,7 @@ export interface DataZone {
   paginateListJobRuns(
     args: ListJobRunsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListJobRunsCommandOutput>;
+  ): ItemsPaginator<ListJobRunsCommandOutput, NonNullable<ListJobRunsCommandOutput["items"]>[number]>;
 
   /**
    * @see {@link ListLineageEventsCommand}
@@ -4809,7 +4809,7 @@ export interface DataZone {
   paginateListLineageEvents(
     args: ListLineageEventsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListLineageEventsCommandOutput>;
+  ): ItemsPaginator<ListLineageEventsCommandOutput, NonNullable<ListLineageEventsCommandOutput["items"]>[number]>;
 
   /**
    * @see {@link ListLineageNodeHistoryCommand}
@@ -4820,7 +4820,7 @@ export interface DataZone {
   paginateListLineageNodeHistory(
     args: ListLineageNodeHistoryCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListLineageNodeHistoryCommandOutput>;
+  ): ItemsPaginator<ListLineageNodeHistoryCommandOutput, NonNullable<ListLineageNodeHistoryCommandOutput["nodes"]>[number]>;
 
   /**
    * @see {@link ListMetadataGenerationRunsCommand}
@@ -4831,7 +4831,7 @@ export interface DataZone {
   paginateListMetadataGenerationRuns(
     args: ListMetadataGenerationRunsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListMetadataGenerationRunsCommandOutput>;
+  ): ItemsPaginator<ListMetadataGenerationRunsCommandOutput, NonNullable<ListMetadataGenerationRunsCommandOutput["items"]>[number]>;
 
   /**
    * @see {@link ListNotebookRunsCommand}
@@ -4842,7 +4842,7 @@ export interface DataZone {
   paginateListNotebookRuns(
     args: ListNotebookRunsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListNotebookRunsCommandOutput>;
+  ): ItemsPaginator<ListNotebookRunsCommandOutput, NonNullable<ListNotebookRunsCommandOutput["items"]>[number]>;
 
   /**
    * @see {@link ListNotebooksCommand}
@@ -4853,7 +4853,7 @@ export interface DataZone {
   paginateListNotebooks(
     args: ListNotebooksCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListNotebooksCommandOutput>;
+  ): ItemsPaginator<ListNotebooksCommandOutput, NonNullable<ListNotebooksCommandOutput["items"]>[number]>;
 
   /**
    * @see {@link ListNotificationsCommand}
@@ -4864,7 +4864,7 @@ export interface DataZone {
   paginateListNotifications(
     args: ListNotificationsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListNotificationsCommandOutput>;
+  ): ItemsPaginator<ListNotificationsCommandOutput, NonNullable<ListNotificationsCommandOutput["notifications"]>[number]>;
 
   /**
    * @see {@link ListPolicyGrantsCommand}
@@ -4875,7 +4875,7 @@ export interface DataZone {
   paginateListPolicyGrants(
     args: ListPolicyGrantsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListPolicyGrantsCommandOutput>;
+  ): ItemsPaginator<ListPolicyGrantsCommandOutput, NonNullable<ListPolicyGrantsCommandOutput["grantList"]>[number]>;
 
   /**
    * @see {@link ListProjectMembershipsCommand}
@@ -4886,7 +4886,7 @@ export interface DataZone {
   paginateListProjectMemberships(
     args: ListProjectMembershipsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListProjectMembershipsCommandOutput>;
+  ): ItemsPaginator<ListProjectMembershipsCommandOutput, NonNullable<ListProjectMembershipsCommandOutput["members"]>[number]>;
 
   /**
    * @see {@link ListProjectProfilesCommand}
@@ -4897,7 +4897,7 @@ export interface DataZone {
   paginateListProjectProfiles(
     args: ListProjectProfilesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListProjectProfilesCommandOutput>;
+  ): ItemsPaginator<ListProjectProfilesCommandOutput, NonNullable<ListProjectProfilesCommandOutput["items"]>[number]>;
 
   /**
    * @see {@link ListProjectsCommand}
@@ -4908,7 +4908,7 @@ export interface DataZone {
   paginateListProjects(
     args: ListProjectsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListProjectsCommandOutput>;
+  ): ItemsPaginator<ListProjectsCommandOutput, NonNullable<ListProjectsCommandOutput["items"]>[number]>;
 
   /**
    * @see {@link ListRulesCommand}
@@ -4919,7 +4919,7 @@ export interface DataZone {
   paginateListRules(
     args: ListRulesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListRulesCommandOutput>;
+  ): ItemsPaginator<ListRulesCommandOutput, NonNullable<ListRulesCommandOutput["items"]>[number]>;
 
   /**
    * @see {@link ListSubscriptionGrantsCommand}
@@ -4930,7 +4930,7 @@ export interface DataZone {
   paginateListSubscriptionGrants(
     args: ListSubscriptionGrantsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListSubscriptionGrantsCommandOutput>;
+  ): ItemsPaginator<ListSubscriptionGrantsCommandOutput, NonNullable<ListSubscriptionGrantsCommandOutput["items"]>[number]>;
 
   /**
    * @see {@link ListSubscriptionRequestsCommand}
@@ -4941,7 +4941,7 @@ export interface DataZone {
   paginateListSubscriptionRequests(
     args: ListSubscriptionRequestsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListSubscriptionRequestsCommandOutput>;
+  ): ItemsPaginator<ListSubscriptionRequestsCommandOutput, NonNullable<ListSubscriptionRequestsCommandOutput["items"]>[number]>;
 
   /**
    * @see {@link ListSubscriptionsCommand}
@@ -4952,7 +4952,7 @@ export interface DataZone {
   paginateListSubscriptions(
     args: ListSubscriptionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListSubscriptionsCommandOutput>;
+  ): ItemsPaginator<ListSubscriptionsCommandOutput, NonNullable<ListSubscriptionsCommandOutput["items"]>[number]>;
 
   /**
    * @see {@link ListSubscriptionTargetsCommand}
@@ -4963,7 +4963,7 @@ export interface DataZone {
   paginateListSubscriptionTargets(
     args: ListSubscriptionTargetsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListSubscriptionTargetsCommandOutput>;
+  ): ItemsPaginator<ListSubscriptionTargetsCommandOutput, NonNullable<ListSubscriptionTargetsCommandOutput["items"]>[number]>;
 
   /**
    * @see {@link ListTimeSeriesDataPointsCommand}
@@ -4974,7 +4974,7 @@ export interface DataZone {
   paginateListTimeSeriesDataPoints(
     args: ListTimeSeriesDataPointsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListTimeSeriesDataPointsCommandOutput>;
+  ): ItemsPaginator<ListTimeSeriesDataPointsCommandOutput, NonNullable<ListTimeSeriesDataPointsCommandOutput["items"]>[number]>;
 
   /**
    * @see {@link QueryGraphCommand}
@@ -4985,7 +4985,7 @@ export interface DataZone {
   paginateQueryGraph(
     args: QueryGraphCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<QueryGraphCommandOutput>;
+  ): ItemsPaginator<QueryGraphCommandOutput, NonNullable<QueryGraphCommandOutput["items"]>[number]>;
 
   /**
    * @see {@link SearchCommand}
@@ -4996,7 +4996,7 @@ export interface DataZone {
   paginateSearch(
     args: SearchCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<SearchCommandOutput>;
+  ): ItemsPaginator<SearchCommandOutput, NonNullable<SearchCommandOutput["items"]>[number]>;
 
   /**
    * @see {@link SearchGroupProfilesCommand}
@@ -5007,7 +5007,7 @@ export interface DataZone {
   paginateSearchGroupProfiles(
     args: SearchGroupProfilesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<SearchGroupProfilesCommandOutput>;
+  ): ItemsPaginator<SearchGroupProfilesCommandOutput, NonNullable<SearchGroupProfilesCommandOutput["items"]>[number]>;
 
   /**
    * @see {@link SearchListingsCommand}
@@ -5018,7 +5018,7 @@ export interface DataZone {
   paginateSearchListings(
     args: SearchListingsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<SearchListingsCommandOutput>;
+  ): ItemsPaginator<SearchListingsCommandOutput, NonNullable<SearchListingsCommandOutput["items"]>[number]>;
 
   /**
    * @see {@link SearchTypesCommand}
@@ -5029,7 +5029,7 @@ export interface DataZone {
   paginateSearchTypes(
     args: SearchTypesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<SearchTypesCommandOutput>;
+  ): ItemsPaginator<SearchTypesCommandOutput, NonNullable<SearchTypesCommandOutput["items"]>[number]>;
 
   /**
    * @see {@link SearchUserProfilesCommand}
@@ -5040,7 +5040,7 @@ export interface DataZone {
   paginateSearchUserProfiles(
     args: SearchUserProfilesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<SearchUserProfilesCommandOutput>;
+  ): ItemsPaginator<SearchUserProfilesCommandOutput, NonNullable<SearchUserProfilesCommandOutput["items"]>[number]>;
 }
 
 /**

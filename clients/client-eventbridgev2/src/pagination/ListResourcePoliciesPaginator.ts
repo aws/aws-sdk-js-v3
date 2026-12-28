@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListResourcePoliciesCommand,
@@ -17,8 +17,9 @@ export const paginateListResourcePolicies: (
   config: EventBridgeV2PaginationConfiguration,
   input: ListResourcePoliciesCommandInput,
   ...rest: any[]
-) => Paginator<ListResourcePoliciesCommandOutput> = createPaginator<
+) => ItemsPaginator<ListResourcePoliciesCommandOutput, NonNullable<ListResourcePoliciesCommandOutput["PolicySummaries"]>[number]> = createPaginator<
   EventBridgeV2PaginationConfiguration,
   ListResourcePoliciesCommandInput,
-  ListResourcePoliciesCommandOutput
->(EventBridgeV2Client, ListResourcePoliciesCommand, "NextToken", "NextToken", "MaxResults");
+  ListResourcePoliciesCommandOutput,
+  NonNullable<ListResourcePoliciesCommandOutput["PolicySummaries"]>[number]
+>(EventBridgeV2Client, ListResourcePoliciesCommand, "NextToken", "NextToken", "MaxResults", "PolicySummaries");

@@ -2,9 +2,9 @@
 import { createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
-  Paginator,
 } from "@smithy/types";
 
 import {
@@ -471,7 +471,7 @@ export interface PCS {
   paginateListClusters(
     args?: ListClustersCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListClustersCommandOutput>;
+  ): ItemsPaginator<ListClustersCommandOutput, NonNullable<ListClustersCommandOutput["clusters"]>[number]>;
 
   /**
    * @see {@link ListComputeNodeGroupsCommand}
@@ -482,7 +482,7 @@ export interface PCS {
   paginateListComputeNodeGroups(
     args: ListComputeNodeGroupsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListComputeNodeGroupsCommandOutput>;
+  ): ItemsPaginator<ListComputeNodeGroupsCommandOutput, NonNullable<ListComputeNodeGroupsCommandOutput["computeNodeGroups"]>[number]>;
 
   /**
    * @see {@link ListQueuesCommand}
@@ -493,7 +493,7 @@ export interface PCS {
   paginateListQueues(
     args: ListQueuesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListQueuesCommandOutput>;
+  ): ItemsPaginator<ListQueuesCommandOutput, NonNullable<ListQueuesCommandOutput["queues"]>[number]>;
 }
 
 /**

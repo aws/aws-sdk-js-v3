@@ -2,9 +2,9 @@
 import { createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
-  Paginator,
 } from "@smithy/types";
 
 import {
@@ -565,7 +565,7 @@ export interface ResourceGroups {
   paginateListGroupingStatuses(
     args: ListGroupingStatusesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListGroupingStatusesCommandOutput>;
+  ): ItemsPaginator<ListGroupingStatusesCommandOutput, NonNullable<ListGroupingStatusesCommandOutput["GroupingStatuses"]>[number]>;
 
   /**
    * @see {@link ListGroupResourcesCommand}
@@ -576,7 +576,7 @@ export interface ResourceGroups {
   paginateListGroupResources(
     args?: ListGroupResourcesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListGroupResourcesCommandOutput>;
+  ): ItemsPaginator<ListGroupResourcesCommandOutput, NonNullable<ListGroupResourcesCommandOutput["ResourceIdentifiers"]>[number]>;
 
   /**
    * @see {@link ListGroupsCommand}
@@ -587,7 +587,7 @@ export interface ResourceGroups {
   paginateListGroups(
     args?: ListGroupsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListGroupsCommandOutput>;
+  ): ItemsPaginator<ListGroupsCommandOutput, NonNullable<ListGroupsCommandOutput["GroupIdentifiers"]>[number]>;
 
   /**
    * @see {@link ListTagSyncTasksCommand}
@@ -598,7 +598,7 @@ export interface ResourceGroups {
   paginateListTagSyncTasks(
     args?: ListTagSyncTasksCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListTagSyncTasksCommandOutput>;
+  ): ItemsPaginator<ListTagSyncTasksCommandOutput, NonNullable<ListTagSyncTasksCommandOutput["TagSyncTasks"]>[number]>;
 
   /**
    * @see {@link SearchResourcesCommand}
@@ -609,7 +609,7 @@ export interface ResourceGroups {
   paginateSearchResources(
     args: SearchResourcesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<SearchResourcesCommandOutput>;
+  ): ItemsPaginator<SearchResourcesCommandOutput, NonNullable<SearchResourcesCommandOutput["ResourceIdentifiers"]>[number]>;
 }
 
 /**

@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListMonitorsCommand,
@@ -17,8 +17,9 @@ export const paginateListMonitors: (
   config: DeadlinePaginationConfiguration,
   input: ListMonitorsCommandInput,
   ...rest: any[]
-) => Paginator<ListMonitorsCommandOutput> = createPaginator<
+) => ItemsPaginator<ListMonitorsCommandOutput, NonNullable<ListMonitorsCommandOutput["monitors"]>[number]> = createPaginator<
   DeadlinePaginationConfiguration,
   ListMonitorsCommandInput,
-  ListMonitorsCommandOutput
->(DeadlineClient, ListMonitorsCommand, "nextToken", "nextToken", "maxResults");
+  ListMonitorsCommandOutput,
+  NonNullable<ListMonitorsCommandOutput["monitors"]>[number]
+>(DeadlineClient, ListMonitorsCommand, "nextToken", "nextToken", "maxResults", "monitors");

@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import { CleanRoomsClient } from "../CleanRoomsClient";
 import {
@@ -17,8 +17,9 @@ export const paginateListPrivacyBudgetTemplates: (
   config: CleanRoomsPaginationConfiguration,
   input: ListPrivacyBudgetTemplatesCommandInput,
   ...rest: any[]
-) => Paginator<ListPrivacyBudgetTemplatesCommandOutput> = createPaginator<
+) => ItemsPaginator<ListPrivacyBudgetTemplatesCommandOutput, NonNullable<ListPrivacyBudgetTemplatesCommandOutput["privacyBudgetTemplateSummaries"]>[number]> = createPaginator<
   CleanRoomsPaginationConfiguration,
   ListPrivacyBudgetTemplatesCommandInput,
-  ListPrivacyBudgetTemplatesCommandOutput
->(CleanRoomsClient, ListPrivacyBudgetTemplatesCommand, "nextToken", "nextToken", "maxResults");
+  ListPrivacyBudgetTemplatesCommandOutput,
+  NonNullable<ListPrivacyBudgetTemplatesCommandOutput["privacyBudgetTemplateSummaries"]>[number]
+>(CleanRoomsClient, ListPrivacyBudgetTemplatesCommand, "nextToken", "nextToken", "maxResults", "privacyBudgetTemplateSummaries");

@@ -84,8 +84,8 @@
     "@aws-sdk/client-dynamodb": "workspace:^3.1197.0",
     "@aws-sdk/core": "workspace:^3.982.2",
     "@aws-sdk/util-dynamodb": "workspace:^3.996.11",
-    "@smithy/core": "^3.43.2",
-    "@smithy/types": "^4.21.0",
+    "@smithy/core": "^3.44.0",
+    "@smithy/types": "^4.22.0",
     "tslib": "^2.6.2"
   },
   "devDependencies": {

@@ -2,9 +2,9 @@
 import { createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
-  Paginator,
 } from "@smithy/types";
 
 import { CodeCatalystClient } from "./CodeCatalystClient";
@@ -925,7 +925,7 @@ export interface CodeCatalyst {
   paginateListAccessTokens(
     args?: ListAccessTokensCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListAccessTokensCommandOutput>;
+  ): ItemsPaginator<ListAccessTokensCommandOutput, NonNullable<ListAccessTokensCommandOutput["items"]>[number]>;
 
   /**
    * @see {@link ListDevEnvironmentsCommand}
@@ -936,7 +936,7 @@ export interface CodeCatalyst {
   paginateListDevEnvironments(
     args: ListDevEnvironmentsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListDevEnvironmentsCommandOutput>;
+  ): ItemsPaginator<ListDevEnvironmentsCommandOutput, NonNullable<ListDevEnvironmentsCommandOutput["items"]>[number]>;
 
   /**
    * @see {@link ListDevEnvironmentSessionsCommand}
@@ -947,7 +947,7 @@ export interface CodeCatalyst {
   paginateListDevEnvironmentSessions(
     args: ListDevEnvironmentSessionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListDevEnvironmentSessionsCommandOutput>;
+  ): ItemsPaginator<ListDevEnvironmentSessionsCommandOutput, NonNullable<ListDevEnvironmentSessionsCommandOutput["items"]>[number]>;
 
   /**
    * @see {@link ListEventLogsCommand}
@@ -958,7 +958,7 @@ export interface CodeCatalyst {
   paginateListEventLogs(
     args: ListEventLogsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListEventLogsCommandOutput>;
+  ): ItemsPaginator<ListEventLogsCommandOutput, NonNullable<ListEventLogsCommandOutput["items"]>[number]>;
 
   /**
    * @see {@link ListProjectsCommand}
@@ -969,7 +969,7 @@ export interface CodeCatalyst {
   paginateListProjects(
     args: ListProjectsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListProjectsCommandOutput>;
+  ): ItemsPaginator<ListProjectsCommandOutput, NonNullable<ListProjectsCommandOutput["items"]>[number]>;
 
   /**
    * @see {@link ListSourceRepositoriesCommand}
@@ -980,7 +980,7 @@ export interface CodeCatalyst {
   paginateListSourceRepositories(
     args: ListSourceRepositoriesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListSourceRepositoriesCommandOutput>;
+  ): ItemsPaginator<ListSourceRepositoriesCommandOutput, NonNullable<ListSourceRepositoriesCommandOutput["items"]>[number]>;
 
   /**
    * @see {@link ListSourceRepositoryBranchesCommand}
@@ -991,7 +991,7 @@ export interface CodeCatalyst {
   paginateListSourceRepositoryBranches(
     args: ListSourceRepositoryBranchesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListSourceRepositoryBranchesCommandOutput>;
+  ): ItemsPaginator<ListSourceRepositoryBranchesCommandOutput, NonNullable<ListSourceRepositoryBranchesCommandOutput["items"]>[number]>;
 
   /**
    * @see {@link ListSpacesCommand}
@@ -1002,7 +1002,7 @@ export interface CodeCatalyst {
   paginateListSpaces(
     args?: ListSpacesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListSpacesCommandOutput>;
+  ): ItemsPaginator<ListSpacesCommandOutput, NonNullable<ListSpacesCommandOutput["items"]>[number]>;
 
   /**
    * @see {@link ListWorkflowRunsCommand}
@@ -1013,7 +1013,7 @@ export interface CodeCatalyst {
   paginateListWorkflowRuns(
     args: ListWorkflowRunsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListWorkflowRunsCommandOutput>;
+  ): ItemsPaginator<ListWorkflowRunsCommandOutput, NonNullable<ListWorkflowRunsCommandOutput["items"]>[number]>;
 
   /**
    * @see {@link ListWorkflowsCommand}
@@ -1024,7 +1024,7 @@ export interface CodeCatalyst {
   paginateListWorkflows(
     args: ListWorkflowsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListWorkflowsCommandOutput>;
+  ): ItemsPaginator<ListWorkflowsCommandOutput, NonNullable<ListWorkflowsCommandOutput["items"]>[number]>;
 }
 
 /**

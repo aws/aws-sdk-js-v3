@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListLinkedWhatsAppBusinessAccountsCommand,
@@ -17,8 +17,9 @@ export const paginateListLinkedWhatsAppBusinessAccounts: (
   config: SocialMessagingPaginationConfiguration,
   input: ListLinkedWhatsAppBusinessAccountsCommandInput,
   ...rest: any[]
-) => Paginator<ListLinkedWhatsAppBusinessAccountsCommandOutput> = createPaginator<
+) => ItemsPaginator<ListLinkedWhatsAppBusinessAccountsCommandOutput, NonNullable<ListLinkedWhatsAppBusinessAccountsCommandOutput["linkedAccounts"]>[number]> = createPaginator<
   SocialMessagingPaginationConfiguration,
   ListLinkedWhatsAppBusinessAccountsCommandInput,
-  ListLinkedWhatsAppBusinessAccountsCommandOutput
->(SocialMessagingClient, ListLinkedWhatsAppBusinessAccountsCommand, "nextToken", "nextToken", "maxResults");
+  ListLinkedWhatsAppBusinessAccountsCommandOutput,
+  NonNullable<ListLinkedWhatsAppBusinessAccountsCommandOutput["linkedAccounts"]>[number]
+>(SocialMessagingClient, ListLinkedWhatsAppBusinessAccountsCommand, "nextToken", "nextToken", "maxResults", "linkedAccounts");

@@ -2,9 +2,9 @@
 import { createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
-  Paginator,
 } from "@smithy/types";
 
 import {
@@ -699,7 +699,7 @@ export interface ComputeOptimizer {
   paginateDescribeRecommendationExportJobs(
     args?: DescribeRecommendationExportJobsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeRecommendationExportJobsCommandOutput>;
+  ): ItemsPaginator<DescribeRecommendationExportJobsCommandOutput, NonNullable<DescribeRecommendationExportJobsCommandOutput["recommendationExportJobs"]>[number]>;
 
   /**
    * @see {@link GetEnrollmentStatusesForOrganizationCommand}
@@ -710,7 +710,7 @@ export interface ComputeOptimizer {
   paginateGetEnrollmentStatusesForOrganization(
     args?: GetEnrollmentStatusesForOrganizationCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<GetEnrollmentStatusesForOrganizationCommandOutput>;
+  ): ItemsPaginator<GetEnrollmentStatusesForOrganizationCommandOutput, NonNullable<GetEnrollmentStatusesForOrganizationCommandOutput["accountEnrollmentStatuses"]>[number]>;
 
   /**
    * @see {@link GetLambdaFunctionRecommendationsCommand}
@@ -721,7 +721,7 @@ export interface ComputeOptimizer {
   paginateGetLambdaFunctionRecommendations(
     args?: GetLambdaFunctionRecommendationsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<GetLambdaFunctionRecommendationsCommandOutput>;
+  ): ItemsPaginator<GetLambdaFunctionRecommendationsCommandOutput, NonNullable<GetLambdaFunctionRecommendationsCommandOutput["lambdaFunctionRecommendations"]>[number]>;
 
   /**
    * @see {@link GetRecommendationPreferencesCommand}
@@ -732,7 +732,7 @@ export interface ComputeOptimizer {
   paginateGetRecommendationPreferences(
     args: GetRecommendationPreferencesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<GetRecommendationPreferencesCommandOutput>;
+  ): ItemsPaginator<GetRecommendationPreferencesCommandOutput, NonNullable<GetRecommendationPreferencesCommandOutput["recommendationPreferencesDetails"]>[number]>;
 
   /**
    * @see {@link GetRecommendationSummariesCommand}
@@ -743,7 +743,7 @@ export interface ComputeOptimizer {
   paginateGetRecommendationSummaries(
     args?: GetRecommendationSummariesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<GetRecommendationSummariesCommandOutput>;
+  ): ItemsPaginator<GetRecommendationSummariesCommandOutput, NonNullable<GetRecommendationSummariesCommandOutput["recommendationSummaries"]>[number]>;
 }
 
 /**

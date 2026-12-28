@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListListenersCommand,
@@ -17,8 +17,9 @@ export const paginateListListeners: (
   config: VPCLatticePaginationConfiguration,
   input: ListListenersCommandInput,
   ...rest: any[]
-) => Paginator<ListListenersCommandOutput> = createPaginator<
+) => ItemsPaginator<ListListenersCommandOutput, NonNullable<ListListenersCommandOutput["items"]>[number]> = createPaginator<
   VPCLatticePaginationConfiguration,
   ListListenersCommandInput,
-  ListListenersCommandOutput
->(VPCLatticeClient, ListListenersCommand, "nextToken", "nextToken", "maxResults");
+  ListListenersCommandOutput,
+  NonNullable<ListListenersCommandOutput["items"]>[number]
+>(VPCLatticeClient, ListListenersCommand, "nextToken", "nextToken", "maxResults", "items");

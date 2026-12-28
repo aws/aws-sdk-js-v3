@@ -2,9 +2,9 @@
 import { createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
-  Paginator,
 } from "@smithy/types";
 
 import {
@@ -362,7 +362,7 @@ export interface SSMQuickSetup {
   paginateListConfigurationManagers(
     args?: ListConfigurationManagersCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListConfigurationManagersCommandOutput>;
+  ): ItemsPaginator<ListConfigurationManagersCommandOutput, NonNullable<ListConfigurationManagersCommandOutput["ConfigurationManagersList"]>[number]>;
 
   /**
    * @see {@link ListConfigurationsCommand}
@@ -373,7 +373,7 @@ export interface SSMQuickSetup {
   paginateListConfigurations(
     args?: ListConfigurationsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListConfigurationsCommandOutput>;
+  ): ItemsPaginator<ListConfigurationsCommandOutput, NonNullable<ListConfigurationsCommandOutput["ConfigurationsList"]>[number]>;
 }
 
 /**

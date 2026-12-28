@@ -2,9 +2,9 @@
 import { createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
-  Paginator,
 } from "@smithy/types";
 
 import {
@@ -619,7 +619,7 @@ export interface EMRContainers {
   paginateListJobRuns(
     args: ListJobRunsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListJobRunsCommandOutput>;
+  ): ItemsPaginator<ListJobRunsCommandOutput, NonNullable<ListJobRunsCommandOutput["jobRuns"]>[number]>;
 
   /**
    * @see {@link ListJobTemplatesCommand}
@@ -630,7 +630,7 @@ export interface EMRContainers {
   paginateListJobTemplates(
     args?: ListJobTemplatesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListJobTemplatesCommandOutput>;
+  ): ItemsPaginator<ListJobTemplatesCommandOutput, NonNullable<ListJobTemplatesCommandOutput["templates"]>[number]>;
 
   /**
    * @see {@link ListManagedEndpointsCommand}
@@ -641,7 +641,7 @@ export interface EMRContainers {
   paginateListManagedEndpoints(
     args: ListManagedEndpointsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListManagedEndpointsCommandOutput>;
+  ): ItemsPaginator<ListManagedEndpointsCommandOutput, NonNullable<ListManagedEndpointsCommandOutput["endpoints"]>[number]>;
 
   /**
    * @see {@link ListSecurityConfigurationsCommand}
@@ -652,7 +652,7 @@ export interface EMRContainers {
   paginateListSecurityConfigurations(
     args?: ListSecurityConfigurationsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListSecurityConfigurationsCommandOutput>;
+  ): ItemsPaginator<ListSecurityConfigurationsCommandOutput, NonNullable<ListSecurityConfigurationsCommandOutput["securityConfigurations"]>[number]>;
 
   /**
    * @see {@link ListVirtualClustersCommand}
@@ -663,7 +663,7 @@ export interface EMRContainers {
   paginateListVirtualClusters(
     args?: ListVirtualClustersCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListVirtualClustersCommandOutput>;
+  ): ItemsPaginator<ListVirtualClustersCommandOutput, NonNullable<ListVirtualClustersCommandOutput["virtualClusters"]>[number]>;
 }
 
 /**

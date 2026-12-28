@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListIterableFormsCommand,
@@ -17,8 +17,9 @@ export const paginateListIterableForms: (
   config: GluePaginationConfiguration,
   input: ListIterableFormsCommandInput,
   ...rest: any[]
-) => Paginator<ListIterableFormsCommandOutput> = createPaginator<
+) => ItemsPaginator<ListIterableFormsCommandOutput, NonNullable<ListIterableFormsCommandOutput["Items"]>[number]> = createPaginator<
   GluePaginationConfiguration,
   ListIterableFormsCommandInput,
-  ListIterableFormsCommandOutput
->(GlueClient, ListIterableFormsCommand, "NextToken", "NextToken", "MaxResults");
+  ListIterableFormsCommandOutput,
+  NonNullable<ListIterableFormsCommandOutput["Items"]>[number]
+>(GlueClient, ListIterableFormsCommand, "NextToken", "NextToken", "MaxResults", "Items");

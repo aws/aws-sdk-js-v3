@@ -2,6 +2,7 @@
 import { type WaiterResult, createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
   Paginator,
@@ -1696,7 +1697,7 @@ export interface SES {
   paginateListIdentities(
     args?: ListIdentitiesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListIdentitiesCommandOutput>;
+  ): ItemsPaginator<ListIdentitiesCommandOutput, NonNullable<ListIdentitiesCommandOutput["Identities"]>[number]>;
 
   /**
    * @see {@link GetIdentityVerificationAttributesCommand}

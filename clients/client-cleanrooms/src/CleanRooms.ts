@@ -2,9 +2,9 @@
 import { createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
-  Paginator,
 } from "@smithy/types";
 
 import { CleanRoomsClient } from "./CleanRoomsClient";
@@ -2453,7 +2453,7 @@ export interface CleanRooms {
   paginateListAnalysisLogExports(
     args: ListAnalysisLogExportsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListAnalysisLogExportsCommandOutput>;
+  ): ItemsPaginator<ListAnalysisLogExportsCommandOutput, NonNullable<ListAnalysisLogExportsCommandOutput["analysisLogExports"]>[number]>;
 
   /**
    * @see {@link ListAnalysisTemplatesCommand}
@@ -2464,7 +2464,7 @@ export interface CleanRooms {
   paginateListAnalysisTemplates(
     args: ListAnalysisTemplatesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListAnalysisTemplatesCommandOutput>;
+  ): ItemsPaginator<ListAnalysisTemplatesCommandOutput, NonNullable<ListAnalysisTemplatesCommandOutput["analysisTemplateSummaries"]>[number]>;
 
   /**
    * @see {@link ListCollaborationAnalysisTemplatesCommand}
@@ -2475,7 +2475,7 @@ export interface CleanRooms {
   paginateListCollaborationAnalysisTemplates(
     args: ListCollaborationAnalysisTemplatesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListCollaborationAnalysisTemplatesCommandOutput>;
+  ): ItemsPaginator<ListCollaborationAnalysisTemplatesCommandOutput, NonNullable<ListCollaborationAnalysisTemplatesCommandOutput["collaborationAnalysisTemplateSummaries"]>[number]>;
 
   /**
    * @see {@link ListCollaborationChangeRequestsCommand}
@@ -2486,7 +2486,7 @@ export interface CleanRooms {
   paginateListCollaborationChangeRequests(
     args: ListCollaborationChangeRequestsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListCollaborationChangeRequestsCommandOutput>;
+  ): ItemsPaginator<ListCollaborationChangeRequestsCommandOutput, NonNullable<ListCollaborationChangeRequestsCommandOutput["collaborationChangeRequestSummaries"]>[number]>;
 
   /**
    * @see {@link ListCollaborationConfiguredAudienceModelAssociationsCommand}
@@ -2497,7 +2497,7 @@ export interface CleanRooms {
   paginateListCollaborationConfiguredAudienceModelAssociations(
     args: ListCollaborationConfiguredAudienceModelAssociationsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListCollaborationConfiguredAudienceModelAssociationsCommandOutput>;
+  ): ItemsPaginator<ListCollaborationConfiguredAudienceModelAssociationsCommandOutput, NonNullable<ListCollaborationConfiguredAudienceModelAssociationsCommandOutput["collaborationConfiguredAudienceModelAssociationSummaries"]>[number]>;
 
   /**
    * @see {@link ListCollaborationIdNamespaceAssociationsCommand}
@@ -2508,7 +2508,7 @@ export interface CleanRooms {
   paginateListCollaborationIdNamespaceAssociations(
     args: ListCollaborationIdNamespaceAssociationsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListCollaborationIdNamespaceAssociationsCommandOutput>;
+  ): ItemsPaginator<ListCollaborationIdNamespaceAssociationsCommandOutput, NonNullable<ListCollaborationIdNamespaceAssociationsCommandOutput["collaborationIdNamespaceAssociationSummaries"]>[number]>;
 
   /**
    * @see {@link ListCollaborationPrivacyBudgetsCommand}
@@ -2519,7 +2519,7 @@ export interface CleanRooms {
   paginateListCollaborationPrivacyBudgets(
     args: ListCollaborationPrivacyBudgetsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListCollaborationPrivacyBudgetsCommandOutput>;
+  ): ItemsPaginator<ListCollaborationPrivacyBudgetsCommandOutput, NonNullable<ListCollaborationPrivacyBudgetsCommandOutput["collaborationPrivacyBudgetSummaries"]>[number]>;
 
   /**
    * @see {@link ListCollaborationPrivacyBudgetTemplatesCommand}
@@ -2530,7 +2530,7 @@ export interface CleanRooms {
   paginateListCollaborationPrivacyBudgetTemplates(
     args: ListCollaborationPrivacyBudgetTemplatesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListCollaborationPrivacyBudgetTemplatesCommandOutput>;
+  ): ItemsPaginator<ListCollaborationPrivacyBudgetTemplatesCommandOutput, NonNullable<ListCollaborationPrivacyBudgetTemplatesCommandOutput["collaborationPrivacyBudgetTemplateSummaries"]>[number]>;
 
   /**
    * @see {@link ListCollaborationsCommand}
@@ -2541,7 +2541,7 @@ export interface CleanRooms {
   paginateListCollaborations(
     args?: ListCollaborationsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListCollaborationsCommandOutput>;
+  ): ItemsPaginator<ListCollaborationsCommandOutput, NonNullable<ListCollaborationsCommandOutput["collaborationList"]>[number]>;
 
   /**
    * @see {@link ListConfiguredAudienceModelAssociationsCommand}
@@ -2552,7 +2552,7 @@ export interface CleanRooms {
   paginateListConfiguredAudienceModelAssociations(
     args: ListConfiguredAudienceModelAssociationsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListConfiguredAudienceModelAssociationsCommandOutput>;
+  ): ItemsPaginator<ListConfiguredAudienceModelAssociationsCommandOutput, NonNullable<ListConfiguredAudienceModelAssociationsCommandOutput["configuredAudienceModelAssociationSummaries"]>[number]>;
 
   /**
    * @see {@link ListConfiguredTableAssociationsCommand}
@@ -2563,7 +2563,7 @@ export interface CleanRooms {
   paginateListConfiguredTableAssociations(
     args: ListConfiguredTableAssociationsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListConfiguredTableAssociationsCommandOutput>;
+  ): ItemsPaginator<ListConfiguredTableAssociationsCommandOutput, NonNullable<ListConfiguredTableAssociationsCommandOutput["configuredTableAssociationSummaries"]>[number]>;
 
   /**
    * @see {@link ListConfiguredTablesCommand}
@@ -2574,7 +2574,7 @@ export interface CleanRooms {
   paginateListConfiguredTables(
     args?: ListConfiguredTablesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListConfiguredTablesCommandOutput>;
+  ): ItemsPaginator<ListConfiguredTablesCommandOutput, NonNullable<ListConfiguredTablesCommandOutput["configuredTableSummaries"]>[number]>;
 
   /**
    * @see {@link ListIdMappingTablesCommand}
@@ -2585,7 +2585,7 @@ export interface CleanRooms {
   paginateListIdMappingTables(
     args: ListIdMappingTablesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListIdMappingTablesCommandOutput>;
+  ): ItemsPaginator<ListIdMappingTablesCommandOutput, NonNullable<ListIdMappingTablesCommandOutput["idMappingTableSummaries"]>[number]>;
 
   /**
    * @see {@link ListIdNamespaceAssociationsCommand}
@@ -2596,7 +2596,7 @@ export interface CleanRooms {
   paginateListIdNamespaceAssociations(
     args: ListIdNamespaceAssociationsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListIdNamespaceAssociationsCommandOutput>;
+  ): ItemsPaginator<ListIdNamespaceAssociationsCommandOutput, NonNullable<ListIdNamespaceAssociationsCommandOutput["idNamespaceAssociationSummaries"]>[number]>;
 
   /**
    * @see {@link ListIntermediateTablesCommand}
@@ -2607,7 +2607,7 @@ export interface CleanRooms {
   paginateListIntermediateTables(
     args: ListIntermediateTablesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListIntermediateTablesCommandOutput>;
+  ): ItemsPaginator<ListIntermediateTablesCommandOutput, NonNullable<ListIntermediateTablesCommandOutput["intermediateTableSummaries"]>[number]>;
 
   /**
    * @see {@link ListIntermediateTableVersionsCommand}
@@ -2618,7 +2618,7 @@ export interface CleanRooms {
   paginateListIntermediateTableVersions(
     args: ListIntermediateTableVersionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListIntermediateTableVersionsCommandOutput>;
+  ): ItemsPaginator<ListIntermediateTableVersionsCommandOutput, NonNullable<ListIntermediateTableVersionsCommandOutput["intermediateTableVersionSummaries"]>[number]>;
 
   /**
    * @see {@link ListMembersCommand}
@@ -2629,7 +2629,7 @@ export interface CleanRooms {
   paginateListMembers(
     args: ListMembersCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListMembersCommandOutput>;
+  ): ItemsPaginator<ListMembersCommandOutput, NonNullable<ListMembersCommandOutput["memberSummaries"]>[number]>;
 
   /**
    * @see {@link ListMembershipsCommand}
@@ -2640,7 +2640,7 @@ export interface CleanRooms {
   paginateListMemberships(
     args?: ListMembershipsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListMembershipsCommandOutput>;
+  ): ItemsPaginator<ListMembershipsCommandOutput, NonNullable<ListMembershipsCommandOutput["membershipSummaries"]>[number]>;
 
   /**
    * @see {@link ListPrivacyBudgetsCommand}
@@ -2651,7 +2651,7 @@ export interface CleanRooms {
   paginateListPrivacyBudgets(
     args: ListPrivacyBudgetsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListPrivacyBudgetsCommandOutput>;
+  ): ItemsPaginator<ListPrivacyBudgetsCommandOutput, NonNullable<ListPrivacyBudgetsCommandOutput["privacyBudgetSummaries"]>[number]>;
 
   /**
    * @see {@link ListPrivacyBudgetTemplatesCommand}
@@ -2662,7 +2662,7 @@ export interface CleanRooms {
   paginateListPrivacyBudgetTemplates(
     args: ListPrivacyBudgetTemplatesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListPrivacyBudgetTemplatesCommandOutput>;
+  ): ItemsPaginator<ListPrivacyBudgetTemplatesCommandOutput, NonNullable<ListPrivacyBudgetTemplatesCommandOutput["privacyBudgetTemplateSummaries"]>[number]>;
 
   /**
    * @see {@link ListProtectedJobsCommand}
@@ -2673,7 +2673,7 @@ export interface CleanRooms {
   paginateListProtectedJobs(
     args: ListProtectedJobsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListProtectedJobsCommandOutput>;
+  ): ItemsPaginator<ListProtectedJobsCommandOutput, NonNullable<ListProtectedJobsCommandOutput["protectedJobs"]>[number]>;
 
   /**
    * @see {@link ListProtectedQueriesCommand}
@@ -2684,7 +2684,7 @@ export interface CleanRooms {
   paginateListProtectedQueries(
     args: ListProtectedQueriesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListProtectedQueriesCommandOutput>;
+  ): ItemsPaginator<ListProtectedQueriesCommandOutput, NonNullable<ListProtectedQueriesCommandOutput["protectedQueries"]>[number]>;
 
   /**
    * @see {@link ListSchemasCommand}
@@ -2695,7 +2695,7 @@ export interface CleanRooms {
   paginateListSchemas(
     args: ListSchemasCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListSchemasCommandOutput>;
+  ): ItemsPaginator<ListSchemasCommandOutput, NonNullable<ListSchemasCommandOutput["schemaSummaries"]>[number]>;
 }
 
 /**

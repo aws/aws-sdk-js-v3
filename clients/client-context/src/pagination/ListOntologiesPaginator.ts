@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListOntologiesCommand,
@@ -17,8 +17,9 @@ export const paginateListOntologies: (
   config: ContextPaginationConfiguration,
   input: ListOntologiesCommandInput,
   ...rest: any[]
-) => Paginator<ListOntologiesCommandOutput> = createPaginator<
+) => ItemsPaginator<ListOntologiesCommandOutput, NonNullable<ListOntologiesCommandOutput["items"]>[number]> = createPaginator<
   ContextPaginationConfiguration,
   ListOntologiesCommandInput,
-  ListOntologiesCommandOutput
->(ContextClient, ListOntologiesCommand, "nextToken", "nextToken", "maxResults");
+  ListOntologiesCommandOutput,
+  NonNullable<ListOntologiesCommandOutput["items"]>[number]
+>(ContextClient, ListOntologiesCommand, "nextToken", "nextToken", "maxResults", "items");

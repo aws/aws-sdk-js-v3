@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListPublicKeysCommand,
@@ -17,8 +17,9 @@ export const paginateListPublicKeys: (
   config: IVSRealTimePaginationConfiguration,
   input: ListPublicKeysCommandInput,
   ...rest: any[]
-) => Paginator<ListPublicKeysCommandOutput> = createPaginator<
+) => ItemsPaginator<ListPublicKeysCommandOutput, NonNullable<ListPublicKeysCommandOutput["publicKeys"]>[number]> = createPaginator<
   IVSRealTimePaginationConfiguration,
   ListPublicKeysCommandInput,
-  ListPublicKeysCommandOutput
->(IVSRealTimeClient, ListPublicKeysCommand, "nextToken", "nextToken", "maxResults");
+  ListPublicKeysCommandOutput,
+  NonNullable<ListPublicKeysCommandOutput["publicKeys"]>[number]
+>(IVSRealTimeClient, ListPublicKeysCommand, "nextToken", "nextToken", "maxResults", "publicKeys");

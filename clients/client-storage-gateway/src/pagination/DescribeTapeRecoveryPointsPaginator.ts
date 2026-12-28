@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   DescribeTapeRecoveryPointsCommand,
@@ -17,8 +17,9 @@ export const paginateDescribeTapeRecoveryPoints: (
   config: StorageGatewayPaginationConfiguration,
   input: DescribeTapeRecoveryPointsCommandInput,
   ...rest: any[]
-) => Paginator<DescribeTapeRecoveryPointsCommandOutput> = createPaginator<
+) => ItemsPaginator<DescribeTapeRecoveryPointsCommandOutput, NonNullable<DescribeTapeRecoveryPointsCommandOutput["TapeRecoveryPointInfos"]>[number]> = createPaginator<
   StorageGatewayPaginationConfiguration,
   DescribeTapeRecoveryPointsCommandInput,
-  DescribeTapeRecoveryPointsCommandOutput
->(StorageGatewayClient, DescribeTapeRecoveryPointsCommand, "Marker", "Marker", "Limit");
+  DescribeTapeRecoveryPointsCommandOutput,
+  NonNullable<DescribeTapeRecoveryPointsCommandOutput["TapeRecoveryPointInfos"]>[number]
+>(StorageGatewayClient, DescribeTapeRecoveryPointsCommand, "Marker", "Marker", "Limit", "TapeRecoveryPointInfos");

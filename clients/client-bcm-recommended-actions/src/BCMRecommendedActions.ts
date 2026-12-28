@@ -2,9 +2,9 @@
 import { createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
-  Paginator,
 } from "@smithy/types";
 
 import { BCMRecommendedActionsClient } from "./BCMRecommendedActionsClient";
@@ -57,7 +57,7 @@ export interface BCMRecommendedActions {
   paginateListRecommendedActions(
     args?: ListRecommendedActionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListRecommendedActionsCommandOutput>;
+  ): ItemsPaginator<ListRecommendedActionsCommandOutput, NonNullable<ListRecommendedActionsCommandOutput["recommendedActions"]>[number]>;
 }
 
 /**

@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import { AthenaClient } from "../AthenaClient";
 import {
@@ -17,8 +17,9 @@ export const paginateListTagsForResource: (
   config: AthenaPaginationConfiguration,
   input: ListTagsForResourceCommandInput,
   ...rest: any[]
-) => Paginator<ListTagsForResourceCommandOutput> = createPaginator<
+) => ItemsPaginator<ListTagsForResourceCommandOutput, NonNullable<ListTagsForResourceCommandOutput["Tags"]>[number]> = createPaginator<
   AthenaPaginationConfiguration,
   ListTagsForResourceCommandInput,
-  ListTagsForResourceCommandOutput
->(AthenaClient, ListTagsForResourceCommand, "NextToken", "NextToken", "MaxResults");
+  ListTagsForResourceCommandOutput,
+  NonNullable<ListTagsForResourceCommandOutput["Tags"]>[number]
+>(AthenaClient, ListTagsForResourceCommand, "NextToken", "NextToken", "MaxResults", "Tags");

@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListRoleAliasesCommand,
@@ -17,8 +17,9 @@ export const paginateListRoleAliases: (
   config: IoTPaginationConfiguration,
   input: ListRoleAliasesCommandInput,
   ...rest: any[]
-) => Paginator<ListRoleAliasesCommandOutput> = createPaginator<
+) => ItemsPaginator<ListRoleAliasesCommandOutput, NonNullable<ListRoleAliasesCommandOutput["roleAliases"]>[number]> = createPaginator<
   IoTPaginationConfiguration,
   ListRoleAliasesCommandInput,
-  ListRoleAliasesCommandOutput
->(IoTClient, ListRoleAliasesCommand, "marker", "nextMarker", "pageSize");
+  ListRoleAliasesCommandOutput,
+  NonNullable<ListRoleAliasesCommandOutput["roleAliases"]>[number]
+>(IoTClient, ListRoleAliasesCommand, "marker", "nextMarker", "pageSize", "roleAliases");

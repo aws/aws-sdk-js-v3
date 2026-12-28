@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import { AccessAnalyzerClient } from "../AccessAnalyzerClient";
 import {
@@ -17,8 +17,9 @@ export const paginateListFindingsV2: (
   config: AccessAnalyzerPaginationConfiguration,
   input: ListFindingsV2CommandInput,
   ...rest: any[]
-) => Paginator<ListFindingsV2CommandOutput> = createPaginator<
+) => ItemsPaginator<ListFindingsV2CommandOutput, NonNullable<ListFindingsV2CommandOutput["findings"]>[number]> = createPaginator<
   AccessAnalyzerPaginationConfiguration,
   ListFindingsV2CommandInput,
-  ListFindingsV2CommandOutput
->(AccessAnalyzerClient, ListFindingsV2Command, "nextToken", "nextToken", "maxResults");
+  ListFindingsV2CommandOutput,
+  NonNullable<ListFindingsV2CommandOutput["findings"]>[number]
+>(AccessAnalyzerClient, ListFindingsV2Command, "nextToken", "nextToken", "maxResults", "findings");

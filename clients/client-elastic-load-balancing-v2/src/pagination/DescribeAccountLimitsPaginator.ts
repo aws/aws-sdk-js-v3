@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   DescribeAccountLimitsCommand,
@@ -17,8 +17,9 @@ export const paginateDescribeAccountLimits: (
   config: ElasticLoadBalancingV2PaginationConfiguration,
   input: DescribeAccountLimitsCommandInput,
   ...rest: any[]
-) => Paginator<DescribeAccountLimitsCommandOutput> = createPaginator<
+) => ItemsPaginator<DescribeAccountLimitsCommandOutput, NonNullable<DescribeAccountLimitsCommandOutput["Limits"]>[number]> = createPaginator<
   ElasticLoadBalancingV2PaginationConfiguration,
   DescribeAccountLimitsCommandInput,
-  DescribeAccountLimitsCommandOutput
->(ElasticLoadBalancingV2Client, DescribeAccountLimitsCommand, "Marker", "NextMarker", "");
+  DescribeAccountLimitsCommandOutput,
+  NonNullable<DescribeAccountLimitsCommandOutput["Limits"]>[number]
+>(ElasticLoadBalancingV2Client, DescribeAccountLimitsCommand, "Marker", "NextMarker", "", "Limits");

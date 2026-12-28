@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import { GetSitesCommand, GetSitesCommandInput, GetSitesCommandOutput } from "../commands/GetSitesCommand";
 import { NetworkManagerClient } from "../NetworkManagerClient";
@@ -13,8 +13,9 @@ export const paginateGetSites: (
   config: NetworkManagerPaginationConfiguration,
   input: GetSitesCommandInput,
   ...rest: any[]
-) => Paginator<GetSitesCommandOutput> = createPaginator<
+) => ItemsPaginator<GetSitesCommandOutput, NonNullable<GetSitesCommandOutput["Sites"]>[number]> = createPaginator<
   NetworkManagerPaginationConfiguration,
   GetSitesCommandInput,
-  GetSitesCommandOutput
->(NetworkManagerClient, GetSitesCommand, "NextToken", "NextToken", "MaxResults");
+  GetSitesCommandOutput,
+  NonNullable<GetSitesCommandOutput["Sites"]>[number]
+>(NetworkManagerClient, GetSitesCommand, "NextToken", "NextToken", "MaxResults", "Sites");

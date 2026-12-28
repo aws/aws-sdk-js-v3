@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListReceivedDataGrantsCommand,
@@ -17,8 +17,9 @@ export const paginateListReceivedDataGrants: (
   config: DataExchangePaginationConfiguration,
   input: ListReceivedDataGrantsCommandInput,
   ...rest: any[]
-) => Paginator<ListReceivedDataGrantsCommandOutput> = createPaginator<
+) => ItemsPaginator<ListReceivedDataGrantsCommandOutput, NonNullable<ListReceivedDataGrantsCommandOutput["DataGrantSummaries"]>[number]> = createPaginator<
   DataExchangePaginationConfiguration,
   ListReceivedDataGrantsCommandInput,
-  ListReceivedDataGrantsCommandOutput
->(DataExchangeClient, ListReceivedDataGrantsCommand, "NextToken", "NextToken", "MaxResults");
+  ListReceivedDataGrantsCommandOutput,
+  NonNullable<ListReceivedDataGrantsCommandOutput["DataGrantSummaries"]>[number]
+>(DataExchangeClient, ListReceivedDataGrantsCommand, "NextToken", "NextToken", "MaxResults", "DataGrantSummaries");

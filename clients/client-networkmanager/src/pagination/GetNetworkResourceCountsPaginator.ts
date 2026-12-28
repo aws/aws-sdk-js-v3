@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   GetNetworkResourceCountsCommand,
@@ -17,8 +17,9 @@ export const paginateGetNetworkResourceCounts: (
   config: NetworkManagerPaginationConfiguration,
   input: GetNetworkResourceCountsCommandInput,
   ...rest: any[]
-) => Paginator<GetNetworkResourceCountsCommandOutput> = createPaginator<
+) => ItemsPaginator<GetNetworkResourceCountsCommandOutput, NonNullable<GetNetworkResourceCountsCommandOutput["NetworkResourceCounts"]>[number]> = createPaginator<
   NetworkManagerPaginationConfiguration,
   GetNetworkResourceCountsCommandInput,
-  GetNetworkResourceCountsCommandOutput
->(NetworkManagerClient, GetNetworkResourceCountsCommand, "NextToken", "NextToken", "MaxResults");
+  GetNetworkResourceCountsCommandOutput,
+  NonNullable<GetNetworkResourceCountsCommandOutput["NetworkResourceCounts"]>[number]
+>(NetworkManagerClient, GetNetworkResourceCountsCommand, "NextToken", "NextToken", "MaxResults", "NetworkResourceCounts");

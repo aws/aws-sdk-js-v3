@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import { ChatbotClient } from "../ChatbotClient";
 import {
@@ -17,8 +17,9 @@ export const paginateDescribeSlackUserIdentities: (
   config: ChatbotPaginationConfiguration,
   input: DescribeSlackUserIdentitiesCommandInput,
   ...rest: any[]
-) => Paginator<DescribeSlackUserIdentitiesCommandOutput> = createPaginator<
+) => ItemsPaginator<DescribeSlackUserIdentitiesCommandOutput, NonNullable<DescribeSlackUserIdentitiesCommandOutput["SlackUserIdentities"]>[number]> = createPaginator<
   ChatbotPaginationConfiguration,
   DescribeSlackUserIdentitiesCommandInput,
-  DescribeSlackUserIdentitiesCommandOutput
->(ChatbotClient, DescribeSlackUserIdentitiesCommand, "NextToken", "NextToken", "MaxResults");
+  DescribeSlackUserIdentitiesCommandOutput,
+  NonNullable<DescribeSlackUserIdentitiesCommandOutput["SlackUserIdentities"]>[number]
+>(ChatbotClient, DescribeSlackUserIdentitiesCommand, "NextToken", "NextToken", "MaxResults", "SlackUserIdentities");

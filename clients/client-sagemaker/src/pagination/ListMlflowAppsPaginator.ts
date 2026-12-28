@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListMlflowAppsCommand,
@@ -17,8 +17,9 @@ export const paginateListMlflowApps: (
   config: SageMakerPaginationConfiguration,
   input: ListMlflowAppsCommandInput,
   ...rest: any[]
-) => Paginator<ListMlflowAppsCommandOutput> = createPaginator<
+) => ItemsPaginator<ListMlflowAppsCommandOutput, NonNullable<ListMlflowAppsCommandOutput["Summaries"]>[number]> = createPaginator<
   SageMakerPaginationConfiguration,
   ListMlflowAppsCommandInput,
-  ListMlflowAppsCommandOutput
->(SageMakerClient, ListMlflowAppsCommand, "NextToken", "NextToken", "MaxResults");
+  ListMlflowAppsCommandOutput,
+  NonNullable<ListMlflowAppsCommandOutput["Summaries"]>[number]
+>(SageMakerClient, ListMlflowAppsCommand, "NextToken", "NextToken", "MaxResults", "Summaries");

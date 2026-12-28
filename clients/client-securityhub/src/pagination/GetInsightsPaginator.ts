@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import { GetInsightsCommand, GetInsightsCommandInput, GetInsightsCommandOutput } from "../commands/GetInsightsCommand";
 import { SecurityHubClient } from "../SecurityHubClient";
@@ -13,8 +13,9 @@ export const paginateGetInsights: (
   config: SecurityHubPaginationConfiguration,
   input: GetInsightsCommandInput,
   ...rest: any[]
-) => Paginator<GetInsightsCommandOutput> = createPaginator<
+) => ItemsPaginator<GetInsightsCommandOutput, NonNullable<GetInsightsCommandOutput["Insights"]>[number]> = createPaginator<
   SecurityHubPaginationConfiguration,
   GetInsightsCommandInput,
-  GetInsightsCommandOutput
->(SecurityHubClient, GetInsightsCommand, "NextToken", "NextToken", "MaxResults");
+  GetInsightsCommandOutput,
+  NonNullable<GetInsightsCommandOutput["Insights"]>[number]
+>(SecurityHubClient, GetInsightsCommand, "NextToken", "NextToken", "MaxResults", "Insights");

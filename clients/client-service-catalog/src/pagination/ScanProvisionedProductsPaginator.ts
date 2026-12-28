@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ScanProvisionedProductsCommand,
@@ -17,8 +17,9 @@ export const paginateScanProvisionedProducts: (
   config: ServiceCatalogPaginationConfiguration,
   input: ScanProvisionedProductsCommandInput,
   ...rest: any[]
-) => Paginator<ScanProvisionedProductsCommandOutput> = createPaginator<
+) => ItemsPaginator<ScanProvisionedProductsCommandOutput, NonNullable<ScanProvisionedProductsCommandOutput["ProvisionedProducts"]>[number]> = createPaginator<
   ServiceCatalogPaginationConfiguration,
   ScanProvisionedProductsCommandInput,
-  ScanProvisionedProductsCommandOutput
->(ServiceCatalogClient, ScanProvisionedProductsCommand, "PageToken", "NextPageToken", "PageSize");
+  ScanProvisionedProductsCommandOutput,
+  NonNullable<ScanProvisionedProductsCommandOutput["ProvisionedProducts"]>[number]
+>(ServiceCatalogClient, ScanProvisionedProductsCommand, "PageToken", "NextPageToken", "PageSize", "ProvisionedProducts");

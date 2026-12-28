@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListLinkRoutingRulesCommand,
@@ -17,8 +17,9 @@ export const paginateListLinkRoutingRules: (
   config: RTBFabricPaginationConfiguration,
   input: ListLinkRoutingRulesCommandInput,
   ...rest: any[]
-) => Paginator<ListLinkRoutingRulesCommandOutput> = createPaginator<
+) => ItemsPaginator<ListLinkRoutingRulesCommandOutput, NonNullable<ListLinkRoutingRulesCommandOutput["rules"]>[number]> = createPaginator<
   RTBFabricPaginationConfiguration,
   ListLinkRoutingRulesCommandInput,
-  ListLinkRoutingRulesCommandOutput
->(RTBFabricClient, ListLinkRoutingRulesCommand, "nextToken", "nextToken", "maxResults");
+  ListLinkRoutingRulesCommandOutput,
+  NonNullable<ListLinkRoutingRulesCommandOutput["rules"]>[number]
+>(RTBFabricClient, ListLinkRoutingRulesCommand, "nextToken", "nextToken", "maxResults", "rules");

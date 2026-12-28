@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import { AppMonetizationClient } from "../AppMonetizationClient";
 import {
@@ -17,8 +17,9 @@ export const paginateListOneTimePrices: (
   config: AppMonetizationPaginationConfiguration,
   input: ListOneTimePricesCommandInput,
   ...rest: any[]
-) => Paginator<ListOneTimePricesCommandOutput> = createPaginator<
+) => ItemsPaginator<ListOneTimePricesCommandOutput, NonNullable<ListOneTimePricesCommandOutput["oneTimePrices"]>[number]> = createPaginator<
   AppMonetizationPaginationConfiguration,
   ListOneTimePricesCommandInput,
-  ListOneTimePricesCommandOutput
->(AppMonetizationClient, ListOneTimePricesCommand, "nextToken", "nextToken", "maxResults");
+  ListOneTimePricesCommandOutput,
+  NonNullable<ListOneTimePricesCommandOutput["oneTimePrices"]>[number]
+>(AppMonetizationClient, ListOneTimePricesCommand, "nextToken", "nextToken", "maxResults", "oneTimePrices");

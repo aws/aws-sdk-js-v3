@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListNetworksCommand,
@@ -17,8 +17,9 @@ export const paginateListNetworks: (
   config: MediaLivePaginationConfiguration,
   input: ListNetworksCommandInput,
   ...rest: any[]
-) => Paginator<ListNetworksCommandOutput> = createPaginator<
+) => ItemsPaginator<ListNetworksCommandOutput, NonNullable<ListNetworksCommandOutput["Networks"]>[number]> = createPaginator<
   MediaLivePaginationConfiguration,
   ListNetworksCommandInput,
-  ListNetworksCommandOutput
->(MediaLiveClient, ListNetworksCommand, "NextToken", "NextToken", "MaxResults");
+  ListNetworksCommandOutput,
+  NonNullable<ListNetworksCommandOutput["Networks"]>[number]
+>(MediaLiveClient, ListNetworksCommand, "NextToken", "NextToken", "MaxResults", "Networks");

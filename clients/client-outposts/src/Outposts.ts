@@ -2,9 +2,9 @@
 import { createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
-  Paginator,
 } from "@smithy/types";
 
 import {
@@ -1085,7 +1085,7 @@ export interface Outposts {
   paginateGetOutpostBillingInformation(
     args: GetOutpostBillingInformationCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<GetOutpostBillingInformationCommandOutput>;
+  ): ItemsPaginator<GetOutpostBillingInformationCommandOutput, NonNullable<GetOutpostBillingInformationCommandOutput["Subscriptions"]>[number]>;
 
   /**
    * @see {@link GetOutpostInstanceTypesCommand}
@@ -1096,7 +1096,7 @@ export interface Outposts {
   paginateGetOutpostInstanceTypes(
     args: GetOutpostInstanceTypesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<GetOutpostInstanceTypesCommandOutput>;
+  ): ItemsPaginator<GetOutpostInstanceTypesCommandOutput, NonNullable<GetOutpostInstanceTypesCommandOutput["InstanceTypes"]>[number]>;
 
   /**
    * @see {@link GetOutpostSupportedInstanceTypesCommand}
@@ -1107,7 +1107,7 @@ export interface Outposts {
   paginateGetOutpostSupportedInstanceTypes(
     args: GetOutpostSupportedInstanceTypesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<GetOutpostSupportedInstanceTypesCommandOutput>;
+  ): ItemsPaginator<GetOutpostSupportedInstanceTypesCommandOutput, NonNullable<GetOutpostSupportedInstanceTypesCommandOutput["InstanceTypes"]>[number]>;
 
   /**
    * @see {@link ListAssetInstancesCommand}
@@ -1118,7 +1118,7 @@ export interface Outposts {
   paginateListAssetInstances(
     args: ListAssetInstancesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListAssetInstancesCommandOutput>;
+  ): ItemsPaginator<ListAssetInstancesCommandOutput, NonNullable<ListAssetInstancesCommandOutput["AssetInstances"]>[number]>;
 
   /**
    * @see {@link ListAssetsCommand}
@@ -1129,7 +1129,7 @@ export interface Outposts {
   paginateListAssets(
     args: ListAssetsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListAssetsCommandOutput>;
+  ): ItemsPaginator<ListAssetsCommandOutput, NonNullable<ListAssetsCommandOutput["Assets"]>[number]>;
 
   /**
    * @see {@link ListBlockingInstancesForCapacityTaskCommand}
@@ -1140,7 +1140,7 @@ export interface Outposts {
   paginateListBlockingInstancesForCapacityTask(
     args: ListBlockingInstancesForCapacityTaskCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListBlockingInstancesForCapacityTaskCommandOutput>;
+  ): ItemsPaginator<ListBlockingInstancesForCapacityTaskCommandOutput, NonNullable<ListBlockingInstancesForCapacityTaskCommandOutput["BlockingInstances"]>[number]>;
 
   /**
    * @see {@link ListCapacityTasksCommand}
@@ -1151,7 +1151,7 @@ export interface Outposts {
   paginateListCapacityTasks(
     args?: ListCapacityTasksCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListCapacityTasksCommandOutput>;
+  ): ItemsPaginator<ListCapacityTasksCommandOutput, NonNullable<ListCapacityTasksCommandOutput["CapacityTasks"]>[number]>;
 
   /**
    * @see {@link ListCatalogItemsCommand}
@@ -1162,7 +1162,7 @@ export interface Outposts {
   paginateListCatalogItems(
     args?: ListCatalogItemsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListCatalogItemsCommandOutput>;
+  ): ItemsPaginator<ListCatalogItemsCommandOutput, NonNullable<ListCatalogItemsCommandOutput["CatalogItems"]>[number]>;
 
   /**
    * @see {@link ListOrderableInstanceTypesCommand}
@@ -1173,7 +1173,7 @@ export interface Outposts {
   paginateListOrderableInstanceTypes(
     args?: ListOrderableInstanceTypesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListOrderableInstanceTypesCommandOutput>;
+  ): ItemsPaginator<ListOrderableInstanceTypesCommandOutput, NonNullable<ListOrderableInstanceTypesCommandOutput["InstanceTypes"]>[number]>;
 
   /**
    * @see {@link ListOrdersCommand}
@@ -1184,7 +1184,7 @@ export interface Outposts {
   paginateListOrders(
     args?: ListOrdersCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListOrdersCommandOutput>;
+  ): ItemsPaginator<ListOrdersCommandOutput, NonNullable<ListOrdersCommandOutput["Orders"]>[number]>;
 
   /**
    * @see {@link ListOutpostsCommand}
@@ -1195,7 +1195,7 @@ export interface Outposts {
   paginateListOutposts(
     args?: ListOutpostsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListOutpostsCommandOutput>;
+  ): ItemsPaginator<ListOutpostsCommandOutput, NonNullable<ListOutpostsCommandOutput["Outposts"]>[number]>;
 
   /**
    * @see {@link ListQuotesCommand}
@@ -1206,7 +1206,7 @@ export interface Outposts {
   paginateListQuotes(
     args?: ListQuotesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListQuotesCommandOutput>;
+  ): ItemsPaginator<ListQuotesCommandOutput, NonNullable<ListQuotesCommandOutput["Quotes"]>[number]>;
 
   /**
    * @see {@link ListSitesCommand}
@@ -1217,7 +1217,7 @@ export interface Outposts {
   paginateListSites(
     args?: ListSitesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListSitesCommandOutput>;
+  ): ItemsPaginator<ListSitesCommandOutput, NonNullable<ListSitesCommandOutput["Sites"]>[number]>;
 }
 
 /**

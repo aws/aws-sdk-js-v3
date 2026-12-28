@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   DescribeServerlessV2PlatformVersionsCommand,
@@ -17,8 +17,9 @@ export const paginateDescribeServerlessV2PlatformVersions: (
   config: NeptunePaginationConfiguration,
   input: DescribeServerlessV2PlatformVersionsCommandInput,
   ...rest: any[]
-) => Paginator<DescribeServerlessV2PlatformVersionsCommandOutput> = createPaginator<
+) => ItemsPaginator<DescribeServerlessV2PlatformVersionsCommandOutput, NonNullable<DescribeServerlessV2PlatformVersionsCommandOutput["ServerlessV2PlatformVersions"]>[number]> = createPaginator<
   NeptunePaginationConfiguration,
   DescribeServerlessV2PlatformVersionsCommandInput,
-  DescribeServerlessV2PlatformVersionsCommandOutput
->(NeptuneClient, DescribeServerlessV2PlatformVersionsCommand, "Marker", "Marker", "MaxRecords");
+  DescribeServerlessV2PlatformVersionsCommandOutput,
+  NonNullable<DescribeServerlessV2PlatformVersionsCommandOutput["ServerlessV2PlatformVersions"]>[number]
+>(NeptuneClient, DescribeServerlessV2PlatformVersionsCommand, "Marker", "Marker", "MaxRecords", "ServerlessV2PlatformVersions");

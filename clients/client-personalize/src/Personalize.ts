@@ -2,9 +2,9 @@
 import { createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
-  Paginator,
 } from "@smithy/types";
 
 import {
@@ -1714,7 +1714,7 @@ export interface Personalize {
   paginateListBatchInferenceJobs(
     args?: ListBatchInferenceJobsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListBatchInferenceJobsCommandOutput>;
+  ): ItemsPaginator<ListBatchInferenceJobsCommandOutput, NonNullable<ListBatchInferenceJobsCommandOutput["batchInferenceJobs"]>[number]>;
 
   /**
    * @see {@link ListBatchSegmentJobsCommand}
@@ -1725,7 +1725,7 @@ export interface Personalize {
   paginateListBatchSegmentJobs(
     args?: ListBatchSegmentJobsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListBatchSegmentJobsCommandOutput>;
+  ): ItemsPaginator<ListBatchSegmentJobsCommandOutput, NonNullable<ListBatchSegmentJobsCommandOutput["batchSegmentJobs"]>[number]>;
 
   /**
    * @see {@link ListCampaignsCommand}
@@ -1736,7 +1736,7 @@ export interface Personalize {
   paginateListCampaigns(
     args?: ListCampaignsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListCampaignsCommandOutput>;
+  ): ItemsPaginator<ListCampaignsCommandOutput, NonNullable<ListCampaignsCommandOutput["campaigns"]>[number]>;
 
   /**
    * @see {@link ListDatasetExportJobsCommand}
@@ -1747,7 +1747,7 @@ export interface Personalize {
   paginateListDatasetExportJobs(
     args?: ListDatasetExportJobsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListDatasetExportJobsCommandOutput>;
+  ): ItemsPaginator<ListDatasetExportJobsCommandOutput, NonNullable<ListDatasetExportJobsCommandOutput["datasetExportJobs"]>[number]>;
 
   /**
    * @see {@link ListDatasetGroupsCommand}
@@ -1758,7 +1758,7 @@ export interface Personalize {
   paginateListDatasetGroups(
     args?: ListDatasetGroupsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListDatasetGroupsCommandOutput>;
+  ): ItemsPaginator<ListDatasetGroupsCommandOutput, NonNullable<ListDatasetGroupsCommandOutput["datasetGroups"]>[number]>;
 
   /**
    * @see {@link ListDatasetImportJobsCommand}
@@ -1769,7 +1769,7 @@ export interface Personalize {
   paginateListDatasetImportJobs(
     args?: ListDatasetImportJobsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListDatasetImportJobsCommandOutput>;
+  ): ItemsPaginator<ListDatasetImportJobsCommandOutput, NonNullable<ListDatasetImportJobsCommandOutput["datasetImportJobs"]>[number]>;
 
   /**
    * @see {@link ListDatasetsCommand}
@@ -1780,7 +1780,7 @@ export interface Personalize {
   paginateListDatasets(
     args?: ListDatasetsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListDatasetsCommandOutput>;
+  ): ItemsPaginator<ListDatasetsCommandOutput, NonNullable<ListDatasetsCommandOutput["datasets"]>[number]>;
 
   /**
    * @see {@link ListEventTrackersCommand}
@@ -1791,7 +1791,7 @@ export interface Personalize {
   paginateListEventTrackers(
     args?: ListEventTrackersCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListEventTrackersCommandOutput>;
+  ): ItemsPaginator<ListEventTrackersCommandOutput, NonNullable<ListEventTrackersCommandOutput["eventTrackers"]>[number]>;
 
   /**
    * @see {@link ListFiltersCommand}
@@ -1802,7 +1802,7 @@ export interface Personalize {
   paginateListFilters(
     args?: ListFiltersCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListFiltersCommandOutput>;
+  ): ItemsPaginator<ListFiltersCommandOutput, NonNullable<ListFiltersCommandOutput["Filters"]>[number]>;
 
   /**
    * @see {@link ListMetricAttributionMetricsCommand}
@@ -1813,7 +1813,7 @@ export interface Personalize {
   paginateListMetricAttributionMetrics(
     args?: ListMetricAttributionMetricsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListMetricAttributionMetricsCommandOutput>;
+  ): ItemsPaginator<ListMetricAttributionMetricsCommandOutput, NonNullable<ListMetricAttributionMetricsCommandOutput["metrics"]>[number]>;
 
   /**
    * @see {@link ListMetricAttributionsCommand}
@@ -1824,7 +1824,7 @@ export interface Personalize {
   paginateListMetricAttributions(
     args?: ListMetricAttributionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListMetricAttributionsCommandOutput>;
+  ): ItemsPaginator<ListMetricAttributionsCommandOutput, NonNullable<ListMetricAttributionsCommandOutput["metricAttributions"]>[number]>;
 
   /**
    * @see {@link ListRecipesCommand}
@@ -1835,7 +1835,7 @@ export interface Personalize {
   paginateListRecipes(
     args?: ListRecipesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListRecipesCommandOutput>;
+  ): ItemsPaginator<ListRecipesCommandOutput, NonNullable<ListRecipesCommandOutput["recipes"]>[number]>;
 
   /**
    * @see {@link ListRecommendersCommand}
@@ -1846,7 +1846,7 @@ export interface Personalize {
   paginateListRecommenders(
     args?: ListRecommendersCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListRecommendersCommandOutput>;
+  ): ItemsPaginator<ListRecommendersCommandOutput, NonNullable<ListRecommendersCommandOutput["recommenders"]>[number]>;
 
   /**
    * @see {@link ListSchemasCommand}
@@ -1857,7 +1857,7 @@ export interface Personalize {
   paginateListSchemas(
     args?: ListSchemasCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListSchemasCommandOutput>;
+  ): ItemsPaginator<ListSchemasCommandOutput, NonNullable<ListSchemasCommandOutput["schemas"]>[number]>;
 
   /**
    * @see {@link ListSolutionsCommand}
@@ -1868,7 +1868,7 @@ export interface Personalize {
   paginateListSolutions(
     args?: ListSolutionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListSolutionsCommandOutput>;
+  ): ItemsPaginator<ListSolutionsCommandOutput, NonNullable<ListSolutionsCommandOutput["solutions"]>[number]>;
 
   /**
    * @see {@link ListSolutionVersionsCommand}
@@ -1879,7 +1879,7 @@ export interface Personalize {
   paginateListSolutionVersions(
     args?: ListSolutionVersionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListSolutionVersionsCommandOutput>;
+  ): ItemsPaginator<ListSolutionVersionsCommandOutput, NonNullable<ListSolutionVersionsCommandOutput["solutionVersions"]>[number]>;
 }
 
 /**

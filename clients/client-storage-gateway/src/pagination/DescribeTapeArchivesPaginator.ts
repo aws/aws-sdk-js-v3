@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   DescribeTapeArchivesCommand,
@@ -17,8 +17,9 @@ export const paginateDescribeTapeArchives: (
   config: StorageGatewayPaginationConfiguration,
   input: DescribeTapeArchivesCommandInput,
   ...rest: any[]
-) => Paginator<DescribeTapeArchivesCommandOutput> = createPaginator<
+) => ItemsPaginator<DescribeTapeArchivesCommandOutput, NonNullable<DescribeTapeArchivesCommandOutput["TapeArchives"]>[number]> = createPaginator<
   StorageGatewayPaginationConfiguration,
   DescribeTapeArchivesCommandInput,
-  DescribeTapeArchivesCommandOutput
->(StorageGatewayClient, DescribeTapeArchivesCommand, "Marker", "Marker", "Limit");
+  DescribeTapeArchivesCommandOutput,
+  NonNullable<DescribeTapeArchivesCommandOutput["TapeArchives"]>[number]
+>(StorageGatewayClient, DescribeTapeArchivesCommand, "Marker", "Marker", "Limit", "TapeArchives");

@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListExascaleDbStorageVaultsCommand,
@@ -17,8 +17,9 @@ export const paginateListExascaleDbStorageVaults: (
   config: OdbPaginationConfiguration,
   input: ListExascaleDbStorageVaultsCommandInput,
   ...rest: any[]
-) => Paginator<ListExascaleDbStorageVaultsCommandOutput> = createPaginator<
+) => ItemsPaginator<ListExascaleDbStorageVaultsCommandOutput, NonNullable<ListExascaleDbStorageVaultsCommandOutput["exascaleDbStorageVaults"]>[number]> = createPaginator<
   OdbPaginationConfiguration,
   ListExascaleDbStorageVaultsCommandInput,
-  ListExascaleDbStorageVaultsCommandOutput
->(OdbClient, ListExascaleDbStorageVaultsCommand, "nextToken", "nextToken", "maxResults");
+  ListExascaleDbStorageVaultsCommandOutput,
+  NonNullable<ListExascaleDbStorageVaultsCommandOutput["exascaleDbStorageVaults"]>[number]
+>(OdbClient, ListExascaleDbStorageVaultsCommand, "nextToken", "nextToken", "maxResults", "exascaleDbStorageVaults");

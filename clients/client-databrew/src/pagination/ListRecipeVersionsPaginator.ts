@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListRecipeVersionsCommand,
@@ -17,8 +17,9 @@ export const paginateListRecipeVersions: (
   config: DataBrewPaginationConfiguration,
   input: ListRecipeVersionsCommandInput,
   ...rest: any[]
-) => Paginator<ListRecipeVersionsCommandOutput> = createPaginator<
+) => ItemsPaginator<ListRecipeVersionsCommandOutput, NonNullable<ListRecipeVersionsCommandOutput["Recipes"]>[number]> = createPaginator<
   DataBrewPaginationConfiguration,
   ListRecipeVersionsCommandInput,
-  ListRecipeVersionsCommandOutput
->(DataBrewClient, ListRecipeVersionsCommand, "NextToken", "NextToken", "MaxResults");
+  ListRecipeVersionsCommandOutput,
+  NonNullable<ListRecipeVersionsCommandOutput["Recipes"]>[number]
+>(DataBrewClient, ListRecipeVersionsCommand, "NextToken", "NextToken", "MaxResults", "Recipes");

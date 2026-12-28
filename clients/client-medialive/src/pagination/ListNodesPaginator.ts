@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import { ListNodesCommand, ListNodesCommandInput, ListNodesCommandOutput } from "../commands/ListNodesCommand";
 import { MediaLiveClient } from "../MediaLiveClient";
@@ -13,8 +13,9 @@ export const paginateListNodes: (
   config: MediaLivePaginationConfiguration,
   input: ListNodesCommandInput,
   ...rest: any[]
-) => Paginator<ListNodesCommandOutput> = createPaginator<
+) => ItemsPaginator<ListNodesCommandOutput, NonNullable<ListNodesCommandOutput["Nodes"]>[number]> = createPaginator<
   MediaLivePaginationConfiguration,
   ListNodesCommandInput,
-  ListNodesCommandOutput
->(MediaLiveClient, ListNodesCommand, "NextToken", "NextToken", "MaxResults");
+  ListNodesCommandOutput,
+  NonNullable<ListNodesCommandOutput["Nodes"]>[number]
+>(MediaLiveClient, ListNodesCommand, "NextToken", "NextToken", "MaxResults", "Nodes");

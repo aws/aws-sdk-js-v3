@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListComponentVersionsCommand,
@@ -17,8 +17,9 @@ export const paginateListComponentVersions: (
   config: GreengrassV2PaginationConfiguration,
   input: ListComponentVersionsCommandInput,
   ...rest: any[]
-) => Paginator<ListComponentVersionsCommandOutput> = createPaginator<
+) => ItemsPaginator<ListComponentVersionsCommandOutput, NonNullable<ListComponentVersionsCommandOutput["componentVersions"]>[number]> = createPaginator<
   GreengrassV2PaginationConfiguration,
   ListComponentVersionsCommandInput,
-  ListComponentVersionsCommandOutput
->(GreengrassV2Client, ListComponentVersionsCommand, "nextToken", "nextToken", "maxResults");
+  ListComponentVersionsCommandOutput,
+  NonNullable<ListComponentVersionsCommandOutput["componentVersions"]>[number]
+>(GreengrassV2Client, ListComponentVersionsCommand, "nextToken", "nextToken", "maxResults", "componentVersions");

@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListReservationsCommand,
@@ -17,8 +17,9 @@ export const paginateListReservations: (
   config: MediaConnectPaginationConfiguration,
   input: ListReservationsCommandInput,
   ...rest: any[]
-) => Paginator<ListReservationsCommandOutput> = createPaginator<
+) => ItemsPaginator<ListReservationsCommandOutput, NonNullable<ListReservationsCommandOutput["Reservations"]>[number]> = createPaginator<
   MediaConnectPaginationConfiguration,
   ListReservationsCommandInput,
-  ListReservationsCommandOutput
->(MediaConnectClient, ListReservationsCommand, "NextToken", "NextToken", "MaxResults");
+  ListReservationsCommandOutput,
+  NonNullable<ListReservationsCommandOutput["Reservations"]>[number]
+>(MediaConnectClient, ListReservationsCommand, "NextToken", "NextToken", "MaxResults", "Reservations");

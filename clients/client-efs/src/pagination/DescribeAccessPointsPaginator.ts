@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   DescribeAccessPointsCommand,
@@ -17,8 +17,9 @@ export const paginateDescribeAccessPoints: (
   config: EFSPaginationConfiguration,
   input: DescribeAccessPointsCommandInput,
   ...rest: any[]
-) => Paginator<DescribeAccessPointsCommandOutput> = createPaginator<
+) => ItemsPaginator<DescribeAccessPointsCommandOutput, NonNullable<DescribeAccessPointsCommandOutput["AccessPoints"]>[number]> = createPaginator<
   EFSPaginationConfiguration,
   DescribeAccessPointsCommandInput,
-  DescribeAccessPointsCommandOutput
->(EFSClient, DescribeAccessPointsCommand, "NextToken", "NextToken", "MaxResults");
+  DescribeAccessPointsCommandOutput,
+  NonNullable<DescribeAccessPointsCommandOutput["AccessPoints"]>[number]
+>(EFSClient, DescribeAccessPointsCommand, "NextToken", "NextToken", "MaxResults", "AccessPoints");

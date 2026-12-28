@@ -2,6 +2,7 @@
 import { createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
   Paginator,
@@ -7466,7 +7467,7 @@ export interface Glue {
   paginateDescribeEntity(
     args: DescribeEntityCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeEntityCommandOutput>;
+  ): ItemsPaginator<DescribeEntityCommandOutput, NonNullable<DescribeEntityCommandOutput["Fields"]>[number]>;
 
   /**
    * @see {@link GetBlueprintRunsCommand}
@@ -7565,7 +7566,7 @@ export interface Glue {
   paginateGetJobRuns(
     args: GetJobRunsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<GetJobRunsCommandOutput>;
+  ): ItemsPaginator<GetJobRunsCommandOutput, NonNullable<GetJobRunsCommandOutput["JobRuns"]>[number]>;
 
   /**
    * @see {@link GetJobsCommand}
@@ -7576,7 +7577,7 @@ export interface Glue {
   paginateGetJobs(
     args?: GetJobsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<GetJobsCommandOutput>;
+  ): ItemsPaginator<GetJobsCommandOutput, NonNullable<GetJobsCommandOutput["Jobs"]>[number]>;
 
   /**
    * @see {@link GetMLTaskRunsCommand}
@@ -7609,7 +7610,7 @@ export interface Glue {
   paginateGetPartitionIndexes(
     args: GetPartitionIndexesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<GetPartitionIndexesCommandOutput>;
+  ): ItemsPaginator<GetPartitionIndexesCommandOutput, NonNullable<GetPartitionIndexesCommandOutput["PartitionIndexDescriptorList"]>[number]>;
 
   /**
    * @see {@link GetPartitionsCommand}
@@ -7631,7 +7632,7 @@ export interface Glue {
   paginateGetResourcePolicies(
     args?: GetResourcePoliciesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<GetResourcePoliciesCommandOutput>;
+  ): ItemsPaginator<GetResourcePoliciesCommandOutput, NonNullable<GetResourcePoliciesCommandOutput["GetResourcePoliciesResponseList"]>[number]>;
 
   /**
    * @see {@link GetSecurityConfigurationsCommand}
@@ -7642,7 +7643,7 @@ export interface Glue {
   paginateGetSecurityConfigurations(
     args?: GetSecurityConfigurationsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<GetSecurityConfigurationsCommandOutput>;
+  ): ItemsPaginator<GetSecurityConfigurationsCommandOutput, NonNullable<GetSecurityConfigurationsCommandOutput["SecurityConfigurations"]>[number]>;
 
   /**
    * @see {@link GetTablesCommand}
@@ -7675,7 +7676,7 @@ export interface Glue {
   paginateGetTriggers(
     args?: GetTriggersCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<GetTriggersCommandOutput>;
+  ): ItemsPaginator<GetTriggersCommandOutput, NonNullable<GetTriggersCommandOutput["Triggers"]>[number]>;
 
   /**
    * @see {@link GetUnfilteredPartitionsMetadataCommand}
@@ -7708,7 +7709,7 @@ export interface Glue {
   paginateGetWorkflowRuns(
     args: GetWorkflowRunsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<GetWorkflowRunsCommandOutput>;
+  ): ItemsPaginator<GetWorkflowRunsCommandOutput, NonNullable<GetWorkflowRunsCommandOutput["Runs"]>[number]>;
 
   /**
    * @see {@link ListAssetTypesCommand}
@@ -7719,7 +7720,7 @@ export interface Glue {
   paginateListAssetTypes(
     args?: ListAssetTypesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListAssetTypesCommandOutput>;
+  ): ItemsPaginator<ListAssetTypesCommandOutput, NonNullable<ListAssetTypesCommandOutput["Items"]>[number]>;
 
   /**
    * @see {@link ListBlueprintsCommand}
@@ -7730,7 +7731,7 @@ export interface Glue {
   paginateListBlueprints(
     args?: ListBlueprintsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListBlueprintsCommandOutput>;
+  ): ItemsPaginator<ListBlueprintsCommandOutput, NonNullable<ListBlueprintsCommandOutput["Blueprints"]>[number]>;
 
   /**
    * @see {@link ListColumnStatisticsTaskRunsCommand}
@@ -7752,7 +7753,7 @@ export interface Glue {
   paginateListConnectionTypes(
     args?: ListConnectionTypesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListConnectionTypesCommandOutput>;
+  ): ItemsPaginator<ListConnectionTypesCommandOutput, NonNullable<ListConnectionTypesCommandOutput["ConnectionTypes"]>[number]>;
 
   /**
    * @see {@link ListCrawlersCommand}
@@ -7785,7 +7786,7 @@ export interface Glue {
   paginateListDataQualityEvaluationConfigs(
     args?: ListDataQualityEvaluationConfigsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListDataQualityEvaluationConfigsCommandOutput>;
+  ): ItemsPaginator<ListDataQualityEvaluationConfigsCommandOutput, NonNullable<ListDataQualityEvaluationConfigsCommandOutput["DataQualityEvaluationConfigs"]>[number]>;
 
   /**
    * @see {@link ListDataQualityResultsCommand}
@@ -7807,7 +7808,7 @@ export interface Glue {
   paginateListDataQualityResultsV2(
     args?: ListDataQualityResultsV2CommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListDataQualityResultsV2CommandOutput>;
+  ): ItemsPaginator<ListDataQualityResultsV2CommandOutput, NonNullable<ListDataQualityResultsV2CommandOutput["Results"]>[number]>;
 
   /**
    * @see {@link ListDataQualityRuleRecommendationRunsCommand}
@@ -7862,7 +7863,7 @@ export interface Glue {
   paginateListEntities(
     args?: ListEntitiesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListEntitiesCommandOutput>;
+  ): ItemsPaginator<ListEntitiesCommandOutput, NonNullable<ListEntitiesCommandOutput["Entities"]>[number]>;
 
   /**
    * @see {@link ListFormTypesCommand}
@@ -7873,7 +7874,7 @@ export interface Glue {
   paginateListFormTypes(
     args?: ListFormTypesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListFormTypesCommandOutput>;
+  ): ItemsPaginator<ListFormTypesCommandOutput, NonNullable<ListFormTypesCommandOutput["Items"]>[number]>;
 
   /**
    * @see {@link ListGlossariesCommand}
@@ -7884,7 +7885,7 @@ export interface Glue {
   paginateListGlossaries(
     args?: ListGlossariesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListGlossariesCommandOutput>;
+  ): ItemsPaginator<ListGlossariesCommandOutput, NonNullable<ListGlossariesCommandOutput["Items"]>[number]>;
 
   /**
    * @see {@link ListGlossaryTermsCommand}
@@ -7895,7 +7896,7 @@ export interface Glue {
   paginateListGlossaryTerms(
     args: ListGlossaryTermsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListGlossaryTermsCommandOutput>;
+  ): ItemsPaginator<ListGlossaryTermsCommandOutput, NonNullable<ListGlossaryTermsCommandOutput["Items"]>[number]>;
 
   /**
    * @see {@link ListIterableFormsCommand}
@@ -7906,7 +7907,7 @@ export interface Glue {
   paginateListIterableForms(
     args: ListIterableFormsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListIterableFormsCommandOutput>;
+  ): ItemsPaginator<ListIterableFormsCommandOutput, NonNullable<ListIterableFormsCommandOutput["Items"]>[number]>;
 
   /**
    * @see {@link ListJobsCommand}
@@ -7917,7 +7918,7 @@ export interface Glue {
   paginateListJobs(
     args?: ListJobsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListJobsCommandOutput>;
+  ): ItemsPaginator<ListJobsCommandOutput, NonNullable<ListJobsCommandOutput["JobNames"]>[number]>;
 
   /**
    * @see {@link ListMaterializedViewRefreshTaskRunsCommand}
@@ -7928,7 +7929,7 @@ export interface Glue {
   paginateListMaterializedViewRefreshTaskRuns(
     args: ListMaterializedViewRefreshTaskRunsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListMaterializedViewRefreshTaskRunsCommandOutput>;
+  ): ItemsPaginator<ListMaterializedViewRefreshTaskRunsCommandOutput, NonNullable<ListMaterializedViewRefreshTaskRunsCommandOutput["MaterializedViewRefreshTaskRuns"]>[number]>;
 
   /**
    * @see {@link ListMLTransformsCommand}
@@ -7950,7 +7951,7 @@ export interface Glue {
   paginateListRegistries(
     args?: ListRegistriesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListRegistriesCommandOutput>;
+  ): ItemsPaginator<ListRegistriesCommandOutput, NonNullable<ListRegistriesCommandOutput["Registries"]>[number]>;
 
   /**
    * @see {@link ListSchemasCommand}
@@ -7961,7 +7962,7 @@ export interface Glue {
   paginateListSchemas(
     args?: ListSchemasCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListSchemasCommandOutput>;
+  ): ItemsPaginator<ListSchemasCommandOutput, NonNullable<ListSchemasCommandOutput["Schemas"]>[number]>;
 
   /**
    * @see {@link ListSchemaVersionsCommand}
@@ -7972,7 +7973,7 @@ export interface Glue {
   paginateListSchemaVersions(
     args: ListSchemaVersionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListSchemaVersionsCommandOutput>;
+  ): ItemsPaginator<ListSchemaVersionsCommandOutput, NonNullable<ListSchemaVersionsCommandOutput["Schemas"]>[number]>;
 
   /**
    * @see {@link ListSessionsCommand}
@@ -7994,7 +7995,7 @@ export interface Glue {
   paginateListTableOptimizerRuns(
     args: ListTableOptimizerRunsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListTableOptimizerRunsCommandOutput>;
+  ): ItemsPaginator<ListTableOptimizerRunsCommandOutput, NonNullable<ListTableOptimizerRunsCommandOutput["TableOptimizerRuns"]>[number]>;
 
   /**
    * @see {@link ListTriggersCommand}
@@ -8005,7 +8006,7 @@ export interface Glue {
   paginateListTriggers(
     args?: ListTriggersCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListTriggersCommandOutput>;
+  ): ItemsPaginator<ListTriggersCommandOutput, NonNullable<ListTriggersCommandOutput["TriggerNames"]>[number]>;
 
   /**
    * @see {@link ListUsageProfilesCommand}
@@ -8016,7 +8017,7 @@ export interface Glue {
   paginateListUsageProfiles(
     args?: ListUsageProfilesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListUsageProfilesCommandOutput>;
+  ): ItemsPaginator<ListUsageProfilesCommandOutput, NonNullable<ListUsageProfilesCommandOutput["Profiles"]>[number]>;
 
   /**
    * @see {@link ListWorkflowsCommand}
@@ -8027,7 +8028,7 @@ export interface Glue {
   paginateListWorkflows(
     args?: ListWorkflowsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListWorkflowsCommandOutput>;
+  ): ItemsPaginator<ListWorkflowsCommandOutput, NonNullable<ListWorkflowsCommandOutput["Workflows"]>[number]>;
 
   /**
    * @see {@link SearchAssetsCommand}
@@ -8038,7 +8039,7 @@ export interface Glue {
   paginateSearchAssets(
     args?: SearchAssetsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<SearchAssetsCommandOutput>;
+  ): ItemsPaginator<SearchAssetsCommandOutput, NonNullable<SearchAssetsCommandOutput["Items"]>[number]>;
 
   /**
    * @see {@link SearchTablesCommand}

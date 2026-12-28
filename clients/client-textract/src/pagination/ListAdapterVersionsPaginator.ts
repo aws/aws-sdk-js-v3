@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListAdapterVersionsCommand,
@@ -17,8 +17,9 @@ export const paginateListAdapterVersions: (
   config: TextractPaginationConfiguration,
   input: ListAdapterVersionsCommandInput,
   ...rest: any[]
-) => Paginator<ListAdapterVersionsCommandOutput> = createPaginator<
+) => ItemsPaginator<ListAdapterVersionsCommandOutput, NonNullable<ListAdapterVersionsCommandOutput["AdapterVersions"]>[number]> = createPaginator<
   TextractPaginationConfiguration,
   ListAdapterVersionsCommandInput,
-  ListAdapterVersionsCommandOutput
->(TextractClient, ListAdapterVersionsCommand, "NextToken", "NextToken", "MaxResults");
+  ListAdapterVersionsCommandOutput,
+  NonNullable<ListAdapterVersionsCommandOutput["AdapterVersions"]>[number]
+>(TextractClient, ListAdapterVersionsCommand, "NextToken", "NextToken", "MaxResults", "AdapterVersions");

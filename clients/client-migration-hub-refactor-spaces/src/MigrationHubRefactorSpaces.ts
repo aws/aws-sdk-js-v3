@@ -2,9 +2,9 @@
 import { createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
-  Paginator,
 } from "@smithy/types";
 
 import {
@@ -590,7 +590,7 @@ export interface MigrationHubRefactorSpaces {
   paginateListApplications(
     args: ListApplicationsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListApplicationsCommandOutput>;
+  ): ItemsPaginator<ListApplicationsCommandOutput, NonNullable<ListApplicationsCommandOutput["ApplicationSummaryList"]>[number]>;
 
   /**
    * @see {@link ListEnvironmentsCommand}
@@ -601,7 +601,7 @@ export interface MigrationHubRefactorSpaces {
   paginateListEnvironments(
     args?: ListEnvironmentsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListEnvironmentsCommandOutput>;
+  ): ItemsPaginator<ListEnvironmentsCommandOutput, NonNullable<ListEnvironmentsCommandOutput["EnvironmentSummaryList"]>[number]>;
 
   /**
    * @see {@link ListEnvironmentVpcsCommand}
@@ -612,7 +612,7 @@ export interface MigrationHubRefactorSpaces {
   paginateListEnvironmentVpcs(
     args: ListEnvironmentVpcsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListEnvironmentVpcsCommandOutput>;
+  ): ItemsPaginator<ListEnvironmentVpcsCommandOutput, NonNullable<ListEnvironmentVpcsCommandOutput["EnvironmentVpcList"]>[number]>;
 
   /**
    * @see {@link ListRoutesCommand}
@@ -623,7 +623,7 @@ export interface MigrationHubRefactorSpaces {
   paginateListRoutes(
     args: ListRoutesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListRoutesCommandOutput>;
+  ): ItemsPaginator<ListRoutesCommandOutput, NonNullable<ListRoutesCommandOutput["RouteSummaryList"]>[number]>;
 
   /**
    * @see {@link ListServicesCommand}
@@ -634,7 +634,7 @@ export interface MigrationHubRefactorSpaces {
   paginateListServices(
     args: ListServicesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListServicesCommandOutput>;
+  ): ItemsPaginator<ListServicesCommandOutput, NonNullable<ListServicesCommandOutput["ServiceSummaryList"]>[number]>;
 }
 
 /**

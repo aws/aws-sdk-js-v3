@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import { AutoScalingClient } from "../AutoScalingClient";
 import {
@@ -17,8 +17,9 @@ export const paginateDescribeScalingActivities: (
   config: AutoScalingPaginationConfiguration,
   input: DescribeScalingActivitiesCommandInput,
   ...rest: any[]
-) => Paginator<DescribeScalingActivitiesCommandOutput> = createPaginator<
+) => ItemsPaginator<DescribeScalingActivitiesCommandOutput, NonNullable<DescribeScalingActivitiesCommandOutput["Activities"]>[number]> = createPaginator<
   AutoScalingPaginationConfiguration,
   DescribeScalingActivitiesCommandInput,
-  DescribeScalingActivitiesCommandOutput
->(AutoScalingClient, DescribeScalingActivitiesCommand, "NextToken", "NextToken", "MaxRecords");
+  DescribeScalingActivitiesCommandOutput,
+  NonNullable<DescribeScalingActivitiesCommandOutput["Activities"]>[number]
+>(AutoScalingClient, DescribeScalingActivitiesCommand, "NextToken", "NextToken", "MaxRecords", "Activities");

@@ -2,9 +2,9 @@
 import { type WaiterResult, createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
-  Paginator,
   WaiterConfiguration,
 } from "@smithy/types";
 
@@ -1752,7 +1752,7 @@ export interface NetworkFirewall {
   paginateGetAnalysisReportResults(
     args: GetAnalysisReportResultsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<GetAnalysisReportResultsCommandOutput>;
+  ): ItemsPaginator<GetAnalysisReportResultsCommandOutput, NonNullable<GetAnalysisReportResultsCommandOutput["AnalysisReportResults"]>[number]>;
 
   /**
    * @see {@link ListAnalysisReportsCommand}
@@ -1763,7 +1763,7 @@ export interface NetworkFirewall {
   paginateListAnalysisReports(
     args?: ListAnalysisReportsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListAnalysisReportsCommandOutput>;
+  ): ItemsPaginator<ListAnalysisReportsCommandOutput, NonNullable<ListAnalysisReportsCommandOutput["AnalysisReports"]>[number]>;
 
   /**
    * @see {@link ListContainerAssociationsCommand}
@@ -1774,7 +1774,7 @@ export interface NetworkFirewall {
   paginateListContainerAssociations(
     args?: ListContainerAssociationsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListContainerAssociationsCommandOutput>;
+  ): ItemsPaginator<ListContainerAssociationsCommandOutput, NonNullable<ListContainerAssociationsCommandOutput["ContainerAssociations"]>[number]>;
 
   /**
    * @see {@link ListContextStoresCommand}
@@ -1785,7 +1785,7 @@ export interface NetworkFirewall {
   paginateListContextStores(
     args?: ListContextStoresCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListContextStoresCommandOutput>;
+  ): ItemsPaginator<ListContextStoresCommandOutput, NonNullable<ListContextStoresCommandOutput["ContextStores"]>[number]>;
 
   /**
    * @see {@link ListFirewallPoliciesCommand}
@@ -1796,7 +1796,7 @@ export interface NetworkFirewall {
   paginateListFirewallPolicies(
     args?: ListFirewallPoliciesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListFirewallPoliciesCommandOutput>;
+  ): ItemsPaginator<ListFirewallPoliciesCommandOutput, NonNullable<ListFirewallPoliciesCommandOutput["FirewallPolicies"]>[number]>;
 
   /**
    * @see {@link ListFirewallPoliciesV2Command}
@@ -1807,7 +1807,7 @@ export interface NetworkFirewall {
   paginateListFirewallPoliciesV2(
     args?: ListFirewallPoliciesV2CommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListFirewallPoliciesV2CommandOutput>;
+  ): ItemsPaginator<ListFirewallPoliciesV2CommandOutput, NonNullable<ListFirewallPoliciesV2CommandOutput["FirewallPoliciesV2"]>[number]>;
 
   /**
    * @see {@link ListFirewallsCommand}
@@ -1818,7 +1818,7 @@ export interface NetworkFirewall {
   paginateListFirewalls(
     args?: ListFirewallsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListFirewallsCommandOutput>;
+  ): ItemsPaginator<ListFirewallsCommandOutput, NonNullable<ListFirewallsCommandOutput["Firewalls"]>[number]>;
 
   /**
    * @see {@link ListFlowOperationResultsCommand}
@@ -1829,7 +1829,7 @@ export interface NetworkFirewall {
   paginateListFlowOperationResults(
     args: ListFlowOperationResultsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListFlowOperationResultsCommandOutput>;
+  ): ItemsPaginator<ListFlowOperationResultsCommandOutput, NonNullable<ListFlowOperationResultsCommandOutput["Flows"]>[number]>;
 
   /**
    * @see {@link ListFlowOperationsCommand}
@@ -1840,7 +1840,7 @@ export interface NetworkFirewall {
   paginateListFlowOperations(
     args: ListFlowOperationsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListFlowOperationsCommandOutput>;
+  ): ItemsPaginator<ListFlowOperationsCommandOutput, NonNullable<ListFlowOperationsCommandOutput["FlowOperations"]>[number]>;
 
   /**
    * @see {@link ListResourcesInContextStoreCommand}
@@ -1851,7 +1851,7 @@ export interface NetworkFirewall {
   paginateListResourcesInContextStore(
     args: ListResourcesInContextStoreCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListResourcesInContextStoreCommandOutput>;
+  ): ItemsPaginator<ListResourcesInContextStoreCommandOutput, NonNullable<ListResourcesInContextStoreCommandOutput["ResourceContexts"]>[number]>;
 
   /**
    * @see {@link ListRuleGroupsCommand}
@@ -1862,7 +1862,7 @@ export interface NetworkFirewall {
   paginateListRuleGroups(
     args?: ListRuleGroupsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListRuleGroupsCommandOutput>;
+  ): ItemsPaginator<ListRuleGroupsCommandOutput, NonNullable<ListRuleGroupsCommandOutput["RuleGroups"]>[number]>;
 
   /**
    * @see {@link ListTagsForResourceCommand}
@@ -1873,7 +1873,7 @@ export interface NetworkFirewall {
   paginateListTagsForResource(
     args: ListTagsForResourceCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListTagsForResourceCommandOutput>;
+  ): ItemsPaginator<ListTagsForResourceCommandOutput, NonNullable<ListTagsForResourceCommandOutput["Tags"]>[number]>;
 
   /**
    * @see {@link ListTLSInspectionConfigurationsCommand}
@@ -1884,7 +1884,7 @@ export interface NetworkFirewall {
   paginateListTLSInspectionConfigurations(
     args?: ListTLSInspectionConfigurationsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListTLSInspectionConfigurationsCommandOutput>;
+  ): ItemsPaginator<ListTLSInspectionConfigurationsCommandOutput, NonNullable<ListTLSInspectionConfigurationsCommandOutput["TLSInspectionConfigurations"]>[number]>;
 
   /**
    * @see {@link ListVpcEndpointAssociationsCommand}
@@ -1895,7 +1895,7 @@ export interface NetworkFirewall {
   paginateListVpcEndpointAssociations(
     args?: ListVpcEndpointAssociationsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListVpcEndpointAssociationsCommandOutput>;
+  ): ItemsPaginator<ListVpcEndpointAssociationsCommandOutput, NonNullable<ListVpcEndpointAssociationsCommandOutput["VpcEndpointAssociations"]>[number]>;
 
   /**
    * @see {@link DescribeFirewallPolicyCommand}

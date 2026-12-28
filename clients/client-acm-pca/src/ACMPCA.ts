@@ -2,9 +2,9 @@
 import { type WaiterResult, createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
-  Paginator,
   WaiterConfiguration,
 } from "@smithy/types";
 
@@ -709,7 +709,7 @@ export interface ACMPCA {
   paginateListCertificateAuthorities(
     args?: ListCertificateAuthoritiesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListCertificateAuthoritiesCommandOutput>;
+  ): ItemsPaginator<ListCertificateAuthoritiesCommandOutput, NonNullable<ListCertificateAuthoritiesCommandOutput["CertificateAuthorities"]>[number]>;
 
   /**
    * @see {@link ListCertificateAuthorityAssociationsCommand}
@@ -720,7 +720,7 @@ export interface ACMPCA {
   paginateListCertificateAuthorityAssociations(
     args: ListCertificateAuthorityAssociationsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListCertificateAuthorityAssociationsCommandOutput>;
+  ): ItemsPaginator<ListCertificateAuthorityAssociationsCommandOutput, NonNullable<ListCertificateAuthorityAssociationsCommandOutput["Associations"]>[number]>;
 
   /**
    * @see {@link ListCertificateAuthorityReplicasCommand}
@@ -731,7 +731,7 @@ export interface ACMPCA {
   paginateListCertificateAuthorityReplicas(
     args: ListCertificateAuthorityReplicasCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListCertificateAuthorityReplicasCommandOutput>;
+  ): ItemsPaginator<ListCertificateAuthorityReplicasCommandOutput, NonNullable<ListCertificateAuthorityReplicasCommandOutput["Replicas"]>[number]>;
 
   /**
    * @see {@link ListPermissionsCommand}
@@ -742,7 +742,7 @@ export interface ACMPCA {
   paginateListPermissions(
     args: ListPermissionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListPermissionsCommandOutput>;
+  ): ItemsPaginator<ListPermissionsCommandOutput, NonNullable<ListPermissionsCommandOutput["Permissions"]>[number]>;
 
   /**
    * @see {@link ListTagsCommand}
@@ -753,7 +753,7 @@ export interface ACMPCA {
   paginateListTags(
     args: ListTagsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListTagsCommandOutput>;
+  ): ItemsPaginator<ListTagsCommandOutput, NonNullable<ListTagsCommandOutput["Tags"]>[number]>;
 
   /**
    * @see {@link DescribeCertificateAuthorityAuditReportCommand}

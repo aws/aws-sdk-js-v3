@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListSensitivityInspectionTemplatesCommand,
@@ -17,8 +17,9 @@ export const paginateListSensitivityInspectionTemplates: (
   config: Macie2PaginationConfiguration,
   input: ListSensitivityInspectionTemplatesCommandInput,
   ...rest: any[]
-) => Paginator<ListSensitivityInspectionTemplatesCommandOutput> = createPaginator<
+) => ItemsPaginator<ListSensitivityInspectionTemplatesCommandOutput, NonNullable<ListSensitivityInspectionTemplatesCommandOutput["sensitivityInspectionTemplates"]>[number]> = createPaginator<
   Macie2PaginationConfiguration,
   ListSensitivityInspectionTemplatesCommandInput,
-  ListSensitivityInspectionTemplatesCommandOutput
->(Macie2Client, ListSensitivityInspectionTemplatesCommand, "nextToken", "nextToken", "maxResults");
+  ListSensitivityInspectionTemplatesCommandOutput,
+  NonNullable<ListSensitivityInspectionTemplatesCommandOutput["sensitivityInspectionTemplates"]>[number]
+>(Macie2Client, ListSensitivityInspectionTemplatesCommand, "nextToken", "nextToken", "maxResults", "sensitivityInspectionTemplates");

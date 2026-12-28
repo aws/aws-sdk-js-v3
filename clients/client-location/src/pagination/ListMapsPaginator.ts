@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import { ListMapsCommand, ListMapsCommandInput, ListMapsCommandOutput } from "../commands/ListMapsCommand";
 import { LocationClient } from "../LocationClient";
@@ -13,8 +13,9 @@ export const paginateListMaps: (
   config: LocationPaginationConfiguration,
   input: ListMapsCommandInput,
   ...rest: any[]
-) => Paginator<ListMapsCommandOutput> = createPaginator<
+) => ItemsPaginator<ListMapsCommandOutput, NonNullable<ListMapsCommandOutput["Entries"]>[number]> = createPaginator<
   LocationPaginationConfiguration,
   ListMapsCommandInput,
-  ListMapsCommandOutput
->(LocationClient, ListMapsCommand, "NextToken", "NextToken", "MaxResults");
+  ListMapsCommandOutput,
+  NonNullable<ListMapsCommandOutput["Entries"]>[number]
+>(LocationClient, ListMapsCommand, "NextToken", "NextToken", "MaxResults", "Entries");

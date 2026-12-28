@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   DescribeMatchmakingConfigurationsCommand,
@@ -17,8 +17,9 @@ export const paginateDescribeMatchmakingConfigurations: (
   config: GameLiftPaginationConfiguration,
   input: DescribeMatchmakingConfigurationsCommandInput,
   ...rest: any[]
-) => Paginator<DescribeMatchmakingConfigurationsCommandOutput> = createPaginator<
+) => ItemsPaginator<DescribeMatchmakingConfigurationsCommandOutput, NonNullable<DescribeMatchmakingConfigurationsCommandOutput["Configurations"]>[number]> = createPaginator<
   GameLiftPaginationConfiguration,
   DescribeMatchmakingConfigurationsCommandInput,
-  DescribeMatchmakingConfigurationsCommandOutput
->(GameLiftClient, DescribeMatchmakingConfigurationsCommand, "NextToken", "NextToken", "Limit");
+  DescribeMatchmakingConfigurationsCommandOutput,
+  NonNullable<DescribeMatchmakingConfigurationsCommandOutput["Configurations"]>[number]
+>(GameLiftClient, DescribeMatchmakingConfigurationsCommand, "NextToken", "NextToken", "Limit", "Configurations");

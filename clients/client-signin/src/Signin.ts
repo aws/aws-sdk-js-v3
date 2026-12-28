@@ -2,9 +2,9 @@
 import { createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
-  Paginator,
 } from "@smithy/types";
 
 import {
@@ -410,7 +410,7 @@ export interface Signin {
   paginateListResourcePermissionStatements(
     args?: ListResourcePermissionStatementsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListResourcePermissionStatementsCommandOutput>;
+  ): ItemsPaginator<ListResourcePermissionStatementsCommandOutput, NonNullable<ListResourcePermissionStatementsCommandOutput["permissionStatements"]>[number]>;
 
   /**
    * @see {@link ListSessionsCommand}
@@ -421,7 +421,7 @@ export interface Signin {
   paginateListSessions(
     args?: ListSessionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListSessionsCommandOutput>;
+  ): ItemsPaginator<ListSessionsCommandOutput, NonNullable<ListSessionsCommandOutput["items"]>[number]>;
 }
 
 /**

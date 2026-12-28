@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import { CodeCatalystClient } from "../CodeCatalystClient";
 import { ListSpacesCommand, ListSpacesCommandInput, ListSpacesCommandOutput } from "../commands/ListSpacesCommand";
@@ -13,8 +13,9 @@ export const paginateListSpaces: (
   config: CodeCatalystPaginationConfiguration,
   input: ListSpacesCommandInput,
   ...rest: any[]
-) => Paginator<ListSpacesCommandOutput> = createPaginator<
+) => ItemsPaginator<ListSpacesCommandOutput, NonNullable<ListSpacesCommandOutput["items"]>[number]> = createPaginator<
   CodeCatalystPaginationConfiguration,
   ListSpacesCommandInput,
-  ListSpacesCommandOutput
->(CodeCatalystClient, ListSpacesCommand, "nextToken", "nextToken", "");
+  ListSpacesCommandOutput,
+  NonNullable<ListSpacesCommandOutput["items"]>[number]
+>(CodeCatalystClient, ListSpacesCommand, "nextToken", "nextToken", "", "items");

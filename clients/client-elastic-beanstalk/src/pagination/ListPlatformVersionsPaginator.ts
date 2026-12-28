@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListPlatformVersionsCommand,
@@ -17,8 +17,9 @@ export const paginateListPlatformVersions: (
   config: ElasticBeanstalkPaginationConfiguration,
   input: ListPlatformVersionsCommandInput,
   ...rest: any[]
-) => Paginator<ListPlatformVersionsCommandOutput> = createPaginator<
+) => ItemsPaginator<ListPlatformVersionsCommandOutput, NonNullable<ListPlatformVersionsCommandOutput["PlatformSummaryList"]>[number]> = createPaginator<
   ElasticBeanstalkPaginationConfiguration,
   ListPlatformVersionsCommandInput,
-  ListPlatformVersionsCommandOutput
->(ElasticBeanstalkClient, ListPlatformVersionsCommand, "NextToken", "NextToken", "MaxRecords");
+  ListPlatformVersionsCommandOutput,
+  NonNullable<ListPlatformVersionsCommandOutput["PlatformSummaryList"]>[number]
+>(ElasticBeanstalkClient, ListPlatformVersionsCommand, "NextToken", "NextToken", "MaxRecords", "PlatformSummaryList");

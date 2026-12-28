@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListAvailableMeteredProductsCommand,
@@ -17,8 +17,9 @@ export const paginateListAvailableMeteredProducts: (
   config: DeadlinePaginationConfiguration,
   input: ListAvailableMeteredProductsCommandInput,
   ...rest: any[]
-) => Paginator<ListAvailableMeteredProductsCommandOutput> = createPaginator<
+) => ItemsPaginator<ListAvailableMeteredProductsCommandOutput, NonNullable<ListAvailableMeteredProductsCommandOutput["meteredProducts"]>[number]> = createPaginator<
   DeadlinePaginationConfiguration,
   ListAvailableMeteredProductsCommandInput,
-  ListAvailableMeteredProductsCommandOutput
->(DeadlineClient, ListAvailableMeteredProductsCommand, "nextToken", "nextToken", "maxResults");
+  ListAvailableMeteredProductsCommandOutput,
+  NonNullable<ListAvailableMeteredProductsCommandOutput["meteredProducts"]>[number]
+>(DeadlineClient, ListAvailableMeteredProductsCommand, "nextToken", "nextToken", "maxResults", "meteredProducts");

@@ -2,9 +2,9 @@
 import { type WaiterResult, createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
-  Paginator,
   WaiterConfiguration,
 } from "@smithy/types";
 
@@ -1982,7 +1982,7 @@ export interface Route53 {
   paginateListCidrBlocks(
     args: ListCidrBlocksCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListCidrBlocksCommandOutput>;
+  ): ItemsPaginator<ListCidrBlocksCommandOutput, NonNullable<ListCidrBlocksCommandOutput["CidrBlocks"]>[number]>;
 
   /**
    * @see {@link ListCidrCollectionsCommand}
@@ -1993,7 +1993,7 @@ export interface Route53 {
   paginateListCidrCollections(
     args?: ListCidrCollectionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListCidrCollectionsCommandOutput>;
+  ): ItemsPaginator<ListCidrCollectionsCommandOutput, NonNullable<ListCidrCollectionsCommandOutput["CidrCollections"]>[number]>;
 
   /**
    * @see {@link ListCidrLocationsCommand}
@@ -2004,7 +2004,7 @@ export interface Route53 {
   paginateListCidrLocations(
     args: ListCidrLocationsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListCidrLocationsCommandOutput>;
+  ): ItemsPaginator<ListCidrLocationsCommandOutput, NonNullable<ListCidrLocationsCommandOutput["CidrLocations"]>[number]>;
 
   /**
    * @see {@link ListHealthChecksCommand}
@@ -2015,7 +2015,7 @@ export interface Route53 {
   paginateListHealthChecks(
     args?: ListHealthChecksCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListHealthChecksCommandOutput>;
+  ): ItemsPaginator<ListHealthChecksCommandOutput, NonNullable<ListHealthChecksCommandOutput["HealthChecks"]>[number]>;
 
   /**
    * @see {@link ListHealthChecksBySourceCommand}
@@ -2026,7 +2026,7 @@ export interface Route53 {
   paginateListHealthChecksBySource(
     args: ListHealthChecksBySourceCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListHealthChecksBySourceCommandOutput>;
+  ): ItemsPaginator<ListHealthChecksBySourceCommandOutput, NonNullable<ListHealthChecksBySourceCommandOutput["HealthChecks"]>[number]>;
 
   /**
    * @see {@link ListHealthCheckSourcesCommand}
@@ -2037,7 +2037,7 @@ export interface Route53 {
   paginateListHealthCheckSources(
     args?: ListHealthCheckSourcesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListHealthCheckSourcesCommandOutput>;
+  ): ItemsPaginator<ListHealthCheckSourcesCommandOutput, NonNullable<ListHealthCheckSourcesCommandOutput["HealthCheckSources"]>[number]>;
 
   /**
    * @see {@link ListHostedZoneChangeBatchesCommand}
@@ -2048,7 +2048,7 @@ export interface Route53 {
   paginateListHostedZoneChangeBatches(
     args: ListHostedZoneChangeBatchesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListHostedZoneChangeBatchesCommandOutput>;
+  ): ItemsPaginator<ListHostedZoneChangeBatchesCommandOutput, NonNullable<ListHostedZoneChangeBatchesCommandOutput["ChangeBatchSummaries"]>[number]>;
 
   /**
    * @see {@link ListHostedZonesCommand}
@@ -2059,7 +2059,7 @@ export interface Route53 {
   paginateListHostedZones(
     args?: ListHostedZonesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListHostedZonesCommandOutput>;
+  ): ItemsPaginator<ListHostedZonesCommandOutput, NonNullable<ListHostedZonesCommandOutput["HostedZones"]>[number]>;
 
   /**
    * @see {@link ListHostedZonesByVPCCommand}
@@ -2070,7 +2070,7 @@ export interface Route53 {
   paginateListHostedZonesByVPC(
     args: ListHostedZonesByVPCCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListHostedZonesByVPCCommandOutput>;
+  ): ItemsPaginator<ListHostedZonesByVPCCommandOutput, NonNullable<ListHostedZonesByVPCCommandOutput["HostedZoneSummaries"]>[number]>;
 
   /**
    * @see {@link ListQueryLoggingConfigsCommand}
@@ -2081,7 +2081,7 @@ export interface Route53 {
   paginateListQueryLoggingConfigs(
     args?: ListQueryLoggingConfigsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListQueryLoggingConfigsCommandOutput>;
+  ): ItemsPaginator<ListQueryLoggingConfigsCommandOutput, NonNullable<ListQueryLoggingConfigsCommandOutput["QueryLoggingConfigs"]>[number]>;
 
   /**
    * @see {@link ListResourceRecordSetChangesCommand}
@@ -2092,7 +2092,7 @@ export interface Route53 {
   paginateListResourceRecordSetChanges(
     args: ListResourceRecordSetChangesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListResourceRecordSetChangesCommandOutput>;
+  ): ItemsPaginator<ListResourceRecordSetChangesCommandOutput, NonNullable<ListResourceRecordSetChangesCommandOutput["ResourceRecordSetChanges"]>[number]>;
 
   /**
    * @see {@link ListResourceRecordSetProtectionsCommand}
@@ -2103,7 +2103,7 @@ export interface Route53 {
   paginateListResourceRecordSetProtections(
     args: ListResourceRecordSetProtectionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListResourceRecordSetProtectionsCommandOutput>;
+  ): ItemsPaginator<ListResourceRecordSetProtectionsCommandOutput, NonNullable<ListResourceRecordSetProtectionsCommandOutput["ResourceRecordSetProtections"]>[number]>;
 
   /**
    * @see {@link GetChangeCommand}

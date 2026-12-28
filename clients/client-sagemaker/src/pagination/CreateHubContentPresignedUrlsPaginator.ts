@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   CreateHubContentPresignedUrlsCommand,
@@ -17,8 +17,9 @@ export const paginateCreateHubContentPresignedUrls: (
   config: SageMakerPaginationConfiguration,
   input: CreateHubContentPresignedUrlsCommandInput,
   ...rest: any[]
-) => Paginator<CreateHubContentPresignedUrlsCommandOutput> = createPaginator<
+) => ItemsPaginator<CreateHubContentPresignedUrlsCommandOutput, NonNullable<CreateHubContentPresignedUrlsCommandOutput["AuthorizedUrlConfigs"]>[number]> = createPaginator<
   SageMakerPaginationConfiguration,
   CreateHubContentPresignedUrlsCommandInput,
-  CreateHubContentPresignedUrlsCommandOutput
->(SageMakerClient, CreateHubContentPresignedUrlsCommand, "NextToken", "NextToken", "MaxResults");
+  CreateHubContentPresignedUrlsCommandOutput,
+  NonNullable<CreateHubContentPresignedUrlsCommandOutput["AuthorizedUrlConfigs"]>[number]
+>(SageMakerClient, CreateHubContentPresignedUrlsCommand, "NextToken", "NextToken", "MaxResults", "AuthorizedUrlConfigs");

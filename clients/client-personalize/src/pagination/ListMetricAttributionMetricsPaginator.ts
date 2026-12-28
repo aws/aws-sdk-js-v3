@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListMetricAttributionMetricsCommand,
@@ -17,8 +17,9 @@ export const paginateListMetricAttributionMetrics: (
   config: PersonalizePaginationConfiguration,
   input: ListMetricAttributionMetricsCommandInput,
   ...rest: any[]
-) => Paginator<ListMetricAttributionMetricsCommandOutput> = createPaginator<
+) => ItemsPaginator<ListMetricAttributionMetricsCommandOutput, NonNullable<ListMetricAttributionMetricsCommandOutput["metrics"]>[number]> = createPaginator<
   PersonalizePaginationConfiguration,
   ListMetricAttributionMetricsCommandInput,
-  ListMetricAttributionMetricsCommandOutput
->(PersonalizeClient, ListMetricAttributionMetricsCommand, "nextToken", "nextToken", "maxResults");
+  ListMetricAttributionMetricsCommandOutput,
+  NonNullable<ListMetricAttributionMetricsCommandOutput["metrics"]>[number]
+>(PersonalizeClient, ListMetricAttributionMetricsCommand, "nextToken", "nextToken", "maxResults", "metrics");

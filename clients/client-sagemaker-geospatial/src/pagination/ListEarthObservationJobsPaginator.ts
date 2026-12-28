@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListEarthObservationJobsCommand,
@@ -17,8 +17,9 @@ export const paginateListEarthObservationJobs: (
   config: SageMakerGeospatialPaginationConfiguration,
   input: ListEarthObservationJobsCommandInput,
   ...rest: any[]
-) => Paginator<ListEarthObservationJobsCommandOutput> = createPaginator<
+) => ItemsPaginator<ListEarthObservationJobsCommandOutput, NonNullable<ListEarthObservationJobsCommandOutput["EarthObservationJobSummaries"]>[number]> = createPaginator<
   SageMakerGeospatialPaginationConfiguration,
   ListEarthObservationJobsCommandInput,
-  ListEarthObservationJobsCommandOutput
->(SageMakerGeospatialClient, ListEarthObservationJobsCommand, "NextToken", "NextToken", "");
+  ListEarthObservationJobsCommandOutput,
+  NonNullable<ListEarthObservationJobsCommandOutput["EarthObservationJobSummaries"]>[number]
+>(SageMakerGeospatialClient, ListEarthObservationJobsCommand, "NextToken", "NextToken", "", "EarthObservationJobSummaries");

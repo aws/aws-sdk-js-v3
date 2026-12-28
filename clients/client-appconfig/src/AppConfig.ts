@@ -2,9 +2,9 @@
 import { type WaiterResult, createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
-  Paginator,
   WaiterConfiguration,
 } from "@smithy/types";
 
@@ -1356,7 +1356,7 @@ export interface AppConfig {
   paginateListApplications(
     args?: ListApplicationsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListApplicationsCommandOutput>;
+  ): ItemsPaginator<ListApplicationsCommandOutput, NonNullable<ListApplicationsCommandOutput["Items"]>[number]>;
 
   /**
    * @see {@link ListConfigurationProfilesCommand}
@@ -1367,7 +1367,7 @@ export interface AppConfig {
   paginateListConfigurationProfiles(
     args: ListConfigurationProfilesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListConfigurationProfilesCommandOutput>;
+  ): ItemsPaginator<ListConfigurationProfilesCommandOutput, NonNullable<ListConfigurationProfilesCommandOutput["Items"]>[number]>;
 
   /**
    * @see {@link ListDeploymentsCommand}
@@ -1378,7 +1378,7 @@ export interface AppConfig {
   paginateListDeployments(
     args: ListDeploymentsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListDeploymentsCommandOutput>;
+  ): ItemsPaginator<ListDeploymentsCommandOutput, NonNullable<ListDeploymentsCommandOutput["Items"]>[number]>;
 
   /**
    * @see {@link ListDeploymentStrategiesCommand}
@@ -1389,7 +1389,7 @@ export interface AppConfig {
   paginateListDeploymentStrategies(
     args?: ListDeploymentStrategiesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListDeploymentStrategiesCommandOutput>;
+  ): ItemsPaginator<ListDeploymentStrategiesCommandOutput, NonNullable<ListDeploymentStrategiesCommandOutput["Items"]>[number]>;
 
   /**
    * @see {@link ListEnvironmentsCommand}
@@ -1400,7 +1400,7 @@ export interface AppConfig {
   paginateListEnvironments(
     args: ListEnvironmentsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListEnvironmentsCommandOutput>;
+  ): ItemsPaginator<ListEnvironmentsCommandOutput, NonNullable<ListEnvironmentsCommandOutput["Items"]>[number]>;
 
   /**
    * @see {@link ListExperimentDefinitionsCommand}
@@ -1411,7 +1411,7 @@ export interface AppConfig {
   paginateListExperimentDefinitions(
     args?: ListExperimentDefinitionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListExperimentDefinitionsCommandOutput>;
+  ): ItemsPaginator<ListExperimentDefinitionsCommandOutput, NonNullable<ListExperimentDefinitionsCommandOutput["Items"]>[number]>;
 
   /**
    * @see {@link ListExperimentRunEventsCommand}
@@ -1422,7 +1422,7 @@ export interface AppConfig {
   paginateListExperimentRunEvents(
     args: ListExperimentRunEventsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListExperimentRunEventsCommandOutput>;
+  ): ItemsPaginator<ListExperimentRunEventsCommandOutput, NonNullable<ListExperimentRunEventsCommandOutput["Items"]>[number]>;
 
   /**
    * @see {@link ListExperimentRunsCommand}
@@ -1433,7 +1433,7 @@ export interface AppConfig {
   paginateListExperimentRuns(
     args: ListExperimentRunsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListExperimentRunsCommandOutput>;
+  ): ItemsPaginator<ListExperimentRunsCommandOutput, NonNullable<ListExperimentRunsCommandOutput["Items"]>[number]>;
 
   /**
    * @see {@link ListExtensionAssociationsCommand}
@@ -1444,7 +1444,7 @@ export interface AppConfig {
   paginateListExtensionAssociations(
     args?: ListExtensionAssociationsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListExtensionAssociationsCommandOutput>;
+  ): ItemsPaginator<ListExtensionAssociationsCommandOutput, NonNullable<ListExtensionAssociationsCommandOutput["Items"]>[number]>;
 
   /**
    * @see {@link ListExtensionsCommand}
@@ -1455,7 +1455,7 @@ export interface AppConfig {
   paginateListExtensions(
     args?: ListExtensionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListExtensionsCommandOutput>;
+  ): ItemsPaginator<ListExtensionsCommandOutput, NonNullable<ListExtensionsCommandOutput["Items"]>[number]>;
 
   /**
    * @see {@link ListHostedConfigurationVersionsCommand}
@@ -1466,7 +1466,7 @@ export interface AppConfig {
   paginateListHostedConfigurationVersions(
     args: ListHostedConfigurationVersionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListHostedConfigurationVersionsCommandOutput>;
+  ): ItemsPaginator<ListHostedConfigurationVersionsCommandOutput, NonNullable<ListHostedConfigurationVersionsCommandOutput["Items"]>[number]>;
 
   /**
    * @see {@link GetDeploymentCommand}

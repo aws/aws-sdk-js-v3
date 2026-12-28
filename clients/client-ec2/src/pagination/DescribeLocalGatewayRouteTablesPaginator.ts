@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   DescribeLocalGatewayRouteTablesCommand,
@@ -17,8 +17,9 @@ export const paginateDescribeLocalGatewayRouteTables: (
   config: EC2PaginationConfiguration,
   input: DescribeLocalGatewayRouteTablesCommandInput,
   ...rest: any[]
-) => Paginator<DescribeLocalGatewayRouteTablesCommandOutput> = createPaginator<
+) => ItemsPaginator<DescribeLocalGatewayRouteTablesCommandOutput, NonNullable<DescribeLocalGatewayRouteTablesCommandOutput["LocalGatewayRouteTables"]>[number]> = createPaginator<
   EC2PaginationConfiguration,
   DescribeLocalGatewayRouteTablesCommandInput,
-  DescribeLocalGatewayRouteTablesCommandOutput
->(EC2Client, DescribeLocalGatewayRouteTablesCommand, "NextToken", "NextToken", "MaxResults");
+  DescribeLocalGatewayRouteTablesCommandOutput,
+  NonNullable<DescribeLocalGatewayRouteTablesCommandOutput["LocalGatewayRouteTables"]>[number]
+>(EC2Client, DescribeLocalGatewayRouteTablesCommand, "NextToken", "NextToken", "MaxResults", "LocalGatewayRouteTables");

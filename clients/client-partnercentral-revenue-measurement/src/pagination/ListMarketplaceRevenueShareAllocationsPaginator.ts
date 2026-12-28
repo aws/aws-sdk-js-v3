@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListMarketplaceRevenueShareAllocationsCommand,
@@ -17,8 +17,9 @@ export const paginateListMarketplaceRevenueShareAllocations: (
   config: PartnerCentralRevenueMeasurementPaginationConfiguration,
   input: ListMarketplaceRevenueShareAllocationsCommandInput,
   ...rest: any[]
-) => Paginator<ListMarketplaceRevenueShareAllocationsCommandOutput> = createPaginator<
+) => ItemsPaginator<ListMarketplaceRevenueShareAllocationsCommandOutput, NonNullable<ListMarketplaceRevenueShareAllocationsCommandOutput["MarketplaceRevenueShareAllocationSummaries"]>[number]> = createPaginator<
   PartnerCentralRevenueMeasurementPaginationConfiguration,
   ListMarketplaceRevenueShareAllocationsCommandInput,
-  ListMarketplaceRevenueShareAllocationsCommandOutput
->(PartnerCentralRevenueMeasurementClient, ListMarketplaceRevenueShareAllocationsCommand, "NextToken", "NextToken", "MaxResults");
+  ListMarketplaceRevenueShareAllocationsCommandOutput,
+  NonNullable<ListMarketplaceRevenueShareAllocationsCommandOutput["MarketplaceRevenueShareAllocationSummaries"]>[number]
+>(PartnerCentralRevenueMeasurementClient, ListMarketplaceRevenueShareAllocationsCommand, "NextToken", "NextToken", "MaxResults", "MarketplaceRevenueShareAllocationSummaries");

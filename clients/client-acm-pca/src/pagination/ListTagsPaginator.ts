@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import { ACMPCAClient } from "../ACMPCAClient";
 import { ListTagsCommand, ListTagsCommandInput, ListTagsCommandOutput } from "../commands/ListTagsCommand";
@@ -13,8 +13,9 @@ export const paginateListTags: (
   config: ACMPCAPaginationConfiguration,
   input: ListTagsCommandInput,
   ...rest: any[]
-) => Paginator<ListTagsCommandOutput> = createPaginator<
+) => ItemsPaginator<ListTagsCommandOutput, NonNullable<ListTagsCommandOutput["Tags"]>[number]> = createPaginator<
   ACMPCAPaginationConfiguration,
   ListTagsCommandInput,
-  ListTagsCommandOutput
->(ACMPCAClient, ListTagsCommand, "NextToken", "NextToken", "MaxResults");
+  ListTagsCommandOutput,
+  NonNullable<ListTagsCommandOutput["Tags"]>[number]
+>(ACMPCAClient, ListTagsCommand, "NextToken", "NextToken", "MaxResults", "Tags");

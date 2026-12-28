@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListClustersCommand,
@@ -17,8 +17,9 @@ export const paginateListClusters: (
   config: DSQLPaginationConfiguration,
   input: ListClustersCommandInput,
   ...rest: any[]
-) => Paginator<ListClustersCommandOutput> = createPaginator<
+) => ItemsPaginator<ListClustersCommandOutput, NonNullable<ListClustersCommandOutput["clusters"]>[number]> = createPaginator<
   DSQLPaginationConfiguration,
   ListClustersCommandInput,
-  ListClustersCommandOutput
->(DSQLClient, ListClustersCommand, "nextToken", "nextToken", "maxResults");
+  ListClustersCommandOutput,
+  NonNullable<ListClustersCommandOutput["clusters"]>[number]
+>(DSQLClient, ListClustersCommand, "nextToken", "nextToken", "maxResults", "clusters");

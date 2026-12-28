@@ -2,6 +2,7 @@
 import { createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
   Paginator,
@@ -658,7 +659,7 @@ export interface Snowball {
   paginateDescribeAddresses(
     args?: DescribeAddressesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeAddressesCommandOutput>;
+  ): ItemsPaginator<DescribeAddressesCommandOutput, NonNullable<DescribeAddressesCommandOutput["Addresses"]>[number]>;
 
   /**
    * @see {@link ListClusterJobsCommand}
@@ -669,7 +670,7 @@ export interface Snowball {
   paginateListClusterJobs(
     args: ListClusterJobsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListClusterJobsCommandOutput>;
+  ): ItemsPaginator<ListClusterJobsCommandOutput, NonNullable<ListClusterJobsCommandOutput["JobListEntries"]>[number]>;
 
   /**
    * @see {@link ListClustersCommand}
@@ -680,7 +681,7 @@ export interface Snowball {
   paginateListClusters(
     args?: ListClustersCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListClustersCommandOutput>;
+  ): ItemsPaginator<ListClustersCommandOutput, NonNullable<ListClustersCommandOutput["ClusterListEntries"]>[number]>;
 
   /**
    * @see {@link ListCompatibleImagesCommand}
@@ -691,7 +692,7 @@ export interface Snowball {
   paginateListCompatibleImages(
     args?: ListCompatibleImagesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListCompatibleImagesCommandOutput>;
+  ): ItemsPaginator<ListCompatibleImagesCommandOutput, NonNullable<ListCompatibleImagesCommandOutput["CompatibleImages"]>[number]>;
 
   /**
    * @see {@link ListJobsCommand}
@@ -702,7 +703,7 @@ export interface Snowball {
   paginateListJobs(
     args?: ListJobsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListJobsCommandOutput>;
+  ): ItemsPaginator<ListJobsCommandOutput, NonNullable<ListJobsCommandOutput["JobListEntries"]>[number]>;
 
   /**
    * @see {@link ListLongTermPricingCommand}
@@ -713,7 +714,7 @@ export interface Snowball {
   paginateListLongTermPricing(
     args?: ListLongTermPricingCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListLongTermPricingCommandOutput>;
+  ): ItemsPaginator<ListLongTermPricingCommandOutput, NonNullable<ListLongTermPricingCommandOutput["LongTermPricingEntries"]>[number]>;
 
   /**
    * @see {@link ListPickupLocationsCommand}

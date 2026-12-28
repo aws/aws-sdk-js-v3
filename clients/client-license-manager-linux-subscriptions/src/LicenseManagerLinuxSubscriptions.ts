@@ -2,9 +2,9 @@
 import { createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
-  Paginator,
 } from "@smithy/types";
 
 import {
@@ -294,7 +294,7 @@ export interface LicenseManagerLinuxSubscriptions {
   paginateListLinuxSubscriptionInstances(
     args?: ListLinuxSubscriptionInstancesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListLinuxSubscriptionInstancesCommandOutput>;
+  ): ItemsPaginator<ListLinuxSubscriptionInstancesCommandOutput, NonNullable<ListLinuxSubscriptionInstancesCommandOutput["Instances"]>[number]>;
 
   /**
    * @see {@link ListLinuxSubscriptionsCommand}
@@ -305,7 +305,7 @@ export interface LicenseManagerLinuxSubscriptions {
   paginateListLinuxSubscriptions(
     args?: ListLinuxSubscriptionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListLinuxSubscriptionsCommandOutput>;
+  ): ItemsPaginator<ListLinuxSubscriptionsCommandOutput, NonNullable<ListLinuxSubscriptionsCommandOutput["Subscriptions"]>[number]>;
 
   /**
    * @see {@link ListRegisteredSubscriptionProvidersCommand}
@@ -316,7 +316,7 @@ export interface LicenseManagerLinuxSubscriptions {
   paginateListRegisteredSubscriptionProviders(
     args?: ListRegisteredSubscriptionProvidersCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListRegisteredSubscriptionProvidersCommandOutput>;
+  ): ItemsPaginator<ListRegisteredSubscriptionProvidersCommandOutput, NonNullable<ListRegisteredSubscriptionProvidersCommandOutput["RegisteredSubscriptionProviders"]>[number]>;
 }
 
 /**

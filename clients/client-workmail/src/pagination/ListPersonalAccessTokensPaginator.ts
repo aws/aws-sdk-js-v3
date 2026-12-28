@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListPersonalAccessTokensCommand,
@@ -17,8 +17,9 @@ export const paginateListPersonalAccessTokens: (
   config: WorkMailPaginationConfiguration,
   input: ListPersonalAccessTokensCommandInput,
   ...rest: any[]
-) => Paginator<ListPersonalAccessTokensCommandOutput> = createPaginator<
+) => ItemsPaginator<ListPersonalAccessTokensCommandOutput, NonNullable<ListPersonalAccessTokensCommandOutput["PersonalAccessTokenSummaries"]>[number]> = createPaginator<
   WorkMailPaginationConfiguration,
   ListPersonalAccessTokensCommandInput,
-  ListPersonalAccessTokensCommandOutput
->(WorkMailClient, ListPersonalAccessTokensCommand, "NextToken", "NextToken", "MaxResults");
+  ListPersonalAccessTokensCommandOutput,
+  NonNullable<ListPersonalAccessTokensCommandOutput["PersonalAccessTokenSummaries"]>[number]
+>(WorkMailClient, ListPersonalAccessTokensCommand, "NextToken", "NextToken", "MaxResults", "PersonalAccessTokenSummaries");

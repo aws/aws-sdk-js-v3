@@ -2,6 +2,7 @@
 import { type WaiterResult, createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
   Paginator,
@@ -1156,7 +1157,7 @@ export interface ElasticBeanstalk {
   paginateDescribeEnvironmentManagedActionHistory(
     args?: DescribeEnvironmentManagedActionHistoryCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeEnvironmentManagedActionHistoryCommandOutput>;
+  ): ItemsPaginator<DescribeEnvironmentManagedActionHistoryCommandOutput, NonNullable<DescribeEnvironmentManagedActionHistoryCommandOutput["ManagedActionHistoryItems"]>[number]>;
 
   /**
    * @see {@link DescribeEventsCommand}
@@ -1167,7 +1168,7 @@ export interface ElasticBeanstalk {
   paginateDescribeEvents(
     args?: DescribeEventsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeEventsCommandOutput>;
+  ): ItemsPaginator<DescribeEventsCommandOutput, NonNullable<DescribeEventsCommandOutput["Events"]>[number]>;
 
   /**
    * @see {@link ListPlatformBranchesCommand}
@@ -1189,7 +1190,7 @@ export interface ElasticBeanstalk {
   paginateListPlatformVersions(
     args?: ListPlatformVersionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListPlatformVersionsCommandOutput>;
+  ): ItemsPaginator<ListPlatformVersionsCommandOutput, NonNullable<ListPlatformVersionsCommandOutput["PlatformSummaryList"]>[number]>;
 
   /**
    * @see {@link DescribeEnvironmentsCommand}

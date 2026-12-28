@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import { ListIPSetsCommand, ListIPSetsCommandInput, ListIPSetsCommandOutput } from "../commands/ListIPSetsCommand";
 import { GuardDutyClient } from "../GuardDutyClient";
@@ -13,8 +13,9 @@ export const paginateListIPSets: (
   config: GuardDutyPaginationConfiguration,
   input: ListIPSetsCommandInput,
   ...rest: any[]
-) => Paginator<ListIPSetsCommandOutput> = createPaginator<
+) => ItemsPaginator<ListIPSetsCommandOutput, NonNullable<ListIPSetsCommandOutput["IpSetIds"]>[number]> = createPaginator<
   GuardDutyPaginationConfiguration,
   ListIPSetsCommandInput,
-  ListIPSetsCommandOutput
->(GuardDutyClient, ListIPSetsCommand, "NextToken", "NextToken", "MaxResults");
+  ListIPSetsCommandOutput,
+  NonNullable<ListIPSetsCommandOutput["IpSetIds"]>[number]
+>(GuardDutyClient, ListIPSetsCommand, "NextToken", "NextToken", "MaxResults", "IpSetIds");

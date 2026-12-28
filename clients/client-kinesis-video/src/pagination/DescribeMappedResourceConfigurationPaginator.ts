@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   DescribeMappedResourceConfigurationCommand,
@@ -17,8 +17,9 @@ export const paginateDescribeMappedResourceConfiguration: (
   config: KinesisVideoPaginationConfiguration,
   input: DescribeMappedResourceConfigurationCommandInput,
   ...rest: any[]
-) => Paginator<DescribeMappedResourceConfigurationCommandOutput> = createPaginator<
+) => ItemsPaginator<DescribeMappedResourceConfigurationCommandOutput, NonNullable<DescribeMappedResourceConfigurationCommandOutput["MappedResourceConfigurationList"]>[number]> = createPaginator<
   KinesisVideoPaginationConfiguration,
   DescribeMappedResourceConfigurationCommandInput,
-  DescribeMappedResourceConfigurationCommandOutput
->(KinesisVideoClient, DescribeMappedResourceConfigurationCommand, "NextToken", "NextToken", "MaxResults");
+  DescribeMappedResourceConfigurationCommandOutput,
+  NonNullable<DescribeMappedResourceConfigurationCommandOutput["MappedResourceConfigurationList"]>[number]
+>(KinesisVideoClient, DescribeMappedResourceConfigurationCommand, "NextToken", "NextToken", "MaxResults", "MappedResourceConfigurationList");

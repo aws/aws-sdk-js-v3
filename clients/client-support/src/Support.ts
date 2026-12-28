@@ -2,9 +2,9 @@
 import { createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
-  Paginator,
 } from "@smithy/types";
 
 import {
@@ -499,7 +499,7 @@ export interface Support {
   paginateDescribeCases(
     args?: DescribeCasesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeCasesCommandOutput>;
+  ): ItemsPaginator<DescribeCasesCommandOutput, NonNullable<DescribeCasesCommandOutput["cases"]>[number]>;
 
   /**
    * @see {@link DescribeCommunicationsCommand}
@@ -510,7 +510,7 @@ export interface Support {
   paginateDescribeCommunications(
     args: DescribeCommunicationsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeCommunicationsCommandOutput>;
+  ): ItemsPaginator<DescribeCommunicationsCommandOutput, NonNullable<DescribeCommunicationsCommandOutput["communications"]>[number]>;
 }
 
 /**

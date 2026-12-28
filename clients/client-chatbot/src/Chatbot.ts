@@ -2,9 +2,9 @@
 import { createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
-  Paginator,
 } from "@smithy/types";
 
 import { ChatbotClient } from "./ChatbotClient";
@@ -843,7 +843,7 @@ export interface Chatbot {
   paginateDescribeChimeWebhookConfigurations(
     args?: DescribeChimeWebhookConfigurationsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeChimeWebhookConfigurationsCommandOutput>;
+  ): ItemsPaginator<DescribeChimeWebhookConfigurationsCommandOutput, NonNullable<DescribeChimeWebhookConfigurationsCommandOutput["WebhookConfigurations"]>[number]>;
 
   /**
    * @see {@link DescribeSlackChannelConfigurationsCommand}
@@ -854,7 +854,7 @@ export interface Chatbot {
   paginateDescribeSlackChannelConfigurations(
     args?: DescribeSlackChannelConfigurationsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeSlackChannelConfigurationsCommandOutput>;
+  ): ItemsPaginator<DescribeSlackChannelConfigurationsCommandOutput, NonNullable<DescribeSlackChannelConfigurationsCommandOutput["SlackChannelConfigurations"]>[number]>;
 
   /**
    * @see {@link DescribeSlackUserIdentitiesCommand}
@@ -865,7 +865,7 @@ export interface Chatbot {
   paginateDescribeSlackUserIdentities(
     args?: DescribeSlackUserIdentitiesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeSlackUserIdentitiesCommandOutput>;
+  ): ItemsPaginator<DescribeSlackUserIdentitiesCommandOutput, NonNullable<DescribeSlackUserIdentitiesCommandOutput["SlackUserIdentities"]>[number]>;
 
   /**
    * @see {@link DescribeSlackWorkspacesCommand}
@@ -876,7 +876,7 @@ export interface Chatbot {
   paginateDescribeSlackWorkspaces(
     args?: DescribeSlackWorkspacesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeSlackWorkspacesCommandOutput>;
+  ): ItemsPaginator<DescribeSlackWorkspacesCommandOutput, NonNullable<DescribeSlackWorkspacesCommandOutput["SlackWorkspaces"]>[number]>;
 
   /**
    * @see {@link ListAssociationsCommand}
@@ -887,7 +887,7 @@ export interface Chatbot {
   paginateListAssociations(
     args: ListAssociationsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListAssociationsCommandOutput>;
+  ): ItemsPaginator<ListAssociationsCommandOutput, NonNullable<ListAssociationsCommandOutput["Associations"]>[number]>;
 
   /**
    * @see {@link ListCustomActionsCommand}
@@ -898,7 +898,7 @@ export interface Chatbot {
   paginateListCustomActions(
     args?: ListCustomActionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListCustomActionsCommandOutput>;
+  ): ItemsPaginator<ListCustomActionsCommandOutput, NonNullable<ListCustomActionsCommandOutput["CustomActions"]>[number]>;
 
   /**
    * @see {@link ListMicrosoftTeamsChannelConfigurationsCommand}
@@ -909,7 +909,7 @@ export interface Chatbot {
   paginateListMicrosoftTeamsChannelConfigurations(
     args?: ListMicrosoftTeamsChannelConfigurationsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListMicrosoftTeamsChannelConfigurationsCommandOutput>;
+  ): ItemsPaginator<ListMicrosoftTeamsChannelConfigurationsCommandOutput, NonNullable<ListMicrosoftTeamsChannelConfigurationsCommandOutput["TeamChannelConfigurations"]>[number]>;
 
   /**
    * @see {@link ListMicrosoftTeamsConfiguredTeamsCommand}
@@ -920,7 +920,7 @@ export interface Chatbot {
   paginateListMicrosoftTeamsConfiguredTeams(
     args?: ListMicrosoftTeamsConfiguredTeamsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListMicrosoftTeamsConfiguredTeamsCommandOutput>;
+  ): ItemsPaginator<ListMicrosoftTeamsConfiguredTeamsCommandOutput, NonNullable<ListMicrosoftTeamsConfiguredTeamsCommandOutput["ConfiguredTeams"]>[number]>;
 
   /**
    * @see {@link ListMicrosoftTeamsUserIdentitiesCommand}
@@ -931,7 +931,7 @@ export interface Chatbot {
   paginateListMicrosoftTeamsUserIdentities(
     args?: ListMicrosoftTeamsUserIdentitiesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListMicrosoftTeamsUserIdentitiesCommandOutput>;
+  ): ItemsPaginator<ListMicrosoftTeamsUserIdentitiesCommandOutput, NonNullable<ListMicrosoftTeamsUserIdentitiesCommandOutput["TeamsUserIdentities"]>[number]>;
 }
 
 /**

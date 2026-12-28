@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListCapacityReservationsCommand,
@@ -17,8 +17,9 @@ export const paginateListCapacityReservations: (
   config: SageMakerPaginationConfiguration,
   input: ListCapacityReservationsCommandInput,
   ...rest: any[]
-) => Paginator<ListCapacityReservationsCommandOutput> = createPaginator<
+) => ItemsPaginator<ListCapacityReservationsCommandOutput, NonNullable<ListCapacityReservationsCommandOutput["CapacityReservationSummaries"]>[number]> = createPaginator<
   SageMakerPaginationConfiguration,
   ListCapacityReservationsCommandInput,
-  ListCapacityReservationsCommandOutput
->(SageMakerClient, ListCapacityReservationsCommand, "NextToken", "NextToken", "MaxResults");
+  ListCapacityReservationsCommandOutput,
+  NonNullable<ListCapacityReservationsCommandOutput["CapacityReservationSummaries"]>[number]
+>(SageMakerClient, ListCapacityReservationsCommand, "NextToken", "NextToken", "MaxResults", "CapacityReservationSummaries");

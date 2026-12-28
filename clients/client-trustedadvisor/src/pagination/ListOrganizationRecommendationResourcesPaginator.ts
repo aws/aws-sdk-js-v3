@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListOrganizationRecommendationResourcesCommand,
@@ -17,8 +17,9 @@ export const paginateListOrganizationRecommendationResources: (
   config: TrustedAdvisorPaginationConfiguration,
   input: ListOrganizationRecommendationResourcesCommandInput,
   ...rest: any[]
-) => Paginator<ListOrganizationRecommendationResourcesCommandOutput> = createPaginator<
+) => ItemsPaginator<ListOrganizationRecommendationResourcesCommandOutput, NonNullable<ListOrganizationRecommendationResourcesCommandOutput["organizationRecommendationResourceSummaries"]>[number]> = createPaginator<
   TrustedAdvisorPaginationConfiguration,
   ListOrganizationRecommendationResourcesCommandInput,
-  ListOrganizationRecommendationResourcesCommandOutput
->(TrustedAdvisorClient, ListOrganizationRecommendationResourcesCommand, "nextToken", "nextToken", "maxResults");
+  ListOrganizationRecommendationResourcesCommandOutput,
+  NonNullable<ListOrganizationRecommendationResourcesCommandOutput["organizationRecommendationResourceSummaries"]>[number]
+>(TrustedAdvisorClient, ListOrganizationRecommendationResourcesCommand, "nextToken", "nextToken", "maxResults", "organizationRecommendationResourceSummaries");

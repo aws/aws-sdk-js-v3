@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import { CloudWatchOmniClient } from "../CloudWatchOmniClient";
 import {
@@ -17,8 +17,9 @@ export const paginateGetContextGraph: (
   config: CloudWatchOmniPaginationConfiguration,
   input: GetContextGraphCommandInput,
   ...rest: any[]
-) => Paginator<GetContextGraphCommandOutput> = createPaginator<
+) => ItemsPaginator<GetContextGraphCommandOutput, NonNullable<GetContextGraphCommandOutput["nodes"]>[number]> = createPaginator<
   CloudWatchOmniPaginationConfiguration,
   GetContextGraphCommandInput,
-  GetContextGraphCommandOutput
->(CloudWatchOmniClient, GetContextGraphCommand, "nextToken", "nextToken", "maxResults");
+  GetContextGraphCommandOutput,
+  NonNullable<GetContextGraphCommandOutput["nodes"]>[number]
+>(CloudWatchOmniClient, GetContextGraphCommand, "nextToken", "nextToken", "maxResults", "nodes");

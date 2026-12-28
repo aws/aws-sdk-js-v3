@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   DescribeAwsNetworkPerformanceMetricSubscriptionsCommand,
@@ -17,8 +17,9 @@ export const paginateDescribeAwsNetworkPerformanceMetricSubscriptions: (
   config: EC2PaginationConfiguration,
   input: DescribeAwsNetworkPerformanceMetricSubscriptionsCommandInput,
   ...rest: any[]
-) => Paginator<DescribeAwsNetworkPerformanceMetricSubscriptionsCommandOutput> = createPaginator<
+) => ItemsPaginator<DescribeAwsNetworkPerformanceMetricSubscriptionsCommandOutput, NonNullable<DescribeAwsNetworkPerformanceMetricSubscriptionsCommandOutput["Subscriptions"]>[number]> = createPaginator<
   EC2PaginationConfiguration,
   DescribeAwsNetworkPerformanceMetricSubscriptionsCommandInput,
-  DescribeAwsNetworkPerformanceMetricSubscriptionsCommandOutput
->(EC2Client, DescribeAwsNetworkPerformanceMetricSubscriptionsCommand, "NextToken", "NextToken", "MaxResults");
+  DescribeAwsNetworkPerformanceMetricSubscriptionsCommandOutput,
+  NonNullable<DescribeAwsNetworkPerformanceMetricSubscriptionsCommandOutput["Subscriptions"]>[number]
+>(EC2Client, DescribeAwsNetworkPerformanceMetricSubscriptionsCommand, "NextToken", "NextToken", "MaxResults", "Subscriptions");

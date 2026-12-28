@@ -2,9 +2,9 @@
 import { type WaiterResult, createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
-  Paginator,
   WaiterConfiguration,
 } from "@smithy/types";
 
@@ -1339,7 +1339,7 @@ export interface ACM {
   paginateListAcmeAccounts(
     args: ListAcmeAccountsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListAcmeAccountsCommandOutput>;
+  ): ItemsPaginator<ListAcmeAccountsCommandOutput, NonNullable<ListAcmeAccountsCommandOutput["AcmeAccounts"]>[number]>;
 
   /**
    * @see {@link ListAcmeDomainValidationsCommand}
@@ -1350,7 +1350,7 @@ export interface ACM {
   paginateListAcmeDomainValidations(
     args: ListAcmeDomainValidationsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListAcmeDomainValidationsCommandOutput>;
+  ): ItemsPaginator<ListAcmeDomainValidationsCommandOutput, NonNullable<ListAcmeDomainValidationsCommandOutput["AcmeDomainValidations"]>[number]>;
 
   /**
    * @see {@link ListAcmeEndpointsCommand}
@@ -1361,7 +1361,7 @@ export interface ACM {
   paginateListAcmeEndpoints(
     args?: ListAcmeEndpointsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListAcmeEndpointsCommandOutput>;
+  ): ItemsPaginator<ListAcmeEndpointsCommandOutput, NonNullable<ListAcmeEndpointsCommandOutput["AcmeEndpoints"]>[number]>;
 
   /**
    * @see {@link ListAcmeExternalAccountBindingsCommand}
@@ -1372,7 +1372,7 @@ export interface ACM {
   paginateListAcmeExternalAccountBindings(
     args: ListAcmeExternalAccountBindingsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListAcmeExternalAccountBindingsCommandOutput>;
+  ): ItemsPaginator<ListAcmeExternalAccountBindingsCommandOutput, NonNullable<ListAcmeExternalAccountBindingsCommandOutput["ExternalAccountBindings"]>[number]>;
 
   /**
    * @see {@link ListCertificateDomainValidationsCommand}
@@ -1383,7 +1383,7 @@ export interface ACM {
   paginateListCertificateDomainValidations(
     args: ListCertificateDomainValidationsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListCertificateDomainValidationsCommandOutput>;
+  ): ItemsPaginator<ListCertificateDomainValidationsCommandOutput, NonNullable<ListCertificateDomainValidationsCommandOutput["DomainValidationSummaryList"]>[number]>;
 
   /**
    * @see {@link ListCertificatesCommand}
@@ -1394,7 +1394,7 @@ export interface ACM {
   paginateListCertificates(
     args?: ListCertificatesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListCertificatesCommandOutput>;
+  ): ItemsPaginator<ListCertificatesCommandOutput, NonNullable<ListCertificatesCommandOutput["CertificateSummaryList"]>[number]>;
 
   /**
    * @see {@link ListInventoryFindingsCommand}
@@ -1405,7 +1405,7 @@ export interface ACM {
   paginateListInventoryFindings(
     args: ListInventoryFindingsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListInventoryFindingsCommandOutput>;
+  ): ItemsPaginator<ListInventoryFindingsCommandOutput, NonNullable<ListInventoryFindingsCommandOutput["Findings"]>[number]>;
 
   /**
    * @see {@link ListInventoryRelatedResourcesCommand}
@@ -1416,7 +1416,7 @@ export interface ACM {
   paginateListInventoryRelatedResources(
     args: ListInventoryRelatedResourcesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListInventoryRelatedResourcesCommandOutput>;
+  ): ItemsPaginator<ListInventoryRelatedResourcesCommandOutput, NonNullable<ListInventoryRelatedResourcesCommandOutput["RelatedResources"]>[number]>;
 
   /**
    * @see {@link ListInventoryUsagesCommand}
@@ -1427,7 +1427,7 @@ export interface ACM {
   paginateListInventoryUsages(
     args: ListInventoryUsagesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListInventoryUsagesCommandOutput>;
+  ): ItemsPaginator<ListInventoryUsagesCommandOutput, NonNullable<ListInventoryUsagesCommandOutput["Usages"]>[number]>;
 
   /**
    * @see {@link SearchCertificatesCommand}
@@ -1438,7 +1438,7 @@ export interface ACM {
   paginateSearchCertificates(
     args?: SearchCertificatesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<SearchCertificatesCommandOutput>;
+  ): ItemsPaginator<SearchCertificatesCommandOutput, NonNullable<SearchCertificatesCommandOutput["Results"]>[number]>;
 
   /**
    * @see {@link SearchInventoryCommand}
@@ -1449,7 +1449,7 @@ export interface ACM {
   paginateSearchInventory(
     args?: SearchInventoryCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<SearchInventoryCommandOutput>;
+  ): ItemsPaginator<SearchInventoryCommandOutput, NonNullable<SearchInventoryCommandOutput["Certificates"]>[number]>;
 
   /**
    * @see {@link DescribeAcmeDomainValidationCommand}

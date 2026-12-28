@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   DescribeHostReservationOfferingsCommand,
@@ -17,8 +17,9 @@ export const paginateDescribeHostReservationOfferings: (
   config: EC2PaginationConfiguration,
   input: DescribeHostReservationOfferingsCommandInput,
   ...rest: any[]
-) => Paginator<DescribeHostReservationOfferingsCommandOutput> = createPaginator<
+) => ItemsPaginator<DescribeHostReservationOfferingsCommandOutput, NonNullable<DescribeHostReservationOfferingsCommandOutput["OfferingSet"]>[number]> = createPaginator<
   EC2PaginationConfiguration,
   DescribeHostReservationOfferingsCommandInput,
-  DescribeHostReservationOfferingsCommandOutput
->(EC2Client, DescribeHostReservationOfferingsCommand, "NextToken", "NextToken", "MaxResults");
+  DescribeHostReservationOfferingsCommandOutput,
+  NonNullable<DescribeHostReservationOfferingsCommandOutput["OfferingSet"]>[number]
+>(EC2Client, DescribeHostReservationOfferingsCommand, "NextToken", "NextToken", "MaxResults", "OfferingSet");

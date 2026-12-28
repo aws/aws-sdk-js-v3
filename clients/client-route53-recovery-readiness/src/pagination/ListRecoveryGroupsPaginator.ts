@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListRecoveryGroupsCommand,
@@ -17,8 +17,9 @@ export const paginateListRecoveryGroups: (
   config: Route53RecoveryReadinessPaginationConfiguration,
   input: ListRecoveryGroupsCommandInput,
   ...rest: any[]
-) => Paginator<ListRecoveryGroupsCommandOutput> = createPaginator<
+) => ItemsPaginator<ListRecoveryGroupsCommandOutput, NonNullable<ListRecoveryGroupsCommandOutput["RecoveryGroups"]>[number]> = createPaginator<
   Route53RecoveryReadinessPaginationConfiguration,
   ListRecoveryGroupsCommandInput,
-  ListRecoveryGroupsCommandOutput
->(Route53RecoveryReadinessClient, ListRecoveryGroupsCommand, "NextToken", "NextToken", "MaxResults");
+  ListRecoveryGroupsCommandOutput,
+  NonNullable<ListRecoveryGroupsCommandOutput["RecoveryGroups"]>[number]
+>(Route53RecoveryReadinessClient, ListRecoveryGroupsCommand, "NextToken", "NextToken", "MaxResults", "RecoveryGroups");

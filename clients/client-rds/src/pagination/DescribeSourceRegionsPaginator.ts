@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   DescribeSourceRegionsCommand,
@@ -17,8 +17,9 @@ export const paginateDescribeSourceRegions: (
   config: RDSPaginationConfiguration,
   input: DescribeSourceRegionsCommandInput,
   ...rest: any[]
-) => Paginator<DescribeSourceRegionsCommandOutput> = createPaginator<
+) => ItemsPaginator<DescribeSourceRegionsCommandOutput, NonNullable<DescribeSourceRegionsCommandOutput["SourceRegions"]>[number]> = createPaginator<
   RDSPaginationConfiguration,
   DescribeSourceRegionsCommandInput,
-  DescribeSourceRegionsCommandOutput
->(RDSClient, DescribeSourceRegionsCommand, "Marker", "Marker", "MaxRecords");
+  DescribeSourceRegionsCommandOutput,
+  NonNullable<DescribeSourceRegionsCommandOutput["SourceRegions"]>[number]
+>(RDSClient, DescribeSourceRegionsCommand, "Marker", "Marker", "MaxRecords", "SourceRegions");

@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListApprovedOriginsCommand,
@@ -17,8 +17,9 @@ export const paginateListApprovedOrigins: (
   config: ConnectPaginationConfiguration,
   input: ListApprovedOriginsCommandInput,
   ...rest: any[]
-) => Paginator<ListApprovedOriginsCommandOutput> = createPaginator<
+) => ItemsPaginator<ListApprovedOriginsCommandOutput, NonNullable<ListApprovedOriginsCommandOutput["Origins"]>[number]> = createPaginator<
   ConnectPaginationConfiguration,
   ListApprovedOriginsCommandInput,
-  ListApprovedOriginsCommandOutput
->(ConnectClient, ListApprovedOriginsCommand, "NextToken", "NextToken", "MaxResults");
+  ListApprovedOriginsCommandOutput,
+  NonNullable<ListApprovedOriginsCommandOutput["Origins"]>[number]
+>(ConnectClient, ListApprovedOriginsCommand, "NextToken", "NextToken", "MaxResults", "Origins");

@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   DescribeSharedResourcesCommand,
@@ -17,8 +17,9 @@ export const paginateDescribeSharedResources: (
   config: MqPaginationConfiguration,
   input: DescribeSharedResourcesCommandInput,
   ...rest: any[]
-) => Paginator<DescribeSharedResourcesCommandOutput> = createPaginator<
+) => ItemsPaginator<DescribeSharedResourcesCommandOutput, NonNullable<DescribeSharedResourcesCommandOutput["SharedResources"]>[number]> = createPaginator<
   MqPaginationConfiguration,
   DescribeSharedResourcesCommandInput,
-  DescribeSharedResourcesCommandOutput
->(MqClient, DescribeSharedResourcesCommand, "NextToken", "NextToken", "MaxResults");
+  DescribeSharedResourcesCommandOutput,
+  NonNullable<DescribeSharedResourcesCommandOutput["SharedResources"]>[number]
+>(MqClient, DescribeSharedResourcesCommand, "NextToken", "NextToken", "MaxResults", "SharedResources");

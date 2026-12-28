@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   GetSimilarProfilesCommand,
@@ -17,8 +17,9 @@ export const paginateGetSimilarProfiles: (
   config: CustomerProfilesPaginationConfiguration,
   input: GetSimilarProfilesCommandInput,
   ...rest: any[]
-) => Paginator<GetSimilarProfilesCommandOutput> = createPaginator<
+) => ItemsPaginator<GetSimilarProfilesCommandOutput, NonNullable<GetSimilarProfilesCommandOutput["ProfileIds"]>[number]> = createPaginator<
   CustomerProfilesPaginationConfiguration,
   GetSimilarProfilesCommandInput,
-  GetSimilarProfilesCommandOutput
->(CustomerProfilesClient, GetSimilarProfilesCommand, "NextToken", "NextToken", "MaxResults");
+  GetSimilarProfilesCommandOutput,
+  NonNullable<GetSimilarProfilesCommandOutput["ProfileIds"]>[number]
+>(CustomerProfilesClient, GetSimilarProfilesCommand, "NextToken", "NextToken", "MaxResults", "ProfileIds");

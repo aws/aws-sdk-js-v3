@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListRecoveryPointsCommand,
@@ -17,8 +17,9 @@ export const paginateListRecoveryPoints: (
   config: RedshiftServerlessPaginationConfiguration,
   input: ListRecoveryPointsCommandInput,
   ...rest: any[]
-) => Paginator<ListRecoveryPointsCommandOutput> = createPaginator<
+) => ItemsPaginator<ListRecoveryPointsCommandOutput, NonNullable<ListRecoveryPointsCommandOutput["recoveryPoints"]>[number]> = createPaginator<
   RedshiftServerlessPaginationConfiguration,
   ListRecoveryPointsCommandInput,
-  ListRecoveryPointsCommandOutput
->(RedshiftServerlessClient, ListRecoveryPointsCommand, "nextToken", "nextToken", "maxResults");
+  ListRecoveryPointsCommandOutput,
+  NonNullable<ListRecoveryPointsCommandOutput["recoveryPoints"]>[number]
+>(RedshiftServerlessClient, ListRecoveryPointsCommand, "nextToken", "nextToken", "maxResults", "recoveryPoints");

@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import { ListLexBotsCommand, ListLexBotsCommandInput, ListLexBotsCommandOutput } from "../commands/ListLexBotsCommand";
 import { ConnectClient } from "../ConnectClient";
@@ -13,8 +13,9 @@ export const paginateListLexBots: (
   config: ConnectPaginationConfiguration,
   input: ListLexBotsCommandInput,
   ...rest: any[]
-) => Paginator<ListLexBotsCommandOutput> = createPaginator<
+) => ItemsPaginator<ListLexBotsCommandOutput, NonNullable<ListLexBotsCommandOutput["LexBots"]>[number]> = createPaginator<
   ConnectPaginationConfiguration,
   ListLexBotsCommandInput,
-  ListLexBotsCommandOutput
->(ConnectClient, ListLexBotsCommand, "NextToken", "NextToken", "MaxResults");
+  ListLexBotsCommandOutput,
+  NonNullable<ListLexBotsCommandOutput["LexBots"]>[number]
+>(ConnectClient, ListLexBotsCommand, "NextToken", "NextToken", "MaxResults", "LexBots");

@@ -2,9 +2,9 @@
 import { type WaiterResult, createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
-  Paginator,
   WaiterConfiguration,
 } from "@smithy/types";
 
@@ -2563,7 +2563,7 @@ export interface Omics {
   paginateListAnnotationImportJobs(
     args?: ListAnnotationImportJobsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListAnnotationImportJobsCommandOutput>;
+  ): ItemsPaginator<ListAnnotationImportJobsCommandOutput, NonNullable<ListAnnotationImportJobsCommandOutput["annotationImportJobs"]>[number]>;
 
   /**
    * @see {@link ListAnnotationStoresCommand}
@@ -2574,7 +2574,7 @@ export interface Omics {
   paginateListAnnotationStores(
     args?: ListAnnotationStoresCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListAnnotationStoresCommandOutput>;
+  ): ItemsPaginator<ListAnnotationStoresCommandOutput, NonNullable<ListAnnotationStoresCommandOutput["annotationStores"]>[number]>;
 
   /**
    * @see {@link ListAnnotationStoreVersionsCommand}
@@ -2585,7 +2585,7 @@ export interface Omics {
   paginateListAnnotationStoreVersions(
     args: ListAnnotationStoreVersionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListAnnotationStoreVersionsCommandOutput>;
+  ): ItemsPaginator<ListAnnotationStoreVersionsCommandOutput, NonNullable<ListAnnotationStoreVersionsCommandOutput["annotationStoreVersions"]>[number]>;
 
   /**
    * @see {@link ListBatchCommand}
@@ -2596,7 +2596,7 @@ export interface Omics {
   paginateListBatch(
     args?: ListBatchCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListBatchCommandOutput>;
+  ): ItemsPaginator<ListBatchCommandOutput, NonNullable<ListBatchCommandOutput["items"]>[number]>;
 
   /**
    * @see {@link ListConfigurationsCommand}
@@ -2607,7 +2607,7 @@ export interface Omics {
   paginateListConfigurations(
     args?: ListConfigurationsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListConfigurationsCommandOutput>;
+  ): ItemsPaginator<ListConfigurationsCommandOutput, NonNullable<ListConfigurationsCommandOutput["items"]>[number]>;
 
   /**
    * @see {@link ListMultipartReadSetUploadsCommand}
@@ -2618,7 +2618,7 @@ export interface Omics {
   paginateListMultipartReadSetUploads(
     args: ListMultipartReadSetUploadsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListMultipartReadSetUploadsCommandOutput>;
+  ): ItemsPaginator<ListMultipartReadSetUploadsCommandOutput, NonNullable<ListMultipartReadSetUploadsCommandOutput["uploads"]>[number]>;
 
   /**
    * @see {@link ListReadSetActivationJobsCommand}
@@ -2629,7 +2629,7 @@ export interface Omics {
   paginateListReadSetActivationJobs(
     args: ListReadSetActivationJobsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListReadSetActivationJobsCommandOutput>;
+  ): ItemsPaginator<ListReadSetActivationJobsCommandOutput, NonNullable<ListReadSetActivationJobsCommandOutput["activationJobs"]>[number]>;
 
   /**
    * @see {@link ListReadSetExportJobsCommand}
@@ -2640,7 +2640,7 @@ export interface Omics {
   paginateListReadSetExportJobs(
     args: ListReadSetExportJobsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListReadSetExportJobsCommandOutput>;
+  ): ItemsPaginator<ListReadSetExportJobsCommandOutput, NonNullable<ListReadSetExportJobsCommandOutput["exportJobs"]>[number]>;
 
   /**
    * @see {@link ListReadSetImportJobsCommand}
@@ -2651,7 +2651,7 @@ export interface Omics {
   paginateListReadSetImportJobs(
     args: ListReadSetImportJobsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListReadSetImportJobsCommandOutput>;
+  ): ItemsPaginator<ListReadSetImportJobsCommandOutput, NonNullable<ListReadSetImportJobsCommandOutput["importJobs"]>[number]>;
 
   /**
    * @see {@link ListReadSetsCommand}
@@ -2662,7 +2662,7 @@ export interface Omics {
   paginateListReadSets(
     args: ListReadSetsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListReadSetsCommandOutput>;
+  ): ItemsPaginator<ListReadSetsCommandOutput, NonNullable<ListReadSetsCommandOutput["readSets"]>[number]>;
 
   /**
    * @see {@link ListReadSetUploadPartsCommand}
@@ -2673,7 +2673,7 @@ export interface Omics {
   paginateListReadSetUploadParts(
     args: ListReadSetUploadPartsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListReadSetUploadPartsCommandOutput>;
+  ): ItemsPaginator<ListReadSetUploadPartsCommandOutput, NonNullable<ListReadSetUploadPartsCommandOutput["parts"]>[number]>;
 
   /**
    * @see {@link ListReferenceImportJobsCommand}
@@ -2684,7 +2684,7 @@ export interface Omics {
   paginateListReferenceImportJobs(
     args: ListReferenceImportJobsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListReferenceImportJobsCommandOutput>;
+  ): ItemsPaginator<ListReferenceImportJobsCommandOutput, NonNullable<ListReferenceImportJobsCommandOutput["importJobs"]>[number]>;
 
   /**
    * @see {@link ListReferencesCommand}
@@ -2695,7 +2695,7 @@ export interface Omics {
   paginateListReferences(
     args: ListReferencesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListReferencesCommandOutput>;
+  ): ItemsPaginator<ListReferencesCommandOutput, NonNullable<ListReferencesCommandOutput["references"]>[number]>;
 
   /**
    * @see {@link ListReferenceStoresCommand}
@@ -2706,7 +2706,7 @@ export interface Omics {
   paginateListReferenceStores(
     args?: ListReferenceStoresCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListReferenceStoresCommandOutput>;
+  ): ItemsPaginator<ListReferenceStoresCommandOutput, NonNullable<ListReferenceStoresCommandOutput["referenceStores"]>[number]>;
 
   /**
    * @see {@link ListRunCachesCommand}
@@ -2717,7 +2717,7 @@ export interface Omics {
   paginateListRunCaches(
     args?: ListRunCachesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListRunCachesCommandOutput>;
+  ): ItemsPaginator<ListRunCachesCommandOutput, NonNullable<ListRunCachesCommandOutput["items"]>[number]>;
 
   /**
    * @see {@link ListRunGroupsCommand}
@@ -2728,7 +2728,7 @@ export interface Omics {
   paginateListRunGroups(
     args?: ListRunGroupsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListRunGroupsCommandOutput>;
+  ): ItemsPaginator<ListRunGroupsCommandOutput, NonNullable<ListRunGroupsCommandOutput["items"]>[number]>;
 
   /**
    * @see {@link ListRunsCommand}
@@ -2739,7 +2739,7 @@ export interface Omics {
   paginateListRuns(
     args?: ListRunsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListRunsCommandOutput>;
+  ): ItemsPaginator<ListRunsCommandOutput, NonNullable<ListRunsCommandOutput["items"]>[number]>;
 
   /**
    * @see {@link ListRunsInBatchCommand}
@@ -2750,7 +2750,7 @@ export interface Omics {
   paginateListRunsInBatch(
     args: ListRunsInBatchCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListRunsInBatchCommandOutput>;
+  ): ItemsPaginator<ListRunsInBatchCommandOutput, NonNullable<ListRunsInBatchCommandOutput["runs"]>[number]>;
 
   /**
    * @see {@link ListRunTasksCommand}
@@ -2761,7 +2761,7 @@ export interface Omics {
   paginateListRunTasks(
     args: ListRunTasksCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListRunTasksCommandOutput>;
+  ): ItemsPaginator<ListRunTasksCommandOutput, NonNullable<ListRunTasksCommandOutput["items"]>[number]>;
 
   /**
    * @see {@link ListSequenceStoresCommand}
@@ -2772,7 +2772,7 @@ export interface Omics {
   paginateListSequenceStores(
     args?: ListSequenceStoresCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListSequenceStoresCommandOutput>;
+  ): ItemsPaginator<ListSequenceStoresCommandOutput, NonNullable<ListSequenceStoresCommandOutput["sequenceStores"]>[number]>;
 
   /**
    * @see {@link ListSharesCommand}
@@ -2783,7 +2783,7 @@ export interface Omics {
   paginateListShares(
     args: ListSharesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListSharesCommandOutput>;
+  ): ItemsPaginator<ListSharesCommandOutput, NonNullable<ListSharesCommandOutput["shares"]>[number]>;
 
   /**
    * @see {@link ListVariantImportJobsCommand}
@@ -2794,7 +2794,7 @@ export interface Omics {
   paginateListVariantImportJobs(
     args?: ListVariantImportJobsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListVariantImportJobsCommandOutput>;
+  ): ItemsPaginator<ListVariantImportJobsCommandOutput, NonNullable<ListVariantImportJobsCommandOutput["variantImportJobs"]>[number]>;
 
   /**
    * @see {@link ListVariantStoresCommand}
@@ -2805,7 +2805,7 @@ export interface Omics {
   paginateListVariantStores(
     args?: ListVariantStoresCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListVariantStoresCommandOutput>;
+  ): ItemsPaginator<ListVariantStoresCommandOutput, NonNullable<ListVariantStoresCommandOutput["variantStores"]>[number]>;
 
   /**
    * @see {@link ListWorkflowsCommand}
@@ -2816,7 +2816,7 @@ export interface Omics {
   paginateListWorkflows(
     args?: ListWorkflowsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListWorkflowsCommandOutput>;
+  ): ItemsPaginator<ListWorkflowsCommandOutput, NonNullable<ListWorkflowsCommandOutput["items"]>[number]>;
 
   /**
    * @see {@link ListWorkflowVersionsCommand}
@@ -2827,7 +2827,7 @@ export interface Omics {
   paginateListWorkflowVersions(
     args: ListWorkflowVersionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListWorkflowVersionsCommandOutput>;
+  ): ItemsPaginator<ListWorkflowVersionsCommandOutput, NonNullable<ListWorkflowVersionsCommandOutput["items"]>[number]>;
 
   /**
    * @see {@link GetAnnotationImportJobCommand}

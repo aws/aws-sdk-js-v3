@@ -2,9 +2,9 @@
 import { createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
-  Paginator,
 } from "@smithy/types";
 
 import {
@@ -1439,7 +1439,7 @@ export interface MailManager {
   paginateListAddonInstances(
     args?: ListAddonInstancesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListAddonInstancesCommandOutput>;
+  ): ItemsPaginator<ListAddonInstancesCommandOutput, NonNullable<ListAddonInstancesCommandOutput["AddonInstances"]>[number]>;
 
   /**
    * @see {@link ListAddonSubscriptionsCommand}
@@ -1450,7 +1450,7 @@ export interface MailManager {
   paginateListAddonSubscriptions(
     args?: ListAddonSubscriptionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListAddonSubscriptionsCommandOutput>;
+  ): ItemsPaginator<ListAddonSubscriptionsCommandOutput, NonNullable<ListAddonSubscriptionsCommandOutput["AddonSubscriptions"]>[number]>;
 
   /**
    * @see {@link ListAddressListImportJobsCommand}
@@ -1461,7 +1461,7 @@ export interface MailManager {
   paginateListAddressListImportJobs(
     args: ListAddressListImportJobsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListAddressListImportJobsCommandOutput>;
+  ): ItemsPaginator<ListAddressListImportJobsCommandOutput, NonNullable<ListAddressListImportJobsCommandOutput["ImportJobs"]>[number]>;
 
   /**
    * @see {@link ListAddressListsCommand}
@@ -1472,7 +1472,7 @@ export interface MailManager {
   paginateListAddressLists(
     args?: ListAddressListsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListAddressListsCommandOutput>;
+  ): ItemsPaginator<ListAddressListsCommandOutput, NonNullable<ListAddressListsCommandOutput["AddressLists"]>[number]>;
 
   /**
    * @see {@link ListArchiveExportsCommand}
@@ -1483,7 +1483,7 @@ export interface MailManager {
   paginateListArchiveExports(
     args: ListArchiveExportsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListArchiveExportsCommandOutput>;
+  ): ItemsPaginator<ListArchiveExportsCommandOutput, NonNullable<ListArchiveExportsCommandOutput["Exports"]>[number]>;
 
   /**
    * @see {@link ListArchivesCommand}
@@ -1494,7 +1494,7 @@ export interface MailManager {
   paginateListArchives(
     args?: ListArchivesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListArchivesCommandOutput>;
+  ): ItemsPaginator<ListArchivesCommandOutput, NonNullable<ListArchivesCommandOutput["Archives"]>[number]>;
 
   /**
    * @see {@link ListArchiveSearchesCommand}
@@ -1505,7 +1505,7 @@ export interface MailManager {
   paginateListArchiveSearches(
     args: ListArchiveSearchesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListArchiveSearchesCommandOutput>;
+  ): ItemsPaginator<ListArchiveSearchesCommandOutput, NonNullable<ListArchiveSearchesCommandOutput["Searches"]>[number]>;
 
   /**
    * @see {@link ListIngressPointsCommand}
@@ -1516,7 +1516,7 @@ export interface MailManager {
   paginateListIngressPoints(
     args?: ListIngressPointsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListIngressPointsCommandOutput>;
+  ): ItemsPaginator<ListIngressPointsCommandOutput, NonNullable<ListIngressPointsCommandOutput["IngressPoints"]>[number]>;
 
   /**
    * @see {@link ListMembersOfAddressListCommand}
@@ -1527,7 +1527,7 @@ export interface MailManager {
   paginateListMembersOfAddressList(
     args: ListMembersOfAddressListCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListMembersOfAddressListCommandOutput>;
+  ): ItemsPaginator<ListMembersOfAddressListCommandOutput, NonNullable<ListMembersOfAddressListCommandOutput["Addresses"]>[number]>;
 
   /**
    * @see {@link ListRelaysCommand}
@@ -1538,7 +1538,7 @@ export interface MailManager {
   paginateListRelays(
     args?: ListRelaysCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListRelaysCommandOutput>;
+  ): ItemsPaginator<ListRelaysCommandOutput, NonNullable<ListRelaysCommandOutput["Relays"]>[number]>;
 
   /**
    * @see {@link ListRuleSetsCommand}
@@ -1549,7 +1549,7 @@ export interface MailManager {
   paginateListRuleSets(
     args?: ListRuleSetsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListRuleSetsCommandOutput>;
+  ): ItemsPaginator<ListRuleSetsCommandOutput, NonNullable<ListRuleSetsCommandOutput["RuleSets"]>[number]>;
 
   /**
    * @see {@link ListTrafficPoliciesCommand}
@@ -1560,7 +1560,7 @@ export interface MailManager {
   paginateListTrafficPolicies(
     args?: ListTrafficPoliciesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListTrafficPoliciesCommandOutput>;
+  ): ItemsPaginator<ListTrafficPoliciesCommandOutput, NonNullable<ListTrafficPoliciesCommandOutput["TrafficPolicies"]>[number]>;
 }
 
 /**

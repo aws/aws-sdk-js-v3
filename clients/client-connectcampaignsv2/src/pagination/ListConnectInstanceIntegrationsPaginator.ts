@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListConnectInstanceIntegrationsCommand,
@@ -17,8 +17,9 @@ export const paginateListConnectInstanceIntegrations: (
   config: ConnectCampaignsV2PaginationConfiguration,
   input: ListConnectInstanceIntegrationsCommandInput,
   ...rest: any[]
-) => Paginator<ListConnectInstanceIntegrationsCommandOutput> = createPaginator<
+) => ItemsPaginator<ListConnectInstanceIntegrationsCommandOutput, NonNullable<ListConnectInstanceIntegrationsCommandOutput["integrationSummaryList"]>[number]> = createPaginator<
   ConnectCampaignsV2PaginationConfiguration,
   ListConnectInstanceIntegrationsCommandInput,
-  ListConnectInstanceIntegrationsCommandOutput
->(ConnectCampaignsV2Client, ListConnectInstanceIntegrationsCommand, "nextToken", "nextToken", "maxResults");
+  ListConnectInstanceIntegrationsCommandOutput,
+  NonNullable<ListConnectInstanceIntegrationsCommandOutput["integrationSummaryList"]>[number]
+>(ConnectCampaignsV2Client, ListConnectInstanceIntegrationsCommand, "nextToken", "nextToken", "maxResults", "integrationSummaryList");

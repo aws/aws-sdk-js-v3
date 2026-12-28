@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListDataCellsFilterCommand,
@@ -17,8 +17,9 @@ export const paginateListDataCellsFilter: (
   config: LakeFormationPaginationConfiguration,
   input: ListDataCellsFilterCommandInput,
   ...rest: any[]
-) => Paginator<ListDataCellsFilterCommandOutput> = createPaginator<
+) => ItemsPaginator<ListDataCellsFilterCommandOutput, NonNullable<ListDataCellsFilterCommandOutput["DataCellsFilters"]>[number]> = createPaginator<
   LakeFormationPaginationConfiguration,
   ListDataCellsFilterCommandInput,
-  ListDataCellsFilterCommandOutput
->(LakeFormationClient, ListDataCellsFilterCommand, "NextToken", "NextToken", "MaxResults");
+  ListDataCellsFilterCommandOutput,
+  NonNullable<ListDataCellsFilterCommandOutput["DataCellsFilters"]>[number]
+>(LakeFormationClient, ListDataCellsFilterCommand, "NextToken", "NextToken", "MaxResults", "DataCellsFilters");

@@ -2,6 +2,7 @@
 import { createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
   Paginator,
@@ -2185,7 +2186,7 @@ export interface WorkMail {
   paginateListAvailabilityConfigurations(
     args: ListAvailabilityConfigurationsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListAvailabilityConfigurationsCommandOutput>;
+  ): ItemsPaginator<ListAvailabilityConfigurationsCommandOutput, NonNullable<ListAvailabilityConfigurationsCommandOutput["AvailabilityConfigurations"]>[number]>;
 
   /**
    * @see {@link ListGroupMembersCommand}
@@ -2295,7 +2296,7 @@ export interface WorkMail {
   paginateListPersonalAccessTokens(
     args: ListPersonalAccessTokensCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListPersonalAccessTokensCommandOutput>;
+  ): ItemsPaginator<ListPersonalAccessTokensCommandOutput, NonNullable<ListPersonalAccessTokensCommandOutput["PersonalAccessTokenSummaries"]>[number]>;
 
   /**
    * @see {@link ListResourceDelegatesCommand}

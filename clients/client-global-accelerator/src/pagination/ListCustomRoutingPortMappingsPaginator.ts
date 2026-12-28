@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListCustomRoutingPortMappingsCommand,
@@ -17,8 +17,9 @@ export const paginateListCustomRoutingPortMappings: (
   config: GlobalAcceleratorPaginationConfiguration,
   input: ListCustomRoutingPortMappingsCommandInput,
   ...rest: any[]
-) => Paginator<ListCustomRoutingPortMappingsCommandOutput> = createPaginator<
+) => ItemsPaginator<ListCustomRoutingPortMappingsCommandOutput, NonNullable<ListCustomRoutingPortMappingsCommandOutput["PortMappings"]>[number]> = createPaginator<
   GlobalAcceleratorPaginationConfiguration,
   ListCustomRoutingPortMappingsCommandInput,
-  ListCustomRoutingPortMappingsCommandOutput
->(GlobalAcceleratorClient, ListCustomRoutingPortMappingsCommand, "NextToken", "NextToken", "MaxResults");
+  ListCustomRoutingPortMappingsCommandOutput,
+  NonNullable<ListCustomRoutingPortMappingsCommandOutput["PortMappings"]>[number]
+>(GlobalAcceleratorClient, ListCustomRoutingPortMappingsCommand, "NextToken", "NextToken", "MaxResults", "PortMappings");

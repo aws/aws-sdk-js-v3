@@ -2,9 +2,9 @@
 import { createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
-  Paginator,
 } from "@smithy/types";
 
 import {
@@ -598,7 +598,7 @@ export interface S3Vectors {
   paginateListIndexes(
     args?: ListIndexesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListIndexesCommandOutput>;
+  ): ItemsPaginator<ListIndexesCommandOutput, NonNullable<ListIndexesCommandOutput["indexes"]>[number]>;
 
   /**
    * @see {@link ListVectorBucketsCommand}
@@ -609,7 +609,7 @@ export interface S3Vectors {
   paginateListVectorBuckets(
     args?: ListVectorBucketsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListVectorBucketsCommandOutput>;
+  ): ItemsPaginator<ListVectorBucketsCommandOutput, NonNullable<ListVectorBucketsCommandOutput["vectorBuckets"]>[number]>;
 
   /**
    * @see {@link ListVectorsCommand}
@@ -620,7 +620,7 @@ export interface S3Vectors {
   paginateListVectors(
     args?: ListVectorsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListVectorsCommandOutput>;
+  ): ItemsPaginator<ListVectorsCommandOutput, NonNullable<ListVectorsCommandOutput["vectors"]>[number]>;
 
   /**
    * @see {@link QueryVectorsCommand}
@@ -631,7 +631,7 @@ export interface S3Vectors {
   paginateQueryVectors(
     args: QueryVectorsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<QueryVectorsCommandOutput>;
+  ): ItemsPaginator<QueryVectorsCommandOutput, NonNullable<QueryVectorsCommandOutput["vectors"]>[number]>;
 }
 
 /**

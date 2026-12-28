@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   SearchFixturesCommand,
@@ -17,8 +17,9 @@ export const paginateSearchFixtures: (
   config: ElementalInferencePaginationConfiguration,
   input: SearchFixturesCommandInput,
   ...rest: any[]
-) => Paginator<SearchFixturesCommandOutput> = createPaginator<
+) => ItemsPaginator<SearchFixturesCommandOutput, NonNullable<SearchFixturesCommandOutput["fixtures"]>[number]> = createPaginator<
   ElementalInferencePaginationConfiguration,
   SearchFixturesCommandInput,
-  SearchFixturesCommandOutput
->(ElementalInferenceClient, SearchFixturesCommand, "nextToken", "nextToken", "maxResults");
+  SearchFixturesCommandOutput,
+  NonNullable<SearchFixturesCommandOutput["fixtures"]>[number]
+>(ElementalInferenceClient, SearchFixturesCommand, "nextToken", "nextToken", "maxResults", "fixtures");

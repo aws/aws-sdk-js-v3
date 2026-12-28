@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   DescribeEffectiveInstanceAssociationsCommand,
@@ -17,8 +17,9 @@ export const paginateDescribeEffectiveInstanceAssociations: (
   config: SSMPaginationConfiguration,
   input: DescribeEffectiveInstanceAssociationsCommandInput,
   ...rest: any[]
-) => Paginator<DescribeEffectiveInstanceAssociationsCommandOutput> = createPaginator<
+) => ItemsPaginator<DescribeEffectiveInstanceAssociationsCommandOutput, NonNullable<DescribeEffectiveInstanceAssociationsCommandOutput["Associations"]>[number]> = createPaginator<
   SSMPaginationConfiguration,
   DescribeEffectiveInstanceAssociationsCommandInput,
-  DescribeEffectiveInstanceAssociationsCommandOutput
->(SSMClient, DescribeEffectiveInstanceAssociationsCommand, "NextToken", "NextToken", "MaxResults");
+  DescribeEffectiveInstanceAssociationsCommandOutput,
+  NonNullable<DescribeEffectiveInstanceAssociationsCommandOutput["Associations"]>[number]
+>(SSMClient, DescribeEffectiveInstanceAssociationsCommand, "NextToken", "NextToken", "MaxResults", "Associations");

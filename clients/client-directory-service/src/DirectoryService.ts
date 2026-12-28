@@ -2,6 +2,7 @@
 import { type WaiterResult, createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
   Paginator,
@@ -1909,7 +1910,7 @@ export interface DirectoryService {
   paginateDescribeClientAuthenticationSettings(
     args: DescribeClientAuthenticationSettingsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeClientAuthenticationSettingsCommandOutput>;
+  ): ItemsPaginator<DescribeClientAuthenticationSettingsCommandOutput, NonNullable<DescribeClientAuthenticationSettingsCommandOutput["ClientAuthenticationSettingsInfo"]>[number]>;
 
   /**
    * @see {@link DescribeDirectoriesCommand}
@@ -1920,7 +1921,7 @@ export interface DirectoryService {
   paginateDescribeDirectories(
     args?: DescribeDirectoriesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeDirectoriesCommandOutput>;
+  ): ItemsPaginator<DescribeDirectoriesCommandOutput, NonNullable<DescribeDirectoriesCommandOutput["DirectoryDescriptions"]>[number]>;
 
   /**
    * @see {@link DescribeDomainControllersCommand}
@@ -1942,7 +1943,7 @@ export interface DirectoryService {
   paginateDescribeLDAPSSettings(
     args: DescribeLDAPSSettingsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeLDAPSSettingsCommandOutput>;
+  ): ItemsPaginator<DescribeLDAPSSettingsCommandOutput, NonNullable<DescribeLDAPSSettingsCommandOutput["LDAPSSettingsInfo"]>[number]>;
 
   /**
    * @see {@link DescribeRegionsCommand}
@@ -1953,7 +1954,7 @@ export interface DirectoryService {
   paginateDescribeRegions(
     args: DescribeRegionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeRegionsCommandOutput>;
+  ): ItemsPaginator<DescribeRegionsCommandOutput, NonNullable<DescribeRegionsCommandOutput["RegionsDescription"]>[number]>;
 
   /**
    * @see {@link DescribeSharedDirectoriesCommand}
@@ -1964,7 +1965,7 @@ export interface DirectoryService {
   paginateDescribeSharedDirectories(
     args: DescribeSharedDirectoriesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeSharedDirectoriesCommandOutput>;
+  ): ItemsPaginator<DescribeSharedDirectoriesCommandOutput, NonNullable<DescribeSharedDirectoriesCommandOutput["SharedDirectories"]>[number]>;
 
   /**
    * @see {@link DescribeSnapshotsCommand}
@@ -1975,7 +1976,7 @@ export interface DirectoryService {
   paginateDescribeSnapshots(
     args?: DescribeSnapshotsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeSnapshotsCommandOutput>;
+  ): ItemsPaginator<DescribeSnapshotsCommandOutput, NonNullable<DescribeSnapshotsCommandOutput["Snapshots"]>[number]>;
 
   /**
    * @see {@link DescribeTrustsCommand}
@@ -1986,7 +1987,7 @@ export interface DirectoryService {
   paginateDescribeTrusts(
     args?: DescribeTrustsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeTrustsCommandOutput>;
+  ): ItemsPaginator<DescribeTrustsCommandOutput, NonNullable<DescribeTrustsCommandOutput["Trusts"]>[number]>;
 
   /**
    * @see {@link DescribeUpdateDirectoryCommand}
@@ -1997,7 +1998,7 @@ export interface DirectoryService {
   paginateDescribeUpdateDirectory(
     args: DescribeUpdateDirectoryCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeUpdateDirectoryCommandOutput>;
+  ): ItemsPaginator<DescribeUpdateDirectoryCommandOutput, NonNullable<DescribeUpdateDirectoryCommandOutput["UpdateActivities"]>[number]>;
 
   /**
    * @see {@link ListADAssessmentsCommand}
@@ -2008,7 +2009,7 @@ export interface DirectoryService {
   paginateListADAssessments(
     args?: ListADAssessmentsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListADAssessmentsCommandOutput>;
+  ): ItemsPaginator<ListADAssessmentsCommandOutput, NonNullable<ListADAssessmentsCommandOutput["Assessments"]>[number]>;
 
   /**
    * @see {@link ListCertificatesCommand}
@@ -2019,7 +2020,7 @@ export interface DirectoryService {
   paginateListCertificates(
     args: ListCertificatesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListCertificatesCommandOutput>;
+  ): ItemsPaginator<ListCertificatesCommandOutput, NonNullable<ListCertificatesCommandOutput["CertificatesInfo"]>[number]>;
 
   /**
    * @see {@link ListIpRoutesCommand}
@@ -2030,7 +2031,7 @@ export interface DirectoryService {
   paginateListIpRoutes(
     args: ListIpRoutesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListIpRoutesCommandOutput>;
+  ): ItemsPaginator<ListIpRoutesCommandOutput, NonNullable<ListIpRoutesCommandOutput["IpRoutesInfo"]>[number]>;
 
   /**
    * @see {@link ListLogSubscriptionsCommand}
@@ -2041,7 +2042,7 @@ export interface DirectoryService {
   paginateListLogSubscriptions(
     args?: ListLogSubscriptionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListLogSubscriptionsCommandOutput>;
+  ): ItemsPaginator<ListLogSubscriptionsCommandOutput, NonNullable<ListLogSubscriptionsCommandOutput["LogSubscriptions"]>[number]>;
 
   /**
    * @see {@link ListSchemaExtensionsCommand}
@@ -2052,7 +2053,7 @@ export interface DirectoryService {
   paginateListSchemaExtensions(
     args: ListSchemaExtensionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListSchemaExtensionsCommandOutput>;
+  ): ItemsPaginator<ListSchemaExtensionsCommandOutput, NonNullable<ListSchemaExtensionsCommandOutput["SchemaExtensionsInfo"]>[number]>;
 
   /**
    * @see {@link ListTagsForResourceCommand}
@@ -2063,7 +2064,7 @@ export interface DirectoryService {
   paginateListTagsForResource(
     args: ListTagsForResourceCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListTagsForResourceCommandOutput>;
+  ): ItemsPaginator<ListTagsForResourceCommandOutput, NonNullable<ListTagsForResourceCommandOutput["Tags"]>[number]>;
 
   /**
    * @see {@link DescribeHybridADUpdateCommand}

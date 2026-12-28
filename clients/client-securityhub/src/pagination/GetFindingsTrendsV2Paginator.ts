@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   GetFindingsTrendsV2Command,
@@ -17,8 +17,9 @@ export const paginateGetFindingsTrendsV2: (
   config: SecurityHubPaginationConfiguration,
   input: GetFindingsTrendsV2CommandInput,
   ...rest: any[]
-) => Paginator<GetFindingsTrendsV2CommandOutput> = createPaginator<
+) => ItemsPaginator<GetFindingsTrendsV2CommandOutput, NonNullable<GetFindingsTrendsV2CommandOutput["TrendsMetrics"]>[number]> = createPaginator<
   SecurityHubPaginationConfiguration,
   GetFindingsTrendsV2CommandInput,
-  GetFindingsTrendsV2CommandOutput
->(SecurityHubClient, GetFindingsTrendsV2Command, "NextToken", "NextToken", "MaxResults");
+  GetFindingsTrendsV2CommandOutput,
+  NonNullable<GetFindingsTrendsV2CommandOutput["TrendsMetrics"]>[number]
+>(SecurityHubClient, GetFindingsTrendsV2Command, "NextToken", "NextToken", "MaxResults", "TrendsMetrics");

@@ -2,6 +2,7 @@
 import { createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
   Paginator,
@@ -2303,7 +2304,7 @@ export interface ChimeSDKVoice {
   paginateListSipMediaApplications(
     args?: ListSipMediaApplicationsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListSipMediaApplicationsCommandOutput>;
+  ): ItemsPaginator<ListSipMediaApplicationsCommandOutput, NonNullable<ListSipMediaApplicationsCommandOutput["SipMediaApplications"]>[number]>;
 
   /**
    * @see {@link ListSipRulesCommand}
@@ -2314,7 +2315,7 @@ export interface ChimeSDKVoice {
   paginateListSipRules(
     args?: ListSipRulesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListSipRulesCommandOutput>;
+  ): ItemsPaginator<ListSipRulesCommandOutput, NonNullable<ListSipRulesCommandOutput["SipRules"]>[number]>;
 
   /**
    * @see {@link ListVoiceConnectorGroupsCommand}

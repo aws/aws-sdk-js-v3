@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   SearchContentCommand,
@@ -17,8 +17,9 @@ export const paginateSearchContent: (
   config: WisdomPaginationConfiguration,
   input: SearchContentCommandInput,
   ...rest: any[]
-) => Paginator<SearchContentCommandOutput> = createPaginator<
+) => ItemsPaginator<SearchContentCommandOutput, NonNullable<SearchContentCommandOutput["contentSummaries"]>[number]> = createPaginator<
   WisdomPaginationConfiguration,
   SearchContentCommandInput,
-  SearchContentCommandOutput
->(WisdomClient, SearchContentCommand, "nextToken", "nextToken", "maxResults");
+  SearchContentCommandOutput,
+  NonNullable<SearchContentCommandOutput["contentSummaries"]>[number]
+>(WisdomClient, SearchContentCommand, "nextToken", "nextToken", "maxResults", "contentSummaries");

@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import { CloudWatchOmniClient } from "../CloudWatchOmniClient";
 import { ListSpacesCommand, ListSpacesCommandInput, ListSpacesCommandOutput } from "../commands/ListSpacesCommand";
@@ -13,8 +13,9 @@ export const paginateListSpaces: (
   config: CloudWatchOmniPaginationConfiguration,
   input: ListSpacesCommandInput,
   ...rest: any[]
-) => Paginator<ListSpacesCommandOutput> = createPaginator<
+) => ItemsPaginator<ListSpacesCommandOutput, NonNullable<ListSpacesCommandOutput["items"]>[number]> = createPaginator<
   CloudWatchOmniPaginationConfiguration,
   ListSpacesCommandInput,
-  ListSpacesCommandOutput
->(CloudWatchOmniClient, ListSpacesCommand, "nextToken", "nextToken", "maxResults");
+  ListSpacesCommandOutput,
+  NonNullable<ListSpacesCommandOutput["items"]>[number]
+>(CloudWatchOmniClient, ListSpacesCommand, "nextToken", "nextToken", "maxResults", "items");

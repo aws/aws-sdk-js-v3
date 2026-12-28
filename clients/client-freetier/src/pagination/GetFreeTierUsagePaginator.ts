@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   GetFreeTierUsageCommand,
@@ -17,8 +17,9 @@ export const paginateGetFreeTierUsage: (
   config: FreeTierPaginationConfiguration,
   input: GetFreeTierUsageCommandInput,
   ...rest: any[]
-) => Paginator<GetFreeTierUsageCommandOutput> = createPaginator<
+) => ItemsPaginator<GetFreeTierUsageCommandOutput, NonNullable<GetFreeTierUsageCommandOutput["freeTierUsages"]>[number]> = createPaginator<
   FreeTierPaginationConfiguration,
   GetFreeTierUsageCommandInput,
-  GetFreeTierUsageCommandOutput
->(FreeTierClient, GetFreeTierUsageCommand, "nextToken", "nextToken", "maxResults");
+  GetFreeTierUsageCommandOutput,
+  NonNullable<GetFreeTierUsageCommandOutput["freeTierUsages"]>[number]
+>(FreeTierClient, GetFreeTierUsageCommand, "nextToken", "nextToken", "maxResults", "freeTierUsages");

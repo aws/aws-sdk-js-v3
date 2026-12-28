@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListApprovalTeamsCommand,
@@ -17,8 +17,9 @@ export const paginateListApprovalTeams: (
   config: MPAPaginationConfiguration,
   input: ListApprovalTeamsCommandInput,
   ...rest: any[]
-) => Paginator<ListApprovalTeamsCommandOutput> = createPaginator<
+) => ItemsPaginator<ListApprovalTeamsCommandOutput, NonNullable<ListApprovalTeamsCommandOutput["ApprovalTeams"]>[number]> = createPaginator<
   MPAPaginationConfiguration,
   ListApprovalTeamsCommandInput,
-  ListApprovalTeamsCommandOutput
->(MPAClient, ListApprovalTeamsCommand, "NextToken", "NextToken", "MaxResults");
+  ListApprovalTeamsCommandOutput,
+  NonNullable<ListApprovalTeamsCommandOutput["ApprovalTeams"]>[number]
+>(MPAClient, ListApprovalTeamsCommand, "NextToken", "NextToken", "MaxResults", "ApprovalTeams");

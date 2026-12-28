@@ -2,9 +2,9 @@
 import { createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
-  Paginator,
 } from "@smithy/types";
 
 import { BillingconductorClient } from "./BillingconductorClient";
@@ -847,7 +847,7 @@ export interface Billingconductor {
   paginateGetBillingGroupCostReport(
     args: GetBillingGroupCostReportCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<GetBillingGroupCostReportCommandOutput>;
+  ): ItemsPaginator<GetBillingGroupCostReportCommandOutput, NonNullable<GetBillingGroupCostReportCommandOutput["BillingGroupCostReportResults"]>[number]>;
 
   /**
    * @see {@link ListAccountAssociationsCommand}
@@ -858,7 +858,7 @@ export interface Billingconductor {
   paginateListAccountAssociations(
     args?: ListAccountAssociationsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListAccountAssociationsCommandOutput>;
+  ): ItemsPaginator<ListAccountAssociationsCommandOutput, NonNullable<ListAccountAssociationsCommandOutput["LinkedAccounts"]>[number]>;
 
   /**
    * @see {@link ListBillingGroupCostReportsCommand}
@@ -869,7 +869,7 @@ export interface Billingconductor {
   paginateListBillingGroupCostReports(
     args?: ListBillingGroupCostReportsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListBillingGroupCostReportsCommandOutput>;
+  ): ItemsPaginator<ListBillingGroupCostReportsCommandOutput, NonNullable<ListBillingGroupCostReportsCommandOutput["BillingGroupCostReports"]>[number]>;
 
   /**
    * @see {@link ListBillingGroupsCommand}
@@ -880,7 +880,7 @@ export interface Billingconductor {
   paginateListBillingGroups(
     args?: ListBillingGroupsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListBillingGroupsCommandOutput>;
+  ): ItemsPaginator<ListBillingGroupsCommandOutput, NonNullable<ListBillingGroupsCommandOutput["BillingGroups"]>[number]>;
 
   /**
    * @see {@link ListCustomLineItemsCommand}
@@ -891,7 +891,7 @@ export interface Billingconductor {
   paginateListCustomLineItems(
     args?: ListCustomLineItemsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListCustomLineItemsCommandOutput>;
+  ): ItemsPaginator<ListCustomLineItemsCommandOutput, NonNullable<ListCustomLineItemsCommandOutput["CustomLineItems"]>[number]>;
 
   /**
    * @see {@link ListCustomLineItemVersionsCommand}
@@ -902,7 +902,7 @@ export interface Billingconductor {
   paginateListCustomLineItemVersions(
     args: ListCustomLineItemVersionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListCustomLineItemVersionsCommandOutput>;
+  ): ItemsPaginator<ListCustomLineItemVersionsCommandOutput, NonNullable<ListCustomLineItemVersionsCommandOutput["CustomLineItemVersions"]>[number]>;
 
   /**
    * @see {@link ListPricingPlansCommand}
@@ -913,7 +913,7 @@ export interface Billingconductor {
   paginateListPricingPlans(
     args?: ListPricingPlansCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListPricingPlansCommandOutput>;
+  ): ItemsPaginator<ListPricingPlansCommandOutput, NonNullable<ListPricingPlansCommandOutput["PricingPlans"]>[number]>;
 
   /**
    * @see {@link ListPricingPlansAssociatedWithPricingRuleCommand}
@@ -924,7 +924,7 @@ export interface Billingconductor {
   paginateListPricingPlansAssociatedWithPricingRule(
     args: ListPricingPlansAssociatedWithPricingRuleCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListPricingPlansAssociatedWithPricingRuleCommandOutput>;
+  ): ItemsPaginator<ListPricingPlansAssociatedWithPricingRuleCommandOutput, NonNullable<ListPricingPlansAssociatedWithPricingRuleCommandOutput["PricingPlanArns"]>[number]>;
 
   /**
    * @see {@link ListPricingRulesCommand}
@@ -935,7 +935,7 @@ export interface Billingconductor {
   paginateListPricingRules(
     args?: ListPricingRulesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListPricingRulesCommandOutput>;
+  ): ItemsPaginator<ListPricingRulesCommandOutput, NonNullable<ListPricingRulesCommandOutput["PricingRules"]>[number]>;
 
   /**
    * @see {@link ListPricingRulesAssociatedToPricingPlanCommand}
@@ -946,7 +946,7 @@ export interface Billingconductor {
   paginateListPricingRulesAssociatedToPricingPlan(
     args: ListPricingRulesAssociatedToPricingPlanCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListPricingRulesAssociatedToPricingPlanCommandOutput>;
+  ): ItemsPaginator<ListPricingRulesAssociatedToPricingPlanCommandOutput, NonNullable<ListPricingRulesAssociatedToPricingPlanCommandOutput["PricingRuleArns"]>[number]>;
 
   /**
    * @see {@link ListResourcesAssociatedToCustomLineItemCommand}
@@ -957,7 +957,7 @@ export interface Billingconductor {
   paginateListResourcesAssociatedToCustomLineItem(
     args: ListResourcesAssociatedToCustomLineItemCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListResourcesAssociatedToCustomLineItemCommandOutput>;
+  ): ItemsPaginator<ListResourcesAssociatedToCustomLineItemCommandOutput, NonNullable<ListResourcesAssociatedToCustomLineItemCommandOutput["AssociatedResources"]>[number]>;
 }
 
 /**

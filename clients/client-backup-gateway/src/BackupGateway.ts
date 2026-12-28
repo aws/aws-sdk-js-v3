@@ -2,9 +2,9 @@
 import { createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
-  Paginator,
 } from "@smithy/types";
 
 import { BackupGatewayClient } from "./BackupGatewayClient";
@@ -615,7 +615,7 @@ export interface BackupGateway {
   paginateListGateways(
     args?: ListGatewaysCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListGatewaysCommandOutput>;
+  ): ItemsPaginator<ListGatewaysCommandOutput, NonNullable<ListGatewaysCommandOutput["Gateways"]>[number]>;
 
   /**
    * @see {@link ListHypervisorsCommand}
@@ -626,7 +626,7 @@ export interface BackupGateway {
   paginateListHypervisors(
     args?: ListHypervisorsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListHypervisorsCommandOutput>;
+  ): ItemsPaginator<ListHypervisorsCommandOutput, NonNullable<ListHypervisorsCommandOutput["Hypervisors"]>[number]>;
 
   /**
    * @see {@link ListVirtualMachinesCommand}
@@ -637,7 +637,7 @@ export interface BackupGateway {
   paginateListVirtualMachines(
     args?: ListVirtualMachinesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListVirtualMachinesCommandOutput>;
+  ): ItemsPaginator<ListVirtualMachinesCommandOutput, NonNullable<ListVirtualMachinesCommandOutput["VirtualMachines"]>[number]>;
 }
 
 /**

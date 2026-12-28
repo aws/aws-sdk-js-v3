@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   GetAppMonitorDataCommand,
@@ -17,8 +17,9 @@ export const paginateGetAppMonitorData: (
   config: RUMPaginationConfiguration,
   input: GetAppMonitorDataCommandInput,
   ...rest: any[]
-) => Paginator<GetAppMonitorDataCommandOutput> = createPaginator<
+) => ItemsPaginator<GetAppMonitorDataCommandOutput, NonNullable<GetAppMonitorDataCommandOutput["Events"]>[number]> = createPaginator<
   RUMPaginationConfiguration,
   GetAppMonitorDataCommandInput,
-  GetAppMonitorDataCommandOutput
->(RUMClient, GetAppMonitorDataCommand, "NextToken", "NextToken", "MaxResults");
+  GetAppMonitorDataCommandOutput,
+  NonNullable<GetAppMonitorDataCommandOutput["Events"]>[number]
+>(RUMClient, GetAppMonitorDataCommand, "NextToken", "NextToken", "MaxResults", "Events");

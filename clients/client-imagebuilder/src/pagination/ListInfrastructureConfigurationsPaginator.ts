@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListInfrastructureConfigurationsCommand,
@@ -17,8 +17,9 @@ export const paginateListInfrastructureConfigurations: (
   config: ImagebuilderPaginationConfiguration,
   input: ListInfrastructureConfigurationsCommandInput,
   ...rest: any[]
-) => Paginator<ListInfrastructureConfigurationsCommandOutput> = createPaginator<
+) => ItemsPaginator<ListInfrastructureConfigurationsCommandOutput, NonNullable<ListInfrastructureConfigurationsCommandOutput["infrastructureConfigurationSummaryList"]>[number]> = createPaginator<
   ImagebuilderPaginationConfiguration,
   ListInfrastructureConfigurationsCommandInput,
-  ListInfrastructureConfigurationsCommandOutput
->(ImagebuilderClient, ListInfrastructureConfigurationsCommand, "nextToken", "nextToken", "maxResults");
+  ListInfrastructureConfigurationsCommandOutput,
+  NonNullable<ListInfrastructureConfigurationsCommandOutput["infrastructureConfigurationSummaryList"]>[number]
+>(ImagebuilderClient, ListInfrastructureConfigurationsCommand, "nextToken", "nextToken", "maxResults", "infrastructureConfigurationSummaryList");

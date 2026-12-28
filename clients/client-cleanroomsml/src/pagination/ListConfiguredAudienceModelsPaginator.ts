@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import { CleanRoomsMLClient } from "../CleanRoomsMLClient";
 import {
@@ -17,8 +17,9 @@ export const paginateListConfiguredAudienceModels: (
   config: CleanRoomsMLPaginationConfiguration,
   input: ListConfiguredAudienceModelsCommandInput,
   ...rest: any[]
-) => Paginator<ListConfiguredAudienceModelsCommandOutput> = createPaginator<
+) => ItemsPaginator<ListConfiguredAudienceModelsCommandOutput, NonNullable<ListConfiguredAudienceModelsCommandOutput["configuredAudienceModels"]>[number]> = createPaginator<
   CleanRoomsMLPaginationConfiguration,
   ListConfiguredAudienceModelsCommandInput,
-  ListConfiguredAudienceModelsCommandOutput
->(CleanRoomsMLClient, ListConfiguredAudienceModelsCommand, "nextToken", "nextToken", "maxResults");
+  ListConfiguredAudienceModelsCommandOutput,
+  NonNullable<ListConfiguredAudienceModelsCommandOutput["configuredAudienceModels"]>[number]
+>(CleanRoomsMLClient, ListConfiguredAudienceModelsCommand, "nextToken", "nextToken", "maxResults", "configuredAudienceModels");

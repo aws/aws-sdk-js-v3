@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListVodSourcesCommand,
@@ -17,8 +17,9 @@ export const paginateListVodSources: (
   config: MediaTailorPaginationConfiguration,
   input: ListVodSourcesCommandInput,
   ...rest: any[]
-) => Paginator<ListVodSourcesCommandOutput> = createPaginator<
+) => ItemsPaginator<ListVodSourcesCommandOutput, NonNullable<ListVodSourcesCommandOutput["Items"]>[number]> = createPaginator<
   MediaTailorPaginationConfiguration,
   ListVodSourcesCommandInput,
-  ListVodSourcesCommandOutput
->(MediaTailorClient, ListVodSourcesCommand, "NextToken", "NextToken", "MaxResults");
+  ListVodSourcesCommandOutput,
+  NonNullable<ListVodSourcesCommandOutput["Items"]>[number]
+>(MediaTailorClient, ListVodSourcesCommand, "NextToken", "NextToken", "MaxResults", "Items");

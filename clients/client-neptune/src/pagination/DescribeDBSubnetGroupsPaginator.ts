@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   DescribeDBSubnetGroupsCommand,
@@ -17,8 +17,9 @@ export const paginateDescribeDBSubnetGroups: (
   config: NeptunePaginationConfiguration,
   input: DescribeDBSubnetGroupsCommandInput,
   ...rest: any[]
-) => Paginator<DescribeDBSubnetGroupsCommandOutput> = createPaginator<
+) => ItemsPaginator<DescribeDBSubnetGroupsCommandOutput, NonNullable<DescribeDBSubnetGroupsCommandOutput["DBSubnetGroups"]>[number]> = createPaginator<
   NeptunePaginationConfiguration,
   DescribeDBSubnetGroupsCommandInput,
-  DescribeDBSubnetGroupsCommandOutput
->(NeptuneClient, DescribeDBSubnetGroupsCommand, "Marker", "Marker", "MaxRecords");
+  DescribeDBSubnetGroupsCommandOutput,
+  NonNullable<DescribeDBSubnetGroupsCommandOutput["DBSubnetGroups"]>[number]
+>(NeptuneClient, DescribeDBSubnetGroupsCommand, "Marker", "Marker", "MaxRecords", "DBSubnetGroups");

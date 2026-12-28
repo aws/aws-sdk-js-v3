@@ -2,9 +2,9 @@
 import { createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
-  Paginator,
 } from "@smithy/types";
 
 import {
@@ -694,7 +694,7 @@ export interface ControlTower {
   paginateListBaselines(
     args?: ListBaselinesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListBaselinesCommandOutput>;
+  ): ItemsPaginator<ListBaselinesCommandOutput, NonNullable<ListBaselinesCommandOutput["baselines"]>[number]>;
 
   /**
    * @see {@link ListControlOperationsCommand}
@@ -705,7 +705,7 @@ export interface ControlTower {
   paginateListControlOperations(
     args?: ListControlOperationsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListControlOperationsCommandOutput>;
+  ): ItemsPaginator<ListControlOperationsCommandOutput, NonNullable<ListControlOperationsCommandOutput["controlOperations"]>[number]>;
 
   /**
    * @see {@link ListEnabledBaselinesCommand}
@@ -716,7 +716,7 @@ export interface ControlTower {
   paginateListEnabledBaselines(
     args?: ListEnabledBaselinesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListEnabledBaselinesCommandOutput>;
+  ): ItemsPaginator<ListEnabledBaselinesCommandOutput, NonNullable<ListEnabledBaselinesCommandOutput["enabledBaselines"]>[number]>;
 
   /**
    * @see {@link ListEnabledControlsCommand}
@@ -727,7 +727,7 @@ export interface ControlTower {
   paginateListEnabledControls(
     args?: ListEnabledControlsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListEnabledControlsCommandOutput>;
+  ): ItemsPaginator<ListEnabledControlsCommandOutput, NonNullable<ListEnabledControlsCommandOutput["enabledControls"]>[number]>;
 
   /**
    * @see {@link ListLandingZoneOperationsCommand}
@@ -738,7 +738,7 @@ export interface ControlTower {
   paginateListLandingZoneOperations(
     args?: ListLandingZoneOperationsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListLandingZoneOperationsCommandOutput>;
+  ): ItemsPaginator<ListLandingZoneOperationsCommandOutput, NonNullable<ListLandingZoneOperationsCommandOutput["landingZoneOperations"]>[number]>;
 
   /**
    * @see {@link ListLandingZonesCommand}
@@ -749,7 +749,7 @@ export interface ControlTower {
   paginateListLandingZones(
     args?: ListLandingZonesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListLandingZonesCommandOutput>;
+  ): ItemsPaginator<ListLandingZonesCommandOutput, NonNullable<ListLandingZonesCommandOutput["landingZones"]>[number]>;
 }
 
 /**

@@ -2,9 +2,9 @@
 import { type WaiterResult, createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
-  Paginator,
   WaiterConfiguration,
 } from "@smithy/types";
 
@@ -2974,7 +2974,7 @@ export interface MediaLive {
   paginateDescribeSchedule(
     args: DescribeScheduleCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeScheduleCommandOutput>;
+  ): ItemsPaginator<DescribeScheduleCommandOutput, NonNullable<DescribeScheduleCommandOutput["ScheduleActions"]>[number]>;
 
   /**
    * @see {@link ListAlertsCommand}
@@ -2985,7 +2985,7 @@ export interface MediaLive {
   paginateListAlerts(
     args: ListAlertsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListAlertsCommandOutput>;
+  ): ItemsPaginator<ListAlertsCommandOutput, NonNullable<ListAlertsCommandOutput["Alerts"]>[number]>;
 
   /**
    * @see {@link ListChannelPlacementGroupsCommand}
@@ -2996,7 +2996,7 @@ export interface MediaLive {
   paginateListChannelPlacementGroups(
     args: ListChannelPlacementGroupsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListChannelPlacementGroupsCommandOutput>;
+  ): ItemsPaginator<ListChannelPlacementGroupsCommandOutput, NonNullable<ListChannelPlacementGroupsCommandOutput["ChannelPlacementGroups"]>[number]>;
 
   /**
    * @see {@link ListChannelsCommand}
@@ -3007,7 +3007,7 @@ export interface MediaLive {
   paginateListChannels(
     args?: ListChannelsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListChannelsCommandOutput>;
+  ): ItemsPaginator<ListChannelsCommandOutput, NonNullable<ListChannelsCommandOutput["Channels"]>[number]>;
 
   /**
    * @see {@link ListCloudWatchAlarmTemplateGroupsCommand}
@@ -3018,7 +3018,7 @@ export interface MediaLive {
   paginateListCloudWatchAlarmTemplateGroups(
     args?: ListCloudWatchAlarmTemplateGroupsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListCloudWatchAlarmTemplateGroupsCommandOutput>;
+  ): ItemsPaginator<ListCloudWatchAlarmTemplateGroupsCommandOutput, NonNullable<ListCloudWatchAlarmTemplateGroupsCommandOutput["CloudWatchAlarmTemplateGroups"]>[number]>;
 
   /**
    * @see {@link ListCloudWatchAlarmTemplatesCommand}
@@ -3029,7 +3029,7 @@ export interface MediaLive {
   paginateListCloudWatchAlarmTemplates(
     args?: ListCloudWatchAlarmTemplatesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListCloudWatchAlarmTemplatesCommandOutput>;
+  ): ItemsPaginator<ListCloudWatchAlarmTemplatesCommandOutput, NonNullable<ListCloudWatchAlarmTemplatesCommandOutput["CloudWatchAlarmTemplates"]>[number]>;
 
   /**
    * @see {@link ListClusterAlertsCommand}
@@ -3040,7 +3040,7 @@ export interface MediaLive {
   paginateListClusterAlerts(
     args: ListClusterAlertsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListClusterAlertsCommandOutput>;
+  ): ItemsPaginator<ListClusterAlertsCommandOutput, NonNullable<ListClusterAlertsCommandOutput["Alerts"]>[number]>;
 
   /**
    * @see {@link ListClustersCommand}
@@ -3051,7 +3051,7 @@ export interface MediaLive {
   paginateListClusters(
     args?: ListClustersCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListClustersCommandOutput>;
+  ): ItemsPaginator<ListClustersCommandOutput, NonNullable<ListClustersCommandOutput["Clusters"]>[number]>;
 
   /**
    * @see {@link ListEventBridgeRuleTemplateGroupsCommand}
@@ -3062,7 +3062,7 @@ export interface MediaLive {
   paginateListEventBridgeRuleTemplateGroups(
     args?: ListEventBridgeRuleTemplateGroupsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListEventBridgeRuleTemplateGroupsCommandOutput>;
+  ): ItemsPaginator<ListEventBridgeRuleTemplateGroupsCommandOutput, NonNullable<ListEventBridgeRuleTemplateGroupsCommandOutput["EventBridgeRuleTemplateGroups"]>[number]>;
 
   /**
    * @see {@link ListEventBridgeRuleTemplatesCommand}
@@ -3073,7 +3073,7 @@ export interface MediaLive {
   paginateListEventBridgeRuleTemplates(
     args?: ListEventBridgeRuleTemplatesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListEventBridgeRuleTemplatesCommandOutput>;
+  ): ItemsPaginator<ListEventBridgeRuleTemplatesCommandOutput, NonNullable<ListEventBridgeRuleTemplatesCommandOutput["EventBridgeRuleTemplates"]>[number]>;
 
   /**
    * @see {@link ListInputDevicesCommand}
@@ -3084,7 +3084,7 @@ export interface MediaLive {
   paginateListInputDevices(
     args?: ListInputDevicesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListInputDevicesCommandOutput>;
+  ): ItemsPaginator<ListInputDevicesCommandOutput, NonNullable<ListInputDevicesCommandOutput["InputDevices"]>[number]>;
 
   /**
    * @see {@link ListInputDeviceTransfersCommand}
@@ -3095,7 +3095,7 @@ export interface MediaLive {
   paginateListInputDeviceTransfers(
     args: ListInputDeviceTransfersCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListInputDeviceTransfersCommandOutput>;
+  ): ItemsPaginator<ListInputDeviceTransfersCommandOutput, NonNullable<ListInputDeviceTransfersCommandOutput["InputDeviceTransfers"]>[number]>;
 
   /**
    * @see {@link ListInputsCommand}
@@ -3106,7 +3106,7 @@ export interface MediaLive {
   paginateListInputs(
     args?: ListInputsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListInputsCommandOutput>;
+  ): ItemsPaginator<ListInputsCommandOutput, NonNullable<ListInputsCommandOutput["Inputs"]>[number]>;
 
   /**
    * @see {@link ListInputSecurityGroupsCommand}
@@ -3117,7 +3117,7 @@ export interface MediaLive {
   paginateListInputSecurityGroups(
     args?: ListInputSecurityGroupsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListInputSecurityGroupsCommandOutput>;
+  ): ItemsPaginator<ListInputSecurityGroupsCommandOutput, NonNullable<ListInputSecurityGroupsCommandOutput["InputSecurityGroups"]>[number]>;
 
   /**
    * @see {@link ListMultiplexAlertsCommand}
@@ -3128,7 +3128,7 @@ export interface MediaLive {
   paginateListMultiplexAlerts(
     args: ListMultiplexAlertsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListMultiplexAlertsCommandOutput>;
+  ): ItemsPaginator<ListMultiplexAlertsCommandOutput, NonNullable<ListMultiplexAlertsCommandOutput["Alerts"]>[number]>;
 
   /**
    * @see {@link ListMultiplexesCommand}
@@ -3139,7 +3139,7 @@ export interface MediaLive {
   paginateListMultiplexes(
     args?: ListMultiplexesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListMultiplexesCommandOutput>;
+  ): ItemsPaginator<ListMultiplexesCommandOutput, NonNullable<ListMultiplexesCommandOutput["Multiplexes"]>[number]>;
 
   /**
    * @see {@link ListMultiplexProgramsCommand}
@@ -3150,7 +3150,7 @@ export interface MediaLive {
   paginateListMultiplexPrograms(
     args: ListMultiplexProgramsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListMultiplexProgramsCommandOutput>;
+  ): ItemsPaginator<ListMultiplexProgramsCommandOutput, NonNullable<ListMultiplexProgramsCommandOutput["MultiplexPrograms"]>[number]>;
 
   /**
    * @see {@link ListNetworksCommand}
@@ -3161,7 +3161,7 @@ export interface MediaLive {
   paginateListNetworks(
     args?: ListNetworksCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListNetworksCommandOutput>;
+  ): ItemsPaginator<ListNetworksCommandOutput, NonNullable<ListNetworksCommandOutput["Networks"]>[number]>;
 
   /**
    * @see {@link ListNodesCommand}
@@ -3172,7 +3172,7 @@ export interface MediaLive {
   paginateListNodes(
     args: ListNodesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListNodesCommandOutput>;
+  ): ItemsPaginator<ListNodesCommandOutput, NonNullable<ListNodesCommandOutput["Nodes"]>[number]>;
 
   /**
    * @see {@link ListOfferingsCommand}
@@ -3183,7 +3183,7 @@ export interface MediaLive {
   paginateListOfferings(
     args?: ListOfferingsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListOfferingsCommandOutput>;
+  ): ItemsPaginator<ListOfferingsCommandOutput, NonNullable<ListOfferingsCommandOutput["Offerings"]>[number]>;
 
   /**
    * @see {@link ListReservationsCommand}
@@ -3194,7 +3194,7 @@ export interface MediaLive {
   paginateListReservations(
     args?: ListReservationsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListReservationsCommandOutput>;
+  ): ItemsPaginator<ListReservationsCommandOutput, NonNullable<ListReservationsCommandOutput["Reservations"]>[number]>;
 
   /**
    * @see {@link ListSdiSourcesCommand}
@@ -3205,7 +3205,7 @@ export interface MediaLive {
   paginateListSdiSources(
     args?: ListSdiSourcesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListSdiSourcesCommandOutput>;
+  ): ItemsPaginator<ListSdiSourcesCommandOutput, NonNullable<ListSdiSourcesCommandOutput["SdiSources"]>[number]>;
 
   /**
    * @see {@link ListSignalMapsCommand}
@@ -3216,7 +3216,7 @@ export interface MediaLive {
   paginateListSignalMaps(
     args?: ListSignalMapsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListSignalMapsCommandOutput>;
+  ): ItemsPaginator<ListSignalMapsCommandOutput, NonNullable<ListSignalMapsCommandOutput["SignalMaps"]>[number]>;
 
   /**
    * @see {@link DescribeChannelCommand}

@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListEmailIdentityCertificatesCommand,
@@ -17,8 +17,9 @@ export const paginateListEmailIdentityCertificates: (
   config: SESv2PaginationConfiguration,
   input: ListEmailIdentityCertificatesCommandInput,
   ...rest: any[]
-) => Paginator<ListEmailIdentityCertificatesCommandOutput> = createPaginator<
+) => ItemsPaginator<ListEmailIdentityCertificatesCommandOutput, NonNullable<ListEmailIdentityCertificatesCommandOutput["Certificates"]>[number]> = createPaginator<
   SESv2PaginationConfiguration,
   ListEmailIdentityCertificatesCommandInput,
-  ListEmailIdentityCertificatesCommandOutput
->(SESv2Client, ListEmailIdentityCertificatesCommand, "NextToken", "NextToken", "PageSize");
+  ListEmailIdentityCertificatesCommandOutput,
+  NonNullable<ListEmailIdentityCertificatesCommandOutput["Certificates"]>[number]
+>(SESv2Client, ListEmailIdentityCertificatesCommand, "NextToken", "NextToken", "PageSize", "Certificates");

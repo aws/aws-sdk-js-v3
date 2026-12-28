@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListIngressPointsCommand,
@@ -17,8 +17,9 @@ export const paginateListIngressPoints: (
   config: MailManagerPaginationConfiguration,
   input: ListIngressPointsCommandInput,
   ...rest: any[]
-) => Paginator<ListIngressPointsCommandOutput> = createPaginator<
+) => ItemsPaginator<ListIngressPointsCommandOutput, NonNullable<ListIngressPointsCommandOutput["IngressPoints"]>[number]> = createPaginator<
   MailManagerPaginationConfiguration,
   ListIngressPointsCommandInput,
-  ListIngressPointsCommandOutput
->(MailManagerClient, ListIngressPointsCommand, "NextToken", "NextToken", "PageSize");
+  ListIngressPointsCommandOutput,
+  NonNullable<ListIngressPointsCommandOutput["IngressPoints"]>[number]
+>(MailManagerClient, ListIngressPointsCommand, "NextToken", "NextToken", "PageSize", "IngressPoints");

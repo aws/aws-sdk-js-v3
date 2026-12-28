@@ -2,6 +2,7 @@
 import { createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
   Paginator,
@@ -1655,7 +1656,7 @@ export interface FSx {
   paginateDescribeClusterPeers(
     args?: DescribeClusterPeersCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeClusterPeersCommandOutput>;
+  ): ItemsPaginator<DescribeClusterPeersCommandOutput, NonNullable<DescribeClusterPeersCommandOutput["ClusterPeers"]>[number]>;
 
   /**
    * @see {@link DescribeDataRepositoryAssociationsCommand}
@@ -1721,7 +1722,7 @@ export interface FSx {
   paginateDescribeS3AccessPointAttachments(
     args?: DescribeS3AccessPointAttachmentsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeS3AccessPointAttachmentsCommandOutput>;
+  ): ItemsPaginator<DescribeS3AccessPointAttachmentsCommandOutput, NonNullable<DescribeS3AccessPointAttachmentsCommandOutput["S3AccessPointAttachments"]>[number]>;
 
   /**
    * @see {@link DescribeSnapmirrorPoliciesCommand}
@@ -1732,7 +1733,7 @@ export interface FSx {
   paginateDescribeSnapmirrorPolicies(
     args?: DescribeSnapmirrorPoliciesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeSnapmirrorPoliciesCommandOutput>;
+  ): ItemsPaginator<DescribeSnapmirrorPoliciesCommandOutput, NonNullable<DescribeSnapmirrorPoliciesCommandOutput["SnapmirrorPolicies"]>[number]>;
 
   /**
    * @see {@link DescribeSnapmirrorRelationshipsCommand}
@@ -1743,7 +1744,7 @@ export interface FSx {
   paginateDescribeSnapmirrorRelationships(
     args?: DescribeSnapmirrorRelationshipsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeSnapmirrorRelationshipsCommandOutput>;
+  ): ItemsPaginator<DescribeSnapmirrorRelationshipsCommandOutput, NonNullable<DescribeSnapmirrorRelationshipsCommandOutput["SnapmirrorRelationships"]>[number]>;
 
   /**
    * @see {@link DescribeSnapshotPoliciesCommand}
@@ -1754,7 +1755,7 @@ export interface FSx {
   paginateDescribeSnapshotPolicies(
     args?: DescribeSnapshotPoliciesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeSnapshotPoliciesCommandOutput>;
+  ): ItemsPaginator<DescribeSnapshotPoliciesCommandOutput, NonNullable<DescribeSnapshotPoliciesCommandOutput["SnapshotPolicies"]>[number]>;
 
   /**
    * @see {@link DescribeSnapshotsCommand}
@@ -1765,7 +1766,7 @@ export interface FSx {
   paginateDescribeSnapshots(
     args?: DescribeSnapshotsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeSnapshotsCommandOutput>;
+  ): ItemsPaginator<DescribeSnapshotsCommandOutput, NonNullable<DescribeSnapshotsCommandOutput["Snapshots"]>[number]>;
 
   /**
    * @see {@link DescribeStorageVirtualMachinePeersCommand}
@@ -1776,7 +1777,7 @@ export interface FSx {
   paginateDescribeStorageVirtualMachinePeers(
     args?: DescribeStorageVirtualMachinePeersCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeStorageVirtualMachinePeersCommandOutput>;
+  ): ItemsPaginator<DescribeStorageVirtualMachinePeersCommandOutput, NonNullable<DescribeStorageVirtualMachinePeersCommandOutput["StorageVirtualMachinePeers"]>[number]>;
 
   /**
    * @see {@link DescribeStorageVirtualMachinesCommand}
@@ -1787,7 +1788,7 @@ export interface FSx {
   paginateDescribeStorageVirtualMachines(
     args?: DescribeStorageVirtualMachinesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeStorageVirtualMachinesCommandOutput>;
+  ): ItemsPaginator<DescribeStorageVirtualMachinesCommandOutput, NonNullable<DescribeStorageVirtualMachinesCommandOutput["StorageVirtualMachines"]>[number]>;
 
   /**
    * @see {@link DescribeVolumesCommand}
@@ -1798,7 +1799,7 @@ export interface FSx {
   paginateDescribeVolumes(
     args?: DescribeVolumesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeVolumesCommandOutput>;
+  ): ItemsPaginator<DescribeVolumesCommandOutput, NonNullable<DescribeVolumesCommandOutput["Volumes"]>[number]>;
 
   /**
    * @see {@link ListTagsForResourceCommand}

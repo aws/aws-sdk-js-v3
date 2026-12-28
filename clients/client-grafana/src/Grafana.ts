@@ -2,9 +2,9 @@
 import { createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
-  Paginator,
 } from "@smithy/types";
 
 import {
@@ -618,7 +618,7 @@ export interface Grafana {
   paginateListPermissions(
     args: ListPermissionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListPermissionsCommandOutput>;
+  ): ItemsPaginator<ListPermissionsCommandOutput, NonNullable<ListPermissionsCommandOutput["permissions"]>[number]>;
 
   /**
    * @see {@link ListVersionsCommand}
@@ -629,7 +629,7 @@ export interface Grafana {
   paginateListVersions(
     args?: ListVersionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListVersionsCommandOutput>;
+  ): ItemsPaginator<ListVersionsCommandOutput, NonNullable<ListVersionsCommandOutput["grafanaVersions"]>[number]>;
 
   /**
    * @see {@link ListWorkspacesCommand}
@@ -640,7 +640,7 @@ export interface Grafana {
   paginateListWorkspaces(
     args?: ListWorkspacesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListWorkspacesCommandOutput>;
+  ): ItemsPaginator<ListWorkspacesCommandOutput, NonNullable<ListWorkspacesCommandOutput["workspaces"]>[number]>;
 
   /**
    * @see {@link ListWorkspaceServiceAccountsCommand}
@@ -651,7 +651,7 @@ export interface Grafana {
   paginateListWorkspaceServiceAccounts(
     args: ListWorkspaceServiceAccountsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListWorkspaceServiceAccountsCommandOutput>;
+  ): ItemsPaginator<ListWorkspaceServiceAccountsCommandOutput, NonNullable<ListWorkspaceServiceAccountsCommandOutput["serviceAccounts"]>[number]>;
 
   /**
    * @see {@link ListWorkspaceServiceAccountTokensCommand}
@@ -662,7 +662,7 @@ export interface Grafana {
   paginateListWorkspaceServiceAccountTokens(
     args: ListWorkspaceServiceAccountTokensCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListWorkspaceServiceAccountTokensCommandOutput>;
+  ): ItemsPaginator<ListWorkspaceServiceAccountTokensCommandOutput, NonNullable<ListWorkspaceServiceAccountTokensCommandOutput["serviceAccountTokens"]>[number]>;
 }
 
 /**

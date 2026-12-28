@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListDeploymentsCommand,
@@ -17,8 +17,9 @@ export const paginateListDeployments: (
   config: M2PaginationConfiguration,
   input: ListDeploymentsCommandInput,
   ...rest: any[]
-) => Paginator<ListDeploymentsCommandOutput> = createPaginator<
+) => ItemsPaginator<ListDeploymentsCommandOutput, NonNullable<ListDeploymentsCommandOutput["deployments"]>[number]> = createPaginator<
   M2PaginationConfiguration,
   ListDeploymentsCommandInput,
-  ListDeploymentsCommandOutput
->(M2Client, ListDeploymentsCommand, "nextToken", "nextToken", "maxResults");
+  ListDeploymentsCommandOutput,
+  NonNullable<ListDeploymentsCommandOutput["deployments"]>[number]
+>(M2Client, ListDeploymentsCommand, "nextToken", "nextToken", "maxResults", "deployments");

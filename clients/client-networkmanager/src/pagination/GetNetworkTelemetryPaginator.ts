@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   GetNetworkTelemetryCommand,
@@ -17,8 +17,9 @@ export const paginateGetNetworkTelemetry: (
   config: NetworkManagerPaginationConfiguration,
   input: GetNetworkTelemetryCommandInput,
   ...rest: any[]
-) => Paginator<GetNetworkTelemetryCommandOutput> = createPaginator<
+) => ItemsPaginator<GetNetworkTelemetryCommandOutput, NonNullable<GetNetworkTelemetryCommandOutput["NetworkTelemetry"]>[number]> = createPaginator<
   NetworkManagerPaginationConfiguration,
   GetNetworkTelemetryCommandInput,
-  GetNetworkTelemetryCommandOutput
->(NetworkManagerClient, GetNetworkTelemetryCommand, "NextToken", "NextToken", "MaxResults");
+  GetNetworkTelemetryCommandOutput,
+  NonNullable<GetNetworkTelemetryCommandOutput["NetworkTelemetry"]>[number]
+>(NetworkManagerClient, GetNetworkTelemetryCommand, "NextToken", "NextToken", "MaxResults", "NetworkTelemetry");

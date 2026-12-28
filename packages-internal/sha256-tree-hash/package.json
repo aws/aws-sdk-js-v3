@@ -39,7 +39,7 @@
   },
   "dependencies": {
     "@aws-sdk/types": "workspace:^3.975.2",
-    "@smithy/types": "^4.21.0",
+    "@smithy/types": "^4.22.0",
     "tslib": "^2.6.2"
   },
   "devDependencies": {

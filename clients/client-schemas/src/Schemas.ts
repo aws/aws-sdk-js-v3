@@ -2,9 +2,9 @@
 import { type WaiterResult, createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
-  Paginator,
   WaiterConfiguration,
 } from "@smithy/types";
 
@@ -764,7 +764,7 @@ export interface Schemas {
   paginateListDiscoverers(
     args?: ListDiscoverersCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListDiscoverersCommandOutput>;
+  ): ItemsPaginator<ListDiscoverersCommandOutput, NonNullable<ListDiscoverersCommandOutput["Discoverers"]>[number]>;
 
   /**
    * @see {@link ListRegistriesCommand}
@@ -775,7 +775,7 @@ export interface Schemas {
   paginateListRegistries(
     args?: ListRegistriesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListRegistriesCommandOutput>;
+  ): ItemsPaginator<ListRegistriesCommandOutput, NonNullable<ListRegistriesCommandOutput["Registries"]>[number]>;
 
   /**
    * @see {@link ListSchemasCommand}
@@ -786,7 +786,7 @@ export interface Schemas {
   paginateListSchemas(
     args: ListSchemasCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListSchemasCommandOutput>;
+  ): ItemsPaginator<ListSchemasCommandOutput, NonNullable<ListSchemasCommandOutput["Schemas"]>[number]>;
 
   /**
    * @see {@link ListSchemaVersionsCommand}
@@ -797,7 +797,7 @@ export interface Schemas {
   paginateListSchemaVersions(
     args: ListSchemaVersionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListSchemaVersionsCommandOutput>;
+  ): ItemsPaginator<ListSchemaVersionsCommandOutput, NonNullable<ListSchemaVersionsCommandOutput["SchemaVersions"]>[number]>;
 
   /**
    * @see {@link SearchSchemasCommand}
@@ -808,7 +808,7 @@ export interface Schemas {
   paginateSearchSchemas(
     args: SearchSchemasCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<SearchSchemasCommandOutput>;
+  ): ItemsPaginator<SearchSchemasCommandOutput, NonNullable<SearchSchemasCommandOutput["Schemas"]>[number]>;
 
   /**
    * @see {@link DescribeCodeBindingCommand}

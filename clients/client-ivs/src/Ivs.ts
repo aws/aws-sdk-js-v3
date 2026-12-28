@@ -2,6 +2,7 @@
 import { createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
   Paginator,
@@ -1113,7 +1114,7 @@ export interface Ivs {
   paginateListAdConfigurations(
     args?: ListAdConfigurationsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListAdConfigurationsCommandOutput>;
+  ): ItemsPaginator<ListAdConfigurationsCommandOutput, NonNullable<ListAdConfigurationsCommandOutput["adConfigurations"]>[number]>;
 
   /**
    * @see {@link ListChannelsCommand}
@@ -1135,7 +1136,7 @@ export interface Ivs {
   paginateListFailoverSlateConfigurations(
     args?: ListFailoverSlateConfigurationsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListFailoverSlateConfigurationsCommandOutput>;
+  ): ItemsPaginator<ListFailoverSlateConfigurationsCommandOutput, NonNullable<ListFailoverSlateConfigurationsCommandOutput["failoverSlateConfigurations"]>[number]>;
 
   /**
    * @see {@link ListPlaybackKeyPairsCommand}

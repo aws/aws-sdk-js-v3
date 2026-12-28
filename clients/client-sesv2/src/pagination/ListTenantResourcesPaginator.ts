@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListTenantResourcesCommand,
@@ -17,8 +17,9 @@ export const paginateListTenantResources: (
   config: SESv2PaginationConfiguration,
   input: ListTenantResourcesCommandInput,
   ...rest: any[]
-) => Paginator<ListTenantResourcesCommandOutput> = createPaginator<
+) => ItemsPaginator<ListTenantResourcesCommandOutput, NonNullable<ListTenantResourcesCommandOutput["TenantResources"]>[number]> = createPaginator<
   SESv2PaginationConfiguration,
   ListTenantResourcesCommandInput,
-  ListTenantResourcesCommandOutput
->(SESv2Client, ListTenantResourcesCommand, "NextToken", "NextToken", "PageSize");
+  ListTenantResourcesCommandOutput,
+  NonNullable<ListTenantResourcesCommandOutput["TenantResources"]>[number]
+>(SESv2Client, ListTenantResourcesCommand, "NextToken", "NextToken", "PageSize", "TenantResources");

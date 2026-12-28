@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   DescribeSharedDirectoriesCommand,
@@ -17,8 +17,9 @@ export const paginateDescribeSharedDirectories: (
   config: DirectoryServicePaginationConfiguration,
   input: DescribeSharedDirectoriesCommandInput,
   ...rest: any[]
-) => Paginator<DescribeSharedDirectoriesCommandOutput> = createPaginator<
+) => ItemsPaginator<DescribeSharedDirectoriesCommandOutput, NonNullable<DescribeSharedDirectoriesCommandOutput["SharedDirectories"]>[number]> = createPaginator<
   DirectoryServicePaginationConfiguration,
   DescribeSharedDirectoriesCommandInput,
-  DescribeSharedDirectoriesCommandOutput
->(DirectoryServiceClient, DescribeSharedDirectoriesCommand, "NextToken", "NextToken", "Limit");
+  DescribeSharedDirectoriesCommandOutput,
+  NonNullable<DescribeSharedDirectoriesCommandOutput["SharedDirectories"]>[number]
+>(DirectoryServiceClient, DescribeSharedDirectoriesCommand, "NextToken", "NextToken", "Limit", "SharedDirectories");

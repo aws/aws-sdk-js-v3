@@ -2,9 +2,9 @@
 import { createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
-  Paginator,
 } from "@smithy/types";
 
 import {
@@ -802,7 +802,7 @@ export interface MediaConvert {
   paginateDescribeEndpoints(
     args?: DescribeEndpointsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeEndpointsCommandOutput>;
+  ): ItemsPaginator<DescribeEndpointsCommandOutput, NonNullable<DescribeEndpointsCommandOutput["Endpoints"]>[number]>;
 
   /**
    * @see {@link ListJobsCommand}
@@ -813,7 +813,7 @@ export interface MediaConvert {
   paginateListJobs(
     args?: ListJobsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListJobsCommandOutput>;
+  ): ItemsPaginator<ListJobsCommandOutput, NonNullable<ListJobsCommandOutput["Jobs"]>[number]>;
 
   /**
    * @see {@link ListJobTemplatesCommand}
@@ -824,7 +824,7 @@ export interface MediaConvert {
   paginateListJobTemplates(
     args?: ListJobTemplatesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListJobTemplatesCommandOutput>;
+  ): ItemsPaginator<ListJobTemplatesCommandOutput, NonNullable<ListJobTemplatesCommandOutput["JobTemplates"]>[number]>;
 
   /**
    * @see {@link ListPresetsCommand}
@@ -835,7 +835,7 @@ export interface MediaConvert {
   paginateListPresets(
     args?: ListPresetsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListPresetsCommandOutput>;
+  ): ItemsPaginator<ListPresetsCommandOutput, NonNullable<ListPresetsCommandOutput["Presets"]>[number]>;
 
   /**
    * @see {@link ListQueuesCommand}
@@ -846,7 +846,7 @@ export interface MediaConvert {
   paginateListQueues(
     args?: ListQueuesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListQueuesCommandOutput>;
+  ): ItemsPaginator<ListQueuesCommandOutput, NonNullable<ListQueuesCommandOutput["Queues"]>[number]>;
 
   /**
    * @see {@link ListVersionsCommand}
@@ -857,7 +857,7 @@ export interface MediaConvert {
   paginateListVersions(
     args?: ListVersionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListVersionsCommandOutput>;
+  ): ItemsPaginator<ListVersionsCommandOutput, NonNullable<ListVersionsCommandOutput["Versions"]>[number]>;
 
   /**
    * @see {@link SearchJobsCommand}
@@ -868,7 +868,7 @@ export interface MediaConvert {
   paginateSearchJobs(
     args?: SearchJobsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<SearchJobsCommandOutput>;
+  ): ItemsPaginator<SearchJobsCommandOutput, NonNullable<SearchJobsCommandOutput["Jobs"]>[number]>;
 }
 
 /**

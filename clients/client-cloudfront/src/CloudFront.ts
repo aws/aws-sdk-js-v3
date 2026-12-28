@@ -2,9 +2,9 @@
 import { type WaiterResult, createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
-  Paginator,
   WaiterConfiguration,
 } from "@smithy/types";
 
@@ -3954,7 +3954,7 @@ export interface CloudFront {
   paginateListCloudFrontOriginAccessIdentities(
     args?: ListCloudFrontOriginAccessIdentitiesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListCloudFrontOriginAccessIdentitiesCommandOutput>;
+  ): ItemsPaginator<ListCloudFrontOriginAccessIdentitiesCommandOutput, NonNullable<NonNullable<ListCloudFrontOriginAccessIdentitiesCommandOutput["CloudFrontOriginAccessIdentityList"]>["Items"]>[number]>;
 
   /**
    * @see {@link ListConnectionFunctionsCommand}
@@ -3965,7 +3965,7 @@ export interface CloudFront {
   paginateListConnectionFunctions(
     args?: ListConnectionFunctionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListConnectionFunctionsCommandOutput>;
+  ): ItemsPaginator<ListConnectionFunctionsCommandOutput, NonNullable<ListConnectionFunctionsCommandOutput["ConnectionFunctions"]>[number]>;
 
   /**
    * @see {@link ListConnectionGroupsCommand}
@@ -3976,7 +3976,7 @@ export interface CloudFront {
   paginateListConnectionGroups(
     args?: ListConnectionGroupsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListConnectionGroupsCommandOutput>;
+  ): ItemsPaginator<ListConnectionGroupsCommandOutput, NonNullable<ListConnectionGroupsCommandOutput["ConnectionGroups"]>[number]>;
 
   /**
    * @see {@link ListDistributionsCommand}
@@ -3987,7 +3987,7 @@ export interface CloudFront {
   paginateListDistributions(
     args?: ListDistributionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListDistributionsCommandOutput>;
+  ): ItemsPaginator<ListDistributionsCommandOutput, NonNullable<NonNullable<ListDistributionsCommandOutput["DistributionList"]>["Items"]>[number]>;
 
   /**
    * @see {@link ListDistributionsByConnectionFunctionCommand}
@@ -3998,7 +3998,7 @@ export interface CloudFront {
   paginateListDistributionsByConnectionFunction(
     args: ListDistributionsByConnectionFunctionCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListDistributionsByConnectionFunctionCommandOutput>;
+  ): ItemsPaginator<ListDistributionsByConnectionFunctionCommandOutput, NonNullable<NonNullable<ListDistributionsByConnectionFunctionCommandOutput["DistributionList"]>["Items"]>[number]>;
 
   /**
    * @see {@link ListDistributionsByConnectionModeCommand}
@@ -4009,7 +4009,7 @@ export interface CloudFront {
   paginateListDistributionsByConnectionMode(
     args: ListDistributionsByConnectionModeCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListDistributionsByConnectionModeCommandOutput>;
+  ): ItemsPaginator<ListDistributionsByConnectionModeCommandOutput, NonNullable<NonNullable<ListDistributionsByConnectionModeCommandOutput["DistributionList"]>["Items"]>[number]>;
 
   /**
    * @see {@link ListDistributionsByTrustStoreCommand}
@@ -4020,7 +4020,7 @@ export interface CloudFront {
   paginateListDistributionsByTrustStore(
     args: ListDistributionsByTrustStoreCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListDistributionsByTrustStoreCommandOutput>;
+  ): ItemsPaginator<ListDistributionsByTrustStoreCommandOutput, NonNullable<NonNullable<ListDistributionsByTrustStoreCommandOutput["DistributionList"]>["Items"]>[number]>;
 
   /**
    * @see {@link ListDistributionTenantsCommand}
@@ -4031,7 +4031,7 @@ export interface CloudFront {
   paginateListDistributionTenants(
     args?: ListDistributionTenantsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListDistributionTenantsCommandOutput>;
+  ): ItemsPaginator<ListDistributionTenantsCommandOutput, NonNullable<ListDistributionTenantsCommandOutput["DistributionTenantList"]>[number]>;
 
   /**
    * @see {@link ListDistributionTenantsByCustomizationCommand}
@@ -4042,7 +4042,7 @@ export interface CloudFront {
   paginateListDistributionTenantsByCustomization(
     args?: ListDistributionTenantsByCustomizationCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListDistributionTenantsByCustomizationCommandOutput>;
+  ): ItemsPaginator<ListDistributionTenantsByCustomizationCommandOutput, NonNullable<ListDistributionTenantsByCustomizationCommandOutput["DistributionTenantList"]>[number]>;
 
   /**
    * @see {@link ListDomainConflictsCommand}
@@ -4053,7 +4053,7 @@ export interface CloudFront {
   paginateListDomainConflicts(
     args: ListDomainConflictsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListDomainConflictsCommandOutput>;
+  ): ItemsPaginator<ListDomainConflictsCommandOutput, NonNullable<ListDomainConflictsCommandOutput["DomainConflicts"]>[number]>;
 
   /**
    * @see {@link ListInvalidationsCommand}
@@ -4064,7 +4064,7 @@ export interface CloudFront {
   paginateListInvalidations(
     args: ListInvalidationsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListInvalidationsCommandOutput>;
+  ): ItemsPaginator<ListInvalidationsCommandOutput, NonNullable<NonNullable<ListInvalidationsCommandOutput["InvalidationList"]>["Items"]>[number]>;
 
   /**
    * @see {@link ListInvalidationsForDistributionTenantCommand}
@@ -4075,7 +4075,7 @@ export interface CloudFront {
   paginateListInvalidationsForDistributionTenant(
     args: ListInvalidationsForDistributionTenantCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListInvalidationsForDistributionTenantCommandOutput>;
+  ): ItemsPaginator<ListInvalidationsForDistributionTenantCommandOutput, NonNullable<NonNullable<ListInvalidationsForDistributionTenantCommandOutput["InvalidationList"]>["Items"]>[number]>;
 
   /**
    * @see {@link ListKeyValueStoresCommand}
@@ -4086,7 +4086,7 @@ export interface CloudFront {
   paginateListKeyValueStores(
     args?: ListKeyValueStoresCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListKeyValueStoresCommandOutput>;
+  ): ItemsPaginator<ListKeyValueStoresCommandOutput, NonNullable<NonNullable<ListKeyValueStoresCommandOutput["KeyValueStoreList"]>["Items"]>[number]>;
 
   /**
    * @see {@link ListOriginAccessControlsCommand}
@@ -4097,7 +4097,7 @@ export interface CloudFront {
   paginateListOriginAccessControls(
     args?: ListOriginAccessControlsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListOriginAccessControlsCommandOutput>;
+  ): ItemsPaginator<ListOriginAccessControlsCommandOutput, NonNullable<NonNullable<ListOriginAccessControlsCommandOutput["OriginAccessControlList"]>["Items"]>[number]>;
 
   /**
    * @see {@link ListPublicKeysCommand}
@@ -4108,7 +4108,7 @@ export interface CloudFront {
   paginateListPublicKeys(
     args?: ListPublicKeysCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListPublicKeysCommandOutput>;
+  ): ItemsPaginator<ListPublicKeysCommandOutput, NonNullable<NonNullable<ListPublicKeysCommandOutput["PublicKeyList"]>["Items"]>[number]>;
 
   /**
    * @see {@link ListStreamingDistributionsCommand}
@@ -4119,7 +4119,7 @@ export interface CloudFront {
   paginateListStreamingDistributions(
     args?: ListStreamingDistributionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListStreamingDistributionsCommandOutput>;
+  ): ItemsPaginator<ListStreamingDistributionsCommandOutput, NonNullable<NonNullable<ListStreamingDistributionsCommandOutput["StreamingDistributionList"]>["Items"]>[number]>;
 
   /**
    * @see {@link ListTrustStoresCommand}
@@ -4130,7 +4130,7 @@ export interface CloudFront {
   paginateListTrustStores(
     args?: ListTrustStoresCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListTrustStoresCommandOutput>;
+  ): ItemsPaginator<ListTrustStoresCommandOutput, NonNullable<ListTrustStoresCommandOutput["TrustStoreList"]>[number]>;
 
   /**
    * @see {@link GetDistributionCommand}

@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListLifecycleExecutionResourcesCommand,
@@ -17,8 +17,9 @@ export const paginateListLifecycleExecutionResources: (
   config: ImagebuilderPaginationConfiguration,
   input: ListLifecycleExecutionResourcesCommandInput,
   ...rest: any[]
-) => Paginator<ListLifecycleExecutionResourcesCommandOutput> = createPaginator<
+) => ItemsPaginator<ListLifecycleExecutionResourcesCommandOutput, NonNullable<ListLifecycleExecutionResourcesCommandOutput["resources"]>[number]> = createPaginator<
   ImagebuilderPaginationConfiguration,
   ListLifecycleExecutionResourcesCommandInput,
-  ListLifecycleExecutionResourcesCommandOutput
->(ImagebuilderClient, ListLifecycleExecutionResourcesCommand, "nextToken", "nextToken", "maxResults");
+  ListLifecycleExecutionResourcesCommandOutput,
+  NonNullable<ListLifecycleExecutionResourcesCommandOutput["resources"]>[number]
+>(ImagebuilderClient, ListLifecycleExecutionResourcesCommand, "nextToken", "nextToken", "maxResults", "resources");

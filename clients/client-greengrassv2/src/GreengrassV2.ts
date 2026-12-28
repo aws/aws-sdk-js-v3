@@ -2,9 +2,9 @@
 import { createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
-  Paginator,
 } from "@smithy/types";
 
 import {
@@ -721,7 +721,7 @@ export interface GreengrassV2 {
   paginateListClientDevicesAssociatedWithCoreDevice(
     args: ListClientDevicesAssociatedWithCoreDeviceCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListClientDevicesAssociatedWithCoreDeviceCommandOutput>;
+  ): ItemsPaginator<ListClientDevicesAssociatedWithCoreDeviceCommandOutput, NonNullable<ListClientDevicesAssociatedWithCoreDeviceCommandOutput["associatedClientDevices"]>[number]>;
 
   /**
    * @see {@link ListComponentsCommand}
@@ -732,7 +732,7 @@ export interface GreengrassV2 {
   paginateListComponents(
     args?: ListComponentsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListComponentsCommandOutput>;
+  ): ItemsPaginator<ListComponentsCommandOutput, NonNullable<ListComponentsCommandOutput["components"]>[number]>;
 
   /**
    * @see {@link ListComponentVersionsCommand}
@@ -743,7 +743,7 @@ export interface GreengrassV2 {
   paginateListComponentVersions(
     args: ListComponentVersionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListComponentVersionsCommandOutput>;
+  ): ItemsPaginator<ListComponentVersionsCommandOutput, NonNullable<ListComponentVersionsCommandOutput["componentVersions"]>[number]>;
 
   /**
    * @see {@link ListCoreDevicesCommand}
@@ -754,7 +754,7 @@ export interface GreengrassV2 {
   paginateListCoreDevices(
     args?: ListCoreDevicesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListCoreDevicesCommandOutput>;
+  ): ItemsPaginator<ListCoreDevicesCommandOutput, NonNullable<ListCoreDevicesCommandOutput["coreDevices"]>[number]>;
 
   /**
    * @see {@link ListDeploymentsCommand}
@@ -765,7 +765,7 @@ export interface GreengrassV2 {
   paginateListDeployments(
     args?: ListDeploymentsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListDeploymentsCommandOutput>;
+  ): ItemsPaginator<ListDeploymentsCommandOutput, NonNullable<ListDeploymentsCommandOutput["deployments"]>[number]>;
 
   /**
    * @see {@link ListEffectiveDeploymentsCommand}
@@ -776,7 +776,7 @@ export interface GreengrassV2 {
   paginateListEffectiveDeployments(
     args: ListEffectiveDeploymentsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListEffectiveDeploymentsCommandOutput>;
+  ): ItemsPaginator<ListEffectiveDeploymentsCommandOutput, NonNullable<ListEffectiveDeploymentsCommandOutput["effectiveDeployments"]>[number]>;
 
   /**
    * @see {@link ListInstalledComponentsCommand}
@@ -787,7 +787,7 @@ export interface GreengrassV2 {
   paginateListInstalledComponents(
     args: ListInstalledComponentsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListInstalledComponentsCommandOutput>;
+  ): ItemsPaginator<ListInstalledComponentsCommandOutput, NonNullable<ListInstalledComponentsCommandOutput["installedComponents"]>[number]>;
 }
 
 /**

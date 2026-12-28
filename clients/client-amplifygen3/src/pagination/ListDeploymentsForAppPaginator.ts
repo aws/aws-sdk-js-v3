@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import { AmplifyGen3Client } from "../AmplifyGen3Client";
 import {
@@ -17,8 +17,9 @@ export const paginateListDeploymentsForApp: (
   config: AmplifyGen3PaginationConfiguration,
   input: ListDeploymentsForAppCommandInput,
   ...rest: any[]
-) => Paginator<ListDeploymentsForAppCommandOutput> = createPaginator<
+) => ItemsPaginator<ListDeploymentsForAppCommandOutput, NonNullable<ListDeploymentsForAppCommandOutput["Deployments"]>[number]> = createPaginator<
   AmplifyGen3PaginationConfiguration,
   ListDeploymentsForAppCommandInput,
-  ListDeploymentsForAppCommandOutput
->(AmplifyGen3Client, ListDeploymentsForAppCommand, "NextToken", "NextToken", "MaxResults");
+  ListDeploymentsForAppCommandOutput,
+  NonNullable<ListDeploymentsForAppCommandOutput["Deployments"]>[number]
+>(AmplifyGen3Client, ListDeploymentsForAppCommand, "NextToken", "NextToken", "MaxResults", "Deployments");

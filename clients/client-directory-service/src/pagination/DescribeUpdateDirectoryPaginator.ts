@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   DescribeUpdateDirectoryCommand,
@@ -17,8 +17,9 @@ export const paginateDescribeUpdateDirectory: (
   config: DirectoryServicePaginationConfiguration,
   input: DescribeUpdateDirectoryCommandInput,
   ...rest: any[]
-) => Paginator<DescribeUpdateDirectoryCommandOutput> = createPaginator<
+) => ItemsPaginator<DescribeUpdateDirectoryCommandOutput, NonNullable<DescribeUpdateDirectoryCommandOutput["UpdateActivities"]>[number]> = createPaginator<
   DirectoryServicePaginationConfiguration,
   DescribeUpdateDirectoryCommandInput,
-  DescribeUpdateDirectoryCommandOutput
->(DirectoryServiceClient, DescribeUpdateDirectoryCommand, "NextToken", "NextToken", "");
+  DescribeUpdateDirectoryCommandOutput,
+  NonNullable<DescribeUpdateDirectoryCommandOutput["UpdateActivities"]>[number]
+>(DirectoryServiceClient, DescribeUpdateDirectoryCommand, "NextToken", "NextToken", "", "UpdateActivities");

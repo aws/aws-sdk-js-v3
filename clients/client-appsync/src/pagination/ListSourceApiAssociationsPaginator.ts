@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import { AppSyncClient } from "../AppSyncClient";
 import {
@@ -17,8 +17,9 @@ export const paginateListSourceApiAssociations: (
   config: AppSyncPaginationConfiguration,
   input: ListSourceApiAssociationsCommandInput,
   ...rest: any[]
-) => Paginator<ListSourceApiAssociationsCommandOutput> = createPaginator<
+) => ItemsPaginator<ListSourceApiAssociationsCommandOutput, NonNullable<ListSourceApiAssociationsCommandOutput["sourceApiAssociationSummaries"]>[number]> = createPaginator<
   AppSyncPaginationConfiguration,
   ListSourceApiAssociationsCommandInput,
-  ListSourceApiAssociationsCommandOutput
->(AppSyncClient, ListSourceApiAssociationsCommand, "nextToken", "nextToken", "maxResults");
+  ListSourceApiAssociationsCommandOutput,
+  NonNullable<ListSourceApiAssociationsCommandOutput["sourceApiAssociationSummaries"]>[number]
+>(AppSyncClient, ListSourceApiAssociationsCommand, "nextToken", "nextToken", "maxResults", "sourceApiAssociationSummaries");

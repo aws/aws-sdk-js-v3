@@ -2,9 +2,9 @@
 import { type WaiterResult, createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
-  Paginator,
   WaiterConfiguration,
 } from "@smithy/types";
 
@@ -647,7 +647,7 @@ export interface EventBridgeV2 {
   paginateListEventBuses(
     args?: ListEventBusesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListEventBusesCommandOutput>;
+  ): ItemsPaginator<ListEventBusesCommandOutput, NonNullable<ListEventBusesCommandOutput["EventBuses"]>[number]>;
 
   /**
    * @see {@link ListEventSourcesCommand}
@@ -658,7 +658,7 @@ export interface EventBridgeV2 {
   paginateListEventSources(
     args?: ListEventSourcesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListEventSourcesCommandOutput>;
+  ): ItemsPaginator<ListEventSourcesCommandOutput, NonNullable<ListEventSourcesCommandOutput["EventSources"]>[number]>;
 
   /**
    * @see {@link ListResourcePoliciesCommand}
@@ -669,7 +669,7 @@ export interface EventBridgeV2 {
   paginateListResourcePolicies(
     args: ListResourcePoliciesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListResourcePoliciesCommandOutput>;
+  ): ItemsPaginator<ListResourcePoliciesCommandOutput, NonNullable<ListResourcePoliciesCommandOutput["PolicySummaries"]>[number]>;
 
   /**
    * @see {@link ListSubscribersCommand}
@@ -680,7 +680,7 @@ export interface EventBridgeV2 {
   paginateListSubscribers(
     args?: ListSubscribersCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListSubscribersCommandOutput>;
+  ): ItemsPaginator<ListSubscribersCommandOutput, NonNullable<ListSubscribersCommandOutput["Subscribers"]>[number]>;
 
   /**
    * @see {@link DescribeEventBusCommand}

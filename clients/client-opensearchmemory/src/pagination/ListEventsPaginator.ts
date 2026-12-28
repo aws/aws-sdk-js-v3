@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import { ListEventsCommand, ListEventsCommandInput, ListEventsCommandOutput } from "../commands/ListEventsCommand";
 import { OpenSearchMemoryClient } from "../OpenSearchMemoryClient";
@@ -13,8 +13,9 @@ export const paginateListEvents: (
   config: OpenSearchMemoryPaginationConfiguration,
   input: ListEventsCommandInput,
   ...rest: any[]
-) => Paginator<ListEventsCommandOutput> = createPaginator<
+) => ItemsPaginator<ListEventsCommandOutput, NonNullable<ListEventsCommandOutput["events"]>[number]> = createPaginator<
   OpenSearchMemoryPaginationConfiguration,
   ListEventsCommandInput,
-  ListEventsCommandOutput
->(OpenSearchMemoryClient, ListEventsCommand, "nextToken", "nextToken", "maxResults");
+  ListEventsCommandOutput,
+  NonNullable<ListEventsCommandOutput["events"]>[number]
+>(OpenSearchMemoryClient, ListEventsCommand, "nextToken", "nextToken", "maxResults", "events");

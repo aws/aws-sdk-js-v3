@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   GetAssociatedIpv6PoolCidrsCommand,
@@ -17,8 +17,9 @@ export const paginateGetAssociatedIpv6PoolCidrs: (
   config: EC2PaginationConfiguration,
   input: GetAssociatedIpv6PoolCidrsCommandInput,
   ...rest: any[]
-) => Paginator<GetAssociatedIpv6PoolCidrsCommandOutput> = createPaginator<
+) => ItemsPaginator<GetAssociatedIpv6PoolCidrsCommandOutput, NonNullable<GetAssociatedIpv6PoolCidrsCommandOutput["Ipv6CidrAssociations"]>[number]> = createPaginator<
   EC2PaginationConfiguration,
   GetAssociatedIpv6PoolCidrsCommandInput,
-  GetAssociatedIpv6PoolCidrsCommandOutput
->(EC2Client, GetAssociatedIpv6PoolCidrsCommand, "NextToken", "NextToken", "MaxResults");
+  GetAssociatedIpv6PoolCidrsCommandOutput,
+  NonNullable<GetAssociatedIpv6PoolCidrsCommandOutput["Ipv6CidrAssociations"]>[number]
+>(EC2Client, GetAssociatedIpv6PoolCidrsCommand, "NextToken", "NextToken", "MaxResults", "Ipv6CidrAssociations");

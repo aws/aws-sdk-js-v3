@@ -2,9 +2,9 @@
 import { createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
-  Paginator,
 } from "@smithy/types";
 
 import {
@@ -413,7 +413,7 @@ export interface TaxSettings {
   paginateListSupplementalTaxRegistrations(
     args?: ListSupplementalTaxRegistrationsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListSupplementalTaxRegistrationsCommandOutput>;
+  ): ItemsPaginator<ListSupplementalTaxRegistrationsCommandOutput, NonNullable<ListSupplementalTaxRegistrationsCommandOutput["taxRegistrations"]>[number]>;
 
   /**
    * @see {@link ListTaxExemptionsCommand}
@@ -424,7 +424,7 @@ export interface TaxSettings {
   paginateListTaxExemptions(
     args?: ListTaxExemptionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListTaxExemptionsCommandOutput>;
+  ): ItemsPaginator<ListTaxExemptionsCommandOutput, [string, Exclude<NonNullable<ListTaxExemptionsCommandOutput["taxExemptionDetailsMap"]>[string], undefined>]>;
 
   /**
    * @see {@link ListTaxRegistrationsCommand}
@@ -435,7 +435,7 @@ export interface TaxSettings {
   paginateListTaxRegistrations(
     args?: ListTaxRegistrationsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListTaxRegistrationsCommandOutput>;
+  ): ItemsPaginator<ListTaxRegistrationsCommandOutput, NonNullable<ListTaxRegistrationsCommandOutput["accountDetails"]>[number]>;
 }
 
 /**

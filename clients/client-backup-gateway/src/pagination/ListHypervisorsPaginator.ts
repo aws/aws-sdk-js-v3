@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import { BackupGatewayClient } from "../BackupGatewayClient";
 import {
@@ -17,8 +17,9 @@ export const paginateListHypervisors: (
   config: BackupGatewayPaginationConfiguration,
   input: ListHypervisorsCommandInput,
   ...rest: any[]
-) => Paginator<ListHypervisorsCommandOutput> = createPaginator<
+) => ItemsPaginator<ListHypervisorsCommandOutput, NonNullable<ListHypervisorsCommandOutput["Hypervisors"]>[number]> = createPaginator<
   BackupGatewayPaginationConfiguration,
   ListHypervisorsCommandInput,
-  ListHypervisorsCommandOutput
->(BackupGatewayClient, ListHypervisorsCommand, "NextToken", "NextToken", "MaxResults");
+  ListHypervisorsCommandOutput,
+  NonNullable<ListHypervisorsCommandOutput["Hypervisors"]>[number]
+>(BackupGatewayClient, ListHypervisorsCommand, "NextToken", "NextToken", "MaxResults", "Hypervisors");

@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   DescribeGlobalClustersCommand,
@@ -17,8 +17,9 @@ export const paginateDescribeGlobalClusters: (
   config: DocDBPaginationConfiguration,
   input: DescribeGlobalClustersCommandInput,
   ...rest: any[]
-) => Paginator<DescribeGlobalClustersCommandOutput> = createPaginator<
+) => ItemsPaginator<DescribeGlobalClustersCommandOutput, NonNullable<DescribeGlobalClustersCommandOutput["GlobalClusters"]>[number]> = createPaginator<
   DocDBPaginationConfiguration,
   DescribeGlobalClustersCommandInput,
-  DescribeGlobalClustersCommandOutput
->(DocDBClient, DescribeGlobalClustersCommand, "Marker", "Marker", "MaxRecords");
+  DescribeGlobalClustersCommandOutput,
+  NonNullable<DescribeGlobalClustersCommandOutput["GlobalClusters"]>[number]
+>(DocDBClient, DescribeGlobalClustersCommand, "Marker", "Marker", "MaxRecords", "GlobalClusters");

@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListPendingMaintenanceActionsCommand,
@@ -17,8 +17,9 @@ export const paginateListPendingMaintenanceActions: (
   config: DocDBElasticPaginationConfiguration,
   input: ListPendingMaintenanceActionsCommandInput,
   ...rest: any[]
-) => Paginator<ListPendingMaintenanceActionsCommandOutput> = createPaginator<
+) => ItemsPaginator<ListPendingMaintenanceActionsCommandOutput, NonNullable<ListPendingMaintenanceActionsCommandOutput["resourcePendingMaintenanceActions"]>[number]> = createPaginator<
   DocDBElasticPaginationConfiguration,
   ListPendingMaintenanceActionsCommandInput,
-  ListPendingMaintenanceActionsCommandOutput
->(DocDBElasticClient, ListPendingMaintenanceActionsCommand, "nextToken", "nextToken", "maxResults");
+  ListPendingMaintenanceActionsCommandOutput,
+  NonNullable<ListPendingMaintenanceActionsCommandOutput["resourcePendingMaintenanceActions"]>[number]
+>(DocDBElasticClient, ListPendingMaintenanceActionsCommand, "nextToken", "nextToken", "maxResults", "resourcePendingMaintenanceActions");

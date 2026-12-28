@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   GetRightsizingRecommendationCommand,
@@ -17,8 +17,9 @@ export const paginateGetRightsizingRecommendation: (
   config: CostExplorerPaginationConfiguration,
   input: GetRightsizingRecommendationCommandInput,
   ...rest: any[]
-) => Paginator<GetRightsizingRecommendationCommandOutput> = createPaginator<
+) => ItemsPaginator<GetRightsizingRecommendationCommandOutput, NonNullable<GetRightsizingRecommendationCommandOutput["RightsizingRecommendations"]>[number]> = createPaginator<
   CostExplorerPaginationConfiguration,
   GetRightsizingRecommendationCommandInput,
-  GetRightsizingRecommendationCommandOutput
->(CostExplorerClient, GetRightsizingRecommendationCommand, "NextPageToken", "NextPageToken", "PageSize");
+  GetRightsizingRecommendationCommandOutput,
+  NonNullable<GetRightsizingRecommendationCommandOutput["RightsizingRecommendations"]>[number]
+>(CostExplorerClient, GetRightsizingRecommendationCommand, "NextPageToken", "NextPageToken", "PageSize", "RightsizingRecommendations");

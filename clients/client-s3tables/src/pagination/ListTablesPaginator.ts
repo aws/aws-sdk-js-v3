@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import { ListTablesCommand, ListTablesCommandInput, ListTablesCommandOutput } from "../commands/ListTablesCommand";
 import { S3TablesClient } from "../S3TablesClient";
@@ -13,8 +13,9 @@ export const paginateListTables: (
   config: S3TablesPaginationConfiguration,
   input: ListTablesCommandInput,
   ...rest: any[]
-) => Paginator<ListTablesCommandOutput> = createPaginator<
+) => ItemsPaginator<ListTablesCommandOutput, NonNullable<ListTablesCommandOutput["tables"]>[number]> = createPaginator<
   S3TablesPaginationConfiguration,
   ListTablesCommandInput,
-  ListTablesCommandOutput
->(S3TablesClient, ListTablesCommand, "continuationToken", "continuationToken", "maxTables");
+  ListTablesCommandOutput,
+  NonNullable<ListTablesCommandOutput["tables"]>[number]
+>(S3TablesClient, ListTablesCommand, "continuationToken", "continuationToken", "maxTables", "tables");

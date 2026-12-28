@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListArchiveExportsCommand,
@@ -17,8 +17,9 @@ export const paginateListArchiveExports: (
   config: MailManagerPaginationConfiguration,
   input: ListArchiveExportsCommandInput,
   ...rest: any[]
-) => Paginator<ListArchiveExportsCommandOutput> = createPaginator<
+) => ItemsPaginator<ListArchiveExportsCommandOutput, NonNullable<ListArchiveExportsCommandOutput["Exports"]>[number]> = createPaginator<
   MailManagerPaginationConfiguration,
   ListArchiveExportsCommandInput,
-  ListArchiveExportsCommandOutput
->(MailManagerClient, ListArchiveExportsCommand, "NextToken", "NextToken", "PageSize");
+  ListArchiveExportsCommandOutput,
+  NonNullable<ListArchiveExportsCommandOutput["Exports"]>[number]
+>(MailManagerClient, ListArchiveExportsCommand, "NextToken", "NextToken", "PageSize", "Exports");

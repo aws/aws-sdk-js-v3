@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListPipelinesCommand,
@@ -17,8 +17,9 @@ export const paginateListPipelines: (
   config: DataPipelinePaginationConfiguration,
   input: ListPipelinesCommandInput,
   ...rest: any[]
-) => Paginator<ListPipelinesCommandOutput> = createPaginator<
+) => ItemsPaginator<ListPipelinesCommandOutput, NonNullable<ListPipelinesCommandOutput["pipelineIdList"]>[number]> = createPaginator<
   DataPipelinePaginationConfiguration,
   ListPipelinesCommandInput,
-  ListPipelinesCommandOutput
->(DataPipelineClient, ListPipelinesCommand, "marker", "marker", "");
+  ListPipelinesCommandOutput,
+  NonNullable<ListPipelinesCommandOutput["pipelineIdList"]>[number]
+>(DataPipelineClient, ListPipelinesCommand, "marker", "marker", "", "pipelineIdList");

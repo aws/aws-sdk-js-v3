@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import { CodeCatalystClient } from "../CodeCatalystClient";
 import {
@@ -17,8 +17,9 @@ export const paginateListAccessTokens: (
   config: CodeCatalystPaginationConfiguration,
   input: ListAccessTokensCommandInput,
   ...rest: any[]
-) => Paginator<ListAccessTokensCommandOutput> = createPaginator<
+) => ItemsPaginator<ListAccessTokensCommandOutput, NonNullable<ListAccessTokensCommandOutput["items"]>[number]> = createPaginator<
   CodeCatalystPaginationConfiguration,
   ListAccessTokensCommandInput,
-  ListAccessTokensCommandOutput
->(CodeCatalystClient, ListAccessTokensCommand, "nextToken", "nextToken", "maxResults");
+  ListAccessTokensCommandOutput,
+  NonNullable<ListAccessTokensCommandOutput["items"]>[number]
+>(CodeCatalystClient, ListAccessTokensCommand, "nextToken", "nextToken", "maxResults", "items");

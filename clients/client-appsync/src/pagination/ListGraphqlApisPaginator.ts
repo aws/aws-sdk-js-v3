@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import { AppSyncClient } from "../AppSyncClient";
 import {
@@ -17,8 +17,9 @@ export const paginateListGraphqlApis: (
   config: AppSyncPaginationConfiguration,
   input: ListGraphqlApisCommandInput,
   ...rest: any[]
-) => Paginator<ListGraphqlApisCommandOutput> = createPaginator<
+) => ItemsPaginator<ListGraphqlApisCommandOutput, NonNullable<ListGraphqlApisCommandOutput["graphqlApis"]>[number]> = createPaginator<
   AppSyncPaginationConfiguration,
   ListGraphqlApisCommandInput,
-  ListGraphqlApisCommandOutput
->(AppSyncClient, ListGraphqlApisCommand, "nextToken", "nextToken", "maxResults");
+  ListGraphqlApisCommandOutput,
+  NonNullable<ListGraphqlApisCommandOutput["graphqlApis"]>[number]
+>(AppSyncClient, ListGraphqlApisCommand, "nextToken", "nextToken", "maxResults", "graphqlApis");

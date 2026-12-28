@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import { APIPortalClient } from "../APIPortalClient";
 import {
@@ -17,8 +17,9 @@ export const paginateListProductApiPages: (
   config: APIPortalPaginationConfiguration,
   input: ListProductApiPagesCommandInput,
   ...rest: any[]
-) => Paginator<ListProductApiPagesCommandOutput> = createPaginator<
+) => ItemsPaginator<ListProductApiPagesCommandOutput, NonNullable<ListProductApiPagesCommandOutput["items"]>[number]> = createPaginator<
   APIPortalPaginationConfiguration,
   ListProductApiPagesCommandInput,
-  ListProductApiPagesCommandOutput
->(APIPortalClient, ListProductApiPagesCommand, "nextToken", "nextToken", "maxResults");
+  ListProductApiPagesCommandOutput,
+  NonNullable<ListProductApiPagesCommandOutput["items"]>[number]
+>(APIPortalClient, ListProductApiPagesCommand, "nextToken", "nextToken", "maxResults", "items");

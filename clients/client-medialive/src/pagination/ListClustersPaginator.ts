@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListClustersCommand,
@@ -17,8 +17,9 @@ export const paginateListClusters: (
   config: MediaLivePaginationConfiguration,
   input: ListClustersCommandInput,
   ...rest: any[]
-) => Paginator<ListClustersCommandOutput> = createPaginator<
+) => ItemsPaginator<ListClustersCommandOutput, NonNullable<ListClustersCommandOutput["Clusters"]>[number]> = createPaginator<
   MediaLivePaginationConfiguration,
   ListClustersCommandInput,
-  ListClustersCommandOutput
->(MediaLiveClient, ListClustersCommand, "NextToken", "NextToken", "MaxResults");
+  ListClustersCommandOutput,
+  NonNullable<ListClustersCommandOutput["Clusters"]>[number]
+>(MediaLiveClient, ListClustersCommand, "NextToken", "NextToken", "MaxResults", "Clusters");

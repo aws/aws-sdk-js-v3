@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import { AmplifyGen3Client } from "../AmplifyGen3Client";
 import {
@@ -17,8 +17,9 @@ export const paginateListDomainAssociationsForAccount: (
   config: AmplifyGen3PaginationConfiguration,
   input: ListDomainAssociationsForAccountCommandInput,
   ...rest: any[]
-) => Paginator<ListDomainAssociationsForAccountCommandOutput> = createPaginator<
+) => ItemsPaginator<ListDomainAssociationsForAccountCommandOutput, NonNullable<ListDomainAssociationsForAccountCommandOutput["DomainAssociations"]>[number]> = createPaginator<
   AmplifyGen3PaginationConfiguration,
   ListDomainAssociationsForAccountCommandInput,
-  ListDomainAssociationsForAccountCommandOutput
->(AmplifyGen3Client, ListDomainAssociationsForAccountCommand, "NextToken", "NextToken", "MaxResults");
+  ListDomainAssociationsForAccountCommandOutput,
+  NonNullable<ListDomainAssociationsForAccountCommandOutput["DomainAssociations"]>[number]
+>(AmplifyGen3Client, ListDomainAssociationsForAccountCommand, "NextToken", "NextToken", "MaxResults", "DomainAssociations");

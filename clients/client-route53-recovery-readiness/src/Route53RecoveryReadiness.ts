@@ -2,9 +2,9 @@
 import { createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
-  Paginator,
 } from "@smithy/types";
 
 import {
@@ -781,7 +781,7 @@ export interface Route53RecoveryReadiness {
   paginateGetCellReadinessSummary(
     args: GetCellReadinessSummaryCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<GetCellReadinessSummaryCommandOutput>;
+  ): ItemsPaginator<GetCellReadinessSummaryCommandOutput, NonNullable<GetCellReadinessSummaryCommandOutput["ReadinessChecks"]>[number]>;
 
   /**
    * @see {@link GetReadinessCheckResourceStatusCommand}
@@ -792,7 +792,7 @@ export interface Route53RecoveryReadiness {
   paginateGetReadinessCheckResourceStatus(
     args: GetReadinessCheckResourceStatusCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<GetReadinessCheckResourceStatusCommandOutput>;
+  ): ItemsPaginator<GetReadinessCheckResourceStatusCommandOutput, NonNullable<GetReadinessCheckResourceStatusCommandOutput["Rules"]>[number]>;
 
   /**
    * @see {@link GetReadinessCheckStatusCommand}
@@ -803,7 +803,7 @@ export interface Route53RecoveryReadiness {
   paginateGetReadinessCheckStatus(
     args: GetReadinessCheckStatusCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<GetReadinessCheckStatusCommandOutput>;
+  ): ItemsPaginator<GetReadinessCheckStatusCommandOutput, NonNullable<GetReadinessCheckStatusCommandOutput["Resources"]>[number]>;
 
   /**
    * @see {@link GetRecoveryGroupReadinessSummaryCommand}
@@ -814,7 +814,7 @@ export interface Route53RecoveryReadiness {
   paginateGetRecoveryGroupReadinessSummary(
     args: GetRecoveryGroupReadinessSummaryCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<GetRecoveryGroupReadinessSummaryCommandOutput>;
+  ): ItemsPaginator<GetRecoveryGroupReadinessSummaryCommandOutput, NonNullable<GetRecoveryGroupReadinessSummaryCommandOutput["ReadinessChecks"]>[number]>;
 
   /**
    * @see {@link ListCellsCommand}
@@ -825,7 +825,7 @@ export interface Route53RecoveryReadiness {
   paginateListCells(
     args?: ListCellsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListCellsCommandOutput>;
+  ): ItemsPaginator<ListCellsCommandOutput, NonNullable<ListCellsCommandOutput["Cells"]>[number]>;
 
   /**
    * @see {@link ListCrossAccountAuthorizationsCommand}
@@ -836,7 +836,7 @@ export interface Route53RecoveryReadiness {
   paginateListCrossAccountAuthorizations(
     args?: ListCrossAccountAuthorizationsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListCrossAccountAuthorizationsCommandOutput>;
+  ): ItemsPaginator<ListCrossAccountAuthorizationsCommandOutput, NonNullable<ListCrossAccountAuthorizationsCommandOutput["CrossAccountAuthorizations"]>[number]>;
 
   /**
    * @see {@link ListReadinessChecksCommand}
@@ -847,7 +847,7 @@ export interface Route53RecoveryReadiness {
   paginateListReadinessChecks(
     args?: ListReadinessChecksCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListReadinessChecksCommandOutput>;
+  ): ItemsPaginator<ListReadinessChecksCommandOutput, NonNullable<ListReadinessChecksCommandOutput["ReadinessChecks"]>[number]>;
 
   /**
    * @see {@link ListRecoveryGroupsCommand}
@@ -858,7 +858,7 @@ export interface Route53RecoveryReadiness {
   paginateListRecoveryGroups(
     args?: ListRecoveryGroupsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListRecoveryGroupsCommandOutput>;
+  ): ItemsPaginator<ListRecoveryGroupsCommandOutput, NonNullable<ListRecoveryGroupsCommandOutput["RecoveryGroups"]>[number]>;
 
   /**
    * @see {@link ListResourceSetsCommand}
@@ -869,7 +869,7 @@ export interface Route53RecoveryReadiness {
   paginateListResourceSets(
     args?: ListResourceSetsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListResourceSetsCommandOutput>;
+  ): ItemsPaginator<ListResourceSetsCommandOutput, NonNullable<ListResourceSetsCommandOutput["ResourceSets"]>[number]>;
 
   /**
    * @see {@link ListRulesCommand}
@@ -880,7 +880,7 @@ export interface Route53RecoveryReadiness {
   paginateListRules(
     args?: ListRulesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListRulesCommandOutput>;
+  ): ItemsPaginator<ListRulesCommandOutput, NonNullable<ListRulesCommandOutput["Rules"]>[number]>;
 }
 
 /**

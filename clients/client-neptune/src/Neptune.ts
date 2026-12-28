@@ -2,9 +2,9 @@
 import { type WaiterResult, createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
-  Paginator,
   WaiterConfiguration,
 } from "@smithy/types";
 
@@ -1724,7 +1724,7 @@ export interface Neptune {
   paginateDescribeDBClusterEndpoints(
     args?: DescribeDBClusterEndpointsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeDBClusterEndpointsCommandOutput>;
+  ): ItemsPaginator<DescribeDBClusterEndpointsCommandOutput, NonNullable<DescribeDBClusterEndpointsCommandOutput["DBClusterEndpoints"]>[number]>;
 
   /**
    * @see {@link DescribeDBClusterParameterGroupsCommand}
@@ -1735,7 +1735,7 @@ export interface Neptune {
   paginateDescribeDBClusterParameterGroups(
     args?: DescribeDBClusterParameterGroupsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeDBClusterParameterGroupsCommandOutput>;
+  ): ItemsPaginator<DescribeDBClusterParameterGroupsCommandOutput, NonNullable<DescribeDBClusterParameterGroupsCommandOutput["DBClusterParameterGroups"]>[number]>;
 
   /**
    * @see {@link DescribeDBClusterParametersCommand}
@@ -1746,7 +1746,7 @@ export interface Neptune {
   paginateDescribeDBClusterParameters(
     args: DescribeDBClusterParametersCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeDBClusterParametersCommandOutput>;
+  ): ItemsPaginator<DescribeDBClusterParametersCommandOutput, NonNullable<DescribeDBClusterParametersCommandOutput["Parameters"]>[number]>;
 
   /**
    * @see {@link DescribeDBClustersCommand}
@@ -1757,7 +1757,7 @@ export interface Neptune {
   paginateDescribeDBClusters(
     args?: DescribeDBClustersCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeDBClustersCommandOutput>;
+  ): ItemsPaginator<DescribeDBClustersCommandOutput, NonNullable<DescribeDBClustersCommandOutput["DBClusters"]>[number]>;
 
   /**
    * @see {@link DescribeDBClusterSnapshotsCommand}
@@ -1768,7 +1768,7 @@ export interface Neptune {
   paginateDescribeDBClusterSnapshots(
     args?: DescribeDBClusterSnapshotsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeDBClusterSnapshotsCommandOutput>;
+  ): ItemsPaginator<DescribeDBClusterSnapshotsCommandOutput, NonNullable<DescribeDBClusterSnapshotsCommandOutput["DBClusterSnapshots"]>[number]>;
 
   /**
    * @see {@link DescribeDBEngineVersionsCommand}
@@ -1779,7 +1779,7 @@ export interface Neptune {
   paginateDescribeDBEngineVersions(
     args?: DescribeDBEngineVersionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeDBEngineVersionsCommandOutput>;
+  ): ItemsPaginator<DescribeDBEngineVersionsCommandOutput, NonNullable<DescribeDBEngineVersionsCommandOutput["DBEngineVersions"]>[number]>;
 
   /**
    * @see {@link DescribeDBInstancesCommand}
@@ -1790,7 +1790,7 @@ export interface Neptune {
   paginateDescribeDBInstances(
     args?: DescribeDBInstancesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeDBInstancesCommandOutput>;
+  ): ItemsPaginator<DescribeDBInstancesCommandOutput, NonNullable<DescribeDBInstancesCommandOutput["DBInstances"]>[number]>;
 
   /**
    * @see {@link DescribeDBParameterGroupsCommand}
@@ -1801,7 +1801,7 @@ export interface Neptune {
   paginateDescribeDBParameterGroups(
     args?: DescribeDBParameterGroupsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeDBParameterGroupsCommandOutput>;
+  ): ItemsPaginator<DescribeDBParameterGroupsCommandOutput, NonNullable<DescribeDBParameterGroupsCommandOutput["DBParameterGroups"]>[number]>;
 
   /**
    * @see {@link DescribeDBParametersCommand}
@@ -1812,7 +1812,7 @@ export interface Neptune {
   paginateDescribeDBParameters(
     args: DescribeDBParametersCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeDBParametersCommandOutput>;
+  ): ItemsPaginator<DescribeDBParametersCommandOutput, NonNullable<DescribeDBParametersCommandOutput["Parameters"]>[number]>;
 
   /**
    * @see {@link DescribeDBSubnetGroupsCommand}
@@ -1823,7 +1823,7 @@ export interface Neptune {
   paginateDescribeDBSubnetGroups(
     args?: DescribeDBSubnetGroupsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeDBSubnetGroupsCommandOutput>;
+  ): ItemsPaginator<DescribeDBSubnetGroupsCommandOutput, NonNullable<DescribeDBSubnetGroupsCommandOutput["DBSubnetGroups"]>[number]>;
 
   /**
    * @see {@link DescribeEngineDefaultParametersCommand}
@@ -1834,7 +1834,7 @@ export interface Neptune {
   paginateDescribeEngineDefaultParameters(
     args: DescribeEngineDefaultParametersCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeEngineDefaultParametersCommandOutput>;
+  ): ItemsPaginator<DescribeEngineDefaultParametersCommandOutput, NonNullable<NonNullable<DescribeEngineDefaultParametersCommandOutput["EngineDefaults"]>["Parameters"]>[number]>;
 
   /**
    * @see {@link DescribeEventsCommand}
@@ -1845,7 +1845,7 @@ export interface Neptune {
   paginateDescribeEvents(
     args?: DescribeEventsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeEventsCommandOutput>;
+  ): ItemsPaginator<DescribeEventsCommandOutput, NonNullable<DescribeEventsCommandOutput["Events"]>[number]>;
 
   /**
    * @see {@link DescribeEventSubscriptionsCommand}
@@ -1856,7 +1856,7 @@ export interface Neptune {
   paginateDescribeEventSubscriptions(
     args?: DescribeEventSubscriptionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeEventSubscriptionsCommandOutput>;
+  ): ItemsPaginator<DescribeEventSubscriptionsCommandOutput, NonNullable<DescribeEventSubscriptionsCommandOutput["EventSubscriptionsList"]>[number]>;
 
   /**
    * @see {@link DescribeGlobalClustersCommand}
@@ -1867,7 +1867,7 @@ export interface Neptune {
   paginateDescribeGlobalClusters(
     args?: DescribeGlobalClustersCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeGlobalClustersCommandOutput>;
+  ): ItemsPaginator<DescribeGlobalClustersCommandOutput, NonNullable<DescribeGlobalClustersCommandOutput["GlobalClusters"]>[number]>;
 
   /**
    * @see {@link DescribeOrderableDBInstanceOptionsCommand}
@@ -1878,7 +1878,7 @@ export interface Neptune {
   paginateDescribeOrderableDBInstanceOptions(
     args: DescribeOrderableDBInstanceOptionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeOrderableDBInstanceOptionsCommandOutput>;
+  ): ItemsPaginator<DescribeOrderableDBInstanceOptionsCommandOutput, NonNullable<DescribeOrderableDBInstanceOptionsCommandOutput["OrderableDBInstanceOptions"]>[number]>;
 
   /**
    * @see {@link DescribePendingMaintenanceActionsCommand}
@@ -1889,7 +1889,7 @@ export interface Neptune {
   paginateDescribePendingMaintenanceActions(
     args?: DescribePendingMaintenanceActionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribePendingMaintenanceActionsCommandOutput>;
+  ): ItemsPaginator<DescribePendingMaintenanceActionsCommandOutput, NonNullable<DescribePendingMaintenanceActionsCommandOutput["PendingMaintenanceActions"]>[number]>;
 
   /**
    * @see {@link DescribeServerlessV2PlatformVersionsCommand}
@@ -1900,7 +1900,7 @@ export interface Neptune {
   paginateDescribeServerlessV2PlatformVersions(
     args?: DescribeServerlessV2PlatformVersionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeServerlessV2PlatformVersionsCommandOutput>;
+  ): ItemsPaginator<DescribeServerlessV2PlatformVersionsCommandOutput, NonNullable<DescribeServerlessV2PlatformVersionsCommandOutput["ServerlessV2PlatformVersions"]>[number]>;
 
   /**
    * @see {@link DescribeDBInstancesCommand}

@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListFlexComponentsCommand,
@@ -17,8 +17,9 @@ export const paginateListFlexComponents: (
   config: OdbPaginationConfiguration,
   input: ListFlexComponentsCommandInput,
   ...rest: any[]
-) => Paginator<ListFlexComponentsCommandOutput> = createPaginator<
+) => ItemsPaginator<ListFlexComponentsCommandOutput, NonNullable<ListFlexComponentsCommandOutput["flexComponents"]>[number]> = createPaginator<
   OdbPaginationConfiguration,
   ListFlexComponentsCommandInput,
-  ListFlexComponentsCommandOutput
->(OdbClient, ListFlexComponentsCommand, "nextToken", "nextToken", "maxResults");
+  ListFlexComponentsCommandOutput,
+  NonNullable<ListFlexComponentsCommandOutput["flexComponents"]>[number]
+>(OdbClient, ListFlexComponentsCommand, "nextToken", "nextToken", "maxResults", "flexComponents");

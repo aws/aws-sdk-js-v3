@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   DescribeVpcClassicLinkDnsSupportCommand,
@@ -17,8 +17,9 @@ export const paginateDescribeVpcClassicLinkDnsSupport: (
   config: EC2PaginationConfiguration,
   input: DescribeVpcClassicLinkDnsSupportCommandInput,
   ...rest: any[]
-) => Paginator<DescribeVpcClassicLinkDnsSupportCommandOutput> = createPaginator<
+) => ItemsPaginator<DescribeVpcClassicLinkDnsSupportCommandOutput, NonNullable<DescribeVpcClassicLinkDnsSupportCommandOutput["Vpcs"]>[number]> = createPaginator<
   EC2PaginationConfiguration,
   DescribeVpcClassicLinkDnsSupportCommandInput,
-  DescribeVpcClassicLinkDnsSupportCommandOutput
->(EC2Client, DescribeVpcClassicLinkDnsSupportCommand, "NextToken", "NextToken", "MaxResults");
+  DescribeVpcClassicLinkDnsSupportCommandOutput,
+  NonNullable<DescribeVpcClassicLinkDnsSupportCommandOutput["Vpcs"]>[number]
+>(EC2Client, DescribeVpcClassicLinkDnsSupportCommand, "NextToken", "NextToken", "MaxResults", "Vpcs");

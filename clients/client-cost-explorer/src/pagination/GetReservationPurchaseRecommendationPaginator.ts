@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   GetReservationPurchaseRecommendationCommand,
@@ -17,8 +17,9 @@ export const paginateGetReservationPurchaseRecommendation: (
   config: CostExplorerPaginationConfiguration,
   input: GetReservationPurchaseRecommendationCommandInput,
   ...rest: any[]
-) => Paginator<GetReservationPurchaseRecommendationCommandOutput> = createPaginator<
+) => ItemsPaginator<GetReservationPurchaseRecommendationCommandOutput, NonNullable<GetReservationPurchaseRecommendationCommandOutput["Recommendations"]>[number]> = createPaginator<
   CostExplorerPaginationConfiguration,
   GetReservationPurchaseRecommendationCommandInput,
-  GetReservationPurchaseRecommendationCommandOutput
->(CostExplorerClient, GetReservationPurchaseRecommendationCommand, "NextPageToken", "NextPageToken", "PageSize");
+  GetReservationPurchaseRecommendationCommandOutput,
+  NonNullable<GetReservationPurchaseRecommendationCommandOutput["Recommendations"]>[number]
+>(CostExplorerClient, GetReservationPurchaseRecommendationCommand, "NextPageToken", "NextPageToken", "PageSize", "Recommendations");

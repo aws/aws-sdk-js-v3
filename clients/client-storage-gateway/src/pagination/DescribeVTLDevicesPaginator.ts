@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   DescribeVTLDevicesCommand,
@@ -17,8 +17,9 @@ export const paginateDescribeVTLDevices: (
   config: StorageGatewayPaginationConfiguration,
   input: DescribeVTLDevicesCommandInput,
   ...rest: any[]
-) => Paginator<DescribeVTLDevicesCommandOutput> = createPaginator<
+) => ItemsPaginator<DescribeVTLDevicesCommandOutput, NonNullable<DescribeVTLDevicesCommandOutput["VTLDevices"]>[number]> = createPaginator<
   StorageGatewayPaginationConfiguration,
   DescribeVTLDevicesCommandInput,
-  DescribeVTLDevicesCommandOutput
->(StorageGatewayClient, DescribeVTLDevicesCommand, "Marker", "Marker", "Limit");
+  DescribeVTLDevicesCommandOutput,
+  NonNullable<DescribeVTLDevicesCommandOutput["VTLDevices"]>[number]
+>(StorageGatewayClient, DescribeVTLDevicesCommand, "Marker", "Marker", "Limit", "VTLDevices");

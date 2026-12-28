@@ -2,9 +2,9 @@
 import { createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
-  Paginator,
 } from "@smithy/types";
 
 import {
@@ -1683,7 +1683,7 @@ export interface RedshiftServerless {
   paginateListCustomDomainAssociations(
     args?: ListCustomDomainAssociationsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListCustomDomainAssociationsCommandOutput>;
+  ): ItemsPaginator<ListCustomDomainAssociationsCommandOutput, NonNullable<ListCustomDomainAssociationsCommandOutput["associations"]>[number]>;
 
   /**
    * @see {@link ListEndpointAccessCommand}
@@ -1694,7 +1694,7 @@ export interface RedshiftServerless {
   paginateListEndpointAccess(
     args?: ListEndpointAccessCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListEndpointAccessCommandOutput>;
+  ): ItemsPaginator<ListEndpointAccessCommandOutput, NonNullable<ListEndpointAccessCommandOutput["endpoints"]>[number]>;
 
   /**
    * @see {@link ListManagedWorkgroupsCommand}
@@ -1705,7 +1705,7 @@ export interface RedshiftServerless {
   paginateListManagedWorkgroups(
     args?: ListManagedWorkgroupsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListManagedWorkgroupsCommandOutput>;
+  ): ItemsPaginator<ListManagedWorkgroupsCommandOutput, NonNullable<ListManagedWorkgroupsCommandOutput["managedWorkgroups"]>[number]>;
 
   /**
    * @see {@link ListNamespacesCommand}
@@ -1716,7 +1716,7 @@ export interface RedshiftServerless {
   paginateListNamespaces(
     args?: ListNamespacesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListNamespacesCommandOutput>;
+  ): ItemsPaginator<ListNamespacesCommandOutput, NonNullable<ListNamespacesCommandOutput["namespaces"]>[number]>;
 
   /**
    * @see {@link ListRecoveryPointsCommand}
@@ -1727,7 +1727,7 @@ export interface RedshiftServerless {
   paginateListRecoveryPoints(
     args?: ListRecoveryPointsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListRecoveryPointsCommandOutput>;
+  ): ItemsPaginator<ListRecoveryPointsCommandOutput, NonNullable<ListRecoveryPointsCommandOutput["recoveryPoints"]>[number]>;
 
   /**
    * @see {@link ListReservationOfferingsCommand}
@@ -1738,7 +1738,7 @@ export interface RedshiftServerless {
   paginateListReservationOfferings(
     args?: ListReservationOfferingsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListReservationOfferingsCommandOutput>;
+  ): ItemsPaginator<ListReservationOfferingsCommandOutput, NonNullable<ListReservationOfferingsCommandOutput["reservationOfferingsList"]>[number]>;
 
   /**
    * @see {@link ListReservationsCommand}
@@ -1749,7 +1749,7 @@ export interface RedshiftServerless {
   paginateListReservations(
     args?: ListReservationsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListReservationsCommandOutput>;
+  ): ItemsPaginator<ListReservationsCommandOutput, NonNullable<ListReservationsCommandOutput["reservationsList"]>[number]>;
 
   /**
    * @see {@link ListScheduledActionsCommand}
@@ -1760,7 +1760,7 @@ export interface RedshiftServerless {
   paginateListScheduledActions(
     args?: ListScheduledActionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListScheduledActionsCommandOutput>;
+  ): ItemsPaginator<ListScheduledActionsCommandOutput, NonNullable<ListScheduledActionsCommandOutput["scheduledActions"]>[number]>;
 
   /**
    * @see {@link ListSnapshotCopyConfigurationsCommand}
@@ -1771,7 +1771,7 @@ export interface RedshiftServerless {
   paginateListSnapshotCopyConfigurations(
     args?: ListSnapshotCopyConfigurationsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListSnapshotCopyConfigurationsCommandOutput>;
+  ): ItemsPaginator<ListSnapshotCopyConfigurationsCommandOutput, NonNullable<ListSnapshotCopyConfigurationsCommandOutput["snapshotCopyConfigurations"]>[number]>;
 
   /**
    * @see {@link ListSnapshotsCommand}
@@ -1782,7 +1782,7 @@ export interface RedshiftServerless {
   paginateListSnapshots(
     args?: ListSnapshotsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListSnapshotsCommandOutput>;
+  ): ItemsPaginator<ListSnapshotsCommandOutput, NonNullable<ListSnapshotsCommandOutput["snapshots"]>[number]>;
 
   /**
    * @see {@link ListTableRestoreStatusCommand}
@@ -1793,7 +1793,7 @@ export interface RedshiftServerless {
   paginateListTableRestoreStatus(
     args?: ListTableRestoreStatusCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListTableRestoreStatusCommandOutput>;
+  ): ItemsPaginator<ListTableRestoreStatusCommandOutput, NonNullable<ListTableRestoreStatusCommandOutput["tableRestoreStatuses"]>[number]>;
 
   /**
    * @see {@link ListTracksCommand}
@@ -1804,7 +1804,7 @@ export interface RedshiftServerless {
   paginateListTracks(
     args?: ListTracksCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListTracksCommandOutput>;
+  ): ItemsPaginator<ListTracksCommandOutput, NonNullable<ListTracksCommandOutput["tracks"]>[number]>;
 
   /**
    * @see {@link ListUsageLimitsCommand}
@@ -1815,7 +1815,7 @@ export interface RedshiftServerless {
   paginateListUsageLimits(
     args?: ListUsageLimitsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListUsageLimitsCommandOutput>;
+  ): ItemsPaginator<ListUsageLimitsCommandOutput, NonNullable<ListUsageLimitsCommandOutput["usageLimits"]>[number]>;
 
   /**
    * @see {@link ListWorkgroupsCommand}
@@ -1826,7 +1826,7 @@ export interface RedshiftServerless {
   paginateListWorkgroups(
     args?: ListWorkgroupsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListWorkgroupsCommandOutput>;
+  ): ItemsPaginator<ListWorkgroupsCommandOutput, NonNullable<ListWorkgroupsCommandOutput["workgroups"]>[number]>;
 }
 
 /**

@@ -2,9 +2,9 @@
 import { createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
-  Paginator,
 } from "@smithy/types";
 
 import {
@@ -194,7 +194,7 @@ export interface PartnerCentralAnalytics {
   paginateListDataSubscriptions(
     args: ListDataSubscriptionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListDataSubscriptionsCommandOutput>;
+  ): ItemsPaginator<ListDataSubscriptionsCommandOutput, NonNullable<ListDataSubscriptionsCommandOutput["dataSubscriptions"]>[number]>;
 }
 
 /**

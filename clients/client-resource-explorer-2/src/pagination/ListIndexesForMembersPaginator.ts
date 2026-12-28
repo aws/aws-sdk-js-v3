@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListIndexesForMembersCommand,
@@ -17,8 +17,9 @@ export const paginateListIndexesForMembers: (
   config: ResourceExplorer2PaginationConfiguration,
   input: ListIndexesForMembersCommandInput,
   ...rest: any[]
-) => Paginator<ListIndexesForMembersCommandOutput> = createPaginator<
+) => ItemsPaginator<ListIndexesForMembersCommandOutput, NonNullable<ListIndexesForMembersCommandOutput["Indexes"]>[number]> = createPaginator<
   ResourceExplorer2PaginationConfiguration,
   ListIndexesForMembersCommandInput,
-  ListIndexesForMembersCommandOutput
->(ResourceExplorer2Client, ListIndexesForMembersCommand, "NextToken", "NextToken", "MaxResults");
+  ListIndexesForMembersCommandOutput,
+  NonNullable<ListIndexesForMembersCommandOutput["Indexes"]>[number]
+>(ResourceExplorer2Client, ListIndexesForMembersCommand, "NextToken", "NextToken", "MaxResults", "Indexes");

@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListSnapshotsInRecycleBinCommand,
@@ -17,8 +17,9 @@ export const paginateListSnapshotsInRecycleBin: (
   config: EC2PaginationConfiguration,
   input: ListSnapshotsInRecycleBinCommandInput,
   ...rest: any[]
-) => Paginator<ListSnapshotsInRecycleBinCommandOutput> = createPaginator<
+) => ItemsPaginator<ListSnapshotsInRecycleBinCommandOutput, NonNullable<ListSnapshotsInRecycleBinCommandOutput["Snapshots"]>[number]> = createPaginator<
   EC2PaginationConfiguration,
   ListSnapshotsInRecycleBinCommandInput,
-  ListSnapshotsInRecycleBinCommandOutput
->(EC2Client, ListSnapshotsInRecycleBinCommand, "NextToken", "NextToken", "MaxResults");
+  ListSnapshotsInRecycleBinCommandOutput,
+  NonNullable<ListSnapshotsInRecycleBinCommandOutput["Snapshots"]>[number]
+>(EC2Client, ListSnapshotsInRecycleBinCommand, "NextToken", "NextToken", "MaxResults", "Snapshots");

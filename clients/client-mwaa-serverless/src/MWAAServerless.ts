@@ -2,9 +2,9 @@
 import { createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
-  Paginator,
 } from "@smithy/types";
 
 import {
@@ -409,7 +409,7 @@ export interface MWAAServerless {
   paginateListTaskInstances(
     args: ListTaskInstancesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListTaskInstancesCommandOutput>;
+  ): ItemsPaginator<ListTaskInstancesCommandOutput, NonNullable<ListTaskInstancesCommandOutput["TaskInstances"]>[number]>;
 
   /**
    * @see {@link ListWorkflowRunsCommand}
@@ -420,7 +420,7 @@ export interface MWAAServerless {
   paginateListWorkflowRuns(
     args: ListWorkflowRunsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListWorkflowRunsCommandOutput>;
+  ): ItemsPaginator<ListWorkflowRunsCommandOutput, NonNullable<ListWorkflowRunsCommandOutput["WorkflowRuns"]>[number]>;
 
   /**
    * @see {@link ListWorkflowsCommand}
@@ -431,7 +431,7 @@ export interface MWAAServerless {
   paginateListWorkflows(
     args?: ListWorkflowsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListWorkflowsCommandOutput>;
+  ): ItemsPaginator<ListWorkflowsCommandOutput, NonNullable<ListWorkflowsCommandOutput["Workflows"]>[number]>;
 
   /**
    * @see {@link ListWorkflowVersionsCommand}
@@ -442,7 +442,7 @@ export interface MWAAServerless {
   paginateListWorkflowVersions(
     args: ListWorkflowVersionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListWorkflowVersionsCommandOutput>;
+  ): ItemsPaginator<ListWorkflowVersionsCommandOutput, NonNullable<ListWorkflowVersionsCommandOutput["WorkflowVersions"]>[number]>;
 }
 
 /**

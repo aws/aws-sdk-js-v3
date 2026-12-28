@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListGiVersionsCommand,
@@ -17,8 +17,9 @@ export const paginateListGiVersions: (
   config: OdbPaginationConfiguration,
   input: ListGiVersionsCommandInput,
   ...rest: any[]
-) => Paginator<ListGiVersionsCommandOutput> = createPaginator<
+) => ItemsPaginator<ListGiVersionsCommandOutput, NonNullable<ListGiVersionsCommandOutput["giVersions"]>[number]> = createPaginator<
   OdbPaginationConfiguration,
   ListGiVersionsCommandInput,
-  ListGiVersionsCommandOutput
->(OdbClient, ListGiVersionsCommand, "nextToken", "nextToken", "maxResults");
+  ListGiVersionsCommandOutput,
+  NonNullable<ListGiVersionsCommandOutput["giVersions"]>[number]
+>(OdbClient, ListGiVersionsCommand, "nextToken", "nextToken", "maxResults", "giVersions");

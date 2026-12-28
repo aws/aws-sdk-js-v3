@@ -2,9 +2,9 @@
 import { createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
-  Paginator,
 } from "@smithy/types";
 
 import {
@@ -906,7 +906,7 @@ export interface M2 {
   paginateListApplications(
     args?: ListApplicationsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListApplicationsCommandOutput>;
+  ): ItemsPaginator<ListApplicationsCommandOutput, NonNullable<ListApplicationsCommandOutput["applications"]>[number]>;
 
   /**
    * @see {@link ListApplicationVersionsCommand}
@@ -917,7 +917,7 @@ export interface M2 {
   paginateListApplicationVersions(
     args: ListApplicationVersionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListApplicationVersionsCommandOutput>;
+  ): ItemsPaginator<ListApplicationVersionsCommandOutput, NonNullable<ListApplicationVersionsCommandOutput["applicationVersions"]>[number]>;
 
   /**
    * @see {@link ListBatchJobDefinitionsCommand}
@@ -928,7 +928,7 @@ export interface M2 {
   paginateListBatchJobDefinitions(
     args: ListBatchJobDefinitionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListBatchJobDefinitionsCommandOutput>;
+  ): ItemsPaginator<ListBatchJobDefinitionsCommandOutput, NonNullable<ListBatchJobDefinitionsCommandOutput["batchJobDefinitions"]>[number]>;
 
   /**
    * @see {@link ListBatchJobExecutionsCommand}
@@ -939,7 +939,7 @@ export interface M2 {
   paginateListBatchJobExecutions(
     args: ListBatchJobExecutionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListBatchJobExecutionsCommandOutput>;
+  ): ItemsPaginator<ListBatchJobExecutionsCommandOutput, NonNullable<ListBatchJobExecutionsCommandOutput["batchJobExecutions"]>[number]>;
 
   /**
    * @see {@link ListDataSetExportHistoryCommand}
@@ -950,7 +950,7 @@ export interface M2 {
   paginateListDataSetExportHistory(
     args: ListDataSetExportHistoryCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListDataSetExportHistoryCommandOutput>;
+  ): ItemsPaginator<ListDataSetExportHistoryCommandOutput, NonNullable<ListDataSetExportHistoryCommandOutput["dataSetExportTasks"]>[number]>;
 
   /**
    * @see {@link ListDataSetImportHistoryCommand}
@@ -961,7 +961,7 @@ export interface M2 {
   paginateListDataSetImportHistory(
     args: ListDataSetImportHistoryCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListDataSetImportHistoryCommandOutput>;
+  ): ItemsPaginator<ListDataSetImportHistoryCommandOutput, NonNullable<ListDataSetImportHistoryCommandOutput["dataSetImportTasks"]>[number]>;
 
   /**
    * @see {@link ListDataSetsCommand}
@@ -972,7 +972,7 @@ export interface M2 {
   paginateListDataSets(
     args: ListDataSetsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListDataSetsCommandOutput>;
+  ): ItemsPaginator<ListDataSetsCommandOutput, NonNullable<ListDataSetsCommandOutput["dataSets"]>[number]>;
 
   /**
    * @see {@link ListDeploymentsCommand}
@@ -983,7 +983,7 @@ export interface M2 {
   paginateListDeployments(
     args: ListDeploymentsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListDeploymentsCommandOutput>;
+  ): ItemsPaginator<ListDeploymentsCommandOutput, NonNullable<ListDeploymentsCommandOutput["deployments"]>[number]>;
 
   /**
    * @see {@link ListEngineVersionsCommand}
@@ -994,7 +994,7 @@ export interface M2 {
   paginateListEngineVersions(
     args?: ListEngineVersionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListEngineVersionsCommandOutput>;
+  ): ItemsPaginator<ListEngineVersionsCommandOutput, NonNullable<ListEngineVersionsCommandOutput["engineVersions"]>[number]>;
 
   /**
    * @see {@link ListEnvironmentsCommand}
@@ -1005,7 +1005,7 @@ export interface M2 {
   paginateListEnvironments(
     args?: ListEnvironmentsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListEnvironmentsCommandOutput>;
+  ): ItemsPaginator<ListEnvironmentsCommandOutput, NonNullable<ListEnvironmentsCommandOutput["environments"]>[number]>;
 }
 
 /**

@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListAccessPoliciesCommand,
@@ -17,8 +17,9 @@ export const paginateListAccessPolicies: (
   config: IoTSiteWisePaginationConfiguration,
   input: ListAccessPoliciesCommandInput,
   ...rest: any[]
-) => Paginator<ListAccessPoliciesCommandOutput> = createPaginator<
+) => ItemsPaginator<ListAccessPoliciesCommandOutput, NonNullable<ListAccessPoliciesCommandOutput["accessPolicySummaries"]>[number]> = createPaginator<
   IoTSiteWisePaginationConfiguration,
   ListAccessPoliciesCommandInput,
-  ListAccessPoliciesCommandOutput
->(IoTSiteWiseClient, ListAccessPoliciesCommand, "nextToken", "nextToken", "maxResults");
+  ListAccessPoliciesCommandOutput,
+  NonNullable<ListAccessPoliciesCommandOutput["accessPolicySummaries"]>[number]
+>(IoTSiteWiseClient, ListAccessPoliciesCommand, "nextToken", "nextToken", "maxResults", "accessPolicySummaries");

@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListSharedEndpointsCommand,
@@ -17,8 +17,9 @@ export const paginateListSharedEndpoints: (
   config: S3OutpostsPaginationConfiguration,
   input: ListSharedEndpointsCommandInput,
   ...rest: any[]
-) => Paginator<ListSharedEndpointsCommandOutput> = createPaginator<
+) => ItemsPaginator<ListSharedEndpointsCommandOutput, NonNullable<ListSharedEndpointsCommandOutput["Endpoints"]>[number]> = createPaginator<
   S3OutpostsPaginationConfiguration,
   ListSharedEndpointsCommandInput,
-  ListSharedEndpointsCommandOutput
->(S3OutpostsClient, ListSharedEndpointsCommand, "NextToken", "NextToken", "MaxResults");
+  ListSharedEndpointsCommandOutput,
+  NonNullable<ListSharedEndpointsCommandOutput["Endpoints"]>[number]
+>(S3OutpostsClient, ListSharedEndpointsCommand, "NextToken", "NextToken", "MaxResults", "Endpoints");

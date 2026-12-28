@@ -2,9 +2,9 @@
 import { type WaiterResult, createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
-  Paginator,
   WaiterConfiguration,
 } from "@smithy/types";
 
@@ -348,7 +348,7 @@ export interface CredentialBrokerControl {
   paginateListCredentialProviderPools(
     args?: ListCredentialProviderPoolsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListCredentialProviderPoolsCommandOutput>;
+  ): ItemsPaginator<ListCredentialProviderPoolsCommandOutput, NonNullable<ListCredentialProviderPoolsCommandOutput["items"]>[number]>;
 
   /**
    * @see {@link ListCredentialProvidersCommand}
@@ -359,7 +359,7 @@ export interface CredentialBrokerControl {
   paginateListCredentialProviders(
     args: ListCredentialProvidersCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListCredentialProvidersCommandOutput>;
+  ): ItemsPaginator<ListCredentialProvidersCommandOutput, NonNullable<ListCredentialProvidersCommandOutput["items"]>[number]>;
 
   /**
    * @see {@link GetCredentialProviderCommand}

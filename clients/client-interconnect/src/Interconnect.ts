@@ -2,9 +2,9 @@
 import { type WaiterResult, createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
-  Paginator,
   WaiterConfiguration,
 } from "@smithy/types";
 
@@ -418,7 +418,7 @@ export interface Interconnect {
   paginateListAttachPoints(
     args: ListAttachPointsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListAttachPointsCommandOutput>;
+  ): ItemsPaginator<ListAttachPointsCommandOutput, NonNullable<ListAttachPointsCommandOutput["attachPoints"]>[number]>;
 
   /**
    * @see {@link ListConnectionsCommand}
@@ -429,7 +429,7 @@ export interface Interconnect {
   paginateListConnections(
     args?: ListConnectionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListConnectionsCommandOutput>;
+  ): ItemsPaginator<ListConnectionsCommandOutput, NonNullable<ListConnectionsCommandOutput["connections"]>[number]>;
 
   /**
    * @see {@link ListEnvironmentsCommand}
@@ -440,7 +440,7 @@ export interface Interconnect {
   paginateListEnvironments(
     args?: ListEnvironmentsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListEnvironmentsCommandOutput>;
+  ): ItemsPaginator<ListEnvironmentsCommandOutput, NonNullable<ListEnvironmentsCommandOutput["environments"]>[number]>;
 
   /**
    * @see {@link ListPartnerAvailabilitySearchesCommand}
@@ -451,7 +451,7 @@ export interface Interconnect {
   paginateListPartnerAvailabilitySearches(
     args?: ListPartnerAvailabilitySearchesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListPartnerAvailabilitySearchesCommandOutput>;
+  ): ItemsPaginator<ListPartnerAvailabilitySearchesCommandOutput, NonNullable<ListPartnerAvailabilitySearchesCommandOutput["items"]>[number]>;
 
   /**
    * @see {@link GetConnectionCommand}

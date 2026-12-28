@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   DescribeMaintenanceWindowScheduleCommand,
@@ -17,8 +17,9 @@ export const paginateDescribeMaintenanceWindowSchedule: (
   config: SSMPaginationConfiguration,
   input: DescribeMaintenanceWindowScheduleCommandInput,
   ...rest: any[]
-) => Paginator<DescribeMaintenanceWindowScheduleCommandOutput> = createPaginator<
+) => ItemsPaginator<DescribeMaintenanceWindowScheduleCommandOutput, NonNullable<DescribeMaintenanceWindowScheduleCommandOutput["ScheduledWindowExecutions"]>[number]> = createPaginator<
   SSMPaginationConfiguration,
   DescribeMaintenanceWindowScheduleCommandInput,
-  DescribeMaintenanceWindowScheduleCommandOutput
->(SSMClient, DescribeMaintenanceWindowScheduleCommand, "NextToken", "NextToken", "MaxResults");
+  DescribeMaintenanceWindowScheduleCommandOutput,
+  NonNullable<DescribeMaintenanceWindowScheduleCommandOutput["ScheduledWindowExecutions"]>[number]
+>(SSMClient, DescribeMaintenanceWindowScheduleCommand, "NextToken", "NextToken", "MaxResults", "ScheduledWindowExecutions");

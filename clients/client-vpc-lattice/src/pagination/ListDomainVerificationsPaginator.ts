@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListDomainVerificationsCommand,
@@ -17,8 +17,9 @@ export const paginateListDomainVerifications: (
   config: VPCLatticePaginationConfiguration,
   input: ListDomainVerificationsCommandInput,
   ...rest: any[]
-) => Paginator<ListDomainVerificationsCommandOutput> = createPaginator<
+) => ItemsPaginator<ListDomainVerificationsCommandOutput, NonNullable<ListDomainVerificationsCommandOutput["items"]>[number]> = createPaginator<
   VPCLatticePaginationConfiguration,
   ListDomainVerificationsCommandInput,
-  ListDomainVerificationsCommandOutput
->(VPCLatticeClient, ListDomainVerificationsCommand, "nextToken", "nextToken", "maxResults");
+  ListDomainVerificationsCommandOutput,
+  NonNullable<ListDomainVerificationsCommandOutput["items"]>[number]
+>(VPCLatticeClient, ListDomainVerificationsCommand, "nextToken", "nextToken", "maxResults", "items");

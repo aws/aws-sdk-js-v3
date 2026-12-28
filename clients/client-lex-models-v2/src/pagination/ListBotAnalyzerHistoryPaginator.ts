@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListBotAnalyzerHistoryCommand,
@@ -17,8 +17,9 @@ export const paginateListBotAnalyzerHistory: (
   config: LexModelsV2PaginationConfiguration,
   input: ListBotAnalyzerHistoryCommandInput,
   ...rest: any[]
-) => Paginator<ListBotAnalyzerHistoryCommandOutput> = createPaginator<
+) => ItemsPaginator<ListBotAnalyzerHistoryCommandOutput, NonNullable<ListBotAnalyzerHistoryCommandOutput["botAnalyzerHistoryList"]>[number]> = createPaginator<
   LexModelsV2PaginationConfiguration,
   ListBotAnalyzerHistoryCommandInput,
-  ListBotAnalyzerHistoryCommandOutput
->(LexModelsV2Client, ListBotAnalyzerHistoryCommand, "nextToken", "nextToken", "maxResults");
+  ListBotAnalyzerHistoryCommandOutput,
+  NonNullable<ListBotAnalyzerHistoryCommandOutput["botAnalyzerHistoryList"]>[number]
+>(LexModelsV2Client, ListBotAnalyzerHistoryCommand, "nextToken", "nextToken", "maxResults", "botAnalyzerHistoryList");

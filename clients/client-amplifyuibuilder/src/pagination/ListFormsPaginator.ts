@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import { AmplifyUIBuilderClient } from "../AmplifyUIBuilderClient";
 import { ListFormsCommand, ListFormsCommandInput, ListFormsCommandOutput } from "../commands/ListFormsCommand";
@@ -13,8 +13,9 @@ export const paginateListForms: (
   config: AmplifyUIBuilderPaginationConfiguration,
   input: ListFormsCommandInput,
   ...rest: any[]
-) => Paginator<ListFormsCommandOutput> = createPaginator<
+) => ItemsPaginator<ListFormsCommandOutput, NonNullable<ListFormsCommandOutput["entities"]>[number]> = createPaginator<
   AmplifyUIBuilderPaginationConfiguration,
   ListFormsCommandInput,
-  ListFormsCommandOutput
->(AmplifyUIBuilderClient, ListFormsCommand, "nextToken", "nextToken", "maxResults");
+  ListFormsCommandOutput,
+  NonNullable<ListFormsCommandOutput["entities"]>[number]
+>(AmplifyUIBuilderClient, ListFormsCommand, "nextToken", "nextToken", "maxResults", "entities");

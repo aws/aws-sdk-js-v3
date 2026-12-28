@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   SearchMetricsCommand,
@@ -17,8 +17,9 @@ export const paginateSearchMetrics: (
   config: ConnectPaginationConfiguration,
   input: SearchMetricsCommandInput,
   ...rest: any[]
-) => Paginator<SearchMetricsCommandOutput> = createPaginator<
+) => ItemsPaginator<SearchMetricsCommandOutput, NonNullable<SearchMetricsCommandOutput["Metrics"]>[number]> = createPaginator<
   ConnectPaginationConfiguration,
   SearchMetricsCommandInput,
-  SearchMetricsCommandOutput
->(ConnectClient, SearchMetricsCommand, "NextToken", "NextToken", "MaxResults");
+  SearchMetricsCommandOutput,
+  NonNullable<SearchMetricsCommandOutput["Metrics"]>[number]
+>(ConnectClient, SearchMetricsCommand, "NextToken", "NextToken", "MaxResults", "Metrics");

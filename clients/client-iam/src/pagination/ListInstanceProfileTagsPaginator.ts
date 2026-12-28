@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListInstanceProfileTagsCommand,
@@ -17,8 +17,9 @@ export const paginateListInstanceProfileTags: (
   config: IAMPaginationConfiguration,
   input: ListInstanceProfileTagsCommandInput,
   ...rest: any[]
-) => Paginator<ListInstanceProfileTagsCommandOutput> = createPaginator<
+) => ItemsPaginator<ListInstanceProfileTagsCommandOutput, NonNullable<ListInstanceProfileTagsCommandOutput["Tags"]>[number]> = createPaginator<
   IAMPaginationConfiguration,
   ListInstanceProfileTagsCommandInput,
-  ListInstanceProfileTagsCommandOutput
->(IAMClient, ListInstanceProfileTagsCommand, "Marker", "Marker", "MaxItems");
+  ListInstanceProfileTagsCommandOutput,
+  NonNullable<ListInstanceProfileTagsCommandOutput["Tags"]>[number]
+>(IAMClient, ListInstanceProfileTagsCommand, "Marker", "Marker", "MaxItems", "Tags");

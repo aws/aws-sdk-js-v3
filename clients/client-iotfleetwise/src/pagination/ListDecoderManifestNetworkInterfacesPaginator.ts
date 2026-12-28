@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListDecoderManifestNetworkInterfacesCommand,
@@ -17,8 +17,9 @@ export const paginateListDecoderManifestNetworkInterfaces: (
   config: IoTFleetWisePaginationConfiguration,
   input: ListDecoderManifestNetworkInterfacesCommandInput,
   ...rest: any[]
-) => Paginator<ListDecoderManifestNetworkInterfacesCommandOutput> = createPaginator<
+) => ItemsPaginator<ListDecoderManifestNetworkInterfacesCommandOutput, NonNullable<ListDecoderManifestNetworkInterfacesCommandOutput["networkInterfaces"]>[number]> = createPaginator<
   IoTFleetWisePaginationConfiguration,
   ListDecoderManifestNetworkInterfacesCommandInput,
-  ListDecoderManifestNetworkInterfacesCommandOutput
->(IoTFleetWiseClient, ListDecoderManifestNetworkInterfacesCommand, "nextToken", "nextToken", "maxResults");
+  ListDecoderManifestNetworkInterfacesCommandOutput,
+  NonNullable<ListDecoderManifestNetworkInterfacesCommandOutput["networkInterfaces"]>[number]
+>(IoTFleetWiseClient, ListDecoderManifestNetworkInterfacesCommand, "nextToken", "nextToken", "maxResults", "networkInterfaces");

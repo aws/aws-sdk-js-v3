@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListDatastoresCommand,
@@ -17,8 +17,9 @@ export const paginateListDatastores: (
   config: MedicalImagingPaginationConfiguration,
   input: ListDatastoresCommandInput,
   ...rest: any[]
-) => Paginator<ListDatastoresCommandOutput> = createPaginator<
+) => ItemsPaginator<ListDatastoresCommandOutput, NonNullable<ListDatastoresCommandOutput["datastoreSummaries"]>[number]> = createPaginator<
   MedicalImagingPaginationConfiguration,
   ListDatastoresCommandInput,
-  ListDatastoresCommandOutput
->(MedicalImagingClient, ListDatastoresCommand, "nextToken", "nextToken", "maxResults");
+  ListDatastoresCommandOutput,
+  NonNullable<ListDatastoresCommandOutput["datastoreSummaries"]>[number]
+>(MedicalImagingClient, ListDatastoresCommand, "nextToken", "nextToken", "maxResults", "datastoreSummaries");

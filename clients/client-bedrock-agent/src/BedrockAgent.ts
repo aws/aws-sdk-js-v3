@@ -2,9 +2,9 @@
 import { createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
-  Paginator,
 } from "@smithy/types";
 
 import { BedrockAgentClient } from "./BedrockAgentClient";
@@ -2032,7 +2032,7 @@ export interface BedrockAgent {
   paginateListAgentActionGroups(
     args: ListAgentActionGroupsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListAgentActionGroupsCommandOutput>;
+  ): ItemsPaginator<ListAgentActionGroupsCommandOutput, NonNullable<ListAgentActionGroupsCommandOutput["actionGroupSummaries"]>[number]>;
 
   /**
    * @see {@link ListAgentAliasesCommand}
@@ -2043,7 +2043,7 @@ export interface BedrockAgent {
   paginateListAgentAliases(
     args: ListAgentAliasesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListAgentAliasesCommandOutput>;
+  ): ItemsPaginator<ListAgentAliasesCommandOutput, NonNullable<ListAgentAliasesCommandOutput["agentAliasSummaries"]>[number]>;
 
   /**
    * @see {@link ListAgentCollaboratorsCommand}
@@ -2054,7 +2054,7 @@ export interface BedrockAgent {
   paginateListAgentCollaborators(
     args: ListAgentCollaboratorsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListAgentCollaboratorsCommandOutput>;
+  ): ItemsPaginator<ListAgentCollaboratorsCommandOutput, NonNullable<ListAgentCollaboratorsCommandOutput["agentCollaboratorSummaries"]>[number]>;
 
   /**
    * @see {@link ListAgentKnowledgeBasesCommand}
@@ -2065,7 +2065,7 @@ export interface BedrockAgent {
   paginateListAgentKnowledgeBases(
     args: ListAgentKnowledgeBasesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListAgentKnowledgeBasesCommandOutput>;
+  ): ItemsPaginator<ListAgentKnowledgeBasesCommandOutput, NonNullable<ListAgentKnowledgeBasesCommandOutput["agentKnowledgeBaseSummaries"]>[number]>;
 
   /**
    * @see {@link ListAgentsCommand}
@@ -2076,7 +2076,7 @@ export interface BedrockAgent {
   paginateListAgents(
     args?: ListAgentsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListAgentsCommandOutput>;
+  ): ItemsPaginator<ListAgentsCommandOutput, NonNullable<ListAgentsCommandOutput["agentSummaries"]>[number]>;
 
   /**
    * @see {@link ListAgentVersionsCommand}
@@ -2087,7 +2087,7 @@ export interface BedrockAgent {
   paginateListAgentVersions(
     args: ListAgentVersionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListAgentVersionsCommandOutput>;
+  ): ItemsPaginator<ListAgentVersionsCommandOutput, NonNullable<ListAgentVersionsCommandOutput["agentVersionSummaries"]>[number]>;
 
   /**
    * @see {@link ListDataSourcesCommand}
@@ -2098,7 +2098,7 @@ export interface BedrockAgent {
   paginateListDataSources(
     args: ListDataSourcesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListDataSourcesCommandOutput>;
+  ): ItemsPaginator<ListDataSourcesCommandOutput, NonNullable<ListDataSourcesCommandOutput["dataSourceSummaries"]>[number]>;
 
   /**
    * @see {@link ListFlowAliasesCommand}
@@ -2109,7 +2109,7 @@ export interface BedrockAgent {
   paginateListFlowAliases(
     args: ListFlowAliasesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListFlowAliasesCommandOutput>;
+  ): ItemsPaginator<ListFlowAliasesCommandOutput, NonNullable<ListFlowAliasesCommandOutput["flowAliasSummaries"]>[number]>;
 
   /**
    * @see {@link ListFlowsCommand}
@@ -2120,7 +2120,7 @@ export interface BedrockAgent {
   paginateListFlows(
     args?: ListFlowsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListFlowsCommandOutput>;
+  ): ItemsPaginator<ListFlowsCommandOutput, NonNullable<ListFlowsCommandOutput["flowSummaries"]>[number]>;
 
   /**
    * @see {@link ListFlowVersionsCommand}
@@ -2131,7 +2131,7 @@ export interface BedrockAgent {
   paginateListFlowVersions(
     args: ListFlowVersionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListFlowVersionsCommandOutput>;
+  ): ItemsPaginator<ListFlowVersionsCommandOutput, NonNullable<ListFlowVersionsCommandOutput["flowVersionSummaries"]>[number]>;
 
   /**
    * @see {@link ListIngestionJobsCommand}
@@ -2142,7 +2142,7 @@ export interface BedrockAgent {
   paginateListIngestionJobs(
     args: ListIngestionJobsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListIngestionJobsCommandOutput>;
+  ): ItemsPaginator<ListIngestionJobsCommandOutput, NonNullable<ListIngestionJobsCommandOutput["ingestionJobSummaries"]>[number]>;
 
   /**
    * @see {@link ListKnowledgeBaseDocumentsCommand}
@@ -2153,7 +2153,7 @@ export interface BedrockAgent {
   paginateListKnowledgeBaseDocuments(
     args: ListKnowledgeBaseDocumentsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListKnowledgeBaseDocumentsCommandOutput>;
+  ): ItemsPaginator<ListKnowledgeBaseDocumentsCommandOutput, NonNullable<ListKnowledgeBaseDocumentsCommandOutput["documentDetails"]>[number]>;
 
   /**
    * @see {@link ListKnowledgeBasesCommand}
@@ -2164,7 +2164,7 @@ export interface BedrockAgent {
   paginateListKnowledgeBases(
     args?: ListKnowledgeBasesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListKnowledgeBasesCommandOutput>;
+  ): ItemsPaginator<ListKnowledgeBasesCommandOutput, NonNullable<ListKnowledgeBasesCommandOutput["knowledgeBaseSummaries"]>[number]>;
 
   /**
    * @see {@link ListPromptsCommand}
@@ -2175,7 +2175,7 @@ export interface BedrockAgent {
   paginateListPrompts(
     args?: ListPromptsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListPromptsCommandOutput>;
+  ): ItemsPaginator<ListPromptsCommandOutput, NonNullable<ListPromptsCommandOutput["promptSummaries"]>[number]>;
 
   /**
    * @see {@link ListRetrievalInstructionsCommand}
@@ -2186,7 +2186,7 @@ export interface BedrockAgent {
   paginateListRetrievalInstructions(
     args?: ListRetrievalInstructionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListRetrievalInstructionsCommandOutput>;
+  ): ItemsPaginator<ListRetrievalInstructionsCommandOutput, NonNullable<ListRetrievalInstructionsCommandOutput["retrievalInstructionSummaries"]>[number]>;
 
   /**
    * @see {@link ListRetrievalInstructionVersionsCommand}
@@ -2197,7 +2197,7 @@ export interface BedrockAgent {
   paginateListRetrievalInstructionVersions(
     args: ListRetrievalInstructionVersionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListRetrievalInstructionVersionsCommandOutput>;
+  ): ItemsPaginator<ListRetrievalInstructionVersionsCommandOutput, NonNullable<ListRetrievalInstructionVersionsCommandOutput["retrievalInstructionVersionSummaries"]>[number]>;
 
   /**
    * @see {@link ListVpcConfigurationsCommand}
@@ -2208,7 +2208,7 @@ export interface BedrockAgent {
   paginateListVpcConfigurations(
     args: ListVpcConfigurationsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListVpcConfigurationsCommandOutput>;
+  ): ItemsPaginator<ListVpcConfigurationsCommandOutput, NonNullable<ListVpcConfigurationsCommandOutput["items"]>[number]>;
 }
 
 /**

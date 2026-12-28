@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import { ListSpacesCommand, ListSpacesCommandInput, ListSpacesCommandOutput } from "../commands/ListSpacesCommand";
 import { OpenSearchMemoryClient } from "../OpenSearchMemoryClient";
@@ -13,8 +13,9 @@ export const paginateListSpaces: (
   config: OpenSearchMemoryPaginationConfiguration,
   input: ListSpacesCommandInput,
   ...rest: any[]
-) => Paginator<ListSpacesCommandOutput> = createPaginator<
+) => ItemsPaginator<ListSpacesCommandOutput, NonNullable<ListSpacesCommandOutput["spaces"]>[number]> = createPaginator<
   OpenSearchMemoryPaginationConfiguration,
   ListSpacesCommandInput,
-  ListSpacesCommandOutput
->(OpenSearchMemoryClient, ListSpacesCommand, "nextToken", "nextToken", "maxResults");
+  ListSpacesCommandOutput,
+  NonNullable<ListSpacesCommandOutput["spaces"]>[number]
+>(OpenSearchMemoryClient, ListSpacesCommand, "nextToken", "nextToken", "maxResults", "spaces");

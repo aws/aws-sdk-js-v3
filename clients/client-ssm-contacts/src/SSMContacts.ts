@@ -2,9 +2,9 @@
 import { createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
-  Paginator,
 } from "@smithy/types";
 
 import {
@@ -953,7 +953,7 @@ export interface SSMContacts {
   paginateListContactChannels(
     args: ListContactChannelsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListContactChannelsCommandOutput>;
+  ): ItemsPaginator<ListContactChannelsCommandOutput, NonNullable<ListContactChannelsCommandOutput["ContactChannels"]>[number]>;
 
   /**
    * @see {@link ListContactsCommand}
@@ -964,7 +964,7 @@ export interface SSMContacts {
   paginateListContacts(
     args?: ListContactsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListContactsCommandOutput>;
+  ): ItemsPaginator<ListContactsCommandOutput, NonNullable<ListContactsCommandOutput["Contacts"]>[number]>;
 
   /**
    * @see {@link ListEngagementsCommand}
@@ -975,7 +975,7 @@ export interface SSMContacts {
   paginateListEngagements(
     args?: ListEngagementsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListEngagementsCommandOutput>;
+  ): ItemsPaginator<ListEngagementsCommandOutput, NonNullable<ListEngagementsCommandOutput["Engagements"]>[number]>;
 
   /**
    * @see {@link ListPageReceiptsCommand}
@@ -986,7 +986,7 @@ export interface SSMContacts {
   paginateListPageReceipts(
     args: ListPageReceiptsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListPageReceiptsCommandOutput>;
+  ): ItemsPaginator<ListPageReceiptsCommandOutput, NonNullable<ListPageReceiptsCommandOutput["Receipts"]>[number]>;
 
   /**
    * @see {@link ListPageResolutionsCommand}
@@ -997,7 +997,7 @@ export interface SSMContacts {
   paginateListPageResolutions(
     args: ListPageResolutionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListPageResolutionsCommandOutput>;
+  ): ItemsPaginator<ListPageResolutionsCommandOutput, NonNullable<ListPageResolutionsCommandOutput["PageResolutions"]>[number]>;
 
   /**
    * @see {@link ListPagesByContactCommand}
@@ -1008,7 +1008,7 @@ export interface SSMContacts {
   paginateListPagesByContact(
     args: ListPagesByContactCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListPagesByContactCommandOutput>;
+  ): ItemsPaginator<ListPagesByContactCommandOutput, NonNullable<ListPagesByContactCommandOutput["Pages"]>[number]>;
 
   /**
    * @see {@link ListPagesByEngagementCommand}
@@ -1019,7 +1019,7 @@ export interface SSMContacts {
   paginateListPagesByEngagement(
     args: ListPagesByEngagementCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListPagesByEngagementCommandOutput>;
+  ): ItemsPaginator<ListPagesByEngagementCommandOutput, NonNullable<ListPagesByEngagementCommandOutput["Pages"]>[number]>;
 
   /**
    * @see {@link ListPreviewRotationShiftsCommand}
@@ -1030,7 +1030,7 @@ export interface SSMContacts {
   paginateListPreviewRotationShifts(
     args: ListPreviewRotationShiftsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListPreviewRotationShiftsCommandOutput>;
+  ): ItemsPaginator<ListPreviewRotationShiftsCommandOutput, NonNullable<ListPreviewRotationShiftsCommandOutput["RotationShifts"]>[number]>;
 
   /**
    * @see {@link ListRotationOverridesCommand}
@@ -1041,7 +1041,7 @@ export interface SSMContacts {
   paginateListRotationOverrides(
     args: ListRotationOverridesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListRotationOverridesCommandOutput>;
+  ): ItemsPaginator<ListRotationOverridesCommandOutput, NonNullable<ListRotationOverridesCommandOutput["RotationOverrides"]>[number]>;
 
   /**
    * @see {@link ListRotationsCommand}
@@ -1052,7 +1052,7 @@ export interface SSMContacts {
   paginateListRotations(
     args?: ListRotationsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListRotationsCommandOutput>;
+  ): ItemsPaginator<ListRotationsCommandOutput, NonNullable<ListRotationsCommandOutput["Rotations"]>[number]>;
 
   /**
    * @see {@link ListRotationShiftsCommand}
@@ -1063,7 +1063,7 @@ export interface SSMContacts {
   paginateListRotationShifts(
     args: ListRotationShiftsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListRotationShiftsCommandOutput>;
+  ): ItemsPaginator<ListRotationShiftsCommandOutput, NonNullable<ListRotationShiftsCommandOutput["RotationShifts"]>[number]>;
 }
 
 /**

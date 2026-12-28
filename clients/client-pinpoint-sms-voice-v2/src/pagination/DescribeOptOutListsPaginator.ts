@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   DescribeOptOutListsCommand,
@@ -17,8 +17,9 @@ export const paginateDescribeOptOutLists: (
   config: PinpointSMSVoiceV2PaginationConfiguration,
   input: DescribeOptOutListsCommandInput,
   ...rest: any[]
-) => Paginator<DescribeOptOutListsCommandOutput> = createPaginator<
+) => ItemsPaginator<DescribeOptOutListsCommandOutput, NonNullable<DescribeOptOutListsCommandOutput["OptOutLists"]>[number]> = createPaginator<
   PinpointSMSVoiceV2PaginationConfiguration,
   DescribeOptOutListsCommandInput,
-  DescribeOptOutListsCommandOutput
->(PinpointSMSVoiceV2Client, DescribeOptOutListsCommand, "NextToken", "NextToken", "MaxResults");
+  DescribeOptOutListsCommandOutput,
+  NonNullable<DescribeOptOutListsCommandOutput["OptOutLists"]>[number]
+>(PinpointSMSVoiceV2Client, DescribeOptOutListsCommand, "NextToken", "NextToken", "MaxResults", "OptOutLists");

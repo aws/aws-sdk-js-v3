@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListChangeSetOperationsCommand,
@@ -17,8 +17,9 @@ export const paginateListChangeSetOperations: (
   config: ContextPaginationConfiguration,
   input: ListChangeSetOperationsCommandInput,
   ...rest: any[]
-) => Paginator<ListChangeSetOperationsCommandOutput> = createPaginator<
+) => ItemsPaginator<ListChangeSetOperationsCommandOutput, NonNullable<ListChangeSetOperationsCommandOutput["items"]>[number]> = createPaginator<
   ContextPaginationConfiguration,
   ListChangeSetOperationsCommandInput,
-  ListChangeSetOperationsCommandOutput
->(ContextClient, ListChangeSetOperationsCommand, "nextToken", "nextToken", "maxResults");
+  ListChangeSetOperationsCommandOutput,
+  NonNullable<ListChangeSetOperationsCommandOutput["items"]>[number]
+>(ContextClient, ListChangeSetOperationsCommand, "nextToken", "nextToken", "maxResults", "items");

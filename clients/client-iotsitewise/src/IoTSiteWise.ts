@@ -2,6 +2,7 @@
 import { type WaiterResult, createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
   Paginator,
@@ -3659,7 +3660,7 @@ export interface IoTSiteWise {
   paginateDescribePipelineExecution(
     args: DescribePipelineExecutionCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribePipelineExecutionCommandOutput>;
+  ): ItemsPaginator<DescribePipelineExecutionCommandOutput, NonNullable<DescribePipelineExecutionCommandOutput["computeNodeExecutionDetails"]>[number]>;
 
   /**
    * @see {@link ExecuteQueryCommand}
@@ -3670,7 +3671,7 @@ export interface IoTSiteWise {
   paginateExecuteQuery(
     args: ExecuteQueryCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ExecuteQueryCommandOutput>;
+  ): ItemsPaginator<ExecuteQueryCommandOutput, NonNullable<ExecuteQueryCommandOutput["rows"]>[number]>;
 
   /**
    * @see {@link GetAssetPropertyAggregatesCommand}
@@ -3681,7 +3682,7 @@ export interface IoTSiteWise {
   paginateGetAssetPropertyAggregates(
     args: GetAssetPropertyAggregatesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<GetAssetPropertyAggregatesCommandOutput>;
+  ): ItemsPaginator<GetAssetPropertyAggregatesCommandOutput, NonNullable<GetAssetPropertyAggregatesCommandOutput["aggregatedValues"]>[number]>;
 
   /**
    * @see {@link GetAssetPropertyValueHistoryCommand}
@@ -3692,7 +3693,7 @@ export interface IoTSiteWise {
   paginateGetAssetPropertyValueHistory(
     args?: GetAssetPropertyValueHistoryCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<GetAssetPropertyValueHistoryCommandOutput>;
+  ): ItemsPaginator<GetAssetPropertyValueHistoryCommandOutput, NonNullable<GetAssetPropertyValueHistoryCommandOutput["assetPropertyValueHistory"]>[number]>;
 
   /**
    * @see {@link GetInterpolatedAssetPropertyValuesCommand}
@@ -3703,7 +3704,7 @@ export interface IoTSiteWise {
   paginateGetInterpolatedAssetPropertyValues(
     args: GetInterpolatedAssetPropertyValuesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<GetInterpolatedAssetPropertyValuesCommandOutput>;
+  ): ItemsPaginator<GetInterpolatedAssetPropertyValuesCommandOutput, NonNullable<GetInterpolatedAssetPropertyValuesCommandOutput["interpolatedAssetPropertyValues"]>[number]>;
 
   /**
    * @see {@link GetQueryResultsCommand}
@@ -3714,7 +3715,7 @@ export interface IoTSiteWise {
   paginateGetQueryResults(
     args: GetQueryResultsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<GetQueryResultsCommandOutput>;
+  ): ItemsPaginator<GetQueryResultsCommandOutput, NonNullable<GetQueryResultsCommandOutput["rows"]>[number]>;
 
   /**
    * @see {@link GetSearchResultsCommand}
@@ -3725,7 +3726,7 @@ export interface IoTSiteWise {
   paginateGetSearchResults(
     args: GetSearchResultsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<GetSearchResultsCommandOutput>;
+  ): ItemsPaginator<GetSearchResultsCommandOutput, NonNullable<GetSearchResultsCommandOutput["searchResults"]>[number]>;
 
   /**
    * @see {@link ListAccessPoliciesCommand}
@@ -3736,7 +3737,7 @@ export interface IoTSiteWise {
   paginateListAccessPolicies(
     args?: ListAccessPoliciesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListAccessPoliciesCommandOutput>;
+  ): ItemsPaginator<ListAccessPoliciesCommandOutput, NonNullable<ListAccessPoliciesCommandOutput["accessPolicySummaries"]>[number]>;
 
   /**
    * @see {@link ListActionsCommand}
@@ -3747,7 +3748,7 @@ export interface IoTSiteWise {
   paginateListActions(
     args: ListActionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListActionsCommandOutput>;
+  ): ItemsPaginator<ListActionsCommandOutput, NonNullable<ListActionsCommandOutput["actionSummaries"]>[number]>;
 
   /**
    * @see {@link ListApplicationsCommand}
@@ -3758,7 +3759,7 @@ export interface IoTSiteWise {
   paginateListApplications(
     args?: ListApplicationsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListApplicationsCommandOutput>;
+  ): ItemsPaginator<ListApplicationsCommandOutput, NonNullable<ListApplicationsCommandOutput["applications"]>[number]>;
 
   /**
    * @see {@link ListAssetModelCompositeModelsCommand}
@@ -3769,7 +3770,7 @@ export interface IoTSiteWise {
   paginateListAssetModelCompositeModels(
     args: ListAssetModelCompositeModelsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListAssetModelCompositeModelsCommandOutput>;
+  ): ItemsPaginator<ListAssetModelCompositeModelsCommandOutput, NonNullable<ListAssetModelCompositeModelsCommandOutput["assetModelCompositeModelSummaries"]>[number]>;
 
   /**
    * @see {@link ListAssetModelPropertiesCommand}
@@ -3780,7 +3781,7 @@ export interface IoTSiteWise {
   paginateListAssetModelProperties(
     args: ListAssetModelPropertiesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListAssetModelPropertiesCommandOutput>;
+  ): ItemsPaginator<ListAssetModelPropertiesCommandOutput, NonNullable<ListAssetModelPropertiesCommandOutput["assetModelPropertySummaries"]>[number]>;
 
   /**
    * @see {@link ListAssetModelsCommand}
@@ -3791,7 +3792,7 @@ export interface IoTSiteWise {
   paginateListAssetModels(
     args?: ListAssetModelsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListAssetModelsCommandOutput>;
+  ): ItemsPaginator<ListAssetModelsCommandOutput, NonNullable<ListAssetModelsCommandOutput["assetModelSummaries"]>[number]>;
 
   /**
    * @see {@link ListAssetPropertiesCommand}
@@ -3802,7 +3803,7 @@ export interface IoTSiteWise {
   paginateListAssetProperties(
     args: ListAssetPropertiesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListAssetPropertiesCommandOutput>;
+  ): ItemsPaginator<ListAssetPropertiesCommandOutput, NonNullable<ListAssetPropertiesCommandOutput["assetPropertySummaries"]>[number]>;
 
   /**
    * @see {@link ListAssetRelationshipsCommand}
@@ -3813,7 +3814,7 @@ export interface IoTSiteWise {
   paginateListAssetRelationships(
     args: ListAssetRelationshipsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListAssetRelationshipsCommandOutput>;
+  ): ItemsPaginator<ListAssetRelationshipsCommandOutput, NonNullable<ListAssetRelationshipsCommandOutput["assetRelationshipSummaries"]>[number]>;
 
   /**
    * @see {@link ListAssetsCommand}
@@ -3824,7 +3825,7 @@ export interface IoTSiteWise {
   paginateListAssets(
     args?: ListAssetsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListAssetsCommandOutput>;
+  ): ItemsPaginator<ListAssetsCommandOutput, NonNullable<ListAssetsCommandOutput["assetSummaries"]>[number]>;
 
   /**
    * @see {@link ListAssociatedAssetsCommand}
@@ -3835,7 +3836,7 @@ export interface IoTSiteWise {
   paginateListAssociatedAssets(
     args: ListAssociatedAssetsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListAssociatedAssetsCommandOutput>;
+  ): ItemsPaginator<ListAssociatedAssetsCommandOutput, NonNullable<ListAssociatedAssetsCommandOutput["assetSummaries"]>[number]>;
 
   /**
    * @see {@link ListBulkImportJobsCommand}
@@ -3846,7 +3847,7 @@ export interface IoTSiteWise {
   paginateListBulkImportJobs(
     args?: ListBulkImportJobsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListBulkImportJobsCommandOutput>;
+  ): ItemsPaginator<ListBulkImportJobsCommandOutput, NonNullable<ListBulkImportJobsCommandOutput["jobSummaries"]>[number]>;
 
   /**
    * @see {@link ListCompositionRelationshipsCommand}
@@ -3857,7 +3858,7 @@ export interface IoTSiteWise {
   paginateListCompositionRelationships(
     args: ListCompositionRelationshipsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListCompositionRelationshipsCommandOutput>;
+  ): ItemsPaginator<ListCompositionRelationshipsCommandOutput, NonNullable<ListCompositionRelationshipsCommandOutput["compositionRelationshipSummaries"]>[number]>;
 
   /**
    * @see {@link ListComputationModelDataBindingUsagesCommand}
@@ -3868,7 +3869,7 @@ export interface IoTSiteWise {
   paginateListComputationModelDataBindingUsages(
     args: ListComputationModelDataBindingUsagesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListComputationModelDataBindingUsagesCommandOutput>;
+  ): ItemsPaginator<ListComputationModelDataBindingUsagesCommandOutput, NonNullable<ListComputationModelDataBindingUsagesCommandOutput["dataBindingUsageSummaries"]>[number]>;
 
   /**
    * @see {@link ListComputationModelResolveToResourcesCommand}
@@ -3879,7 +3880,7 @@ export interface IoTSiteWise {
   paginateListComputationModelResolveToResources(
     args: ListComputationModelResolveToResourcesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListComputationModelResolveToResourcesCommandOutput>;
+  ): ItemsPaginator<ListComputationModelResolveToResourcesCommandOutput, NonNullable<ListComputationModelResolveToResourcesCommandOutput["computationModelResolveToResourceSummaries"]>[number]>;
 
   /**
    * @see {@link ListComputationModelsCommand}
@@ -3890,7 +3891,7 @@ export interface IoTSiteWise {
   paginateListComputationModels(
     args?: ListComputationModelsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListComputationModelsCommandOutput>;
+  ): ItemsPaginator<ListComputationModelsCommandOutput, NonNullable<ListComputationModelsCommandOutput["computationModelSummaries"]>[number]>;
 
   /**
    * @see {@link ListDashboardsCommand}
@@ -3901,7 +3902,7 @@ export interface IoTSiteWise {
   paginateListDashboards(
     args: ListDashboardsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListDashboardsCommandOutput>;
+  ): ItemsPaginator<ListDashboardsCommandOutput, NonNullable<ListDashboardsCommandOutput["dashboardSummaries"]>[number]>;
 
   /**
    * @see {@link ListDatasetDataSegmentRelationshipsCommand}
@@ -3912,7 +3913,7 @@ export interface IoTSiteWise {
   paginateListDatasetDataSegmentRelationships(
     args: ListDatasetDataSegmentRelationshipsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListDatasetDataSegmentRelationshipsCommandOutput>;
+  ): ItemsPaginator<ListDatasetDataSegmentRelationshipsCommandOutput, NonNullable<ListDatasetDataSegmentRelationshipsCommandOutput["dataSegmentRelationshipSummaries"]>[number]>;
 
   /**
    * @see {@link ListDatasetDataSegmentsCommand}
@@ -3923,7 +3924,7 @@ export interface IoTSiteWise {
   paginateListDatasetDataSegments(
     args: ListDatasetDataSegmentsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListDatasetDataSegmentsCommandOutput>;
+  ): ItemsPaginator<ListDatasetDataSegmentsCommandOutput, NonNullable<ListDatasetDataSegmentsCommandOutput["dataSegments"]>[number]>;
 
   /**
    * @see {@link ListDatasetExportJobsCommand}
@@ -3934,7 +3935,7 @@ export interface IoTSiteWise {
   paginateListDatasetExportJobs(
     args: ListDatasetExportJobsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListDatasetExportJobsCommandOutput>;
+  ): ItemsPaginator<ListDatasetExportJobsCommandOutput, NonNullable<ListDatasetExportJobsCommandOutput["jobs"]>[number]>;
 
   /**
    * @see {@link ListDatasetsCommand}
@@ -3945,7 +3946,7 @@ export interface IoTSiteWise {
   paginateListDatasets(
     args: ListDatasetsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListDatasetsCommandOutput>;
+  ): ItemsPaginator<ListDatasetsCommandOutput, NonNullable<ListDatasetsCommandOutput["datasetSummaries"]>[number]>;
 
   /**
    * @see {@link ListEnrichmentJobsCommand}
@@ -3956,7 +3957,7 @@ export interface IoTSiteWise {
   paginateListEnrichmentJobs(
     args: ListEnrichmentJobsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListEnrichmentJobsCommandOutput>;
+  ): ItemsPaginator<ListEnrichmentJobsCommandOutput, NonNullable<ListEnrichmentJobsCommandOutput["jobs"]>[number]>;
 
   /**
    * @see {@link ListExecutionsCommand}
@@ -3967,7 +3968,7 @@ export interface IoTSiteWise {
   paginateListExecutions(
     args: ListExecutionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListExecutionsCommandOutput>;
+  ): ItemsPaginator<ListExecutionsCommandOutput, NonNullable<ListExecutionsCommandOutput["executionSummaries"]>[number]>;
 
   /**
    * @see {@link ListGatewaysCommand}
@@ -3978,7 +3979,7 @@ export interface IoTSiteWise {
   paginateListGateways(
     args?: ListGatewaysCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListGatewaysCommandOutput>;
+  ): ItemsPaginator<ListGatewaysCommandOutput, NonNullable<ListGatewaysCommandOutput["gatewaySummaries"]>[number]>;
 
   /**
    * @see {@link ListInterfaceRelationshipsCommand}
@@ -3989,7 +3990,7 @@ export interface IoTSiteWise {
   paginateListInterfaceRelationships(
     args: ListInterfaceRelationshipsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListInterfaceRelationshipsCommandOutput>;
+  ): ItemsPaginator<ListInterfaceRelationshipsCommandOutput, NonNullable<ListInterfaceRelationshipsCommandOutput["interfaceRelationshipSummaries"]>[number]>;
 
   /**
    * @see {@link ListPipelineExecutionsCommand}
@@ -4000,7 +4001,7 @@ export interface IoTSiteWise {
   paginateListPipelineExecutions(
     args: ListPipelineExecutionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListPipelineExecutionsCommandOutput>;
+  ): ItemsPaginator<ListPipelineExecutionsCommandOutput, NonNullable<ListPipelineExecutionsCommandOutput["pipelineExecutionSummaries"]>[number]>;
 
   /**
    * @see {@link ListPipelinesCommand}
@@ -4011,7 +4012,7 @@ export interface IoTSiteWise {
   paginateListPipelines(
     args: ListPipelinesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListPipelinesCommandOutput>;
+  ): ItemsPaginator<ListPipelinesCommandOutput, NonNullable<ListPipelinesCommandOutput["pipelineSummaries"]>[number]>;
 
   /**
    * @see {@link ListPortalsCommand}
@@ -4022,7 +4023,7 @@ export interface IoTSiteWise {
   paginateListPortals(
     args?: ListPortalsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListPortalsCommandOutput>;
+  ): ItemsPaginator<ListPortalsCommandOutput, NonNullable<ListPortalsCommandOutput["portalSummaries"]>[number]>;
 
   /**
    * @see {@link ListProjectAssetsCommand}
@@ -4033,7 +4034,7 @@ export interface IoTSiteWise {
   paginateListProjectAssets(
     args: ListProjectAssetsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListProjectAssetsCommandOutput>;
+  ): ItemsPaginator<ListProjectAssetsCommandOutput, NonNullable<ListProjectAssetsCommandOutput["assetIds"]>[number]>;
 
   /**
    * @see {@link ListProjectsCommand}
@@ -4044,7 +4045,7 @@ export interface IoTSiteWise {
   paginateListProjects(
     args: ListProjectsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListProjectsCommandOutput>;
+  ): ItemsPaginator<ListProjectsCommandOutput, NonNullable<ListProjectsCommandOutput["projectSummaries"]>[number]>;
 
   /**
    * @see {@link ListQueriesCommand}
@@ -4055,7 +4056,7 @@ export interface IoTSiteWise {
   paginateListQueries(
     args: ListQueriesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListQueriesCommandOutput>;
+  ): ItemsPaginator<ListQueriesCommandOutput, NonNullable<ListQueriesCommandOutput["queries"]>[number]>;
 
   /**
    * @see {@link ListSearchesCommand}
@@ -4066,7 +4067,7 @@ export interface IoTSiteWise {
   paginateListSearches(
     args: ListSearchesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListSearchesCommandOutput>;
+  ): ItemsPaginator<ListSearchesCommandOutput, NonNullable<ListSearchesCommandOutput["searchSummaries"]>[number]>;
 
   /**
    * @see {@link ListTasksCommand}
@@ -4077,7 +4078,7 @@ export interface IoTSiteWise {
   paginateListTasks(
     args: ListTasksCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListTasksCommandOutput>;
+  ): ItemsPaginator<ListTasksCommandOutput, NonNullable<ListTasksCommandOutput["taskSummaries"]>[number]>;
 
   /**
    * @see {@link ListTimeSeriesCommand}
@@ -4088,7 +4089,7 @@ export interface IoTSiteWise {
   paginateListTimeSeries(
     args?: ListTimeSeriesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListTimeSeriesCommandOutput>;
+  ): ItemsPaginator<ListTimeSeriesCommandOutput, NonNullable<ListTimeSeriesCommandOutput["TimeSeriesSummaries"]>[number]>;
 
   /**
    * @see {@link ListWorkspacesCommand}
@@ -4099,7 +4100,7 @@ export interface IoTSiteWise {
   paginateListWorkspaces(
     args?: ListWorkspacesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListWorkspacesCommandOutput>;
+  ): ItemsPaginator<ListWorkspacesCommandOutput, NonNullable<ListWorkspacesCommandOutput["workspaceSummaries"]>[number]>;
 
   /**
    * @see {@link DescribeAssetCommand}

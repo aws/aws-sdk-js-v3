@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import { BedrockAgentCoreClient } from "../BedrockAgentCoreClient";
 import {
@@ -17,8 +17,9 @@ export const paginateListDatasetGenerations: (
   config: BedrockAgentCorePaginationConfiguration,
   input: ListDatasetGenerationsCommandInput,
   ...rest: any[]
-) => Paginator<ListDatasetGenerationsCommandOutput> = createPaginator<
+) => ItemsPaginator<ListDatasetGenerationsCommandOutput, NonNullable<ListDatasetGenerationsCommandOutput["datasetGenerations"]>[number]> = createPaginator<
   BedrockAgentCorePaginationConfiguration,
   ListDatasetGenerationsCommandInput,
-  ListDatasetGenerationsCommandOutput
->(BedrockAgentCoreClient, ListDatasetGenerationsCommand, "nextToken", "nextToken", "maxResults");
+  ListDatasetGenerationsCommandOutput,
+  NonNullable<ListDatasetGenerationsCommandOutput["datasetGenerations"]>[number]
+>(BedrockAgentCoreClient, ListDatasetGenerationsCommand, "nextToken", "nextToken", "maxResults", "datasetGenerations");

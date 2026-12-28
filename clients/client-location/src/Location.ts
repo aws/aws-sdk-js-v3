@@ -2,9 +2,9 @@
 import { type WaiterResult, createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
-  Paginator,
   WaiterConfiguration,
 } from "@smithy/types";
 
@@ -1488,7 +1488,7 @@ export interface Location {
   paginateForecastGeofenceEvents(
     args: ForecastGeofenceEventsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ForecastGeofenceEventsCommandOutput>;
+  ): ItemsPaginator<ForecastGeofenceEventsCommandOutput, NonNullable<ForecastGeofenceEventsCommandOutput["ForecastedEvents"]>[number]>;
 
   /**
    * @see {@link GetDevicePositionHistoryCommand}
@@ -1499,7 +1499,7 @@ export interface Location {
   paginateGetDevicePositionHistory(
     args: GetDevicePositionHistoryCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<GetDevicePositionHistoryCommandOutput>;
+  ): ItemsPaginator<GetDevicePositionHistoryCommandOutput, NonNullable<GetDevicePositionHistoryCommandOutput["DevicePositions"]>[number]>;
 
   /**
    * @see {@link ListDevicePositionsCommand}
@@ -1510,7 +1510,7 @@ export interface Location {
   paginateListDevicePositions(
     args: ListDevicePositionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListDevicePositionsCommandOutput>;
+  ): ItemsPaginator<ListDevicePositionsCommandOutput, NonNullable<ListDevicePositionsCommandOutput["Entries"]>[number]>;
 
   /**
    * @see {@link ListGeofenceCollectionsCommand}
@@ -1521,7 +1521,7 @@ export interface Location {
   paginateListGeofenceCollections(
     args?: ListGeofenceCollectionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListGeofenceCollectionsCommandOutput>;
+  ): ItemsPaginator<ListGeofenceCollectionsCommandOutput, NonNullable<ListGeofenceCollectionsCommandOutput["Entries"]>[number]>;
 
   /**
    * @see {@link ListGeofencesCommand}
@@ -1532,7 +1532,7 @@ export interface Location {
   paginateListGeofences(
     args: ListGeofencesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListGeofencesCommandOutput>;
+  ): ItemsPaginator<ListGeofencesCommandOutput, NonNullable<ListGeofencesCommandOutput["Entries"]>[number]>;
 
   /**
    * @see {@link ListJobsCommand}
@@ -1543,7 +1543,7 @@ export interface Location {
   paginateListJobs(
     args?: ListJobsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListJobsCommandOutput>;
+  ): ItemsPaginator<ListJobsCommandOutput, NonNullable<ListJobsCommandOutput["Entries"]>[number]>;
 
   /**
    * @see {@link ListKeysCommand}
@@ -1554,7 +1554,7 @@ export interface Location {
   paginateListKeys(
     args?: ListKeysCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListKeysCommandOutput>;
+  ): ItemsPaginator<ListKeysCommandOutput, NonNullable<ListKeysCommandOutput["Entries"]>[number]>;
 
   /**
    * @see {@link ListMapsCommand}
@@ -1565,7 +1565,7 @@ export interface Location {
   paginateListMaps(
     args?: ListMapsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListMapsCommandOutput>;
+  ): ItemsPaginator<ListMapsCommandOutput, NonNullable<ListMapsCommandOutput["Entries"]>[number]>;
 
   /**
    * @see {@link ListPlaceIndexesCommand}
@@ -1576,7 +1576,7 @@ export interface Location {
   paginateListPlaceIndexes(
     args?: ListPlaceIndexesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListPlaceIndexesCommandOutput>;
+  ): ItemsPaginator<ListPlaceIndexesCommandOutput, NonNullable<ListPlaceIndexesCommandOutput["Entries"]>[number]>;
 
   /**
    * @see {@link ListRouteCalculatorsCommand}
@@ -1587,7 +1587,7 @@ export interface Location {
   paginateListRouteCalculators(
     args?: ListRouteCalculatorsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListRouteCalculatorsCommandOutput>;
+  ): ItemsPaginator<ListRouteCalculatorsCommandOutput, NonNullable<ListRouteCalculatorsCommandOutput["Entries"]>[number]>;
 
   /**
    * @see {@link ListTrackerConsumersCommand}
@@ -1598,7 +1598,7 @@ export interface Location {
   paginateListTrackerConsumers(
     args: ListTrackerConsumersCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListTrackerConsumersCommandOutput>;
+  ): ItemsPaginator<ListTrackerConsumersCommandOutput, NonNullable<ListTrackerConsumersCommandOutput["ConsumerArns"]>[number]>;
 
   /**
    * @see {@link ListTrackersCommand}
@@ -1609,7 +1609,7 @@ export interface Location {
   paginateListTrackers(
     args?: ListTrackersCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListTrackersCommandOutput>;
+  ): ItemsPaginator<ListTrackersCommandOutput, NonNullable<ListTrackersCommandOutput["Entries"]>[number]>;
 
   /**
    * @see {@link GetJobCommand}

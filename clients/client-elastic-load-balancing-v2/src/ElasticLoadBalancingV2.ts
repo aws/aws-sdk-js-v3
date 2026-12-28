@@ -2,9 +2,9 @@
 import { type WaiterResult, createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
-  Paginator,
   WaiterConfiguration,
 } from "@smithy/types";
 
@@ -1240,7 +1240,7 @@ export interface ElasticLoadBalancingV2 {
   paginateDescribeAccountLimits(
     args?: DescribeAccountLimitsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeAccountLimitsCommandOutput>;
+  ): ItemsPaginator<DescribeAccountLimitsCommandOutput, NonNullable<DescribeAccountLimitsCommandOutput["Limits"]>[number]>;
 
   /**
    * @see {@link DescribeListenerCertificatesCommand}
@@ -1251,7 +1251,7 @@ export interface ElasticLoadBalancingV2 {
   paginateDescribeListenerCertificates(
     args: DescribeListenerCertificatesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeListenerCertificatesCommandOutput>;
+  ): ItemsPaginator<DescribeListenerCertificatesCommandOutput, NonNullable<DescribeListenerCertificatesCommandOutput["Certificates"]>[number]>;
 
   /**
    * @see {@link DescribeListenersCommand}
@@ -1262,7 +1262,7 @@ export interface ElasticLoadBalancingV2 {
   paginateDescribeListeners(
     args?: DescribeListenersCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeListenersCommandOutput>;
+  ): ItemsPaginator<DescribeListenersCommandOutput, NonNullable<DescribeListenersCommandOutput["Listeners"]>[number]>;
 
   /**
    * @see {@link DescribeLoadBalancersCommand}
@@ -1273,7 +1273,7 @@ export interface ElasticLoadBalancingV2 {
   paginateDescribeLoadBalancers(
     args?: DescribeLoadBalancersCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeLoadBalancersCommandOutput>;
+  ): ItemsPaginator<DescribeLoadBalancersCommandOutput, NonNullable<DescribeLoadBalancersCommandOutput["LoadBalancers"]>[number]>;
 
   /**
    * @see {@link DescribeRulesCommand}
@@ -1284,7 +1284,7 @@ export interface ElasticLoadBalancingV2 {
   paginateDescribeRules(
     args?: DescribeRulesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeRulesCommandOutput>;
+  ): ItemsPaginator<DescribeRulesCommandOutput, NonNullable<DescribeRulesCommandOutput["Rules"]>[number]>;
 
   /**
    * @see {@link DescribeTargetGroupsCommand}
@@ -1295,7 +1295,7 @@ export interface ElasticLoadBalancingV2 {
   paginateDescribeTargetGroups(
     args?: DescribeTargetGroupsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeTargetGroupsCommandOutput>;
+  ): ItemsPaginator<DescribeTargetGroupsCommandOutput, NonNullable<DescribeTargetGroupsCommandOutput["TargetGroups"]>[number]>;
 
   /**
    * @see {@link DescribeTrustStoreAssociationsCommand}
@@ -1306,7 +1306,7 @@ export interface ElasticLoadBalancingV2 {
   paginateDescribeTrustStoreAssociations(
     args: DescribeTrustStoreAssociationsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeTrustStoreAssociationsCommandOutput>;
+  ): ItemsPaginator<DescribeTrustStoreAssociationsCommandOutput, NonNullable<DescribeTrustStoreAssociationsCommandOutput["TrustStoreAssociations"]>[number]>;
 
   /**
    * @see {@link DescribeTrustStoreRevocationsCommand}
@@ -1317,7 +1317,7 @@ export interface ElasticLoadBalancingV2 {
   paginateDescribeTrustStoreRevocations(
     args: DescribeTrustStoreRevocationsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeTrustStoreRevocationsCommandOutput>;
+  ): ItemsPaginator<DescribeTrustStoreRevocationsCommandOutput, NonNullable<DescribeTrustStoreRevocationsCommandOutput["TrustStoreRevocations"]>[number]>;
 
   /**
    * @see {@link DescribeTrustStoresCommand}
@@ -1328,7 +1328,7 @@ export interface ElasticLoadBalancingV2 {
   paginateDescribeTrustStores(
     args?: DescribeTrustStoresCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeTrustStoresCommandOutput>;
+  ): ItemsPaginator<DescribeTrustStoresCommandOutput, NonNullable<DescribeTrustStoresCommandOutput["TrustStores"]>[number]>;
 
   /**
    * @see {@link DescribeLoadBalancersCommand}

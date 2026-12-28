@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   DescribeVolumesCommand,
@@ -17,8 +17,9 @@ export const paginateDescribeVolumes: (
   config: FSxPaginationConfiguration,
   input: DescribeVolumesCommandInput,
   ...rest: any[]
-) => Paginator<DescribeVolumesCommandOutput> = createPaginator<
+) => ItemsPaginator<DescribeVolumesCommandOutput, NonNullable<DescribeVolumesCommandOutput["Volumes"]>[number]> = createPaginator<
   FSxPaginationConfiguration,
   DescribeVolumesCommandInput,
-  DescribeVolumesCommandOutput
->(FSxClient, DescribeVolumesCommand, "NextToken", "NextToken", "MaxResults");
+  DescribeVolumesCommandOutput,
+  NonNullable<DescribeVolumesCommandOutput["Volumes"]>[number]
+>(FSxClient, DescribeVolumesCommand, "NextToken", "NextToken", "MaxResults", "Volumes");

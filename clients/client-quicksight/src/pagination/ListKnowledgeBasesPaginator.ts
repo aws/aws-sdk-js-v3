@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListKnowledgeBasesCommand,
@@ -17,8 +17,9 @@ export const paginateListKnowledgeBases: (
   config: QuickSightPaginationConfiguration,
   input: ListKnowledgeBasesCommandInput,
   ...rest: any[]
-) => Paginator<ListKnowledgeBasesCommandOutput> = createPaginator<
+) => ItemsPaginator<ListKnowledgeBasesCommandOutput, NonNullable<ListKnowledgeBasesCommandOutput["KnowledgeBaseSummaries"]>[number]> = createPaginator<
   QuickSightPaginationConfiguration,
   ListKnowledgeBasesCommandInput,
-  ListKnowledgeBasesCommandOutput
->(QuickSightClient, ListKnowledgeBasesCommand, "NextToken", "NextToken", "MaxResults");
+  ListKnowledgeBasesCommandOutput,
+  NonNullable<ListKnowledgeBasesCommandOutput["KnowledgeBaseSummaries"]>[number]
+>(QuickSightClient, ListKnowledgeBasesCommand, "NextToken", "NextToken", "MaxResults", "KnowledgeBaseSummaries");

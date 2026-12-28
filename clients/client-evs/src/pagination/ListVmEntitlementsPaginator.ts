@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListVmEntitlementsCommand,
@@ -17,8 +17,9 @@ export const paginateListVmEntitlements: (
   config: EvsPaginationConfiguration,
   input: ListVmEntitlementsCommandInput,
   ...rest: any[]
-) => Paginator<ListVmEntitlementsCommandOutput> = createPaginator<
+) => ItemsPaginator<ListVmEntitlementsCommandOutput, NonNullable<ListVmEntitlementsCommandOutput["entitlements"]>[number]> = createPaginator<
   EvsPaginationConfiguration,
   ListVmEntitlementsCommandInput,
-  ListVmEntitlementsCommandOutput
->(EvsClient, ListVmEntitlementsCommand, "nextToken", "nextToken", "maxResults");
+  ListVmEntitlementsCommandOutput,
+  NonNullable<ListVmEntitlementsCommandOutput["entitlements"]>[number]
+>(EvsClient, ListVmEntitlementsCommand, "nextToken", "nextToken", "maxResults", "entitlements");

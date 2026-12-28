@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListRequiredTagsCommand,
@@ -17,8 +17,9 @@ export const paginateListRequiredTags: (
   config: ResourceGroupsTaggingAPIPaginationConfiguration,
   input: ListRequiredTagsCommandInput,
   ...rest: any[]
-) => Paginator<ListRequiredTagsCommandOutput> = createPaginator<
+) => ItemsPaginator<ListRequiredTagsCommandOutput, NonNullable<ListRequiredTagsCommandOutput["RequiredTags"]>[number]> = createPaginator<
   ResourceGroupsTaggingAPIPaginationConfiguration,
   ListRequiredTagsCommandInput,
-  ListRequiredTagsCommandOutput
->(ResourceGroupsTaggingAPIClient, ListRequiredTagsCommand, "NextToken", "NextToken", "MaxResults");
+  ListRequiredTagsCommandOutput,
+  NonNullable<ListRequiredTagsCommandOutput["RequiredTags"]>[number]
+>(ResourceGroupsTaggingAPIClient, ListRequiredTagsCommand, "NextToken", "NextToken", "MaxResults", "RequiredTags");

@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListWorkloadIdentityTemplateTagsCommand,
@@ -17,8 +17,9 @@ export const paginateListWorkloadIdentityTemplateTags: (
   config: IAMPaginationConfiguration,
   input: ListWorkloadIdentityTemplateTagsCommandInput,
   ...rest: any[]
-) => Paginator<ListWorkloadIdentityTemplateTagsCommandOutput> = createPaginator<
+) => ItemsPaginator<ListWorkloadIdentityTemplateTagsCommandOutput, NonNullable<ListWorkloadIdentityTemplateTagsCommandOutput["Tags"]>[number]> = createPaginator<
   IAMPaginationConfiguration,
   ListWorkloadIdentityTemplateTagsCommandInput,
-  ListWorkloadIdentityTemplateTagsCommandOutput
->(IAMClient, ListWorkloadIdentityTemplateTagsCommand, "Marker", "Marker", "MaxItems");
+  ListWorkloadIdentityTemplateTagsCommandOutput,
+  NonNullable<ListWorkloadIdentityTemplateTagsCommandOutput["Tags"]>[number]
+>(IAMClient, ListWorkloadIdentityTemplateTagsCommand, "Marker", "Marker", "MaxItems", "Tags");

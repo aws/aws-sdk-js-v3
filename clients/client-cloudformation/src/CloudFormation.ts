@@ -2,6 +2,7 @@
 import { type WaiterResult, createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
   Paginator,
@@ -2308,7 +2309,7 @@ export interface CloudFormation {
   paginateDescribeAccountLimits(
     args?: DescribeAccountLimitsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeAccountLimitsCommandOutput>;
+  ): ItemsPaginator<DescribeAccountLimitsCommandOutput, NonNullable<DescribeAccountLimitsCommandOutput["AccountLimits"]>[number]>;
 
   /**
    * @see {@link DescribeChangeSetCommand}
@@ -2319,7 +2320,7 @@ export interface CloudFormation {
   paginateDescribeChangeSet(
     args: DescribeChangeSetCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeChangeSetCommandOutput>;
+  ): ItemsPaginator<DescribeChangeSetCommandOutput, NonNullable<DescribeChangeSetCommandOutput["Changes"]>[number]>;
 
   /**
    * @see {@link DescribeEventsCommand}
@@ -2330,7 +2331,7 @@ export interface CloudFormation {
   paginateDescribeEvents(
     args?: DescribeEventsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeEventsCommandOutput>;
+  ): ItemsPaginator<DescribeEventsCommandOutput, NonNullable<DescribeEventsCommandOutput["OperationEvents"]>[number]>;
 
   /**
    * @see {@link DescribeStackEventsCommand}
@@ -2341,7 +2342,7 @@ export interface CloudFormation {
   paginateDescribeStackEvents(
     args: DescribeStackEventsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeStackEventsCommandOutput>;
+  ): ItemsPaginator<DescribeStackEventsCommandOutput, NonNullable<DescribeStackEventsCommandOutput["StackEvents"]>[number]>;
 
   /**
    * @see {@link DescribeStackResourceDriftsCommand}
@@ -2363,7 +2364,7 @@ export interface CloudFormation {
   paginateDescribeStacks(
     args?: DescribeStacksCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeStacksCommandOutput>;
+  ): ItemsPaginator<DescribeStacksCommandOutput, NonNullable<DescribeStacksCommandOutput["Stacks"]>[number]>;
 
   /**
    * @see {@link ListChangeSetsCommand}
@@ -2374,7 +2375,7 @@ export interface CloudFormation {
   paginateListChangeSets(
     args: ListChangeSetsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListChangeSetsCommandOutput>;
+  ): ItemsPaginator<ListChangeSetsCommandOutput, NonNullable<ListChangeSetsCommandOutput["Summaries"]>[number]>;
 
   /**
    * @see {@link ListExportsCommand}
@@ -2385,7 +2386,7 @@ export interface CloudFormation {
   paginateListExports(
     args?: ListExportsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListExportsCommandOutput>;
+  ): ItemsPaginator<ListExportsCommandOutput, NonNullable<ListExportsCommandOutput["Exports"]>[number]>;
 
   /**
    * @see {@link ListGeneratedTemplatesCommand}
@@ -2396,7 +2397,7 @@ export interface CloudFormation {
   paginateListGeneratedTemplates(
     args?: ListGeneratedTemplatesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListGeneratedTemplatesCommandOutput>;
+  ): ItemsPaginator<ListGeneratedTemplatesCommandOutput, NonNullable<ListGeneratedTemplatesCommandOutput["Summaries"]>[number]>;
 
   /**
    * @see {@link ListImportsCommand}
@@ -2407,7 +2408,7 @@ export interface CloudFormation {
   paginateListImports(
     args: ListImportsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListImportsCommandOutput>;
+  ): ItemsPaginator<ListImportsCommandOutput, NonNullable<ListImportsCommandOutput["Imports"]>[number]>;
 
   /**
    * @see {@link ListResourceScanRelatedResourcesCommand}
@@ -2418,7 +2419,7 @@ export interface CloudFormation {
   paginateListResourceScanRelatedResources(
     args: ListResourceScanRelatedResourcesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListResourceScanRelatedResourcesCommandOutput>;
+  ): ItemsPaginator<ListResourceScanRelatedResourcesCommandOutput, NonNullable<ListResourceScanRelatedResourcesCommandOutput["RelatedResources"]>[number]>;
 
   /**
    * @see {@link ListResourceScanResourcesCommand}
@@ -2429,7 +2430,7 @@ export interface CloudFormation {
   paginateListResourceScanResources(
     args: ListResourceScanResourcesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListResourceScanResourcesCommandOutput>;
+  ): ItemsPaginator<ListResourceScanResourcesCommandOutput, NonNullable<ListResourceScanResourcesCommandOutput["Resources"]>[number]>;
 
   /**
    * @see {@link ListResourceScansCommand}
@@ -2440,7 +2441,7 @@ export interface CloudFormation {
   paginateListResourceScans(
     args?: ListResourceScansCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListResourceScansCommandOutput>;
+  ): ItemsPaginator<ListResourceScansCommandOutput, NonNullable<ListResourceScansCommandOutput["ResourceScanSummaries"]>[number]>;
 
   /**
    * @see {@link ListStackInstancesCommand}
@@ -2451,7 +2452,7 @@ export interface CloudFormation {
   paginateListStackInstances(
     args: ListStackInstancesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListStackInstancesCommandOutput>;
+  ): ItemsPaginator<ListStackInstancesCommandOutput, NonNullable<ListStackInstancesCommandOutput["Summaries"]>[number]>;
 
   /**
    * @see {@link ListStackRefactorActionsCommand}
@@ -2462,7 +2463,7 @@ export interface CloudFormation {
   paginateListStackRefactorActions(
     args: ListStackRefactorActionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListStackRefactorActionsCommandOutput>;
+  ): ItemsPaginator<ListStackRefactorActionsCommandOutput, NonNullable<ListStackRefactorActionsCommandOutput["StackRefactorActions"]>[number]>;
 
   /**
    * @see {@link ListStackRefactorsCommand}
@@ -2473,7 +2474,7 @@ export interface CloudFormation {
   paginateListStackRefactors(
     args?: ListStackRefactorsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListStackRefactorsCommandOutput>;
+  ): ItemsPaginator<ListStackRefactorsCommandOutput, NonNullable<ListStackRefactorsCommandOutput["StackRefactorSummaries"]>[number]>;
 
   /**
    * @see {@link ListStackResourcesCommand}
@@ -2484,7 +2485,7 @@ export interface CloudFormation {
   paginateListStackResources(
     args: ListStackResourcesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListStackResourcesCommandOutput>;
+  ): ItemsPaginator<ListStackResourcesCommandOutput, NonNullable<ListStackResourcesCommandOutput["StackResourceSummaries"]>[number]>;
 
   /**
    * @see {@link ListStacksCommand}
@@ -2495,7 +2496,7 @@ export interface CloudFormation {
   paginateListStacks(
     args?: ListStacksCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListStacksCommandOutput>;
+  ): ItemsPaginator<ListStacksCommandOutput, NonNullable<ListStacksCommandOutput["StackSummaries"]>[number]>;
 
   /**
    * @see {@link ListStackSetOperationResultsCommand}
@@ -2506,7 +2507,7 @@ export interface CloudFormation {
   paginateListStackSetOperationResults(
     args: ListStackSetOperationResultsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListStackSetOperationResultsCommandOutput>;
+  ): ItemsPaginator<ListStackSetOperationResultsCommandOutput, NonNullable<ListStackSetOperationResultsCommandOutput["Summaries"]>[number]>;
 
   /**
    * @see {@link ListStackSetOperationsCommand}
@@ -2517,7 +2518,7 @@ export interface CloudFormation {
   paginateListStackSetOperations(
     args: ListStackSetOperationsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListStackSetOperationsCommandOutput>;
+  ): ItemsPaginator<ListStackSetOperationsCommandOutput, NonNullable<ListStackSetOperationsCommandOutput["Summaries"]>[number]>;
 
   /**
    * @see {@link ListStackSetsCommand}
@@ -2528,7 +2529,7 @@ export interface CloudFormation {
   paginateListStackSets(
     args?: ListStackSetsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListStackSetsCommandOutput>;
+  ): ItemsPaginator<ListStackSetsCommandOutput, NonNullable<ListStackSetsCommandOutput["Summaries"]>[number]>;
 
   /**
    * @see {@link ListTypeRegistrationsCommand}
@@ -2550,7 +2551,7 @@ export interface CloudFormation {
   paginateListTypes(
     args?: ListTypesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListTypesCommandOutput>;
+  ): ItemsPaginator<ListTypesCommandOutput, NonNullable<ListTypesCommandOutput["TypeSummaries"]>[number]>;
 
   /**
    * @see {@link ListTypeVersionsCommand}

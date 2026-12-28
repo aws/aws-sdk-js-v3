@@ -2,6 +2,7 @@
 import { createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
   Paginator,
@@ -1799,7 +1800,7 @@ export interface WorkSpacesWeb {
   paginateListDataProtectionSettings(
     args?: ListDataProtectionSettingsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListDataProtectionSettingsCommandOutput>;
+  ): ItemsPaginator<ListDataProtectionSettingsCommandOutput, NonNullable<ListDataProtectionSettingsCommandOutput["dataProtectionSettings"]>[number]>;
 
   /**
    * @see {@link ListIdentityProvidersCommand}
@@ -1854,7 +1855,7 @@ export interface WorkSpacesWeb {
   paginateListSessionLoggers(
     args?: ListSessionLoggersCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListSessionLoggersCommandOutput>;
+  ): ItemsPaginator<ListSessionLoggersCommandOutput, NonNullable<ListSessionLoggersCommandOutput["sessionLoggers"]>[number]>;
 
   /**
    * @see {@link ListSessionsCommand}
@@ -1865,7 +1866,7 @@ export interface WorkSpacesWeb {
   paginateListSessions(
     args: ListSessionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListSessionsCommandOutput>;
+  ): ItemsPaginator<ListSessionsCommandOutput, NonNullable<ListSessionsCommandOutput["sessions"]>[number]>;
 
   /**
    * @see {@link ListTrustStoreCertificatesCommand}

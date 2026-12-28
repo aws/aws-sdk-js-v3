@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListPackageDecisionsCommand,
@@ -17,8 +17,9 @@ export const paginateListPackageDecisions: (
   config: ContinuumPaginationConfiguration,
   input: ListPackageDecisionsCommandInput,
   ...rest: any[]
-) => Paginator<ListPackageDecisionsCommandOutput> = createPaginator<
+) => ItemsPaginator<ListPackageDecisionsCommandOutput, NonNullable<ListPackageDecisionsCommandOutput["decisions"]>[number]> = createPaginator<
   ContinuumPaginationConfiguration,
   ListPackageDecisionsCommandInput,
-  ListPackageDecisionsCommandOutput
->(ContinuumClient, ListPackageDecisionsCommand, "nextToken", "nextToken", "maxResults");
+  ListPackageDecisionsCommandOutput,
+  NonNullable<ListPackageDecisionsCommandOutput["decisions"]>[number]
+>(ContinuumClient, ListPackageDecisionsCommand, "nextToken", "nextToken", "maxResults", "decisions");

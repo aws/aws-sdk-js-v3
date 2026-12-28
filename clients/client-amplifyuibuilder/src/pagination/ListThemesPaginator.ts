@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import { AmplifyUIBuilderClient } from "../AmplifyUIBuilderClient";
 import { ListThemesCommand, ListThemesCommandInput, ListThemesCommandOutput } from "../commands/ListThemesCommand";
@@ -13,8 +13,9 @@ export const paginateListThemes: (
   config: AmplifyUIBuilderPaginationConfiguration,
   input: ListThemesCommandInput,
   ...rest: any[]
-) => Paginator<ListThemesCommandOutput> = createPaginator<
+) => ItemsPaginator<ListThemesCommandOutput, NonNullable<ListThemesCommandOutput["entities"]>[number]> = createPaginator<
   AmplifyUIBuilderPaginationConfiguration,
   ListThemesCommandInput,
-  ListThemesCommandOutput
->(AmplifyUIBuilderClient, ListThemesCommand, "nextToken", "nextToken", "maxResults");
+  ListThemesCommandOutput,
+  NonNullable<ListThemesCommandOutput["entities"]>[number]
+>(AmplifyUIBuilderClient, ListThemesCommand, "nextToken", "nextToken", "maxResults", "entities");

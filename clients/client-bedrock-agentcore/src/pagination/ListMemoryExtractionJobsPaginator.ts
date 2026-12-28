@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import { BedrockAgentCoreClient } from "../BedrockAgentCoreClient";
 import {
@@ -17,8 +17,9 @@ export const paginateListMemoryExtractionJobs: (
   config: BedrockAgentCorePaginationConfiguration,
   input: ListMemoryExtractionJobsCommandInput,
   ...rest: any[]
-) => Paginator<ListMemoryExtractionJobsCommandOutput> = createPaginator<
+) => ItemsPaginator<ListMemoryExtractionJobsCommandOutput, NonNullable<ListMemoryExtractionJobsCommandOutput["jobs"]>[number]> = createPaginator<
   BedrockAgentCorePaginationConfiguration,
   ListMemoryExtractionJobsCommandInput,
-  ListMemoryExtractionJobsCommandOutput
->(BedrockAgentCoreClient, ListMemoryExtractionJobsCommand, "nextToken", "nextToken", "maxResults");
+  ListMemoryExtractionJobsCommandOutput,
+  NonNullable<ListMemoryExtractionJobsCommandOutput["jobs"]>[number]
+>(BedrockAgentCoreClient, ListMemoryExtractionJobsCommand, "nextToken", "nextToken", "maxResults", "jobs");

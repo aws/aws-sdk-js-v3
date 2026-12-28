@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import { AmplifyGen3Client } from "../AmplifyGen3Client";
 import {
@@ -17,8 +17,9 @@ export const paginateGetEnvironmentsForNetworkConnector: (
   config: AmplifyGen3PaginationConfiguration,
   input: GetEnvironmentsForNetworkConnectorCommandInput,
   ...rest: any[]
-) => Paginator<GetEnvironmentsForNetworkConnectorCommandOutput> = createPaginator<
+) => ItemsPaginator<GetEnvironmentsForNetworkConnectorCommandOutput, NonNullable<GetEnvironmentsForNetworkConnectorCommandOutput["ConnectorReferences"]>[number]> = createPaginator<
   AmplifyGen3PaginationConfiguration,
   GetEnvironmentsForNetworkConnectorCommandInput,
-  GetEnvironmentsForNetworkConnectorCommandOutput
->(AmplifyGen3Client, GetEnvironmentsForNetworkConnectorCommand, "NextToken", "NextToken", "MaxResults");
+  GetEnvironmentsForNetworkConnectorCommandOutput,
+  NonNullable<GetEnvironmentsForNetworkConnectorCommandOutput["ConnectorReferences"]>[number]
+>(AmplifyGen3Client, GetEnvironmentsForNetworkConnectorCommand, "NextToken", "NextToken", "MaxResults", "ConnectorReferences");

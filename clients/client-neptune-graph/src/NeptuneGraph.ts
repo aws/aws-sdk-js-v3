@@ -2,9 +2,9 @@
 import { type WaiterResult, createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
-  Paginator,
   WaiterConfiguration,
 } from "@smithy/types";
 
@@ -842,7 +842,7 @@ export interface NeptuneGraph {
   paginateListExportTasks(
     args?: ListExportTasksCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListExportTasksCommandOutput>;
+  ): ItemsPaginator<ListExportTasksCommandOutput, NonNullable<ListExportTasksCommandOutput["tasks"]>[number]>;
 
   /**
    * @see {@link ListGraphsCommand}
@@ -853,7 +853,7 @@ export interface NeptuneGraph {
   paginateListGraphs(
     args?: ListGraphsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListGraphsCommandOutput>;
+  ): ItemsPaginator<ListGraphsCommandOutput, NonNullable<ListGraphsCommandOutput["graphs"]>[number]>;
 
   /**
    * @see {@link ListGraphSnapshotsCommand}
@@ -864,7 +864,7 @@ export interface NeptuneGraph {
   paginateListGraphSnapshots(
     args?: ListGraphSnapshotsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListGraphSnapshotsCommandOutput>;
+  ): ItemsPaginator<ListGraphSnapshotsCommandOutput, NonNullable<ListGraphSnapshotsCommandOutput["graphSnapshots"]>[number]>;
 
   /**
    * @see {@link ListImportTasksCommand}
@@ -875,7 +875,7 @@ export interface NeptuneGraph {
   paginateListImportTasks(
     args?: ListImportTasksCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListImportTasksCommandOutput>;
+  ): ItemsPaginator<ListImportTasksCommandOutput, NonNullable<ListImportTasksCommandOutput["tasks"]>[number]>;
 
   /**
    * @see {@link ListPrivateGraphEndpointsCommand}
@@ -886,7 +886,7 @@ export interface NeptuneGraph {
   paginateListPrivateGraphEndpoints(
     args: ListPrivateGraphEndpointsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListPrivateGraphEndpointsCommandOutput>;
+  ): ItemsPaginator<ListPrivateGraphEndpointsCommandOutput, NonNullable<ListPrivateGraphEndpointsCommandOutput["privateGraphEndpoints"]>[number]>;
 
   /**
    * @see {@link GetExportTaskCommand}

@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import { CognitoIdentityProviderClient } from "../CognitoIdentityProviderClient";
 import {
@@ -17,8 +17,9 @@ export const paginateListUsersInGroup: (
   config: CognitoIdentityProviderPaginationConfiguration,
   input: ListUsersInGroupCommandInput,
   ...rest: any[]
-) => Paginator<ListUsersInGroupCommandOutput> = createPaginator<
+) => ItemsPaginator<ListUsersInGroupCommandOutput, NonNullable<ListUsersInGroupCommandOutput["Users"]>[number]> = createPaginator<
   CognitoIdentityProviderPaginationConfiguration,
   ListUsersInGroupCommandInput,
-  ListUsersInGroupCommandOutput
->(CognitoIdentityProviderClient, ListUsersInGroupCommand, "NextToken", "NextToken", "Limit");
+  ListUsersInGroupCommandOutput,
+  NonNullable<ListUsersInGroupCommandOutput["Users"]>[number]
+>(CognitoIdentityProviderClient, ListUsersInGroupCommand, "NextToken", "NextToken", "Limit", "Users");

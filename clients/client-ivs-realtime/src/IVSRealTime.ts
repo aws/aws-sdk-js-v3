@@ -2,6 +2,7 @@
 import { createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
   Paginator,
@@ -997,7 +998,7 @@ export interface IVSRealTime {
   paginateListIngestConfigurations(
     args?: ListIngestConfigurationsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListIngestConfigurationsCommandOutput>;
+  ): ItemsPaginator<ListIngestConfigurationsCommandOutput, NonNullable<ListIngestConfigurationsCommandOutput["ingestConfigurations"]>[number]>;
 
   /**
    * @see {@link ListParticipantEventsCommand}
@@ -1019,7 +1020,7 @@ export interface IVSRealTime {
   paginateListParticipantReplicas(
     args: ListParticipantReplicasCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListParticipantReplicasCommandOutput>;
+  ): ItemsPaginator<ListParticipantReplicasCommandOutput, NonNullable<ListParticipantReplicasCommandOutput["replicas"]>[number]>;
 
   /**
    * @see {@link ListParticipantsCommand}
@@ -1041,7 +1042,7 @@ export interface IVSRealTime {
   paginateListPublicKeys(
     args?: ListPublicKeysCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListPublicKeysCommandOutput>;
+  ): ItemsPaginator<ListPublicKeysCommandOutput, NonNullable<ListPublicKeysCommandOutput["publicKeys"]>[number]>;
 
   /**
    * @see {@link ListStagesCommand}

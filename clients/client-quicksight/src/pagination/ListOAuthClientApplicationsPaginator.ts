@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListOAuthClientApplicationsCommand,
@@ -17,8 +17,9 @@ export const paginateListOAuthClientApplications: (
   config: QuickSightPaginationConfiguration,
   input: ListOAuthClientApplicationsCommandInput,
   ...rest: any[]
-) => Paginator<ListOAuthClientApplicationsCommandOutput> = createPaginator<
+) => ItemsPaginator<ListOAuthClientApplicationsCommandOutput, NonNullable<ListOAuthClientApplicationsCommandOutput["OAuthClientApplications"]>[number]> = createPaginator<
   QuickSightPaginationConfiguration,
   ListOAuthClientApplicationsCommandInput,
-  ListOAuthClientApplicationsCommandOutput
->(QuickSightClient, ListOAuthClientApplicationsCommand, "NextToken", "NextToken", "MaxResults");
+  ListOAuthClientApplicationsCommandOutput,
+  NonNullable<ListOAuthClientApplicationsCommandOutput["OAuthClientApplications"]>[number]
+>(QuickSightClient, ListOAuthClientApplicationsCommand, "NextToken", "NextToken", "MaxResults", "OAuthClientApplications");

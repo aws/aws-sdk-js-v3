@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListClusterJobsCommand,
@@ -17,8 +17,9 @@ export const paginateListClusterJobs: (
   config: SnowballPaginationConfiguration,
   input: ListClusterJobsCommandInput,
   ...rest: any[]
-) => Paginator<ListClusterJobsCommandOutput> = createPaginator<
+) => ItemsPaginator<ListClusterJobsCommandOutput, NonNullable<ListClusterJobsCommandOutput["JobListEntries"]>[number]> = createPaginator<
   SnowballPaginationConfiguration,
   ListClusterJobsCommandInput,
-  ListClusterJobsCommandOutput
->(SnowballClient, ListClusterJobsCommand, "NextToken", "NextToken", "MaxResults");
+  ListClusterJobsCommandOutput,
+  NonNullable<ListClusterJobsCommandOutput["JobListEntries"]>[number]
+>(SnowballClient, ListClusterJobsCommand, "NextToken", "NextToken", "MaxResults", "JobListEntries");

@@ -59,6 +59,7 @@ export const initializeWithMaximalConfiguration = () => {
     endpoint: "endpoint",
     ignoreConfiguredEndpointUrls: true,
     cacheMiddleware: true,
+    cacheEndpoints: false,
     requestHandler: new NodeHttpHandler({
       httpsAgent: new https.Agent({
         maxSockets: 200,

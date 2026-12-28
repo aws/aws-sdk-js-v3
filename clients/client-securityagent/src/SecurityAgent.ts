@@ -2,9 +2,9 @@
 import { createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
-  Paginator,
 } from "@smithy/types";
 
 import {
@@ -2316,7 +2316,7 @@ export interface SecurityAgent {
   paginateListActorMessages(
     args: ListActorMessagesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListActorMessagesCommandOutput>;
+  ): ItemsPaginator<ListActorMessagesCommandOutput, NonNullable<ListActorMessagesCommandOutput["messages"]>[number]>;
 
   /**
    * @see {@link ListAgentSpacesCommand}
@@ -2327,7 +2327,7 @@ export interface SecurityAgent {
   paginateListAgentSpaces(
     args?: ListAgentSpacesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListAgentSpacesCommandOutput>;
+  ): ItemsPaginator<ListAgentSpacesCommandOutput, NonNullable<ListAgentSpacesCommandOutput["agentSpaceSummaries"]>[number]>;
 
   /**
    * @see {@link ListApplicationsCommand}
@@ -2338,7 +2338,7 @@ export interface SecurityAgent {
   paginateListApplications(
     args?: ListApplicationsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListApplicationsCommandOutput>;
+  ): ItemsPaginator<ListApplicationsCommandOutput, NonNullable<ListApplicationsCommandOutput["applicationSummaries"]>[number]>;
 
   /**
    * @see {@link ListArtifactsCommand}
@@ -2349,7 +2349,7 @@ export interface SecurityAgent {
   paginateListArtifacts(
     args: ListArtifactsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListArtifactsCommandOutput>;
+  ): ItemsPaginator<ListArtifactsCommandOutput, NonNullable<ListArtifactsCommandOutput["artifactSummaries"]>[number]>;
 
   /**
    * @see {@link ListCodeReviewJobsForCodeReviewCommand}
@@ -2360,7 +2360,7 @@ export interface SecurityAgent {
   paginateListCodeReviewJobsForCodeReview(
     args: ListCodeReviewJobsForCodeReviewCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListCodeReviewJobsForCodeReviewCommandOutput>;
+  ): ItemsPaginator<ListCodeReviewJobsForCodeReviewCommandOutput, NonNullable<ListCodeReviewJobsForCodeReviewCommandOutput["codeReviewJobSummaries"]>[number]>;
 
   /**
    * @see {@link ListCodeReviewJobTasksCommand}
@@ -2371,7 +2371,7 @@ export interface SecurityAgent {
   paginateListCodeReviewJobTasks(
     args: ListCodeReviewJobTasksCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListCodeReviewJobTasksCommandOutput>;
+  ): ItemsPaginator<ListCodeReviewJobTasksCommandOutput, NonNullable<ListCodeReviewJobTasksCommandOutput["codeReviewJobTaskSummaries"]>[number]>;
 
   /**
    * @see {@link ListCodeReviewsCommand}
@@ -2382,7 +2382,7 @@ export interface SecurityAgent {
   paginateListCodeReviews(
     args: ListCodeReviewsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListCodeReviewsCommandOutput>;
+  ): ItemsPaginator<ListCodeReviewsCommandOutput, NonNullable<ListCodeReviewsCommandOutput["codeReviewSummaries"]>[number]>;
 
   /**
    * @see {@link ListDiscoveredEndpointsCommand}
@@ -2393,7 +2393,7 @@ export interface SecurityAgent {
   paginateListDiscoveredEndpoints(
     args: ListDiscoveredEndpointsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListDiscoveredEndpointsCommandOutput>;
+  ): ItemsPaginator<ListDiscoveredEndpointsCommandOutput, NonNullable<ListDiscoveredEndpointsCommandOutput["discoveredEndpoints"]>[number]>;
 
   /**
    * @see {@link ListFindingsCommand}
@@ -2404,7 +2404,7 @@ export interface SecurityAgent {
   paginateListFindings(
     args: ListFindingsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListFindingsCommandOutput>;
+  ): ItemsPaginator<ListFindingsCommandOutput, NonNullable<ListFindingsCommandOutput["findingsSummaries"]>[number]>;
 
   /**
    * @see {@link ListIntegratedResourcesCommand}
@@ -2415,7 +2415,7 @@ export interface SecurityAgent {
   paginateListIntegratedResources(
     args: ListIntegratedResourcesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListIntegratedResourcesCommandOutput>;
+  ): ItemsPaginator<ListIntegratedResourcesCommandOutput, NonNullable<ListIntegratedResourcesCommandOutput["integratedResourceSummaries"]>[number]>;
 
   /**
    * @see {@link ListIntegrationsCommand}
@@ -2426,7 +2426,7 @@ export interface SecurityAgent {
   paginateListIntegrations(
     args?: ListIntegrationsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListIntegrationsCommandOutput>;
+  ): ItemsPaginator<ListIntegrationsCommandOutput, NonNullable<ListIntegrationsCommandOutput["integrationSummaries"]>[number]>;
 
   /**
    * @see {@link ListMembershipsCommand}
@@ -2437,7 +2437,7 @@ export interface SecurityAgent {
   paginateListMemberships(
     args: ListMembershipsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListMembershipsCommandOutput>;
+  ): ItemsPaginator<ListMembershipsCommandOutput, NonNullable<ListMembershipsCommandOutput["membershipSummaries"]>[number]>;
 
   /**
    * @see {@link ListPentestJobsForPentestCommand}
@@ -2448,7 +2448,7 @@ export interface SecurityAgent {
   paginateListPentestJobsForPentest(
     args: ListPentestJobsForPentestCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListPentestJobsForPentestCommandOutput>;
+  ): ItemsPaginator<ListPentestJobsForPentestCommandOutput, NonNullable<ListPentestJobsForPentestCommandOutput["pentestJobSummaries"]>[number]>;
 
   /**
    * @see {@link ListPentestJobTasksCommand}
@@ -2459,7 +2459,7 @@ export interface SecurityAgent {
   paginateListPentestJobTasks(
     args: ListPentestJobTasksCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListPentestJobTasksCommandOutput>;
+  ): ItemsPaginator<ListPentestJobTasksCommandOutput, NonNullable<ListPentestJobTasksCommandOutput["taskSummaries"]>[number]>;
 
   /**
    * @see {@link ListPentestsCommand}
@@ -2470,7 +2470,7 @@ export interface SecurityAgent {
   paginateListPentests(
     args: ListPentestsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListPentestsCommandOutput>;
+  ): ItemsPaginator<ListPentestsCommandOutput, NonNullable<ListPentestsCommandOutput["pentestSummaries"]>[number]>;
 
   /**
    * @see {@link ListPrivateConnectionsCommand}
@@ -2481,7 +2481,7 @@ export interface SecurityAgent {
   paginateListPrivateConnections(
     args?: ListPrivateConnectionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListPrivateConnectionsCommandOutput>;
+  ): ItemsPaginator<ListPrivateConnectionsCommandOutput, NonNullable<ListPrivateConnectionsCommandOutput["privateConnections"]>[number]>;
 
   /**
    * @see {@link ListSecurityRequirementPacksCommand}
@@ -2492,7 +2492,7 @@ export interface SecurityAgent {
   paginateListSecurityRequirementPacks(
     args?: ListSecurityRequirementPacksCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListSecurityRequirementPacksCommandOutput>;
+  ): ItemsPaginator<ListSecurityRequirementPacksCommandOutput, NonNullable<ListSecurityRequirementPacksCommandOutput["securityRequirementPackSummaries"]>[number]>;
 
   /**
    * @see {@link ListSecurityRequirementsCommand}
@@ -2503,7 +2503,7 @@ export interface SecurityAgent {
   paginateListSecurityRequirements(
     args: ListSecurityRequirementsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListSecurityRequirementsCommandOutput>;
+  ): ItemsPaginator<ListSecurityRequirementsCommandOutput, NonNullable<ListSecurityRequirementsCommandOutput["securityRequirementSummaries"]>[number]>;
 
   /**
    * @see {@link ListTargetDomainsCommand}
@@ -2514,7 +2514,7 @@ export interface SecurityAgent {
   paginateListTargetDomains(
     args?: ListTargetDomainsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListTargetDomainsCommandOutput>;
+  ): ItemsPaginator<ListTargetDomainsCommandOutput, NonNullable<ListTargetDomainsCommandOutput["targetDomainSummaries"]>[number]>;
 
   /**
    * @see {@link ListThreatModelJobsCommand}
@@ -2525,7 +2525,7 @@ export interface SecurityAgent {
   paginateListThreatModelJobs(
     args: ListThreatModelJobsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListThreatModelJobsCommandOutput>;
+  ): ItemsPaginator<ListThreatModelJobsCommandOutput, NonNullable<ListThreatModelJobsCommandOutput["threatModelJobSummaries"]>[number]>;
 
   /**
    * @see {@link ListThreatModelJobTasksCommand}
@@ -2536,7 +2536,7 @@ export interface SecurityAgent {
   paginateListThreatModelJobTasks(
     args: ListThreatModelJobTasksCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListThreatModelJobTasksCommandOutput>;
+  ): ItemsPaginator<ListThreatModelJobTasksCommandOutput, NonNullable<ListThreatModelJobTasksCommandOutput["threatModelJobTaskSummaries"]>[number]>;
 
   /**
    * @see {@link ListThreatModelsCommand}
@@ -2547,7 +2547,7 @@ export interface SecurityAgent {
   paginateListThreatModels(
     args: ListThreatModelsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListThreatModelsCommandOutput>;
+  ): ItemsPaginator<ListThreatModelsCommandOutput, NonNullable<ListThreatModelsCommandOutput["threatModelSummaries"]>[number]>;
 
   /**
    * @see {@link ListThreatsCommand}
@@ -2558,7 +2558,7 @@ export interface SecurityAgent {
   paginateListThreats(
     args: ListThreatsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListThreatsCommandOutput>;
+  ): ItemsPaginator<ListThreatsCommandOutput, NonNullable<ListThreatsCommandOutput["threats"]>[number]>;
 }
 
 /**

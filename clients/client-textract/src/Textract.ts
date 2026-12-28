@@ -2,9 +2,9 @@
 import { createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
-  Paginator,
 } from "@smithy/types";
 
 import {
@@ -913,7 +913,7 @@ export interface Textract {
   paginateListAdapters(
     args?: ListAdaptersCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListAdaptersCommandOutput>;
+  ): ItemsPaginator<ListAdaptersCommandOutput, NonNullable<ListAdaptersCommandOutput["Adapters"]>[number]>;
 
   /**
    * @see {@link ListAdapterVersionsCommand}
@@ -924,7 +924,7 @@ export interface Textract {
   paginateListAdapterVersions(
     args?: ListAdapterVersionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListAdapterVersionsCommandOutput>;
+  ): ItemsPaginator<ListAdapterVersionsCommandOutput, NonNullable<ListAdapterVersionsCommandOutput["AdapterVersions"]>[number]>;
 
   /**
    * @see {@link ListBlueprintsCommand}
@@ -935,7 +935,7 @@ export interface Textract {
   paginateListBlueprints(
     args?: ListBlueprintsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListBlueprintsCommandOutput>;
+  ): ItemsPaginator<ListBlueprintsCommandOutput, NonNullable<ListBlueprintsCommandOutput["Blueprints"]>[number]>;
 
   /**
    * @see {@link ListProjectsCommand}
@@ -946,7 +946,7 @@ export interface Textract {
   paginateListProjects(
     args?: ListProjectsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListProjectsCommandOutput>;
+  ): ItemsPaginator<ListProjectsCommandOutput, NonNullable<ListProjectsCommandOutput["Projects"]>[number]>;
 }
 
 /**

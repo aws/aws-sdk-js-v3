@@ -2,9 +2,9 @@
 import { createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
-  Paginator,
 } from "@smithy/types";
 
 import {
@@ -1238,7 +1238,7 @@ export interface Context {
   paginateListAgentContexts(
     args?: ListAgentContextsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListAgentContextsCommandOutput>;
+  ): ItemsPaginator<ListAgentContextsCommandOutput, NonNullable<ListAgentContextsCommandOutput["items"]>[number]>;
 
   /**
    * @see {@link ListChangeSetOperationsCommand}
@@ -1249,7 +1249,7 @@ export interface Context {
   paginateListChangeSetOperations(
     args: ListChangeSetOperationsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListChangeSetOperationsCommandOutput>;
+  ): ItemsPaginator<ListChangeSetOperationsCommandOutput, NonNullable<ListChangeSetOperationsCommandOutput["items"]>[number]>;
 
   /**
    * @see {@link ListChangeSetsCommand}
@@ -1260,7 +1260,7 @@ export interface Context {
   paginateListChangeSets(
     args: ListChangeSetsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListChangeSetsCommandOutput>;
+  ): ItemsPaginator<ListChangeSetsCommandOutput, NonNullable<ListChangeSetsCommandOutput["items"]>[number]>;
 
   /**
    * @see {@link ListConnectionsCommand}
@@ -1271,7 +1271,7 @@ export interface Context {
   paginateListConnections(
     args?: ListConnectionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListConnectionsCommandOutput>;
+  ): ItemsPaginator<ListConnectionsCommandOutput, NonNullable<ListConnectionsCommandOutput["items"]>[number]>;
 
   /**
    * @see {@link ListCurationPoliciesCommand}
@@ -1282,7 +1282,7 @@ export interface Context {
   paginateListCurationPolicies(
     args?: ListCurationPoliciesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListCurationPoliciesCommandOutput>;
+  ): ItemsPaginator<ListCurationPoliciesCommandOutput, NonNullable<ListCurationPoliciesCommandOutput["items"]>[number]>;
 
   /**
    * @see {@link ListCurationProposalsCommand}
@@ -1293,7 +1293,7 @@ export interface Context {
   paginateListCurationProposals(
     args: ListCurationProposalsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListCurationProposalsCommandOutput>;
+  ): ItemsPaginator<ListCurationProposalsCommandOutput, NonNullable<ListCurationProposalsCommandOutput["items"]>[number]>;
 
   /**
    * @see {@link ListOntologiesCommand}
@@ -1304,7 +1304,7 @@ export interface Context {
   paginateListOntologies(
     args?: ListOntologiesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListOntologiesCommandOutput>;
+  ): ItemsPaginator<ListOntologiesCommandOutput, NonNullable<ListOntologiesCommandOutput["items"]>[number]>;
 
   /**
    * @see {@link ListOntologyInductionsCommand}
@@ -1315,7 +1315,7 @@ export interface Context {
   paginateListOntologyInductions(
     args?: ListOntologyInductionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListOntologyInductionsCommandOutput>;
+  ): ItemsPaginator<ListOntologyInductionsCommandOutput, NonNullable<ListOntologyInductionsCommandOutput["items"]>[number]>;
 
   /**
    * @see {@link ListTasksCommand}
@@ -1326,7 +1326,7 @@ export interface Context {
   paginateListTasks(
     args: ListTasksCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListTasksCommandOutput>;
+  ): ItemsPaginator<ListTasksCommandOutput, NonNullable<ListTasksCommandOutput["items"]>[number]>;
 
   /**
    * @see {@link SearchAgentContextCommand}
@@ -1337,7 +1337,7 @@ export interface Context {
   paginateSearchAgentContext(
     args: SearchAgentContextCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<SearchAgentContextCommandOutput>;
+  ): ItemsPaginator<SearchAgentContextCommandOutput, NonNullable<SearchAgentContextCommandOutput["items"]>[number]>;
 
   /**
    * @see {@link TraverseAgentContextCommand}
@@ -1348,7 +1348,7 @@ export interface Context {
   paginateTraverseAgentContext(
     args: TraverseAgentContextCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<TraverseAgentContextCommandOutput>;
+  ): ItemsPaginator<TraverseAgentContextCommandOutput, NonNullable<TraverseAgentContextCommandOutput["items"]>[number]>;
 }
 
 /**

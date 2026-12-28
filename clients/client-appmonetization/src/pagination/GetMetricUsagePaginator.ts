@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import { AppMonetizationClient } from "../AppMonetizationClient";
 import {
@@ -17,8 +17,9 @@ export const paginateGetMetricUsage: (
   config: AppMonetizationPaginationConfiguration,
   input: GetMetricUsageCommandInput,
   ...rest: any[]
-) => Paginator<GetMetricUsageCommandOutput> = createPaginator<
+) => ItemsPaginator<GetMetricUsageCommandOutput, NonNullable<GetMetricUsageCommandOutput["usage"]>[number]> = createPaginator<
   AppMonetizationPaginationConfiguration,
   GetMetricUsageCommandInput,
-  GetMetricUsageCommandOutput
->(AppMonetizationClient, GetMetricUsageCommand, "nextToken", "nextToken", "maxResults");
+  GetMetricUsageCommandOutput,
+  NonNullable<GetMetricUsageCommandOutput["usage"]>[number]
+>(AppMonetizationClient, GetMetricUsageCommand, "nextToken", "nextToken", "maxResults", "usage");

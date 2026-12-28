@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListGraphSnapshotsCommand,
@@ -17,8 +17,9 @@ export const paginateListGraphSnapshots: (
   config: NeptuneGraphPaginationConfiguration,
   input: ListGraphSnapshotsCommandInput,
   ...rest: any[]
-) => Paginator<ListGraphSnapshotsCommandOutput> = createPaginator<
+) => ItemsPaginator<ListGraphSnapshotsCommandOutput, NonNullable<ListGraphSnapshotsCommandOutput["graphSnapshots"]>[number]> = createPaginator<
   NeptuneGraphPaginationConfiguration,
   ListGraphSnapshotsCommandInput,
-  ListGraphSnapshotsCommandOutput
->(NeptuneGraphClient, ListGraphSnapshotsCommand, "nextToken", "nextToken", "maxResults");
+  ListGraphSnapshotsCommandOutput,
+  NonNullable<ListGraphSnapshotsCommandOutput["graphSnapshots"]>[number]
+>(NeptuneGraphClient, ListGraphSnapshotsCommand, "nextToken", "nextToken", "maxResults", "graphSnapshots");

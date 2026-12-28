@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListAccessPointsForObjectLambdaCommand,
@@ -17,8 +17,9 @@ export const paginateListAccessPointsForObjectLambda: (
   config: S3ControlPaginationConfiguration,
   input: ListAccessPointsForObjectLambdaCommandInput,
   ...rest: any[]
-) => Paginator<ListAccessPointsForObjectLambdaCommandOutput> = createPaginator<
+) => ItemsPaginator<ListAccessPointsForObjectLambdaCommandOutput, NonNullable<ListAccessPointsForObjectLambdaCommandOutput["ObjectLambdaAccessPointList"]>[number]> = createPaginator<
   S3ControlPaginationConfiguration,
   ListAccessPointsForObjectLambdaCommandInput,
-  ListAccessPointsForObjectLambdaCommandOutput
->(S3ControlClient, ListAccessPointsForObjectLambdaCommand, "NextToken", "NextToken", "MaxResults");
+  ListAccessPointsForObjectLambdaCommandOutput,
+  NonNullable<ListAccessPointsForObjectLambdaCommandOutput["ObjectLambdaAccessPointList"]>[number]
+>(S3ControlClient, ListAccessPointsForObjectLambdaCommand, "NextToken", "NextToken", "MaxResults", "ObjectLambdaAccessPointList");

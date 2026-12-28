@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListTrustAnchorsCommand,
@@ -17,8 +17,9 @@ export const paginateListTrustAnchors: (
   config: RolesAnywherePaginationConfiguration,
   input: ListTrustAnchorsCommandInput,
   ...rest: any[]
-) => Paginator<ListTrustAnchorsCommandOutput> = createPaginator<
+) => ItemsPaginator<ListTrustAnchorsCommandOutput, NonNullable<ListTrustAnchorsCommandOutput["trustAnchors"]>[number]> = createPaginator<
   RolesAnywherePaginationConfiguration,
   ListTrustAnchorsCommandInput,
-  ListTrustAnchorsCommandOutput
->(RolesAnywhereClient, ListTrustAnchorsCommand, "nextToken", "nextToken", "");
+  ListTrustAnchorsCommandOutput,
+  NonNullable<ListTrustAnchorsCommandOutput["trustAnchors"]>[number]
+>(RolesAnywhereClient, ListTrustAnchorsCommand, "nextToken", "nextToken", "", "trustAnchors");

@@ -2,9 +2,9 @@
 import { createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
-  Paginator,
 } from "@smithy/types";
 
 import {
@@ -1457,7 +1457,7 @@ export interface PartnerCentralAccount {
   paginateListBusinessPlanAssociations(
     args: ListBusinessPlanAssociationsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListBusinessPlanAssociationsCommandOutput>;
+  ): ItemsPaginator<ListBusinessPlanAssociationsCommandOutput, NonNullable<ListBusinessPlanAssociationsCommandOutput["Associations"]>[number]>;
 
   /**
    * @see {@link ListBusinessPlanAttachmentImportTasksCommand}
@@ -1468,7 +1468,7 @@ export interface PartnerCentralAccount {
   paginateListBusinessPlanAttachmentImportTasks(
     args: ListBusinessPlanAttachmentImportTasksCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListBusinessPlanAttachmentImportTasksCommandOutput>;
+  ): ItemsPaginator<ListBusinessPlanAttachmentImportTasksCommandOutput, NonNullable<ListBusinessPlanAttachmentImportTasksCommandOutput["Tasks"]>[number]>;
 
   /**
    * @see {@link ListBusinessPlanAttachmentsCommand}
@@ -1479,7 +1479,7 @@ export interface PartnerCentralAccount {
   paginateListBusinessPlanAttachments(
     args: ListBusinessPlanAttachmentsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListBusinessPlanAttachmentsCommandOutput>;
+  ): ItemsPaginator<ListBusinessPlanAttachmentsCommandOutput, NonNullable<ListBusinessPlanAttachmentsCommandOutput["AttachmentSummaryList"]>[number]>;
 
   /**
    * @see {@link ListBusinessPlanHistoryCommand}
@@ -1490,7 +1490,7 @@ export interface PartnerCentralAccount {
   paginateListBusinessPlanHistory(
     args: ListBusinessPlanHistoryCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListBusinessPlanHistoryCommandOutput>;
+  ): ItemsPaginator<ListBusinessPlanHistoryCommandOutput, NonNullable<ListBusinessPlanHistoryCommandOutput["Entries"]>[number]>;
 
   /**
    * @see {@link ListBusinessPlanItemsCommand}
@@ -1501,7 +1501,7 @@ export interface PartnerCentralAccount {
   paginateListBusinessPlanItems(
     args: ListBusinessPlanItemsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListBusinessPlanItemsCommandOutput>;
+  ): ItemsPaginator<ListBusinessPlanItemsCommandOutput, NonNullable<ListBusinessPlanItemsCommandOutput["BusinessPlanItemSummaryList"]>[number]>;
 
   /**
    * @see {@link ListBusinessPlansCommand}
@@ -1512,7 +1512,7 @@ export interface PartnerCentralAccount {
   paginateListBusinessPlans(
     args: ListBusinessPlansCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListBusinessPlansCommandOutput>;
+  ): ItemsPaginator<ListBusinessPlansCommandOutput, NonNullable<ListBusinessPlansCommandOutput["BusinessPlanSummaryList"]>[number]>;
 
   /**
    * @see {@link ListBusinessPlanSubmissionTasksCommand}
@@ -1523,7 +1523,7 @@ export interface PartnerCentralAccount {
   paginateListBusinessPlanSubmissionTasks(
     args: ListBusinessPlanSubmissionTasksCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListBusinessPlanSubmissionTasksCommandOutput>;
+  ): ItemsPaginator<ListBusinessPlanSubmissionTasksCommandOutput, NonNullable<ListBusinessPlanSubmissionTasksCommandOutput["Tasks"]>[number]>;
 
   /**
    * @see {@link ListConnectionInvitationsCommand}
@@ -1534,7 +1534,7 @@ export interface PartnerCentralAccount {
   paginateListConnectionInvitations(
     args: ListConnectionInvitationsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListConnectionInvitationsCommandOutput>;
+  ): ItemsPaginator<ListConnectionInvitationsCommandOutput, NonNullable<ListConnectionInvitationsCommandOutput["ConnectionInvitationSummaries"]>[number]>;
 
   /**
    * @see {@link ListConnectionsCommand}
@@ -1545,7 +1545,7 @@ export interface PartnerCentralAccount {
   paginateListConnections(
     args: ListConnectionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListConnectionsCommandOutput>;
+  ): ItemsPaginator<ListConnectionsCommandOutput, NonNullable<ListConnectionsCommandOutput["ConnectionSummaries"]>[number]>;
 
   /**
    * @see {@link ListPartnersCommand}
@@ -1556,7 +1556,7 @@ export interface PartnerCentralAccount {
   paginateListPartners(
     args: ListPartnersCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListPartnersCommandOutput>;
+  ): ItemsPaginator<ListPartnersCommandOutput, NonNullable<ListPartnersCommandOutput["PartnerSummaryList"]>[number]>;
 }
 
 /**

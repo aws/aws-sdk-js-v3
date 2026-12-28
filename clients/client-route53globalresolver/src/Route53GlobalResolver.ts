@@ -2,9 +2,9 @@
 import { createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
-  Paginator,
 } from "@smithy/types";
 
 import {
@@ -1278,7 +1278,7 @@ export interface Route53GlobalResolver {
   paginateListAccessSources(
     args?: ListAccessSourcesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListAccessSourcesCommandOutput>;
+  ): ItemsPaginator<ListAccessSourcesCommandOutput, NonNullable<ListAccessSourcesCommandOutput["accessSources"]>[number]>;
 
   /**
    * @see {@link ListAccessTokensCommand}
@@ -1289,7 +1289,7 @@ export interface Route53GlobalResolver {
   paginateListAccessTokens(
     args: ListAccessTokensCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListAccessTokensCommandOutput>;
+  ): ItemsPaginator<ListAccessTokensCommandOutput, NonNullable<ListAccessTokensCommandOutput["accessTokens"]>[number]>;
 
   /**
    * @see {@link ListCoreNetworkEndpointsCommand}
@@ -1300,7 +1300,7 @@ export interface Route53GlobalResolver {
   paginateListCoreNetworkEndpoints(
     args?: ListCoreNetworkEndpointsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListCoreNetworkEndpointsCommandOutput>;
+  ): ItemsPaginator<ListCoreNetworkEndpointsCommandOutput, NonNullable<ListCoreNetworkEndpointsCommandOutput["coreNetworkEndpoints"]>[number]>;
 
   /**
    * @see {@link ListDNSViewsCommand}
@@ -1311,7 +1311,7 @@ export interface Route53GlobalResolver {
   paginateListDNSViews(
     args: ListDNSViewsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListDNSViewsCommandOutput>;
+  ): ItemsPaginator<ListDNSViewsCommandOutput, NonNullable<ListDNSViewsCommandOutput["dnsViews"]>[number]>;
 
   /**
    * @see {@link ListFirewallDomainListsCommand}
@@ -1322,7 +1322,7 @@ export interface Route53GlobalResolver {
   paginateListFirewallDomainLists(
     args?: ListFirewallDomainListsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListFirewallDomainListsCommandOutput>;
+  ): ItemsPaginator<ListFirewallDomainListsCommandOutput, NonNullable<ListFirewallDomainListsCommandOutput["firewallDomainLists"]>[number]>;
 
   /**
    * @see {@link ListFirewallDomainsCommand}
@@ -1333,7 +1333,7 @@ export interface Route53GlobalResolver {
   paginateListFirewallDomains(
     args: ListFirewallDomainsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListFirewallDomainsCommandOutput>;
+  ): ItemsPaginator<ListFirewallDomainsCommandOutput, NonNullable<ListFirewallDomainsCommandOutput["domains"]>[number]>;
 
   /**
    * @see {@link ListFirewallRulesCommand}
@@ -1344,7 +1344,7 @@ export interface Route53GlobalResolver {
   paginateListFirewallRules(
     args: ListFirewallRulesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListFirewallRulesCommandOutput>;
+  ): ItemsPaginator<ListFirewallRulesCommandOutput, NonNullable<ListFirewallRulesCommandOutput["firewallRules"]>[number]>;
 
   /**
    * @see {@link ListGlobalResolversCommand}
@@ -1355,7 +1355,7 @@ export interface Route53GlobalResolver {
   paginateListGlobalResolvers(
     args?: ListGlobalResolversCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListGlobalResolversCommandOutput>;
+  ): ItemsPaginator<ListGlobalResolversCommandOutput, NonNullable<ListGlobalResolversCommandOutput["globalResolvers"]>[number]>;
 
   /**
    * @see {@link ListHostedZoneAssociationsCommand}
@@ -1366,7 +1366,7 @@ export interface Route53GlobalResolver {
   paginateListHostedZoneAssociations(
     args?: ListHostedZoneAssociationsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListHostedZoneAssociationsCommandOutput>;
+  ): ItemsPaginator<ListHostedZoneAssociationsCommandOutput, NonNullable<ListHostedZoneAssociationsCommandOutput["hostedZoneAssociations"]>[number]>;
 
   /**
    * @see {@link ListManagedFirewallDomainListsCommand}
@@ -1377,7 +1377,7 @@ export interface Route53GlobalResolver {
   paginateListManagedFirewallDomainLists(
     args: ListManagedFirewallDomainListsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListManagedFirewallDomainListsCommandOutput>;
+  ): ItemsPaginator<ListManagedFirewallDomainListsCommandOutput, NonNullable<ListManagedFirewallDomainListsCommandOutput["managedFirewallDomainLists"]>[number]>;
 
   /**
    * @see {@link ListSharedDNSViewsCommand}
@@ -1388,7 +1388,7 @@ export interface Route53GlobalResolver {
   paginateListSharedDNSViews(
     args?: ListSharedDNSViewsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListSharedDNSViewsCommandOutput>;
+  ): ItemsPaginator<ListSharedDNSViewsCommandOutput, NonNullable<ListSharedDNSViewsCommandOutput["dnsViews"]>[number]>;
 }
 
 /**

@@ -90,8 +90,8 @@
   },
   "dependencies": {
     "@aws-sdk/client-s3": "workspace:^3.1197.0",
-    "@smithy/core": "^3.43.2",
-    "@smithy/types": "^4.21.0",
+    "@smithy/core": "^3.44.0",
+    "@smithy/types": "^4.22.0",
     "buffer": "5.6.0",
     "events": "3.3.0",
     "stream-browserify": "3.0.0",

@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import { BedrockAgentCoreControlClient } from "../BedrockAgentCoreControlClient";
 import {
@@ -17,8 +17,9 @@ export const paginateListBrowserProfiles: (
   config: BedrockAgentCoreControlPaginationConfiguration,
   input: ListBrowserProfilesCommandInput,
   ...rest: any[]
-) => Paginator<ListBrowserProfilesCommandOutput> = createPaginator<
+) => ItemsPaginator<ListBrowserProfilesCommandOutput, NonNullable<ListBrowserProfilesCommandOutput["profileSummaries"]>[number]> = createPaginator<
   BedrockAgentCoreControlPaginationConfiguration,
   ListBrowserProfilesCommandInput,
-  ListBrowserProfilesCommandOutput
->(BedrockAgentCoreControlClient, ListBrowserProfilesCommand, "nextToken", "nextToken", "maxResults");
+  ListBrowserProfilesCommandOutput,
+  NonNullable<ListBrowserProfilesCommandOutput["profileSummaries"]>[number]
+>(BedrockAgentCoreControlClient, ListBrowserProfilesCommand, "nextToken", "nextToken", "maxResults", "profileSummaries");

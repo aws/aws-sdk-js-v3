@@ -2,9 +2,9 @@
 import { createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
-  Paginator,
 } from "@smithy/types";
 
 import { ArtifactClient } from "./ArtifactClient";
@@ -433,7 +433,7 @@ export interface Artifact {
   paginateListComplianceInquiries(
     args?: ListComplianceInquiriesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListComplianceInquiriesCommandOutput>;
+  ): ItemsPaginator<ListComplianceInquiriesCommandOutput, NonNullable<ListComplianceInquiriesCommandOutput["complianceInquiries"]>[number]>;
 
   /**
    * @see {@link ListComplianceInquiryQueriesCommand}
@@ -444,7 +444,7 @@ export interface Artifact {
   paginateListComplianceInquiryQueries(
     args: ListComplianceInquiryQueriesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListComplianceInquiryQueriesCommandOutput>;
+  ): ItemsPaginator<ListComplianceInquiryQueriesCommandOutput, NonNullable<ListComplianceInquiryQueriesCommandOutput["queries"]>[number]>;
 
   /**
    * @see {@link ListCustomerAgreementsCommand}
@@ -455,7 +455,7 @@ export interface Artifact {
   paginateListCustomerAgreements(
     args?: ListCustomerAgreementsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListCustomerAgreementsCommandOutput>;
+  ): ItemsPaginator<ListCustomerAgreementsCommandOutput, NonNullable<ListCustomerAgreementsCommandOutput["customerAgreements"]>[number]>;
 
   /**
    * @see {@link ListReportsCommand}
@@ -466,7 +466,7 @@ export interface Artifact {
   paginateListReports(
     args?: ListReportsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListReportsCommandOutput>;
+  ): ItemsPaginator<ListReportsCommandOutput, NonNullable<ListReportsCommandOutput["reports"]>[number]>;
 
   /**
    * @see {@link ListReportVersionsCommand}
@@ -477,7 +477,7 @@ export interface Artifact {
   paginateListReportVersions(
     args: ListReportVersionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListReportVersionsCommandOutput>;
+  ): ItemsPaginator<ListReportVersionsCommandOutput, NonNullable<ListReportVersionsCommandOutput["reports"]>[number]>;
 }
 
 /**

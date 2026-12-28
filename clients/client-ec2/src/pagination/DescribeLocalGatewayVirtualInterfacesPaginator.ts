@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   DescribeLocalGatewayVirtualInterfacesCommand,
@@ -17,8 +17,9 @@ export const paginateDescribeLocalGatewayVirtualInterfaces: (
   config: EC2PaginationConfiguration,
   input: DescribeLocalGatewayVirtualInterfacesCommandInput,
   ...rest: any[]
-) => Paginator<DescribeLocalGatewayVirtualInterfacesCommandOutput> = createPaginator<
+) => ItemsPaginator<DescribeLocalGatewayVirtualInterfacesCommandOutput, NonNullable<DescribeLocalGatewayVirtualInterfacesCommandOutput["LocalGatewayVirtualInterfaces"]>[number]> = createPaginator<
   EC2PaginationConfiguration,
   DescribeLocalGatewayVirtualInterfacesCommandInput,
-  DescribeLocalGatewayVirtualInterfacesCommandOutput
->(EC2Client, DescribeLocalGatewayVirtualInterfacesCommand, "NextToken", "NextToken", "MaxResults");
+  DescribeLocalGatewayVirtualInterfacesCommandOutput,
+  NonNullable<DescribeLocalGatewayVirtualInterfacesCommandOutput["LocalGatewayVirtualInterfaces"]>[number]
+>(EC2Client, DescribeLocalGatewayVirtualInterfacesCommand, "NextToken", "NextToken", "MaxResults", "LocalGatewayVirtualInterfaces");

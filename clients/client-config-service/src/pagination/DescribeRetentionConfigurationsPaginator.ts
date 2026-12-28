@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   DescribeRetentionConfigurationsCommand,
@@ -17,8 +17,9 @@ export const paginateDescribeRetentionConfigurations: (
   config: ConfigServicePaginationConfiguration,
   input: DescribeRetentionConfigurationsCommandInput,
   ...rest: any[]
-) => Paginator<DescribeRetentionConfigurationsCommandOutput> = createPaginator<
+) => ItemsPaginator<DescribeRetentionConfigurationsCommandOutput, NonNullable<DescribeRetentionConfigurationsCommandOutput["RetentionConfigurations"]>[number]> = createPaginator<
   ConfigServicePaginationConfiguration,
   DescribeRetentionConfigurationsCommandInput,
-  DescribeRetentionConfigurationsCommandOutput
->(ConfigServiceClient, DescribeRetentionConfigurationsCommand, "NextToken", "NextToken", "");
+  DescribeRetentionConfigurationsCommandOutput,
+  NonNullable<DescribeRetentionConfigurationsCommandOutput["RetentionConfigurations"]>[number]
+>(ConfigServiceClient, DescribeRetentionConfigurationsCommand, "NextToken", "NextToken", "", "RetentionConfigurations");

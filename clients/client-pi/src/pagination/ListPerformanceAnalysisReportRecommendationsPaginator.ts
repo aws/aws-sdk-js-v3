@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListPerformanceAnalysisReportRecommendationsCommand,
@@ -17,8 +17,9 @@ export const paginateListPerformanceAnalysisReportRecommendations: (
   config: PIPaginationConfiguration,
   input: ListPerformanceAnalysisReportRecommendationsCommandInput,
   ...rest: any[]
-) => Paginator<ListPerformanceAnalysisReportRecommendationsCommandOutput> = createPaginator<
+) => ItemsPaginator<ListPerformanceAnalysisReportRecommendationsCommandOutput, NonNullable<ListPerformanceAnalysisReportRecommendationsCommandOutput["Recommendations"]>[number]> = createPaginator<
   PIPaginationConfiguration,
   ListPerformanceAnalysisReportRecommendationsCommandInput,
-  ListPerformanceAnalysisReportRecommendationsCommandOutput
->(PIClient, ListPerformanceAnalysisReportRecommendationsCommand, "NextToken", "NextToken", "MaxResults");
+  ListPerformanceAnalysisReportRecommendationsCommandOutput,
+  NonNullable<ListPerformanceAnalysisReportRecommendationsCommandOutput["Recommendations"]>[number]
+>(PIClient, ListPerformanceAnalysisReportRecommendationsCommand, "NextToken", "NextToken", "MaxResults", "Recommendations");

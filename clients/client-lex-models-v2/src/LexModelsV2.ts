@@ -2,6 +2,7 @@
 import { type WaiterResult, createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
   Paginator,
@@ -2558,7 +2559,7 @@ export interface LexModelsV2 {
   paginateDescribeBotAnalyzerRecommendation(
     args: DescribeBotAnalyzerRecommendationCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeBotAnalyzerRecommendationCommandOutput>;
+  ): ItemsPaginator<DescribeBotAnalyzerRecommendationCommandOutput, NonNullable<DescribeBotAnalyzerRecommendationCommandOutput["botAnalyzerRecommendationList"]>[number]>;
 
   /**
    * @see {@link ListAggregatedUtterancesCommand}
@@ -2602,7 +2603,7 @@ export interface LexModelsV2 {
   paginateListBotAnalyzerHistory(
     args: ListBotAnalyzerHistoryCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListBotAnalyzerHistoryCommandOutput>;
+  ): ItemsPaginator<ListBotAnalyzerHistoryCommandOutput, NonNullable<ListBotAnalyzerHistoryCommandOutput["botAnalyzerHistoryList"]>[number]>;
 
   /**
    * @see {@link ListBotLocalesCommand}

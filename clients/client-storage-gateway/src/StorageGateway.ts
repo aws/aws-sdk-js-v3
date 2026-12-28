@@ -2,9 +2,9 @@
 import { createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
-  Paginator,
 } from "@smithy/types";
 
 import {
@@ -2287,7 +2287,7 @@ export interface StorageGateway {
   paginateDescribeTapeArchives(
     args?: DescribeTapeArchivesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeTapeArchivesCommandOutput>;
+  ): ItemsPaginator<DescribeTapeArchivesCommandOutput, NonNullable<DescribeTapeArchivesCommandOutput["TapeArchives"]>[number]>;
 
   /**
    * @see {@link DescribeTapeRecoveryPointsCommand}
@@ -2298,7 +2298,7 @@ export interface StorageGateway {
   paginateDescribeTapeRecoveryPoints(
     args: DescribeTapeRecoveryPointsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeTapeRecoveryPointsCommandOutput>;
+  ): ItemsPaginator<DescribeTapeRecoveryPointsCommandOutput, NonNullable<DescribeTapeRecoveryPointsCommandOutput["TapeRecoveryPointInfos"]>[number]>;
 
   /**
    * @see {@link DescribeTapesCommand}
@@ -2309,7 +2309,7 @@ export interface StorageGateway {
   paginateDescribeTapes(
     args: DescribeTapesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeTapesCommandOutput>;
+  ): ItemsPaginator<DescribeTapesCommandOutput, NonNullable<DescribeTapesCommandOutput["Tapes"]>[number]>;
 
   /**
    * @see {@link DescribeVTLDevicesCommand}
@@ -2320,7 +2320,7 @@ export interface StorageGateway {
   paginateDescribeVTLDevices(
     args: DescribeVTLDevicesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeVTLDevicesCommandOutput>;
+  ): ItemsPaginator<DescribeVTLDevicesCommandOutput, NonNullable<DescribeVTLDevicesCommandOutput["VTLDevices"]>[number]>;
 
   /**
    * @see {@link ListCacheReportsCommand}
@@ -2331,7 +2331,7 @@ export interface StorageGateway {
   paginateListCacheReports(
     args?: ListCacheReportsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListCacheReportsCommandOutput>;
+  ): ItemsPaginator<ListCacheReportsCommandOutput, NonNullable<ListCacheReportsCommandOutput["CacheReportList"]>[number]>;
 
   /**
    * @see {@link ListFileSharesCommand}
@@ -2342,7 +2342,7 @@ export interface StorageGateway {
   paginateListFileShares(
     args?: ListFileSharesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListFileSharesCommandOutput>;
+  ): ItemsPaginator<ListFileSharesCommandOutput, NonNullable<ListFileSharesCommandOutput["FileShareInfoList"]>[number]>;
 
   /**
    * @see {@link ListFileSystemAssociationsCommand}
@@ -2353,7 +2353,7 @@ export interface StorageGateway {
   paginateListFileSystemAssociations(
     args?: ListFileSystemAssociationsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListFileSystemAssociationsCommandOutput>;
+  ): ItemsPaginator<ListFileSystemAssociationsCommandOutput, NonNullable<ListFileSystemAssociationsCommandOutput["FileSystemAssociationSummaryList"]>[number]>;
 
   /**
    * @see {@link ListGatewaysCommand}
@@ -2364,7 +2364,7 @@ export interface StorageGateway {
   paginateListGateways(
     args?: ListGatewaysCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListGatewaysCommandOutput>;
+  ): ItemsPaginator<ListGatewaysCommandOutput, NonNullable<ListGatewaysCommandOutput["Gateways"]>[number]>;
 
   /**
    * @see {@link ListTagsForResourceCommand}
@@ -2375,7 +2375,7 @@ export interface StorageGateway {
   paginateListTagsForResource(
     args: ListTagsForResourceCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListTagsForResourceCommandOutput>;
+  ): ItemsPaginator<ListTagsForResourceCommandOutput, NonNullable<ListTagsForResourceCommandOutput["Tags"]>[number]>;
 
   /**
    * @see {@link ListTapePoolsCommand}
@@ -2386,7 +2386,7 @@ export interface StorageGateway {
   paginateListTapePools(
     args?: ListTapePoolsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListTapePoolsCommandOutput>;
+  ): ItemsPaginator<ListTapePoolsCommandOutput, NonNullable<ListTapePoolsCommandOutput["PoolInfos"]>[number]>;
 
   /**
    * @see {@link ListTapesCommand}
@@ -2397,7 +2397,7 @@ export interface StorageGateway {
   paginateListTapes(
     args?: ListTapesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListTapesCommandOutput>;
+  ): ItemsPaginator<ListTapesCommandOutput, NonNullable<ListTapesCommandOutput["TapeInfos"]>[number]>;
 
   /**
    * @see {@link ListVolumesCommand}
@@ -2408,7 +2408,7 @@ export interface StorageGateway {
   paginateListVolumes(
     args?: ListVolumesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListVolumesCommandOutput>;
+  ): ItemsPaginator<ListVolumesCommandOutput, NonNullable<ListVolumesCommandOutput["VolumeInfos"]>[number]>;
 }
 
 /**

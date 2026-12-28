@@ -2,9 +2,9 @@
 import { createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
-  Paginator,
 } from "@smithy/types";
 
 import { AppIntegrationsClient } from "./AppIntegrationsClient";
@@ -575,7 +575,7 @@ export interface AppIntegrations {
   paginateListApplicationAssociations(
     args: ListApplicationAssociationsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListApplicationAssociationsCommandOutput>;
+  ): ItemsPaginator<ListApplicationAssociationsCommandOutput, NonNullable<ListApplicationAssociationsCommandOutput["ApplicationAssociations"]>[number]>;
 
   /**
    * @see {@link ListApplicationsCommand}
@@ -586,7 +586,7 @@ export interface AppIntegrations {
   paginateListApplications(
     args?: ListApplicationsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListApplicationsCommandOutput>;
+  ): ItemsPaginator<ListApplicationsCommandOutput, NonNullable<ListApplicationsCommandOutput["Applications"]>[number]>;
 
   /**
    * @see {@link ListDataIntegrationAssociationsCommand}
@@ -597,7 +597,7 @@ export interface AppIntegrations {
   paginateListDataIntegrationAssociations(
     args: ListDataIntegrationAssociationsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListDataIntegrationAssociationsCommandOutput>;
+  ): ItemsPaginator<ListDataIntegrationAssociationsCommandOutput, NonNullable<ListDataIntegrationAssociationsCommandOutput["DataIntegrationAssociations"]>[number]>;
 
   /**
    * @see {@link ListDataIntegrationsCommand}
@@ -608,7 +608,7 @@ export interface AppIntegrations {
   paginateListDataIntegrations(
     args?: ListDataIntegrationsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListDataIntegrationsCommandOutput>;
+  ): ItemsPaginator<ListDataIntegrationsCommandOutput, NonNullable<ListDataIntegrationsCommandOutput["DataIntegrations"]>[number]>;
 
   /**
    * @see {@link ListEventIntegrationAssociationsCommand}
@@ -619,7 +619,7 @@ export interface AppIntegrations {
   paginateListEventIntegrationAssociations(
     args: ListEventIntegrationAssociationsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListEventIntegrationAssociationsCommandOutput>;
+  ): ItemsPaginator<ListEventIntegrationAssociationsCommandOutput, NonNullable<ListEventIntegrationAssociationsCommandOutput["EventIntegrationAssociations"]>[number]>;
 
   /**
    * @see {@link ListEventIntegrationsCommand}
@@ -630,7 +630,7 @@ export interface AppIntegrations {
   paginateListEventIntegrations(
     args?: ListEventIntegrationsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListEventIntegrationsCommandOutput>;
+  ): ItemsPaginator<ListEventIntegrationsCommandOutput, NonNullable<ListEventIntegrationsCommandOutput["EventIntegrations"]>[number]>;
 }
 
 /**

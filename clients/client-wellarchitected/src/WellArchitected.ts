@@ -2,6 +2,7 @@
 import { type WaiterResult, createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
   Paginator,
@@ -2683,7 +2684,7 @@ export interface WellArchitected {
   paginateListAgentContexts(
     args: ListAgentContextsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListAgentContextsCommandOutput>;
+  ): ItemsPaginator<ListAgentContextsCommandOutput, NonNullable<ListAgentContextsCommandOutput["items"]>[number]>;
 
   /**
    * @see {@link ListAgentGoalsCommand}
@@ -2694,7 +2695,7 @@ export interface WellArchitected {
   paginateListAgentGoals(
     args: ListAgentGoalsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListAgentGoalsCommandOutput>;
+  ): ItemsPaginator<ListAgentGoalsCommandOutput, NonNullable<ListAgentGoalsCommandOutput["items"]>[number]>;
 
   /**
    * @see {@link ListAgentOrganizationalReportsCommand}
@@ -2705,7 +2706,7 @@ export interface WellArchitected {
   paginateListAgentOrganizationalReports(
     args?: ListAgentOrganizationalReportsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListAgentOrganizationalReportsCommandOutput>;
+  ): ItemsPaginator<ListAgentOrganizationalReportsCommandOutput, NonNullable<ListAgentOrganizationalReportsCommandOutput["items"]>[number]>;
 
   /**
    * @see {@link ListAgentProfilesCommand}
@@ -2716,7 +2717,7 @@ export interface WellArchitected {
   paginateListAgentProfiles(
     args?: ListAgentProfilesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListAgentProfilesCommandOutput>;
+  ): ItemsPaginator<ListAgentProfilesCommandOutput, NonNullable<ListAgentProfilesCommandOutput["items"]>[number]>;
 
   /**
    * @see {@link ListAgentRecommendationGenerationsCommand}
@@ -2727,7 +2728,7 @@ export interface WellArchitected {
   paginateListAgentRecommendationGenerations(
     args: ListAgentRecommendationGenerationsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListAgentRecommendationGenerationsCommandOutput>;
+  ): ItemsPaginator<ListAgentRecommendationGenerationsCommandOutput, NonNullable<ListAgentRecommendationGenerationsCommandOutput["items"]>[number]>;
 
   /**
    * @see {@link ListAgentRecommendationItemsCommand}
@@ -2738,7 +2739,7 @@ export interface WellArchitected {
   paginateListAgentRecommendationItems(
     args: ListAgentRecommendationItemsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListAgentRecommendationItemsCommandOutput>;
+  ): ItemsPaginator<ListAgentRecommendationItemsCommandOutput, NonNullable<ListAgentRecommendationItemsCommandOutput["items"]>[number]>;
 
   /**
    * @see {@link ListAgentRecommendationsCommand}
@@ -2749,7 +2750,7 @@ export interface WellArchitected {
   paginateListAgentRecommendations(
     args: ListAgentRecommendationsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListAgentRecommendationsCommandOutput>;
+  ): ItemsPaginator<ListAgentRecommendationsCommandOutput, NonNullable<ListAgentRecommendationsCommandOutput["items"]>[number]>;
 
   /**
    * @see {@link ListAnswersCommand}

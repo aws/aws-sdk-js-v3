@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListProcurementPortalSuppliersCommand,
@@ -17,8 +17,9 @@ export const paginateListProcurementPortalSuppliers: (
   config: InvoicingPaginationConfiguration,
   input: ListProcurementPortalSuppliersCommandInput,
   ...rest: any[]
-) => Paginator<ListProcurementPortalSuppliersCommandOutput> = createPaginator<
+) => ItemsPaginator<ListProcurementPortalSuppliersCommandOutput, NonNullable<ListProcurementPortalSuppliersCommandOutput["ProcurementPortalSuppliers"]>[number]> = createPaginator<
   InvoicingPaginationConfiguration,
   ListProcurementPortalSuppliersCommandInput,
-  ListProcurementPortalSuppliersCommandOutput
->(InvoicingClient, ListProcurementPortalSuppliersCommand, "NextToken", "NextToken", "MaxResults");
+  ListProcurementPortalSuppliersCommandOutput,
+  NonNullable<ListProcurementPortalSuppliersCommandOutput["ProcurementPortalSuppliers"]>[number]
+>(InvoicingClient, ListProcurementPortalSuppliersCommand, "NextToken", "NextToken", "MaxResults", "ProcurementPortalSuppliers");

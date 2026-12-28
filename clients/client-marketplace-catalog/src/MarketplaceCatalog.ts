@@ -2,9 +2,9 @@
 import { createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
-  Paginator,
 } from "@smithy/types";
 
 import {
@@ -407,7 +407,7 @@ export interface MarketplaceCatalog {
   paginateDescribeAssessment(
     args: DescribeAssessmentCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeAssessmentCommandOutput>;
+  ): ItemsPaginator<DescribeAssessmentCommandOutput, NonNullable<DescribeAssessmentCommandOutput["ControlAssessments"]>[number]>;
 
   /**
    * @see {@link ListAssessmentsCommand}
@@ -418,7 +418,7 @@ export interface MarketplaceCatalog {
   paginateListAssessments(
     args: ListAssessmentsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListAssessmentsCommandOutput>;
+  ): ItemsPaginator<ListAssessmentsCommandOutput, NonNullable<ListAssessmentsCommandOutput["AssessmentSummaryList"]>[number]>;
 
   /**
    * @see {@link ListChangeSetsCommand}
@@ -429,7 +429,7 @@ export interface MarketplaceCatalog {
   paginateListChangeSets(
     args: ListChangeSetsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListChangeSetsCommandOutput>;
+  ): ItemsPaginator<ListChangeSetsCommandOutput, NonNullable<ListChangeSetsCommandOutput["ChangeSetSummaryList"]>[number]>;
 
   /**
    * @see {@link ListEntitiesCommand}
@@ -440,7 +440,7 @@ export interface MarketplaceCatalog {
   paginateListEntities(
     args: ListEntitiesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListEntitiesCommandOutput>;
+  ): ItemsPaginator<ListEntitiesCommandOutput, NonNullable<ListEntitiesCommandOutput["EntitySummaryList"]>[number]>;
 }
 
 /**

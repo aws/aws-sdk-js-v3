@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListProxyVersionsCommand,
@@ -17,8 +17,9 @@ export const paginateListProxyVersions: (
   config: ELBProxyPaginationConfiguration,
   input: ListProxyVersionsCommandInput,
   ...rest: any[]
-) => Paginator<ListProxyVersionsCommandOutput> = createPaginator<
+) => ItemsPaginator<ListProxyVersionsCommandOutput, NonNullable<ListProxyVersionsCommandOutput["items"]>[number]> = createPaginator<
   ELBProxyPaginationConfiguration,
   ListProxyVersionsCommandInput,
-  ListProxyVersionsCommandOutput
->(ELBProxyClient, ListProxyVersionsCommand, "nextToken", "nextToken", "maxResults");
+  ListProxyVersionsCommandOutput,
+  NonNullable<ListProxyVersionsCommandOutput["items"]>[number]
+>(ELBProxyClient, ListProxyVersionsCommand, "nextToken", "nextToken", "maxResults", "items");

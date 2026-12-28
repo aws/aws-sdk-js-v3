@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListWorkspaceServiceAccountTokensCommand,
@@ -17,8 +17,9 @@ export const paginateListWorkspaceServiceAccountTokens: (
   config: GrafanaPaginationConfiguration,
   input: ListWorkspaceServiceAccountTokensCommandInput,
   ...rest: any[]
-) => Paginator<ListWorkspaceServiceAccountTokensCommandOutput> = createPaginator<
+) => ItemsPaginator<ListWorkspaceServiceAccountTokensCommandOutput, NonNullable<ListWorkspaceServiceAccountTokensCommandOutput["serviceAccountTokens"]>[number]> = createPaginator<
   GrafanaPaginationConfiguration,
   ListWorkspaceServiceAccountTokensCommandInput,
-  ListWorkspaceServiceAccountTokensCommandOutput
->(GrafanaClient, ListWorkspaceServiceAccountTokensCommand, "nextToken", "nextToken", "maxResults");
+  ListWorkspaceServiceAccountTokensCommandOutput,
+  NonNullable<ListWorkspaceServiceAccountTokensCommandOutput["serviceAccountTokens"]>[number]
+>(GrafanaClient, ListWorkspaceServiceAccountTokensCommand, "nextToken", "nextToken", "maxResults", "serviceAccountTokens");

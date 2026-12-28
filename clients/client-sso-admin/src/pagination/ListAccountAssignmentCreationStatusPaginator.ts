@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListAccountAssignmentCreationStatusCommand,
@@ -17,8 +17,9 @@ export const paginateListAccountAssignmentCreationStatus: (
   config: SSOAdminPaginationConfiguration,
   input: ListAccountAssignmentCreationStatusCommandInput,
   ...rest: any[]
-) => Paginator<ListAccountAssignmentCreationStatusCommandOutput> = createPaginator<
+) => ItemsPaginator<ListAccountAssignmentCreationStatusCommandOutput, NonNullable<ListAccountAssignmentCreationStatusCommandOutput["AccountAssignmentsCreationStatus"]>[number]> = createPaginator<
   SSOAdminPaginationConfiguration,
   ListAccountAssignmentCreationStatusCommandInput,
-  ListAccountAssignmentCreationStatusCommandOutput
->(SSOAdminClient, ListAccountAssignmentCreationStatusCommand, "NextToken", "NextToken", "MaxResults");
+  ListAccountAssignmentCreationStatusCommandOutput,
+  NonNullable<ListAccountAssignmentCreationStatusCommandOutput["AccountAssignmentsCreationStatus"]>[number]
+>(SSOAdminClient, ListAccountAssignmentCreationStatusCommand, "NextToken", "NextToken", "MaxResults", "AccountAssignmentsCreationStatus");

@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListFailoverSlateConfigurationsCommand,
@@ -17,8 +17,9 @@ export const paginateListFailoverSlateConfigurations: (
   config: IvsPaginationConfiguration,
   input: ListFailoverSlateConfigurationsCommandInput,
   ...rest: any[]
-) => Paginator<ListFailoverSlateConfigurationsCommandOutput> = createPaginator<
+) => ItemsPaginator<ListFailoverSlateConfigurationsCommandOutput, NonNullable<ListFailoverSlateConfigurationsCommandOutput["failoverSlateConfigurations"]>[number]> = createPaginator<
   IvsPaginationConfiguration,
   ListFailoverSlateConfigurationsCommandInput,
-  ListFailoverSlateConfigurationsCommandOutput
->(IvsClient, ListFailoverSlateConfigurationsCommand, "nextToken", "nextToken", "maxResults");
+  ListFailoverSlateConfigurationsCommandOutput,
+  NonNullable<ListFailoverSlateConfigurationsCommandOutput["failoverSlateConfigurations"]>[number]
+>(IvsClient, ListFailoverSlateConfigurationsCommand, "nextToken", "nextToken", "maxResults", "failoverSlateConfigurations");

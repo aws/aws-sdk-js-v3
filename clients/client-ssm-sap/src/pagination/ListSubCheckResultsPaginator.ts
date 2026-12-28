@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListSubCheckResultsCommand,
@@ -17,8 +17,9 @@ export const paginateListSubCheckResults: (
   config: SsmSapPaginationConfiguration,
   input: ListSubCheckResultsCommandInput,
   ...rest: any[]
-) => Paginator<ListSubCheckResultsCommandOutput> = createPaginator<
+) => ItemsPaginator<ListSubCheckResultsCommandOutput, NonNullable<ListSubCheckResultsCommandOutput["SubCheckResults"]>[number]> = createPaginator<
   SsmSapPaginationConfiguration,
   ListSubCheckResultsCommandInput,
-  ListSubCheckResultsCommandOutput
->(SsmSapClient, ListSubCheckResultsCommand, "NextToken", "NextToken", "MaxResults");
+  ListSubCheckResultsCommandOutput,
+  NonNullable<ListSubCheckResultsCommandOutput["SubCheckResults"]>[number]
+>(SsmSapClient, ListSubCheckResultsCommand, "NextToken", "NextToken", "MaxResults", "SubCheckResults");

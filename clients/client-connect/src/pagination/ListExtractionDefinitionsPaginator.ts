@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListExtractionDefinitionsCommand,
@@ -17,8 +17,9 @@ export const paginateListExtractionDefinitions: (
   config: ConnectPaginationConfiguration,
   input: ListExtractionDefinitionsCommandInput,
   ...rest: any[]
-) => Paginator<ListExtractionDefinitionsCommandOutput> = createPaginator<
+) => ItemsPaginator<ListExtractionDefinitionsCommandOutput, NonNullable<ListExtractionDefinitionsCommandOutput["ExtractionDefinitionSummaryList"]>[number]> = createPaginator<
   ConnectPaginationConfiguration,
   ListExtractionDefinitionsCommandInput,
-  ListExtractionDefinitionsCommandOutput
->(ConnectClient, ListExtractionDefinitionsCommand, "NextToken", "NextToken", "MaxResults");
+  ListExtractionDefinitionsCommandOutput,
+  NonNullable<ListExtractionDefinitionsCommandOutput["ExtractionDefinitionSummaryList"]>[number]
+>(ConnectClient, ListExtractionDefinitionsCommand, "NextToken", "NextToken", "MaxResults", "ExtractionDefinitionSummaryList");

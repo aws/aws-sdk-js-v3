@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListTriggersCommand,
@@ -17,8 +17,9 @@ export const paginateListTriggers: (
   config: GluePaginationConfiguration,
   input: ListTriggersCommandInput,
   ...rest: any[]
-) => Paginator<ListTriggersCommandOutput> = createPaginator<
+) => ItemsPaginator<ListTriggersCommandOutput, NonNullable<ListTriggersCommandOutput["TriggerNames"]>[number]> = createPaginator<
   GluePaginationConfiguration,
   ListTriggersCommandInput,
-  ListTriggersCommandOutput
->(GlueClient, ListTriggersCommand, "NextToken", "NextToken", "MaxResults");
+  ListTriggersCommandOutput,
+  NonNullable<ListTriggersCommandOutput["TriggerNames"]>[number]
+>(GlueClient, ListTriggersCommand, "NextToken", "NextToken", "MaxResults", "TriggerNames");

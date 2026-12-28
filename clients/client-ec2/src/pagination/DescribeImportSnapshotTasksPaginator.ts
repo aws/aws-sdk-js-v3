@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   DescribeImportSnapshotTasksCommand,
@@ -17,8 +17,9 @@ export const paginateDescribeImportSnapshotTasks: (
   config: EC2PaginationConfiguration,
   input: DescribeImportSnapshotTasksCommandInput,
   ...rest: any[]
-) => Paginator<DescribeImportSnapshotTasksCommandOutput> = createPaginator<
+) => ItemsPaginator<DescribeImportSnapshotTasksCommandOutput, NonNullable<DescribeImportSnapshotTasksCommandOutput["ImportSnapshotTasks"]>[number]> = createPaginator<
   EC2PaginationConfiguration,
   DescribeImportSnapshotTasksCommandInput,
-  DescribeImportSnapshotTasksCommandOutput
->(EC2Client, DescribeImportSnapshotTasksCommand, "NextToken", "NextToken", "MaxResults");
+  DescribeImportSnapshotTasksCommandOutput,
+  NonNullable<DescribeImportSnapshotTasksCommandOutput["ImportSnapshotTasks"]>[number]
+>(EC2Client, DescribeImportSnapshotTasksCommand, "NextToken", "NextToken", "MaxResults", "ImportSnapshotTasks");

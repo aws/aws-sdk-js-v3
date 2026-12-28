@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   DescribeCapacityReservationsCommand,
@@ -17,8 +17,9 @@ export const paginateDescribeCapacityReservations: (
   config: EC2PaginationConfiguration,
   input: DescribeCapacityReservationsCommandInput,
   ...rest: any[]
-) => Paginator<DescribeCapacityReservationsCommandOutput> = createPaginator<
+) => ItemsPaginator<DescribeCapacityReservationsCommandOutput, NonNullable<DescribeCapacityReservationsCommandOutput["CapacityReservations"]>[number]> = createPaginator<
   EC2PaginationConfiguration,
   DescribeCapacityReservationsCommandInput,
-  DescribeCapacityReservationsCommandOutput
->(EC2Client, DescribeCapacityReservationsCommand, "NextToken", "NextToken", "MaxResults");
+  DescribeCapacityReservationsCommandOutput,
+  NonNullable<DescribeCapacityReservationsCommandOutput["CapacityReservations"]>[number]
+>(EC2Client, DescribeCapacityReservationsCommand, "NextToken", "NextToken", "MaxResults", "CapacityReservations");

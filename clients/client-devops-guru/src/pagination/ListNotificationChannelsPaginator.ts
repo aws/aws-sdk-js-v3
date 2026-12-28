@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListNotificationChannelsCommand,
@@ -17,8 +17,9 @@ export const paginateListNotificationChannels: (
   config: DevOpsGuruPaginationConfiguration,
   input: ListNotificationChannelsCommandInput,
   ...rest: any[]
-) => Paginator<ListNotificationChannelsCommandOutput> = createPaginator<
+) => ItemsPaginator<ListNotificationChannelsCommandOutput, NonNullable<ListNotificationChannelsCommandOutput["Channels"]>[number]> = createPaginator<
   DevOpsGuruPaginationConfiguration,
   ListNotificationChannelsCommandInput,
-  ListNotificationChannelsCommandOutput
->(DevOpsGuruClient, ListNotificationChannelsCommand, "NextToken", "NextToken", "");
+  ListNotificationChannelsCommandOutput,
+  NonNullable<ListNotificationChannelsCommandOutput["Channels"]>[number]
+>(DevOpsGuruClient, ListNotificationChannelsCommand, "NextToken", "NextToken", "", "Channels");

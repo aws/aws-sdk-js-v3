@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import { ListAlertsCommand, ListAlertsCommandInput, ListAlertsCommandOutput } from "../commands/ListAlertsCommand";
 import { MediaLiveClient } from "../MediaLiveClient";
@@ -13,8 +13,9 @@ export const paginateListAlerts: (
   config: MediaLivePaginationConfiguration,
   input: ListAlertsCommandInput,
   ...rest: any[]
-) => Paginator<ListAlertsCommandOutput> = createPaginator<
+) => ItemsPaginator<ListAlertsCommandOutput, NonNullable<ListAlertsCommandOutput["Alerts"]>[number]> = createPaginator<
   MediaLivePaginationConfiguration,
   ListAlertsCommandInput,
-  ListAlertsCommandOutput
->(MediaLiveClient, ListAlertsCommand, "NextToken", "NextToken", "MaxResults");
+  ListAlertsCommandOutput,
+  NonNullable<ListAlertsCommandOutput["Alerts"]>[number]
+>(MediaLiveClient, ListAlertsCommand, "NextToken", "NextToken", "MaxResults", "Alerts");

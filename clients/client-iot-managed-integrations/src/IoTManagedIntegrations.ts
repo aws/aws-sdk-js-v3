@@ -2,9 +2,9 @@
 import { createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
-  Paginator,
 } from "@smithy/types";
 
 import {
@@ -1993,7 +1993,7 @@ export interface IoTManagedIntegrations {
   paginateListAccountAssociations(
     args?: ListAccountAssociationsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListAccountAssociationsCommandOutput>;
+  ): ItemsPaginator<ListAccountAssociationsCommandOutput, NonNullable<ListAccountAssociationsCommandOutput["Items"]>[number]>;
 
   /**
    * @see {@link ListCloudConnectorsCommand}
@@ -2004,7 +2004,7 @@ export interface IoTManagedIntegrations {
   paginateListCloudConnectors(
     args?: ListCloudConnectorsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListCloudConnectorsCommandOutput>;
+  ): ItemsPaginator<ListCloudConnectorsCommandOutput, NonNullable<ListCloudConnectorsCommandOutput["Items"]>[number]>;
 
   /**
    * @see {@link ListConnectorDestinationsCommand}
@@ -2015,7 +2015,7 @@ export interface IoTManagedIntegrations {
   paginateListConnectorDestinations(
     args?: ListConnectorDestinationsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListConnectorDestinationsCommandOutput>;
+  ): ItemsPaginator<ListConnectorDestinationsCommandOutput, NonNullable<ListConnectorDestinationsCommandOutput["ConnectorDestinationList"]>[number]>;
 
   /**
    * @see {@link ListCredentialLockersCommand}
@@ -2026,7 +2026,7 @@ export interface IoTManagedIntegrations {
   paginateListCredentialLockers(
     args?: ListCredentialLockersCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListCredentialLockersCommandOutput>;
+  ): ItemsPaginator<ListCredentialLockersCommandOutput, NonNullable<ListCredentialLockersCommandOutput["Items"]>[number]>;
 
   /**
    * @see {@link ListDestinationsCommand}
@@ -2037,7 +2037,7 @@ export interface IoTManagedIntegrations {
   paginateListDestinations(
     args?: ListDestinationsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListDestinationsCommandOutput>;
+  ): ItemsPaginator<ListDestinationsCommandOutput, NonNullable<ListDestinationsCommandOutput["DestinationList"]>[number]>;
 
   /**
    * @see {@link ListDeviceDiscoveriesCommand}
@@ -2048,7 +2048,7 @@ export interface IoTManagedIntegrations {
   paginateListDeviceDiscoveries(
     args?: ListDeviceDiscoveriesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListDeviceDiscoveriesCommandOutput>;
+  ): ItemsPaginator<ListDeviceDiscoveriesCommandOutput, NonNullable<ListDeviceDiscoveriesCommandOutput["Items"]>[number]>;
 
   /**
    * @see {@link ListDiscoveredDevicesCommand}
@@ -2059,7 +2059,7 @@ export interface IoTManagedIntegrations {
   paginateListDiscoveredDevices(
     args: ListDiscoveredDevicesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListDiscoveredDevicesCommandOutput>;
+  ): ItemsPaginator<ListDiscoveredDevicesCommandOutput, NonNullable<ListDiscoveredDevicesCommandOutput["Items"]>[number]>;
 
   /**
    * @see {@link ListEventLogConfigurationsCommand}
@@ -2070,7 +2070,7 @@ export interface IoTManagedIntegrations {
   paginateListEventLogConfigurations(
     args?: ListEventLogConfigurationsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListEventLogConfigurationsCommandOutput>;
+  ): ItemsPaginator<ListEventLogConfigurationsCommandOutput, NonNullable<ListEventLogConfigurationsCommandOutput["EventLogConfigurationList"]>[number]>;
 
   /**
    * @see {@link ListManagedThingAccountAssociationsCommand}
@@ -2081,7 +2081,7 @@ export interface IoTManagedIntegrations {
   paginateListManagedThingAccountAssociations(
     args?: ListManagedThingAccountAssociationsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListManagedThingAccountAssociationsCommandOutput>;
+  ): ItemsPaginator<ListManagedThingAccountAssociationsCommandOutput, NonNullable<ListManagedThingAccountAssociationsCommandOutput["Items"]>[number]>;
 
   /**
    * @see {@link ListManagedThingsCommand}
@@ -2092,7 +2092,7 @@ export interface IoTManagedIntegrations {
   paginateListManagedThings(
     args?: ListManagedThingsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListManagedThingsCommandOutput>;
+  ): ItemsPaginator<ListManagedThingsCommandOutput, NonNullable<ListManagedThingsCommandOutput["Items"]>[number]>;
 
   /**
    * @see {@link ListManagedThingSchemasCommand}
@@ -2103,7 +2103,7 @@ export interface IoTManagedIntegrations {
   paginateListManagedThingSchemas(
     args: ListManagedThingSchemasCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListManagedThingSchemasCommandOutput>;
+  ): ItemsPaginator<ListManagedThingSchemasCommandOutput, NonNullable<ListManagedThingSchemasCommandOutput["Items"]>[number]>;
 
   /**
    * @see {@link ListNotificationConfigurationsCommand}
@@ -2114,7 +2114,7 @@ export interface IoTManagedIntegrations {
   paginateListNotificationConfigurations(
     args?: ListNotificationConfigurationsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListNotificationConfigurationsCommandOutput>;
+  ): ItemsPaginator<ListNotificationConfigurationsCommandOutput, NonNullable<ListNotificationConfigurationsCommandOutput["NotificationConfigurationList"]>[number]>;
 
   /**
    * @see {@link ListOtaTaskConfigurationsCommand}
@@ -2125,7 +2125,7 @@ export interface IoTManagedIntegrations {
   paginateListOtaTaskConfigurations(
     args?: ListOtaTaskConfigurationsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListOtaTaskConfigurationsCommandOutput>;
+  ): ItemsPaginator<ListOtaTaskConfigurationsCommandOutput, NonNullable<ListOtaTaskConfigurationsCommandOutput["Items"]>[number]>;
 
   /**
    * @see {@link ListOtaTaskExecutionsCommand}
@@ -2136,7 +2136,7 @@ export interface IoTManagedIntegrations {
   paginateListOtaTaskExecutions(
     args: ListOtaTaskExecutionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListOtaTaskExecutionsCommandOutput>;
+  ): ItemsPaginator<ListOtaTaskExecutionsCommandOutput, NonNullable<ListOtaTaskExecutionsCommandOutput["ExecutionSummaries"]>[number]>;
 
   /**
    * @see {@link ListOtaTasksCommand}
@@ -2147,7 +2147,7 @@ export interface IoTManagedIntegrations {
   paginateListOtaTasks(
     args?: ListOtaTasksCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListOtaTasksCommandOutput>;
+  ): ItemsPaginator<ListOtaTasksCommandOutput, NonNullable<ListOtaTasksCommandOutput["Tasks"]>[number]>;
 
   /**
    * @see {@link ListProvisioningProfilesCommand}
@@ -2158,7 +2158,7 @@ export interface IoTManagedIntegrations {
   paginateListProvisioningProfiles(
     args?: ListProvisioningProfilesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListProvisioningProfilesCommandOutput>;
+  ): ItemsPaginator<ListProvisioningProfilesCommandOutput, NonNullable<ListProvisioningProfilesCommandOutput["Items"]>[number]>;
 
   /**
    * @see {@link ListSchemaVersionsCommand}
@@ -2169,7 +2169,7 @@ export interface IoTManagedIntegrations {
   paginateListSchemaVersions(
     args: ListSchemaVersionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListSchemaVersionsCommandOutput>;
+  ): ItemsPaginator<ListSchemaVersionsCommandOutput, NonNullable<ListSchemaVersionsCommandOutput["Items"]>[number]>;
 }
 
 /**

@@ -2,6 +2,7 @@
 import { createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
   Paginator,
@@ -7651,7 +7652,7 @@ export interface QuickSight {
   paginateDescribeFolderPermissions(
     args: DescribeFolderPermissionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeFolderPermissionsCommandOutput>;
+  ): ItemsPaginator<DescribeFolderPermissionsCommandOutput, NonNullable<DescribeFolderPermissionsCommandOutput["Permissions"]>[number]>;
 
   /**
    * @see {@link DescribeFolderResolvedPermissionsCommand}
@@ -7662,7 +7663,7 @@ export interface QuickSight {
   paginateDescribeFolderResolvedPermissions(
     args: DescribeFolderResolvedPermissionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeFolderResolvedPermissionsCommandOutput>;
+  ): ItemsPaginator<DescribeFolderResolvedPermissionsCommandOutput, NonNullable<DescribeFolderResolvedPermissionsCommandOutput["Permissions"]>[number]>;
 
   /**
    * @see {@link ListAccessControlApplicationsCommand}
@@ -7673,7 +7674,7 @@ export interface QuickSight {
   paginateListAccessControlApplications(
     args: ListAccessControlApplicationsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListAccessControlApplicationsCommandOutput>;
+  ): ItemsPaginator<ListAccessControlApplicationsCommandOutput, NonNullable<ListAccessControlApplicationsCommandOutput["AccessControlApplications"]>[number]>;
 
   /**
    * @see {@link ListActionConnectorsCommand}
@@ -7684,7 +7685,7 @@ export interface QuickSight {
   paginateListActionConnectors(
     args: ListActionConnectorsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListActionConnectorsCommandOutput>;
+  ): ItemsPaginator<ListActionConnectorsCommandOutput, NonNullable<ListActionConnectorsCommandOutput["ActionConnectorSummaries"]>[number]>;
 
   /**
    * @see {@link ListAnalysesCommand}
@@ -7695,7 +7696,7 @@ export interface QuickSight {
   paginateListAnalyses(
     args: ListAnalysesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListAnalysesCommandOutput>;
+  ): ItemsPaginator<ListAnalysesCommandOutput, NonNullable<ListAnalysesCommandOutput["AnalysisSummaryList"]>[number]>;
 
   /**
    * @see {@link ListApprovalPoliciesCommand}
@@ -7706,7 +7707,7 @@ export interface QuickSight {
   paginateListApprovalPolicies(
     args?: ListApprovalPoliciesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListApprovalPoliciesCommandOutput>;
+  ): ItemsPaginator<ListApprovalPoliciesCommandOutput, NonNullable<ListApprovalPoliciesCommandOutput["Policies"]>[number]>;
 
   /**
    * @see {@link ListAppsCommand}
@@ -7717,7 +7718,7 @@ export interface QuickSight {
   paginateListApps(
     args: ListAppsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListAppsCommandOutput>;
+  ): ItemsPaginator<ListAppsCommandOutput, NonNullable<ListAppsCommandOutput["AppSummaryList"]>[number]>;
 
   /**
    * @see {@link ListAssetBundleExportJobsCommand}
@@ -7728,7 +7729,7 @@ export interface QuickSight {
   paginateListAssetBundleExportJobs(
     args: ListAssetBundleExportJobsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListAssetBundleExportJobsCommandOutput>;
+  ): ItemsPaginator<ListAssetBundleExportJobsCommandOutput, NonNullable<ListAssetBundleExportJobsCommandOutput["AssetBundleExportJobSummaryList"]>[number]>;
 
   /**
    * @see {@link ListAssetBundleImportJobsCommand}
@@ -7739,7 +7740,7 @@ export interface QuickSight {
   paginateListAssetBundleImportJobs(
     args: ListAssetBundleImportJobsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListAssetBundleImportJobsCommandOutput>;
+  ): ItemsPaginator<ListAssetBundleImportJobsCommandOutput, NonNullable<ListAssetBundleImportJobsCommandOutput["AssetBundleImportJobSummaryList"]>[number]>;
 
   /**
    * @see {@link ListBrandsCommand}
@@ -7750,7 +7751,7 @@ export interface QuickSight {
   paginateListBrands(
     args: ListBrandsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListBrandsCommandOutput>;
+  ): ItemsPaginator<ListBrandsCommandOutput, NonNullable<ListBrandsCommandOutput["Brands"]>[number]>;
 
   /**
    * @see {@link ListCustomPermissionsCommand}
@@ -7761,7 +7762,7 @@ export interface QuickSight {
   paginateListCustomPermissions(
     args: ListCustomPermissionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListCustomPermissionsCommandOutput>;
+  ): ItemsPaginator<ListCustomPermissionsCommandOutput, NonNullable<ListCustomPermissionsCommandOutput["CustomPermissionsList"]>[number]>;
 
   /**
    * @see {@link ListDashboardsCommand}
@@ -7772,7 +7773,7 @@ export interface QuickSight {
   paginateListDashboards(
     args: ListDashboardsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListDashboardsCommandOutput>;
+  ): ItemsPaginator<ListDashboardsCommandOutput, NonNullable<ListDashboardsCommandOutput["DashboardSummaryList"]>[number]>;
 
   /**
    * @see {@link ListDashboardVersionsCommand}
@@ -7783,7 +7784,7 @@ export interface QuickSight {
   paginateListDashboardVersions(
     args: ListDashboardVersionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListDashboardVersionsCommandOutput>;
+  ): ItemsPaginator<ListDashboardVersionsCommandOutput, NonNullable<ListDashboardVersionsCommandOutput["DashboardVersionSummaryList"]>[number]>;
 
   /**
    * @see {@link ListDataSetsCommand}
@@ -7794,7 +7795,7 @@ export interface QuickSight {
   paginateListDataSets(
     args: ListDataSetsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListDataSetsCommandOutput>;
+  ): ItemsPaginator<ListDataSetsCommandOutput, NonNullable<ListDataSetsCommandOutput["DataSetSummaries"]>[number]>;
 
   /**
    * @see {@link ListDataSourcesCommand}
@@ -7805,7 +7806,7 @@ export interface QuickSight {
   paginateListDataSources(
     args: ListDataSourcesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListDataSourcesCommandOutput>;
+  ): ItemsPaginator<ListDataSourcesCommandOutput, NonNullable<ListDataSourcesCommandOutput["DataSources"]>[number]>;
 
   /**
    * @see {@link ListDlpSettingsCommand}
@@ -7816,7 +7817,7 @@ export interface QuickSight {
   paginateListDlpSettings(
     args: ListDlpSettingsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListDlpSettingsCommandOutput>;
+  ): ItemsPaginator<ListDlpSettingsCommandOutput, NonNullable<ListDlpSettingsCommandOutput["DlpSettingSummaries"]>[number]>;
 
   /**
    * @see {@link ListFlowsCommand}
@@ -7827,7 +7828,7 @@ export interface QuickSight {
   paginateListFlows(
     args: ListFlowsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListFlowsCommandOutput>;
+  ): ItemsPaginator<ListFlowsCommandOutput, NonNullable<ListFlowsCommandOutput["FlowSummaryList"]>[number]>;
 
   /**
    * @see {@link ListFolderMembersCommand}
@@ -7838,7 +7839,7 @@ export interface QuickSight {
   paginateListFolderMembers(
     args: ListFolderMembersCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListFolderMembersCommandOutput>;
+  ): ItemsPaginator<ListFolderMembersCommandOutput, NonNullable<ListFolderMembersCommandOutput["FolderMemberList"]>[number]>;
 
   /**
    * @see {@link ListFoldersCommand}
@@ -7849,7 +7850,7 @@ export interface QuickSight {
   paginateListFolders(
     args: ListFoldersCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListFoldersCommandOutput>;
+  ): ItemsPaginator<ListFoldersCommandOutput, NonNullable<ListFoldersCommandOutput["FolderSummaryList"]>[number]>;
 
   /**
    * @see {@link ListFoldersForResourceCommand}
@@ -7860,7 +7861,7 @@ export interface QuickSight {
   paginateListFoldersForResource(
     args: ListFoldersForResourceCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListFoldersForResourceCommandOutput>;
+  ): ItemsPaginator<ListFoldersForResourceCommandOutput, NonNullable<ListFoldersForResourceCommandOutput["Folders"]>[number]>;
 
   /**
    * @see {@link ListGroupMembershipsCommand}
@@ -7871,7 +7872,7 @@ export interface QuickSight {
   paginateListGroupMemberships(
     args: ListGroupMembershipsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListGroupMembershipsCommandOutput>;
+  ): ItemsPaginator<ListGroupMembershipsCommandOutput, NonNullable<ListGroupMembershipsCommandOutput["GroupMemberList"]>[number]>;
 
   /**
    * @see {@link ListGroupsCommand}
@@ -7882,7 +7883,7 @@ export interface QuickSight {
   paginateListGroups(
     args: ListGroupsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListGroupsCommandOutput>;
+  ): ItemsPaginator<ListGroupsCommandOutput, NonNullable<ListGroupsCommandOutput["GroupList"]>[number]>;
 
   /**
    * @see {@link ListIAMPolicyAssignmentsCommand}
@@ -7893,7 +7894,7 @@ export interface QuickSight {
   paginateListIAMPolicyAssignments(
     args: ListIAMPolicyAssignmentsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListIAMPolicyAssignmentsCommandOutput>;
+  ): ItemsPaginator<ListIAMPolicyAssignmentsCommandOutput, NonNullable<ListIAMPolicyAssignmentsCommandOutput["IAMPolicyAssignments"]>[number]>;
 
   /**
    * @see {@link ListIAMPolicyAssignmentsForUserCommand}
@@ -7904,7 +7905,7 @@ export interface QuickSight {
   paginateListIAMPolicyAssignmentsForUser(
     args: ListIAMPolicyAssignmentsForUserCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListIAMPolicyAssignmentsForUserCommandOutput>;
+  ): ItemsPaginator<ListIAMPolicyAssignmentsForUserCommandOutput, NonNullable<ListIAMPolicyAssignmentsForUserCommandOutput["ActiveAssignments"]>[number]>;
 
   /**
    * @see {@link ListInboundConnectorApplicationAssociationsCommand}
@@ -7915,7 +7916,7 @@ export interface QuickSight {
   paginateListInboundConnectorApplicationAssociations(
     args: ListInboundConnectorApplicationAssociationsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListInboundConnectorApplicationAssociationsCommandOutput>;
+  ): ItemsPaginator<ListInboundConnectorApplicationAssociationsCommandOutput, NonNullable<ListInboundConnectorApplicationAssociationsCommandOutput["ApplicationAssociations"]>[number]>;
 
   /**
    * @see {@link ListInboundConnectorsCommand}
@@ -7926,7 +7927,7 @@ export interface QuickSight {
   paginateListInboundConnectors(
     args: ListInboundConnectorsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListInboundConnectorsCommandOutput>;
+  ): ItemsPaginator<ListInboundConnectorsCommandOutput, NonNullable<ListInboundConnectorsCommandOutput["InboundConnectorSummaries"]>[number]>;
 
   /**
    * @see {@link ListIngestionsCommand}
@@ -7937,7 +7938,7 @@ export interface QuickSight {
   paginateListIngestions(
     args: ListIngestionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListIngestionsCommandOutput>;
+  ): ItemsPaginator<ListIngestionsCommandOutput, NonNullable<ListIngestionsCommandOutput["Ingestions"]>[number]>;
 
   /**
    * @see {@link ListKnowledgeBaseRefreshSchedulesCommand}
@@ -7948,7 +7949,7 @@ export interface QuickSight {
   paginateListKnowledgeBaseRefreshSchedules(
     args: ListKnowledgeBaseRefreshSchedulesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListKnowledgeBaseRefreshSchedulesCommandOutput>;
+  ): ItemsPaginator<ListKnowledgeBaseRefreshSchedulesCommandOutput, NonNullable<ListKnowledgeBaseRefreshSchedulesCommandOutput["ScheduleSummaries"]>[number]>;
 
   /**
    * @see {@link ListKnowledgeBasesCommand}
@@ -7959,7 +7960,7 @@ export interface QuickSight {
   paginateListKnowledgeBases(
     args: ListKnowledgeBasesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListKnowledgeBasesCommandOutput>;
+  ): ItemsPaginator<ListKnowledgeBasesCommandOutput, NonNullable<ListKnowledgeBasesCommandOutput["KnowledgeBaseSummaries"]>[number]>;
 
   /**
    * @see {@link ListLimitsProfilesCommand}
@@ -7970,7 +7971,7 @@ export interface QuickSight {
   paginateListLimitsProfiles(
     args: ListLimitsProfilesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListLimitsProfilesCommandOutput>;
+  ): ItemsPaginator<ListLimitsProfilesCommandOutput, NonNullable<ListLimitsProfilesCommandOutput["profiles"]>[number]>;
 
   /**
    * @see {@link ListNamespacesCommand}
@@ -7981,7 +7982,7 @@ export interface QuickSight {
   paginateListNamespaces(
     args: ListNamespacesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListNamespacesCommandOutput>;
+  ): ItemsPaginator<ListNamespacesCommandOutput, NonNullable<ListNamespacesCommandOutput["Namespaces"]>[number]>;
 
   /**
    * @see {@link ListOAuthClientApplicationsCommand}
@@ -7992,7 +7993,7 @@ export interface QuickSight {
   paginateListOAuthClientApplications(
     args: ListOAuthClientApplicationsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListOAuthClientApplicationsCommandOutput>;
+  ): ItemsPaginator<ListOAuthClientApplicationsCommandOutput, NonNullable<ListOAuthClientApplicationsCommandOutput["OAuthClientApplications"]>[number]>;
 
   /**
    * @see {@link ListPrincipalsForPolicyCommand}
@@ -8003,7 +8004,7 @@ export interface QuickSight {
   paginateListPrincipalsForPolicy(
     args: ListPrincipalsForPolicyCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListPrincipalsForPolicyCommandOutput>;
+  ): ItemsPaginator<ListPrincipalsForPolicyCommandOutput, NonNullable<ListPrincipalsForPolicyCommandOutput["Principals"]>[number]>;
 
   /**
    * @see {@link ListRoleMembershipsCommand}
@@ -8014,7 +8015,7 @@ export interface QuickSight {
   paginateListRoleMemberships(
     args: ListRoleMembershipsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListRoleMembershipsCommandOutput>;
+  ): ItemsPaginator<ListRoleMembershipsCommandOutput, NonNullable<ListRoleMembershipsCommandOutput["MembersList"]>[number]>;
 
   /**
    * @see {@link ListTemplateAliasesCommand}
@@ -8025,7 +8026,7 @@ export interface QuickSight {
   paginateListTemplateAliases(
     args: ListTemplateAliasesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListTemplateAliasesCommandOutput>;
+  ): ItemsPaginator<ListTemplateAliasesCommandOutput, NonNullable<ListTemplateAliasesCommandOutput["TemplateAliasList"]>[number]>;
 
   /**
    * @see {@link ListTemplatesCommand}
@@ -8036,7 +8037,7 @@ export interface QuickSight {
   paginateListTemplates(
     args: ListTemplatesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListTemplatesCommandOutput>;
+  ): ItemsPaginator<ListTemplatesCommandOutput, NonNullable<ListTemplatesCommandOutput["TemplateSummaryList"]>[number]>;
 
   /**
    * @see {@link ListTemplateVersionsCommand}
@@ -8047,7 +8048,7 @@ export interface QuickSight {
   paginateListTemplateVersions(
     args: ListTemplateVersionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListTemplateVersionsCommandOutput>;
+  ): ItemsPaginator<ListTemplateVersionsCommandOutput, NonNullable<ListTemplateVersionsCommandOutput["TemplateVersionSummaryList"]>[number]>;
 
   /**
    * @see {@link ListThemesCommand}
@@ -8058,7 +8059,7 @@ export interface QuickSight {
   paginateListThemes(
     args: ListThemesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListThemesCommandOutput>;
+  ): ItemsPaginator<ListThemesCommandOutput, NonNullable<ListThemesCommandOutput["ThemeSummaryList"]>[number]>;
 
   /**
    * @see {@link ListThemeVersionsCommand}
@@ -8069,7 +8070,7 @@ export interface QuickSight {
   paginateListThemeVersions(
     args: ListThemeVersionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListThemeVersionsCommandOutput>;
+  ): ItemsPaginator<ListThemeVersionsCommandOutput, NonNullable<ListThemeVersionsCommandOutput["ThemeVersionSummaryList"]>[number]>;
 
   /**
    * @see {@link ListTopicsCommand}
@@ -8091,7 +8092,7 @@ export interface QuickSight {
   paginateListTopicsV2(
     args: ListTopicsV2CommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListTopicsV2CommandOutput>;
+  ): ItemsPaginator<ListTopicsV2CommandOutput, NonNullable<ListTopicsV2CommandOutput["TopicSummaryList"]>[number]>;
 
   /**
    * @see {@link ListUserGroupsCommand}
@@ -8102,7 +8103,7 @@ export interface QuickSight {
   paginateListUserGroups(
     args: ListUserGroupsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListUserGroupsCommandOutput>;
+  ): ItemsPaginator<ListUserGroupsCommandOutput, NonNullable<ListUserGroupsCommandOutput["GroupList"]>[number]>;
 
   /**
    * @see {@link ListUsersCommand}
@@ -8113,7 +8114,7 @@ export interface QuickSight {
   paginateListUsers(
     args: ListUsersCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListUsersCommandOutput>;
+  ): ItemsPaginator<ListUsersCommandOutput, NonNullable<ListUsersCommandOutput["UserList"]>[number]>;
 
   /**
    * @see {@link ListVPCConnectionsCommand}
@@ -8135,7 +8136,7 @@ export interface QuickSight {
   paginateSearchActionConnectors(
     args: SearchActionConnectorsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<SearchActionConnectorsCommandOutput>;
+  ): ItemsPaginator<SearchActionConnectorsCommandOutput, NonNullable<SearchActionConnectorsCommandOutput["ActionConnectorSummaries"]>[number]>;
 
   /**
    * @see {@link SearchAnalysesCommand}
@@ -8146,7 +8147,7 @@ export interface QuickSight {
   paginateSearchAnalyses(
     args: SearchAnalysesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<SearchAnalysesCommandOutput>;
+  ): ItemsPaginator<SearchAnalysesCommandOutput, NonNullable<SearchAnalysesCommandOutput["AnalysisSummaryList"]>[number]>;
 
   /**
    * @see {@link SearchAppsCommand}
@@ -8157,7 +8158,7 @@ export interface QuickSight {
   paginateSearchApps(
     args: SearchAppsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<SearchAppsCommandOutput>;
+  ): ItemsPaginator<SearchAppsCommandOutput, NonNullable<SearchAppsCommandOutput["AppSummaryList"]>[number]>;
 
   /**
    * @see {@link SearchDashboardsCommand}
@@ -8168,7 +8169,7 @@ export interface QuickSight {
   paginateSearchDashboards(
     args: SearchDashboardsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<SearchDashboardsCommandOutput>;
+  ): ItemsPaginator<SearchDashboardsCommandOutput, NonNullable<SearchDashboardsCommandOutput["DashboardSummaryList"]>[number]>;
 
   /**
    * @see {@link SearchDataSetsCommand}
@@ -8179,7 +8180,7 @@ export interface QuickSight {
   paginateSearchDataSets(
     args: SearchDataSetsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<SearchDataSetsCommandOutput>;
+  ): ItemsPaginator<SearchDataSetsCommandOutput, NonNullable<SearchDataSetsCommandOutput["DataSetSummaries"]>[number]>;
 
   /**
    * @see {@link SearchDataSourcesCommand}
@@ -8190,7 +8191,7 @@ export interface QuickSight {
   paginateSearchDataSources(
     args: SearchDataSourcesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<SearchDataSourcesCommandOutput>;
+  ): ItemsPaginator<SearchDataSourcesCommandOutput, NonNullable<SearchDataSourcesCommandOutput["DataSourceSummaries"]>[number]>;
 
   /**
    * @see {@link SearchFlowsCommand}
@@ -8201,7 +8202,7 @@ export interface QuickSight {
   paginateSearchFlows(
     args: SearchFlowsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<SearchFlowsCommandOutput>;
+  ): ItemsPaginator<SearchFlowsCommandOutput, NonNullable<SearchFlowsCommandOutput["FlowSummaryList"]>[number]>;
 
   /**
    * @see {@link SearchFoldersCommand}
@@ -8212,7 +8213,7 @@ export interface QuickSight {
   paginateSearchFolders(
     args: SearchFoldersCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<SearchFoldersCommandOutput>;
+  ): ItemsPaginator<SearchFoldersCommandOutput, NonNullable<SearchFoldersCommandOutput["FolderSummaryList"]>[number]>;
 
   /**
    * @see {@link SearchGroupsCommand}
@@ -8223,7 +8224,7 @@ export interface QuickSight {
   paginateSearchGroups(
     args: SearchGroupsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<SearchGroupsCommandOutput>;
+  ): ItemsPaginator<SearchGroupsCommandOutput, NonNullable<SearchGroupsCommandOutput["GroupList"]>[number]>;
 
   /**
    * @see {@link SearchKnowledgeBasesCommand}
@@ -8234,7 +8235,7 @@ export interface QuickSight {
   paginateSearchKnowledgeBases(
     args: SearchKnowledgeBasesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<SearchKnowledgeBasesCommandOutput>;
+  ): ItemsPaginator<SearchKnowledgeBasesCommandOutput, NonNullable<SearchKnowledgeBasesCommandOutput["KnowledgeBaseSummaries"]>[number]>;
 
   /**
    * @see {@link SearchTopicsCommand}
@@ -8245,7 +8246,7 @@ export interface QuickSight {
   paginateSearchTopics(
     args: SearchTopicsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<SearchTopicsCommandOutput>;
+  ): ItemsPaginator<SearchTopicsCommandOutput, NonNullable<SearchTopicsCommandOutput["TopicSummaryList"]>[number]>;
 
   /**
    * @see {@link SearchTopicsV2Command}
@@ -8256,7 +8257,7 @@ export interface QuickSight {
   paginateSearchTopicsV2(
     args: SearchTopicsV2CommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<SearchTopicsV2CommandOutput>;
+  ): ItemsPaginator<SearchTopicsV2CommandOutput, NonNullable<SearchTopicsV2CommandOutput["TopicSummaryList"]>[number]>;
 }
 
 /**

@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListParticipantReplicasCommand,
@@ -17,8 +17,9 @@ export const paginateListParticipantReplicas: (
   config: IVSRealTimePaginationConfiguration,
   input: ListParticipantReplicasCommandInput,
   ...rest: any[]
-) => Paginator<ListParticipantReplicasCommandOutput> = createPaginator<
+) => ItemsPaginator<ListParticipantReplicasCommandOutput, NonNullable<ListParticipantReplicasCommandOutput["replicas"]>[number]> = createPaginator<
   IVSRealTimePaginationConfiguration,
   ListParticipantReplicasCommandInput,
-  ListParticipantReplicasCommandOutput
->(IVSRealTimeClient, ListParticipantReplicasCommand, "nextToken", "nextToken", "maxResults");
+  ListParticipantReplicasCommandOutput,
+  NonNullable<ListParticipantReplicasCommandOutput["replicas"]>[number]
+>(IVSRealTimeClient, ListParticipantReplicasCommand, "nextToken", "nextToken", "maxResults", "replicas");

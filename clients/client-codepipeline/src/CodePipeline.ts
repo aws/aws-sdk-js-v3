@@ -2,9 +2,9 @@
 import { createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
-  Paginator,
 } from "@smithy/types";
 
 import { CodePipelineClient } from "./CodePipelineClient";
@@ -1065,7 +1065,7 @@ export interface CodePipeline {
   paginateListActionExecutions(
     args: ListActionExecutionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListActionExecutionsCommandOutput>;
+  ): ItemsPaginator<ListActionExecutionsCommandOutput, NonNullable<ListActionExecutionsCommandOutput["actionExecutionDetails"]>[number]>;
 
   /**
    * @see {@link ListActionTypesCommand}
@@ -1076,7 +1076,7 @@ export interface CodePipeline {
   paginateListActionTypes(
     args?: ListActionTypesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListActionTypesCommandOutput>;
+  ): ItemsPaginator<ListActionTypesCommandOutput, NonNullable<ListActionTypesCommandOutput["actionTypes"]>[number]>;
 
   /**
    * @see {@link ListDeployActionExecutionTargetsCommand}
@@ -1087,7 +1087,7 @@ export interface CodePipeline {
   paginateListDeployActionExecutionTargets(
     args: ListDeployActionExecutionTargetsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListDeployActionExecutionTargetsCommandOutput>;
+  ): ItemsPaginator<ListDeployActionExecutionTargetsCommandOutput, NonNullable<ListDeployActionExecutionTargetsCommandOutput["targets"]>[number]>;
 
   /**
    * @see {@link ListPipelineExecutionsCommand}
@@ -1098,7 +1098,7 @@ export interface CodePipeline {
   paginateListPipelineExecutions(
     args: ListPipelineExecutionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListPipelineExecutionsCommandOutput>;
+  ): ItemsPaginator<ListPipelineExecutionsCommandOutput, NonNullable<ListPipelineExecutionsCommandOutput["pipelineExecutionSummaries"]>[number]>;
 
   /**
    * @see {@link ListPipelinesCommand}
@@ -1109,7 +1109,7 @@ export interface CodePipeline {
   paginateListPipelines(
     args?: ListPipelinesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListPipelinesCommandOutput>;
+  ): ItemsPaginator<ListPipelinesCommandOutput, NonNullable<ListPipelinesCommandOutput["pipelines"]>[number]>;
 
   /**
    * @see {@link ListRuleExecutionsCommand}
@@ -1120,7 +1120,7 @@ export interface CodePipeline {
   paginateListRuleExecutions(
     args: ListRuleExecutionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListRuleExecutionsCommandOutput>;
+  ): ItemsPaginator<ListRuleExecutionsCommandOutput, NonNullable<ListRuleExecutionsCommandOutput["ruleExecutionDetails"]>[number]>;
 
   /**
    * @see {@link ListTagsForResourceCommand}
@@ -1131,7 +1131,7 @@ export interface CodePipeline {
   paginateListTagsForResource(
     args: ListTagsForResourceCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListTagsForResourceCommandOutput>;
+  ): ItemsPaginator<ListTagsForResourceCommandOutput, NonNullable<ListTagsForResourceCommandOutput["tags"]>[number]>;
 
   /**
    * @see {@link ListWebhooksCommand}
@@ -1142,7 +1142,7 @@ export interface CodePipeline {
   paginateListWebhooks(
     args?: ListWebhooksCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListWebhooksCommandOutput>;
+  ): ItemsPaginator<ListWebhooksCommandOutput, NonNullable<ListWebhooksCommandOutput["webhooks"]>[number]>;
 }
 
 /**

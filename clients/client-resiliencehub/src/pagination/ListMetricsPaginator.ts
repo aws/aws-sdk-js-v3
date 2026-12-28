@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import { ListMetricsCommand, ListMetricsCommandInput, ListMetricsCommandOutput } from "../commands/ListMetricsCommand";
 import { ResiliencehubClient } from "../ResiliencehubClient";
@@ -13,8 +13,9 @@ export const paginateListMetrics: (
   config: ResiliencehubPaginationConfiguration,
   input: ListMetricsCommandInput,
   ...rest: any[]
-) => Paginator<ListMetricsCommandOutput> = createPaginator<
+) => ItemsPaginator<ListMetricsCommandOutput, NonNullable<ListMetricsCommandOutput["rows"]>[number]> = createPaginator<
   ResiliencehubPaginationConfiguration,
   ListMetricsCommandInput,
-  ListMetricsCommandOutput
->(ResiliencehubClient, ListMetricsCommand, "nextToken", "nextToken", "maxResults");
+  ListMetricsCommandOutput,
+  NonNullable<ListMetricsCommandOutput["rows"]>[number]
+>(ResiliencehubClient, ListMetricsCommand, "nextToken", "nextToken", "maxResults", "rows");

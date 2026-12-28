@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import { AbuseSignalClient } from "../AbuseSignalClient";
 import {
@@ -17,8 +17,9 @@ export const paginateListAbuseReportStatuses: (
   config: AbuseSignalPaginationConfiguration,
   input: ListAbuseReportStatusesCommandInput,
   ...rest: any[]
-) => Paginator<ListAbuseReportStatusesCommandOutput> = createPaginator<
+) => ItemsPaginator<ListAbuseReportStatusesCommandOutput, NonNullable<ListAbuseReportStatusesCommandOutput["reports"]>[number]> = createPaginator<
   AbuseSignalPaginationConfiguration,
   ListAbuseReportStatusesCommandInput,
-  ListAbuseReportStatusesCommandOutput
->(AbuseSignalClient, ListAbuseReportStatusesCommand, "nextToken", "nextToken", "maxResults");
+  ListAbuseReportStatusesCommandOutput,
+  NonNullable<ListAbuseReportStatusesCommandOutput["reports"]>[number]
+>(AbuseSignalClient, ListAbuseReportStatusesCommand, "nextToken", "nextToken", "maxResults", "reports");

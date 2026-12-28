@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListStreamingAccessForServicesCommand,
@@ -17,8 +17,9 @@ export const paginateListStreamingAccessForServices: (
   config: ResourceExplorer2PaginationConfiguration,
   input: ListStreamingAccessForServicesCommandInput,
   ...rest: any[]
-) => Paginator<ListStreamingAccessForServicesCommandOutput> = createPaginator<
+) => ItemsPaginator<ListStreamingAccessForServicesCommandOutput, NonNullable<ListStreamingAccessForServicesCommandOutput["StreamingAccessForServices"]>[number]> = createPaginator<
   ResourceExplorer2PaginationConfiguration,
   ListStreamingAccessForServicesCommandInput,
-  ListStreamingAccessForServicesCommandOutput
->(ResourceExplorer2Client, ListStreamingAccessForServicesCommand, "NextToken", "NextToken", "MaxResults");
+  ListStreamingAccessForServicesCommandOutput,
+  NonNullable<ListStreamingAccessForServicesCommandOutput["StreamingAccessForServices"]>[number]
+>(ResourceExplorer2Client, ListStreamingAccessForServicesCommand, "NextToken", "NextToken", "MaxResults", "StreamingAccessForServices");

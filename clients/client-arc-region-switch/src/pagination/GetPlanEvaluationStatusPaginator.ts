@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import { ARCRegionSwitchClient } from "../ARCRegionSwitchClient";
 import {
@@ -17,8 +17,9 @@ export const paginateGetPlanEvaluationStatus: (
   config: ARCRegionSwitchPaginationConfiguration,
   input: GetPlanEvaluationStatusCommandInput,
   ...rest: any[]
-) => Paginator<GetPlanEvaluationStatusCommandOutput> = createPaginator<
+) => ItemsPaginator<GetPlanEvaluationStatusCommandOutput, NonNullable<GetPlanEvaluationStatusCommandOutput["warnings"]>[number]> = createPaginator<
   ARCRegionSwitchPaginationConfiguration,
   GetPlanEvaluationStatusCommandInput,
-  GetPlanEvaluationStatusCommandOutput
->(ARCRegionSwitchClient, GetPlanEvaluationStatusCommand, "nextToken", "nextToken", "maxResults");
+  GetPlanEvaluationStatusCommandOutput,
+  NonNullable<GetPlanEvaluationStatusCommandOutput["warnings"]>[number]
+>(ARCRegionSwitchClient, GetPlanEvaluationStatusCommand, "nextToken", "nextToken", "maxResults", "warnings");

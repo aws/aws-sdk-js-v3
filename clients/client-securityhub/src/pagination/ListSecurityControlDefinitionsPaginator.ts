@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListSecurityControlDefinitionsCommand,
@@ -17,8 +17,9 @@ export const paginateListSecurityControlDefinitions: (
   config: SecurityHubPaginationConfiguration,
   input: ListSecurityControlDefinitionsCommandInput,
   ...rest: any[]
-) => Paginator<ListSecurityControlDefinitionsCommandOutput> = createPaginator<
+) => ItemsPaginator<ListSecurityControlDefinitionsCommandOutput, NonNullable<ListSecurityControlDefinitionsCommandOutput["SecurityControlDefinitions"]>[number]> = createPaginator<
   SecurityHubPaginationConfiguration,
   ListSecurityControlDefinitionsCommandInput,
-  ListSecurityControlDefinitionsCommandOutput
->(SecurityHubClient, ListSecurityControlDefinitionsCommand, "NextToken", "NextToken", "MaxResults");
+  ListSecurityControlDefinitionsCommandOutput,
+  NonNullable<ListSecurityControlDefinitionsCommandOutput["SecurityControlDefinitions"]>[number]
+>(SecurityHubClient, ListSecurityControlDefinitionsCommand, "NextToken", "NextToken", "MaxResults", "SecurityControlDefinitions");

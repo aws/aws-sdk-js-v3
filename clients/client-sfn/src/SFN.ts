@@ -2,9 +2,9 @@
 import { createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
-  Paginator,
 } from "@smithy/types";
 
 import {
@@ -891,7 +891,7 @@ export interface SFN {
   paginateGetExecutionHistory(
     args: GetExecutionHistoryCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<GetExecutionHistoryCommandOutput>;
+  ): ItemsPaginator<GetExecutionHistoryCommandOutput, NonNullable<GetExecutionHistoryCommandOutput["events"]>[number]>;
 
   /**
    * @see {@link ListActivitiesCommand}
@@ -902,7 +902,7 @@ export interface SFN {
   paginateListActivities(
     args?: ListActivitiesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListActivitiesCommandOutput>;
+  ): ItemsPaginator<ListActivitiesCommandOutput, NonNullable<ListActivitiesCommandOutput["activities"]>[number]>;
 
   /**
    * @see {@link ListExecutionsCommand}
@@ -913,7 +913,7 @@ export interface SFN {
   paginateListExecutions(
     args?: ListExecutionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListExecutionsCommandOutput>;
+  ): ItemsPaginator<ListExecutionsCommandOutput, NonNullable<ListExecutionsCommandOutput["executions"]>[number]>;
 
   /**
    * @see {@link ListMapRunsCommand}
@@ -924,7 +924,7 @@ export interface SFN {
   paginateListMapRuns(
     args: ListMapRunsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListMapRunsCommandOutput>;
+  ): ItemsPaginator<ListMapRunsCommandOutput, NonNullable<ListMapRunsCommandOutput["mapRuns"]>[number]>;
 
   /**
    * @see {@link ListStateMachinesCommand}
@@ -935,7 +935,7 @@ export interface SFN {
   paginateListStateMachines(
     args?: ListStateMachinesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListStateMachinesCommandOutput>;
+  ): ItemsPaginator<ListStateMachinesCommandOutput, NonNullable<ListStateMachinesCommandOutput["stateMachines"]>[number]>;
 }
 
 /**

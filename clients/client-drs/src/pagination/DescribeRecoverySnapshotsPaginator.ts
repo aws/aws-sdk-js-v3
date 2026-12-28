@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   DescribeRecoverySnapshotsCommand,
@@ -17,8 +17,9 @@ export const paginateDescribeRecoverySnapshots: (
   config: DrsPaginationConfiguration,
   input: DescribeRecoverySnapshotsCommandInput,
   ...rest: any[]
-) => Paginator<DescribeRecoverySnapshotsCommandOutput> = createPaginator<
+) => ItemsPaginator<DescribeRecoverySnapshotsCommandOutput, NonNullable<DescribeRecoverySnapshotsCommandOutput["items"]>[number]> = createPaginator<
   DrsPaginationConfiguration,
   DescribeRecoverySnapshotsCommandInput,
-  DescribeRecoverySnapshotsCommandOutput
->(DrsClient, DescribeRecoverySnapshotsCommand, "nextToken", "nextToken", "maxResults");
+  DescribeRecoverySnapshotsCommandOutput,
+  NonNullable<DescribeRecoverySnapshotsCommandOutput["items"]>[number]
+>(DrsClient, DescribeRecoverySnapshotsCommand, "nextToken", "nextToken", "maxResults", "items");

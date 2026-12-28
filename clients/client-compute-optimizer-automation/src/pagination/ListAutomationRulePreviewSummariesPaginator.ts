@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListAutomationRulePreviewSummariesCommand,
@@ -17,8 +17,9 @@ export const paginateListAutomationRulePreviewSummaries: (
   config: ComputeOptimizerAutomationPaginationConfiguration,
   input: ListAutomationRulePreviewSummariesCommandInput,
   ...rest: any[]
-) => Paginator<ListAutomationRulePreviewSummariesCommandOutput> = createPaginator<
+) => ItemsPaginator<ListAutomationRulePreviewSummariesCommandOutput, NonNullable<ListAutomationRulePreviewSummariesCommandOutput["previewResultSummaries"]>[number]> = createPaginator<
   ComputeOptimizerAutomationPaginationConfiguration,
   ListAutomationRulePreviewSummariesCommandInput,
-  ListAutomationRulePreviewSummariesCommandOutput
->(ComputeOptimizerAutomationClient, ListAutomationRulePreviewSummariesCommand, "nextToken", "nextToken", "maxResults");
+  ListAutomationRulePreviewSummariesCommandOutput,
+  NonNullable<ListAutomationRulePreviewSummariesCommandOutput["previewResultSummaries"]>[number]
+>(ComputeOptimizerAutomationClient, ListAutomationRulePreviewSummariesCommand, "nextToken", "nextToken", "maxResults", "previewResultSummaries");

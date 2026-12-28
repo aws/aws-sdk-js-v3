@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListProvisionedConcurrencyConfigsCommand,
@@ -17,8 +17,9 @@ export const paginateListProvisionedConcurrencyConfigs: (
   config: LambdaPaginationConfiguration,
   input: ListProvisionedConcurrencyConfigsCommandInput,
   ...rest: any[]
-) => Paginator<ListProvisionedConcurrencyConfigsCommandOutput> = createPaginator<
+) => ItemsPaginator<ListProvisionedConcurrencyConfigsCommandOutput, NonNullable<ListProvisionedConcurrencyConfigsCommandOutput["ProvisionedConcurrencyConfigs"]>[number]> = createPaginator<
   LambdaPaginationConfiguration,
   ListProvisionedConcurrencyConfigsCommandInput,
-  ListProvisionedConcurrencyConfigsCommandOutput
->(LambdaClient, ListProvisionedConcurrencyConfigsCommand, "Marker", "NextMarker", "MaxItems");
+  ListProvisionedConcurrencyConfigsCommandOutput,
+  NonNullable<ListProvisionedConcurrencyConfigsCommandOutput["ProvisionedConcurrencyConfigs"]>[number]
+>(LambdaClient, ListProvisionedConcurrencyConfigsCommand, "Marker", "NextMarker", "MaxItems", "ProvisionedConcurrencyConfigs");

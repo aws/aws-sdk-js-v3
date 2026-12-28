@@ -2,9 +2,9 @@
 import { createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
-  Paginator,
 } from "@smithy/types";
 
 import {
@@ -1157,7 +1157,7 @@ export interface MediaTailor {
   paginateGetChannelSchedule(
     args: GetChannelScheduleCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<GetChannelScheduleCommandOutput>;
+  ): ItemsPaginator<GetChannelScheduleCommandOutput, NonNullable<GetChannelScheduleCommandOutput["Items"]>[number]>;
 
   /**
    * @see {@link ListAlertsCommand}
@@ -1168,7 +1168,7 @@ export interface MediaTailor {
   paginateListAlerts(
     args: ListAlertsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListAlertsCommandOutput>;
+  ): ItemsPaginator<ListAlertsCommandOutput, NonNullable<ListAlertsCommandOutput["Items"]>[number]>;
 
   /**
    * @see {@link ListChannelsCommand}
@@ -1179,7 +1179,7 @@ export interface MediaTailor {
   paginateListChannels(
     args?: ListChannelsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListChannelsCommandOutput>;
+  ): ItemsPaginator<ListChannelsCommandOutput, NonNullable<ListChannelsCommandOutput["Items"]>[number]>;
 
   /**
    * @see {@link ListFunctionsCommand}
@@ -1190,7 +1190,7 @@ export interface MediaTailor {
   paginateListFunctions(
     args?: ListFunctionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListFunctionsCommandOutput>;
+  ): ItemsPaginator<ListFunctionsCommandOutput, NonNullable<ListFunctionsCommandOutput["Items"]>[number]>;
 
   /**
    * @see {@link ListLiveSourcesCommand}
@@ -1201,7 +1201,7 @@ export interface MediaTailor {
   paginateListLiveSources(
     args: ListLiveSourcesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListLiveSourcesCommandOutput>;
+  ): ItemsPaginator<ListLiveSourcesCommandOutput, NonNullable<ListLiveSourcesCommandOutput["Items"]>[number]>;
 
   /**
    * @see {@link ListPlaybackConfigurationsCommand}
@@ -1212,7 +1212,7 @@ export interface MediaTailor {
   paginateListPlaybackConfigurations(
     args?: ListPlaybackConfigurationsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListPlaybackConfigurationsCommandOutput>;
+  ): ItemsPaginator<ListPlaybackConfigurationsCommandOutput, NonNullable<ListPlaybackConfigurationsCommandOutput["Items"]>[number]>;
 
   /**
    * @see {@link ListPrefetchSchedulesCommand}
@@ -1223,7 +1223,7 @@ export interface MediaTailor {
   paginateListPrefetchSchedules(
     args: ListPrefetchSchedulesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListPrefetchSchedulesCommandOutput>;
+  ): ItemsPaginator<ListPrefetchSchedulesCommandOutput, NonNullable<ListPrefetchSchedulesCommandOutput["Items"]>[number]>;
 
   /**
    * @see {@link ListSourceLocationsCommand}
@@ -1234,7 +1234,7 @@ export interface MediaTailor {
   paginateListSourceLocations(
     args?: ListSourceLocationsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListSourceLocationsCommandOutput>;
+  ): ItemsPaginator<ListSourceLocationsCommandOutput, NonNullable<ListSourceLocationsCommandOutput["Items"]>[number]>;
 
   /**
    * @see {@link ListVodSourcesCommand}
@@ -1245,7 +1245,7 @@ export interface MediaTailor {
   paginateListVodSources(
     args: ListVodSourcesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListVodSourcesCommandOutput>;
+  ): ItemsPaginator<ListVodSourcesCommandOutput, NonNullable<ListVodSourcesCommandOutput["Items"]>[number]>;
 }
 
 /**

@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import { BCMPricingCalculatorClient } from "../BCMPricingCalculatorClient";
 import {
@@ -17,8 +17,9 @@ export const paginateListBillEstimateInputUsageModifications: (
   config: BCMPricingCalculatorPaginationConfiguration,
   input: ListBillEstimateInputUsageModificationsCommandInput,
   ...rest: any[]
-) => Paginator<ListBillEstimateInputUsageModificationsCommandOutput> = createPaginator<
+) => ItemsPaginator<ListBillEstimateInputUsageModificationsCommandOutput, NonNullable<ListBillEstimateInputUsageModificationsCommandOutput["items"]>[number]> = createPaginator<
   BCMPricingCalculatorPaginationConfiguration,
   ListBillEstimateInputUsageModificationsCommandInput,
-  ListBillEstimateInputUsageModificationsCommandOutput
->(BCMPricingCalculatorClient, ListBillEstimateInputUsageModificationsCommand, "nextToken", "nextToken", "maxResults");
+  ListBillEstimateInputUsageModificationsCommandOutput,
+  NonNullable<ListBillEstimateInputUsageModificationsCommandOutput["items"]>[number]
+>(BCMPricingCalculatorClient, ListBillEstimateInputUsageModificationsCommand, "nextToken", "nextToken", "maxResults", "items");

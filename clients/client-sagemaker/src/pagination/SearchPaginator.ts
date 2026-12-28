@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import { SearchCommand, SearchCommandInput, SearchCommandOutput } from "../commands/SearchCommand";
 import { SageMakerClient } from "../SageMakerClient";
@@ -13,8 +13,9 @@ export const paginateSearch: (
   config: SageMakerPaginationConfiguration,
   input: SearchCommandInput,
   ...rest: any[]
-) => Paginator<SearchCommandOutput> = createPaginator<
+) => ItemsPaginator<SearchCommandOutput, NonNullable<SearchCommandOutput["Results"]>[number]> = createPaginator<
   SageMakerPaginationConfiguration,
   SearchCommandInput,
-  SearchCommandOutput
->(SageMakerClient, SearchCommand, "NextToken", "NextToken", "MaxResults");
+  SearchCommandOutput,
+  NonNullable<SearchCommandOutput["Results"]>[number]
+>(SageMakerClient, SearchCommand, "NextToken", "NextToken", "MaxResults", "Results");

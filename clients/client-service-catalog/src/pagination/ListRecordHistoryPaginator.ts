@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListRecordHistoryCommand,
@@ -17,8 +17,9 @@ export const paginateListRecordHistory: (
   config: ServiceCatalogPaginationConfiguration,
   input: ListRecordHistoryCommandInput,
   ...rest: any[]
-) => Paginator<ListRecordHistoryCommandOutput> = createPaginator<
+) => ItemsPaginator<ListRecordHistoryCommandOutput, NonNullable<ListRecordHistoryCommandOutput["RecordDetails"]>[number]> = createPaginator<
   ServiceCatalogPaginationConfiguration,
   ListRecordHistoryCommandInput,
-  ListRecordHistoryCommandOutput
->(ServiceCatalogClient, ListRecordHistoryCommand, "PageToken", "NextPageToken", "PageSize");
+  ListRecordHistoryCommandOutput,
+  NonNullable<ListRecordHistoryCommandOutput["RecordDetails"]>[number]
+>(ServiceCatalogClient, ListRecordHistoryCommand, "PageToken", "NextPageToken", "PageSize", "RecordDetails");

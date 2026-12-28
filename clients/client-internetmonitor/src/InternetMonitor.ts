@@ -2,6 +2,7 @@
 import { createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
   Paginator,
@@ -416,7 +417,7 @@ export interface InternetMonitor {
   paginateListHealthEvents(
     args: ListHealthEventsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListHealthEventsCommandOutput>;
+  ): ItemsPaginator<ListHealthEventsCommandOutput, NonNullable<ListHealthEventsCommandOutput["HealthEvents"]>[number]>;
 
   /**
    * @see {@link ListInternetEventsCommand}
@@ -427,7 +428,7 @@ export interface InternetMonitor {
   paginateListInternetEvents(
     args?: ListInternetEventsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListInternetEventsCommandOutput>;
+  ): ItemsPaginator<ListInternetEventsCommandOutput, NonNullable<ListInternetEventsCommandOutput["InternetEvents"]>[number]>;
 
   /**
    * @see {@link ListMonitorsCommand}
@@ -438,7 +439,7 @@ export interface InternetMonitor {
   paginateListMonitors(
     args?: ListMonitorsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListMonitorsCommandOutput>;
+  ): ItemsPaginator<ListMonitorsCommandOutput, NonNullable<ListMonitorsCommandOutput["Monitors"]>[number]>;
 }
 
 /**

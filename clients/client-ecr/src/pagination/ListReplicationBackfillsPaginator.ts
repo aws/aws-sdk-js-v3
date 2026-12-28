@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListReplicationBackfillsCommand,
@@ -17,8 +17,9 @@ export const paginateListReplicationBackfills: (
   config: ECRPaginationConfiguration,
   input: ListReplicationBackfillsCommandInput,
   ...rest: any[]
-) => Paginator<ListReplicationBackfillsCommandOutput> = createPaginator<
+) => ItemsPaginator<ListReplicationBackfillsCommandOutput, NonNullable<ListReplicationBackfillsCommandOutput["backfills"]>[number]> = createPaginator<
   ECRPaginationConfiguration,
   ListReplicationBackfillsCommandInput,
-  ListReplicationBackfillsCommandOutput
->(ECRClient, ListReplicationBackfillsCommand, "nextToken", "nextToken", "maxResults");
+  ListReplicationBackfillsCommandOutput,
+  NonNullable<ListReplicationBackfillsCommandOutput["backfills"]>[number]
+>(ECRClient, ListReplicationBackfillsCommand, "nextToken", "nextToken", "maxResults", "backfills");

@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListClientDevicesAssociatedWithCoreDeviceCommand,
@@ -17,8 +17,9 @@ export const paginateListClientDevicesAssociatedWithCoreDevice: (
   config: GreengrassV2PaginationConfiguration,
   input: ListClientDevicesAssociatedWithCoreDeviceCommandInput,
   ...rest: any[]
-) => Paginator<ListClientDevicesAssociatedWithCoreDeviceCommandOutput> = createPaginator<
+) => ItemsPaginator<ListClientDevicesAssociatedWithCoreDeviceCommandOutput, NonNullable<ListClientDevicesAssociatedWithCoreDeviceCommandOutput["associatedClientDevices"]>[number]> = createPaginator<
   GreengrassV2PaginationConfiguration,
   ListClientDevicesAssociatedWithCoreDeviceCommandInput,
-  ListClientDevicesAssociatedWithCoreDeviceCommandOutput
->(GreengrassV2Client, ListClientDevicesAssociatedWithCoreDeviceCommand, "nextToken", "nextToken", "maxResults");
+  ListClientDevicesAssociatedWithCoreDeviceCommandOutput,
+  NonNullable<ListClientDevicesAssociatedWithCoreDeviceCommandOutput["associatedClientDevices"]>[number]
+>(GreengrassV2Client, ListClientDevicesAssociatedWithCoreDeviceCommand, "nextToken", "nextToken", "maxResults", "associatedClientDevices");

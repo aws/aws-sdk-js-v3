@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListViewVersionsCommand,
@@ -17,8 +17,9 @@ export const paginateListViewVersions: (
   config: ConnectPaginationConfiguration,
   input: ListViewVersionsCommandInput,
   ...rest: any[]
-) => Paginator<ListViewVersionsCommandOutput> = createPaginator<
+) => ItemsPaginator<ListViewVersionsCommandOutput, NonNullable<ListViewVersionsCommandOutput["ViewVersionSummaryList"]>[number]> = createPaginator<
   ConnectPaginationConfiguration,
   ListViewVersionsCommandInput,
-  ListViewVersionsCommandOutput
->(ConnectClient, ListViewVersionsCommand, "NextToken", "NextToken", "MaxResults");
+  ListViewVersionsCommandOutput,
+  NonNullable<ListViewVersionsCommandOutput["ViewVersionSummaryList"]>[number]
+>(ConnectClient, ListViewVersionsCommand, "NextToken", "NextToken", "MaxResults", "ViewVersionSummaryList");

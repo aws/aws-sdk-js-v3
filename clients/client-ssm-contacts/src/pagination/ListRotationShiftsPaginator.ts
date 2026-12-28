@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListRotationShiftsCommand,
@@ -17,8 +17,9 @@ export const paginateListRotationShifts: (
   config: SSMContactsPaginationConfiguration,
   input: ListRotationShiftsCommandInput,
   ...rest: any[]
-) => Paginator<ListRotationShiftsCommandOutput> = createPaginator<
+) => ItemsPaginator<ListRotationShiftsCommandOutput, NonNullable<ListRotationShiftsCommandOutput["RotationShifts"]>[number]> = createPaginator<
   SSMContactsPaginationConfiguration,
   ListRotationShiftsCommandInput,
-  ListRotationShiftsCommandOutput
->(SSMContactsClient, ListRotationShiftsCommand, "NextToken", "NextToken", "MaxResults");
+  ListRotationShiftsCommandOutput,
+  NonNullable<ListRotationShiftsCommandOutput["RotationShifts"]>[number]
+>(SSMContactsClient, ListRotationShiftsCommand, "NextToken", "NextToken", "MaxResults", "RotationShifts");

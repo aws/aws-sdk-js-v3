@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListOpportunityBulkJobsCommand,
@@ -17,8 +17,9 @@ export const paginateListOpportunityBulkJobs: (
   config: PartnerCentralSellingPaginationConfiguration,
   input: ListOpportunityBulkJobsCommandInput,
   ...rest: any[]
-) => Paginator<ListOpportunityBulkJobsCommandOutput> = createPaginator<
+) => ItemsPaginator<ListOpportunityBulkJobsCommandOutput, NonNullable<ListOpportunityBulkJobsCommandOutput["OpportunityBulkJobSummaries"]>[number]> = createPaginator<
   PartnerCentralSellingPaginationConfiguration,
   ListOpportunityBulkJobsCommandInput,
-  ListOpportunityBulkJobsCommandOutput
->(PartnerCentralSellingClient, ListOpportunityBulkJobsCommand, "NextToken", "NextToken", "MaxResults");
+  ListOpportunityBulkJobsCommandOutput,
+  NonNullable<ListOpportunityBulkJobsCommandOutput["OpportunityBulkJobSummaries"]>[number]
+>(PartnerCentralSellingClient, ListOpportunityBulkJobsCommand, "NextToken", "NextToken", "MaxResults", "OpportunityBulkJobSummaries");

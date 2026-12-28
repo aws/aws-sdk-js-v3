@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListClustersCommand,
@@ -17,8 +17,9 @@ export const paginateListClusters: (
   config: Route53RecoveryControlConfigPaginationConfiguration,
   input: ListClustersCommandInput,
   ...rest: any[]
-) => Paginator<ListClustersCommandOutput> = createPaginator<
+) => ItemsPaginator<ListClustersCommandOutput, NonNullable<ListClustersCommandOutput["Clusters"]>[number]> = createPaginator<
   Route53RecoveryControlConfigPaginationConfiguration,
   ListClustersCommandInput,
-  ListClustersCommandOutput
->(Route53RecoveryControlConfigClient, ListClustersCommand, "NextToken", "NextToken", "MaxResults");
+  ListClustersCommandOutput,
+  NonNullable<ListClustersCommandOutput["Clusters"]>[number]
+>(Route53RecoveryControlConfigClient, ListClustersCommand, "NextToken", "NextToken", "MaxResults", "Clusters");

@@ -2,9 +2,9 @@
 import { type WaiterResult, createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
-  Paginator,
   WaiterConfiguration,
 } from "@smithy/types";
 
@@ -770,7 +770,7 @@ export interface SSMIncidents {
   paginateGetResourcePolicies(
     args: GetResourcePoliciesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<GetResourcePoliciesCommandOutput>;
+  ): ItemsPaginator<GetResourcePoliciesCommandOutput, NonNullable<GetResourcePoliciesCommandOutput["resourcePolicies"]>[number]>;
 
   /**
    * @see {@link ListIncidentFindingsCommand}
@@ -781,7 +781,7 @@ export interface SSMIncidents {
   paginateListIncidentFindings(
     args: ListIncidentFindingsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListIncidentFindingsCommandOutput>;
+  ): ItemsPaginator<ListIncidentFindingsCommandOutput, NonNullable<ListIncidentFindingsCommandOutput["findings"]>[number]>;
 
   /**
    * @see {@link ListIncidentRecordsCommand}
@@ -792,7 +792,7 @@ export interface SSMIncidents {
   paginateListIncidentRecords(
     args?: ListIncidentRecordsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListIncidentRecordsCommandOutput>;
+  ): ItemsPaginator<ListIncidentRecordsCommandOutput, NonNullable<ListIncidentRecordsCommandOutput["incidentRecordSummaries"]>[number]>;
 
   /**
    * @see {@link ListRelatedItemsCommand}
@@ -803,7 +803,7 @@ export interface SSMIncidents {
   paginateListRelatedItems(
     args: ListRelatedItemsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListRelatedItemsCommandOutput>;
+  ): ItemsPaginator<ListRelatedItemsCommandOutput, NonNullable<ListRelatedItemsCommandOutput["relatedItems"]>[number]>;
 
   /**
    * @see {@link ListReplicationSetsCommand}
@@ -814,7 +814,7 @@ export interface SSMIncidents {
   paginateListReplicationSets(
     args?: ListReplicationSetsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListReplicationSetsCommandOutput>;
+  ): ItemsPaginator<ListReplicationSetsCommandOutput, NonNullable<ListReplicationSetsCommandOutput["replicationSetArns"]>[number]>;
 
   /**
    * @see {@link ListResponsePlansCommand}
@@ -825,7 +825,7 @@ export interface SSMIncidents {
   paginateListResponsePlans(
     args?: ListResponsePlansCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListResponsePlansCommandOutput>;
+  ): ItemsPaginator<ListResponsePlansCommandOutput, NonNullable<ListResponsePlansCommandOutput["responsePlanSummaries"]>[number]>;
 
   /**
    * @see {@link ListTimelineEventsCommand}
@@ -836,7 +836,7 @@ export interface SSMIncidents {
   paginateListTimelineEvents(
     args: ListTimelineEventsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListTimelineEventsCommandOutput>;
+  ): ItemsPaginator<ListTimelineEventsCommandOutput, NonNullable<ListTimelineEventsCommandOutput["eventSummaries"]>[number]>;
 
   /**
    * @see {@link GetReplicationSetCommand}

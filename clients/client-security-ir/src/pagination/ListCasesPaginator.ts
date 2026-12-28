@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import { ListCasesCommand, ListCasesCommandInput, ListCasesCommandOutput } from "../commands/ListCasesCommand";
 import { SecurityIRClient } from "../SecurityIRClient";
@@ -13,8 +13,9 @@ export const paginateListCases: (
   config: SecurityIRPaginationConfiguration,
   input: ListCasesCommandInput,
   ...rest: any[]
-) => Paginator<ListCasesCommandOutput> = createPaginator<
+) => ItemsPaginator<ListCasesCommandOutput, NonNullable<ListCasesCommandOutput["items"]>[number]> = createPaginator<
   SecurityIRPaginationConfiguration,
   ListCasesCommandInput,
-  ListCasesCommandOutput
->(SecurityIRClient, ListCasesCommand, "nextToken", "nextToken", "maxResults");
+  ListCasesCommandOutput,
+  NonNullable<ListCasesCommandOutput["items"]>[number]
+>(SecurityIRClient, ListCasesCommand, "nextToken", "nextToken", "maxResults", "items");

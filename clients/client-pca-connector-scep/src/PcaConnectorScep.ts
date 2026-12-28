@@ -2,9 +2,9 @@
 import { createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
-  Paginator,
 } from "@smithy/types";
 
 import {
@@ -312,7 +312,7 @@ export interface PcaConnectorScep {
   paginateListChallengeMetadata(
     args: ListChallengeMetadataCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListChallengeMetadataCommandOutput>;
+  ): ItemsPaginator<ListChallengeMetadataCommandOutput, NonNullable<ListChallengeMetadataCommandOutput["Challenges"]>[number]>;
 
   /**
    * @see {@link ListConnectorsCommand}
@@ -323,7 +323,7 @@ export interface PcaConnectorScep {
   paginateListConnectors(
     args?: ListConnectorsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListConnectorsCommandOutput>;
+  ): ItemsPaginator<ListConnectorsCommandOutput, NonNullable<ListConnectorsCommandOutput["Connectors"]>[number]>;
 }
 
 /**

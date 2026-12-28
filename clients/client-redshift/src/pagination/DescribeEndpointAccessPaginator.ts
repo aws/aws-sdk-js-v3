@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   DescribeEndpointAccessCommand,
@@ -17,8 +17,9 @@ export const paginateDescribeEndpointAccess: (
   config: RedshiftPaginationConfiguration,
   input: DescribeEndpointAccessCommandInput,
   ...rest: any[]
-) => Paginator<DescribeEndpointAccessCommandOutput> = createPaginator<
+) => ItemsPaginator<DescribeEndpointAccessCommandOutput, NonNullable<DescribeEndpointAccessCommandOutput["EndpointAccessList"]>[number]> = createPaginator<
   RedshiftPaginationConfiguration,
   DescribeEndpointAccessCommandInput,
-  DescribeEndpointAccessCommandOutput
->(RedshiftClient, DescribeEndpointAccessCommand, "Marker", "Marker", "MaxRecords");
+  DescribeEndpointAccessCommandOutput,
+  NonNullable<DescribeEndpointAccessCommandOutput["EndpointAccessList"]>[number]
+>(RedshiftClient, DescribeEndpointAccessCommand, "Marker", "Marker", "MaxRecords", "EndpointAccessList");

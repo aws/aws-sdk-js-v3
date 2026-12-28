@@ -2,9 +2,9 @@
 import { createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
-  Paginator,
 } from "@smithy/types";
 
 import {
@@ -996,7 +996,7 @@ export interface Wisdom {
   paginateListAssistantAssociations(
     args: ListAssistantAssociationsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListAssistantAssociationsCommandOutput>;
+  ): ItemsPaginator<ListAssistantAssociationsCommandOutput, NonNullable<ListAssistantAssociationsCommandOutput["assistantAssociationSummaries"]>[number]>;
 
   /**
    * @see {@link ListAssistantsCommand}
@@ -1007,7 +1007,7 @@ export interface Wisdom {
   paginateListAssistants(
     args?: ListAssistantsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListAssistantsCommandOutput>;
+  ): ItemsPaginator<ListAssistantsCommandOutput, NonNullable<ListAssistantsCommandOutput["assistantSummaries"]>[number]>;
 
   /**
    * @see {@link ListContentsCommand}
@@ -1018,7 +1018,7 @@ export interface Wisdom {
   paginateListContents(
     args: ListContentsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListContentsCommandOutput>;
+  ): ItemsPaginator<ListContentsCommandOutput, NonNullable<ListContentsCommandOutput["contentSummaries"]>[number]>;
 
   /**
    * @see {@link ListImportJobsCommand}
@@ -1029,7 +1029,7 @@ export interface Wisdom {
   paginateListImportJobs(
     args: ListImportJobsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListImportJobsCommandOutput>;
+  ): ItemsPaginator<ListImportJobsCommandOutput, NonNullable<ListImportJobsCommandOutput["importJobSummaries"]>[number]>;
 
   /**
    * @see {@link ListKnowledgeBasesCommand}
@@ -1040,7 +1040,7 @@ export interface Wisdom {
   paginateListKnowledgeBases(
     args?: ListKnowledgeBasesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListKnowledgeBasesCommandOutput>;
+  ): ItemsPaginator<ListKnowledgeBasesCommandOutput, NonNullable<ListKnowledgeBasesCommandOutput["knowledgeBaseSummaries"]>[number]>;
 
   /**
    * @see {@link ListQuickResponsesCommand}
@@ -1051,7 +1051,7 @@ export interface Wisdom {
   paginateListQuickResponses(
     args: ListQuickResponsesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListQuickResponsesCommandOutput>;
+  ): ItemsPaginator<ListQuickResponsesCommandOutput, NonNullable<ListQuickResponsesCommandOutput["quickResponseSummaries"]>[number]>;
 
   /**
    * @see {@link QueryAssistantCommand}
@@ -1062,7 +1062,7 @@ export interface Wisdom {
   paginateQueryAssistant(
     args: QueryAssistantCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<QueryAssistantCommandOutput>;
+  ): ItemsPaginator<QueryAssistantCommandOutput, NonNullable<QueryAssistantCommandOutput["results"]>[number]>;
 
   /**
    * @see {@link SearchContentCommand}
@@ -1073,7 +1073,7 @@ export interface Wisdom {
   paginateSearchContent(
     args: SearchContentCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<SearchContentCommandOutput>;
+  ): ItemsPaginator<SearchContentCommandOutput, NonNullable<SearchContentCommandOutput["contentSummaries"]>[number]>;
 
   /**
    * @see {@link SearchQuickResponsesCommand}
@@ -1084,7 +1084,7 @@ export interface Wisdom {
   paginateSearchQuickResponses(
     args: SearchQuickResponsesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<SearchQuickResponsesCommandOutput>;
+  ): ItemsPaginator<SearchQuickResponsesCommandOutput, NonNullable<SearchQuickResponsesCommandOutput["results"]>[number]>;
 
   /**
    * @see {@link SearchSessionsCommand}
@@ -1095,7 +1095,7 @@ export interface Wisdom {
   paginateSearchSessions(
     args: SearchSessionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<SearchSessionsCommandOutput>;
+  ): ItemsPaginator<SearchSessionsCommandOutput, NonNullable<SearchSessionsCommandOutput["sessionSummaries"]>[number]>;
 }
 
 /**

@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListWhatIfForecastExportsCommand,
@@ -17,8 +17,9 @@ export const paginateListWhatIfForecastExports: (
   config: ForecastPaginationConfiguration,
   input: ListWhatIfForecastExportsCommandInput,
   ...rest: any[]
-) => Paginator<ListWhatIfForecastExportsCommandOutput> = createPaginator<
+) => ItemsPaginator<ListWhatIfForecastExportsCommandOutput, NonNullable<ListWhatIfForecastExportsCommandOutput["WhatIfForecastExports"]>[number]> = createPaginator<
   ForecastPaginationConfiguration,
   ListWhatIfForecastExportsCommandInput,
-  ListWhatIfForecastExportsCommandOutput
->(ForecastClient, ListWhatIfForecastExportsCommand, "NextToken", "NextToken", "MaxResults");
+  ListWhatIfForecastExportsCommandOutput,
+  NonNullable<ListWhatIfForecastExportsCommandOutput["WhatIfForecastExports"]>[number]
+>(ForecastClient, ListWhatIfForecastExportsCommand, "NextToken", "NextToken", "MaxResults", "WhatIfForecastExports");

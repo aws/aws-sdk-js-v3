@@ -2,9 +2,9 @@
 import { createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
-  Paginator,
 } from "@smithy/types";
 
 import {
@@ -2552,7 +2552,7 @@ export interface Mgn {
   paginateDescribeJobLogItems(
     args: DescribeJobLogItemsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeJobLogItemsCommandOutput>;
+  ): ItemsPaginator<DescribeJobLogItemsCommandOutput, NonNullable<DescribeJobLogItemsCommandOutput["items"]>[number]>;
 
   /**
    * @see {@link DescribeJobsCommand}
@@ -2563,7 +2563,7 @@ export interface Mgn {
   paginateDescribeJobs(
     args?: DescribeJobsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeJobsCommandOutput>;
+  ): ItemsPaginator<DescribeJobsCommandOutput, NonNullable<DescribeJobsCommandOutput["items"]>[number]>;
 
   /**
    * @see {@link DescribeLaunchConfigurationTemplatesCommand}
@@ -2574,7 +2574,7 @@ export interface Mgn {
   paginateDescribeLaunchConfigurationTemplates(
     args?: DescribeLaunchConfigurationTemplatesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeLaunchConfigurationTemplatesCommandOutput>;
+  ): ItemsPaginator<DescribeLaunchConfigurationTemplatesCommandOutput, NonNullable<DescribeLaunchConfigurationTemplatesCommandOutput["items"]>[number]>;
 
   /**
    * @see {@link DescribeReplicationConfigurationTemplatesCommand}
@@ -2585,7 +2585,7 @@ export interface Mgn {
   paginateDescribeReplicationConfigurationTemplates(
     args?: DescribeReplicationConfigurationTemplatesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeReplicationConfigurationTemplatesCommandOutput>;
+  ): ItemsPaginator<DescribeReplicationConfigurationTemplatesCommandOutput, NonNullable<DescribeReplicationConfigurationTemplatesCommandOutput["items"]>[number]>;
 
   /**
    * @see {@link DescribeSourceServersCommand}
@@ -2596,7 +2596,7 @@ export interface Mgn {
   paginateDescribeSourceServers(
     args?: DescribeSourceServersCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeSourceServersCommandOutput>;
+  ): ItemsPaginator<DescribeSourceServersCommandOutput, NonNullable<DescribeSourceServersCommandOutput["items"]>[number]>;
 
   /**
    * @see {@link DescribeVcenterClientsCommand}
@@ -2607,7 +2607,7 @@ export interface Mgn {
   paginateDescribeVcenterClients(
     args?: DescribeVcenterClientsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeVcenterClientsCommandOutput>;
+  ): ItemsPaginator<DescribeVcenterClientsCommandOutput, NonNullable<DescribeVcenterClientsCommandOutput["items"]>[number]>;
 
   /**
    * @see {@link ListApplicationsCommand}
@@ -2618,7 +2618,7 @@ export interface Mgn {
   paginateListApplications(
     args?: ListApplicationsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListApplicationsCommandOutput>;
+  ): ItemsPaginator<ListApplicationsCommandOutput, NonNullable<ListApplicationsCommandOutput["items"]>[number]>;
 
   /**
    * @see {@link ListConnectorsCommand}
@@ -2629,7 +2629,7 @@ export interface Mgn {
   paginateListConnectors(
     args?: ListConnectorsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListConnectorsCommandOutput>;
+  ): ItemsPaginator<ListConnectorsCommandOutput, NonNullable<ListConnectorsCommandOutput["items"]>[number]>;
 
   /**
    * @see {@link ListExportErrorsCommand}
@@ -2640,7 +2640,7 @@ export interface Mgn {
   paginateListExportErrors(
     args: ListExportErrorsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListExportErrorsCommandOutput>;
+  ): ItemsPaginator<ListExportErrorsCommandOutput, NonNullable<ListExportErrorsCommandOutput["items"]>[number]>;
 
   /**
    * @see {@link ListExportsCommand}
@@ -2651,7 +2651,7 @@ export interface Mgn {
   paginateListExports(
     args?: ListExportsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListExportsCommandOutput>;
+  ): ItemsPaginator<ListExportsCommandOutput, NonNullable<ListExportsCommandOutput["items"]>[number]>;
 
   /**
    * @see {@link ListImportErrorsCommand}
@@ -2662,7 +2662,7 @@ export interface Mgn {
   paginateListImportErrors(
     args: ListImportErrorsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListImportErrorsCommandOutput>;
+  ): ItemsPaginator<ListImportErrorsCommandOutput, NonNullable<ListImportErrorsCommandOutput["items"]>[number]>;
 
   /**
    * @see {@link ListImportFileEnrichmentsCommand}
@@ -2673,7 +2673,7 @@ export interface Mgn {
   paginateListImportFileEnrichments(
     args?: ListImportFileEnrichmentsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListImportFileEnrichmentsCommandOutput>;
+  ): ItemsPaginator<ListImportFileEnrichmentsCommandOutput, NonNullable<ListImportFileEnrichmentsCommandOutput["items"]>[number]>;
 
   /**
    * @see {@link ListImportsCommand}
@@ -2684,7 +2684,7 @@ export interface Mgn {
   paginateListImports(
     args?: ListImportsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListImportsCommandOutput>;
+  ): ItemsPaginator<ListImportsCommandOutput, NonNullable<ListImportsCommandOutput["items"]>[number]>;
 
   /**
    * @see {@link ListManagedAccountsCommand}
@@ -2695,7 +2695,7 @@ export interface Mgn {
   paginateListManagedAccounts(
     args?: ListManagedAccountsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListManagedAccountsCommandOutput>;
+  ): ItemsPaginator<ListManagedAccountsCommandOutput, NonNullable<ListManagedAccountsCommandOutput["items"]>[number]>;
 
   /**
    * @see {@link ListNetworkMigrationAnalysesCommand}
@@ -2706,7 +2706,7 @@ export interface Mgn {
   paginateListNetworkMigrationAnalyses(
     args: ListNetworkMigrationAnalysesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListNetworkMigrationAnalysesCommandOutput>;
+  ): ItemsPaginator<ListNetworkMigrationAnalysesCommandOutput, NonNullable<ListNetworkMigrationAnalysesCommandOutput["items"]>[number]>;
 
   /**
    * @see {@link ListNetworkMigrationAnalysisResultsCommand}
@@ -2717,7 +2717,7 @@ export interface Mgn {
   paginateListNetworkMigrationAnalysisResults(
     args: ListNetworkMigrationAnalysisResultsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListNetworkMigrationAnalysisResultsCommandOutput>;
+  ): ItemsPaginator<ListNetworkMigrationAnalysisResultsCommandOutput, NonNullable<ListNetworkMigrationAnalysisResultsCommandOutput["items"]>[number]>;
 
   /**
    * @see {@link ListNetworkMigrationCodeGenerationsCommand}
@@ -2728,7 +2728,7 @@ export interface Mgn {
   paginateListNetworkMigrationCodeGenerations(
     args: ListNetworkMigrationCodeGenerationsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListNetworkMigrationCodeGenerationsCommandOutput>;
+  ): ItemsPaginator<ListNetworkMigrationCodeGenerationsCommandOutput, NonNullable<ListNetworkMigrationCodeGenerationsCommandOutput["items"]>[number]>;
 
   /**
    * @see {@link ListNetworkMigrationCodeGenerationSegmentsCommand}
@@ -2739,7 +2739,7 @@ export interface Mgn {
   paginateListNetworkMigrationCodeGenerationSegments(
     args: ListNetworkMigrationCodeGenerationSegmentsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListNetworkMigrationCodeGenerationSegmentsCommandOutput>;
+  ): ItemsPaginator<ListNetworkMigrationCodeGenerationSegmentsCommandOutput, NonNullable<ListNetworkMigrationCodeGenerationSegmentsCommandOutput["items"]>[number]>;
 
   /**
    * @see {@link ListNetworkMigrationDefinitionsCommand}
@@ -2750,7 +2750,7 @@ export interface Mgn {
   paginateListNetworkMigrationDefinitions(
     args?: ListNetworkMigrationDefinitionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListNetworkMigrationDefinitionsCommandOutput>;
+  ): ItemsPaginator<ListNetworkMigrationDefinitionsCommandOutput, NonNullable<ListNetworkMigrationDefinitionsCommandOutput["items"]>[number]>;
 
   /**
    * @see {@link ListNetworkMigrationDeployedStacksCommand}
@@ -2761,7 +2761,7 @@ export interface Mgn {
   paginateListNetworkMigrationDeployedStacks(
     args: ListNetworkMigrationDeployedStacksCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListNetworkMigrationDeployedStacksCommandOutput>;
+  ): ItemsPaginator<ListNetworkMigrationDeployedStacksCommandOutput, NonNullable<ListNetworkMigrationDeployedStacksCommandOutput["items"]>[number]>;
 
   /**
    * @see {@link ListNetworkMigrationDeploymentsCommand}
@@ -2772,7 +2772,7 @@ export interface Mgn {
   paginateListNetworkMigrationDeployments(
     args: ListNetworkMigrationDeploymentsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListNetworkMigrationDeploymentsCommandOutput>;
+  ): ItemsPaginator<ListNetworkMigrationDeploymentsCommandOutput, NonNullable<ListNetworkMigrationDeploymentsCommandOutput["items"]>[number]>;
 
   /**
    * @see {@link ListNetworkMigrationExecutionsCommand}
@@ -2783,7 +2783,7 @@ export interface Mgn {
   paginateListNetworkMigrationExecutions(
     args: ListNetworkMigrationExecutionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListNetworkMigrationExecutionsCommandOutput>;
+  ): ItemsPaginator<ListNetworkMigrationExecutionsCommandOutput, NonNullable<ListNetworkMigrationExecutionsCommandOutput["items"]>[number]>;
 
   /**
    * @see {@link ListNetworkMigrationInsightsCommand}
@@ -2794,7 +2794,7 @@ export interface Mgn {
   paginateListNetworkMigrationInsights(
     args: ListNetworkMigrationInsightsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListNetworkMigrationInsightsCommandOutput>;
+  ): ItemsPaginator<ListNetworkMigrationInsightsCommandOutput, NonNullable<ListNetworkMigrationInsightsCommandOutput["items"]>[number]>;
 
   /**
    * @see {@link ListNetworkMigrationMapperSegmentConstructsCommand}
@@ -2805,7 +2805,7 @@ export interface Mgn {
   paginateListNetworkMigrationMapperSegmentConstructs(
     args: ListNetworkMigrationMapperSegmentConstructsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListNetworkMigrationMapperSegmentConstructsCommandOutput>;
+  ): ItemsPaginator<ListNetworkMigrationMapperSegmentConstructsCommandOutput, NonNullable<ListNetworkMigrationMapperSegmentConstructsCommandOutput["items"]>[number]>;
 
   /**
    * @see {@link ListNetworkMigrationMapperSegmentsCommand}
@@ -2816,7 +2816,7 @@ export interface Mgn {
   paginateListNetworkMigrationMapperSegments(
     args: ListNetworkMigrationMapperSegmentsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListNetworkMigrationMapperSegmentsCommandOutput>;
+  ): ItemsPaginator<ListNetworkMigrationMapperSegmentsCommandOutput, NonNullable<ListNetworkMigrationMapperSegmentsCommandOutput["items"]>[number]>;
 
   /**
    * @see {@link ListNetworkMigrationMappingsCommand}
@@ -2827,7 +2827,7 @@ export interface Mgn {
   paginateListNetworkMigrationMappings(
     args: ListNetworkMigrationMappingsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListNetworkMigrationMappingsCommandOutput>;
+  ): ItemsPaginator<ListNetworkMigrationMappingsCommandOutput, NonNullable<ListNetworkMigrationMappingsCommandOutput["items"]>[number]>;
 
   /**
    * @see {@link ListNetworkMigrationMappingUpdatesCommand}
@@ -2838,7 +2838,7 @@ export interface Mgn {
   paginateListNetworkMigrationMappingUpdates(
     args: ListNetworkMigrationMappingUpdatesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListNetworkMigrationMappingUpdatesCommandOutput>;
+  ): ItemsPaginator<ListNetworkMigrationMappingUpdatesCommandOutput, NonNullable<ListNetworkMigrationMappingUpdatesCommandOutput["items"]>[number]>;
 
   /**
    * @see {@link ListRemoteSourceActionInvocationResultsCommand}
@@ -2849,7 +2849,7 @@ export interface Mgn {
   paginateListRemoteSourceActionInvocationResults(
     args: ListRemoteSourceActionInvocationResultsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListRemoteSourceActionInvocationResultsCommandOutput>;
+  ): ItemsPaginator<ListRemoteSourceActionInvocationResultsCommandOutput, NonNullable<ListRemoteSourceActionInvocationResultsCommandOutput["items"]>[number]>;
 
   /**
    * @see {@link ListRemoteSourceActionInvocationsCommand}
@@ -2860,7 +2860,7 @@ export interface Mgn {
   paginateListRemoteSourceActionInvocations(
     args: ListRemoteSourceActionInvocationsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListRemoteSourceActionInvocationsCommandOutput>;
+  ): ItemsPaginator<ListRemoteSourceActionInvocationsCommandOutput, NonNullable<ListRemoteSourceActionInvocationsCommandOutput["items"]>[number]>;
 
   /**
    * @see {@link ListRemoteSourceActionJobsCommand}
@@ -2871,7 +2871,7 @@ export interface Mgn {
   paginateListRemoteSourceActionJobs(
     args?: ListRemoteSourceActionJobsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListRemoteSourceActionJobsCommandOutput>;
+  ): ItemsPaginator<ListRemoteSourceActionJobsCommandOutput, NonNullable<ListRemoteSourceActionJobsCommandOutput["items"]>[number]>;
 
   /**
    * @see {@link ListRemoteSourceActionsCommand}
@@ -2882,7 +2882,7 @@ export interface Mgn {
   paginateListRemoteSourceActions(
     args?: ListRemoteSourceActionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListRemoteSourceActionsCommandOutput>;
+  ): ItemsPaginator<ListRemoteSourceActionsCommandOutput, NonNullable<ListRemoteSourceActionsCommandOutput["items"]>[number]>;
 
   /**
    * @see {@link ListSourceServerActionsCommand}
@@ -2893,7 +2893,7 @@ export interface Mgn {
   paginateListSourceServerActions(
     args: ListSourceServerActionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListSourceServerActionsCommandOutput>;
+  ): ItemsPaginator<ListSourceServerActionsCommandOutput, NonNullable<ListSourceServerActionsCommandOutput["items"]>[number]>;
 
   /**
    * @see {@link ListTemplateActionsCommand}
@@ -2904,7 +2904,7 @@ export interface Mgn {
   paginateListTemplateActions(
     args: ListTemplateActionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListTemplateActionsCommandOutput>;
+  ): ItemsPaginator<ListTemplateActionsCommandOutput, NonNullable<ListTemplateActionsCommandOutput["items"]>[number]>;
 
   /**
    * @see {@link ListWavesCommand}
@@ -2915,7 +2915,7 @@ export interface Mgn {
   paginateListWaves(
     args?: ListWavesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListWavesCommandOutput>;
+  ): ItemsPaginator<ListWavesCommandOutput, NonNullable<ListWavesCommandOutput["items"]>[number]>;
 }
 
 /**

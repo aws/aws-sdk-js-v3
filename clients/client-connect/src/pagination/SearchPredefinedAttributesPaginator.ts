@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   SearchPredefinedAttributesCommand,
@@ -17,8 +17,9 @@ export const paginateSearchPredefinedAttributes: (
   config: ConnectPaginationConfiguration,
   input: SearchPredefinedAttributesCommandInput,
   ...rest: any[]
-) => Paginator<SearchPredefinedAttributesCommandOutput> = createPaginator<
+) => ItemsPaginator<SearchPredefinedAttributesCommandOutput, NonNullable<SearchPredefinedAttributesCommandOutput["PredefinedAttributes"]>[number]> = createPaginator<
   ConnectPaginationConfiguration,
   SearchPredefinedAttributesCommandInput,
-  SearchPredefinedAttributesCommandOutput
->(ConnectClient, SearchPredefinedAttributesCommand, "NextToken", "NextToken", "MaxResults");
+  SearchPredefinedAttributesCommandOutput,
+  NonNullable<SearchPredefinedAttributesCommandOutput["PredefinedAttributes"]>[number]
+>(ConnectClient, SearchPredefinedAttributesCommand, "NextToken", "NextToken", "MaxResults", "PredefinedAttributes");

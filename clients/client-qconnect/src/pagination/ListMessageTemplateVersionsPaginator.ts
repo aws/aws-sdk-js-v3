@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListMessageTemplateVersionsCommand,
@@ -17,8 +17,9 @@ export const paginateListMessageTemplateVersions: (
   config: QConnectPaginationConfiguration,
   input: ListMessageTemplateVersionsCommandInput,
   ...rest: any[]
-) => Paginator<ListMessageTemplateVersionsCommandOutput> = createPaginator<
+) => ItemsPaginator<ListMessageTemplateVersionsCommandOutput, NonNullable<ListMessageTemplateVersionsCommandOutput["messageTemplateVersionSummaries"]>[number]> = createPaginator<
   QConnectPaginationConfiguration,
   ListMessageTemplateVersionsCommandInput,
-  ListMessageTemplateVersionsCommandOutput
->(QConnectClient, ListMessageTemplateVersionsCommand, "nextToken", "nextToken", "maxResults");
+  ListMessageTemplateVersionsCommandOutput,
+  NonNullable<ListMessageTemplateVersionsCommandOutput["messageTemplateVersionSummaries"]>[number]
+>(QConnectClient, ListMessageTemplateVersionsCommand, "nextToken", "nextToken", "maxResults", "messageTemplateVersionSummaries");

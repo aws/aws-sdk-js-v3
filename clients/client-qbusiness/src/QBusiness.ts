@@ -2,9 +2,9 @@
 import { createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
-  Paginator,
 } from "@smithy/types";
 
 import {
@@ -1946,7 +1946,7 @@ export interface QBusiness {
   paginateGetChatControlsConfiguration(
     args: GetChatControlsConfigurationCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<GetChatControlsConfigurationCommandOutput>;
+  ): ItemsPaginator<GetChatControlsConfigurationCommandOutput, NonNullable<GetChatControlsConfigurationCommandOutput["topicConfigurations"]>[number]>;
 
   /**
    * @see {@link ListApplicationsCommand}
@@ -1957,7 +1957,7 @@ export interface QBusiness {
   paginateListApplications(
     args?: ListApplicationsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListApplicationsCommandOutput>;
+  ): ItemsPaginator<ListApplicationsCommandOutput, NonNullable<ListApplicationsCommandOutput["applications"]>[number]>;
 
   /**
    * @see {@link ListAttachmentsCommand}
@@ -1968,7 +1968,7 @@ export interface QBusiness {
   paginateListAttachments(
     args: ListAttachmentsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListAttachmentsCommandOutput>;
+  ): ItemsPaginator<ListAttachmentsCommandOutput, NonNullable<ListAttachmentsCommandOutput["attachments"]>[number]>;
 
   /**
    * @see {@link ListChatResponseConfigurationsCommand}
@@ -1979,7 +1979,7 @@ export interface QBusiness {
   paginateListChatResponseConfigurations(
     args: ListChatResponseConfigurationsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListChatResponseConfigurationsCommandOutput>;
+  ): ItemsPaginator<ListChatResponseConfigurationsCommandOutput, NonNullable<ListChatResponseConfigurationsCommandOutput["chatResponseConfigurations"]>[number]>;
 
   /**
    * @see {@link ListConversationsCommand}
@@ -1990,7 +1990,7 @@ export interface QBusiness {
   paginateListConversations(
     args: ListConversationsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListConversationsCommandOutput>;
+  ): ItemsPaginator<ListConversationsCommandOutput, NonNullable<ListConversationsCommandOutput["conversations"]>[number]>;
 
   /**
    * @see {@link ListDataAccessorsCommand}
@@ -2001,7 +2001,7 @@ export interface QBusiness {
   paginateListDataAccessors(
     args: ListDataAccessorsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListDataAccessorsCommandOutput>;
+  ): ItemsPaginator<ListDataAccessorsCommandOutput, NonNullable<ListDataAccessorsCommandOutput["dataAccessors"]>[number]>;
 
   /**
    * @see {@link ListDataSourcesCommand}
@@ -2012,7 +2012,7 @@ export interface QBusiness {
   paginateListDataSources(
     args: ListDataSourcesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListDataSourcesCommandOutput>;
+  ): ItemsPaginator<ListDataSourcesCommandOutput, NonNullable<ListDataSourcesCommandOutput["dataSources"]>[number]>;
 
   /**
    * @see {@link ListDataSourceSyncJobsCommand}
@@ -2023,7 +2023,7 @@ export interface QBusiness {
   paginateListDataSourceSyncJobs(
     args: ListDataSourceSyncJobsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListDataSourceSyncJobsCommandOutput>;
+  ): ItemsPaginator<ListDataSourceSyncJobsCommandOutput, NonNullable<ListDataSourceSyncJobsCommandOutput["history"]>[number]>;
 
   /**
    * @see {@link ListDocumentsCommand}
@@ -2034,7 +2034,7 @@ export interface QBusiness {
   paginateListDocuments(
     args: ListDocumentsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListDocumentsCommandOutput>;
+  ): ItemsPaginator<ListDocumentsCommandOutput, NonNullable<ListDocumentsCommandOutput["documentDetailList"]>[number]>;
 
   /**
    * @see {@link ListGroupsCommand}
@@ -2045,7 +2045,7 @@ export interface QBusiness {
   paginateListGroups(
     args: ListGroupsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListGroupsCommandOutput>;
+  ): ItemsPaginator<ListGroupsCommandOutput, NonNullable<ListGroupsCommandOutput["items"]>[number]>;
 
   /**
    * @see {@link ListIndicesCommand}
@@ -2056,7 +2056,7 @@ export interface QBusiness {
   paginateListIndices(
     args: ListIndicesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListIndicesCommandOutput>;
+  ): ItemsPaginator<ListIndicesCommandOutput, NonNullable<ListIndicesCommandOutput["indices"]>[number]>;
 
   /**
    * @see {@link ListMessagesCommand}
@@ -2067,7 +2067,7 @@ export interface QBusiness {
   paginateListMessages(
     args: ListMessagesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListMessagesCommandOutput>;
+  ): ItemsPaginator<ListMessagesCommandOutput, NonNullable<ListMessagesCommandOutput["messages"]>[number]>;
 
   /**
    * @see {@link ListPluginActionsCommand}
@@ -2078,7 +2078,7 @@ export interface QBusiness {
   paginateListPluginActions(
     args: ListPluginActionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListPluginActionsCommandOutput>;
+  ): ItemsPaginator<ListPluginActionsCommandOutput, NonNullable<ListPluginActionsCommandOutput["items"]>[number]>;
 
   /**
    * @see {@link ListPluginsCommand}
@@ -2089,7 +2089,7 @@ export interface QBusiness {
   paginateListPlugins(
     args: ListPluginsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListPluginsCommandOutput>;
+  ): ItemsPaginator<ListPluginsCommandOutput, NonNullable<ListPluginsCommandOutput["plugins"]>[number]>;
 
   /**
    * @see {@link ListPluginTypeActionsCommand}
@@ -2100,7 +2100,7 @@ export interface QBusiness {
   paginateListPluginTypeActions(
     args: ListPluginTypeActionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListPluginTypeActionsCommandOutput>;
+  ): ItemsPaginator<ListPluginTypeActionsCommandOutput, NonNullable<ListPluginTypeActionsCommandOutput["items"]>[number]>;
 
   /**
    * @see {@link ListPluginTypeMetadataCommand}
@@ -2111,7 +2111,7 @@ export interface QBusiness {
   paginateListPluginTypeMetadata(
     args?: ListPluginTypeMetadataCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListPluginTypeMetadataCommandOutput>;
+  ): ItemsPaginator<ListPluginTypeMetadataCommandOutput, NonNullable<ListPluginTypeMetadataCommandOutput["items"]>[number]>;
 
   /**
    * @see {@link ListRetrieversCommand}
@@ -2122,7 +2122,7 @@ export interface QBusiness {
   paginateListRetrievers(
     args: ListRetrieversCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListRetrieversCommandOutput>;
+  ): ItemsPaginator<ListRetrieversCommandOutput, NonNullable<ListRetrieversCommandOutput["retrievers"]>[number]>;
 
   /**
    * @see {@link ListSubscriptionsCommand}
@@ -2133,7 +2133,7 @@ export interface QBusiness {
   paginateListSubscriptions(
     args: ListSubscriptionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListSubscriptionsCommandOutput>;
+  ): ItemsPaginator<ListSubscriptionsCommandOutput, NonNullable<ListSubscriptionsCommandOutput["subscriptions"]>[number]>;
 
   /**
    * @see {@link ListWebExperiencesCommand}
@@ -2144,7 +2144,7 @@ export interface QBusiness {
   paginateListWebExperiences(
     args: ListWebExperiencesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListWebExperiencesCommandOutput>;
+  ): ItemsPaginator<ListWebExperiencesCommandOutput, NonNullable<ListWebExperiencesCommandOutput["webExperiences"]>[number]>;
 
   /**
    * @see {@link SearchRelevantContentCommand}
@@ -2155,7 +2155,7 @@ export interface QBusiness {
   paginateSearchRelevantContent(
     args: SearchRelevantContentCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<SearchRelevantContentCommandOutput>;
+  ): ItemsPaginator<SearchRelevantContentCommandOutput, NonNullable<SearchRelevantContentCommandOutput["relevantContent"]>[number]>;
 }
 
 /**

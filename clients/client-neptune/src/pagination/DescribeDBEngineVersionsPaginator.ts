@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   DescribeDBEngineVersionsCommand,
@@ -17,8 +17,9 @@ export const paginateDescribeDBEngineVersions: (
   config: NeptunePaginationConfiguration,
   input: DescribeDBEngineVersionsCommandInput,
   ...rest: any[]
-) => Paginator<DescribeDBEngineVersionsCommandOutput> = createPaginator<
+) => ItemsPaginator<DescribeDBEngineVersionsCommandOutput, NonNullable<DescribeDBEngineVersionsCommandOutput["DBEngineVersions"]>[number]> = createPaginator<
   NeptunePaginationConfiguration,
   DescribeDBEngineVersionsCommandInput,
-  DescribeDBEngineVersionsCommandOutput
->(NeptuneClient, DescribeDBEngineVersionsCommand, "Marker", "Marker", "MaxRecords");
+  DescribeDBEngineVersionsCommandOutput,
+  NonNullable<DescribeDBEngineVersionsCommandOutput["DBEngineVersions"]>[number]
+>(NeptuneClient, DescribeDBEngineVersionsCommand, "Marker", "Marker", "MaxRecords", "DBEngineVersions");

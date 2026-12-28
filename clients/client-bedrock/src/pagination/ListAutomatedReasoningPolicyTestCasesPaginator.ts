@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import { BedrockClient } from "../BedrockClient";
 import {
@@ -17,8 +17,9 @@ export const paginateListAutomatedReasoningPolicyTestCases: (
   config: BedrockPaginationConfiguration,
   input: ListAutomatedReasoningPolicyTestCasesCommandInput,
   ...rest: any[]
-) => Paginator<ListAutomatedReasoningPolicyTestCasesCommandOutput> = createPaginator<
+) => ItemsPaginator<ListAutomatedReasoningPolicyTestCasesCommandOutput, NonNullable<ListAutomatedReasoningPolicyTestCasesCommandOutput["testCases"]>[number]> = createPaginator<
   BedrockPaginationConfiguration,
   ListAutomatedReasoningPolicyTestCasesCommandInput,
-  ListAutomatedReasoningPolicyTestCasesCommandOutput
->(BedrockClient, ListAutomatedReasoningPolicyTestCasesCommand, "nextToken", "nextToken", "maxResults");
+  ListAutomatedReasoningPolicyTestCasesCommandOutput,
+  NonNullable<ListAutomatedReasoningPolicyTestCasesCommandOutput["testCases"]>[number]
+>(BedrockClient, ListAutomatedReasoningPolicyTestCasesCommand, "nextToken", "nextToken", "maxResults", "testCases");

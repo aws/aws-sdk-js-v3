@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import { ListAliasesCommand, ListAliasesCommandInput, ListAliasesCommandOutput } from "../commands/ListAliasesCommand";
 import { SageMakerClient } from "../SageMakerClient";
@@ -13,8 +13,9 @@ export const paginateListAliases: (
   config: SageMakerPaginationConfiguration,
   input: ListAliasesCommandInput,
   ...rest: any[]
-) => Paginator<ListAliasesCommandOutput> = createPaginator<
+) => ItemsPaginator<ListAliasesCommandOutput, NonNullable<ListAliasesCommandOutput["SageMakerImageVersionAliases"]>[number]> = createPaginator<
   SageMakerPaginationConfiguration,
   ListAliasesCommandInput,
-  ListAliasesCommandOutput
->(SageMakerClient, ListAliasesCommand, "NextToken", "NextToken", "MaxResults");
+  ListAliasesCommandOutput,
+  NonNullable<ListAliasesCommandOutput["SageMakerImageVersionAliases"]>[number]
+>(SageMakerClient, ListAliasesCommand, "NextToken", "NextToken", "MaxResults", "SageMakerImageVersionAliases");

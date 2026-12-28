@@ -2,9 +2,9 @@
 import { createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
-  Paginator,
 } from "@smithy/types";
 
 import { ApplicationSignalsClient } from "./ApplicationSignalsClient";
@@ -749,7 +749,7 @@ export interface ApplicationSignals {
   paginateGetInstrumentationConfigurationStatus(
     args: GetInstrumentationConfigurationStatusCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<GetInstrumentationConfigurationStatusCommandOutput>;
+  ): ItemsPaginator<GetInstrumentationConfigurationStatusCommandOutput, NonNullable<GetInstrumentationConfigurationStatusCommandOutput["Events"]>[number]>;
 
   /**
    * @see {@link ListEntityEventsCommand}
@@ -760,7 +760,7 @@ export interface ApplicationSignals {
   paginateListEntityEvents(
     args: ListEntityEventsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListEntityEventsCommandOutput>;
+  ): ItemsPaginator<ListEntityEventsCommandOutput, NonNullable<ListEntityEventsCommandOutput["ChangeEvents"]>[number]>;
 
   /**
    * @see {@link ListInstrumentationConfigurationsCommand}
@@ -771,7 +771,7 @@ export interface ApplicationSignals {
   paginateListInstrumentationConfigurations(
     args: ListInstrumentationConfigurationsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListInstrumentationConfigurationsCommandOutput>;
+  ): ItemsPaginator<ListInstrumentationConfigurationsCommandOutput, NonNullable<ListInstrumentationConfigurationsCommandOutput["LatestConfigurations"]>[number]>;
 
   /**
    * @see {@link ListServiceDependenciesCommand}
@@ -782,7 +782,7 @@ export interface ApplicationSignals {
   paginateListServiceDependencies(
     args: ListServiceDependenciesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListServiceDependenciesCommandOutput>;
+  ): ItemsPaginator<ListServiceDependenciesCommandOutput, NonNullable<ListServiceDependenciesCommandOutput["ServiceDependencies"]>[number]>;
 
   /**
    * @see {@link ListServiceDependentsCommand}
@@ -793,7 +793,7 @@ export interface ApplicationSignals {
   paginateListServiceDependents(
     args: ListServiceDependentsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListServiceDependentsCommandOutput>;
+  ): ItemsPaginator<ListServiceDependentsCommandOutput, NonNullable<ListServiceDependentsCommandOutput["ServiceDependents"]>[number]>;
 
   /**
    * @see {@link ListServiceLevelObjectiveExclusionWindowsCommand}
@@ -804,7 +804,7 @@ export interface ApplicationSignals {
   paginateListServiceLevelObjectiveExclusionWindows(
     args: ListServiceLevelObjectiveExclusionWindowsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListServiceLevelObjectiveExclusionWindowsCommandOutput>;
+  ): ItemsPaginator<ListServiceLevelObjectiveExclusionWindowsCommandOutput, NonNullable<ListServiceLevelObjectiveExclusionWindowsCommandOutput["ExclusionWindows"]>[number]>;
 
   /**
    * @see {@link ListServiceLevelObjectivesCommand}
@@ -815,7 +815,7 @@ export interface ApplicationSignals {
   paginateListServiceLevelObjectives(
     args?: ListServiceLevelObjectivesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListServiceLevelObjectivesCommandOutput>;
+  ): ItemsPaginator<ListServiceLevelObjectivesCommandOutput, NonNullable<ListServiceLevelObjectivesCommandOutput["SloSummaries"]>[number]>;
 
   /**
    * @see {@link ListServiceOperationsCommand}
@@ -826,7 +826,7 @@ export interface ApplicationSignals {
   paginateListServiceOperations(
     args: ListServiceOperationsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListServiceOperationsCommandOutput>;
+  ): ItemsPaginator<ListServiceOperationsCommandOutput, NonNullable<ListServiceOperationsCommandOutput["ServiceOperations"]>[number]>;
 
   /**
    * @see {@link ListServicesCommand}
@@ -837,7 +837,7 @@ export interface ApplicationSignals {
   paginateListServices(
     args: ListServicesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListServicesCommandOutput>;
+  ): ItemsPaginator<ListServicesCommandOutput, NonNullable<ListServicesCommandOutput["ServiceSummaries"]>[number]>;
 
   /**
    * @see {@link ListServiceStatesCommand}
@@ -848,7 +848,7 @@ export interface ApplicationSignals {
   paginateListServiceStates(
     args: ListServiceStatesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListServiceStatesCommandOutput>;
+  ): ItemsPaginator<ListServiceStatesCommandOutput, NonNullable<ListServiceStatesCommandOutput["ServiceStates"]>[number]>;
 }
 
 /**

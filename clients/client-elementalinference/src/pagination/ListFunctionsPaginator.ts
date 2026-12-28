@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListFunctionsCommand,
@@ -17,8 +17,9 @@ export const paginateListFunctions: (
   config: ElementalInferencePaginationConfiguration,
   input: ListFunctionsCommandInput,
   ...rest: any[]
-) => Paginator<ListFunctionsCommandOutput> = createPaginator<
+) => ItemsPaginator<ListFunctionsCommandOutput, NonNullable<ListFunctionsCommandOutput["functions"]>[number]> = createPaginator<
   ElementalInferencePaginationConfiguration,
   ListFunctionsCommandInput,
-  ListFunctionsCommandOutput
->(ElementalInferenceClient, ListFunctionsCommand, "nextToken", "nextToken", "maxResults");
+  ListFunctionsCommandOutput,
+  NonNullable<ListFunctionsCommandOutput["functions"]>[number]
+>(ElementalInferenceClient, ListFunctionsCommand, "nextToken", "nextToken", "maxResults", "functions");

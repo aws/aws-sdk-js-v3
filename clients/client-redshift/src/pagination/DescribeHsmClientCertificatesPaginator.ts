@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   DescribeHsmClientCertificatesCommand,
@@ -17,8 +17,9 @@ export const paginateDescribeHsmClientCertificates: (
   config: RedshiftPaginationConfiguration,
   input: DescribeHsmClientCertificatesCommandInput,
   ...rest: any[]
-) => Paginator<DescribeHsmClientCertificatesCommandOutput> = createPaginator<
+) => ItemsPaginator<DescribeHsmClientCertificatesCommandOutput, NonNullable<DescribeHsmClientCertificatesCommandOutput["HsmClientCertificates"]>[number]> = createPaginator<
   RedshiftPaginationConfiguration,
   DescribeHsmClientCertificatesCommandInput,
-  DescribeHsmClientCertificatesCommandOutput
->(RedshiftClient, DescribeHsmClientCertificatesCommand, "Marker", "Marker", "MaxRecords");
+  DescribeHsmClientCertificatesCommandOutput,
+  NonNullable<DescribeHsmClientCertificatesCommandOutput["HsmClientCertificates"]>[number]
+>(RedshiftClient, DescribeHsmClientCertificatesCommand, "Marker", "Marker", "MaxRecords", "HsmClientCertificates");

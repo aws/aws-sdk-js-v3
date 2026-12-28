@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   GetDurableExecutionStateCommand,
@@ -17,8 +17,9 @@ export const paginateGetDurableExecutionState: (
   config: LambdaPaginationConfiguration,
   input: GetDurableExecutionStateCommandInput,
   ...rest: any[]
-) => Paginator<GetDurableExecutionStateCommandOutput> = createPaginator<
+) => ItemsPaginator<GetDurableExecutionStateCommandOutput, NonNullable<GetDurableExecutionStateCommandOutput["Operations"]>[number]> = createPaginator<
   LambdaPaginationConfiguration,
   GetDurableExecutionStateCommandInput,
-  GetDurableExecutionStateCommandOutput
->(LambdaClient, GetDurableExecutionStateCommand, "Marker", "NextMarker", "MaxItems");
+  GetDurableExecutionStateCommandOutput,
+  NonNullable<GetDurableExecutionStateCommandOutput["Operations"]>[number]
+>(LambdaClient, GetDurableExecutionStateCommand, "Marker", "NextMarker", "MaxItems", "Operations");

@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   DescribeOptionGroupOptionsCommand,
@@ -17,8 +17,9 @@ export const paginateDescribeOptionGroupOptions: (
   config: RDSPaginationConfiguration,
   input: DescribeOptionGroupOptionsCommandInput,
   ...rest: any[]
-) => Paginator<DescribeOptionGroupOptionsCommandOutput> = createPaginator<
+) => ItemsPaginator<DescribeOptionGroupOptionsCommandOutput, NonNullable<DescribeOptionGroupOptionsCommandOutput["OptionGroupOptions"]>[number]> = createPaginator<
   RDSPaginationConfiguration,
   DescribeOptionGroupOptionsCommandInput,
-  DescribeOptionGroupOptionsCommandOutput
->(RDSClient, DescribeOptionGroupOptionsCommand, "Marker", "Marker", "MaxRecords");
+  DescribeOptionGroupOptionsCommandOutput,
+  NonNullable<DescribeOptionGroupOptionsCommandOutput["OptionGroupOptions"]>[number]
+>(RDSClient, DescribeOptionGroupOptionsCommand, "Marker", "Marker", "MaxRecords", "OptionGroupOptions");

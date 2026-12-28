@@ -2,9 +2,9 @@
 import { createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
-  Paginator,
 } from "@smithy/types";
 
 import { AmplifyGen3Client } from "./AmplifyGen3Client";
@@ -1950,7 +1950,7 @@ export interface AmplifyGen3 {
   paginateGetEnvironmentsForNetworkConnector(
     args: GetEnvironmentsForNetworkConnectorCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<GetEnvironmentsForNetworkConnectorCommandOutput>;
+  ): ItemsPaginator<GetEnvironmentsForNetworkConnectorCommandOutput, NonNullable<GetEnvironmentsForNetworkConnectorCommandOutput["ConnectorReferences"]>[number]>;
 
   /**
    * @see {@link ListAccessControlsCommand}
@@ -1961,7 +1961,7 @@ export interface AmplifyGen3 {
   paginateListAccessControls(
     args: ListAccessControlsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListAccessControlsCommandOutput>;
+  ): ItemsPaginator<ListAccessControlsCommandOutput, NonNullable<ListAccessControlsCommandOutput["AccessControls"]>[number]>;
 
   /**
    * @see {@link ListAliasesCommand}
@@ -1972,7 +1972,7 @@ export interface AmplifyGen3 {
   paginateListAliases(
     args: ListAliasesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListAliasesCommandOutput>;
+  ): ItemsPaginator<ListAliasesCommandOutput, NonNullable<ListAliasesCommandOutput["Aliases"]>[number]>;
 
   /**
    * @see {@link ListApiKeysCommand}
@@ -1983,7 +1983,7 @@ export interface AmplifyGen3 {
   paginateListApiKeys(
     args: ListApiKeysCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListApiKeysCommandOutput>;
+  ): ItemsPaginator<ListApiKeysCommandOutput, NonNullable<ListApiKeysCommandOutput["ApiKeys"]>[number]>;
 
   /**
    * @see {@link ListAppsCommand}
@@ -1994,7 +1994,7 @@ export interface AmplifyGen3 {
   paginateListApps(
     args?: ListAppsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListAppsCommandOutput>;
+  ): ItemsPaginator<ListAppsCommandOutput, NonNullable<ListAppsCommandOutput["Apps"]>[number]>;
 
   /**
    * @see {@link ListBranchesCommand}
@@ -2005,7 +2005,7 @@ export interface AmplifyGen3 {
   paginateListBranches(
     args: ListBranchesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListBranchesCommandOutput>;
+  ): ItemsPaginator<ListBranchesCommandOutput, NonNullable<ListBranchesCommandOutput["Branches"]>[number]>;
 
   /**
    * @see {@link ListDeploymentsForAppCommand}
@@ -2016,7 +2016,7 @@ export interface AmplifyGen3 {
   paginateListDeploymentsForApp(
     args: ListDeploymentsForAppCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListDeploymentsForAppCommandOutput>;
+  ): ItemsPaginator<ListDeploymentsForAppCommandOutput, NonNullable<ListDeploymentsForAppCommandOutput["Deployments"]>[number]>;
 
   /**
    * @see {@link ListDeploymentsForEnvironmentCommand}
@@ -2027,7 +2027,7 @@ export interface AmplifyGen3 {
   paginateListDeploymentsForEnvironment(
     args: ListDeploymentsForEnvironmentCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListDeploymentsForEnvironmentCommandOutput>;
+  ): ItemsPaginator<ListDeploymentsForEnvironmentCommandOutput, NonNullable<ListDeploymentsForEnvironmentCommandOutput["Deployments"]>[number]>;
 
   /**
    * @see {@link ListDomainAssociationsForAccountCommand}
@@ -2038,7 +2038,7 @@ export interface AmplifyGen3 {
   paginateListDomainAssociationsForAccount(
     args?: ListDomainAssociationsForAccountCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListDomainAssociationsForAccountCommandOutput>;
+  ): ItemsPaginator<ListDomainAssociationsForAccountCommandOutput, NonNullable<ListDomainAssociationsForAccountCommandOutput["DomainAssociations"]>[number]>;
 
   /**
    * @see {@link ListDomainAssociationsForAppCommand}
@@ -2049,7 +2049,7 @@ export interface AmplifyGen3 {
   paginateListDomainAssociationsForApp(
     args: ListDomainAssociationsForAppCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListDomainAssociationsForAppCommandOutput>;
+  ): ItemsPaginator<ListDomainAssociationsForAppCommandOutput, NonNullable<ListDomainAssociationsForAppCommandOutput["DomainAssociations"]>[number]>;
 
   /**
    * @see {@link ListEnvironmentsCommand}
@@ -2060,7 +2060,7 @@ export interface AmplifyGen3 {
   paginateListEnvironments(
     args: ListEnvironmentsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListEnvironmentsCommandOutput>;
+  ): ItemsPaginator<ListEnvironmentsCommandOutput, NonNullable<ListEnvironmentsCommandOutput["Environments"]>[number]>;
 
   /**
    * @see {@link ListEnvironmentVariablesCommand}
@@ -2071,7 +2071,7 @@ export interface AmplifyGen3 {
   paginateListEnvironmentVariables(
     args: ListEnvironmentVariablesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListEnvironmentVariablesCommandOutput>;
+  ): ItemsPaginator<ListEnvironmentVariablesCommandOutput, NonNullable<ListEnvironmentVariablesCommandOutput["EnvironmentVariables"]>[number]>;
 
   /**
    * @see {@link ListGitBranchesCommand}
@@ -2082,7 +2082,7 @@ export interface AmplifyGen3 {
   paginateListGitBranches(
     args: ListGitBranchesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListGitBranchesCommandOutput>;
+  ): ItemsPaginator<ListGitBranchesCommandOutput, NonNullable<ListGitBranchesCommandOutput["Branches"]>[number]>;
 
   /**
    * @see {@link ListGitConnectionsCommand}
@@ -2093,7 +2093,7 @@ export interface AmplifyGen3 {
   paginateListGitConnections(
     args?: ListGitConnectionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListGitConnectionsCommandOutput>;
+  ): ItemsPaginator<ListGitConnectionsCommandOutput, NonNullable<ListGitConnectionsCommandOutput["GitConnections"]>[number]>;
 
   /**
    * @see {@link ListIntegrationConfigurationsCommand}
@@ -2104,7 +2104,7 @@ export interface AmplifyGen3 {
   paginateListIntegrationConfigurations(
     args?: ListIntegrationConfigurationsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListIntegrationConfigurationsCommandOutput>;
+  ): ItemsPaginator<ListIntegrationConfigurationsCommandOutput, NonNullable<ListIntegrationConfigurationsCommandOutput["IntegrationConfigurations"]>[number]>;
 
   /**
    * @see {@link ListIntegrationConnectionsCommand}
@@ -2115,7 +2115,7 @@ export interface AmplifyGen3 {
   paginateListIntegrationConnections(
     args?: ListIntegrationConnectionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListIntegrationConnectionsCommandOutput>;
+  ): ItemsPaginator<ListIntegrationConnectionsCommandOutput, NonNullable<ListIntegrationConnectionsCommandOutput["IntegrationConnections"]>[number]>;
 
   /**
    * @see {@link ListIntegrationTypesCommand}
@@ -2126,7 +2126,7 @@ export interface AmplifyGen3 {
   paginateListIntegrationTypes(
     args?: ListIntegrationTypesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListIntegrationTypesCommandOutput>;
+  ): ItemsPaginator<ListIntegrationTypesCommandOutput, NonNullable<ListIntegrationTypesCommandOutput["IntegrationTypes"]>[number]>;
 
   /**
    * @see {@link ListNetworkConnectorsCommand}
@@ -2137,7 +2137,7 @@ export interface AmplifyGen3 {
   paginateListNetworkConnectors(
     args?: ListNetworkConnectorsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListNetworkConnectorsCommandOutput>;
+  ): ItemsPaginator<ListNetworkConnectorsCommandOutput, NonNullable<ListNetworkConnectorsCommandOutput["NetworkConnectors"]>[number]>;
 
   /**
    * @see {@link ListPlanViolationsCommand}
@@ -2148,7 +2148,7 @@ export interface AmplifyGen3 {
   paginateListPlanViolations(
     args: ListPlanViolationsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListPlanViolationsCommandOutput>;
+  ): ItemsPaginator<ListPlanViolationsCommandOutput, NonNullable<ListPlanViolationsCommandOutput["Violations"]>[number]>;
 
   /**
    * @see {@link ListRepositoriesCommand}
@@ -2159,7 +2159,7 @@ export interface AmplifyGen3 {
   paginateListRepositories(
     args: ListRepositoriesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListRepositoriesCommandOutput>;
+  ): ItemsPaginator<ListRepositoriesCommandOutput, NonNullable<ListRepositoriesCommandOutput["Repositories"]>[number]>;
 
   /**
    * @see {@link ListSourceUploadsCommand}
@@ -2170,7 +2170,7 @@ export interface AmplifyGen3 {
   paginateListSourceUploads(
     args?: ListSourceUploadsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListSourceUploadsCommandOutput>;
+  ): ItemsPaginator<ListSourceUploadsCommandOutput, NonNullable<ListSourceUploadsCommandOutput["SourceUploads"]>[number]>;
 }
 
 /**

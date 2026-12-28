@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListBlockedGuestUsersCommand,
@@ -17,8 +17,9 @@ export const paginateListBlockedGuestUsers: (
   config: WickrPaginationConfiguration,
   input: ListBlockedGuestUsersCommandInput,
   ...rest: any[]
-) => Paginator<ListBlockedGuestUsersCommandOutput> = createPaginator<
+) => ItemsPaginator<ListBlockedGuestUsersCommandOutput, NonNullable<ListBlockedGuestUsersCommandOutput["blocklist"]>[number]> = createPaginator<
   WickrPaginationConfiguration,
   ListBlockedGuestUsersCommandInput,
-  ListBlockedGuestUsersCommandOutput
->(WickrClient, ListBlockedGuestUsersCommand, "nextToken", "nextToken", "maxResults");
+  ListBlockedGuestUsersCommandOutput,
+  NonNullable<ListBlockedGuestUsersCommandOutput["blocklist"]>[number]
+>(WickrClient, ListBlockedGuestUsersCommand, "nextToken", "nextToken", "maxResults", "blocklist");

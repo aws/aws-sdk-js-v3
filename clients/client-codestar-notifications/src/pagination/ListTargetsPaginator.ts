@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import { CodestarNotificationsClient } from "../CodestarNotificationsClient";
 import { ListTargetsCommand, ListTargetsCommandInput, ListTargetsCommandOutput } from "../commands/ListTargetsCommand";
@@ -13,8 +13,9 @@ export const paginateListTargets: (
   config: CodestarNotificationsPaginationConfiguration,
   input: ListTargetsCommandInput,
   ...rest: any[]
-) => Paginator<ListTargetsCommandOutput> = createPaginator<
+) => ItemsPaginator<ListTargetsCommandOutput, NonNullable<ListTargetsCommandOutput["Targets"]>[number]> = createPaginator<
   CodestarNotificationsPaginationConfiguration,
   ListTargetsCommandInput,
-  ListTargetsCommandOutput
->(CodestarNotificationsClient, ListTargetsCommand, "NextToken", "NextToken", "MaxResults");
+  ListTargetsCommandOutput,
+  NonNullable<ListTargetsCommandOutput["Targets"]>[number]
+>(CodestarNotificationsClient, ListTargetsCommand, "NextToken", "NextToken", "MaxResults", "Targets");

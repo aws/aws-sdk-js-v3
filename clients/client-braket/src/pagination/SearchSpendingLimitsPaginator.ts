@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import { BraketClient } from "../BraketClient";
 import {
@@ -17,8 +17,9 @@ export const paginateSearchSpendingLimits: (
   config: BraketPaginationConfiguration,
   input: SearchSpendingLimitsCommandInput,
   ...rest: any[]
-) => Paginator<SearchSpendingLimitsCommandOutput> = createPaginator<
+) => ItemsPaginator<SearchSpendingLimitsCommandOutput, NonNullable<SearchSpendingLimitsCommandOutput["spendingLimits"]>[number]> = createPaginator<
   BraketPaginationConfiguration,
   SearchSpendingLimitsCommandInput,
-  SearchSpendingLimitsCommandOutput
->(BraketClient, SearchSpendingLimitsCommand, "nextToken", "nextToken", "maxResults");
+  SearchSpendingLimitsCommandOutput,
+  NonNullable<SearchSpendingLimitsCommandOutput["spendingLimits"]>[number]
+>(BraketClient, SearchSpendingLimitsCommand, "nextToken", "nextToken", "maxResults", "spendingLimits");

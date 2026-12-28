@@ -2,9 +2,9 @@
 import { createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
-  Paginator,
 } from "@smithy/types";
 
 import {
@@ -813,7 +813,7 @@ export interface VerifiedPermissions {
   paginateListIdentitySources(
     args: ListIdentitySourcesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListIdentitySourcesCommandOutput>;
+  ): ItemsPaginator<ListIdentitySourcesCommandOutput, NonNullable<ListIdentitySourcesCommandOutput["identitySources"]>[number]>;
 
   /**
    * @see {@link ListPoliciesCommand}
@@ -824,7 +824,7 @@ export interface VerifiedPermissions {
   paginateListPolicies(
     args: ListPoliciesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListPoliciesCommandOutput>;
+  ): ItemsPaginator<ListPoliciesCommandOutput, NonNullable<ListPoliciesCommandOutput["policies"]>[number]>;
 
   /**
    * @see {@link ListPolicyStoreAliasesCommand}
@@ -835,7 +835,7 @@ export interface VerifiedPermissions {
   paginateListPolicyStoreAliases(
     args?: ListPolicyStoreAliasesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListPolicyStoreAliasesCommandOutput>;
+  ): ItemsPaginator<ListPolicyStoreAliasesCommandOutput, NonNullable<ListPolicyStoreAliasesCommandOutput["policyStoreAliases"]>[number]>;
 
   /**
    * @see {@link ListPolicyStoresCommand}
@@ -846,7 +846,7 @@ export interface VerifiedPermissions {
   paginateListPolicyStores(
     args?: ListPolicyStoresCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListPolicyStoresCommandOutput>;
+  ): ItemsPaginator<ListPolicyStoresCommandOutput, NonNullable<ListPolicyStoresCommandOutput["policyStores"]>[number]>;
 
   /**
    * @see {@link ListPolicyTemplatesCommand}
@@ -857,7 +857,7 @@ export interface VerifiedPermissions {
   paginateListPolicyTemplates(
     args: ListPolicyTemplatesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListPolicyTemplatesCommandOutput>;
+  ): ItemsPaginator<ListPolicyTemplatesCommandOutput, NonNullable<ListPolicyTemplatesCommandOutput["policyTemplates"]>[number]>;
 }
 
 /**

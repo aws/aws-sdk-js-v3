@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListSafetyRulesCommand,
@@ -17,8 +17,9 @@ export const paginateListSafetyRules: (
   config: Route53RecoveryControlConfigPaginationConfiguration,
   input: ListSafetyRulesCommandInput,
   ...rest: any[]
-) => Paginator<ListSafetyRulesCommandOutput> = createPaginator<
+) => ItemsPaginator<ListSafetyRulesCommandOutput, NonNullable<ListSafetyRulesCommandOutput["SafetyRules"]>[number]> = createPaginator<
   Route53RecoveryControlConfigPaginationConfiguration,
   ListSafetyRulesCommandInput,
-  ListSafetyRulesCommandOutput
->(Route53RecoveryControlConfigClient, ListSafetyRulesCommand, "NextToken", "NextToken", "MaxResults");
+  ListSafetyRulesCommandOutput,
+  NonNullable<ListSafetyRulesCommandOutput["SafetyRules"]>[number]
+>(Route53RecoveryControlConfigClient, ListSafetyRulesCommand, "NextToken", "NextToken", "MaxResults", "SafetyRules");

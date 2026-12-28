@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   DescribeMetadataModelCreationsCommand,
@@ -17,8 +17,9 @@ export const paginateDescribeMetadataModelCreations: (
   config: DatabaseMigrationServicePaginationConfiguration,
   input: DescribeMetadataModelCreationsCommandInput,
   ...rest: any[]
-) => Paginator<DescribeMetadataModelCreationsCommandOutput> = createPaginator<
+) => ItemsPaginator<DescribeMetadataModelCreationsCommandOutput, NonNullable<DescribeMetadataModelCreationsCommandOutput["Requests"]>[number]> = createPaginator<
   DatabaseMigrationServicePaginationConfiguration,
   DescribeMetadataModelCreationsCommandInput,
-  DescribeMetadataModelCreationsCommandOutput
->(DatabaseMigrationServiceClient, DescribeMetadataModelCreationsCommand, "Marker", "Marker", "MaxRecords");
+  DescribeMetadataModelCreationsCommandOutput,
+  NonNullable<DescribeMetadataModelCreationsCommandOutput["Requests"]>[number]
+>(DatabaseMigrationServiceClient, DescribeMetadataModelCreationsCommand, "Marker", "Marker", "MaxRecords", "Requests");

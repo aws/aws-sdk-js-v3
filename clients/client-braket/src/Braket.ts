@@ -2,9 +2,9 @@
 import { createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
-  Paginator,
 } from "@smithy/types";
 
 import { BraketClient } from "./BraketClient";
@@ -415,7 +415,7 @@ export interface Braket {
   paginateSearchDevices(
     args: SearchDevicesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<SearchDevicesCommandOutput>;
+  ): ItemsPaginator<SearchDevicesCommandOutput, NonNullable<SearchDevicesCommandOutput["devices"]>[number]>;
 
   /**
    * @see {@link SearchJobsCommand}
@@ -426,7 +426,7 @@ export interface Braket {
   paginateSearchJobs(
     args: SearchJobsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<SearchJobsCommandOutput>;
+  ): ItemsPaginator<SearchJobsCommandOutput, NonNullable<SearchJobsCommandOutput["jobs"]>[number]>;
 
   /**
    * @see {@link SearchQuantumTasksCommand}
@@ -437,7 +437,7 @@ export interface Braket {
   paginateSearchQuantumTasks(
     args: SearchQuantumTasksCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<SearchQuantumTasksCommandOutput>;
+  ): ItemsPaginator<SearchQuantumTasksCommandOutput, NonNullable<SearchQuantumTasksCommandOutput["quantumTasks"]>[number]>;
 
   /**
    * @see {@link SearchSpendingLimitsCommand}
@@ -448,7 +448,7 @@ export interface Braket {
   paginateSearchSpendingLimits(
     args?: SearchSpendingLimitsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<SearchSpendingLimitsCommandOutput>;
+  ): ItemsPaginator<SearchSpendingLimitsCommandOutput, NonNullable<SearchSpendingLimitsCommandOutput["spendingLimits"]>[number]>;
 }
 
 /**

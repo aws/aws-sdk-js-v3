@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListCloudExadataInfrastructuresCommand,
@@ -17,8 +17,9 @@ export const paginateListCloudExadataInfrastructures: (
   config: OdbPaginationConfiguration,
   input: ListCloudExadataInfrastructuresCommandInput,
   ...rest: any[]
-) => Paginator<ListCloudExadataInfrastructuresCommandOutput> = createPaginator<
+) => ItemsPaginator<ListCloudExadataInfrastructuresCommandOutput, NonNullable<ListCloudExadataInfrastructuresCommandOutput["cloudExadataInfrastructures"]>[number]> = createPaginator<
   OdbPaginationConfiguration,
   ListCloudExadataInfrastructuresCommandInput,
-  ListCloudExadataInfrastructuresCommandOutput
->(OdbClient, ListCloudExadataInfrastructuresCommand, "nextToken", "nextToken", "maxResults");
+  ListCloudExadataInfrastructuresCommandOutput,
+  NonNullable<ListCloudExadataInfrastructuresCommandOutput["cloudExadataInfrastructures"]>[number]
+>(OdbClient, ListCloudExadataInfrastructuresCommand, "nextToken", "nextToken", "maxResults", "cloudExadataInfrastructures");

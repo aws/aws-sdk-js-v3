@@ -2,6 +2,7 @@
 import { createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
   Paginator,
@@ -475,7 +476,7 @@ export interface SageMakerGeospatial {
   paginateListEarthObservationJobs(
     args?: ListEarthObservationJobsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListEarthObservationJobsCommandOutput>;
+  ): ItemsPaginator<ListEarthObservationJobsCommandOutput, NonNullable<ListEarthObservationJobsCommandOutput["EarthObservationJobSummaries"]>[number]>;
 
   /**
    * @see {@link ListRasterDataCollectionsCommand}
@@ -486,7 +487,7 @@ export interface SageMakerGeospatial {
   paginateListRasterDataCollections(
     args?: ListRasterDataCollectionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListRasterDataCollectionsCommandOutput>;
+  ): ItemsPaginator<ListRasterDataCollectionsCommandOutput, NonNullable<ListRasterDataCollectionsCommandOutput["RasterDataCollectionSummaries"]>[number]>;
 
   /**
    * @see {@link ListVectorEnrichmentJobsCommand}
@@ -497,7 +498,7 @@ export interface SageMakerGeospatial {
   paginateListVectorEnrichmentJobs(
     args?: ListVectorEnrichmentJobsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListVectorEnrichmentJobsCommandOutput>;
+  ): ItemsPaginator<ListVectorEnrichmentJobsCommandOutput, NonNullable<ListVectorEnrichmentJobsCommandOutput["VectorEnrichmentJobSummaries"]>[number]>;
 
   /**
    * @see {@link SearchRasterDataCollectionCommand}

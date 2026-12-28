@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import { ListAliasesCommand, ListAliasesCommandInput, ListAliasesCommandOutput } from "../commands/ListAliasesCommand";
 import { PaymentCryptographyClient } from "../PaymentCryptographyClient";
@@ -13,8 +13,9 @@ export const paginateListAliases: (
   config: PaymentCryptographyPaginationConfiguration,
   input: ListAliasesCommandInput,
   ...rest: any[]
-) => Paginator<ListAliasesCommandOutput> = createPaginator<
+) => ItemsPaginator<ListAliasesCommandOutput, NonNullable<ListAliasesCommandOutput["Aliases"]>[number]> = createPaginator<
   PaymentCryptographyPaginationConfiguration,
   ListAliasesCommandInput,
-  ListAliasesCommandOutput
->(PaymentCryptographyClient, ListAliasesCommand, "NextToken", "NextToken", "MaxResults");
+  ListAliasesCommandOutput,
+  NonNullable<ListAliasesCommandOutput["Aliases"]>[number]
+>(PaymentCryptographyClient, ListAliasesCommand, "NextToken", "NextToken", "MaxResults", "Aliases");

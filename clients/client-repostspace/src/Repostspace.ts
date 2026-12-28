@@ -2,9 +2,9 @@
 import { type WaiterResult, createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
-  Paginator,
   WaiterConfiguration,
 } from "@smithy/types";
 
@@ -482,7 +482,7 @@ export interface Repostspace {
   paginateListChannels(
     args: ListChannelsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListChannelsCommandOutput>;
+  ): ItemsPaginator<ListChannelsCommandOutput, NonNullable<ListChannelsCommandOutput["channels"]>[number]>;
 
   /**
    * @see {@link ListSpacesCommand}
@@ -493,7 +493,7 @@ export interface Repostspace {
   paginateListSpaces(
     args?: ListSpacesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListSpacesCommandOutput>;
+  ): ItemsPaginator<ListSpacesCommandOutput, NonNullable<ListSpacesCommandOutput["spaces"]>[number]>;
 
   /**
    * @see {@link GetChannelCommand}

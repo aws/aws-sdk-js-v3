@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListAdConfigurationsCommand,
@@ -17,8 +17,9 @@ export const paginateListAdConfigurations: (
   config: IvsPaginationConfiguration,
   input: ListAdConfigurationsCommandInput,
   ...rest: any[]
-) => Paginator<ListAdConfigurationsCommandOutput> = createPaginator<
+) => ItemsPaginator<ListAdConfigurationsCommandOutput, NonNullable<ListAdConfigurationsCommandOutput["adConfigurations"]>[number]> = createPaginator<
   IvsPaginationConfiguration,
   ListAdConfigurationsCommandInput,
-  ListAdConfigurationsCommandOutput
->(IvsClient, ListAdConfigurationsCommand, "nextToken", "nextToken", "maxResults");
+  ListAdConfigurationsCommandOutput,
+  NonNullable<ListAdConfigurationsCommandOutput["adConfigurations"]>[number]
+>(IvsClient, ListAdConfigurationsCommand, "nextToken", "nextToken", "maxResults", "adConfigurations");

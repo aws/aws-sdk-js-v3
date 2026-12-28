@@ -2,9 +2,9 @@
 import { createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
-  Paginator,
 } from "@smithy/types";
 
 import { ApplicationCostProfilerClient } from "./ApplicationCostProfilerClient";
@@ -172,7 +172,7 @@ export interface ApplicationCostProfiler {
   paginateListReportDefinitions(
     args?: ListReportDefinitionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListReportDefinitionsCommandOutput>;
+  ): ItemsPaginator<ListReportDefinitionsCommandOutput, NonNullable<ListReportDefinitionsCommandOutput["reportDefinitions"]>[number]>;
 }
 
 /**

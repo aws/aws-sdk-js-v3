@@ -2,9 +2,9 @@
 import { createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
-  Paginator,
 } from "@smithy/types";
 
 import {
@@ -1057,7 +1057,7 @@ export interface DataBrew {
   paginateListDatasets(
     args?: ListDatasetsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListDatasetsCommandOutput>;
+  ): ItemsPaginator<ListDatasetsCommandOutput, NonNullable<ListDatasetsCommandOutput["Datasets"]>[number]>;
 
   /**
    * @see {@link ListJobRunsCommand}
@@ -1068,7 +1068,7 @@ export interface DataBrew {
   paginateListJobRuns(
     args: ListJobRunsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListJobRunsCommandOutput>;
+  ): ItemsPaginator<ListJobRunsCommandOutput, NonNullable<ListJobRunsCommandOutput["JobRuns"]>[number]>;
 
   /**
    * @see {@link ListJobsCommand}
@@ -1079,7 +1079,7 @@ export interface DataBrew {
   paginateListJobs(
     args?: ListJobsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListJobsCommandOutput>;
+  ): ItemsPaginator<ListJobsCommandOutput, NonNullable<ListJobsCommandOutput["Jobs"]>[number]>;
 
   /**
    * @see {@link ListProjectsCommand}
@@ -1090,7 +1090,7 @@ export interface DataBrew {
   paginateListProjects(
     args?: ListProjectsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListProjectsCommandOutput>;
+  ): ItemsPaginator<ListProjectsCommandOutput, NonNullable<ListProjectsCommandOutput["Projects"]>[number]>;
 
   /**
    * @see {@link ListRecipesCommand}
@@ -1101,7 +1101,7 @@ export interface DataBrew {
   paginateListRecipes(
     args?: ListRecipesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListRecipesCommandOutput>;
+  ): ItemsPaginator<ListRecipesCommandOutput, NonNullable<ListRecipesCommandOutput["Recipes"]>[number]>;
 
   /**
    * @see {@link ListRecipeVersionsCommand}
@@ -1112,7 +1112,7 @@ export interface DataBrew {
   paginateListRecipeVersions(
     args: ListRecipeVersionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListRecipeVersionsCommandOutput>;
+  ): ItemsPaginator<ListRecipeVersionsCommandOutput, NonNullable<ListRecipeVersionsCommandOutput["Recipes"]>[number]>;
 
   /**
    * @see {@link ListRulesetsCommand}
@@ -1123,7 +1123,7 @@ export interface DataBrew {
   paginateListRulesets(
     args?: ListRulesetsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListRulesetsCommandOutput>;
+  ): ItemsPaginator<ListRulesetsCommandOutput, NonNullable<ListRulesetsCommandOutput["Rulesets"]>[number]>;
 
   /**
    * @see {@link ListSchedulesCommand}
@@ -1134,7 +1134,7 @@ export interface DataBrew {
   paginateListSchedules(
     args?: ListSchedulesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListSchedulesCommandOutput>;
+  ): ItemsPaginator<ListSchedulesCommandOutput, NonNullable<ListSchedulesCommandOutput["Schedules"]>[number]>;
 }
 
 /**

@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListFargateProfilesCommand,
@@ -17,8 +17,9 @@ export const paginateListFargateProfiles: (
   config: EKSPaginationConfiguration,
   input: ListFargateProfilesCommandInput,
   ...rest: any[]
-) => Paginator<ListFargateProfilesCommandOutput> = createPaginator<
+) => ItemsPaginator<ListFargateProfilesCommandOutput, NonNullable<ListFargateProfilesCommandOutput["fargateProfileNames"]>[number]> = createPaginator<
   EKSPaginationConfiguration,
   ListFargateProfilesCommandInput,
-  ListFargateProfilesCommandOutput
->(EKSClient, ListFargateProfilesCommand, "nextToken", "nextToken", "maxResults");
+  ListFargateProfilesCommandOutput,
+  NonNullable<ListFargateProfilesCommandOutput["fargateProfileNames"]>[number]
+>(EKSClient, ListFargateProfilesCommand, "nextToken", "nextToken", "maxResults", "fargateProfileNames");

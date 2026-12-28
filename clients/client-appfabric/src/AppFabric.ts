@@ -2,9 +2,9 @@
 import { createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
-  Paginator,
 } from "@smithy/types";
 
 import { AppFabricClient } from "./AppFabricClient";
@@ -639,7 +639,7 @@ export interface AppFabric {
   paginateListAppAuthorizations(
     args: ListAppAuthorizationsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListAppAuthorizationsCommandOutput>;
+  ): ItemsPaginator<ListAppAuthorizationsCommandOutput, NonNullable<ListAppAuthorizationsCommandOutput["appAuthorizationSummaryList"]>[number]>;
 
   /**
    * @see {@link ListAppBundlesCommand}
@@ -650,7 +650,7 @@ export interface AppFabric {
   paginateListAppBundles(
     args?: ListAppBundlesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListAppBundlesCommandOutput>;
+  ): ItemsPaginator<ListAppBundlesCommandOutput, NonNullable<ListAppBundlesCommandOutput["appBundleSummaryList"]>[number]>;
 
   /**
    * @see {@link ListIngestionDestinationsCommand}
@@ -661,7 +661,7 @@ export interface AppFabric {
   paginateListIngestionDestinations(
     args: ListIngestionDestinationsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListIngestionDestinationsCommandOutput>;
+  ): ItemsPaginator<ListIngestionDestinationsCommandOutput, NonNullable<ListIngestionDestinationsCommandOutput["ingestionDestinations"]>[number]>;
 
   /**
    * @see {@link ListIngestionsCommand}
@@ -672,7 +672,7 @@ export interface AppFabric {
   paginateListIngestions(
     args: ListIngestionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListIngestionsCommandOutput>;
+  ): ItemsPaginator<ListIngestionsCommandOutput, NonNullable<ListIngestionsCommandOutput["ingestions"]>[number]>;
 }
 
 /**

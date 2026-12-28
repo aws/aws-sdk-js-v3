@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListCloudWatchAlarmTemplatesCommand,
@@ -17,8 +17,9 @@ export const paginateListCloudWatchAlarmTemplates: (
   config: MediaLivePaginationConfiguration,
   input: ListCloudWatchAlarmTemplatesCommandInput,
   ...rest: any[]
-) => Paginator<ListCloudWatchAlarmTemplatesCommandOutput> = createPaginator<
+) => ItemsPaginator<ListCloudWatchAlarmTemplatesCommandOutput, NonNullable<ListCloudWatchAlarmTemplatesCommandOutput["CloudWatchAlarmTemplates"]>[number]> = createPaginator<
   MediaLivePaginationConfiguration,
   ListCloudWatchAlarmTemplatesCommandInput,
-  ListCloudWatchAlarmTemplatesCommandOutput
->(MediaLiveClient, ListCloudWatchAlarmTemplatesCommand, "NextToken", "NextToken", "MaxResults");
+  ListCloudWatchAlarmTemplatesCommandOutput,
+  NonNullable<ListCloudWatchAlarmTemplatesCommandOutput["CloudWatchAlarmTemplates"]>[number]
+>(MediaLiveClient, ListCloudWatchAlarmTemplatesCommand, "NextToken", "NextToken", "MaxResults", "CloudWatchAlarmTemplates");

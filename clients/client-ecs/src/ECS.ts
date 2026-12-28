@@ -2,9 +2,9 @@
 import { type WaiterResult, createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
-  Paginator,
   WaiterConfiguration,
 } from "@smithy/types";
 
@@ -2104,7 +2104,7 @@ export interface ECS {
   paginateListAccountSettings(
     args?: ListAccountSettingsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListAccountSettingsCommandOutput>;
+  ): ItemsPaginator<ListAccountSettingsCommandOutput, NonNullable<ListAccountSettingsCommandOutput["settings"]>[number]>;
 
   /**
    * @see {@link ListAttributesCommand}
@@ -2115,7 +2115,7 @@ export interface ECS {
   paginateListAttributes(
     args: ListAttributesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListAttributesCommandOutput>;
+  ): ItemsPaginator<ListAttributesCommandOutput, NonNullable<ListAttributesCommandOutput["attributes"]>[number]>;
 
   /**
    * @see {@link ListClustersCommand}
@@ -2126,7 +2126,7 @@ export interface ECS {
   paginateListClusters(
     args?: ListClustersCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListClustersCommandOutput>;
+  ): ItemsPaginator<ListClustersCommandOutput, NonNullable<ListClustersCommandOutput["clusterArns"]>[number]>;
 
   /**
    * @see {@link ListContainerInstancesCommand}
@@ -2137,7 +2137,7 @@ export interface ECS {
   paginateListContainerInstances(
     args?: ListContainerInstancesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListContainerInstancesCommandOutput>;
+  ): ItemsPaginator<ListContainerInstancesCommandOutput, NonNullable<ListContainerInstancesCommandOutput["containerInstanceArns"]>[number]>;
 
   /**
    * @see {@link ListGatewayClusterAssociationsCommand}
@@ -2148,7 +2148,7 @@ export interface ECS {
   paginateListGatewayClusterAssociations(
     args?: ListGatewayClusterAssociationsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListGatewayClusterAssociationsCommandOutput>;
+  ): ItemsPaginator<ListGatewayClusterAssociationsCommandOutput, NonNullable<ListGatewayClusterAssociationsCommandOutput["gatewayClusterAssociations"]>[number]>;
 
   /**
    * @see {@link ListGatewayRoutesCommand}
@@ -2159,7 +2159,7 @@ export interface ECS {
   paginateListGatewayRoutes(
     args?: ListGatewayRoutesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListGatewayRoutesCommandOutput>;
+  ): ItemsPaginator<ListGatewayRoutesCommandOutput, NonNullable<ListGatewayRoutesCommandOutput["gatewayRoutes"]>[number]>;
 
   /**
    * @see {@link ListGatewaysCommand}
@@ -2170,7 +2170,7 @@ export interface ECS {
   paginateListGateways(
     args?: ListGatewaysCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListGatewaysCommandOutput>;
+  ): ItemsPaginator<ListGatewaysCommandOutput, NonNullable<ListGatewaysCommandOutput["gateways"]>[number]>;
 
   /**
    * @see {@link ListServicesCommand}
@@ -2181,7 +2181,7 @@ export interface ECS {
   paginateListServices(
     args?: ListServicesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListServicesCommandOutput>;
+  ): ItemsPaginator<ListServicesCommandOutput, NonNullable<ListServicesCommandOutput["serviceArns"]>[number]>;
 
   /**
    * @see {@link ListServicesByNamespaceCommand}
@@ -2192,7 +2192,7 @@ export interface ECS {
   paginateListServicesByNamespace(
     args: ListServicesByNamespaceCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListServicesByNamespaceCommandOutput>;
+  ): ItemsPaginator<ListServicesByNamespaceCommandOutput, NonNullable<ListServicesByNamespaceCommandOutput["serviceArns"]>[number]>;
 
   /**
    * @see {@link ListTaskDefinitionFamiliesCommand}
@@ -2203,7 +2203,7 @@ export interface ECS {
   paginateListTaskDefinitionFamilies(
     args?: ListTaskDefinitionFamiliesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListTaskDefinitionFamiliesCommandOutput>;
+  ): ItemsPaginator<ListTaskDefinitionFamiliesCommandOutput, NonNullable<ListTaskDefinitionFamiliesCommandOutput["families"]>[number]>;
 
   /**
    * @see {@link ListTaskDefinitionsCommand}
@@ -2214,7 +2214,7 @@ export interface ECS {
   paginateListTaskDefinitions(
     args?: ListTaskDefinitionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListTaskDefinitionsCommandOutput>;
+  ): ItemsPaginator<ListTaskDefinitionsCommandOutput, NonNullable<ListTaskDefinitionsCommandOutput["taskDefinitionArns"]>[number]>;
 
   /**
    * @see {@link ListTasksCommand}
@@ -2225,7 +2225,7 @@ export interface ECS {
   paginateListTasks(
     args?: ListTasksCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListTasksCommandOutput>;
+  ): ItemsPaginator<ListTasksCommandOutput, NonNullable<ListTasksCommandOutput["taskArns"]>[number]>;
 
   /**
    * @see {@link DescribeDaemonCommand}

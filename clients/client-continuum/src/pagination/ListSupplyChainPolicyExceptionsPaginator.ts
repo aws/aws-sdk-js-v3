@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListSupplyChainPolicyExceptionsCommand,
@@ -17,8 +17,9 @@ export const paginateListSupplyChainPolicyExceptions: (
   config: ContinuumPaginationConfiguration,
   input: ListSupplyChainPolicyExceptionsCommandInput,
   ...rest: any[]
-) => Paginator<ListSupplyChainPolicyExceptionsCommandOutput> = createPaginator<
+) => ItemsPaginator<ListSupplyChainPolicyExceptionsCommandOutput, NonNullable<ListSupplyChainPolicyExceptionsCommandOutput["exceptions"]>[number]> = createPaginator<
   ContinuumPaginationConfiguration,
   ListSupplyChainPolicyExceptionsCommandInput,
-  ListSupplyChainPolicyExceptionsCommandOutput
->(ContinuumClient, ListSupplyChainPolicyExceptionsCommand, "nextToken", "nextToken", "maxResults");
+  ListSupplyChainPolicyExceptionsCommandOutput,
+  NonNullable<ListSupplyChainPolicyExceptionsCommandOutput["exceptions"]>[number]
+>(ContinuumClient, ListSupplyChainPolicyExceptionsCommand, "nextToken", "nextToken", "maxResults", "exceptions");

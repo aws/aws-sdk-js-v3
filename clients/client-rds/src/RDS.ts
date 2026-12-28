@@ -2,6 +2,7 @@
 import { type WaiterResult, createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
   Paginator,
@@ -4668,7 +4669,7 @@ export interface RDS {
   paginateDescribeBlueGreenDeployments(
     args?: DescribeBlueGreenDeploymentsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeBlueGreenDeploymentsCommandOutput>;
+  ): ItemsPaginator<DescribeBlueGreenDeploymentsCommandOutput, NonNullable<DescribeBlueGreenDeploymentsCommandOutput["BlueGreenDeployments"]>[number]>;
 
   /**
    * @see {@link DescribeBranchesCommand}
@@ -4679,7 +4680,7 @@ export interface RDS {
   paginateDescribeBranches(
     args?: DescribeBranchesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeBranchesCommandOutput>;
+  ): ItemsPaginator<DescribeBranchesCommandOutput, NonNullable<DescribeBranchesCommandOutput["Branches"]>[number]>;
 
   /**
    * @see {@link DescribeCertificatesCommand}
@@ -4690,7 +4691,7 @@ export interface RDS {
   paginateDescribeCertificates(
     args?: DescribeCertificatesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeCertificatesCommandOutput>;
+  ): ItemsPaginator<DescribeCertificatesCommandOutput, NonNullable<DescribeCertificatesCommandOutput["Certificates"]>[number]>;
 
   /**
    * @see {@link DescribeDataGroupRestoreWindowsCommand}
@@ -4701,7 +4702,7 @@ export interface RDS {
   paginateDescribeDataGroupRestoreWindows(
     args?: DescribeDataGroupRestoreWindowsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeDataGroupRestoreWindowsCommandOutput>;
+  ): ItemsPaginator<DescribeDataGroupRestoreWindowsCommandOutput, NonNullable<DescribeDataGroupRestoreWindowsCommandOutput["DataGroupRestoreWindows"]>[number]>;
 
   /**
    * @see {@link DescribeDataGroupsCommand}
@@ -4712,7 +4713,7 @@ export interface RDS {
   paginateDescribeDataGroups(
     args?: DescribeDataGroupsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeDataGroupsCommandOutput>;
+  ): ItemsPaginator<DescribeDataGroupsCommandOutput, NonNullable<DescribeDataGroupsCommandOutput["DataGroups"]>[number]>;
 
   /**
    * @see {@link DescribeDBCapacityReservationsCommand}
@@ -4723,7 +4724,7 @@ export interface RDS {
   paginateDescribeDBCapacityReservations(
     args?: DescribeDBCapacityReservationsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeDBCapacityReservationsCommandOutput>;
+  ): ItemsPaginator<DescribeDBCapacityReservationsCommandOutput, NonNullable<DescribeDBCapacityReservationsCommandOutput["DBCapacityReservations"]>[number]>;
 
   /**
    * @see {@link DescribeDBClusterAutomatedBackupsCommand}
@@ -4734,7 +4735,7 @@ export interface RDS {
   paginateDescribeDBClusterAutomatedBackups(
     args?: DescribeDBClusterAutomatedBackupsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeDBClusterAutomatedBackupsCommandOutput>;
+  ): ItemsPaginator<DescribeDBClusterAutomatedBackupsCommandOutput, NonNullable<DescribeDBClusterAutomatedBackupsCommandOutput["DBClusterAutomatedBackups"]>[number]>;
 
   /**
    * @see {@link DescribeDBClusterBacktracksCommand}
@@ -4745,7 +4746,7 @@ export interface RDS {
   paginateDescribeDBClusterBacktracks(
     args: DescribeDBClusterBacktracksCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeDBClusterBacktracksCommandOutput>;
+  ): ItemsPaginator<DescribeDBClusterBacktracksCommandOutput, NonNullable<DescribeDBClusterBacktracksCommandOutput["DBClusterBacktracks"]>[number]>;
 
   /**
    * @see {@link DescribeDBClusterEndpointsCommand}
@@ -4756,7 +4757,7 @@ export interface RDS {
   paginateDescribeDBClusterEndpoints(
     args?: DescribeDBClusterEndpointsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeDBClusterEndpointsCommandOutput>;
+  ): ItemsPaginator<DescribeDBClusterEndpointsCommandOutput, NonNullable<DescribeDBClusterEndpointsCommandOutput["DBClusterEndpoints"]>[number]>;
 
   /**
    * @see {@link DescribeDBClusterGroupAutomatedBackupMembersCommand}
@@ -4767,7 +4768,7 @@ export interface RDS {
   paginateDescribeDBClusterGroupAutomatedBackupMembers(
     args?: DescribeDBClusterGroupAutomatedBackupMembersCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeDBClusterGroupAutomatedBackupMembersCommandOutput>;
+  ): ItemsPaginator<DescribeDBClusterGroupAutomatedBackupMembersCommandOutput, NonNullable<DescribeDBClusterGroupAutomatedBackupMembersCommandOutput["DBClusterGroupAutomatedBackupMembers"]>[number]>;
 
   /**
    * @see {@link DescribeDBClusterGroupAutomatedBackupsCommand}
@@ -4778,7 +4779,7 @@ export interface RDS {
   paginateDescribeDBClusterGroupAutomatedBackups(
     args?: DescribeDBClusterGroupAutomatedBackupsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeDBClusterGroupAutomatedBackupsCommandOutput>;
+  ): ItemsPaginator<DescribeDBClusterGroupAutomatedBackupsCommandOutput, NonNullable<DescribeDBClusterGroupAutomatedBackupsCommandOutput["DBClusterGroupAutomatedBackups"]>[number]>;
 
   /**
    * @see {@link DescribeDBClusterGroupsCommand}
@@ -4789,7 +4790,7 @@ export interface RDS {
   paginateDescribeDBClusterGroups(
     args?: DescribeDBClusterGroupsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeDBClusterGroupsCommandOutput>;
+  ): ItemsPaginator<DescribeDBClusterGroupsCommandOutput, NonNullable<DescribeDBClusterGroupsCommandOutput["DBClusterGroups"]>[number]>;
 
   /**
    * @see {@link DescribeDBClusterGroupSnapshotsCommand}
@@ -4800,7 +4801,7 @@ export interface RDS {
   paginateDescribeDBClusterGroupSnapshots(
     args?: DescribeDBClusterGroupSnapshotsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeDBClusterGroupSnapshotsCommandOutput>;
+  ): ItemsPaginator<DescribeDBClusterGroupSnapshotsCommandOutput, NonNullable<DescribeDBClusterGroupSnapshotsCommandOutput["DBClusterGroupSnapshots"]>[number]>;
 
   /**
    * @see {@link DescribeDBClusterParameterGroupsCommand}
@@ -4811,7 +4812,7 @@ export interface RDS {
   paginateDescribeDBClusterParameterGroups(
     args?: DescribeDBClusterParameterGroupsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeDBClusterParameterGroupsCommandOutput>;
+  ): ItemsPaginator<DescribeDBClusterParameterGroupsCommandOutput, NonNullable<DescribeDBClusterParameterGroupsCommandOutput["DBClusterParameterGroups"]>[number]>;
 
   /**
    * @see {@link DescribeDBClusterParametersCommand}
@@ -4822,7 +4823,7 @@ export interface RDS {
   paginateDescribeDBClusterParameters(
     args: DescribeDBClusterParametersCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeDBClusterParametersCommandOutput>;
+  ): ItemsPaginator<DescribeDBClusterParametersCommandOutput, NonNullable<DescribeDBClusterParametersCommandOutput["Parameters"]>[number]>;
 
   /**
    * @see {@link DescribeDBClustersCommand}
@@ -4833,7 +4834,7 @@ export interface RDS {
   paginateDescribeDBClusters(
     args?: DescribeDBClustersCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeDBClustersCommandOutput>;
+  ): ItemsPaginator<DescribeDBClustersCommandOutput, NonNullable<DescribeDBClustersCommandOutput["DBClusters"]>[number]>;
 
   /**
    * @see {@link DescribeDBClusterSnapshotDataGroupsCommand}
@@ -4844,7 +4845,7 @@ export interface RDS {
   paginateDescribeDBClusterSnapshotDataGroups(
     args?: DescribeDBClusterSnapshotDataGroupsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeDBClusterSnapshotDataGroupsCommandOutput>;
+  ): ItemsPaginator<DescribeDBClusterSnapshotDataGroupsCommandOutput, NonNullable<DescribeDBClusterSnapshotDataGroupsCommandOutput["DBClusterSnapshotDataGroups"]>[number]>;
 
   /**
    * @see {@link DescribeDBClusterSnapshotsCommand}
@@ -4855,7 +4856,7 @@ export interface RDS {
   paginateDescribeDBClusterSnapshots(
     args?: DescribeDBClusterSnapshotsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeDBClusterSnapshotsCommandOutput>;
+  ): ItemsPaginator<DescribeDBClusterSnapshotsCommandOutput, NonNullable<DescribeDBClusterSnapshotsCommandOutput["DBClusterSnapshots"]>[number]>;
 
   /**
    * @see {@link DescribeDBEngineVersionsCommand}
@@ -4866,7 +4867,7 @@ export interface RDS {
   paginateDescribeDBEngineVersions(
     args?: DescribeDBEngineVersionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeDBEngineVersionsCommandOutput>;
+  ): ItemsPaginator<DescribeDBEngineVersionsCommandOutput, NonNullable<DescribeDBEngineVersionsCommandOutput["DBEngineVersions"]>[number]>;
 
   /**
    * @see {@link DescribeDBInstanceAutomatedBackupsCommand}
@@ -4877,7 +4878,7 @@ export interface RDS {
   paginateDescribeDBInstanceAutomatedBackups(
     args?: DescribeDBInstanceAutomatedBackupsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeDBInstanceAutomatedBackupsCommandOutput>;
+  ): ItemsPaginator<DescribeDBInstanceAutomatedBackupsCommandOutput, NonNullable<DescribeDBInstanceAutomatedBackupsCommandOutput["DBInstanceAutomatedBackups"]>[number]>;
 
   /**
    * @see {@link DescribeDBInstancesCommand}
@@ -4888,7 +4889,7 @@ export interface RDS {
   paginateDescribeDBInstances(
     args?: DescribeDBInstancesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeDBInstancesCommandOutput>;
+  ): ItemsPaginator<DescribeDBInstancesCommandOutput, NonNullable<DescribeDBInstancesCommandOutput["DBInstances"]>[number]>;
 
   /**
    * @see {@link DescribeDBLogFilesCommand}
@@ -4899,7 +4900,7 @@ export interface RDS {
   paginateDescribeDBLogFiles(
     args: DescribeDBLogFilesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeDBLogFilesCommandOutput>;
+  ): ItemsPaginator<DescribeDBLogFilesCommandOutput, NonNullable<DescribeDBLogFilesCommandOutput["DescribeDBLogFiles"]>[number]>;
 
   /**
    * @see {@link DescribeDBMajorEngineVersionsCommand}
@@ -4910,7 +4911,7 @@ export interface RDS {
   paginateDescribeDBMajorEngineVersions(
     args?: DescribeDBMajorEngineVersionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeDBMajorEngineVersionsCommandOutput>;
+  ): ItemsPaginator<DescribeDBMajorEngineVersionsCommandOutput, NonNullable<DescribeDBMajorEngineVersionsCommandOutput["DBMajorEngineVersions"]>[number]>;
 
   /**
    * @see {@link DescribeDBParameterGroupsCommand}
@@ -4921,7 +4922,7 @@ export interface RDS {
   paginateDescribeDBParameterGroups(
     args?: DescribeDBParameterGroupsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeDBParameterGroupsCommandOutput>;
+  ): ItemsPaginator<DescribeDBParameterGroupsCommandOutput, NonNullable<DescribeDBParameterGroupsCommandOutput["DBParameterGroups"]>[number]>;
 
   /**
    * @see {@link DescribeDBParametersCommand}
@@ -4932,7 +4933,7 @@ export interface RDS {
   paginateDescribeDBParameters(
     args: DescribeDBParametersCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeDBParametersCommandOutput>;
+  ): ItemsPaginator<DescribeDBParametersCommandOutput, NonNullable<DescribeDBParametersCommandOutput["Parameters"]>[number]>;
 
   /**
    * @see {@link DescribeDBProxiesCommand}
@@ -4943,7 +4944,7 @@ export interface RDS {
   paginateDescribeDBProxies(
     args?: DescribeDBProxiesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeDBProxiesCommandOutput>;
+  ): ItemsPaginator<DescribeDBProxiesCommandOutput, NonNullable<DescribeDBProxiesCommandOutput["DBProxies"]>[number]>;
 
   /**
    * @see {@link DescribeDBProxyEndpointsCommand}
@@ -4954,7 +4955,7 @@ export interface RDS {
   paginateDescribeDBProxyEndpoints(
     args?: DescribeDBProxyEndpointsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeDBProxyEndpointsCommandOutput>;
+  ): ItemsPaginator<DescribeDBProxyEndpointsCommandOutput, NonNullable<DescribeDBProxyEndpointsCommandOutput["DBProxyEndpoints"]>[number]>;
 
   /**
    * @see {@link DescribeDBProxyTargetGroupsCommand}
@@ -4965,7 +4966,7 @@ export interface RDS {
   paginateDescribeDBProxyTargetGroups(
     args: DescribeDBProxyTargetGroupsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeDBProxyTargetGroupsCommandOutput>;
+  ): ItemsPaginator<DescribeDBProxyTargetGroupsCommandOutput, NonNullable<DescribeDBProxyTargetGroupsCommandOutput["TargetGroups"]>[number]>;
 
   /**
    * @see {@link DescribeDBProxyTargetsCommand}
@@ -4976,7 +4977,7 @@ export interface RDS {
   paginateDescribeDBProxyTargets(
     args: DescribeDBProxyTargetsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeDBProxyTargetsCommandOutput>;
+  ): ItemsPaginator<DescribeDBProxyTargetsCommandOutput, NonNullable<DescribeDBProxyTargetsCommandOutput["Targets"]>[number]>;
 
   /**
    * @see {@link DescribeDBRecommendationsCommand}
@@ -4987,7 +4988,7 @@ export interface RDS {
   paginateDescribeDBRecommendations(
     args?: DescribeDBRecommendationsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeDBRecommendationsCommandOutput>;
+  ): ItemsPaginator<DescribeDBRecommendationsCommandOutput, NonNullable<DescribeDBRecommendationsCommandOutput["DBRecommendations"]>[number]>;
 
   /**
    * @see {@link DescribeDBSecurityGroupsCommand}
@@ -4998,7 +4999,7 @@ export interface RDS {
   paginateDescribeDBSecurityGroups(
     args?: DescribeDBSecurityGroupsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeDBSecurityGroupsCommandOutput>;
+  ): ItemsPaginator<DescribeDBSecurityGroupsCommandOutput, NonNullable<DescribeDBSecurityGroupsCommandOutput["DBSecurityGroups"]>[number]>;
 
   /**
    * @see {@link DescribeDBSnapshotsCommand}
@@ -5009,7 +5010,7 @@ export interface RDS {
   paginateDescribeDBSnapshots(
     args?: DescribeDBSnapshotsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeDBSnapshotsCommandOutput>;
+  ): ItemsPaginator<DescribeDBSnapshotsCommandOutput, NonNullable<DescribeDBSnapshotsCommandOutput["DBSnapshots"]>[number]>;
 
   /**
    * @see {@link DescribeDBSnapshotTenantDatabasesCommand}
@@ -5020,7 +5021,7 @@ export interface RDS {
   paginateDescribeDBSnapshotTenantDatabases(
     args?: DescribeDBSnapshotTenantDatabasesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeDBSnapshotTenantDatabasesCommandOutput>;
+  ): ItemsPaginator<DescribeDBSnapshotTenantDatabasesCommandOutput, NonNullable<DescribeDBSnapshotTenantDatabasesCommandOutput["DBSnapshotTenantDatabases"]>[number]>;
 
   /**
    * @see {@link DescribeDBSubnetGroupsCommand}
@@ -5031,7 +5032,7 @@ export interface RDS {
   paginateDescribeDBSubnetGroups(
     args?: DescribeDBSubnetGroupsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeDBSubnetGroupsCommandOutput>;
+  ): ItemsPaginator<DescribeDBSubnetGroupsCommandOutput, NonNullable<DescribeDBSubnetGroupsCommandOutput["DBSubnetGroups"]>[number]>;
 
   /**
    * @see {@link DescribeEngineDefaultClusterParametersCommand}
@@ -5042,7 +5043,7 @@ export interface RDS {
   paginateDescribeEngineDefaultClusterParameters(
     args: DescribeEngineDefaultClusterParametersCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeEngineDefaultClusterParametersCommandOutput>;
+  ): ItemsPaginator<DescribeEngineDefaultClusterParametersCommandOutput, NonNullable<NonNullable<DescribeEngineDefaultClusterParametersCommandOutput["EngineDefaults"]>["Parameters"]>[number]>;
 
   /**
    * @see {@link DescribeEngineDefaultParametersCommand}
@@ -5053,7 +5054,7 @@ export interface RDS {
   paginateDescribeEngineDefaultParameters(
     args: DescribeEngineDefaultParametersCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeEngineDefaultParametersCommandOutput>;
+  ): ItemsPaginator<DescribeEngineDefaultParametersCommandOutput, NonNullable<NonNullable<DescribeEngineDefaultParametersCommandOutput["EngineDefaults"]>["Parameters"]>[number]>;
 
   /**
    * @see {@link DescribeEventsCommand}
@@ -5064,7 +5065,7 @@ export interface RDS {
   paginateDescribeEvents(
     args?: DescribeEventsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeEventsCommandOutput>;
+  ): ItemsPaginator<DescribeEventsCommandOutput, NonNullable<DescribeEventsCommandOutput["Events"]>[number]>;
 
   /**
    * @see {@link DescribeEventSubscriptionsCommand}
@@ -5075,7 +5076,7 @@ export interface RDS {
   paginateDescribeEventSubscriptions(
     args?: DescribeEventSubscriptionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeEventSubscriptionsCommandOutput>;
+  ): ItemsPaginator<DescribeEventSubscriptionsCommandOutput, NonNullable<DescribeEventSubscriptionsCommandOutput["EventSubscriptionsList"]>[number]>;
 
   /**
    * @see {@link DescribeExportTasksCommand}
@@ -5086,7 +5087,7 @@ export interface RDS {
   paginateDescribeExportTasks(
     args?: DescribeExportTasksCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeExportTasksCommandOutput>;
+  ): ItemsPaginator<DescribeExportTasksCommandOutput, NonNullable<DescribeExportTasksCommandOutput["ExportTasks"]>[number]>;
 
   /**
    * @see {@link DescribeGlobalClustersCommand}
@@ -5097,7 +5098,7 @@ export interface RDS {
   paginateDescribeGlobalClusters(
     args?: DescribeGlobalClustersCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeGlobalClustersCommandOutput>;
+  ): ItemsPaginator<DescribeGlobalClustersCommandOutput, NonNullable<DescribeGlobalClustersCommandOutput["GlobalClusters"]>[number]>;
 
   /**
    * @see {@link DescribeIntegrationsCommand}
@@ -5108,7 +5109,7 @@ export interface RDS {
   paginateDescribeIntegrations(
     args?: DescribeIntegrationsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeIntegrationsCommandOutput>;
+  ): ItemsPaginator<DescribeIntegrationsCommandOutput, NonNullable<DescribeIntegrationsCommandOutput["Integrations"]>[number]>;
 
   /**
    * @see {@link DescribeOptionGroupOptionsCommand}
@@ -5119,7 +5120,7 @@ export interface RDS {
   paginateDescribeOptionGroupOptions(
     args: DescribeOptionGroupOptionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeOptionGroupOptionsCommandOutput>;
+  ): ItemsPaginator<DescribeOptionGroupOptionsCommandOutput, NonNullable<DescribeOptionGroupOptionsCommandOutput["OptionGroupOptions"]>[number]>;
 
   /**
    * @see {@link DescribeOptionGroupsCommand}
@@ -5130,7 +5131,7 @@ export interface RDS {
   paginateDescribeOptionGroups(
     args?: DescribeOptionGroupsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeOptionGroupsCommandOutput>;
+  ): ItemsPaginator<DescribeOptionGroupsCommandOutput, NonNullable<DescribeOptionGroupsCommandOutput["OptionGroupsList"]>[number]>;
 
   /**
    * @see {@link DescribeOrderableDBInstanceOptionsCommand}
@@ -5141,7 +5142,7 @@ export interface RDS {
   paginateDescribeOrderableDBInstanceOptions(
     args: DescribeOrderableDBInstanceOptionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeOrderableDBInstanceOptionsCommandOutput>;
+  ): ItemsPaginator<DescribeOrderableDBInstanceOptionsCommandOutput, NonNullable<DescribeOrderableDBInstanceOptionsCommandOutput["OrderableDBInstanceOptions"]>[number]>;
 
   /**
    * @see {@link DescribePendingMaintenanceActionsCommand}
@@ -5152,7 +5153,7 @@ export interface RDS {
   paginateDescribePendingMaintenanceActions(
     args?: DescribePendingMaintenanceActionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribePendingMaintenanceActionsCommandOutput>;
+  ): ItemsPaginator<DescribePendingMaintenanceActionsCommandOutput, NonNullable<DescribePendingMaintenanceActionsCommandOutput["PendingMaintenanceActions"]>[number]>;
 
   /**
    * @see {@link DescribeReservedDBInstancesCommand}
@@ -5163,7 +5164,7 @@ export interface RDS {
   paginateDescribeReservedDBInstances(
     args?: DescribeReservedDBInstancesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeReservedDBInstancesCommandOutput>;
+  ): ItemsPaginator<DescribeReservedDBInstancesCommandOutput, NonNullable<DescribeReservedDBInstancesCommandOutput["ReservedDBInstances"]>[number]>;
 
   /**
    * @see {@link DescribeReservedDBInstancesOfferingsCommand}
@@ -5174,7 +5175,7 @@ export interface RDS {
   paginateDescribeReservedDBInstancesOfferings(
     args?: DescribeReservedDBInstancesOfferingsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeReservedDBInstancesOfferingsCommandOutput>;
+  ): ItemsPaginator<DescribeReservedDBInstancesOfferingsCommandOutput, NonNullable<DescribeReservedDBInstancesOfferingsCommandOutput["ReservedDBInstancesOfferings"]>[number]>;
 
   /**
    * @see {@link DescribeServerlessV2PlatformVersionsCommand}
@@ -5185,7 +5186,7 @@ export interface RDS {
   paginateDescribeServerlessV2PlatformVersions(
     args?: DescribeServerlessV2PlatformVersionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeServerlessV2PlatformVersionsCommandOutput>;
+  ): ItemsPaginator<DescribeServerlessV2PlatformVersionsCommandOutput, NonNullable<DescribeServerlessV2PlatformVersionsCommandOutput["ServerlessV2PlatformVersions"]>[number]>;
 
   /**
    * @see {@link DescribeSourceRegionsCommand}
@@ -5196,7 +5197,7 @@ export interface RDS {
   paginateDescribeSourceRegions(
     args?: DescribeSourceRegionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeSourceRegionsCommandOutput>;
+  ): ItemsPaginator<DescribeSourceRegionsCommandOutput, NonNullable<DescribeSourceRegionsCommandOutput["SourceRegions"]>[number]>;
 
   /**
    * @see {@link DescribeTenantDatabasesCommand}
@@ -5207,7 +5208,7 @@ export interface RDS {
   paginateDescribeTenantDatabases(
     args?: DescribeTenantDatabasesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeTenantDatabasesCommandOutput>;
+  ): ItemsPaginator<DescribeTenantDatabasesCommandOutput, NonNullable<DescribeTenantDatabasesCommandOutput["TenantDatabases"]>[number]>;
 
   /**
    * @see {@link DownloadDBLogFilePortionCommand}

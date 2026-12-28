@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   DescribeLDAPSSettingsCommand,
@@ -17,8 +17,9 @@ export const paginateDescribeLDAPSSettings: (
   config: DirectoryServicePaginationConfiguration,
   input: DescribeLDAPSSettingsCommandInput,
   ...rest: any[]
-) => Paginator<DescribeLDAPSSettingsCommandOutput> = createPaginator<
+) => ItemsPaginator<DescribeLDAPSSettingsCommandOutput, NonNullable<DescribeLDAPSSettingsCommandOutput["LDAPSSettingsInfo"]>[number]> = createPaginator<
   DirectoryServicePaginationConfiguration,
   DescribeLDAPSSettingsCommandInput,
-  DescribeLDAPSSettingsCommandOutput
->(DirectoryServiceClient, DescribeLDAPSSettingsCommand, "NextToken", "NextToken", "Limit");
+  DescribeLDAPSSettingsCommandOutput,
+  NonNullable<DescribeLDAPSSettingsCommandOutput["LDAPSSettingsInfo"]>[number]
+>(DirectoryServiceClient, DescribeLDAPSSettingsCommand, "NextToken", "NextToken", "Limit", "LDAPSSettingsInfo");

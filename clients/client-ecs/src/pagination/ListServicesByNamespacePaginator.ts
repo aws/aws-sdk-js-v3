@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListServicesByNamespaceCommand,
@@ -17,8 +17,9 @@ export const paginateListServicesByNamespace: (
   config: ECSPaginationConfiguration,
   input: ListServicesByNamespaceCommandInput,
   ...rest: any[]
-) => Paginator<ListServicesByNamespaceCommandOutput> = createPaginator<
+) => ItemsPaginator<ListServicesByNamespaceCommandOutput, NonNullable<ListServicesByNamespaceCommandOutput["serviceArns"]>[number]> = createPaginator<
   ECSPaginationConfiguration,
   ListServicesByNamespaceCommandInput,
-  ListServicesByNamespaceCommandOutput
->(ECSClient, ListServicesByNamespaceCommand, "nextToken", "nextToken", "maxResults");
+  ListServicesByNamespaceCommandOutput,
+  NonNullable<ListServicesByNamespaceCommandOutput["serviceArns"]>[number]
+>(ECSClient, ListServicesByNamespaceCommand, "nextToken", "nextToken", "maxResults", "serviceArns");

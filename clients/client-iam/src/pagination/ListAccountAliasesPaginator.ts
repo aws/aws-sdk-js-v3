@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListAccountAliasesCommand,
@@ -17,8 +17,9 @@ export const paginateListAccountAliases: (
   config: IAMPaginationConfiguration,
   input: ListAccountAliasesCommandInput,
   ...rest: any[]
-) => Paginator<ListAccountAliasesCommandOutput> = createPaginator<
+) => ItemsPaginator<ListAccountAliasesCommandOutput, NonNullable<ListAccountAliasesCommandOutput["AccountAliases"]>[number]> = createPaginator<
   IAMPaginationConfiguration,
   ListAccountAliasesCommandInput,
-  ListAccountAliasesCommandOutput
->(IAMClient, ListAccountAliasesCommand, "Marker", "Marker", "MaxItems");
+  ListAccountAliasesCommandOutput,
+  NonNullable<ListAccountAliasesCommandOutput["AccountAliases"]>[number]
+>(IAMClient, ListAccountAliasesCommand, "Marker", "Marker", "MaxItems", "AccountAliases");

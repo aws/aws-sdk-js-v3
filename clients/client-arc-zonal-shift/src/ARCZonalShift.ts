@@ -2,9 +2,9 @@
 import { createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
-  Paginator,
 } from "@smithy/types";
 
 import { ARCZonalShiftClient } from "./ARCZonalShiftClient";
@@ -386,7 +386,7 @@ export interface ARCZonalShift {
   paginateListAutoshifts(
     args?: ListAutoshiftsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListAutoshiftsCommandOutput>;
+  ): ItemsPaginator<ListAutoshiftsCommandOutput, NonNullable<ListAutoshiftsCommandOutput["items"]>[number]>;
 
   /**
    * @see {@link ListManagedResourcesCommand}
@@ -397,7 +397,7 @@ export interface ARCZonalShift {
   paginateListManagedResources(
     args?: ListManagedResourcesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListManagedResourcesCommandOutput>;
+  ): ItemsPaginator<ListManagedResourcesCommandOutput, NonNullable<ListManagedResourcesCommandOutput["items"]>[number]>;
 
   /**
    * @see {@link ListZonalShiftsCommand}
@@ -408,7 +408,7 @@ export interface ARCZonalShift {
   paginateListZonalShifts(
     args?: ListZonalShiftsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListZonalShiftsCommandOutput>;
+  ): ItemsPaginator<ListZonalShiftsCommandOutput, NonNullable<ListZonalShiftsCommandOutput["items"]>[number]>;
 }
 
 /**

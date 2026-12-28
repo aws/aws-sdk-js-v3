@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListCodeSigningConfigsCommand,
@@ -17,8 +17,9 @@ export const paginateListCodeSigningConfigs: (
   config: LambdaPaginationConfiguration,
   input: ListCodeSigningConfigsCommandInput,
   ...rest: any[]
-) => Paginator<ListCodeSigningConfigsCommandOutput> = createPaginator<
+) => ItemsPaginator<ListCodeSigningConfigsCommandOutput, NonNullable<ListCodeSigningConfigsCommandOutput["CodeSigningConfigs"]>[number]> = createPaginator<
   LambdaPaginationConfiguration,
   ListCodeSigningConfigsCommandInput,
-  ListCodeSigningConfigsCommandOutput
->(LambdaClient, ListCodeSigningConfigsCommand, "Marker", "NextMarker", "MaxItems");
+  ListCodeSigningConfigsCommandOutput,
+  NonNullable<ListCodeSigningConfigsCommandOutput["CodeSigningConfigs"]>[number]
+>(LambdaClient, ListCodeSigningConfigsCommand, "Marker", "NextMarker", "MaxItems", "CodeSigningConfigs");

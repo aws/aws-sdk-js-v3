@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListWorkloadIdentityProviderOutboundSignersCommand,
@@ -17,8 +17,9 @@ export const paginateListWorkloadIdentityProviderOutboundSigners: (
   config: IAMPaginationConfiguration,
   input: ListWorkloadIdentityProviderOutboundSignersCommandInput,
   ...rest: any[]
-) => Paginator<ListWorkloadIdentityProviderOutboundSignersCommandOutput> = createPaginator<
+) => ItemsPaginator<ListWorkloadIdentityProviderOutboundSignersCommandOutput, NonNullable<ListWorkloadIdentityProviderOutboundSignersCommandOutput["OutboundSigners"]>[number]> = createPaginator<
   IAMPaginationConfiguration,
   ListWorkloadIdentityProviderOutboundSignersCommandInput,
-  ListWorkloadIdentityProviderOutboundSignersCommandOutput
->(IAMClient, ListWorkloadIdentityProviderOutboundSignersCommand, "Marker", "Marker", "MaxItems");
+  ListWorkloadIdentityProviderOutboundSignersCommandOutput,
+  NonNullable<ListWorkloadIdentityProviderOutboundSignersCommandOutput["OutboundSigners"]>[number]
+>(IAMClient, ListWorkloadIdentityProviderOutboundSignersCommand, "Marker", "Marker", "MaxItems", "OutboundSigners");

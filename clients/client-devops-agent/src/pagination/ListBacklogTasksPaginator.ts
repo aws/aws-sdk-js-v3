@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListBacklogTasksCommand,
@@ -17,8 +17,9 @@ export const paginateListBacklogTasks: (
   config: DevOpsAgentPaginationConfiguration,
   input: ListBacklogTasksCommandInput,
   ...rest: any[]
-) => Paginator<ListBacklogTasksCommandOutput> = createPaginator<
+) => ItemsPaginator<ListBacklogTasksCommandOutput, NonNullable<ListBacklogTasksCommandOutput["tasks"]>[number]> = createPaginator<
   DevOpsAgentPaginationConfiguration,
   ListBacklogTasksCommandInput,
-  ListBacklogTasksCommandOutput
->(DevOpsAgentClient, ListBacklogTasksCommand, "nextToken", "nextToken", "limit");
+  ListBacklogTasksCommandOutput,
+  NonNullable<ListBacklogTasksCommandOutput["tasks"]>[number]
+>(DevOpsAgentClient, ListBacklogTasksCommand, "nextToken", "nextToken", "limit", "tasks");

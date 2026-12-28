@@ -2,9 +2,9 @@
 import { createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
-  Paginator,
 } from "@smithy/types";
 
 import { BatchClient } from "./BatchClient";
@@ -1151,7 +1151,7 @@ export interface Batch {
   paginateDescribeComputeEnvironments(
     args?: DescribeComputeEnvironmentsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeComputeEnvironmentsCommandOutput>;
+  ): ItemsPaginator<DescribeComputeEnvironmentsCommandOutput, NonNullable<DescribeComputeEnvironmentsCommandOutput["computeEnvironments"]>[number]>;
 
   /**
    * @see {@link DescribeJobDefinitionsCommand}
@@ -1162,7 +1162,7 @@ export interface Batch {
   paginateDescribeJobDefinitions(
     args?: DescribeJobDefinitionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeJobDefinitionsCommandOutput>;
+  ): ItemsPaginator<DescribeJobDefinitionsCommandOutput, NonNullable<DescribeJobDefinitionsCommandOutput["jobDefinitions"]>[number]>;
 
   /**
    * @see {@link DescribeJobQueuesCommand}
@@ -1173,7 +1173,7 @@ export interface Batch {
   paginateDescribeJobQueues(
     args?: DescribeJobQueuesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeJobQueuesCommandOutput>;
+  ): ItemsPaginator<DescribeJobQueuesCommandOutput, NonNullable<DescribeJobQueuesCommandOutput["jobQueues"]>[number]>;
 
   /**
    * @see {@link DescribeServiceEnvironmentsCommand}
@@ -1184,7 +1184,7 @@ export interface Batch {
   paginateDescribeServiceEnvironments(
     args?: DescribeServiceEnvironmentsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeServiceEnvironmentsCommandOutput>;
+  ): ItemsPaginator<DescribeServiceEnvironmentsCommandOutput, NonNullable<DescribeServiceEnvironmentsCommandOutput["serviceEnvironments"]>[number]>;
 
   /**
    * @see {@link ListConsumableResourcesCommand}
@@ -1195,7 +1195,7 @@ export interface Batch {
   paginateListConsumableResources(
     args?: ListConsumableResourcesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListConsumableResourcesCommandOutput>;
+  ): ItemsPaginator<ListConsumableResourcesCommandOutput, NonNullable<ListConsumableResourcesCommandOutput["consumableResources"]>[number]>;
 
   /**
    * @see {@link ListJobsCommand}
@@ -1206,7 +1206,7 @@ export interface Batch {
   paginateListJobs(
     args?: ListJobsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListJobsCommandOutput>;
+  ): ItemsPaginator<ListJobsCommandOutput, NonNullable<ListJobsCommandOutput["jobSummaryList"]>[number]>;
 
   /**
    * @see {@link ListJobsByConsumableResourceCommand}
@@ -1217,7 +1217,7 @@ export interface Batch {
   paginateListJobsByConsumableResource(
     args: ListJobsByConsumableResourceCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListJobsByConsumableResourceCommandOutput>;
+  ): ItemsPaginator<ListJobsByConsumableResourceCommandOutput, NonNullable<ListJobsByConsumableResourceCommandOutput["jobs"]>[number]>;
 
   /**
    * @see {@link ListQuotaSharesCommand}
@@ -1228,7 +1228,7 @@ export interface Batch {
   paginateListQuotaShares(
     args: ListQuotaSharesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListQuotaSharesCommandOutput>;
+  ): ItemsPaginator<ListQuotaSharesCommandOutput, NonNullable<ListQuotaSharesCommandOutput["quotaShares"]>[number]>;
 
   /**
    * @see {@link ListSchedulingPoliciesCommand}
@@ -1239,7 +1239,7 @@ export interface Batch {
   paginateListSchedulingPolicies(
     args?: ListSchedulingPoliciesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListSchedulingPoliciesCommandOutput>;
+  ): ItemsPaginator<ListSchedulingPoliciesCommandOutput, NonNullable<ListSchedulingPoliciesCommandOutput["schedulingPolicies"]>[number]>;
 
   /**
    * @see {@link ListServiceJobsCommand}
@@ -1250,7 +1250,7 @@ export interface Batch {
   paginateListServiceJobs(
     args?: ListServiceJobsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListServiceJobsCommandOutput>;
+  ): ItemsPaginator<ListServiceJobsCommandOutput, NonNullable<ListServiceJobsCommandOutput["jobSummaryList"]>[number]>;
 }
 
 /**

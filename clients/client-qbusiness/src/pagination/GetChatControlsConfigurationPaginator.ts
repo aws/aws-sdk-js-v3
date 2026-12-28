@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   GetChatControlsConfigurationCommand,
@@ -17,8 +17,9 @@ export const paginateGetChatControlsConfiguration: (
   config: QBusinessPaginationConfiguration,
   input: GetChatControlsConfigurationCommandInput,
   ...rest: any[]
-) => Paginator<GetChatControlsConfigurationCommandOutput> = createPaginator<
+) => ItemsPaginator<GetChatControlsConfigurationCommandOutput, NonNullable<GetChatControlsConfigurationCommandOutput["topicConfigurations"]>[number]> = createPaginator<
   QBusinessPaginationConfiguration,
   GetChatControlsConfigurationCommandInput,
-  GetChatControlsConfigurationCommandOutput
->(QBusinessClient, GetChatControlsConfigurationCommand, "nextToken", "nextToken", "maxResults");
+  GetChatControlsConfigurationCommandOutput,
+  NonNullable<GetChatControlsConfigurationCommandOutput["topicConfigurations"]>[number]
+>(QBusinessClient, GetChatControlsConfigurationCommand, "nextToken", "nextToken", "maxResults", "topicConfigurations");

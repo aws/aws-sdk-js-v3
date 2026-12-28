@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListCentralizationRulesForOrganizationCommand,
@@ -17,8 +17,9 @@ export const paginateListCentralizationRulesForOrganization: (
   config: ObservabilityAdminPaginationConfiguration,
   input: ListCentralizationRulesForOrganizationCommandInput,
   ...rest: any[]
-) => Paginator<ListCentralizationRulesForOrganizationCommandOutput> = createPaginator<
+) => ItemsPaginator<ListCentralizationRulesForOrganizationCommandOutput, NonNullable<ListCentralizationRulesForOrganizationCommandOutput["CentralizationRuleSummaries"]>[number]> = createPaginator<
   ObservabilityAdminPaginationConfiguration,
   ListCentralizationRulesForOrganizationCommandInput,
-  ListCentralizationRulesForOrganizationCommandOutput
->(ObservabilityAdminClient, ListCentralizationRulesForOrganizationCommand, "NextToken", "NextToken", "MaxResults");
+  ListCentralizationRulesForOrganizationCommandOutput,
+  NonNullable<ListCentralizationRulesForOrganizationCommandOutput["CentralizationRuleSummaries"]>[number]
+>(ObservabilityAdminClient, ListCentralizationRulesForOrganizationCommand, "NextToken", "NextToken", "MaxResults", "CentralizationRuleSummaries");

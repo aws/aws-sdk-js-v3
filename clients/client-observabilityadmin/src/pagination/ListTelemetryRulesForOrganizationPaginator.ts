@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListTelemetryRulesForOrganizationCommand,
@@ -17,8 +17,9 @@ export const paginateListTelemetryRulesForOrganization: (
   config: ObservabilityAdminPaginationConfiguration,
   input: ListTelemetryRulesForOrganizationCommandInput,
   ...rest: any[]
-) => Paginator<ListTelemetryRulesForOrganizationCommandOutput> = createPaginator<
+) => ItemsPaginator<ListTelemetryRulesForOrganizationCommandOutput, NonNullable<ListTelemetryRulesForOrganizationCommandOutput["TelemetryRuleSummaries"]>[number]> = createPaginator<
   ObservabilityAdminPaginationConfiguration,
   ListTelemetryRulesForOrganizationCommandInput,
-  ListTelemetryRulesForOrganizationCommandOutput
->(ObservabilityAdminClient, ListTelemetryRulesForOrganizationCommand, "NextToken", "NextToken", "MaxResults");
+  ListTelemetryRulesForOrganizationCommandOutput,
+  NonNullable<ListTelemetryRulesForOrganizationCommandOutput["TelemetryRuleSummaries"]>[number]
+>(ObservabilityAdminClient, ListTelemetryRulesForOrganizationCommand, "NextToken", "NextToken", "MaxResults", "TelemetryRuleSummaries");

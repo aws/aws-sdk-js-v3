@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListBenefitAllocationsCommand,
@@ -17,8 +17,9 @@ export const paginateListBenefitAllocations: (
   config: PartnerCentralBenefitsPaginationConfiguration,
   input: ListBenefitAllocationsCommandInput,
   ...rest: any[]
-) => Paginator<ListBenefitAllocationsCommandOutput> = createPaginator<
+) => ItemsPaginator<ListBenefitAllocationsCommandOutput, NonNullable<ListBenefitAllocationsCommandOutput["BenefitAllocationSummaries"]>[number]> = createPaginator<
   PartnerCentralBenefitsPaginationConfiguration,
   ListBenefitAllocationsCommandInput,
-  ListBenefitAllocationsCommandOutput
->(PartnerCentralBenefitsClient, ListBenefitAllocationsCommand, "NextToken", "NextToken", "MaxResults");
+  ListBenefitAllocationsCommandOutput,
+  NonNullable<ListBenefitAllocationsCommandOutput["BenefitAllocationSummaries"]>[number]
+>(PartnerCentralBenefitsClient, ListBenefitAllocationsCommand, "NextToken", "NextToken", "MaxResults", "BenefitAllocationSummaries");

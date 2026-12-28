@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   DescribeVerifiedAccessInstanceLoggingConfigurationsCommand,
@@ -17,8 +17,9 @@ export const paginateDescribeVerifiedAccessInstanceLoggingConfigurations: (
   config: EC2PaginationConfiguration,
   input: DescribeVerifiedAccessInstanceLoggingConfigurationsCommandInput,
   ...rest: any[]
-) => Paginator<DescribeVerifiedAccessInstanceLoggingConfigurationsCommandOutput> = createPaginator<
+) => ItemsPaginator<DescribeVerifiedAccessInstanceLoggingConfigurationsCommandOutput, NonNullable<DescribeVerifiedAccessInstanceLoggingConfigurationsCommandOutput["LoggingConfigurations"]>[number]> = createPaginator<
   EC2PaginationConfiguration,
   DescribeVerifiedAccessInstanceLoggingConfigurationsCommandInput,
-  DescribeVerifiedAccessInstanceLoggingConfigurationsCommandOutput
->(EC2Client, DescribeVerifiedAccessInstanceLoggingConfigurationsCommand, "NextToken", "NextToken", "MaxResults");
+  DescribeVerifiedAccessInstanceLoggingConfigurationsCommandOutput,
+  NonNullable<DescribeVerifiedAccessInstanceLoggingConfigurationsCommandOutput["LoggingConfigurations"]>[number]
+>(EC2Client, DescribeVerifiedAccessInstanceLoggingConfigurationsCommand, "NextToken", "NextToken", "MaxResults", "LoggingConfigurations");

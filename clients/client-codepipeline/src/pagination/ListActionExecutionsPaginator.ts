@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import { CodePipelineClient } from "../CodePipelineClient";
 import {
@@ -17,8 +17,9 @@ export const paginateListActionExecutions: (
   config: CodePipelinePaginationConfiguration,
   input: ListActionExecutionsCommandInput,
   ...rest: any[]
-) => Paginator<ListActionExecutionsCommandOutput> = createPaginator<
+) => ItemsPaginator<ListActionExecutionsCommandOutput, NonNullable<ListActionExecutionsCommandOutput["actionExecutionDetails"]>[number]> = createPaginator<
   CodePipelinePaginationConfiguration,
   ListActionExecutionsCommandInput,
-  ListActionExecutionsCommandOutput
->(CodePipelineClient, ListActionExecutionsCommand, "nextToken", "nextToken", "maxResults");
+  ListActionExecutionsCommandOutput,
+  NonNullable<ListActionExecutionsCommandOutput["actionExecutionDetails"]>[number]
+>(CodePipelineClient, ListActionExecutionsCommand, "nextToken", "nextToken", "maxResults", "actionExecutionDetails");

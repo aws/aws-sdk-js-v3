@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListCisScanResultsAggregatedByTargetResourceCommand,
@@ -17,8 +17,9 @@ export const paginateListCisScanResultsAggregatedByTargetResource: (
   config: Inspector2PaginationConfiguration,
   input: ListCisScanResultsAggregatedByTargetResourceCommandInput,
   ...rest: any[]
-) => Paginator<ListCisScanResultsAggregatedByTargetResourceCommandOutput> = createPaginator<
+) => ItemsPaginator<ListCisScanResultsAggregatedByTargetResourceCommandOutput, NonNullable<ListCisScanResultsAggregatedByTargetResourceCommandOutput["targetResourceAggregations"]>[number]> = createPaginator<
   Inspector2PaginationConfiguration,
   ListCisScanResultsAggregatedByTargetResourceCommandInput,
-  ListCisScanResultsAggregatedByTargetResourceCommandOutput
->(Inspector2Client, ListCisScanResultsAggregatedByTargetResourceCommand, "nextToken", "nextToken", "maxResults");
+  ListCisScanResultsAggregatedByTargetResourceCommandOutput,
+  NonNullable<ListCisScanResultsAggregatedByTargetResourceCommandOutput["targetResourceAggregations"]>[number]
+>(Inspector2Client, ListCisScanResultsAggregatedByTargetResourceCommand, "nextToken", "nextToken", "maxResults", "targetResourceAggregations");

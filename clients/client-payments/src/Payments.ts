@@ -2,9 +2,9 @@
 import { createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
-  Paginator,
 } from "@smithy/types";
 
 import {
@@ -177,7 +177,7 @@ export interface Payments {
   paginateGetAccountBalance(
     args: GetAccountBalanceCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<GetAccountBalanceCommandOutput>;
+  ): ItemsPaginator<GetAccountBalanceCommandOutput, NonNullable<GetAccountBalanceCommandOutput["accountBalances"]>[number]>;
 
   /**
    * @see {@link ListFinancialRecordsCommand}
@@ -188,7 +188,7 @@ export interface Payments {
   paginateListFinancialRecords(
     args: ListFinancialRecordsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListFinancialRecordsCommandOutput>;
+  ): ItemsPaginator<ListFinancialRecordsCommandOutput, NonNullable<ListFinancialRecordsCommandOutput["financialRecordSummaries"]>[number]>;
 
   /**
    * @see {@link ListPaymentInstrumentsCommand}
@@ -199,7 +199,7 @@ export interface Payments {
   paginateListPaymentInstruments(
     args?: ListPaymentInstrumentsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListPaymentInstrumentsCommandOutput>;
+  ): ItemsPaginator<ListPaymentInstrumentsCommandOutput, NonNullable<ListPaymentInstrumentsCommandOutput["paymentInstrumentSummaries"]>[number]>;
 }
 
 /**

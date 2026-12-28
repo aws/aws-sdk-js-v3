@@ -2,9 +2,9 @@
 import { createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
-  Paginator,
 } from "@smithy/types";
 
 import {
@@ -1522,7 +1522,7 @@ export interface PartnerCentralSelling {
   paginateListCustomerAccountBulkJobResults(
     args: ListCustomerAccountBulkJobResultsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListCustomerAccountBulkJobResultsCommandOutput>;
+  ): ItemsPaginator<ListCustomerAccountBulkJobResultsCommandOutput, NonNullable<ListCustomerAccountBulkJobResultsCommandOutput["Results"]>[number]>;
 
   /**
    * @see {@link ListCustomerAccountBulkJobsCommand}
@@ -1533,7 +1533,7 @@ export interface PartnerCentralSelling {
   paginateListCustomerAccountBulkJobs(
     args: ListCustomerAccountBulkJobsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListCustomerAccountBulkJobsCommandOutput>;
+  ): ItemsPaginator<ListCustomerAccountBulkJobsCommandOutput, NonNullable<ListCustomerAccountBulkJobsCommandOutput["items"]>[number]>;
 
   /**
    * @see {@link ListEngagementByAcceptingInvitationTasksCommand}
@@ -1544,7 +1544,7 @@ export interface PartnerCentralSelling {
   paginateListEngagementByAcceptingInvitationTasks(
     args: ListEngagementByAcceptingInvitationTasksCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListEngagementByAcceptingInvitationTasksCommandOutput>;
+  ): ItemsPaginator<ListEngagementByAcceptingInvitationTasksCommandOutput, NonNullable<ListEngagementByAcceptingInvitationTasksCommandOutput["TaskSummaries"]>[number]>;
 
   /**
    * @see {@link ListEngagementFromOpportunityTasksCommand}
@@ -1555,7 +1555,7 @@ export interface PartnerCentralSelling {
   paginateListEngagementFromOpportunityTasks(
     args: ListEngagementFromOpportunityTasksCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListEngagementFromOpportunityTasksCommandOutput>;
+  ): ItemsPaginator<ListEngagementFromOpportunityTasksCommandOutput, NonNullable<ListEngagementFromOpportunityTasksCommandOutput["TaskSummaries"]>[number]>;
 
   /**
    * @see {@link ListEngagementGroupsCommand}
@@ -1566,7 +1566,7 @@ export interface PartnerCentralSelling {
   paginateListEngagementGroups(
     args: ListEngagementGroupsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListEngagementGroupsCommandOutput>;
+  ): ItemsPaginator<ListEngagementGroupsCommandOutput, NonNullable<ListEngagementGroupsCommandOutput["EngagementGroupSummaries"]>[number]>;
 
   /**
    * @see {@link ListEngagementInvitationsCommand}
@@ -1577,7 +1577,7 @@ export interface PartnerCentralSelling {
   paginateListEngagementInvitations(
     args: ListEngagementInvitationsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListEngagementInvitationsCommandOutput>;
+  ): ItemsPaginator<ListEngagementInvitationsCommandOutput, NonNullable<ListEngagementInvitationsCommandOutput["EngagementInvitationSummaries"]>[number]>;
 
   /**
    * @see {@link ListEngagementMembersCommand}
@@ -1588,7 +1588,7 @@ export interface PartnerCentralSelling {
   paginateListEngagementMembers(
     args: ListEngagementMembersCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListEngagementMembersCommandOutput>;
+  ): ItemsPaginator<ListEngagementMembersCommandOutput, NonNullable<ListEngagementMembersCommandOutput["EngagementMemberList"]>[number]>;
 
   /**
    * @see {@link ListEngagementResourceAssociationsCommand}
@@ -1599,7 +1599,7 @@ export interface PartnerCentralSelling {
   paginateListEngagementResourceAssociations(
     args: ListEngagementResourceAssociationsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListEngagementResourceAssociationsCommandOutput>;
+  ): ItemsPaginator<ListEngagementResourceAssociationsCommandOutput, NonNullable<ListEngagementResourceAssociationsCommandOutput["EngagementResourceAssociationSummaries"]>[number]>;
 
   /**
    * @see {@link ListEngagementsCommand}
@@ -1610,7 +1610,7 @@ export interface PartnerCentralSelling {
   paginateListEngagements(
     args: ListEngagementsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListEngagementsCommandOutput>;
+  ): ItemsPaginator<ListEngagementsCommandOutput, NonNullable<ListEngagementsCommandOutput["EngagementSummaryList"]>[number]>;
 
   /**
    * @see {@link ListOpportunitiesCommand}
@@ -1621,7 +1621,7 @@ export interface PartnerCentralSelling {
   paginateListOpportunities(
     args: ListOpportunitiesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListOpportunitiesCommandOutput>;
+  ): ItemsPaginator<ListOpportunitiesCommandOutput, NonNullable<ListOpportunitiesCommandOutput["OpportunitySummaries"]>[number]>;
 
   /**
    * @see {@link ListOpportunityBulkJobResultsCommand}
@@ -1632,7 +1632,7 @@ export interface PartnerCentralSelling {
   paginateListOpportunityBulkJobResults(
     args: ListOpportunityBulkJobResultsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListOpportunityBulkJobResultsCommandOutput>;
+  ): ItemsPaginator<ListOpportunityBulkJobResultsCommandOutput, NonNullable<ListOpportunityBulkJobResultsCommandOutput["Results"]>[number]>;
 
   /**
    * @see {@link ListOpportunityBulkJobsCommand}
@@ -1643,7 +1643,7 @@ export interface PartnerCentralSelling {
   paginateListOpportunityBulkJobs(
     args: ListOpportunityBulkJobsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListOpportunityBulkJobsCommandOutput>;
+  ): ItemsPaginator<ListOpportunityBulkJobsCommandOutput, NonNullable<ListOpportunityBulkJobsCommandOutput["OpportunityBulkJobSummaries"]>[number]>;
 
   /**
    * @see {@link ListOpportunityFromEngagementTasksCommand}
@@ -1654,7 +1654,7 @@ export interface PartnerCentralSelling {
   paginateListOpportunityFromEngagementTasks(
     args: ListOpportunityFromEngagementTasksCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListOpportunityFromEngagementTasksCommandOutput>;
+  ): ItemsPaginator<ListOpportunityFromEngagementTasksCommandOutput, NonNullable<ListOpportunityFromEngagementTasksCommandOutput["TaskSummaries"]>[number]>;
 
   /**
    * @see {@link ListProspectingFromEngagementTasksCommand}
@@ -1665,7 +1665,7 @@ export interface PartnerCentralSelling {
   paginateListProspectingFromEngagementTasks(
     args: ListProspectingFromEngagementTasksCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListProspectingFromEngagementTasksCommandOutput>;
+  ): ItemsPaginator<ListProspectingFromEngagementTasksCommandOutput, NonNullable<ListProspectingFromEngagementTasksCommandOutput["TaskSummaries"]>[number]>;
 
   /**
    * @see {@link ListResourceSnapshotJobsCommand}
@@ -1676,7 +1676,7 @@ export interface PartnerCentralSelling {
   paginateListResourceSnapshotJobs(
     args: ListResourceSnapshotJobsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListResourceSnapshotJobsCommandOutput>;
+  ): ItemsPaginator<ListResourceSnapshotJobsCommandOutput, NonNullable<ListResourceSnapshotJobsCommandOutput["ResourceSnapshotJobSummaries"]>[number]>;
 
   /**
    * @see {@link ListResourceSnapshotsCommand}
@@ -1687,7 +1687,7 @@ export interface PartnerCentralSelling {
   paginateListResourceSnapshots(
     args: ListResourceSnapshotsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListResourceSnapshotsCommandOutput>;
+  ): ItemsPaginator<ListResourceSnapshotsCommandOutput, NonNullable<ListResourceSnapshotsCommandOutput["ResourceSnapshotSummaries"]>[number]>;
 
   /**
    * @see {@link ListSolutionsCommand}
@@ -1698,7 +1698,7 @@ export interface PartnerCentralSelling {
   paginateListSolutions(
     args: ListSolutionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListSolutionsCommandOutput>;
+  ): ItemsPaginator<ListSolutionsCommandOutput, NonNullable<ListSolutionsCommandOutput["SolutionSummaries"]>[number]>;
 
   /**
    * @see {@link SearchCustomerAccountsCommand}
@@ -1709,7 +1709,7 @@ export interface PartnerCentralSelling {
   paginateSearchCustomerAccounts(
     args: SearchCustomerAccountsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<SearchCustomerAccountsCommandOutput>;
+  ): ItemsPaginator<SearchCustomerAccountsCommandOutput, NonNullable<SearchCustomerAccountsCommandOutput["CustomerAccountSummaries"]>[number]>;
 
   /**
    * @see {@link SearchEngagementsCommand}
@@ -1720,7 +1720,7 @@ export interface PartnerCentralSelling {
   paginateSearchEngagements(
     args: SearchEngagementsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<SearchEngagementsCommandOutput>;
+  ): ItemsPaginator<SearchEngagementsCommandOutput, NonNullable<SearchEngagementsCommandOutput["EngagementSearchSummaries"]>[number]>;
 
   /**
    * @see {@link SearchOpportunitiesCommand}
@@ -1731,7 +1731,7 @@ export interface PartnerCentralSelling {
   paginateSearchOpportunities(
     args: SearchOpportunitiesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<SearchOpportunitiesCommandOutput>;
+  ): ItemsPaginator<SearchOpportunitiesCommandOutput, NonNullable<SearchOpportunitiesCommandOutput["OpportunitySearchSummaries"]>[number]>;
 }
 
 /**

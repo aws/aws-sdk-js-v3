@@ -2,9 +2,9 @@
 import { createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
-  Paginator,
 } from "@smithy/types";
 
 import {
@@ -1510,7 +1510,7 @@ export interface S3Tables {
   paginateListNamespaces(
     args: ListNamespacesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListNamespacesCommandOutput>;
+  ): ItemsPaginator<ListNamespacesCommandOutput, NonNullable<ListNamespacesCommandOutput["namespaces"]>[number]>;
 
   /**
    * @see {@link ListStorageLensConfigurationsCommand}
@@ -1521,7 +1521,7 @@ export interface S3Tables {
   paginateListStorageLensConfigurations(
     args?: ListStorageLensConfigurationsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListStorageLensConfigurationsCommandOutput>;
+  ): ItemsPaginator<ListStorageLensConfigurationsCommandOutput, NonNullable<ListStorageLensConfigurationsCommandOutput["storageLensConfigurations"]>[number]>;
 
   /**
    * @see {@link ListTableBucketsCommand}
@@ -1532,7 +1532,7 @@ export interface S3Tables {
   paginateListTableBuckets(
     args?: ListTableBucketsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListTableBucketsCommandOutput>;
+  ): ItemsPaginator<ListTableBucketsCommandOutput, NonNullable<ListTableBucketsCommandOutput["tableBuckets"]>[number]>;
 
   /**
    * @see {@link ListTableMigrationsCommand}
@@ -1543,7 +1543,7 @@ export interface S3Tables {
   paginateListTableMigrations(
     args?: ListTableMigrationsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListTableMigrationsCommandOutput>;
+  ): ItemsPaginator<ListTableMigrationsCommandOutput, NonNullable<ListTableMigrationsCommandOutput["migrations"]>[number]>;
 
   /**
    * @see {@link ListTablesCommand}
@@ -1554,7 +1554,7 @@ export interface S3Tables {
   paginateListTables(
     args: ListTablesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListTablesCommandOutput>;
+  ): ItemsPaginator<ListTablesCommandOutput, NonNullable<ListTablesCommandOutput["tables"]>[number]>;
 }
 
 /**

@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   DescribeIpamResourceDiscoveryAssociationsCommand,
@@ -17,8 +17,9 @@ export const paginateDescribeIpamResourceDiscoveryAssociations: (
   config: EC2PaginationConfiguration,
   input: DescribeIpamResourceDiscoveryAssociationsCommandInput,
   ...rest: any[]
-) => Paginator<DescribeIpamResourceDiscoveryAssociationsCommandOutput> = createPaginator<
+) => ItemsPaginator<DescribeIpamResourceDiscoveryAssociationsCommandOutput, NonNullable<DescribeIpamResourceDiscoveryAssociationsCommandOutput["IpamResourceDiscoveryAssociations"]>[number]> = createPaginator<
   EC2PaginationConfiguration,
   DescribeIpamResourceDiscoveryAssociationsCommandInput,
-  DescribeIpamResourceDiscoveryAssociationsCommandOutput
->(EC2Client, DescribeIpamResourceDiscoveryAssociationsCommand, "NextToken", "NextToken", "MaxResults");
+  DescribeIpamResourceDiscoveryAssociationsCommandOutput,
+  NonNullable<DescribeIpamResourceDiscoveryAssociationsCommandOutput["IpamResourceDiscoveryAssociations"]>[number]
+>(EC2Client, DescribeIpamResourceDiscoveryAssociationsCommand, "NextToken", "NextToken", "MaxResults", "IpamResourceDiscoveryAssociations");

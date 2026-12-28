@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   GetExecutionHistoryCommand,
@@ -17,8 +17,9 @@ export const paginateGetExecutionHistory: (
   config: SFNPaginationConfiguration,
   input: GetExecutionHistoryCommandInput,
   ...rest: any[]
-) => Paginator<GetExecutionHistoryCommandOutput> = createPaginator<
+) => ItemsPaginator<GetExecutionHistoryCommandOutput, NonNullable<GetExecutionHistoryCommandOutput["events"]>[number]> = createPaginator<
   SFNPaginationConfiguration,
   GetExecutionHistoryCommandInput,
-  GetExecutionHistoryCommandOutput
->(SFNClient, GetExecutionHistoryCommand, "nextToken", "nextToken", "maxResults");
+  GetExecutionHistoryCommandOutput,
+  NonNullable<GetExecutionHistoryCommandOutput["events"]>[number]
+>(SFNClient, GetExecutionHistoryCommand, "nextToken", "nextToken", "maxResults", "events");

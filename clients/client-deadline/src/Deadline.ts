@@ -2,9 +2,9 @@
 import { type WaiterResult, createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
-  Paginator,
   WaiterConfiguration,
 } from "@smithy/types";
 
@@ -2979,7 +2979,7 @@ export interface Deadline {
   paginateGetSessionsStatisticsAggregation(
     args: GetSessionsStatisticsAggregationCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<GetSessionsStatisticsAggregationCommandOutput>;
+  ): ItemsPaginator<GetSessionsStatisticsAggregationCommandOutput, NonNullable<GetSessionsStatisticsAggregationCommandOutput["statistics"]>[number]>;
 
   /**
    * @see {@link ListAvailableMeteredProductsCommand}
@@ -2990,7 +2990,7 @@ export interface Deadline {
   paginateListAvailableMeteredProducts(
     args?: ListAvailableMeteredProductsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListAvailableMeteredProductsCommandOutput>;
+  ): ItemsPaginator<ListAvailableMeteredProductsCommandOutput, NonNullable<ListAvailableMeteredProductsCommandOutput["meteredProducts"]>[number]>;
 
   /**
    * @see {@link ListBudgetsCommand}
@@ -3001,7 +3001,7 @@ export interface Deadline {
   paginateListBudgets(
     args: ListBudgetsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListBudgetsCommandOutput>;
+  ): ItemsPaginator<ListBudgetsCommandOutput, NonNullable<ListBudgetsCommandOutput["budgets"]>[number]>;
 
   /**
    * @see {@link ListFarmMembersCommand}
@@ -3012,7 +3012,7 @@ export interface Deadline {
   paginateListFarmMembers(
     args: ListFarmMembersCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListFarmMembersCommandOutput>;
+  ): ItemsPaginator<ListFarmMembersCommandOutput, NonNullable<ListFarmMembersCommandOutput["members"]>[number]>;
 
   /**
    * @see {@link ListFarmsCommand}
@@ -3023,7 +3023,7 @@ export interface Deadline {
   paginateListFarms(
     args?: ListFarmsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListFarmsCommandOutput>;
+  ): ItemsPaginator<ListFarmsCommandOutput, NonNullable<ListFarmsCommandOutput["farms"]>[number]>;
 
   /**
    * @see {@link ListFleetMembersCommand}
@@ -3034,7 +3034,7 @@ export interface Deadline {
   paginateListFleetMembers(
     args: ListFleetMembersCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListFleetMembersCommandOutput>;
+  ): ItemsPaginator<ListFleetMembersCommandOutput, NonNullable<ListFleetMembersCommandOutput["members"]>[number]>;
 
   /**
    * @see {@link ListFleetsCommand}
@@ -3045,7 +3045,7 @@ export interface Deadline {
   paginateListFleets(
     args: ListFleetsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListFleetsCommandOutput>;
+  ): ItemsPaginator<ListFleetsCommandOutput, NonNullable<ListFleetsCommandOutput["fleets"]>[number]>;
 
   /**
    * @see {@link ListJobMembersCommand}
@@ -3056,7 +3056,7 @@ export interface Deadline {
   paginateListJobMembers(
     args: ListJobMembersCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListJobMembersCommandOutput>;
+  ): ItemsPaginator<ListJobMembersCommandOutput, NonNullable<ListJobMembersCommandOutput["members"]>[number]>;
 
   /**
    * @see {@link ListJobParameterDefinitionsCommand}
@@ -3067,7 +3067,7 @@ export interface Deadline {
   paginateListJobParameterDefinitions(
     args: ListJobParameterDefinitionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListJobParameterDefinitionsCommandOutput>;
+  ): ItemsPaginator<ListJobParameterDefinitionsCommandOutput, NonNullable<ListJobParameterDefinitionsCommandOutput["jobParameterDefinitions"]>[number]>;
 
   /**
    * @see {@link ListJobsCommand}
@@ -3078,7 +3078,7 @@ export interface Deadline {
   paginateListJobs(
     args: ListJobsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListJobsCommandOutput>;
+  ): ItemsPaginator<ListJobsCommandOutput, NonNullable<ListJobsCommandOutput["jobs"]>[number]>;
 
   /**
    * @see {@link ListLicenseEndpointsCommand}
@@ -3089,7 +3089,7 @@ export interface Deadline {
   paginateListLicenseEndpoints(
     args?: ListLicenseEndpointsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListLicenseEndpointsCommandOutput>;
+  ): ItemsPaginator<ListLicenseEndpointsCommandOutput, NonNullable<ListLicenseEndpointsCommandOutput["licenseEndpoints"]>[number]>;
 
   /**
    * @see {@link ListLimitsCommand}
@@ -3100,7 +3100,7 @@ export interface Deadline {
   paginateListLimits(
     args: ListLimitsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListLimitsCommandOutput>;
+  ): ItemsPaginator<ListLimitsCommandOutput, NonNullable<ListLimitsCommandOutput["limits"]>[number]>;
 
   /**
    * @see {@link ListMembershipsCommand}
@@ -3111,7 +3111,7 @@ export interface Deadline {
   paginateListMemberships(
     args: ListMembershipsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListMembershipsCommandOutput>;
+  ): ItemsPaginator<ListMembershipsCommandOutput, NonNullable<ListMembershipsCommandOutput["memberships"]>[number]>;
 
   /**
    * @see {@link ListMeteredProductsCommand}
@@ -3122,7 +3122,7 @@ export interface Deadline {
   paginateListMeteredProducts(
     args: ListMeteredProductsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListMeteredProductsCommandOutput>;
+  ): ItemsPaginator<ListMeteredProductsCommandOutput, NonNullable<ListMeteredProductsCommandOutput["meteredProducts"]>[number]>;
 
   /**
    * @see {@link ListMonitorsCommand}
@@ -3133,7 +3133,7 @@ export interface Deadline {
   paginateListMonitors(
     args?: ListMonitorsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListMonitorsCommandOutput>;
+  ): ItemsPaginator<ListMonitorsCommandOutput, NonNullable<ListMonitorsCommandOutput["monitors"]>[number]>;
 
   /**
    * @see {@link ListQueueEnvironmentsCommand}
@@ -3144,7 +3144,7 @@ export interface Deadline {
   paginateListQueueEnvironments(
     args: ListQueueEnvironmentsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListQueueEnvironmentsCommandOutput>;
+  ): ItemsPaginator<ListQueueEnvironmentsCommandOutput, NonNullable<ListQueueEnvironmentsCommandOutput["environments"]>[number]>;
 
   /**
    * @see {@link ListQueueFleetAssociationsCommand}
@@ -3155,7 +3155,7 @@ export interface Deadline {
   paginateListQueueFleetAssociations(
     args: ListQueueFleetAssociationsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListQueueFleetAssociationsCommandOutput>;
+  ): ItemsPaginator<ListQueueFleetAssociationsCommandOutput, NonNullable<ListQueueFleetAssociationsCommandOutput["queueFleetAssociations"]>[number]>;
 
   /**
    * @see {@link ListQueueLimitAssociationsCommand}
@@ -3166,7 +3166,7 @@ export interface Deadline {
   paginateListQueueLimitAssociations(
     args: ListQueueLimitAssociationsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListQueueLimitAssociationsCommandOutput>;
+  ): ItemsPaginator<ListQueueLimitAssociationsCommandOutput, NonNullable<ListQueueLimitAssociationsCommandOutput["queueLimitAssociations"]>[number]>;
 
   /**
    * @see {@link ListQueueMembersCommand}
@@ -3177,7 +3177,7 @@ export interface Deadline {
   paginateListQueueMembers(
     args: ListQueueMembersCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListQueueMembersCommandOutput>;
+  ): ItemsPaginator<ListQueueMembersCommandOutput, NonNullable<ListQueueMembersCommandOutput["members"]>[number]>;
 
   /**
    * @see {@link ListQueuesCommand}
@@ -3188,7 +3188,7 @@ export interface Deadline {
   paginateListQueues(
     args: ListQueuesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListQueuesCommandOutput>;
+  ): ItemsPaginator<ListQueuesCommandOutput, NonNullable<ListQueuesCommandOutput["queues"]>[number]>;
 
   /**
    * @see {@link ListSessionActionsCommand}
@@ -3199,7 +3199,7 @@ export interface Deadline {
   paginateListSessionActions(
     args: ListSessionActionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListSessionActionsCommandOutput>;
+  ): ItemsPaginator<ListSessionActionsCommandOutput, NonNullable<ListSessionActionsCommandOutput["sessionActions"]>[number]>;
 
   /**
    * @see {@link ListSessionsCommand}
@@ -3210,7 +3210,7 @@ export interface Deadline {
   paginateListSessions(
     args: ListSessionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListSessionsCommandOutput>;
+  ): ItemsPaginator<ListSessionsCommandOutput, NonNullable<ListSessionsCommandOutput["sessions"]>[number]>;
 
   /**
    * @see {@link ListSessionsForWorkerCommand}
@@ -3221,7 +3221,7 @@ export interface Deadline {
   paginateListSessionsForWorker(
     args: ListSessionsForWorkerCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListSessionsForWorkerCommandOutput>;
+  ): ItemsPaginator<ListSessionsForWorkerCommandOutput, NonNullable<ListSessionsForWorkerCommandOutput["sessions"]>[number]>;
 
   /**
    * @see {@link ListStepConsumersCommand}
@@ -3232,7 +3232,7 @@ export interface Deadline {
   paginateListStepConsumers(
     args: ListStepConsumersCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListStepConsumersCommandOutput>;
+  ): ItemsPaginator<ListStepConsumersCommandOutput, NonNullable<ListStepConsumersCommandOutput["consumers"]>[number]>;
 
   /**
    * @see {@link ListStepDependenciesCommand}
@@ -3243,7 +3243,7 @@ export interface Deadline {
   paginateListStepDependencies(
     args: ListStepDependenciesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListStepDependenciesCommandOutput>;
+  ): ItemsPaginator<ListStepDependenciesCommandOutput, NonNullable<ListStepDependenciesCommandOutput["dependencies"]>[number]>;
 
   /**
    * @see {@link ListStepsCommand}
@@ -3254,7 +3254,7 @@ export interface Deadline {
   paginateListSteps(
     args: ListStepsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListStepsCommandOutput>;
+  ): ItemsPaginator<ListStepsCommandOutput, NonNullable<ListStepsCommandOutput["steps"]>[number]>;
 
   /**
    * @see {@link ListStorageProfilesCommand}
@@ -3265,7 +3265,7 @@ export interface Deadline {
   paginateListStorageProfiles(
     args: ListStorageProfilesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListStorageProfilesCommandOutput>;
+  ): ItemsPaginator<ListStorageProfilesCommandOutput, NonNullable<ListStorageProfilesCommandOutput["storageProfiles"]>[number]>;
 
   /**
    * @see {@link ListStorageProfilesForQueueCommand}
@@ -3276,7 +3276,7 @@ export interface Deadline {
   paginateListStorageProfilesForQueue(
     args: ListStorageProfilesForQueueCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListStorageProfilesForQueueCommandOutput>;
+  ): ItemsPaginator<ListStorageProfilesForQueueCommandOutput, NonNullable<ListStorageProfilesForQueueCommandOutput["storageProfiles"]>[number]>;
 
   /**
    * @see {@link ListTasksCommand}
@@ -3287,7 +3287,7 @@ export interface Deadline {
   paginateListTasks(
     args: ListTasksCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListTasksCommandOutput>;
+  ): ItemsPaginator<ListTasksCommandOutput, NonNullable<ListTasksCommandOutput["tasks"]>[number]>;
 
   /**
    * @see {@link ListVolumesCommand}
@@ -3298,7 +3298,7 @@ export interface Deadline {
   paginateListVolumes(
     args: ListVolumesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListVolumesCommandOutput>;
+  ): ItemsPaginator<ListVolumesCommandOutput, NonNullable<ListVolumesCommandOutput["volumes"]>[number]>;
 
   /**
    * @see {@link ListWorkersCommand}
@@ -3309,7 +3309,7 @@ export interface Deadline {
   paginateListWorkers(
     args: ListWorkersCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListWorkersCommandOutput>;
+  ): ItemsPaginator<ListWorkersCommandOutput, NonNullable<ListWorkersCommandOutput["workers"]>[number]>;
 
   /**
    * @see {@link GetFleetCommand}

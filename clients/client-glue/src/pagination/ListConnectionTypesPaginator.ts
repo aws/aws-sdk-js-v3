@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListConnectionTypesCommand,
@@ -17,8 +17,9 @@ export const paginateListConnectionTypes: (
   config: GluePaginationConfiguration,
   input: ListConnectionTypesCommandInput,
   ...rest: any[]
-) => Paginator<ListConnectionTypesCommandOutput> = createPaginator<
+) => ItemsPaginator<ListConnectionTypesCommandOutput, NonNullable<ListConnectionTypesCommandOutput["ConnectionTypes"]>[number]> = createPaginator<
   GluePaginationConfiguration,
   ListConnectionTypesCommandInput,
-  ListConnectionTypesCommandOutput
->(GlueClient, ListConnectionTypesCommand, "NextToken", "NextToken", "MaxResults");
+  ListConnectionTypesCommandOutput,
+  NonNullable<ListConnectionTypesCommandOutput["ConnectionTypes"]>[number]
+>(GlueClient, ListConnectionTypesCommand, "NextToken", "NextToken", "MaxResults", "ConnectionTypes");

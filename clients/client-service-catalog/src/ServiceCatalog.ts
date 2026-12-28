@@ -2,6 +2,7 @@
 import { createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
   Paginator,
@@ -2293,7 +2294,7 @@ export interface ServiceCatalog {
   paginateListProvisionedProductPlans(
     args?: ListProvisionedProductPlansCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListProvisionedProductPlansCommandOutput>;
+  ): ItemsPaginator<ListProvisionedProductPlansCommandOutput, NonNullable<ListProvisionedProductPlansCommandOutput["ProvisionedProductPlans"]>[number]>;
 
   /**
    * @see {@link ListProvisioningArtifactsForServiceActionCommand}
@@ -2315,7 +2316,7 @@ export interface ServiceCatalog {
   paginateListRecordHistory(
     args?: ListRecordHistoryCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListRecordHistoryCommandOutput>;
+  ): ItemsPaginator<ListRecordHistoryCommandOutput, NonNullable<ListRecordHistoryCommandOutput["RecordDetails"]>[number]>;
 
   /**
    * @see {@link ListResourcesForTagOptionCommand}
@@ -2359,7 +2360,7 @@ export interface ServiceCatalog {
   paginateListStackInstancesForProvisionedProduct(
     args: ListStackInstancesForProvisionedProductCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListStackInstancesForProvisionedProductCommandOutput>;
+  ): ItemsPaginator<ListStackInstancesForProvisionedProductCommandOutput, NonNullable<ListStackInstancesForProvisionedProductCommandOutput["StackInstances"]>[number]>;
 
   /**
    * @see {@link ListTagOptionsCommand}
@@ -2381,7 +2382,7 @@ export interface ServiceCatalog {
   paginateScanProvisionedProducts(
     args?: ScanProvisionedProductsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ScanProvisionedProductsCommandOutput>;
+  ): ItemsPaginator<ScanProvisionedProductsCommandOutput, NonNullable<ScanProvisionedProductsCommandOutput["ProvisionedProducts"]>[number]>;
 
   /**
    * @see {@link SearchProductsCommand}

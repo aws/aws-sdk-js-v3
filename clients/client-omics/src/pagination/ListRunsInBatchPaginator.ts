@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListRunsInBatchCommand,
@@ -17,8 +17,9 @@ export const paginateListRunsInBatch: (
   config: OmicsPaginationConfiguration,
   input: ListRunsInBatchCommandInput,
   ...rest: any[]
-) => Paginator<ListRunsInBatchCommandOutput> = createPaginator<
+) => ItemsPaginator<ListRunsInBatchCommandOutput, NonNullable<ListRunsInBatchCommandOutput["runs"]>[number]> = createPaginator<
   OmicsPaginationConfiguration,
   ListRunsInBatchCommandInput,
-  ListRunsInBatchCommandOutput
->(OmicsClient, ListRunsInBatchCommand, "startingToken", "nextToken", "maxItems");
+  ListRunsInBatchCommandOutput,
+  NonNullable<ListRunsInBatchCommandOutput["runs"]>[number]
+>(OmicsClient, ListRunsInBatchCommand, "startingToken", "nextToken", "maxItems", "runs");

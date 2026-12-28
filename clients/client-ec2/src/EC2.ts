@@ -2,9 +2,9 @@
 import { type WaiterResult, createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
-  Paginator,
   WaiterConfiguration,
 } from "@smithy/types";
 
@@ -20863,7 +20863,7 @@ export interface EC2 {
   paginateDescribeAddressesAttribute(
     args?: DescribeAddressesAttributeCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeAddressesAttributeCommandOutput>;
+  ): ItemsPaginator<DescribeAddressesAttributeCommandOutput, NonNullable<DescribeAddressesAttributeCommandOutput["Addresses"]>[number]>;
 
   /**
    * @see {@link DescribeAddressTransfersCommand}
@@ -20874,7 +20874,7 @@ export interface EC2 {
   paginateDescribeAddressTransfers(
     args?: DescribeAddressTransfersCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeAddressTransfersCommandOutput>;
+  ): ItemsPaginator<DescribeAddressTransfersCommandOutput, NonNullable<DescribeAddressTransfersCommandOutput["AddressTransfers"]>[number]>;
 
   /**
    * @see {@link DescribeAwsNetworkPerformanceMetricSubscriptionsCommand}
@@ -20885,7 +20885,7 @@ export interface EC2 {
   paginateDescribeAwsNetworkPerformanceMetricSubscriptions(
     args?: DescribeAwsNetworkPerformanceMetricSubscriptionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeAwsNetworkPerformanceMetricSubscriptionsCommandOutput>;
+  ): ItemsPaginator<DescribeAwsNetworkPerformanceMetricSubscriptionsCommandOutput, NonNullable<DescribeAwsNetworkPerformanceMetricSubscriptionsCommandOutput["Subscriptions"]>[number]>;
 
   /**
    * @see {@link DescribeByoipCidrsCommand}
@@ -20896,7 +20896,7 @@ export interface EC2 {
   paginateDescribeByoipCidrs(
     args: DescribeByoipCidrsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeByoipCidrsCommandOutput>;
+  ): ItemsPaginator<DescribeByoipCidrsCommandOutput, NonNullable<DescribeByoipCidrsCommandOutput["ByoipCidrs"]>[number]>;
 
   /**
    * @see {@link DescribeCapacityBlockExtensionHistoryCommand}
@@ -20907,7 +20907,7 @@ export interface EC2 {
   paginateDescribeCapacityBlockExtensionHistory(
     args?: DescribeCapacityBlockExtensionHistoryCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeCapacityBlockExtensionHistoryCommandOutput>;
+  ): ItemsPaginator<DescribeCapacityBlockExtensionHistoryCommandOutput, NonNullable<DescribeCapacityBlockExtensionHistoryCommandOutput["CapacityBlockExtensions"]>[number]>;
 
   /**
    * @see {@link DescribeCapacityBlockExtensionOfferingsCommand}
@@ -20918,7 +20918,7 @@ export interface EC2 {
   paginateDescribeCapacityBlockExtensionOfferings(
     args: DescribeCapacityBlockExtensionOfferingsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeCapacityBlockExtensionOfferingsCommandOutput>;
+  ): ItemsPaginator<DescribeCapacityBlockExtensionOfferingsCommandOutput, NonNullable<DescribeCapacityBlockExtensionOfferingsCommandOutput["CapacityBlockExtensionOfferings"]>[number]>;
 
   /**
    * @see {@link DescribeCapacityBlockOfferingsCommand}
@@ -20929,7 +20929,7 @@ export interface EC2 {
   paginateDescribeCapacityBlockOfferings(
     args: DescribeCapacityBlockOfferingsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeCapacityBlockOfferingsCommandOutput>;
+  ): ItemsPaginator<DescribeCapacityBlockOfferingsCommandOutput, NonNullable<DescribeCapacityBlockOfferingsCommandOutput["CapacityBlockOfferings"]>[number]>;
 
   /**
    * @see {@link DescribeCapacityBlocksCommand}
@@ -20940,7 +20940,7 @@ export interface EC2 {
   paginateDescribeCapacityBlocks(
     args?: DescribeCapacityBlocksCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeCapacityBlocksCommandOutput>;
+  ): ItemsPaginator<DescribeCapacityBlocksCommandOutput, NonNullable<DescribeCapacityBlocksCommandOutput["CapacityBlocks"]>[number]>;
 
   /**
    * @see {@link DescribeCapacityBlockStatusCommand}
@@ -20951,7 +20951,7 @@ export interface EC2 {
   paginateDescribeCapacityBlockStatus(
     args?: DescribeCapacityBlockStatusCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeCapacityBlockStatusCommandOutput>;
+  ): ItemsPaginator<DescribeCapacityBlockStatusCommandOutput, NonNullable<DescribeCapacityBlockStatusCommandOutput["CapacityBlockStatuses"]>[number]>;
 
   /**
    * @see {@link DescribeCapacityManagerDataExportsCommand}
@@ -20962,7 +20962,7 @@ export interface EC2 {
   paginateDescribeCapacityManagerDataExports(
     args?: DescribeCapacityManagerDataExportsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeCapacityManagerDataExportsCommandOutput>;
+  ): ItemsPaginator<DescribeCapacityManagerDataExportsCommandOutput, NonNullable<DescribeCapacityManagerDataExportsCommandOutput["CapacityManagerDataExports"]>[number]>;
 
   /**
    * @see {@link DescribeCapacityReservationBillingRequestsCommand}
@@ -20973,7 +20973,7 @@ export interface EC2 {
   paginateDescribeCapacityReservationBillingRequests(
     args: DescribeCapacityReservationBillingRequestsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeCapacityReservationBillingRequestsCommandOutput>;
+  ): ItemsPaginator<DescribeCapacityReservationBillingRequestsCommandOutput, NonNullable<DescribeCapacityReservationBillingRequestsCommandOutput["CapacityReservationBillingRequests"]>[number]>;
 
   /**
    * @see {@link DescribeCapacityReservationDateChangeQuotesCommand}
@@ -20984,7 +20984,7 @@ export interface EC2 {
   paginateDescribeCapacityReservationDateChangeQuotes(
     args?: DescribeCapacityReservationDateChangeQuotesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeCapacityReservationDateChangeQuotesCommandOutput>;
+  ): ItemsPaginator<DescribeCapacityReservationDateChangeQuotesCommandOutput, NonNullable<DescribeCapacityReservationDateChangeQuotesCommandOutput["CapacityReservationModificationQuotes"]>[number]>;
 
   /**
    * @see {@link DescribeCapacityReservationFleetsCommand}
@@ -20995,7 +20995,7 @@ export interface EC2 {
   paginateDescribeCapacityReservationFleets(
     args?: DescribeCapacityReservationFleetsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeCapacityReservationFleetsCommandOutput>;
+  ): ItemsPaginator<DescribeCapacityReservationFleetsCommandOutput, NonNullable<DescribeCapacityReservationFleetsCommandOutput["CapacityReservationFleets"]>[number]>;
 
   /**
    * @see {@link DescribeCapacityReservationsCommand}
@@ -21006,7 +21006,7 @@ export interface EC2 {
   paginateDescribeCapacityReservations(
     args?: DescribeCapacityReservationsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeCapacityReservationsCommandOutput>;
+  ): ItemsPaginator<DescribeCapacityReservationsCommandOutput, NonNullable<DescribeCapacityReservationsCommandOutput["CapacityReservations"]>[number]>;
 
   /**
    * @see {@link DescribeCarrierGatewaysCommand}
@@ -21017,7 +21017,7 @@ export interface EC2 {
   paginateDescribeCarrierGateways(
     args?: DescribeCarrierGatewaysCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeCarrierGatewaysCommandOutput>;
+  ): ItemsPaginator<DescribeCarrierGatewaysCommandOutput, NonNullable<DescribeCarrierGatewaysCommandOutput["CarrierGateways"]>[number]>;
 
   /**
    * @see {@link DescribeClassicLinkInstancesCommand}
@@ -21028,7 +21028,7 @@ export interface EC2 {
   paginateDescribeClassicLinkInstances(
     args?: DescribeClassicLinkInstancesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeClassicLinkInstancesCommandOutput>;
+  ): ItemsPaginator<DescribeClassicLinkInstancesCommandOutput, NonNullable<DescribeClassicLinkInstancesCommandOutput["Instances"]>[number]>;
 
   /**
    * @see {@link DescribeClientVpnAuthorizationRulesCommand}
@@ -21039,7 +21039,7 @@ export interface EC2 {
   paginateDescribeClientVpnAuthorizationRules(
     args: DescribeClientVpnAuthorizationRulesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeClientVpnAuthorizationRulesCommandOutput>;
+  ): ItemsPaginator<DescribeClientVpnAuthorizationRulesCommandOutput, NonNullable<DescribeClientVpnAuthorizationRulesCommandOutput["AuthorizationRules"]>[number]>;
 
   /**
    * @see {@link DescribeClientVpnConnectionsCommand}
@@ -21050,7 +21050,7 @@ export interface EC2 {
   paginateDescribeClientVpnConnections(
     args: DescribeClientVpnConnectionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeClientVpnConnectionsCommandOutput>;
+  ): ItemsPaginator<DescribeClientVpnConnectionsCommandOutput, NonNullable<DescribeClientVpnConnectionsCommandOutput["Connections"]>[number]>;
 
   /**
    * @see {@link DescribeClientVpnEndpointsCommand}
@@ -21061,7 +21061,7 @@ export interface EC2 {
   paginateDescribeClientVpnEndpoints(
     args?: DescribeClientVpnEndpointsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeClientVpnEndpointsCommandOutput>;
+  ): ItemsPaginator<DescribeClientVpnEndpointsCommandOutput, NonNullable<DescribeClientVpnEndpointsCommandOutput["ClientVpnEndpoints"]>[number]>;
 
   /**
    * @see {@link DescribeClientVpnRoutesCommand}
@@ -21072,7 +21072,7 @@ export interface EC2 {
   paginateDescribeClientVpnRoutes(
     args: DescribeClientVpnRoutesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeClientVpnRoutesCommandOutput>;
+  ): ItemsPaginator<DescribeClientVpnRoutesCommandOutput, NonNullable<DescribeClientVpnRoutesCommandOutput["Routes"]>[number]>;
 
   /**
    * @see {@link DescribeClientVpnTargetNetworksCommand}
@@ -21083,7 +21083,7 @@ export interface EC2 {
   paginateDescribeClientVpnTargetNetworks(
     args: DescribeClientVpnTargetNetworksCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeClientVpnTargetNetworksCommandOutput>;
+  ): ItemsPaginator<DescribeClientVpnTargetNetworksCommandOutput, NonNullable<DescribeClientVpnTargetNetworksCommandOutput["ClientVpnTargetNetworks"]>[number]>;
 
   /**
    * @see {@link DescribeCoipPoolsCommand}
@@ -21094,7 +21094,7 @@ export interface EC2 {
   paginateDescribeCoipPools(
     args?: DescribeCoipPoolsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeCoipPoolsCommandOutput>;
+  ): ItemsPaginator<DescribeCoipPoolsCommandOutput, NonNullable<DescribeCoipPoolsCommandOutput["CoipPools"]>[number]>;
 
   /**
    * @see {@link DescribeDhcpOptionsCommand}
@@ -21105,7 +21105,7 @@ export interface EC2 {
   paginateDescribeDhcpOptions(
     args?: DescribeDhcpOptionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeDhcpOptionsCommandOutput>;
+  ): ItemsPaginator<DescribeDhcpOptionsCommandOutput, NonNullable<DescribeDhcpOptionsCommandOutput["DhcpOptions"]>[number]>;
 
   /**
    * @see {@link DescribeEgressOnlyInternetGatewaysCommand}
@@ -21116,7 +21116,7 @@ export interface EC2 {
   paginateDescribeEgressOnlyInternetGateways(
     args?: DescribeEgressOnlyInternetGatewaysCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeEgressOnlyInternetGatewaysCommandOutput>;
+  ): ItemsPaginator<DescribeEgressOnlyInternetGatewaysCommandOutput, NonNullable<DescribeEgressOnlyInternetGatewaysCommandOutput["EgressOnlyInternetGateways"]>[number]>;
 
   /**
    * @see {@link DescribeExportImageTasksCommand}
@@ -21127,7 +21127,7 @@ export interface EC2 {
   paginateDescribeExportImageTasks(
     args?: DescribeExportImageTasksCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeExportImageTasksCommandOutput>;
+  ): ItemsPaginator<DescribeExportImageTasksCommandOutput, NonNullable<DescribeExportImageTasksCommandOutput["ExportImageTasks"]>[number]>;
 
   /**
    * @see {@link DescribeFastLaunchImagesCommand}
@@ -21138,7 +21138,7 @@ export interface EC2 {
   paginateDescribeFastLaunchImages(
     args?: DescribeFastLaunchImagesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeFastLaunchImagesCommandOutput>;
+  ): ItemsPaginator<DescribeFastLaunchImagesCommandOutput, NonNullable<DescribeFastLaunchImagesCommandOutput["FastLaunchImages"]>[number]>;
 
   /**
    * @see {@link DescribeFastSnapshotRestoresCommand}
@@ -21149,7 +21149,7 @@ export interface EC2 {
   paginateDescribeFastSnapshotRestores(
     args?: DescribeFastSnapshotRestoresCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeFastSnapshotRestoresCommandOutput>;
+  ): ItemsPaginator<DescribeFastSnapshotRestoresCommandOutput, NonNullable<DescribeFastSnapshotRestoresCommandOutput["FastSnapshotRestores"]>[number]>;
 
   /**
    * @see {@link DescribeFleetsCommand}
@@ -21160,7 +21160,7 @@ export interface EC2 {
   paginateDescribeFleets(
     args?: DescribeFleetsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeFleetsCommandOutput>;
+  ): ItemsPaginator<DescribeFleetsCommandOutput, NonNullable<DescribeFleetsCommandOutput["Fleets"]>[number]>;
 
   /**
    * @see {@link DescribeFlowLogsCommand}
@@ -21171,7 +21171,7 @@ export interface EC2 {
   paginateDescribeFlowLogs(
     args?: DescribeFlowLogsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeFlowLogsCommandOutput>;
+  ): ItemsPaginator<DescribeFlowLogsCommandOutput, NonNullable<DescribeFlowLogsCommandOutput["FlowLogs"]>[number]>;
 
   /**
    * @see {@link DescribeFpgaImagesCommand}
@@ -21182,7 +21182,7 @@ export interface EC2 {
   paginateDescribeFpgaImages(
     args?: DescribeFpgaImagesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeFpgaImagesCommandOutput>;
+  ): ItemsPaginator<DescribeFpgaImagesCommandOutput, NonNullable<DescribeFpgaImagesCommandOutput["FpgaImages"]>[number]>;
 
   /**
    * @see {@link DescribeHostReservationOfferingsCommand}
@@ -21193,7 +21193,7 @@ export interface EC2 {
   paginateDescribeHostReservationOfferings(
     args?: DescribeHostReservationOfferingsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeHostReservationOfferingsCommandOutput>;
+  ): ItemsPaginator<DescribeHostReservationOfferingsCommandOutput, NonNullable<DescribeHostReservationOfferingsCommandOutput["OfferingSet"]>[number]>;
 
   /**
    * @see {@link DescribeHostReservationsCommand}
@@ -21204,7 +21204,7 @@ export interface EC2 {
   paginateDescribeHostReservations(
     args?: DescribeHostReservationsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeHostReservationsCommandOutput>;
+  ): ItemsPaginator<DescribeHostReservationsCommandOutput, NonNullable<DescribeHostReservationsCommandOutput["HostReservationSet"]>[number]>;
 
   /**
    * @see {@link DescribeHostsCommand}
@@ -21215,7 +21215,7 @@ export interface EC2 {
   paginateDescribeHosts(
     args?: DescribeHostsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeHostsCommandOutput>;
+  ): ItemsPaginator<DescribeHostsCommandOutput, NonNullable<DescribeHostsCommandOutput["Hosts"]>[number]>;
 
   /**
    * @see {@link DescribeIamInstanceProfileAssociationsCommand}
@@ -21226,7 +21226,7 @@ export interface EC2 {
   paginateDescribeIamInstanceProfileAssociations(
     args?: DescribeIamInstanceProfileAssociationsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeIamInstanceProfileAssociationsCommandOutput>;
+  ): ItemsPaginator<DescribeIamInstanceProfileAssociationsCommandOutput, NonNullable<DescribeIamInstanceProfileAssociationsCommandOutput["IamInstanceProfileAssociations"]>[number]>;
 
   /**
    * @see {@link DescribeImageReferencesCommand}
@@ -21237,7 +21237,7 @@ export interface EC2 {
   paginateDescribeImageReferences(
     args: DescribeImageReferencesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeImageReferencesCommandOutput>;
+  ): ItemsPaginator<DescribeImageReferencesCommandOutput, NonNullable<DescribeImageReferencesCommandOutput["ImageReferences"]>[number]>;
 
   /**
    * @see {@link DescribeImagesCommand}
@@ -21248,7 +21248,7 @@ export interface EC2 {
   paginateDescribeImages(
     args?: DescribeImagesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeImagesCommandOutput>;
+  ): ItemsPaginator<DescribeImagesCommandOutput, NonNullable<DescribeImagesCommandOutput["Images"]>[number]>;
 
   /**
    * @see {@link DescribeImageUsageReportEntriesCommand}
@@ -21259,7 +21259,7 @@ export interface EC2 {
   paginateDescribeImageUsageReportEntries(
     args?: DescribeImageUsageReportEntriesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeImageUsageReportEntriesCommandOutput>;
+  ): ItemsPaginator<DescribeImageUsageReportEntriesCommandOutput, NonNullable<DescribeImageUsageReportEntriesCommandOutput["ImageUsageReportEntries"]>[number]>;
 
   /**
    * @see {@link DescribeImageUsageReportsCommand}
@@ -21270,7 +21270,7 @@ export interface EC2 {
   paginateDescribeImageUsageReports(
     args?: DescribeImageUsageReportsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeImageUsageReportsCommandOutput>;
+  ): ItemsPaginator<DescribeImageUsageReportsCommandOutput, NonNullable<DescribeImageUsageReportsCommandOutput["ImageUsageReports"]>[number]>;
 
   /**
    * @see {@link DescribeImportImageTasksCommand}
@@ -21281,7 +21281,7 @@ export interface EC2 {
   paginateDescribeImportImageTasks(
     args?: DescribeImportImageTasksCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeImportImageTasksCommandOutput>;
+  ): ItemsPaginator<DescribeImportImageTasksCommandOutput, NonNullable<DescribeImportImageTasksCommandOutput["ImportImageTasks"]>[number]>;
 
   /**
    * @see {@link DescribeImportSnapshotTasksCommand}
@@ -21292,7 +21292,7 @@ export interface EC2 {
   paginateDescribeImportSnapshotTasks(
     args?: DescribeImportSnapshotTasksCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeImportSnapshotTasksCommandOutput>;
+  ): ItemsPaginator<DescribeImportSnapshotTasksCommandOutput, NonNullable<DescribeImportSnapshotTasksCommandOutput["ImportSnapshotTasks"]>[number]>;
 
   /**
    * @see {@link DescribeInstanceConnectEndpointsCommand}
@@ -21303,7 +21303,7 @@ export interface EC2 {
   paginateDescribeInstanceConnectEndpoints(
     args?: DescribeInstanceConnectEndpointsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeInstanceConnectEndpointsCommandOutput>;
+  ): ItemsPaginator<DescribeInstanceConnectEndpointsCommandOutput, NonNullable<DescribeInstanceConnectEndpointsCommandOutput["InstanceConnectEndpoints"]>[number]>;
 
   /**
    * @see {@link DescribeInstanceCreditSpecificationsCommand}
@@ -21314,7 +21314,7 @@ export interface EC2 {
   paginateDescribeInstanceCreditSpecifications(
     args?: DescribeInstanceCreditSpecificationsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeInstanceCreditSpecificationsCommandOutput>;
+  ): ItemsPaginator<DescribeInstanceCreditSpecificationsCommandOutput, NonNullable<DescribeInstanceCreditSpecificationsCommandOutput["InstanceCreditSpecifications"]>[number]>;
 
   /**
    * @see {@link DescribeInstanceEventWindowsCommand}
@@ -21325,7 +21325,7 @@ export interface EC2 {
   paginateDescribeInstanceEventWindows(
     args?: DescribeInstanceEventWindowsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeInstanceEventWindowsCommandOutput>;
+  ): ItemsPaginator<DescribeInstanceEventWindowsCommandOutput, NonNullable<DescribeInstanceEventWindowsCommandOutput["InstanceEventWindows"]>[number]>;
 
   /**
    * @see {@link DescribeInstanceImageMetadataCommand}
@@ -21336,7 +21336,7 @@ export interface EC2 {
   paginateDescribeInstanceImageMetadata(
     args?: DescribeInstanceImageMetadataCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeInstanceImageMetadataCommandOutput>;
+  ): ItemsPaginator<DescribeInstanceImageMetadataCommandOutput, NonNullable<DescribeInstanceImageMetadataCommandOutput["InstanceImageMetadata"]>[number]>;
 
   /**
    * @see {@link DescribeInstancesCommand}
@@ -21347,7 +21347,7 @@ export interface EC2 {
   paginateDescribeInstances(
     args?: DescribeInstancesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeInstancesCommandOutput>;
+  ): ItemsPaginator<DescribeInstancesCommandOutput, NonNullable<DescribeInstancesCommandOutput["Reservations"]>[number]>;
 
   /**
    * @see {@link DescribeInstanceStatusCommand}
@@ -21358,7 +21358,7 @@ export interface EC2 {
   paginateDescribeInstanceStatus(
     args?: DescribeInstanceStatusCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeInstanceStatusCommandOutput>;
+  ): ItemsPaginator<DescribeInstanceStatusCommandOutput, NonNullable<DescribeInstanceStatusCommandOutput["InstanceStatuses"]>[number]>;
 
   /**
    * @see {@link DescribeInstanceTopologyCommand}
@@ -21369,7 +21369,7 @@ export interface EC2 {
   paginateDescribeInstanceTopology(
     args?: DescribeInstanceTopologyCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeInstanceTopologyCommandOutput>;
+  ): ItemsPaginator<DescribeInstanceTopologyCommandOutput, NonNullable<DescribeInstanceTopologyCommandOutput["Instances"]>[number]>;
 
   /**
    * @see {@link DescribeInstanceTypeOfferingsCommand}
@@ -21380,7 +21380,7 @@ export interface EC2 {
   paginateDescribeInstanceTypeOfferings(
     args?: DescribeInstanceTypeOfferingsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeInstanceTypeOfferingsCommandOutput>;
+  ): ItemsPaginator<DescribeInstanceTypeOfferingsCommandOutput, NonNullable<DescribeInstanceTypeOfferingsCommandOutput["InstanceTypeOfferings"]>[number]>;
 
   /**
    * @see {@link DescribeInstanceTypesCommand}
@@ -21391,7 +21391,7 @@ export interface EC2 {
   paginateDescribeInstanceTypes(
     args?: DescribeInstanceTypesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeInstanceTypesCommandOutput>;
+  ): ItemsPaginator<DescribeInstanceTypesCommandOutput, NonNullable<DescribeInstanceTypesCommandOutput["InstanceTypes"]>[number]>;
 
   /**
    * @see {@link DescribeInternetGatewaysCommand}
@@ -21402,7 +21402,7 @@ export interface EC2 {
   paginateDescribeInternetGateways(
     args?: DescribeInternetGatewaysCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeInternetGatewaysCommandOutput>;
+  ): ItemsPaginator<DescribeInternetGatewaysCommandOutput, NonNullable<DescribeInternetGatewaysCommandOutput["InternetGateways"]>[number]>;
 
   /**
    * @see {@link DescribeIpamPoolAllocationsCommand}
@@ -21413,7 +21413,7 @@ export interface EC2 {
   paginateDescribeIpamPoolAllocations(
     args?: DescribeIpamPoolAllocationsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeIpamPoolAllocationsCommandOutput>;
+  ): ItemsPaginator<DescribeIpamPoolAllocationsCommandOutput, NonNullable<DescribeIpamPoolAllocationsCommandOutput["IpamPoolAllocations"]>[number]>;
 
   /**
    * @see {@link DescribeIpamPoolsCommand}
@@ -21424,7 +21424,7 @@ export interface EC2 {
   paginateDescribeIpamPools(
     args?: DescribeIpamPoolsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeIpamPoolsCommandOutput>;
+  ): ItemsPaginator<DescribeIpamPoolsCommandOutput, NonNullable<DescribeIpamPoolsCommandOutput["IpamPools"]>[number]>;
 
   /**
    * @see {@link DescribeIpamPrefixListResolversCommand}
@@ -21435,7 +21435,7 @@ export interface EC2 {
   paginateDescribeIpamPrefixListResolvers(
     args?: DescribeIpamPrefixListResolversCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeIpamPrefixListResolversCommandOutput>;
+  ): ItemsPaginator<DescribeIpamPrefixListResolversCommandOutput, NonNullable<DescribeIpamPrefixListResolversCommandOutput["IpamPrefixListResolvers"]>[number]>;
 
   /**
    * @see {@link DescribeIpamPrefixListResolverTargetsCommand}
@@ -21446,7 +21446,7 @@ export interface EC2 {
   paginateDescribeIpamPrefixListResolverTargets(
     args?: DescribeIpamPrefixListResolverTargetsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeIpamPrefixListResolverTargetsCommandOutput>;
+  ): ItemsPaginator<DescribeIpamPrefixListResolverTargetsCommandOutput, NonNullable<DescribeIpamPrefixListResolverTargetsCommandOutput["IpamPrefixListResolverTargets"]>[number]>;
 
   /**
    * @see {@link DescribeIpamResourceDiscoveriesCommand}
@@ -21457,7 +21457,7 @@ export interface EC2 {
   paginateDescribeIpamResourceDiscoveries(
     args?: DescribeIpamResourceDiscoveriesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeIpamResourceDiscoveriesCommandOutput>;
+  ): ItemsPaginator<DescribeIpamResourceDiscoveriesCommandOutput, NonNullable<DescribeIpamResourceDiscoveriesCommandOutput["IpamResourceDiscoveries"]>[number]>;
 
   /**
    * @see {@link DescribeIpamResourceDiscoveryAssociationsCommand}
@@ -21468,7 +21468,7 @@ export interface EC2 {
   paginateDescribeIpamResourceDiscoveryAssociations(
     args?: DescribeIpamResourceDiscoveryAssociationsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeIpamResourceDiscoveryAssociationsCommandOutput>;
+  ): ItemsPaginator<DescribeIpamResourceDiscoveryAssociationsCommandOutput, NonNullable<DescribeIpamResourceDiscoveryAssociationsCommandOutput["IpamResourceDiscoveryAssociations"]>[number]>;
 
   /**
    * @see {@link DescribeIpamsCommand}
@@ -21479,7 +21479,7 @@ export interface EC2 {
   paginateDescribeIpams(
     args?: DescribeIpamsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeIpamsCommandOutput>;
+  ): ItemsPaginator<DescribeIpamsCommandOutput, NonNullable<DescribeIpamsCommandOutput["Ipams"]>[number]>;
 
   /**
    * @see {@link DescribeIpamScopesCommand}
@@ -21490,7 +21490,7 @@ export interface EC2 {
   paginateDescribeIpamScopes(
     args?: DescribeIpamScopesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeIpamScopesCommandOutput>;
+  ): ItemsPaginator<DescribeIpamScopesCommandOutput, NonNullable<DescribeIpamScopesCommandOutput["IpamScopes"]>[number]>;
 
   /**
    * @see {@link DescribeIpv6PoolsCommand}
@@ -21501,7 +21501,7 @@ export interface EC2 {
   paginateDescribeIpv6Pools(
     args?: DescribeIpv6PoolsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeIpv6PoolsCommandOutput>;
+  ): ItemsPaginator<DescribeIpv6PoolsCommandOutput, NonNullable<DescribeIpv6PoolsCommandOutput["Ipv6Pools"]>[number]>;
 
   /**
    * @see {@link DescribeLaunchTemplatesCommand}
@@ -21512,7 +21512,7 @@ export interface EC2 {
   paginateDescribeLaunchTemplates(
     args?: DescribeLaunchTemplatesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeLaunchTemplatesCommandOutput>;
+  ): ItemsPaginator<DescribeLaunchTemplatesCommandOutput, NonNullable<DescribeLaunchTemplatesCommandOutput["LaunchTemplates"]>[number]>;
 
   /**
    * @see {@link DescribeLaunchTemplateVersionsCommand}
@@ -21523,7 +21523,7 @@ export interface EC2 {
   paginateDescribeLaunchTemplateVersions(
     args?: DescribeLaunchTemplateVersionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeLaunchTemplateVersionsCommandOutput>;
+  ): ItemsPaginator<DescribeLaunchTemplateVersionsCommandOutput, NonNullable<DescribeLaunchTemplateVersionsCommandOutput["LaunchTemplateVersions"]>[number]>;
 
   /**
    * @see {@link DescribeLocalGatewayRouteTablesCommand}
@@ -21534,7 +21534,7 @@ export interface EC2 {
   paginateDescribeLocalGatewayRouteTables(
     args?: DescribeLocalGatewayRouteTablesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeLocalGatewayRouteTablesCommandOutput>;
+  ): ItemsPaginator<DescribeLocalGatewayRouteTablesCommandOutput, NonNullable<DescribeLocalGatewayRouteTablesCommandOutput["LocalGatewayRouteTables"]>[number]>;
 
   /**
    * @see {@link DescribeLocalGatewayRouteTableVirtualInterfaceGroupAssociationsCommand}
@@ -21545,7 +21545,7 @@ export interface EC2 {
   paginateDescribeLocalGatewayRouteTableVirtualInterfaceGroupAssociations(
     args?: DescribeLocalGatewayRouteTableVirtualInterfaceGroupAssociationsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeLocalGatewayRouteTableVirtualInterfaceGroupAssociationsCommandOutput>;
+  ): ItemsPaginator<DescribeLocalGatewayRouteTableVirtualInterfaceGroupAssociationsCommandOutput, NonNullable<DescribeLocalGatewayRouteTableVirtualInterfaceGroupAssociationsCommandOutput["LocalGatewayRouteTableVirtualInterfaceGroupAssociations"]>[number]>;
 
   /**
    * @see {@link DescribeLocalGatewayRouteTableVpcAssociationsCommand}
@@ -21556,7 +21556,7 @@ export interface EC2 {
   paginateDescribeLocalGatewayRouteTableVpcAssociations(
     args?: DescribeLocalGatewayRouteTableVpcAssociationsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeLocalGatewayRouteTableVpcAssociationsCommandOutput>;
+  ): ItemsPaginator<DescribeLocalGatewayRouteTableVpcAssociationsCommandOutput, NonNullable<DescribeLocalGatewayRouteTableVpcAssociationsCommandOutput["LocalGatewayRouteTableVpcAssociations"]>[number]>;
 
   /**
    * @see {@link DescribeLocalGatewaysCommand}
@@ -21567,7 +21567,7 @@ export interface EC2 {
   paginateDescribeLocalGateways(
     args?: DescribeLocalGatewaysCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeLocalGatewaysCommandOutput>;
+  ): ItemsPaginator<DescribeLocalGatewaysCommandOutput, NonNullable<DescribeLocalGatewaysCommandOutput["LocalGateways"]>[number]>;
 
   /**
    * @see {@link DescribeLocalGatewayVirtualInterfaceGroupsCommand}
@@ -21578,7 +21578,7 @@ export interface EC2 {
   paginateDescribeLocalGatewayVirtualInterfaceGroups(
     args?: DescribeLocalGatewayVirtualInterfaceGroupsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeLocalGatewayVirtualInterfaceGroupsCommandOutput>;
+  ): ItemsPaginator<DescribeLocalGatewayVirtualInterfaceGroupsCommandOutput, NonNullable<DescribeLocalGatewayVirtualInterfaceGroupsCommandOutput["LocalGatewayVirtualInterfaceGroups"]>[number]>;
 
   /**
    * @see {@link DescribeLocalGatewayVirtualInterfacesCommand}
@@ -21589,7 +21589,7 @@ export interface EC2 {
   paginateDescribeLocalGatewayVirtualInterfaces(
     args?: DescribeLocalGatewayVirtualInterfacesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeLocalGatewayVirtualInterfacesCommandOutput>;
+  ): ItemsPaginator<DescribeLocalGatewayVirtualInterfacesCommandOutput, NonNullable<DescribeLocalGatewayVirtualInterfacesCommandOutput["LocalGatewayVirtualInterfaces"]>[number]>;
 
   /**
    * @see {@link DescribeMacHostsCommand}
@@ -21600,7 +21600,7 @@ export interface EC2 {
   paginateDescribeMacHosts(
     args?: DescribeMacHostsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeMacHostsCommandOutput>;
+  ): ItemsPaginator<DescribeMacHostsCommandOutput, NonNullable<DescribeMacHostsCommandOutput["MacHosts"]>[number]>;
 
   /**
    * @see {@link DescribeMacModificationTasksCommand}
@@ -21611,7 +21611,7 @@ export interface EC2 {
   paginateDescribeMacModificationTasks(
     args?: DescribeMacModificationTasksCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeMacModificationTasksCommandOutput>;
+  ): ItemsPaginator<DescribeMacModificationTasksCommandOutput, NonNullable<DescribeMacModificationTasksCommandOutput["MacModificationTasks"]>[number]>;
 
   /**
    * @see {@link DescribeManagedPrefixListsCommand}
@@ -21622,7 +21622,7 @@ export interface EC2 {
   paginateDescribeManagedPrefixLists(
     args?: DescribeManagedPrefixListsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeManagedPrefixListsCommandOutput>;
+  ): ItemsPaginator<DescribeManagedPrefixListsCommandOutput, NonNullable<DescribeManagedPrefixListsCommandOutput["PrefixLists"]>[number]>;
 
   /**
    * @see {@link DescribeMetricCategoriesCommand}
@@ -21633,7 +21633,7 @@ export interface EC2 {
   paginateDescribeMetricCategories(
     args?: DescribeMetricCategoriesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeMetricCategoriesCommandOutput>;
+  ): ItemsPaginator<DescribeMetricCategoriesCommandOutput, NonNullable<DescribeMetricCategoriesCommandOutput["MetricCategories"]>[number]>;
 
   /**
    * @see {@link DescribeMovingAddressesCommand}
@@ -21644,7 +21644,7 @@ export interface EC2 {
   paginateDescribeMovingAddresses(
     args?: DescribeMovingAddressesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeMovingAddressesCommandOutput>;
+  ): ItemsPaginator<DescribeMovingAddressesCommandOutput, NonNullable<DescribeMovingAddressesCommandOutput["MovingAddressStatuses"]>[number]>;
 
   /**
    * @see {@link DescribeNatGatewaysCommand}
@@ -21655,7 +21655,7 @@ export interface EC2 {
   paginateDescribeNatGateways(
     args?: DescribeNatGatewaysCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeNatGatewaysCommandOutput>;
+  ): ItemsPaginator<DescribeNatGatewaysCommandOutput, NonNullable<DescribeNatGatewaysCommandOutput["NatGateways"]>[number]>;
 
   /**
    * @see {@link DescribeNetworkAclsCommand}
@@ -21666,7 +21666,7 @@ export interface EC2 {
   paginateDescribeNetworkAcls(
     args?: DescribeNetworkAclsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeNetworkAclsCommandOutput>;
+  ): ItemsPaginator<DescribeNetworkAclsCommandOutput, NonNullable<DescribeNetworkAclsCommandOutput["NetworkAcls"]>[number]>;
 
   /**
    * @see {@link DescribeNetworkingFlexCostAllocationPoliciesCommand}
@@ -21677,7 +21677,7 @@ export interface EC2 {
   paginateDescribeNetworkingFlexCostAllocationPolicies(
     args?: DescribeNetworkingFlexCostAllocationPoliciesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeNetworkingFlexCostAllocationPoliciesCommandOutput>;
+  ): ItemsPaginator<DescribeNetworkingFlexCostAllocationPoliciesCommandOutput, NonNullable<DescribeNetworkingFlexCostAllocationPoliciesCommandOutput["FlexCostAllocationPolicies"]>[number]>;
 
   /**
    * @see {@link DescribeNetworkingFlexCostAllocationPolicyAssociationsCommand}
@@ -21688,7 +21688,7 @@ export interface EC2 {
   paginateDescribeNetworkingFlexCostAllocationPolicyAssociations(
     args?: DescribeNetworkingFlexCostAllocationPolicyAssociationsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeNetworkingFlexCostAllocationPolicyAssociationsCommandOutput>;
+  ): ItemsPaginator<DescribeNetworkingFlexCostAllocationPolicyAssociationsCommandOutput, NonNullable<DescribeNetworkingFlexCostAllocationPolicyAssociationsCommandOutput["FcaPolicyAssociations"]>[number]>;
 
   /**
    * @see {@link DescribeNetworkInsightsAccessScopeAnalysesCommand}
@@ -21699,7 +21699,7 @@ export interface EC2 {
   paginateDescribeNetworkInsightsAccessScopeAnalyses(
     args?: DescribeNetworkInsightsAccessScopeAnalysesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeNetworkInsightsAccessScopeAnalysesCommandOutput>;
+  ): ItemsPaginator<DescribeNetworkInsightsAccessScopeAnalysesCommandOutput, NonNullable<DescribeNetworkInsightsAccessScopeAnalysesCommandOutput["NetworkInsightsAccessScopeAnalyses"]>[number]>;
 
   /**
    * @see {@link DescribeNetworkInsightsAccessScopesCommand}
@@ -21710,7 +21710,7 @@ export interface EC2 {
   paginateDescribeNetworkInsightsAccessScopes(
     args?: DescribeNetworkInsightsAccessScopesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeNetworkInsightsAccessScopesCommandOutput>;
+  ): ItemsPaginator<DescribeNetworkInsightsAccessScopesCommandOutput, NonNullable<DescribeNetworkInsightsAccessScopesCommandOutput["NetworkInsightsAccessScopes"]>[number]>;
 
   /**
    * @see {@link DescribeNetworkInsightsAnalysesCommand}
@@ -21721,7 +21721,7 @@ export interface EC2 {
   paginateDescribeNetworkInsightsAnalyses(
     args?: DescribeNetworkInsightsAnalysesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeNetworkInsightsAnalysesCommandOutput>;
+  ): ItemsPaginator<DescribeNetworkInsightsAnalysesCommandOutput, NonNullable<DescribeNetworkInsightsAnalysesCommandOutput["NetworkInsightsAnalyses"]>[number]>;
 
   /**
    * @see {@link DescribeNetworkInsightsPathsCommand}
@@ -21732,7 +21732,7 @@ export interface EC2 {
   paginateDescribeNetworkInsightsPaths(
     args?: DescribeNetworkInsightsPathsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeNetworkInsightsPathsCommandOutput>;
+  ): ItemsPaginator<DescribeNetworkInsightsPathsCommandOutput, NonNullable<DescribeNetworkInsightsPathsCommandOutput["NetworkInsightsPaths"]>[number]>;
 
   /**
    * @see {@link DescribeNetworkInterfacePermissionsCommand}
@@ -21743,7 +21743,7 @@ export interface EC2 {
   paginateDescribeNetworkInterfacePermissions(
     args?: DescribeNetworkInterfacePermissionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeNetworkInterfacePermissionsCommandOutput>;
+  ): ItemsPaginator<DescribeNetworkInterfacePermissionsCommandOutput, NonNullable<DescribeNetworkInterfacePermissionsCommandOutput["NetworkInterfacePermissions"]>[number]>;
 
   /**
    * @see {@link DescribeNetworkInterfacesCommand}
@@ -21754,7 +21754,7 @@ export interface EC2 {
   paginateDescribeNetworkInterfaces(
     args?: DescribeNetworkInterfacesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeNetworkInterfacesCommandOutput>;
+  ): ItemsPaginator<DescribeNetworkInterfacesCommandOutput, NonNullable<DescribeNetworkInterfacesCommandOutput["NetworkInterfaces"]>[number]>;
 
   /**
    * @see {@link DescribePrefixListsCommand}
@@ -21765,7 +21765,7 @@ export interface EC2 {
   paginateDescribePrefixLists(
     args?: DescribePrefixListsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribePrefixListsCommandOutput>;
+  ): ItemsPaginator<DescribePrefixListsCommandOutput, NonNullable<DescribePrefixListsCommandOutput["PrefixLists"]>[number]>;
 
   /**
    * @see {@link DescribePrincipalIdFormatCommand}
@@ -21776,7 +21776,7 @@ export interface EC2 {
   paginateDescribePrincipalIdFormat(
     args?: DescribePrincipalIdFormatCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribePrincipalIdFormatCommandOutput>;
+  ): ItemsPaginator<DescribePrincipalIdFormatCommandOutput, NonNullable<DescribePrincipalIdFormatCommandOutput["Principals"]>[number]>;
 
   /**
    * @see {@link DescribePublicIpv4PoolsCommand}
@@ -21787,7 +21787,7 @@ export interface EC2 {
   paginateDescribePublicIpv4Pools(
     args?: DescribePublicIpv4PoolsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribePublicIpv4PoolsCommandOutput>;
+  ): ItemsPaginator<DescribePublicIpv4PoolsCommandOutput, NonNullable<DescribePublicIpv4PoolsCommandOutput["PublicIpv4Pools"]>[number]>;
 
   /**
    * @see {@link DescribeReplaceRootVolumeTasksCommand}
@@ -21798,7 +21798,7 @@ export interface EC2 {
   paginateDescribeReplaceRootVolumeTasks(
     args?: DescribeReplaceRootVolumeTasksCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeReplaceRootVolumeTasksCommandOutput>;
+  ): ItemsPaginator<DescribeReplaceRootVolumeTasksCommandOutput, NonNullable<DescribeReplaceRootVolumeTasksCommandOutput["ReplaceRootVolumeTasks"]>[number]>;
 
   /**
    * @see {@link DescribeReservedInstancesModificationsCommand}
@@ -21809,7 +21809,7 @@ export interface EC2 {
   paginateDescribeReservedInstancesModifications(
     args?: DescribeReservedInstancesModificationsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeReservedInstancesModificationsCommandOutput>;
+  ): ItemsPaginator<DescribeReservedInstancesModificationsCommandOutput, NonNullable<DescribeReservedInstancesModificationsCommandOutput["ReservedInstancesModifications"]>[number]>;
 
   /**
    * @see {@link DescribeReservedInstancesOfferingsCommand}
@@ -21820,7 +21820,7 @@ export interface EC2 {
   paginateDescribeReservedInstancesOfferings(
     args?: DescribeReservedInstancesOfferingsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeReservedInstancesOfferingsCommandOutput>;
+  ): ItemsPaginator<DescribeReservedInstancesOfferingsCommandOutput, NonNullable<DescribeReservedInstancesOfferingsCommandOutput["ReservedInstancesOfferings"]>[number]>;
 
   /**
    * @see {@link DescribeRouteServerEndpointsCommand}
@@ -21831,7 +21831,7 @@ export interface EC2 {
   paginateDescribeRouteServerEndpoints(
     args?: DescribeRouteServerEndpointsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeRouteServerEndpointsCommandOutput>;
+  ): ItemsPaginator<DescribeRouteServerEndpointsCommandOutput, NonNullable<DescribeRouteServerEndpointsCommandOutput["RouteServerEndpoints"]>[number]>;
 
   /**
    * @see {@link DescribeRouteServerPeersCommand}
@@ -21842,7 +21842,7 @@ export interface EC2 {
   paginateDescribeRouteServerPeers(
     args?: DescribeRouteServerPeersCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeRouteServerPeersCommandOutput>;
+  ): ItemsPaginator<DescribeRouteServerPeersCommandOutput, NonNullable<DescribeRouteServerPeersCommandOutput["RouteServerPeers"]>[number]>;
 
   /**
    * @see {@link DescribeRouteServersCommand}
@@ -21853,7 +21853,7 @@ export interface EC2 {
   paginateDescribeRouteServers(
     args?: DescribeRouteServersCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeRouteServersCommandOutput>;
+  ): ItemsPaginator<DescribeRouteServersCommandOutput, NonNullable<DescribeRouteServersCommandOutput["RouteServers"]>[number]>;
 
   /**
    * @see {@link DescribeRouteTablesCommand}
@@ -21864,7 +21864,7 @@ export interface EC2 {
   paginateDescribeRouteTables(
     args?: DescribeRouteTablesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeRouteTablesCommandOutput>;
+  ): ItemsPaginator<DescribeRouteTablesCommandOutput, NonNullable<DescribeRouteTablesCommandOutput["RouteTables"]>[number]>;
 
   /**
    * @see {@link DescribeScheduledInstanceAvailabilityCommand}
@@ -21875,7 +21875,7 @@ export interface EC2 {
   paginateDescribeScheduledInstanceAvailability(
     args: DescribeScheduledInstanceAvailabilityCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeScheduledInstanceAvailabilityCommandOutput>;
+  ): ItemsPaginator<DescribeScheduledInstanceAvailabilityCommandOutput, NonNullable<DescribeScheduledInstanceAvailabilityCommandOutput["ScheduledInstanceAvailabilitySet"]>[number]>;
 
   /**
    * @see {@link DescribeScheduledInstancesCommand}
@@ -21886,7 +21886,7 @@ export interface EC2 {
   paginateDescribeScheduledInstances(
     args?: DescribeScheduledInstancesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeScheduledInstancesCommandOutput>;
+  ): ItemsPaginator<DescribeScheduledInstancesCommandOutput, NonNullable<DescribeScheduledInstancesCommandOutput["ScheduledInstanceSet"]>[number]>;
 
   /**
    * @see {@link DescribeSecondaryInterfacesCommand}
@@ -21897,7 +21897,7 @@ export interface EC2 {
   paginateDescribeSecondaryInterfaces(
     args?: DescribeSecondaryInterfacesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeSecondaryInterfacesCommandOutput>;
+  ): ItemsPaginator<DescribeSecondaryInterfacesCommandOutput, NonNullable<DescribeSecondaryInterfacesCommandOutput["SecondaryInterfaces"]>[number]>;
 
   /**
    * @see {@link DescribeSecondaryNetworkAclAssociationsCommand}
@@ -21908,7 +21908,7 @@ export interface EC2 {
   paginateDescribeSecondaryNetworkAclAssociations(
     args?: DescribeSecondaryNetworkAclAssociationsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeSecondaryNetworkAclAssociationsCommandOutput>;
+  ): ItemsPaginator<DescribeSecondaryNetworkAclAssociationsCommandOutput, NonNullable<DescribeSecondaryNetworkAclAssociationsCommandOutput["SecondaryNetworkAclAssociations"]>[number]>;
 
   /**
    * @see {@link DescribeSecondaryNetworkAclEntriesCommand}
@@ -21919,7 +21919,7 @@ export interface EC2 {
   paginateDescribeSecondaryNetworkAclEntries(
     args?: DescribeSecondaryNetworkAclEntriesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeSecondaryNetworkAclEntriesCommandOutput>;
+  ): ItemsPaginator<DescribeSecondaryNetworkAclEntriesCommandOutput, NonNullable<DescribeSecondaryNetworkAclEntriesCommandOutput["SecondaryNetworkAclEntries"]>[number]>;
 
   /**
    * @see {@link DescribeSecondaryNetworkAclsCommand}
@@ -21930,7 +21930,7 @@ export interface EC2 {
   paginateDescribeSecondaryNetworkAcls(
     args?: DescribeSecondaryNetworkAclsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeSecondaryNetworkAclsCommandOutput>;
+  ): ItemsPaginator<DescribeSecondaryNetworkAclsCommandOutput, NonNullable<DescribeSecondaryNetworkAclsCommandOutput["SecondaryNetworkAcls"]>[number]>;
 
   /**
    * @see {@link DescribeSecondaryNetworksCommand}
@@ -21941,7 +21941,7 @@ export interface EC2 {
   paginateDescribeSecondaryNetworks(
     args?: DescribeSecondaryNetworksCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeSecondaryNetworksCommandOutput>;
+  ): ItemsPaginator<DescribeSecondaryNetworksCommandOutput, NonNullable<DescribeSecondaryNetworksCommandOutput["SecondaryNetworks"]>[number]>;
 
   /**
    * @see {@link DescribeSecondarySubnetsCommand}
@@ -21952,7 +21952,7 @@ export interface EC2 {
   paginateDescribeSecondarySubnets(
     args?: DescribeSecondarySubnetsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeSecondarySubnetsCommandOutput>;
+  ): ItemsPaginator<DescribeSecondarySubnetsCommandOutput, NonNullable<DescribeSecondarySubnetsCommandOutput["SecondarySubnets"]>[number]>;
 
   /**
    * @see {@link DescribeSecurityGroupRulesCommand}
@@ -21963,7 +21963,7 @@ export interface EC2 {
   paginateDescribeSecurityGroupRules(
     args?: DescribeSecurityGroupRulesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeSecurityGroupRulesCommandOutput>;
+  ): ItemsPaginator<DescribeSecurityGroupRulesCommandOutput, NonNullable<DescribeSecurityGroupRulesCommandOutput["SecurityGroupRules"]>[number]>;
 
   /**
    * @see {@link DescribeSecurityGroupsCommand}
@@ -21974,7 +21974,7 @@ export interface EC2 {
   paginateDescribeSecurityGroups(
     args?: DescribeSecurityGroupsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeSecurityGroupsCommandOutput>;
+  ): ItemsPaginator<DescribeSecurityGroupsCommandOutput, NonNullable<DescribeSecurityGroupsCommandOutput["SecurityGroups"]>[number]>;
 
   /**
    * @see {@link DescribeSecurityGroupVpcAssociationsCommand}
@@ -21985,7 +21985,7 @@ export interface EC2 {
   paginateDescribeSecurityGroupVpcAssociations(
     args?: DescribeSecurityGroupVpcAssociationsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeSecurityGroupVpcAssociationsCommandOutput>;
+  ): ItemsPaginator<DescribeSecurityGroupVpcAssociationsCommandOutput, NonNullable<DescribeSecurityGroupVpcAssociationsCommandOutput["SecurityGroupVpcAssociations"]>[number]>;
 
   /**
    * @see {@link DescribeSnapshotsCommand}
@@ -21996,7 +21996,7 @@ export interface EC2 {
   paginateDescribeSnapshots(
     args?: DescribeSnapshotsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeSnapshotsCommandOutput>;
+  ): ItemsPaginator<DescribeSnapshotsCommandOutput, NonNullable<DescribeSnapshotsCommandOutput["Snapshots"]>[number]>;
 
   /**
    * @see {@link DescribeSnapshotTierStatusCommand}
@@ -22007,7 +22007,7 @@ export interface EC2 {
   paginateDescribeSnapshotTierStatus(
     args?: DescribeSnapshotTierStatusCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeSnapshotTierStatusCommandOutput>;
+  ): ItemsPaginator<DescribeSnapshotTierStatusCommandOutput, NonNullable<DescribeSnapshotTierStatusCommandOutput["SnapshotTierStatuses"]>[number]>;
 
   /**
    * @see {@link DescribeSpotFleetRequestsCommand}
@@ -22018,7 +22018,7 @@ export interface EC2 {
   paginateDescribeSpotFleetRequests(
     args?: DescribeSpotFleetRequestsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeSpotFleetRequestsCommandOutput>;
+  ): ItemsPaginator<DescribeSpotFleetRequestsCommandOutput, NonNullable<DescribeSpotFleetRequestsCommandOutput["SpotFleetRequestConfigs"]>[number]>;
 
   /**
    * @see {@link DescribeSpotInstanceRequestsCommand}
@@ -22029,7 +22029,7 @@ export interface EC2 {
   paginateDescribeSpotInstanceRequests(
     args?: DescribeSpotInstanceRequestsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeSpotInstanceRequestsCommandOutput>;
+  ): ItemsPaginator<DescribeSpotInstanceRequestsCommandOutput, NonNullable<DescribeSpotInstanceRequestsCommandOutput["SpotInstanceRequests"]>[number]>;
 
   /**
    * @see {@link DescribeSpotPriceHistoryCommand}
@@ -22040,7 +22040,7 @@ export interface EC2 {
   paginateDescribeSpotPriceHistory(
     args?: DescribeSpotPriceHistoryCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeSpotPriceHistoryCommandOutput>;
+  ): ItemsPaginator<DescribeSpotPriceHistoryCommandOutput, NonNullable<DescribeSpotPriceHistoryCommandOutput["SpotPriceHistory"]>[number]>;
 
   /**
    * @see {@link DescribeStaleSecurityGroupsCommand}
@@ -22051,7 +22051,7 @@ export interface EC2 {
   paginateDescribeStaleSecurityGroups(
     args: DescribeStaleSecurityGroupsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeStaleSecurityGroupsCommandOutput>;
+  ): ItemsPaginator<DescribeStaleSecurityGroupsCommandOutput, NonNullable<DescribeStaleSecurityGroupsCommandOutput["StaleSecurityGroupSet"]>[number]>;
 
   /**
    * @see {@link DescribeStoreImageTasksCommand}
@@ -22062,7 +22062,7 @@ export interface EC2 {
   paginateDescribeStoreImageTasks(
     args?: DescribeStoreImageTasksCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeStoreImageTasksCommandOutput>;
+  ): ItemsPaginator<DescribeStoreImageTasksCommandOutput, NonNullable<DescribeStoreImageTasksCommandOutput["StoreImageTaskResults"]>[number]>;
 
   /**
    * @see {@link DescribeSubnetsCommand}
@@ -22073,7 +22073,7 @@ export interface EC2 {
   paginateDescribeSubnets(
     args?: DescribeSubnetsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeSubnetsCommandOutput>;
+  ): ItemsPaginator<DescribeSubnetsCommandOutput, NonNullable<DescribeSubnetsCommandOutput["Subnets"]>[number]>;
 
   /**
    * @see {@link DescribeTagsCommand}
@@ -22084,7 +22084,7 @@ export interface EC2 {
   paginateDescribeTags(
     args?: DescribeTagsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeTagsCommandOutput>;
+  ): ItemsPaginator<DescribeTagsCommandOutput, NonNullable<DescribeTagsCommandOutput["Tags"]>[number]>;
 
   /**
    * @see {@link DescribeTrafficMirrorFiltersCommand}
@@ -22095,7 +22095,7 @@ export interface EC2 {
   paginateDescribeTrafficMirrorFilters(
     args?: DescribeTrafficMirrorFiltersCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeTrafficMirrorFiltersCommandOutput>;
+  ): ItemsPaginator<DescribeTrafficMirrorFiltersCommandOutput, NonNullable<DescribeTrafficMirrorFiltersCommandOutput["TrafficMirrorFilters"]>[number]>;
 
   /**
    * @see {@link DescribeTrafficMirrorSessionsCommand}
@@ -22106,7 +22106,7 @@ export interface EC2 {
   paginateDescribeTrafficMirrorSessions(
     args?: DescribeTrafficMirrorSessionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeTrafficMirrorSessionsCommandOutput>;
+  ): ItemsPaginator<DescribeTrafficMirrorSessionsCommandOutput, NonNullable<DescribeTrafficMirrorSessionsCommandOutput["TrafficMirrorSessions"]>[number]>;
 
   /**
    * @see {@link DescribeTrafficMirrorTargetsCommand}
@@ -22117,7 +22117,7 @@ export interface EC2 {
   paginateDescribeTrafficMirrorTargets(
     args?: DescribeTrafficMirrorTargetsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeTrafficMirrorTargetsCommandOutput>;
+  ): ItemsPaginator<DescribeTrafficMirrorTargetsCommandOutput, NonNullable<DescribeTrafficMirrorTargetsCommandOutput["TrafficMirrorTargets"]>[number]>;
 
   /**
    * @see {@link DescribeTransitGatewayAttachmentsCommand}
@@ -22128,7 +22128,7 @@ export interface EC2 {
   paginateDescribeTransitGatewayAttachments(
     args?: DescribeTransitGatewayAttachmentsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeTransitGatewayAttachmentsCommandOutput>;
+  ): ItemsPaginator<DescribeTransitGatewayAttachmentsCommandOutput, NonNullable<DescribeTransitGatewayAttachmentsCommandOutput["TransitGatewayAttachments"]>[number]>;
 
   /**
    * @see {@link DescribeTransitGatewayConnectPeersCommand}
@@ -22139,7 +22139,7 @@ export interface EC2 {
   paginateDescribeTransitGatewayConnectPeers(
     args?: DescribeTransitGatewayConnectPeersCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeTransitGatewayConnectPeersCommandOutput>;
+  ): ItemsPaginator<DescribeTransitGatewayConnectPeersCommandOutput, NonNullable<DescribeTransitGatewayConnectPeersCommandOutput["TransitGatewayConnectPeers"]>[number]>;
 
   /**
    * @see {@link DescribeTransitGatewayConnectsCommand}
@@ -22150,7 +22150,7 @@ export interface EC2 {
   paginateDescribeTransitGatewayConnects(
     args?: DescribeTransitGatewayConnectsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeTransitGatewayConnectsCommandOutput>;
+  ): ItemsPaginator<DescribeTransitGatewayConnectsCommandOutput, NonNullable<DescribeTransitGatewayConnectsCommandOutput["TransitGatewayConnects"]>[number]>;
 
   /**
    * @see {@link DescribeTransitGatewayMulticastDomainsCommand}
@@ -22161,7 +22161,7 @@ export interface EC2 {
   paginateDescribeTransitGatewayMulticastDomains(
     args?: DescribeTransitGatewayMulticastDomainsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeTransitGatewayMulticastDomainsCommandOutput>;
+  ): ItemsPaginator<DescribeTransitGatewayMulticastDomainsCommandOutput, NonNullable<DescribeTransitGatewayMulticastDomainsCommandOutput["TransitGatewayMulticastDomains"]>[number]>;
 
   /**
    * @see {@link DescribeTransitGatewayPeeringAttachmentsCommand}
@@ -22172,7 +22172,7 @@ export interface EC2 {
   paginateDescribeTransitGatewayPeeringAttachments(
     args?: DescribeTransitGatewayPeeringAttachmentsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeTransitGatewayPeeringAttachmentsCommandOutput>;
+  ): ItemsPaginator<DescribeTransitGatewayPeeringAttachmentsCommandOutput, NonNullable<DescribeTransitGatewayPeeringAttachmentsCommandOutput["TransitGatewayPeeringAttachments"]>[number]>;
 
   /**
    * @see {@link DescribeTransitGatewayPolicyTablesCommand}
@@ -22183,7 +22183,7 @@ export interface EC2 {
   paginateDescribeTransitGatewayPolicyTables(
     args?: DescribeTransitGatewayPolicyTablesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeTransitGatewayPolicyTablesCommandOutput>;
+  ): ItemsPaginator<DescribeTransitGatewayPolicyTablesCommandOutput, NonNullable<DescribeTransitGatewayPolicyTablesCommandOutput["TransitGatewayPolicyTables"]>[number]>;
 
   /**
    * @see {@link DescribeTransitGatewayRouteTableAnnouncementsCommand}
@@ -22194,7 +22194,7 @@ export interface EC2 {
   paginateDescribeTransitGatewayRouteTableAnnouncements(
     args?: DescribeTransitGatewayRouteTableAnnouncementsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeTransitGatewayRouteTableAnnouncementsCommandOutput>;
+  ): ItemsPaginator<DescribeTransitGatewayRouteTableAnnouncementsCommandOutput, NonNullable<DescribeTransitGatewayRouteTableAnnouncementsCommandOutput["TransitGatewayRouteTableAnnouncements"]>[number]>;
 
   /**
    * @see {@link DescribeTransitGatewayRouteTablesCommand}
@@ -22205,7 +22205,7 @@ export interface EC2 {
   paginateDescribeTransitGatewayRouteTables(
     args?: DescribeTransitGatewayRouteTablesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeTransitGatewayRouteTablesCommandOutput>;
+  ): ItemsPaginator<DescribeTransitGatewayRouteTablesCommandOutput, NonNullable<DescribeTransitGatewayRouteTablesCommandOutput["TransitGatewayRouteTables"]>[number]>;
 
   /**
    * @see {@link DescribeTransitGatewaysCommand}
@@ -22216,7 +22216,7 @@ export interface EC2 {
   paginateDescribeTransitGateways(
     args?: DescribeTransitGatewaysCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeTransitGatewaysCommandOutput>;
+  ): ItemsPaginator<DescribeTransitGatewaysCommandOutput, NonNullable<DescribeTransitGatewaysCommandOutput["TransitGateways"]>[number]>;
 
   /**
    * @see {@link DescribeTransitGatewayVpcAttachmentsCommand}
@@ -22227,7 +22227,7 @@ export interface EC2 {
   paginateDescribeTransitGatewayVpcAttachments(
     args?: DescribeTransitGatewayVpcAttachmentsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeTransitGatewayVpcAttachmentsCommandOutput>;
+  ): ItemsPaginator<DescribeTransitGatewayVpcAttachmentsCommandOutput, NonNullable<DescribeTransitGatewayVpcAttachmentsCommandOutput["TransitGatewayVpcAttachments"]>[number]>;
 
   /**
    * @see {@link DescribeTrunkInterfaceAssociationsCommand}
@@ -22238,7 +22238,7 @@ export interface EC2 {
   paginateDescribeTrunkInterfaceAssociations(
     args?: DescribeTrunkInterfaceAssociationsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeTrunkInterfaceAssociationsCommandOutput>;
+  ): ItemsPaginator<DescribeTrunkInterfaceAssociationsCommandOutput, NonNullable<DescribeTrunkInterfaceAssociationsCommandOutput["InterfaceAssociations"]>[number]>;
 
   /**
    * @see {@link DescribeVerifiedAccessEndpointsCommand}
@@ -22249,7 +22249,7 @@ export interface EC2 {
   paginateDescribeVerifiedAccessEndpoints(
     args?: DescribeVerifiedAccessEndpointsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeVerifiedAccessEndpointsCommandOutput>;
+  ): ItemsPaginator<DescribeVerifiedAccessEndpointsCommandOutput, NonNullable<DescribeVerifiedAccessEndpointsCommandOutput["VerifiedAccessEndpoints"]>[number]>;
 
   /**
    * @see {@link DescribeVerifiedAccessGroupsCommand}
@@ -22260,7 +22260,7 @@ export interface EC2 {
   paginateDescribeVerifiedAccessGroups(
     args?: DescribeVerifiedAccessGroupsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeVerifiedAccessGroupsCommandOutput>;
+  ): ItemsPaginator<DescribeVerifiedAccessGroupsCommandOutput, NonNullable<DescribeVerifiedAccessGroupsCommandOutput["VerifiedAccessGroups"]>[number]>;
 
   /**
    * @see {@link DescribeVerifiedAccessInstanceLoggingConfigurationsCommand}
@@ -22271,7 +22271,7 @@ export interface EC2 {
   paginateDescribeVerifiedAccessInstanceLoggingConfigurations(
     args?: DescribeVerifiedAccessInstanceLoggingConfigurationsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeVerifiedAccessInstanceLoggingConfigurationsCommandOutput>;
+  ): ItemsPaginator<DescribeVerifiedAccessInstanceLoggingConfigurationsCommandOutput, NonNullable<DescribeVerifiedAccessInstanceLoggingConfigurationsCommandOutput["LoggingConfigurations"]>[number]>;
 
   /**
    * @see {@link DescribeVerifiedAccessInstancesCommand}
@@ -22282,7 +22282,7 @@ export interface EC2 {
   paginateDescribeVerifiedAccessInstances(
     args?: DescribeVerifiedAccessInstancesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeVerifiedAccessInstancesCommandOutput>;
+  ): ItemsPaginator<DescribeVerifiedAccessInstancesCommandOutput, NonNullable<DescribeVerifiedAccessInstancesCommandOutput["VerifiedAccessInstances"]>[number]>;
 
   /**
    * @see {@link DescribeVerifiedAccessTrustProvidersCommand}
@@ -22293,7 +22293,7 @@ export interface EC2 {
   paginateDescribeVerifiedAccessTrustProviders(
     args?: DescribeVerifiedAccessTrustProvidersCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeVerifiedAccessTrustProvidersCommandOutput>;
+  ): ItemsPaginator<DescribeVerifiedAccessTrustProvidersCommandOutput, NonNullable<DescribeVerifiedAccessTrustProvidersCommandOutput["VerifiedAccessTrustProviders"]>[number]>;
 
   /**
    * @see {@link DescribeVirtualEdgeNetworkGatewayAllowedAdvertisementsCommand}
@@ -22304,7 +22304,7 @@ export interface EC2 {
   paginateDescribeVirtualEdgeNetworkGatewayAllowedAdvertisements(
     args?: DescribeVirtualEdgeNetworkGatewayAllowedAdvertisementsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeVirtualEdgeNetworkGatewayAllowedAdvertisementsCommandOutput>;
+  ): ItemsPaginator<DescribeVirtualEdgeNetworkGatewayAllowedAdvertisementsCommandOutput, NonNullable<DescribeVirtualEdgeNetworkGatewayAllowedAdvertisementsCommandOutput["VirtualEdgeNetworkGatewayAllowedAdvertisements"]>[number]>;
 
   /**
    * @see {@link DescribeVirtualEdgeNetworkGatewayRoutesCommand}
@@ -22315,7 +22315,7 @@ export interface EC2 {
   paginateDescribeVirtualEdgeNetworkGatewayRoutes(
     args?: DescribeVirtualEdgeNetworkGatewayRoutesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeVirtualEdgeNetworkGatewayRoutesCommandOutput>;
+  ): ItemsPaginator<DescribeVirtualEdgeNetworkGatewayRoutesCommandOutput, NonNullable<DescribeVirtualEdgeNetworkGatewayRoutesCommandOutput["VirtualEdgeNetworkGatewayRoutes"]>[number]>;
 
   /**
    * @see {@link DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsCommand}
@@ -22326,7 +22326,7 @@ export interface EC2 {
   paginateDescribeVirtualEdgeNetworkGatewayRouteTableAssociations(
     args?: DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsCommandOutput>;
+  ): ItemsPaginator<DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsCommandOutput, NonNullable<DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsCommandOutput["VirtualEdgeNetworkGatewayRouteTableAssociations"]>[number]>;
 
   /**
    * @see {@link DescribeVirtualEdgeNetworkGatewayRouteTableFibCommand}
@@ -22337,7 +22337,7 @@ export interface EC2 {
   paginateDescribeVirtualEdgeNetworkGatewayRouteTableFib(
     args: DescribeVirtualEdgeNetworkGatewayRouteTableFibCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeVirtualEdgeNetworkGatewayRouteTableFibCommandOutput>;
+  ): ItemsPaginator<DescribeVirtualEdgeNetworkGatewayRouteTableFibCommandOutput, NonNullable<DescribeVirtualEdgeNetworkGatewayRouteTableFibCommandOutput["VirtualEdgeNetworkGatewayRoutes"]>[number]>;
 
   /**
    * @see {@link DescribeVirtualEdgeNetworkGatewayRouteTableRibCommand}
@@ -22348,7 +22348,7 @@ export interface EC2 {
   paginateDescribeVirtualEdgeNetworkGatewayRouteTableRib(
     args: DescribeVirtualEdgeNetworkGatewayRouteTableRibCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeVirtualEdgeNetworkGatewayRouteTableRibCommandOutput>;
+  ): ItemsPaginator<DescribeVirtualEdgeNetworkGatewayRouteTableRibCommandOutput, NonNullable<DescribeVirtualEdgeNetworkGatewayRouteTableRibCommandOutput["VirtualEdgeNetworkGatewayRoutes"]>[number]>;
 
   /**
    * @see {@link DescribeVirtualEdgeNetworkGatewayRouteTablesCommand}
@@ -22359,7 +22359,7 @@ export interface EC2 {
   paginateDescribeVirtualEdgeNetworkGatewayRouteTables(
     args?: DescribeVirtualEdgeNetworkGatewayRouteTablesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeVirtualEdgeNetworkGatewayRouteTablesCommandOutput>;
+  ): ItemsPaginator<DescribeVirtualEdgeNetworkGatewayRouteTablesCommandOutput, NonNullable<DescribeVirtualEdgeNetworkGatewayRouteTablesCommandOutput["VirtualEdgeNetworkGatewayRouteTables"]>[number]>;
 
   /**
    * @see {@link DescribeVirtualEdgeNetworkGatewaysCommand}
@@ -22370,7 +22370,7 @@ export interface EC2 {
   paginateDescribeVirtualEdgeNetworkGateways(
     args?: DescribeVirtualEdgeNetworkGatewaysCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeVirtualEdgeNetworkGatewaysCommandOutput>;
+  ): ItemsPaginator<DescribeVirtualEdgeNetworkGatewaysCommandOutput, NonNullable<DescribeVirtualEdgeNetworkGatewaysCommandOutput["VirtualEdgeNetworkGateways"]>[number]>;
 
   /**
    * @see {@link DescribeVirtualEdgeNetworkRouteServerPeersCommand}
@@ -22381,7 +22381,7 @@ export interface EC2 {
   paginateDescribeVirtualEdgeNetworkRouteServerPeers(
     args?: DescribeVirtualEdgeNetworkRouteServerPeersCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeVirtualEdgeNetworkRouteServerPeersCommandOutput>;
+  ): ItemsPaginator<DescribeVirtualEdgeNetworkRouteServerPeersCommandOutput, NonNullable<DescribeVirtualEdgeNetworkRouteServerPeersCommandOutput["VirtualEdgeNetworkRouteServerPeers"]>[number]>;
 
   /**
    * @see {@link DescribeVolumesCommand}
@@ -22392,7 +22392,7 @@ export interface EC2 {
   paginateDescribeVolumes(
     args?: DescribeVolumesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeVolumesCommandOutput>;
+  ): ItemsPaginator<DescribeVolumesCommandOutput, NonNullable<DescribeVolumesCommandOutput["Volumes"]>[number]>;
 
   /**
    * @see {@link DescribeVolumesModificationsCommand}
@@ -22403,7 +22403,7 @@ export interface EC2 {
   paginateDescribeVolumesModifications(
     args?: DescribeVolumesModificationsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeVolumesModificationsCommandOutput>;
+  ): ItemsPaginator<DescribeVolumesModificationsCommandOutput, NonNullable<DescribeVolumesModificationsCommandOutput["VolumesModifications"]>[number]>;
 
   /**
    * @see {@link DescribeVolumeStatusCommand}
@@ -22414,7 +22414,7 @@ export interface EC2 {
   paginateDescribeVolumeStatus(
     args?: DescribeVolumeStatusCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeVolumeStatusCommandOutput>;
+  ): ItemsPaginator<DescribeVolumeStatusCommandOutput, NonNullable<DescribeVolumeStatusCommandOutput["VolumeStatuses"]>[number]>;
 
   /**
    * @see {@link DescribeVpcClassicLinkDnsSupportCommand}
@@ -22425,7 +22425,7 @@ export interface EC2 {
   paginateDescribeVpcClassicLinkDnsSupport(
     args?: DescribeVpcClassicLinkDnsSupportCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeVpcClassicLinkDnsSupportCommandOutput>;
+  ): ItemsPaginator<DescribeVpcClassicLinkDnsSupportCommandOutput, NonNullable<DescribeVpcClassicLinkDnsSupportCommandOutput["Vpcs"]>[number]>;
 
   /**
    * @see {@link DescribeVpcEndpointConnectionNotificationsCommand}
@@ -22436,7 +22436,7 @@ export interface EC2 {
   paginateDescribeVpcEndpointConnectionNotifications(
     args?: DescribeVpcEndpointConnectionNotificationsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeVpcEndpointConnectionNotificationsCommandOutput>;
+  ): ItemsPaginator<DescribeVpcEndpointConnectionNotificationsCommandOutput, NonNullable<DescribeVpcEndpointConnectionNotificationsCommandOutput["ConnectionNotificationSet"]>[number]>;
 
   /**
    * @see {@link DescribeVpcEndpointConnectionsCommand}
@@ -22447,7 +22447,7 @@ export interface EC2 {
   paginateDescribeVpcEndpointConnections(
     args?: DescribeVpcEndpointConnectionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeVpcEndpointConnectionsCommandOutput>;
+  ): ItemsPaginator<DescribeVpcEndpointConnectionsCommandOutput, NonNullable<DescribeVpcEndpointConnectionsCommandOutput["VpcEndpointConnections"]>[number]>;
 
   /**
    * @see {@link DescribeVpcEndpointsCommand}
@@ -22458,7 +22458,7 @@ export interface EC2 {
   paginateDescribeVpcEndpoints(
     args?: DescribeVpcEndpointsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeVpcEndpointsCommandOutput>;
+  ): ItemsPaginator<DescribeVpcEndpointsCommandOutput, NonNullable<DescribeVpcEndpointsCommandOutput["VpcEndpoints"]>[number]>;
 
   /**
    * @see {@link DescribeVpcEndpointServiceConfigurationsCommand}
@@ -22469,7 +22469,7 @@ export interface EC2 {
   paginateDescribeVpcEndpointServiceConfigurations(
     args?: DescribeVpcEndpointServiceConfigurationsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeVpcEndpointServiceConfigurationsCommandOutput>;
+  ): ItemsPaginator<DescribeVpcEndpointServiceConfigurationsCommandOutput, NonNullable<DescribeVpcEndpointServiceConfigurationsCommandOutput["ServiceConfigurations"]>[number]>;
 
   /**
    * @see {@link DescribeVpcEndpointServicePermissionsCommand}
@@ -22480,7 +22480,7 @@ export interface EC2 {
   paginateDescribeVpcEndpointServicePermissions(
     args: DescribeVpcEndpointServicePermissionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeVpcEndpointServicePermissionsCommandOutput>;
+  ): ItemsPaginator<DescribeVpcEndpointServicePermissionsCommandOutput, NonNullable<DescribeVpcEndpointServicePermissionsCommandOutput["AllowedPrincipals"]>[number]>;
 
   /**
    * @see {@link DescribeVpcPeeringConnectionsCommand}
@@ -22491,7 +22491,7 @@ export interface EC2 {
   paginateDescribeVpcPeeringConnections(
     args?: DescribeVpcPeeringConnectionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeVpcPeeringConnectionsCommandOutput>;
+  ): ItemsPaginator<DescribeVpcPeeringConnectionsCommandOutput, NonNullable<DescribeVpcPeeringConnectionsCommandOutput["VpcPeeringConnections"]>[number]>;
 
   /**
    * @see {@link DescribeVpcsCommand}
@@ -22502,7 +22502,7 @@ export interface EC2 {
   paginateDescribeVpcs(
     args?: DescribeVpcsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeVpcsCommandOutput>;
+  ): ItemsPaginator<DescribeVpcsCommandOutput, NonNullable<DescribeVpcsCommandOutput["Vpcs"]>[number]>;
 
   /**
    * @see {@link DescribeVpnConcentratorsCommand}
@@ -22513,7 +22513,7 @@ export interface EC2 {
   paginateDescribeVpnConcentrators(
     args?: DescribeVpnConcentratorsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeVpnConcentratorsCommandOutput>;
+  ): ItemsPaginator<DescribeVpnConcentratorsCommandOutput, NonNullable<DescribeVpnConcentratorsCommandOutput["VpnConcentrators"]>[number]>;
 
   /**
    * @see {@link GetAssociatedIpv6PoolCidrsCommand}
@@ -22524,7 +22524,7 @@ export interface EC2 {
   paginateGetAssociatedIpv6PoolCidrs(
     args: GetAssociatedIpv6PoolCidrsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<GetAssociatedIpv6PoolCidrsCommandOutput>;
+  ): ItemsPaginator<GetAssociatedIpv6PoolCidrsCommandOutput, NonNullable<GetAssociatedIpv6PoolCidrsCommandOutput["Ipv6CidrAssociations"]>[number]>;
 
   /**
    * @see {@link GetAwsNetworkPerformanceDataCommand}
@@ -22535,7 +22535,7 @@ export interface EC2 {
   paginateGetAwsNetworkPerformanceData(
     args?: GetAwsNetworkPerformanceDataCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<GetAwsNetworkPerformanceDataCommandOutput>;
+  ): ItemsPaginator<GetAwsNetworkPerformanceDataCommandOutput, NonNullable<GetAwsNetworkPerformanceDataCommandOutput["DataResponses"]>[number]>;
 
   /**
    * @see {@link GetCapacityManagerMetricDataCommand}
@@ -22546,7 +22546,7 @@ export interface EC2 {
   paginateGetCapacityManagerMetricData(
     args: GetCapacityManagerMetricDataCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<GetCapacityManagerMetricDataCommandOutput>;
+  ): ItemsPaginator<GetCapacityManagerMetricDataCommandOutput, NonNullable<GetCapacityManagerMetricDataCommandOutput["MetricDataResults"]>[number]>;
 
   /**
    * @see {@link GetCapacityManagerMetricDimensionsCommand}
@@ -22557,7 +22557,7 @@ export interface EC2 {
   paginateGetCapacityManagerMetricDimensions(
     args: GetCapacityManagerMetricDimensionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<GetCapacityManagerMetricDimensionsCommandOutput>;
+  ): ItemsPaginator<GetCapacityManagerMetricDimensionsCommandOutput, NonNullable<GetCapacityManagerMetricDimensionsCommandOutput["MetricDimensionResults"]>[number]>;
 
   /**
    * @see {@link GetCapacityManagerMonitoredTagKeysCommand}
@@ -22568,7 +22568,7 @@ export interface EC2 {
   paginateGetCapacityManagerMonitoredTagKeys(
     args?: GetCapacityManagerMonitoredTagKeysCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<GetCapacityManagerMonitoredTagKeysCommandOutput>;
+  ): ItemsPaginator<GetCapacityManagerMonitoredTagKeysCommandOutput, NonNullable<GetCapacityManagerMonitoredTagKeysCommandOutput["CapacityManagerTagKeys"]>[number]>;
 
   /**
    * @see {@link GetGroupsForCapacityReservationCommand}
@@ -22579,7 +22579,7 @@ export interface EC2 {
   paginateGetGroupsForCapacityReservation(
     args: GetGroupsForCapacityReservationCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<GetGroupsForCapacityReservationCommandOutput>;
+  ): ItemsPaginator<GetGroupsForCapacityReservationCommandOutput, NonNullable<GetGroupsForCapacityReservationCommandOutput["CapacityReservationGroups"]>[number]>;
 
   /**
    * @see {@link GetImageFindingsCommand}
@@ -22590,7 +22590,7 @@ export interface EC2 {
   paginateGetImageFindings(
     args: GetImageFindingsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<GetImageFindingsCommandOutput>;
+  ): ItemsPaginator<GetImageFindingsCommandOutput, NonNullable<GetImageFindingsCommandOutput["ImageFindings"]>[number]>;
 
   /**
    * @see {@link GetInstanceTypesFromInstanceRequirementsCommand}
@@ -22601,7 +22601,7 @@ export interface EC2 {
   paginateGetInstanceTypesFromInstanceRequirements(
     args: GetInstanceTypesFromInstanceRequirementsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<GetInstanceTypesFromInstanceRequirementsCommandOutput>;
+  ): ItemsPaginator<GetInstanceTypesFromInstanceRequirementsCommandOutput, NonNullable<GetInstanceTypesFromInstanceRequirementsCommandOutput["InstanceTypes"]>[number]>;
 
   /**
    * @see {@link GetIpamAddressHistoryCommand}
@@ -22612,7 +22612,7 @@ export interface EC2 {
   paginateGetIpamAddressHistory(
     args: GetIpamAddressHistoryCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<GetIpamAddressHistoryCommandOutput>;
+  ): ItemsPaginator<GetIpamAddressHistoryCommandOutput, NonNullable<GetIpamAddressHistoryCommandOutput["HistoryRecords"]>[number]>;
 
   /**
    * @see {@link GetIpamDiscoveredAccountsCommand}
@@ -22623,7 +22623,7 @@ export interface EC2 {
   paginateGetIpamDiscoveredAccounts(
     args: GetIpamDiscoveredAccountsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<GetIpamDiscoveredAccountsCommandOutput>;
+  ): ItemsPaginator<GetIpamDiscoveredAccountsCommandOutput, NonNullable<GetIpamDiscoveredAccountsCommandOutput["IpamDiscoveredAccounts"]>[number]>;
 
   /**
    * @see {@link GetIpamDiscoveredResourceCidrsCommand}
@@ -22634,7 +22634,7 @@ export interface EC2 {
   paginateGetIpamDiscoveredResourceCidrs(
     args: GetIpamDiscoveredResourceCidrsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<GetIpamDiscoveredResourceCidrsCommandOutput>;
+  ): ItemsPaginator<GetIpamDiscoveredResourceCidrsCommandOutput, NonNullable<GetIpamDiscoveredResourceCidrsCommandOutput["IpamDiscoveredResourceCidrs"]>[number]>;
 
   /**
    * @see {@link GetIpamPoolAllocationsCommand}
@@ -22645,7 +22645,7 @@ export interface EC2 {
   paginateGetIpamPoolAllocations(
     args: GetIpamPoolAllocationsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<GetIpamPoolAllocationsCommandOutput>;
+  ): ItemsPaginator<GetIpamPoolAllocationsCommandOutput, NonNullable<GetIpamPoolAllocationsCommandOutput["IpamPoolAllocations"]>[number]>;
 
   /**
    * @see {@link GetIpamPoolCidrsCommand}
@@ -22656,7 +22656,7 @@ export interface EC2 {
   paginateGetIpamPoolCidrs(
     args: GetIpamPoolCidrsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<GetIpamPoolCidrsCommandOutput>;
+  ): ItemsPaginator<GetIpamPoolCidrsCommandOutput, NonNullable<GetIpamPoolCidrsCommandOutput["IpamPoolCidrs"]>[number]>;
 
   /**
    * @see {@link GetIpamPrefixListResolverRulesCommand}
@@ -22667,7 +22667,7 @@ export interface EC2 {
   paginateGetIpamPrefixListResolverRules(
     args: GetIpamPrefixListResolverRulesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<GetIpamPrefixListResolverRulesCommandOutput>;
+  ): ItemsPaginator<GetIpamPrefixListResolverRulesCommandOutput, NonNullable<GetIpamPrefixListResolverRulesCommandOutput["Rules"]>[number]>;
 
   /**
    * @see {@link GetIpamPrefixListResolverVersionEntriesCommand}
@@ -22678,7 +22678,7 @@ export interface EC2 {
   paginateGetIpamPrefixListResolverVersionEntries(
     args: GetIpamPrefixListResolverVersionEntriesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<GetIpamPrefixListResolverVersionEntriesCommandOutput>;
+  ): ItemsPaginator<GetIpamPrefixListResolverVersionEntriesCommandOutput, NonNullable<GetIpamPrefixListResolverVersionEntriesCommandOutput["Entries"]>[number]>;
 
   /**
    * @see {@link GetIpamPrefixListResolverVersionsCommand}
@@ -22689,7 +22689,7 @@ export interface EC2 {
   paginateGetIpamPrefixListResolverVersions(
     args: GetIpamPrefixListResolverVersionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<GetIpamPrefixListResolverVersionsCommandOutput>;
+  ): ItemsPaginator<GetIpamPrefixListResolverVersionsCommandOutput, NonNullable<GetIpamPrefixListResolverVersionsCommandOutput["IpamPrefixListResolverVersions"]>[number]>;
 
   /**
    * @see {@link GetIpamResourceCidrsCommand}
@@ -22700,7 +22700,7 @@ export interface EC2 {
   paginateGetIpamResourceCidrs(
     args: GetIpamResourceCidrsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<GetIpamResourceCidrsCommandOutput>;
+  ): ItemsPaginator<GetIpamResourceCidrsCommandOutput, NonNullable<GetIpamResourceCidrsCommandOutput["IpamResourceCidrs"]>[number]>;
 
   /**
    * @see {@link GetManagedPrefixListAssociationsCommand}
@@ -22711,7 +22711,7 @@ export interface EC2 {
   paginateGetManagedPrefixListAssociations(
     args: GetManagedPrefixListAssociationsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<GetManagedPrefixListAssociationsCommandOutput>;
+  ): ItemsPaginator<GetManagedPrefixListAssociationsCommandOutput, NonNullable<GetManagedPrefixListAssociationsCommandOutput["PrefixListAssociations"]>[number]>;
 
   /**
    * @see {@link GetManagedPrefixListEntriesCommand}
@@ -22722,7 +22722,7 @@ export interface EC2 {
   paginateGetManagedPrefixListEntries(
     args: GetManagedPrefixListEntriesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<GetManagedPrefixListEntriesCommandOutput>;
+  ): ItemsPaginator<GetManagedPrefixListEntriesCommandOutput, NonNullable<GetManagedPrefixListEntriesCommandOutput["Entries"]>[number]>;
 
   /**
    * @see {@link GetNetworkInsightsAccessScopeAnalysisFindingsCommand}
@@ -22733,7 +22733,7 @@ export interface EC2 {
   paginateGetNetworkInsightsAccessScopeAnalysisFindings(
     args: GetNetworkInsightsAccessScopeAnalysisFindingsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<GetNetworkInsightsAccessScopeAnalysisFindingsCommandOutput>;
+  ): ItemsPaginator<GetNetworkInsightsAccessScopeAnalysisFindingsCommandOutput, NonNullable<GetNetworkInsightsAccessScopeAnalysisFindingsCommandOutput["AnalysisFindings"]>[number]>;
 
   /**
    * @see {@link GetSecurityGroupsForVpcCommand}
@@ -22744,7 +22744,7 @@ export interface EC2 {
   paginateGetSecurityGroupsForVpc(
     args: GetSecurityGroupsForVpcCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<GetSecurityGroupsForVpcCommandOutput>;
+  ): ItemsPaginator<GetSecurityGroupsForVpcCommandOutput, NonNullable<GetSecurityGroupsForVpcCommandOutput["SecurityGroupForVpcs"]>[number]>;
 
   /**
    * @see {@link GetSpotPlacementScoresCommand}
@@ -22755,7 +22755,7 @@ export interface EC2 {
   paginateGetSpotPlacementScores(
     args: GetSpotPlacementScoresCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<GetSpotPlacementScoresCommandOutput>;
+  ): ItemsPaginator<GetSpotPlacementScoresCommandOutput, NonNullable<GetSpotPlacementScoresCommandOutput["SpotPlacementScores"]>[number]>;
 
   /**
    * @see {@link GetTransitGatewayAttachmentPropagationsCommand}
@@ -22766,7 +22766,7 @@ export interface EC2 {
   paginateGetTransitGatewayAttachmentPropagations(
     args: GetTransitGatewayAttachmentPropagationsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<GetTransitGatewayAttachmentPropagationsCommandOutput>;
+  ): ItemsPaginator<GetTransitGatewayAttachmentPropagationsCommandOutput, NonNullable<GetTransitGatewayAttachmentPropagationsCommandOutput["TransitGatewayAttachmentPropagations"]>[number]>;
 
   /**
    * @see {@link GetTransitGatewayMulticastDomainAssociationsCommand}
@@ -22777,7 +22777,7 @@ export interface EC2 {
   paginateGetTransitGatewayMulticastDomainAssociations(
     args: GetTransitGatewayMulticastDomainAssociationsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<GetTransitGatewayMulticastDomainAssociationsCommandOutput>;
+  ): ItemsPaginator<GetTransitGatewayMulticastDomainAssociationsCommandOutput, NonNullable<GetTransitGatewayMulticastDomainAssociationsCommandOutput["MulticastDomainAssociations"]>[number]>;
 
   /**
    * @see {@link GetTransitGatewayPolicyTableAssociationsCommand}
@@ -22788,7 +22788,7 @@ export interface EC2 {
   paginateGetTransitGatewayPolicyTableAssociations(
     args: GetTransitGatewayPolicyTableAssociationsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<GetTransitGatewayPolicyTableAssociationsCommandOutput>;
+  ): ItemsPaginator<GetTransitGatewayPolicyTableAssociationsCommandOutput, NonNullable<GetTransitGatewayPolicyTableAssociationsCommandOutput["Associations"]>[number]>;
 
   /**
    * @see {@link GetTransitGatewayPolicyTableEntriesCommand}
@@ -22799,7 +22799,7 @@ export interface EC2 {
   paginateGetTransitGatewayPolicyTableEntries(
     args: GetTransitGatewayPolicyTableEntriesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<GetTransitGatewayPolicyTableEntriesCommandOutput>;
+  ): ItemsPaginator<GetTransitGatewayPolicyTableEntriesCommandOutput, NonNullable<GetTransitGatewayPolicyTableEntriesCommandOutput["TransitGatewayPolicyTableEntries"]>[number]>;
 
   /**
    * @see {@link GetTransitGatewayPrefixListReferencesCommand}
@@ -22810,7 +22810,7 @@ export interface EC2 {
   paginateGetTransitGatewayPrefixListReferences(
     args: GetTransitGatewayPrefixListReferencesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<GetTransitGatewayPrefixListReferencesCommandOutput>;
+  ): ItemsPaginator<GetTransitGatewayPrefixListReferencesCommandOutput, NonNullable<GetTransitGatewayPrefixListReferencesCommandOutput["TransitGatewayPrefixListReferences"]>[number]>;
 
   /**
    * @see {@link GetTransitGatewayRouteTableAssociationsCommand}
@@ -22821,7 +22821,7 @@ export interface EC2 {
   paginateGetTransitGatewayRouteTableAssociations(
     args: GetTransitGatewayRouteTableAssociationsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<GetTransitGatewayRouteTableAssociationsCommandOutput>;
+  ): ItemsPaginator<GetTransitGatewayRouteTableAssociationsCommandOutput, NonNullable<GetTransitGatewayRouteTableAssociationsCommandOutput["Associations"]>[number]>;
 
   /**
    * @see {@link GetTransitGatewayRouteTablePropagationsCommand}
@@ -22832,7 +22832,7 @@ export interface EC2 {
   paginateGetTransitGatewayRouteTablePropagations(
     args: GetTransitGatewayRouteTablePropagationsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<GetTransitGatewayRouteTablePropagationsCommandOutput>;
+  ): ItemsPaginator<GetTransitGatewayRouteTablePropagationsCommandOutput, NonNullable<GetTransitGatewayRouteTablePropagationsCommandOutput["TransitGatewayRouteTablePropagations"]>[number]>;
 
   /**
    * @see {@link GetVpnConnectionDeviceTypesCommand}
@@ -22843,7 +22843,7 @@ export interface EC2 {
   paginateGetVpnConnectionDeviceTypes(
     args?: GetVpnConnectionDeviceTypesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<GetVpnConnectionDeviceTypesCommandOutput>;
+  ): ItemsPaginator<GetVpnConnectionDeviceTypesCommandOutput, NonNullable<GetVpnConnectionDeviceTypesCommandOutput["VpnConnectionDeviceTypes"]>[number]>;
 
   /**
    * @see {@link ListImagesInRecycleBinCommand}
@@ -22854,7 +22854,7 @@ export interface EC2 {
   paginateListImagesInRecycleBin(
     args?: ListImagesInRecycleBinCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListImagesInRecycleBinCommandOutput>;
+  ): ItemsPaginator<ListImagesInRecycleBinCommandOutput, NonNullable<ListImagesInRecycleBinCommandOutput["Images"]>[number]>;
 
   /**
    * @see {@link ListSnapshotsInRecycleBinCommand}
@@ -22865,7 +22865,7 @@ export interface EC2 {
   paginateListSnapshotsInRecycleBin(
     args?: ListSnapshotsInRecycleBinCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListSnapshotsInRecycleBinCommandOutput>;
+  ): ItemsPaginator<ListSnapshotsInRecycleBinCommandOutput, NonNullable<ListSnapshotsInRecycleBinCommandOutput["Snapshots"]>[number]>;
 
   /**
    * @see {@link SearchLocalGatewayRoutesCommand}
@@ -22876,7 +22876,7 @@ export interface EC2 {
   paginateSearchLocalGatewayRoutes(
     args: SearchLocalGatewayRoutesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<SearchLocalGatewayRoutesCommandOutput>;
+  ): ItemsPaginator<SearchLocalGatewayRoutesCommandOutput, NonNullable<SearchLocalGatewayRoutesCommandOutput["Routes"]>[number]>;
 
   /**
    * @see {@link SearchTransitGatewayMulticastGroupsCommand}
@@ -22887,7 +22887,7 @@ export interface EC2 {
   paginateSearchTransitGatewayMulticastGroups(
     args: SearchTransitGatewayMulticastGroupsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<SearchTransitGatewayMulticastGroupsCommandOutput>;
+  ): ItemsPaginator<SearchTransitGatewayMulticastGroupsCommandOutput, NonNullable<SearchTransitGatewayMulticastGroupsCommandOutput["MulticastGroups"]>[number]>;
 
   /**
    * @see {@link SearchTransitGatewayRoutesCommand}
@@ -22898,7 +22898,7 @@ export interface EC2 {
   paginateSearchTransitGatewayRoutes(
     args: SearchTransitGatewayRoutesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<SearchTransitGatewayRoutesCommandOutput>;
+  ): ItemsPaginator<SearchTransitGatewayRoutesCommandOutput, NonNullable<SearchTransitGatewayRoutesCommandOutput["Routes"]>[number]>;
 
   /**
    * @see {@link DescribeBundleTasksCommand}

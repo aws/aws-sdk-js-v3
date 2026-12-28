@@ -2,9 +2,9 @@
 import { createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
-  Paginator,
 } from "@smithy/types";
 
 import {
@@ -430,7 +430,7 @@ export interface Route53Profiles {
   paginateListProfileAssociations(
     args?: ListProfileAssociationsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListProfileAssociationsCommandOutput>;
+  ): ItemsPaginator<ListProfileAssociationsCommandOutput, NonNullable<ListProfileAssociationsCommandOutput["ProfileAssociations"]>[number]>;
 
   /**
    * @see {@link ListProfileResourceAssociationsCommand}
@@ -441,7 +441,7 @@ export interface Route53Profiles {
   paginateListProfileResourceAssociations(
     args: ListProfileResourceAssociationsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListProfileResourceAssociationsCommandOutput>;
+  ): ItemsPaginator<ListProfileResourceAssociationsCommandOutput, NonNullable<ListProfileResourceAssociationsCommandOutput["ProfileResourceAssociations"]>[number]>;
 
   /**
    * @see {@link ListProfilesCommand}
@@ -452,7 +452,7 @@ export interface Route53Profiles {
   paginateListProfiles(
     args?: ListProfilesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListProfilesCommandOutput>;
+  ): ItemsPaginator<ListProfilesCommandOutput, NonNullable<ListProfilesCommandOutput["ProfileSummaries"]>[number]>;
 }
 
 /**

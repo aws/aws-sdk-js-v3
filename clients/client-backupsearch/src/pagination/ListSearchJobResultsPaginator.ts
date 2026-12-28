@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import { BackupSearchClient } from "../BackupSearchClient";
 import {
@@ -17,8 +17,9 @@ export const paginateListSearchJobResults: (
   config: BackupSearchPaginationConfiguration,
   input: ListSearchJobResultsCommandInput,
   ...rest: any[]
-) => Paginator<ListSearchJobResultsCommandOutput> = createPaginator<
+) => ItemsPaginator<ListSearchJobResultsCommandOutput, NonNullable<ListSearchJobResultsCommandOutput["Results"]>[number]> = createPaginator<
   BackupSearchPaginationConfiguration,
   ListSearchJobResultsCommandInput,
-  ListSearchJobResultsCommandOutput
->(BackupSearchClient, ListSearchJobResultsCommand, "NextToken", "NextToken", "MaxResults");
+  ListSearchJobResultsCommandOutput,
+  NonNullable<ListSearchJobResultsCommandOutput["Results"]>[number]
+>(BackupSearchClient, ListSearchJobResultsCommand, "NextToken", "NextToken", "MaxResults", "Results");

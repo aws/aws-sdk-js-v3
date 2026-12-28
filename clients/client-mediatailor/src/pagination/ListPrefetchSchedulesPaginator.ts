@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListPrefetchSchedulesCommand,
@@ -17,8 +17,9 @@ export const paginateListPrefetchSchedules: (
   config: MediaTailorPaginationConfiguration,
   input: ListPrefetchSchedulesCommandInput,
   ...rest: any[]
-) => Paginator<ListPrefetchSchedulesCommandOutput> = createPaginator<
+) => ItemsPaginator<ListPrefetchSchedulesCommandOutput, NonNullable<ListPrefetchSchedulesCommandOutput["Items"]>[number]> = createPaginator<
   MediaTailorPaginationConfiguration,
   ListPrefetchSchedulesCommandInput,
-  ListPrefetchSchedulesCommandOutput
->(MediaTailorClient, ListPrefetchSchedulesCommand, "NextToken", "NextToken", "MaxResults");
+  ListPrefetchSchedulesCommandOutput,
+  NonNullable<ListPrefetchSchedulesCommandOutput["Items"]>[number]
+>(MediaTailorClient, ListPrefetchSchedulesCommand, "NextToken", "NextToken", "MaxResults", "Items");

@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListIntentTypesCommand,
@@ -17,8 +17,9 @@ export const paginateListIntentTypes: (
   config: CustomerProfilesPaginationConfiguration,
   input: ListIntentTypesCommandInput,
   ...rest: any[]
-) => Paginator<ListIntentTypesCommandOutput> = createPaginator<
+) => ItemsPaginator<ListIntentTypesCommandOutput, NonNullable<ListIntentTypesCommandOutput["Items"]>[number]> = createPaginator<
   CustomerProfilesPaginationConfiguration,
   ListIntentTypesCommandInput,
-  ListIntentTypesCommandOutput
->(CustomerProfilesClient, ListIntentTypesCommand, "NextToken", "NextToken", "MaxResults");
+  ListIntentTypesCommandOutput,
+  NonNullable<ListIntentTypesCommandOutput["Items"]>[number]
+>(CustomerProfilesClient, ListIntentTypesCommand, "NextToken", "NextToken", "MaxResults", "Items");

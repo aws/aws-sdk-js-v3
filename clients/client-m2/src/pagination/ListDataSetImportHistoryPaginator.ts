@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListDataSetImportHistoryCommand,
@@ -17,8 +17,9 @@ export const paginateListDataSetImportHistory: (
   config: M2PaginationConfiguration,
   input: ListDataSetImportHistoryCommandInput,
   ...rest: any[]
-) => Paginator<ListDataSetImportHistoryCommandOutput> = createPaginator<
+) => ItemsPaginator<ListDataSetImportHistoryCommandOutput, NonNullable<ListDataSetImportHistoryCommandOutput["dataSetImportTasks"]>[number]> = createPaginator<
   M2PaginationConfiguration,
   ListDataSetImportHistoryCommandInput,
-  ListDataSetImportHistoryCommandOutput
->(M2Client, ListDataSetImportHistoryCommand, "nextToken", "nextToken", "maxResults");
+  ListDataSetImportHistoryCommandOutput,
+  NonNullable<ListDataSetImportHistoryCommandOutput["dataSetImportTasks"]>[number]
+>(M2Client, ListDataSetImportHistoryCommand, "nextToken", "nextToken", "maxResults", "dataSetImportTasks");

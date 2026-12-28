@@ -2,9 +2,9 @@
 import { type WaiterResult, createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
-  Paginator,
   WaiterConfiguration,
 } from "@smithy/types";
 
@@ -750,7 +750,7 @@ export interface GameLiftStreams {
   paginateListApplications(
     args?: ListApplicationsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListApplicationsCommandOutput>;
+  ): ItemsPaginator<ListApplicationsCommandOutput, NonNullable<ListApplicationsCommandOutput["Items"]>[number]>;
 
   /**
    * @see {@link ListStreamGroupsCommand}
@@ -761,7 +761,7 @@ export interface GameLiftStreams {
   paginateListStreamGroups(
     args?: ListStreamGroupsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListStreamGroupsCommandOutput>;
+  ): ItemsPaginator<ListStreamGroupsCommandOutput, NonNullable<ListStreamGroupsCommandOutput["Items"]>[number]>;
 
   /**
    * @see {@link ListStreamSessionsCommand}
@@ -772,7 +772,7 @@ export interface GameLiftStreams {
   paginateListStreamSessions(
     args: ListStreamSessionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListStreamSessionsCommandOutput>;
+  ): ItemsPaginator<ListStreamSessionsCommandOutput, NonNullable<ListStreamSessionsCommandOutput["Items"]>[number]>;
 
   /**
    * @see {@link ListStreamSessionsByAccountCommand}
@@ -783,7 +783,7 @@ export interface GameLiftStreams {
   paginateListStreamSessionsByAccount(
     args?: ListStreamSessionsByAccountCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListStreamSessionsByAccountCommandOutput>;
+  ): ItemsPaginator<ListStreamSessionsByAccountCommandOutput, NonNullable<ListStreamSessionsByAccountCommandOutput["Items"]>[number]>;
 
   /**
    * @see {@link ListStreamUrlsCommand}
@@ -794,7 +794,7 @@ export interface GameLiftStreams {
   paginateListStreamUrls(
     args?: ListStreamUrlsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListStreamUrlsCommandOutput>;
+  ): ItemsPaginator<ListStreamUrlsCommandOutput, NonNullable<ListStreamUrlsCommandOutput["Items"]>[number]>;
 
   /**
    * @see {@link GetApplicationCommand}

@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import { BCMDashboardsClient } from "../BCMDashboardsClient";
 import {
@@ -17,8 +17,9 @@ export const paginateListScheduledReports: (
   config: BCMDashboardsPaginationConfiguration,
   input: ListScheduledReportsCommandInput,
   ...rest: any[]
-) => Paginator<ListScheduledReportsCommandOutput> = createPaginator<
+) => ItemsPaginator<ListScheduledReportsCommandOutput, NonNullable<ListScheduledReportsCommandOutput["scheduledReports"]>[number]> = createPaginator<
   BCMDashboardsPaginationConfiguration,
   ListScheduledReportsCommandInput,
-  ListScheduledReportsCommandOutput
->(BCMDashboardsClient, ListScheduledReportsCommand, "nextToken", "nextToken", "maxResults");
+  ListScheduledReportsCommandOutput,
+  NonNullable<ListScheduledReportsCommandOutput["scheduledReports"]>[number]
+>(BCMDashboardsClient, ListScheduledReportsCommand, "nextToken", "nextToken", "maxResults", "scheduledReports");

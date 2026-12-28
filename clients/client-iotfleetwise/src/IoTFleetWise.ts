@@ -2,9 +2,9 @@
 import { createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
-  Paginator,
 } from "@smithy/types";
 
 import {
@@ -1379,7 +1379,7 @@ export interface IoTFleetWise {
   paginateGetVehicleStatus(
     args: GetVehicleStatusCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<GetVehicleStatusCommandOutput>;
+  ): ItemsPaginator<GetVehicleStatusCommandOutput, NonNullable<GetVehicleStatusCommandOutput["campaigns"]>[number]>;
 
   /**
    * @see {@link ListCampaignsCommand}
@@ -1390,7 +1390,7 @@ export interface IoTFleetWise {
   paginateListCampaigns(
     args?: ListCampaignsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListCampaignsCommandOutput>;
+  ): ItemsPaginator<ListCampaignsCommandOutput, NonNullable<ListCampaignsCommandOutput["campaignSummaries"]>[number]>;
 
   /**
    * @see {@link ListDecoderManifestNetworkInterfacesCommand}
@@ -1401,7 +1401,7 @@ export interface IoTFleetWise {
   paginateListDecoderManifestNetworkInterfaces(
     args: ListDecoderManifestNetworkInterfacesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListDecoderManifestNetworkInterfacesCommandOutput>;
+  ): ItemsPaginator<ListDecoderManifestNetworkInterfacesCommandOutput, NonNullable<ListDecoderManifestNetworkInterfacesCommandOutput["networkInterfaces"]>[number]>;
 
   /**
    * @see {@link ListDecoderManifestsCommand}
@@ -1412,7 +1412,7 @@ export interface IoTFleetWise {
   paginateListDecoderManifests(
     args?: ListDecoderManifestsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListDecoderManifestsCommandOutput>;
+  ): ItemsPaginator<ListDecoderManifestsCommandOutput, NonNullable<ListDecoderManifestsCommandOutput["summaries"]>[number]>;
 
   /**
    * @see {@link ListDecoderManifestSignalsCommand}
@@ -1423,7 +1423,7 @@ export interface IoTFleetWise {
   paginateListDecoderManifestSignals(
     args: ListDecoderManifestSignalsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListDecoderManifestSignalsCommandOutput>;
+  ): ItemsPaginator<ListDecoderManifestSignalsCommandOutput, NonNullable<ListDecoderManifestSignalsCommandOutput["signalDecoders"]>[number]>;
 
   /**
    * @see {@link ListFleetsCommand}
@@ -1434,7 +1434,7 @@ export interface IoTFleetWise {
   paginateListFleets(
     args?: ListFleetsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListFleetsCommandOutput>;
+  ): ItemsPaginator<ListFleetsCommandOutput, NonNullable<ListFleetsCommandOutput["fleetSummaries"]>[number]>;
 
   /**
    * @see {@link ListFleetsForVehicleCommand}
@@ -1445,7 +1445,7 @@ export interface IoTFleetWise {
   paginateListFleetsForVehicle(
     args: ListFleetsForVehicleCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListFleetsForVehicleCommandOutput>;
+  ): ItemsPaginator<ListFleetsForVehicleCommandOutput, NonNullable<ListFleetsForVehicleCommandOutput["fleets"]>[number]>;
 
   /**
    * @see {@link ListModelManifestNodesCommand}
@@ -1456,7 +1456,7 @@ export interface IoTFleetWise {
   paginateListModelManifestNodes(
     args: ListModelManifestNodesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListModelManifestNodesCommandOutput>;
+  ): ItemsPaginator<ListModelManifestNodesCommandOutput, NonNullable<ListModelManifestNodesCommandOutput["nodes"]>[number]>;
 
   /**
    * @see {@link ListModelManifestsCommand}
@@ -1467,7 +1467,7 @@ export interface IoTFleetWise {
   paginateListModelManifests(
     args?: ListModelManifestsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListModelManifestsCommandOutput>;
+  ): ItemsPaginator<ListModelManifestsCommandOutput, NonNullable<ListModelManifestsCommandOutput["summaries"]>[number]>;
 
   /**
    * @see {@link ListSignalCatalogNodesCommand}
@@ -1478,7 +1478,7 @@ export interface IoTFleetWise {
   paginateListSignalCatalogNodes(
     args: ListSignalCatalogNodesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListSignalCatalogNodesCommandOutput>;
+  ): ItemsPaginator<ListSignalCatalogNodesCommandOutput, NonNullable<ListSignalCatalogNodesCommandOutput["nodes"]>[number]>;
 
   /**
    * @see {@link ListSignalCatalogsCommand}
@@ -1489,7 +1489,7 @@ export interface IoTFleetWise {
   paginateListSignalCatalogs(
     args?: ListSignalCatalogsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListSignalCatalogsCommandOutput>;
+  ): ItemsPaginator<ListSignalCatalogsCommandOutput, NonNullable<ListSignalCatalogsCommandOutput["summaries"]>[number]>;
 
   /**
    * @see {@link ListStateTemplatesCommand}
@@ -1500,7 +1500,7 @@ export interface IoTFleetWise {
   paginateListStateTemplates(
     args?: ListStateTemplatesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListStateTemplatesCommandOutput>;
+  ): ItemsPaginator<ListStateTemplatesCommandOutput, NonNullable<ListStateTemplatesCommandOutput["summaries"]>[number]>;
 
   /**
    * @see {@link ListVehiclesCommand}
@@ -1511,7 +1511,7 @@ export interface IoTFleetWise {
   paginateListVehicles(
     args?: ListVehiclesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListVehiclesCommandOutput>;
+  ): ItemsPaginator<ListVehiclesCommandOutput, NonNullable<ListVehiclesCommandOutput["vehicleSummaries"]>[number]>;
 
   /**
    * @see {@link ListVehiclesInFleetCommand}
@@ -1522,7 +1522,7 @@ export interface IoTFleetWise {
   paginateListVehiclesInFleet(
     args: ListVehiclesInFleetCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListVehiclesInFleetCommandOutput>;
+  ): ItemsPaginator<ListVehiclesInFleetCommandOutput, NonNullable<ListVehiclesInFleetCommandOutput["vehicles"]>[number]>;
 }
 
 /**

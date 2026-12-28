@@ -2,9 +2,9 @@
 import { type WaiterResult, createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
-  Paginator,
   WaiterConfiguration,
 } from "@smithy/types";
 
@@ -109,7 +109,7 @@ export interface AbuseSignal {
   paginateListAbuseReportStatuses(
     args?: ListAbuseReportStatusesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListAbuseReportStatusesCommandOutput>;
+  ): ItemsPaginator<ListAbuseReportStatusesCommandOutput, NonNullable<ListAbuseReportStatusesCommandOutput["reports"]>[number]>;
 
   /**
    * @see {@link GetAbuseReportStatusCommand}

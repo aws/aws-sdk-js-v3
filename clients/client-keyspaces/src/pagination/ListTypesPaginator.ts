@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import { ListTypesCommand, ListTypesCommandInput, ListTypesCommandOutput } from "../commands/ListTypesCommand";
 import { KeyspacesClient } from "../KeyspacesClient";
@@ -13,8 +13,9 @@ export const paginateListTypes: (
   config: KeyspacesPaginationConfiguration,
   input: ListTypesCommandInput,
   ...rest: any[]
-) => Paginator<ListTypesCommandOutput> = createPaginator<
+) => ItemsPaginator<ListTypesCommandOutput, NonNullable<ListTypesCommandOutput["types"]>[number]> = createPaginator<
   KeyspacesPaginationConfiguration,
   ListTypesCommandInput,
-  ListTypesCommandOutput
->(KeyspacesClient, ListTypesCommand, "nextToken", "nextToken", "maxResults");
+  ListTypesCommandOutput,
+  NonNullable<ListTypesCommandOutput["types"]>[number]
+>(KeyspacesClient, ListTypesCommand, "nextToken", "nextToken", "maxResults", "types");

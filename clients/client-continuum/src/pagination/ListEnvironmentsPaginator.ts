@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListEnvironmentsCommand,
@@ -17,8 +17,9 @@ export const paginateListEnvironments: (
   config: ContinuumPaginationConfiguration,
   input: ListEnvironmentsCommandInput,
   ...rest: any[]
-) => Paginator<ListEnvironmentsCommandOutput> = createPaginator<
+) => ItemsPaginator<ListEnvironmentsCommandOutput, NonNullable<ListEnvironmentsCommandOutput["items"]>[number]> = createPaginator<
   ContinuumPaginationConfiguration,
   ListEnvironmentsCommandInput,
-  ListEnvironmentsCommandOutput
->(ContinuumClient, ListEnvironmentsCommand, "nextToken", "nextToken", "maxResults");
+  ListEnvironmentsCommandOutput,
+  NonNullable<ListEnvironmentsCommandOutput["items"]>[number]
+>(ContinuumClient, ListEnvironmentsCommand, "nextToken", "nextToken", "maxResults", "items");

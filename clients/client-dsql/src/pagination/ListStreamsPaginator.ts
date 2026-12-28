@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import { ListStreamsCommand, ListStreamsCommandInput, ListStreamsCommandOutput } from "../commands/ListStreamsCommand";
 import { DSQLClient } from "../DSQLClient";
@@ -13,8 +13,9 @@ export const paginateListStreams: (
   config: DSQLPaginationConfiguration,
   input: ListStreamsCommandInput,
   ...rest: any[]
-) => Paginator<ListStreamsCommandOutput> = createPaginator<
+) => ItemsPaginator<ListStreamsCommandOutput, NonNullable<ListStreamsCommandOutput["streams"]>[number]> = createPaginator<
   DSQLPaginationConfiguration,
   ListStreamsCommandInput,
-  ListStreamsCommandOutput
->(DSQLClient, ListStreamsCommand, "nextToken", "nextToken", "maxResults");
+  ListStreamsCommandOutput,
+  NonNullable<ListStreamsCommandOutput["streams"]>[number]
+>(DSQLClient, ListStreamsCommand, "nextToken", "nextToken", "maxResults", "streams");

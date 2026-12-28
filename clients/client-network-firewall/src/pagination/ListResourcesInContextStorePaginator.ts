@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListResourcesInContextStoreCommand,
@@ -17,8 +17,9 @@ export const paginateListResourcesInContextStore: (
   config: NetworkFirewallPaginationConfiguration,
   input: ListResourcesInContextStoreCommandInput,
   ...rest: any[]
-) => Paginator<ListResourcesInContextStoreCommandOutput> = createPaginator<
+) => ItemsPaginator<ListResourcesInContextStoreCommandOutput, NonNullable<ListResourcesInContextStoreCommandOutput["ResourceContexts"]>[number]> = createPaginator<
   NetworkFirewallPaginationConfiguration,
   ListResourcesInContextStoreCommandInput,
-  ListResourcesInContextStoreCommandOutput
->(NetworkFirewallClient, ListResourcesInContextStoreCommand, "NextToken", "NextToken", "MaxResults");
+  ListResourcesInContextStoreCommandOutput,
+  NonNullable<ListResourcesInContextStoreCommandOutput["ResourceContexts"]>[number]
+>(NetworkFirewallClient, ListResourcesInContextStoreCommand, "NextToken", "NextToken", "MaxResults", "ResourceContexts");

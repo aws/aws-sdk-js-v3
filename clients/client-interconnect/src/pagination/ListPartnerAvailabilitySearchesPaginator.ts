@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListPartnerAvailabilitySearchesCommand,
@@ -17,8 +17,9 @@ export const paginateListPartnerAvailabilitySearches: (
   config: InterconnectPaginationConfiguration,
   input: ListPartnerAvailabilitySearchesCommandInput,
   ...rest: any[]
-) => Paginator<ListPartnerAvailabilitySearchesCommandOutput> = createPaginator<
+) => ItemsPaginator<ListPartnerAvailabilitySearchesCommandOutput, NonNullable<ListPartnerAvailabilitySearchesCommandOutput["items"]>[number]> = createPaginator<
   InterconnectPaginationConfiguration,
   ListPartnerAvailabilitySearchesCommandInput,
-  ListPartnerAvailabilitySearchesCommandOutput
->(InterconnectClient, ListPartnerAvailabilitySearchesCommand, "nextToken", "nextToken", "maxResults");
+  ListPartnerAvailabilitySearchesCommandOutput,
+  NonNullable<ListPartnerAvailabilitySearchesCommandOutput["items"]>[number]
+>(InterconnectClient, ListPartnerAvailabilitySearchesCommand, "nextToken", "nextToken", "maxResults", "items");

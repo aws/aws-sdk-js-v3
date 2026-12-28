@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import { GetStreamCommand, GetStreamCommandInput, GetStreamCommandOutput } from "../commands/GetStreamCommand";
 import { KeyspacesStreamsClient } from "../KeyspacesStreamsClient";
@@ -13,8 +13,9 @@ export const paginateGetStream: (
   config: KeyspacesStreamsPaginationConfiguration,
   input: GetStreamCommandInput,
   ...rest: any[]
-) => Paginator<GetStreamCommandOutput> = createPaginator<
+) => ItemsPaginator<GetStreamCommandOutput, NonNullable<GetStreamCommandOutput["shards"]>[number]> = createPaginator<
   KeyspacesStreamsPaginationConfiguration,
   GetStreamCommandInput,
-  GetStreamCommandOutput
->(KeyspacesStreamsClient, GetStreamCommand, "nextToken", "nextToken", "maxResults");
+  GetStreamCommandOutput,
+  NonNullable<GetStreamCommandOutput["shards"]>[number]
+>(KeyspacesStreamsClient, GetStreamCommand, "nextToken", "nextToken", "maxResults", "shards");

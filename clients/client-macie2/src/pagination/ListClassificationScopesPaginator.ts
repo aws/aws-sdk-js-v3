@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListClassificationScopesCommand,
@@ -17,8 +17,9 @@ export const paginateListClassificationScopes: (
   config: Macie2PaginationConfiguration,
   input: ListClassificationScopesCommandInput,
   ...rest: any[]
-) => Paginator<ListClassificationScopesCommandOutput> = createPaginator<
+) => ItemsPaginator<ListClassificationScopesCommandOutput, NonNullable<ListClassificationScopesCommandOutput["classificationScopes"]>[number]> = createPaginator<
   Macie2PaginationConfiguration,
   ListClassificationScopesCommandInput,
-  ListClassificationScopesCommandOutput
->(Macie2Client, ListClassificationScopesCommand, "nextToken", "nextToken", "");
+  ListClassificationScopesCommandOutput,
+  NonNullable<ListClassificationScopesCommandOutput["classificationScopes"]>[number]
+>(Macie2Client, ListClassificationScopesCommand, "nextToken", "nextToken", "", "classificationScopes");

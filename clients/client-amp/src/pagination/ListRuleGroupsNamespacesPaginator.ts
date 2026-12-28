@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import { AmpClient } from "../AmpClient";
 import {
@@ -17,8 +17,9 @@ export const paginateListRuleGroupsNamespaces: (
   config: AmpPaginationConfiguration,
   input: ListRuleGroupsNamespacesCommandInput,
   ...rest: any[]
-) => Paginator<ListRuleGroupsNamespacesCommandOutput> = createPaginator<
+) => ItemsPaginator<ListRuleGroupsNamespacesCommandOutput, NonNullable<ListRuleGroupsNamespacesCommandOutput["ruleGroupsNamespaces"]>[number]> = createPaginator<
   AmpPaginationConfiguration,
   ListRuleGroupsNamespacesCommandInput,
-  ListRuleGroupsNamespacesCommandOutput
->(AmpClient, ListRuleGroupsNamespacesCommand, "nextToken", "nextToken", "maxResults");
+  ListRuleGroupsNamespacesCommandOutput,
+  NonNullable<ListRuleGroupsNamespacesCommandOutput["ruleGroupsNamespaces"]>[number]
+>(AmpClient, ListRuleGroupsNamespacesCommand, "nextToken", "nextToken", "maxResults", "ruleGroupsNamespaces");

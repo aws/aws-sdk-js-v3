@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListDatabasesCommand,
@@ -17,8 +17,9 @@ export const paginateListDatabases: (
   config: RedshiftDataPaginationConfiguration,
   input: ListDatabasesCommandInput,
   ...rest: any[]
-) => Paginator<ListDatabasesCommandOutput> = createPaginator<
+) => ItemsPaginator<ListDatabasesCommandOutput, NonNullable<ListDatabasesCommandOutput["Databases"]>[number]> = createPaginator<
   RedshiftDataPaginationConfiguration,
   ListDatabasesCommandInput,
-  ListDatabasesCommandOutput
->(RedshiftDataClient, ListDatabasesCommand, "NextToken", "NextToken", "MaxResults");
+  ListDatabasesCommandOutput,
+  NonNullable<ListDatabasesCommandOutput["Databases"]>[number]
+>(RedshiftDataClient, ListDatabasesCommand, "NextToken", "NextToken", "MaxResults", "Databases");

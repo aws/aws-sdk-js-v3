@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import { BillingClient } from "../BillingClient";
 import {
@@ -17,8 +17,9 @@ export const paginateGetCreditAllocationHistory: (
   config: BillingPaginationConfiguration,
   input: GetCreditAllocationHistoryCommandInput,
   ...rest: any[]
-) => Paginator<GetCreditAllocationHistoryCommandOutput> = createPaginator<
+) => ItemsPaginator<GetCreditAllocationHistoryCommandOutput, NonNullable<GetCreditAllocationHistoryCommandOutput["creditAllocationHistoryList"]>[number]> = createPaginator<
   BillingPaginationConfiguration,
   GetCreditAllocationHistoryCommandInput,
-  GetCreditAllocationHistoryCommandOutput
->(BillingClient, GetCreditAllocationHistoryCommand, "nextToken", "nextToken", "maxResults");
+  GetCreditAllocationHistoryCommandOutput,
+  NonNullable<GetCreditAllocationHistoryCommandOutput["creditAllocationHistoryList"]>[number]
+>(BillingClient, GetCreditAllocationHistoryCommand, "nextToken", "nextToken", "maxResults", "creditAllocationHistoryList");

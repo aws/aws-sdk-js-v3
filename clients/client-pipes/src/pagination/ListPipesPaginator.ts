@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import { ListPipesCommand, ListPipesCommandInput, ListPipesCommandOutput } from "../commands/ListPipesCommand";
 import { PipesClient } from "../PipesClient";
@@ -13,8 +13,9 @@ export const paginateListPipes: (
   config: PipesPaginationConfiguration,
   input: ListPipesCommandInput,
   ...rest: any[]
-) => Paginator<ListPipesCommandOutput> = createPaginator<
+) => ItemsPaginator<ListPipesCommandOutput, NonNullable<ListPipesCommandOutput["Pipes"]>[number]> = createPaginator<
   PipesPaginationConfiguration,
   ListPipesCommandInput,
-  ListPipesCommandOutput
->(PipesClient, ListPipesCommand, "NextToken", "NextToken", "Limit");
+  ListPipesCommandOutput,
+  NonNullable<ListPipesCommandOutput["Pipes"]>[number]
+>(PipesClient, ListPipesCommand, "NextToken", "NextToken", "Limit", "Pipes");

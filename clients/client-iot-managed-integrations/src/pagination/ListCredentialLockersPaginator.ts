@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListCredentialLockersCommand,
@@ -17,8 +17,9 @@ export const paginateListCredentialLockers: (
   config: IoTManagedIntegrationsPaginationConfiguration,
   input: ListCredentialLockersCommandInput,
   ...rest: any[]
-) => Paginator<ListCredentialLockersCommandOutput> = createPaginator<
+) => ItemsPaginator<ListCredentialLockersCommandOutput, NonNullable<ListCredentialLockersCommandOutput["Items"]>[number]> = createPaginator<
   IoTManagedIntegrationsPaginationConfiguration,
   ListCredentialLockersCommandInput,
-  ListCredentialLockersCommandOutput
->(IoTManagedIntegrationsClient, ListCredentialLockersCommand, "NextToken", "NextToken", "MaxResults");
+  ListCredentialLockersCommandOutput,
+  NonNullable<ListCredentialLockersCommandOutput["Items"]>[number]
+>(IoTManagedIntegrationsClient, ListCredentialLockersCommand, "NextToken", "NextToken", "MaxResults", "Items");

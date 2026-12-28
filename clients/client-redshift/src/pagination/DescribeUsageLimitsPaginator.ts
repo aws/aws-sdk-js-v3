@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   DescribeUsageLimitsCommand,
@@ -17,8 +17,9 @@ export const paginateDescribeUsageLimits: (
   config: RedshiftPaginationConfiguration,
   input: DescribeUsageLimitsCommandInput,
   ...rest: any[]
-) => Paginator<DescribeUsageLimitsCommandOutput> = createPaginator<
+) => ItemsPaginator<DescribeUsageLimitsCommandOutput, NonNullable<DescribeUsageLimitsCommandOutput["UsageLimits"]>[number]> = createPaginator<
   RedshiftPaginationConfiguration,
   DescribeUsageLimitsCommandInput,
-  DescribeUsageLimitsCommandOutput
->(RedshiftClient, DescribeUsageLimitsCommand, "Marker", "Marker", "MaxRecords");
+  DescribeUsageLimitsCommandOutput,
+  NonNullable<DescribeUsageLimitsCommandOutput["UsageLimits"]>[number]
+>(RedshiftClient, DescribeUsageLimitsCommand, "Marker", "Marker", "MaxRecords", "UsageLimits");

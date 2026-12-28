@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListCrossAccountAttachmentsCommand,
@@ -17,8 +17,9 @@ export const paginateListCrossAccountAttachments: (
   config: GlobalAcceleratorPaginationConfiguration,
   input: ListCrossAccountAttachmentsCommandInput,
   ...rest: any[]
-) => Paginator<ListCrossAccountAttachmentsCommandOutput> = createPaginator<
+) => ItemsPaginator<ListCrossAccountAttachmentsCommandOutput, NonNullable<ListCrossAccountAttachmentsCommandOutput["CrossAccountAttachments"]>[number]> = createPaginator<
   GlobalAcceleratorPaginationConfiguration,
   ListCrossAccountAttachmentsCommandInput,
-  ListCrossAccountAttachmentsCommandOutput
->(GlobalAcceleratorClient, ListCrossAccountAttachmentsCommand, "NextToken", "NextToken", "MaxResults");
+  ListCrossAccountAttachmentsCommandOutput,
+  NonNullable<ListCrossAccountAttachmentsCommandOutput["CrossAccountAttachments"]>[number]
+>(GlobalAcceleratorClient, ListCrossAccountAttachmentsCommand, "NextToken", "NextToken", "MaxResults", "CrossAccountAttachments");

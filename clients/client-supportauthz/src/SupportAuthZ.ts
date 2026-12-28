@@ -2,9 +2,9 @@
 import { createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
-  Paginator,
 } from "@smithy/types";
 
 import {
@@ -288,7 +288,7 @@ export interface SupportAuthZ {
   paginateListActions(
     args: ListActionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListActionsCommandOutput>;
+  ): ItemsPaginator<ListActionsCommandOutput, NonNullable<ListActionsCommandOutput["actionSummaries"]>[number]>;
 
   /**
    * @see {@link ListSupportPermitRequestsCommand}
@@ -299,7 +299,7 @@ export interface SupportAuthZ {
   paginateListSupportPermitRequests(
     args?: ListSupportPermitRequestsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListSupportPermitRequestsCommandOutput>;
+  ): ItemsPaginator<ListSupportPermitRequestsCommandOutput, NonNullable<ListSupportPermitRequestsCommandOutput["supportPermitRequests"]>[number]>;
 
   /**
    * @see {@link ListSupportPermitsCommand}
@@ -310,7 +310,7 @@ export interface SupportAuthZ {
   paginateListSupportPermits(
     args?: ListSupportPermitsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListSupportPermitsCommandOutput>;
+  ): ItemsPaginator<ListSupportPermitsCommandOutput, NonNullable<ListSupportPermitsCommandOutput["supportPermits"]>[number]>;
 }
 
 /**

@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListPlatformApplicationsCommand,
@@ -17,8 +17,9 @@ export const paginateListPlatformApplications: (
   config: SNSPaginationConfiguration,
   input: ListPlatformApplicationsCommandInput,
   ...rest: any[]
-) => Paginator<ListPlatformApplicationsCommandOutput> = createPaginator<
+) => ItemsPaginator<ListPlatformApplicationsCommandOutput, NonNullable<ListPlatformApplicationsCommandOutput["PlatformApplications"]>[number]> = createPaginator<
   SNSPaginationConfiguration,
   ListPlatformApplicationsCommandInput,
-  ListPlatformApplicationsCommandOutput
->(SNSClient, ListPlatformApplicationsCommand, "NextToken", "NextToken", "");
+  ListPlatformApplicationsCommandOutput,
+  NonNullable<ListPlatformApplicationsCommandOutput["PlatformApplications"]>[number]
+>(SNSClient, ListPlatformApplicationsCommand, "NextToken", "NextToken", "", "PlatformApplications");

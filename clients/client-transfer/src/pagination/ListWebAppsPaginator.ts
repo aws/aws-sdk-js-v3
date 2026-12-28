@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import { ListWebAppsCommand, ListWebAppsCommandInput, ListWebAppsCommandOutput } from "../commands/ListWebAppsCommand";
 import { TransferClient } from "../TransferClient";
@@ -13,8 +13,9 @@ export const paginateListWebApps: (
   config: TransferPaginationConfiguration,
   input: ListWebAppsCommandInput,
   ...rest: any[]
-) => Paginator<ListWebAppsCommandOutput> = createPaginator<
+) => ItemsPaginator<ListWebAppsCommandOutput, NonNullable<ListWebAppsCommandOutput["WebApps"]>[number]> = createPaginator<
   TransferPaginationConfiguration,
   ListWebAppsCommandInput,
-  ListWebAppsCommandOutput
->(TransferClient, ListWebAppsCommand, "NextToken", "NextToken", "MaxResults");
+  ListWebAppsCommandOutput,
+  NonNullable<ListWebAppsCommandOutput["WebApps"]>[number]
+>(TransferClient, ListWebAppsCommand, "NextToken", "NextToken", "MaxResults", "WebApps");

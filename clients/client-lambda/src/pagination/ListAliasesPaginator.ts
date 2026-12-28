@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import { ListAliasesCommand, ListAliasesCommandInput, ListAliasesCommandOutput } from "../commands/ListAliasesCommand";
 import { LambdaClient } from "../LambdaClient";
@@ -13,8 +13,9 @@ export const paginateListAliases: (
   config: LambdaPaginationConfiguration,
   input: ListAliasesCommandInput,
   ...rest: any[]
-) => Paginator<ListAliasesCommandOutput> = createPaginator<
+) => ItemsPaginator<ListAliasesCommandOutput, NonNullable<ListAliasesCommandOutput["Aliases"]>[number]> = createPaginator<
   LambdaPaginationConfiguration,
   ListAliasesCommandInput,
-  ListAliasesCommandOutput
->(LambdaClient, ListAliasesCommand, "Marker", "NextMarker", "MaxItems");
+  ListAliasesCommandOutput,
+  NonNullable<ListAliasesCommandOutput["Aliases"]>[number]
+>(LambdaClient, ListAliasesCommand, "Marker", "NextMarker", "MaxItems", "Aliases");

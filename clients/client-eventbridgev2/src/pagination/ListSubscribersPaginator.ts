@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListSubscribersCommand,
@@ -17,8 +17,9 @@ export const paginateListSubscribers: (
   config: EventBridgeV2PaginationConfiguration,
   input: ListSubscribersCommandInput,
   ...rest: any[]
-) => Paginator<ListSubscribersCommandOutput> = createPaginator<
+) => ItemsPaginator<ListSubscribersCommandOutput, NonNullable<ListSubscribersCommandOutput["Subscribers"]>[number]> = createPaginator<
   EventBridgeV2PaginationConfiguration,
   ListSubscribersCommandInput,
-  ListSubscribersCommandOutput
->(EventBridgeV2Client, ListSubscribersCommand, "NextToken", "NextToken", "MaxResults");
+  ListSubscribersCommandOutput,
+  NonNullable<ListSubscribersCommandOutput["Subscribers"]>[number]
+>(EventBridgeV2Client, ListSubscribersCommand, "NextToken", "NextToken", "MaxResults", "Subscribers");

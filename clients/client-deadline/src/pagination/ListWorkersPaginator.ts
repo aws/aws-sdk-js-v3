@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import { ListWorkersCommand, ListWorkersCommandInput, ListWorkersCommandOutput } from "../commands/ListWorkersCommand";
 import { DeadlineClient } from "../DeadlineClient";
@@ -13,8 +13,9 @@ export const paginateListWorkers: (
   config: DeadlinePaginationConfiguration,
   input: ListWorkersCommandInput,
   ...rest: any[]
-) => Paginator<ListWorkersCommandOutput> = createPaginator<
+) => ItemsPaginator<ListWorkersCommandOutput, NonNullable<ListWorkersCommandOutput["workers"]>[number]> = createPaginator<
   DeadlinePaginationConfiguration,
   ListWorkersCommandInput,
-  ListWorkersCommandOutput
->(DeadlineClient, ListWorkersCommand, "nextToken", "nextToken", "maxResults");
+  ListWorkersCommandOutput,
+  NonNullable<ListWorkersCommandOutput["workers"]>[number]
+>(DeadlineClient, ListWorkersCommand, "nextToken", "nextToken", "maxResults", "workers");

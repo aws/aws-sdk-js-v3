@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import { BedrockClient } from "../BedrockClient";
 import {
@@ -17,8 +17,9 @@ export const paginateListEnforcedGuardrailsConfiguration: (
   config: BedrockPaginationConfiguration,
   input: ListEnforcedGuardrailsConfigurationCommandInput,
   ...rest: any[]
-) => Paginator<ListEnforcedGuardrailsConfigurationCommandOutput> = createPaginator<
+) => ItemsPaginator<ListEnforcedGuardrailsConfigurationCommandOutput, NonNullable<ListEnforcedGuardrailsConfigurationCommandOutput["guardrailsConfig"]>[number]> = createPaginator<
   BedrockPaginationConfiguration,
   ListEnforcedGuardrailsConfigurationCommandInput,
-  ListEnforcedGuardrailsConfigurationCommandOutput
->(BedrockClient, ListEnforcedGuardrailsConfigurationCommand, "nextToken", "nextToken", "");
+  ListEnforcedGuardrailsConfigurationCommandOutput,
+  NonNullable<ListEnforcedGuardrailsConfigurationCommandOutput["guardrailsConfig"]>[number]
+>(BedrockClient, ListEnforcedGuardrailsConfigurationCommand, "nextToken", "nextToken", "", "guardrailsConfig");

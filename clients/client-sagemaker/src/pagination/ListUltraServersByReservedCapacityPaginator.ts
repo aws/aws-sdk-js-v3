@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListUltraServersByReservedCapacityCommand,
@@ -17,8 +17,9 @@ export const paginateListUltraServersByReservedCapacity: (
   config: SageMakerPaginationConfiguration,
   input: ListUltraServersByReservedCapacityCommandInput,
   ...rest: any[]
-) => Paginator<ListUltraServersByReservedCapacityCommandOutput> = createPaginator<
+) => ItemsPaginator<ListUltraServersByReservedCapacityCommandOutput, NonNullable<ListUltraServersByReservedCapacityCommandOutput["UltraServers"]>[number]> = createPaginator<
   SageMakerPaginationConfiguration,
   ListUltraServersByReservedCapacityCommandInput,
-  ListUltraServersByReservedCapacityCommandOutput
->(SageMakerClient, ListUltraServersByReservedCapacityCommand, "NextToken", "NextToken", "MaxResults");
+  ListUltraServersByReservedCapacityCommandOutput,
+  NonNullable<ListUltraServersByReservedCapacityCommandOutput["UltraServers"]>[number]
+>(SageMakerClient, ListUltraServersByReservedCapacityCommand, "NextToken", "NextToken", "MaxResults", "UltraServers");

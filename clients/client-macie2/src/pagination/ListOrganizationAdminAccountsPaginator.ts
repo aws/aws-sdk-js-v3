@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListOrganizationAdminAccountsCommand,
@@ -17,8 +17,9 @@ export const paginateListOrganizationAdminAccounts: (
   config: Macie2PaginationConfiguration,
   input: ListOrganizationAdminAccountsCommandInput,
   ...rest: any[]
-) => Paginator<ListOrganizationAdminAccountsCommandOutput> = createPaginator<
+) => ItemsPaginator<ListOrganizationAdminAccountsCommandOutput, NonNullable<ListOrganizationAdminAccountsCommandOutput["adminAccounts"]>[number]> = createPaginator<
   Macie2PaginationConfiguration,
   ListOrganizationAdminAccountsCommandInput,
-  ListOrganizationAdminAccountsCommandOutput
->(Macie2Client, ListOrganizationAdminAccountsCommand, "nextToken", "nextToken", "maxResults");
+  ListOrganizationAdminAccountsCommandOutput,
+  NonNullable<ListOrganizationAdminAccountsCommandOutput["adminAccounts"]>[number]
+>(Macie2Client, ListOrganizationAdminAccountsCommand, "nextToken", "nextToken", "maxResults", "adminAccounts");

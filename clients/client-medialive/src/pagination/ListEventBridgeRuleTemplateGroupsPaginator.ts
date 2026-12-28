@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListEventBridgeRuleTemplateGroupsCommand,
@@ -17,8 +17,9 @@ export const paginateListEventBridgeRuleTemplateGroups: (
   config: MediaLivePaginationConfiguration,
   input: ListEventBridgeRuleTemplateGroupsCommandInput,
   ...rest: any[]
-) => Paginator<ListEventBridgeRuleTemplateGroupsCommandOutput> = createPaginator<
+) => ItemsPaginator<ListEventBridgeRuleTemplateGroupsCommandOutput, NonNullable<ListEventBridgeRuleTemplateGroupsCommandOutput["EventBridgeRuleTemplateGroups"]>[number]> = createPaginator<
   MediaLivePaginationConfiguration,
   ListEventBridgeRuleTemplateGroupsCommandInput,
-  ListEventBridgeRuleTemplateGroupsCommandOutput
->(MediaLiveClient, ListEventBridgeRuleTemplateGroupsCommand, "NextToken", "NextToken", "MaxResults");
+  ListEventBridgeRuleTemplateGroupsCommandOutput,
+  NonNullable<ListEventBridgeRuleTemplateGroupsCommandOutput["EventBridgeRuleTemplateGroups"]>[number]
+>(MediaLiveClient, ListEventBridgeRuleTemplateGroupsCommand, "NextToken", "NextToken", "MaxResults", "EventBridgeRuleTemplateGroups");

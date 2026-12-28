@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListApplicationAccessScopesCommand,
@@ -17,8 +17,9 @@ export const paginateListApplicationAccessScopes: (
   config: SSOAdminPaginationConfiguration,
   input: ListApplicationAccessScopesCommandInput,
   ...rest: any[]
-) => Paginator<ListApplicationAccessScopesCommandOutput> = createPaginator<
+) => ItemsPaginator<ListApplicationAccessScopesCommandOutput, NonNullable<ListApplicationAccessScopesCommandOutput["Scopes"]>[number]> = createPaginator<
   SSOAdminPaginationConfiguration,
   ListApplicationAccessScopesCommandInput,
-  ListApplicationAccessScopesCommandOutput
->(SSOAdminClient, ListApplicationAccessScopesCommand, "NextToken", "NextToken", "MaxResults");
+  ListApplicationAccessScopesCommandOutput,
+  NonNullable<ListApplicationAccessScopesCommandOutput["Scopes"]>[number]
+>(SSOAdminClient, ListApplicationAccessScopesCommand, "NextToken", "NextToken", "MaxResults", "Scopes");

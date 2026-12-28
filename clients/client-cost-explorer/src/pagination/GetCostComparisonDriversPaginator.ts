@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   GetCostComparisonDriversCommand,
@@ -17,8 +17,9 @@ export const paginateGetCostComparisonDrivers: (
   config: CostExplorerPaginationConfiguration,
   input: GetCostComparisonDriversCommandInput,
   ...rest: any[]
-) => Paginator<GetCostComparisonDriversCommandOutput> = createPaginator<
+) => ItemsPaginator<GetCostComparisonDriversCommandOutput, NonNullable<GetCostComparisonDriversCommandOutput["CostComparisonDrivers"]>[number]> = createPaginator<
   CostExplorerPaginationConfiguration,
   GetCostComparisonDriversCommandInput,
-  GetCostComparisonDriversCommandOutput
->(CostExplorerClient, GetCostComparisonDriversCommand, "NextPageToken", "NextPageToken", "MaxResults");
+  GetCostComparisonDriversCommandOutput,
+  NonNullable<GetCostComparisonDriversCommandOutput["CostComparisonDrivers"]>[number]
+>(CostExplorerClient, GetCostComparisonDriversCommand, "NextPageToken", "NextPageToken", "MaxResults", "CostComparisonDrivers");

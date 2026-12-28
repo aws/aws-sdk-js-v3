@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListComputationModelResolveToResourcesCommand,
@@ -17,8 +17,9 @@ export const paginateListComputationModelResolveToResources: (
   config: IoTSiteWisePaginationConfiguration,
   input: ListComputationModelResolveToResourcesCommandInput,
   ...rest: any[]
-) => Paginator<ListComputationModelResolveToResourcesCommandOutput> = createPaginator<
+) => ItemsPaginator<ListComputationModelResolveToResourcesCommandOutput, NonNullable<ListComputationModelResolveToResourcesCommandOutput["computationModelResolveToResourceSummaries"]>[number]> = createPaginator<
   IoTSiteWisePaginationConfiguration,
   ListComputationModelResolveToResourcesCommandInput,
-  ListComputationModelResolveToResourcesCommandOutput
->(IoTSiteWiseClient, ListComputationModelResolveToResourcesCommand, "nextToken", "nextToken", "maxResults");
+  ListComputationModelResolveToResourcesCommandOutput,
+  NonNullable<ListComputationModelResolveToResourcesCommandOutput["computationModelResolveToResourceSummaries"]>[number]
+>(IoTSiteWiseClient, ListComputationModelResolveToResourcesCommand, "nextToken", "nextToken", "maxResults", "computationModelResolveToResourceSummaries");

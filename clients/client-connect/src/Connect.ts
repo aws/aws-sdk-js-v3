@@ -2,6 +2,7 @@
 import { createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
   Paginator,
@@ -9912,7 +9913,7 @@ export interface Connect {
   paginateListAgentStatuses(
     args: ListAgentStatusesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListAgentStatusesCommandOutput>;
+  ): ItemsPaginator<ListAgentStatusesCommandOutput, NonNullable<ListAgentStatusesCommandOutput["AgentStatusSummaryList"]>[number]>;
 
   /**
    * @see {@link ListAnalyticsDashboardsCommand}
@@ -9923,7 +9924,7 @@ export interface Connect {
   paginateListAnalyticsDashboards(
     args: ListAnalyticsDashboardsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListAnalyticsDashboardsCommandOutput>;
+  ): ItemsPaginator<ListAnalyticsDashboardsCommandOutput, NonNullable<ListAnalyticsDashboardsCommandOutput["DashboardSummaryList"]>[number]>;
 
   /**
    * @see {@link ListAnalyticsWidgetsCommand}
@@ -9934,7 +9935,7 @@ export interface Connect {
   paginateListAnalyticsWidgets(
     args: ListAnalyticsWidgetsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListAnalyticsWidgetsCommandOutput>;
+  ): ItemsPaginator<ListAnalyticsWidgetsCommandOutput, NonNullable<ListAnalyticsWidgetsCommandOutput["WidgetSummaryList"]>[number]>;
 
   /**
    * @see {@link ListApprovedOriginsCommand}
@@ -9945,7 +9946,7 @@ export interface Connect {
   paginateListApprovedOrigins(
     args: ListApprovedOriginsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListApprovedOriginsCommandOutput>;
+  ): ItemsPaginator<ListApprovedOriginsCommandOutput, NonNullable<ListApprovedOriginsCommandOutput["Origins"]>[number]>;
 
   /**
    * @see {@link ListAttachedFilesConfigurationsCommand}
@@ -9956,7 +9957,7 @@ export interface Connect {
   paginateListAttachedFilesConfigurations(
     args: ListAttachedFilesConfigurationsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListAttachedFilesConfigurationsCommandOutput>;
+  ): ItemsPaginator<ListAttachedFilesConfigurationsCommandOutput, NonNullable<ListAttachedFilesConfigurationsCommandOutput["AttachedFilesConfigurations"]>[number]>;
 
   /**
    * @see {@link ListAuthenticationProfilesCommand}
@@ -9967,7 +9968,7 @@ export interface Connect {
   paginateListAuthenticationProfiles(
     args: ListAuthenticationProfilesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListAuthenticationProfilesCommandOutput>;
+  ): ItemsPaginator<ListAuthenticationProfilesCommandOutput, NonNullable<ListAuthenticationProfilesCommandOutput["AuthenticationProfileSummaryList"]>[number]>;
 
   /**
    * @see {@link ListBotsCommand}
@@ -9978,7 +9979,7 @@ export interface Connect {
   paginateListBots(
     args: ListBotsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListBotsCommandOutput>;
+  ): ItemsPaginator<ListBotsCommandOutput, NonNullable<ListBotsCommandOutput["LexBots"]>[number]>;
 
   /**
    * @see {@link ListChildHoursOfOperationsCommand}
@@ -9989,7 +9990,7 @@ export interface Connect {
   paginateListChildHoursOfOperations(
     args: ListChildHoursOfOperationsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListChildHoursOfOperationsCommandOutput>;
+  ): ItemsPaginator<ListChildHoursOfOperationsCommandOutput, NonNullable<ListChildHoursOfOperationsCommandOutput["ChildHoursOfOperationsSummaryList"]>[number]>;
 
   /**
    * @see {@link ListContactEvaluationsCommand}
@@ -10000,7 +10001,7 @@ export interface Connect {
   paginateListContactEvaluations(
     args: ListContactEvaluationsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListContactEvaluationsCommandOutput>;
+  ): ItemsPaginator<ListContactEvaluationsCommandOutput, NonNullable<ListContactEvaluationsCommandOutput["EvaluationSummaryList"]>[number]>;
 
   /**
    * @see {@link ListContactFlowAliasesCommand}
@@ -10011,7 +10012,7 @@ export interface Connect {
   paginateListContactFlowAliases(
     args: ListContactFlowAliasesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListContactFlowAliasesCommandOutput>;
+  ): ItemsPaginator<ListContactFlowAliasesCommandOutput, NonNullable<ListContactFlowAliasesCommandOutput["ContactFlowAliasSummaryList"]>[number]>;
 
   /**
    * @see {@link ListContactFlowModuleAliasesCommand}
@@ -10022,7 +10023,7 @@ export interface Connect {
   paginateListContactFlowModuleAliases(
     args: ListContactFlowModuleAliasesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListContactFlowModuleAliasesCommandOutput>;
+  ): ItemsPaginator<ListContactFlowModuleAliasesCommandOutput, NonNullable<ListContactFlowModuleAliasesCommandOutput["ContactFlowModuleAliasSummaryList"]>[number]>;
 
   /**
    * @see {@link ListContactFlowModulesCommand}
@@ -10033,7 +10034,7 @@ export interface Connect {
   paginateListContactFlowModules(
     args: ListContactFlowModulesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListContactFlowModulesCommandOutput>;
+  ): ItemsPaginator<ListContactFlowModulesCommandOutput, NonNullable<ListContactFlowModulesCommandOutput["ContactFlowModulesSummaryList"]>[number]>;
 
   /**
    * @see {@link ListContactFlowModuleVersionsCommand}
@@ -10044,7 +10045,7 @@ export interface Connect {
   paginateListContactFlowModuleVersions(
     args: ListContactFlowModuleVersionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListContactFlowModuleVersionsCommandOutput>;
+  ): ItemsPaginator<ListContactFlowModuleVersionsCommandOutput, NonNullable<ListContactFlowModuleVersionsCommandOutput["ContactFlowModuleVersionSummaryList"]>[number]>;
 
   /**
    * @see {@link ListContactFlowsCommand}
@@ -10055,7 +10056,7 @@ export interface Connect {
   paginateListContactFlows(
     args: ListContactFlowsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListContactFlowsCommandOutput>;
+  ): ItemsPaginator<ListContactFlowsCommandOutput, NonNullable<ListContactFlowsCommandOutput["ContactFlowSummaryList"]>[number]>;
 
   /**
    * @see {@link ListContactFlowVersionsCommand}
@@ -10066,7 +10067,7 @@ export interface Connect {
   paginateListContactFlowVersions(
     args: ListContactFlowVersionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListContactFlowVersionsCommandOutput>;
+  ): ItemsPaginator<ListContactFlowVersionsCommandOutput, NonNullable<ListContactFlowVersionsCommandOutput["ContactFlowVersionSummaryList"]>[number]>;
 
   /**
    * @see {@link ListContactReferencesCommand}
@@ -10077,7 +10078,7 @@ export interface Connect {
   paginateListContactReferences(
     args: ListContactReferencesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListContactReferencesCommandOutput>;
+  ): ItemsPaginator<ListContactReferencesCommandOutput, NonNullable<ListContactReferencesCommandOutput["ReferenceSummaryList"]>[number]>;
 
   /**
    * @see {@link ListDataTableAttributesCommand}
@@ -10088,7 +10089,7 @@ export interface Connect {
   paginateListDataTableAttributes(
     args: ListDataTableAttributesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListDataTableAttributesCommandOutput>;
+  ): ItemsPaginator<ListDataTableAttributesCommandOutput, NonNullable<ListDataTableAttributesCommandOutput["Attributes"]>[number]>;
 
   /**
    * @see {@link ListDataTablePrimaryValuesCommand}
@@ -10099,7 +10100,7 @@ export interface Connect {
   paginateListDataTablePrimaryValues(
     args: ListDataTablePrimaryValuesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListDataTablePrimaryValuesCommandOutput>;
+  ): ItemsPaginator<ListDataTablePrimaryValuesCommandOutput, NonNullable<ListDataTablePrimaryValuesCommandOutput["PrimaryValuesList"]>[number]>;
 
   /**
    * @see {@link ListDataTablesCommand}
@@ -10110,7 +10111,7 @@ export interface Connect {
   paginateListDataTables(
     args: ListDataTablesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListDataTablesCommandOutput>;
+  ): ItemsPaginator<ListDataTablesCommandOutput, NonNullable<ListDataTablesCommandOutput["DataTableSummaryList"]>[number]>;
 
   /**
    * @see {@link ListDataTableValuesCommand}
@@ -10121,7 +10122,7 @@ export interface Connect {
   paginateListDataTableValues(
     args: ListDataTableValuesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListDataTableValuesCommandOutput>;
+  ): ItemsPaginator<ListDataTableValuesCommandOutput, NonNullable<ListDataTableValuesCommandOutput["Values"]>[number]>;
 
   /**
    * @see {@link ListDefaultVocabulariesCommand}
@@ -10132,7 +10133,7 @@ export interface Connect {
   paginateListDefaultVocabularies(
     args: ListDefaultVocabulariesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListDefaultVocabulariesCommandOutput>;
+  ): ItemsPaginator<ListDefaultVocabulariesCommandOutput, NonNullable<ListDefaultVocabulariesCommandOutput["DefaultVocabularyList"]>[number]>;
 
   /**
    * @see {@link ListEntitySecurityProfilesCommand}
@@ -10143,7 +10144,7 @@ export interface Connect {
   paginateListEntitySecurityProfiles(
     args: ListEntitySecurityProfilesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListEntitySecurityProfilesCommandOutput>;
+  ): ItemsPaginator<ListEntitySecurityProfilesCommandOutput, NonNullable<ListEntitySecurityProfilesCommandOutput["SecurityProfiles"]>[number]>;
 
   /**
    * @see {@link ListEvaluationFormAIVersionsCommand}
@@ -10154,7 +10155,7 @@ export interface Connect {
   paginateListEvaluationFormAIVersions(
     args: ListEvaluationFormAIVersionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListEvaluationFormAIVersionsCommandOutput>;
+  ): ItemsPaginator<ListEvaluationFormAIVersionsCommandOutput, NonNullable<ListEvaluationFormAIVersionsCommandOutput["AIVersionSummaries"]>[number]>;
 
   /**
    * @see {@link ListEvaluationFormsCommand}
@@ -10165,7 +10166,7 @@ export interface Connect {
   paginateListEvaluationForms(
     args: ListEvaluationFormsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListEvaluationFormsCommandOutput>;
+  ): ItemsPaginator<ListEvaluationFormsCommandOutput, NonNullable<ListEvaluationFormsCommandOutput["EvaluationFormSummaryList"]>[number]>;
 
   /**
    * @see {@link ListEvaluationFormVersionsCommand}
@@ -10176,7 +10177,7 @@ export interface Connect {
   paginateListEvaluationFormVersions(
     args: ListEvaluationFormVersionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListEvaluationFormVersionsCommandOutput>;
+  ): ItemsPaginator<ListEvaluationFormVersionsCommandOutput, NonNullable<ListEvaluationFormVersionsCommandOutput["EvaluationFormVersionSummaryList"]>[number]>;
 
   /**
    * @see {@link ListExtractionDefinitionsCommand}
@@ -10187,7 +10188,7 @@ export interface Connect {
   paginateListExtractionDefinitions(
     args: ListExtractionDefinitionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListExtractionDefinitionsCommandOutput>;
+  ): ItemsPaginator<ListExtractionDefinitionsCommandOutput, NonNullable<ListExtractionDefinitionsCommandOutput["ExtractionDefinitionSummaryList"]>[number]>;
 
   /**
    * @see {@link ListFlowAssociationsCommand}
@@ -10198,7 +10199,7 @@ export interface Connect {
   paginateListFlowAssociations(
     args: ListFlowAssociationsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListFlowAssociationsCommandOutput>;
+  ): ItemsPaginator<ListFlowAssociationsCommandOutput, NonNullable<ListFlowAssociationsCommandOutput["FlowAssociationSummaryList"]>[number]>;
 
   /**
    * @see {@link ListHoursOfOperationOverridesCommand}
@@ -10209,7 +10210,7 @@ export interface Connect {
   paginateListHoursOfOperationOverrides(
     args: ListHoursOfOperationOverridesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListHoursOfOperationOverridesCommandOutput>;
+  ): ItemsPaginator<ListHoursOfOperationOverridesCommandOutput, NonNullable<ListHoursOfOperationOverridesCommandOutput["HoursOfOperationOverrideList"]>[number]>;
 
   /**
    * @see {@link ListHoursOfOperationsCommand}
@@ -10220,7 +10221,7 @@ export interface Connect {
   paginateListHoursOfOperations(
     args: ListHoursOfOperationsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListHoursOfOperationsCommandOutput>;
+  ): ItemsPaginator<ListHoursOfOperationsCommandOutput, NonNullable<ListHoursOfOperationsCommandOutput["HoursOfOperationSummaryList"]>[number]>;
 
   /**
    * @see {@link ListInstanceAttributesCommand}
@@ -10231,7 +10232,7 @@ export interface Connect {
   paginateListInstanceAttributes(
     args: ListInstanceAttributesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListInstanceAttributesCommandOutput>;
+  ): ItemsPaginator<ListInstanceAttributesCommandOutput, NonNullable<ListInstanceAttributesCommandOutput["Attributes"]>[number]>;
 
   /**
    * @see {@link ListInstancesCommand}
@@ -10242,7 +10243,7 @@ export interface Connect {
   paginateListInstances(
     args?: ListInstancesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListInstancesCommandOutput>;
+  ): ItemsPaginator<ListInstancesCommandOutput, NonNullable<ListInstancesCommandOutput["InstanceSummaryList"]>[number]>;
 
   /**
    * @see {@link ListInstanceStorageConfigsCommand}
@@ -10253,7 +10254,7 @@ export interface Connect {
   paginateListInstanceStorageConfigs(
     args: ListInstanceStorageConfigsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListInstanceStorageConfigsCommandOutput>;
+  ): ItemsPaginator<ListInstanceStorageConfigsCommandOutput, NonNullable<ListInstanceStorageConfigsCommandOutput["StorageConfigs"]>[number]>;
 
   /**
    * @see {@link ListIntegrationAssociationsCommand}
@@ -10264,7 +10265,7 @@ export interface Connect {
   paginateListIntegrationAssociations(
     args: ListIntegrationAssociationsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListIntegrationAssociationsCommandOutput>;
+  ): ItemsPaginator<ListIntegrationAssociationsCommandOutput, NonNullable<ListIntegrationAssociationsCommandOutput["IntegrationAssociationSummaryList"]>[number]>;
 
   /**
    * @see {@link ListLambdaFunctionsCommand}
@@ -10275,7 +10276,7 @@ export interface Connect {
   paginateListLambdaFunctions(
     args: ListLambdaFunctionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListLambdaFunctionsCommandOutput>;
+  ): ItemsPaginator<ListLambdaFunctionsCommandOutput, NonNullable<ListLambdaFunctionsCommandOutput["LambdaFunctions"]>[number]>;
 
   /**
    * @see {@link ListLexBotsCommand}
@@ -10286,7 +10287,7 @@ export interface Connect {
   paginateListLexBots(
     args: ListLexBotsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListLexBotsCommandOutput>;
+  ): ItemsPaginator<ListLexBotsCommandOutput, NonNullable<ListLexBotsCommandOutput["LexBots"]>[number]>;
 
   /**
    * @see {@link ListMetricsCommand}
@@ -10297,7 +10298,7 @@ export interface Connect {
   paginateListMetrics(
     args: ListMetricsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListMetricsCommandOutput>;
+  ): ItemsPaginator<ListMetricsCommandOutput, NonNullable<ListMetricsCommandOutput["MetricSummaryList"]>[number]>;
 
   /**
    * @see {@link ListPhoneNumbersCommand}
@@ -10308,7 +10309,7 @@ export interface Connect {
   paginateListPhoneNumbers(
     args: ListPhoneNumbersCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListPhoneNumbersCommandOutput>;
+  ): ItemsPaginator<ListPhoneNumbersCommandOutput, NonNullable<ListPhoneNumbersCommandOutput["PhoneNumberSummaryList"]>[number]>;
 
   /**
    * @see {@link ListPhoneNumbersV2Command}
@@ -10319,7 +10320,7 @@ export interface Connect {
   paginateListPhoneNumbersV2(
     args?: ListPhoneNumbersV2CommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListPhoneNumbersV2CommandOutput>;
+  ): ItemsPaginator<ListPhoneNumbersV2CommandOutput, NonNullable<ListPhoneNumbersV2CommandOutput["ListPhoneNumbersSummaryList"]>[number]>;
 
   /**
    * @see {@link ListPredefinedAttributesCommand}
@@ -10330,7 +10331,7 @@ export interface Connect {
   paginateListPredefinedAttributes(
     args: ListPredefinedAttributesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListPredefinedAttributesCommandOutput>;
+  ): ItemsPaginator<ListPredefinedAttributesCommandOutput, NonNullable<ListPredefinedAttributesCommandOutput["PredefinedAttributeSummaryList"]>[number]>;
 
   /**
    * @see {@link ListPromptsCommand}
@@ -10341,7 +10342,7 @@ export interface Connect {
   paginateListPrompts(
     args: ListPromptsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListPromptsCommandOutput>;
+  ): ItemsPaginator<ListPromptsCommandOutput, NonNullable<ListPromptsCommandOutput["PromptSummaryList"]>[number]>;
 
   /**
    * @see {@link ListQueueQuickConnectsCommand}
@@ -10352,7 +10353,7 @@ export interface Connect {
   paginateListQueueQuickConnects(
     args: ListQueueQuickConnectsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListQueueQuickConnectsCommandOutput>;
+  ): ItemsPaginator<ListQueueQuickConnectsCommandOutput, NonNullable<ListQueueQuickConnectsCommandOutput["QuickConnectSummaryList"]>[number]>;
 
   /**
    * @see {@link ListQueuesCommand}
@@ -10363,7 +10364,7 @@ export interface Connect {
   paginateListQueues(
     args: ListQueuesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListQueuesCommandOutput>;
+  ): ItemsPaginator<ListQueuesCommandOutput, NonNullable<ListQueuesCommandOutput["QueueSummaryList"]>[number]>;
 
   /**
    * @see {@link ListQuickConnectsCommand}
@@ -10374,7 +10375,7 @@ export interface Connect {
   paginateListQuickConnects(
     args: ListQuickConnectsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListQuickConnectsCommandOutput>;
+  ): ItemsPaginator<ListQuickConnectsCommandOutput, NonNullable<ListQuickConnectsCommandOutput["QuickConnectSummaryList"]>[number]>;
 
   /**
    * @see {@link ListRealtimeContactAnalysisSegmentsV2Command}
@@ -10396,7 +10397,7 @@ export interface Connect {
   paginateListReplicationFindings(
     args: ListReplicationFindingsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListReplicationFindingsCommandOutput>;
+  ): ItemsPaginator<ListReplicationFindingsCommandOutput, NonNullable<ListReplicationFindingsCommandOutput["ReplicationFindingsList"]>[number]>;
 
   /**
    * @see {@link ListRoutingProfileManualAssignmentQueuesCommand}
@@ -10407,7 +10408,7 @@ export interface Connect {
   paginateListRoutingProfileManualAssignmentQueues(
     args: ListRoutingProfileManualAssignmentQueuesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListRoutingProfileManualAssignmentQueuesCommandOutput>;
+  ): ItemsPaginator<ListRoutingProfileManualAssignmentQueuesCommandOutput, NonNullable<ListRoutingProfileManualAssignmentQueuesCommandOutput["RoutingProfileManualAssignmentQueueConfigSummaryList"]>[number]>;
 
   /**
    * @see {@link ListRoutingProfileQueuesCommand}
@@ -10418,7 +10419,7 @@ export interface Connect {
   paginateListRoutingProfileQueues(
     args: ListRoutingProfileQueuesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListRoutingProfileQueuesCommandOutput>;
+  ): ItemsPaginator<ListRoutingProfileQueuesCommandOutput, NonNullable<ListRoutingProfileQueuesCommandOutput["RoutingProfileQueueConfigSummaryList"]>[number]>;
 
   /**
    * @see {@link ListRoutingProfilesCommand}
@@ -10429,7 +10430,7 @@ export interface Connect {
   paginateListRoutingProfiles(
     args: ListRoutingProfilesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListRoutingProfilesCommandOutput>;
+  ): ItemsPaginator<ListRoutingProfilesCommandOutput, NonNullable<ListRoutingProfilesCommandOutput["RoutingProfileSummaryList"]>[number]>;
 
   /**
    * @see {@link ListRulesCommand}
@@ -10440,7 +10441,7 @@ export interface Connect {
   paginateListRules(
     args: ListRulesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListRulesCommandOutput>;
+  ): ItemsPaginator<ListRulesCommandOutput, NonNullable<ListRulesCommandOutput["RuleSummaryList"]>[number]>;
 
   /**
    * @see {@link ListSecurityKeysCommand}
@@ -10451,7 +10452,7 @@ export interface Connect {
   paginateListSecurityKeys(
     args: ListSecurityKeysCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListSecurityKeysCommandOutput>;
+  ): ItemsPaginator<ListSecurityKeysCommandOutput, NonNullable<ListSecurityKeysCommandOutput["SecurityKeys"]>[number]>;
 
   /**
    * @see {@link ListSecurityProfileAIAgentsCommand}
@@ -10462,7 +10463,7 @@ export interface Connect {
   paginateListSecurityProfileAIAgents(
     args: ListSecurityProfileAIAgentsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListSecurityProfileAIAgentsCommandOutput>;
+  ): ItemsPaginator<ListSecurityProfileAIAgentsCommandOutput, NonNullable<ListSecurityProfileAIAgentsCommandOutput["AllowedAIAgents"]>[number]>;
 
   /**
    * @see {@link ListSecurityProfileApplicationsCommand}
@@ -10473,7 +10474,7 @@ export interface Connect {
   paginateListSecurityProfileApplications(
     args: ListSecurityProfileApplicationsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListSecurityProfileApplicationsCommandOutput>;
+  ): ItemsPaginator<ListSecurityProfileApplicationsCommandOutput, NonNullable<ListSecurityProfileApplicationsCommandOutput["Applications"]>[number]>;
 
   /**
    * @see {@link ListSecurityProfileFlowModulesCommand}
@@ -10484,7 +10485,7 @@ export interface Connect {
   paginateListSecurityProfileFlowModules(
     args: ListSecurityProfileFlowModulesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListSecurityProfileFlowModulesCommandOutput>;
+  ): ItemsPaginator<ListSecurityProfileFlowModulesCommandOutput, NonNullable<ListSecurityProfileFlowModulesCommandOutput["AllowedFlowModules"]>[number]>;
 
   /**
    * @see {@link ListSecurityProfilePermissionsCommand}
@@ -10495,7 +10496,7 @@ export interface Connect {
   paginateListSecurityProfilePermissions(
     args: ListSecurityProfilePermissionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListSecurityProfilePermissionsCommandOutput>;
+  ): ItemsPaginator<ListSecurityProfilePermissionsCommandOutput, NonNullable<ListSecurityProfilePermissionsCommandOutput["Permissions"]>[number]>;
 
   /**
    * @see {@link ListSecurityProfilesCommand}
@@ -10506,7 +10507,7 @@ export interface Connect {
   paginateListSecurityProfiles(
     args: ListSecurityProfilesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListSecurityProfilesCommandOutput>;
+  ): ItemsPaginator<ListSecurityProfilesCommandOutput, NonNullable<ListSecurityProfilesCommandOutput["SecurityProfileSummaryList"]>[number]>;
 
   /**
    * @see {@link ListTaskTemplatesCommand}
@@ -10517,7 +10518,7 @@ export interface Connect {
   paginateListTaskTemplates(
     args: ListTaskTemplatesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListTaskTemplatesCommandOutput>;
+  ): ItemsPaginator<ListTaskTemplatesCommandOutput, NonNullable<ListTaskTemplatesCommandOutput["TaskTemplates"]>[number]>;
 
   /**
    * @see {@link ListTestCasesCommand}
@@ -10528,7 +10529,7 @@ export interface Connect {
   paginateListTestCases(
     args: ListTestCasesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListTestCasesCommandOutput>;
+  ): ItemsPaginator<ListTestCasesCommandOutput, NonNullable<ListTestCasesCommandOutput["TestCaseSummaryList"]>[number]>;
 
   /**
    * @see {@link ListTrafficDistributionGroupsCommand}
@@ -10539,7 +10540,7 @@ export interface Connect {
   paginateListTrafficDistributionGroups(
     args?: ListTrafficDistributionGroupsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListTrafficDistributionGroupsCommandOutput>;
+  ): ItemsPaginator<ListTrafficDistributionGroupsCommandOutput, NonNullable<ListTrafficDistributionGroupsCommandOutput["TrafficDistributionGroupSummaryList"]>[number]>;
 
   /**
    * @see {@link ListTrafficDistributionGroupUsersCommand}
@@ -10550,7 +10551,7 @@ export interface Connect {
   paginateListTrafficDistributionGroupUsers(
     args: ListTrafficDistributionGroupUsersCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListTrafficDistributionGroupUsersCommandOutput>;
+  ): ItemsPaginator<ListTrafficDistributionGroupUsersCommandOutput, NonNullable<ListTrafficDistributionGroupUsersCommandOutput["TrafficDistributionGroupUserSummaryList"]>[number]>;
 
   /**
    * @see {@link ListUseCasesCommand}
@@ -10561,7 +10562,7 @@ export interface Connect {
   paginateListUseCases(
     args: ListUseCasesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListUseCasesCommandOutput>;
+  ): ItemsPaginator<ListUseCasesCommandOutput, NonNullable<ListUseCasesCommandOutput["UseCaseSummaryList"]>[number]>;
 
   /**
    * @see {@link ListUserHierarchyGroupsCommand}
@@ -10572,7 +10573,7 @@ export interface Connect {
   paginateListUserHierarchyGroups(
     args: ListUserHierarchyGroupsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListUserHierarchyGroupsCommandOutput>;
+  ): ItemsPaginator<ListUserHierarchyGroupsCommandOutput, NonNullable<ListUserHierarchyGroupsCommandOutput["UserHierarchyGroupSummaryList"]>[number]>;
 
   /**
    * @see {@link ListUserProficienciesCommand}
@@ -10583,7 +10584,7 @@ export interface Connect {
   paginateListUserProficiencies(
     args: ListUserProficienciesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListUserProficienciesCommandOutput>;
+  ): ItemsPaginator<ListUserProficienciesCommandOutput, NonNullable<ListUserProficienciesCommandOutput["UserProficiencyList"]>[number]>;
 
   /**
    * @see {@link ListUsersCommand}
@@ -10594,7 +10595,7 @@ export interface Connect {
   paginateListUsers(
     args: ListUsersCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListUsersCommandOutput>;
+  ): ItemsPaginator<ListUsersCommandOutput, NonNullable<ListUsersCommandOutput["UserSummaryList"]>[number]>;
 
   /**
    * @see {@link ListViewsCommand}
@@ -10605,7 +10606,7 @@ export interface Connect {
   paginateListViews(
     args: ListViewsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListViewsCommandOutput>;
+  ): ItemsPaginator<ListViewsCommandOutput, NonNullable<ListViewsCommandOutput["ViewsSummaryList"]>[number]>;
 
   /**
    * @see {@link ListViewVersionsCommand}
@@ -10616,7 +10617,7 @@ export interface Connect {
   paginateListViewVersions(
     args: ListViewVersionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListViewVersionsCommandOutput>;
+  ): ItemsPaginator<ListViewVersionsCommandOutput, NonNullable<ListViewVersionsCommandOutput["ViewVersionSummaryList"]>[number]>;
 
   /**
    * @see {@link ListWorkspacePagesCommand}
@@ -10627,7 +10628,7 @@ export interface Connect {
   paginateListWorkspacePages(
     args: ListWorkspacePagesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListWorkspacePagesCommandOutput>;
+  ): ItemsPaginator<ListWorkspacePagesCommandOutput, NonNullable<ListWorkspacePagesCommandOutput["WorkspacePageList"]>[number]>;
 
   /**
    * @see {@link ListWorkspacesCommand}
@@ -10638,7 +10639,7 @@ export interface Connect {
   paginateListWorkspaces(
     args: ListWorkspacesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListWorkspacesCommandOutput>;
+  ): ItemsPaginator<ListWorkspacesCommandOutput, NonNullable<ListWorkspacesCommandOutput["WorkspaceSummaryList"]>[number]>;
 
   /**
    * @see {@link SearchAgentStatusesCommand}
@@ -10649,7 +10650,7 @@ export interface Connect {
   paginateSearchAgentStatuses(
     args: SearchAgentStatusesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<SearchAgentStatusesCommandOutput>;
+  ): ItemsPaginator<SearchAgentStatusesCommandOutput, NonNullable<SearchAgentStatusesCommandOutput["AgentStatuses"]>[number]>;
 
   /**
    * @see {@link SearchAnalyticsDashboardsCommand}
@@ -10660,7 +10661,7 @@ export interface Connect {
   paginateSearchAnalyticsDashboards(
     args: SearchAnalyticsDashboardsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<SearchAnalyticsDashboardsCommandOutput>;
+  ): ItemsPaginator<SearchAnalyticsDashboardsCommandOutput, NonNullable<SearchAnalyticsDashboardsCommandOutput["Dashboards"]>[number]>;
 
   /**
    * @see {@link SearchAnalyticsWidgetsCommand}
@@ -10671,7 +10672,7 @@ export interface Connect {
   paginateSearchAnalyticsWidgets(
     args: SearchAnalyticsWidgetsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<SearchAnalyticsWidgetsCommandOutput>;
+  ): ItemsPaginator<SearchAnalyticsWidgetsCommandOutput, NonNullable<SearchAnalyticsWidgetsCommandOutput["Widgets"]>[number]>;
 
   /**
    * @see {@link SearchAvailablePhoneNumbersCommand}
@@ -10682,7 +10683,7 @@ export interface Connect {
   paginateSearchAvailablePhoneNumbers(
     args: SearchAvailablePhoneNumbersCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<SearchAvailablePhoneNumbersCommandOutput>;
+  ): ItemsPaginator<SearchAvailablePhoneNumbersCommandOutput, NonNullable<SearchAvailablePhoneNumbersCommandOutput["AvailableNumbersList"]>[number]>;
 
   /**
    * @see {@link SearchContactFlowModulesCommand}
@@ -10693,7 +10694,7 @@ export interface Connect {
   paginateSearchContactFlowModules(
     args: SearchContactFlowModulesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<SearchContactFlowModulesCommandOutput>;
+  ): ItemsPaginator<SearchContactFlowModulesCommandOutput, NonNullable<SearchContactFlowModulesCommandOutput["ContactFlowModules"]>[number]>;
 
   /**
    * @see {@link SearchContactFlowsCommand}
@@ -10704,7 +10705,7 @@ export interface Connect {
   paginateSearchContactFlows(
     args: SearchContactFlowsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<SearchContactFlowsCommandOutput>;
+  ): ItemsPaginator<SearchContactFlowsCommandOutput, NonNullable<SearchContactFlowsCommandOutput["ContactFlows"]>[number]>;
 
   /**
    * @see {@link SearchContactsCommand}
@@ -10715,7 +10716,7 @@ export interface Connect {
   paginateSearchContacts(
     args: SearchContactsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<SearchContactsCommandOutput>;
+  ): ItemsPaginator<SearchContactsCommandOutput, NonNullable<SearchContactsCommandOutput["Contacts"]>[number]>;
 
   /**
    * @see {@link SearchDataTablesCommand}
@@ -10726,7 +10727,7 @@ export interface Connect {
   paginateSearchDataTables(
     args: SearchDataTablesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<SearchDataTablesCommandOutput>;
+  ): ItemsPaginator<SearchDataTablesCommandOutput, NonNullable<SearchDataTablesCommandOutput["DataTables"]>[number]>;
 
   /**
    * @see {@link SearchHoursOfOperationOverridesCommand}
@@ -10737,7 +10738,7 @@ export interface Connect {
   paginateSearchHoursOfOperationOverrides(
     args: SearchHoursOfOperationOverridesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<SearchHoursOfOperationOverridesCommandOutput>;
+  ): ItemsPaginator<SearchHoursOfOperationOverridesCommandOutput, NonNullable<SearchHoursOfOperationOverridesCommandOutput["HoursOfOperationOverrides"]>[number]>;
 
   /**
    * @see {@link SearchHoursOfOperationsCommand}
@@ -10748,7 +10749,7 @@ export interface Connect {
   paginateSearchHoursOfOperations(
     args: SearchHoursOfOperationsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<SearchHoursOfOperationsCommandOutput>;
+  ): ItemsPaginator<SearchHoursOfOperationsCommandOutput, NonNullable<SearchHoursOfOperationsCommandOutput["HoursOfOperations"]>[number]>;
 
   /**
    * @see {@link SearchMetricsCommand}
@@ -10759,7 +10760,7 @@ export interface Connect {
   paginateSearchMetrics(
     args: SearchMetricsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<SearchMetricsCommandOutput>;
+  ): ItemsPaginator<SearchMetricsCommandOutput, NonNullable<SearchMetricsCommandOutput["Metrics"]>[number]>;
 
   /**
    * @see {@link SearchPredefinedAttributesCommand}
@@ -10770,7 +10771,7 @@ export interface Connect {
   paginateSearchPredefinedAttributes(
     args: SearchPredefinedAttributesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<SearchPredefinedAttributesCommandOutput>;
+  ): ItemsPaginator<SearchPredefinedAttributesCommandOutput, NonNullable<SearchPredefinedAttributesCommandOutput["PredefinedAttributes"]>[number]>;
 
   /**
    * @see {@link SearchPromptsCommand}
@@ -10781,7 +10782,7 @@ export interface Connect {
   paginateSearchPrompts(
     args: SearchPromptsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<SearchPromptsCommandOutput>;
+  ): ItemsPaginator<SearchPromptsCommandOutput, NonNullable<SearchPromptsCommandOutput["Prompts"]>[number]>;
 
   /**
    * @see {@link SearchQueuesCommand}
@@ -10792,7 +10793,7 @@ export interface Connect {
   paginateSearchQueues(
     args: SearchQueuesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<SearchQueuesCommandOutput>;
+  ): ItemsPaginator<SearchQueuesCommandOutput, NonNullable<SearchQueuesCommandOutput["Queues"]>[number]>;
 
   /**
    * @see {@link SearchQuickConnectsCommand}
@@ -10803,7 +10804,7 @@ export interface Connect {
   paginateSearchQuickConnects(
     args: SearchQuickConnectsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<SearchQuickConnectsCommandOutput>;
+  ): ItemsPaginator<SearchQuickConnectsCommandOutput, NonNullable<SearchQuickConnectsCommandOutput["QuickConnects"]>[number]>;
 
   /**
    * @see {@link SearchResourceTagsCommand}
@@ -10814,7 +10815,7 @@ export interface Connect {
   paginateSearchResourceTags(
     args: SearchResourceTagsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<SearchResourceTagsCommandOutput>;
+  ): ItemsPaginator<SearchResourceTagsCommandOutput, NonNullable<SearchResourceTagsCommandOutput["Tags"]>[number]>;
 
   /**
    * @see {@link SearchRoutingProfilesCommand}
@@ -10825,7 +10826,7 @@ export interface Connect {
   paginateSearchRoutingProfiles(
     args: SearchRoutingProfilesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<SearchRoutingProfilesCommandOutput>;
+  ): ItemsPaginator<SearchRoutingProfilesCommandOutput, NonNullable<SearchRoutingProfilesCommandOutput["RoutingProfiles"]>[number]>;
 
   /**
    * @see {@link SearchRulesCommand}
@@ -10836,7 +10837,7 @@ export interface Connect {
   paginateSearchRules(
     args: SearchRulesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<SearchRulesCommandOutput>;
+  ): ItemsPaginator<SearchRulesCommandOutput, NonNullable<SearchRulesCommandOutput["Rules"]>[number]>;
 
   /**
    * @see {@link SearchSecurityProfilesCommand}
@@ -10847,7 +10848,7 @@ export interface Connect {
   paginateSearchSecurityProfiles(
     args: SearchSecurityProfilesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<SearchSecurityProfilesCommandOutput>;
+  ): ItemsPaginator<SearchSecurityProfilesCommandOutput, NonNullable<SearchSecurityProfilesCommandOutput["SecurityProfiles"]>[number]>;
 
   /**
    * @see {@link SearchTestCasesCommand}
@@ -10858,7 +10859,7 @@ export interface Connect {
   paginateSearchTestCases(
     args: SearchTestCasesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<SearchTestCasesCommandOutput>;
+  ): ItemsPaginator<SearchTestCasesCommandOutput, NonNullable<SearchTestCasesCommandOutput["TestCases"]>[number]>;
 
   /**
    * @see {@link SearchUserHierarchyGroupsCommand}
@@ -10869,7 +10870,7 @@ export interface Connect {
   paginateSearchUserHierarchyGroups(
     args: SearchUserHierarchyGroupsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<SearchUserHierarchyGroupsCommandOutput>;
+  ): ItemsPaginator<SearchUserHierarchyGroupsCommandOutput, NonNullable<SearchUserHierarchyGroupsCommandOutput["UserHierarchyGroups"]>[number]>;
 
   /**
    * @see {@link SearchUsersCommand}
@@ -10880,7 +10881,7 @@ export interface Connect {
   paginateSearchUsers(
     args: SearchUsersCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<SearchUsersCommandOutput>;
+  ): ItemsPaginator<SearchUsersCommandOutput, NonNullable<SearchUsersCommandOutput["Users"]>[number]>;
 
   /**
    * @see {@link SearchViewsCommand}
@@ -10891,7 +10892,7 @@ export interface Connect {
   paginateSearchViews(
     args: SearchViewsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<SearchViewsCommandOutput>;
+  ): ItemsPaginator<SearchViewsCommandOutput, NonNullable<SearchViewsCommandOutput["Views"]>[number]>;
 
   /**
    * @see {@link SearchVocabulariesCommand}
@@ -10902,7 +10903,7 @@ export interface Connect {
   paginateSearchVocabularies(
     args: SearchVocabulariesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<SearchVocabulariesCommandOutput>;
+  ): ItemsPaginator<SearchVocabulariesCommandOutput, NonNullable<SearchVocabulariesCommandOutput["VocabularySummaryList"]>[number]>;
 
   /**
    * @see {@link SearchWorkspaceAssociationsCommand}
@@ -10913,7 +10914,7 @@ export interface Connect {
   paginateSearchWorkspaceAssociations(
     args: SearchWorkspaceAssociationsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<SearchWorkspaceAssociationsCommandOutput>;
+  ): ItemsPaginator<SearchWorkspaceAssociationsCommandOutput, NonNullable<SearchWorkspaceAssociationsCommandOutput["WorkspaceAssociations"]>[number]>;
 
   /**
    * @see {@link SearchWorkspacesCommand}
@@ -10924,7 +10925,7 @@ export interface Connect {
   paginateSearchWorkspaces(
     args: SearchWorkspacesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<SearchWorkspacesCommandOutput>;
+  ): ItemsPaginator<SearchWorkspacesCommandOutput, NonNullable<SearchWorkspacesCommandOutput["Workspaces"]>[number]>;
 }
 
 /**

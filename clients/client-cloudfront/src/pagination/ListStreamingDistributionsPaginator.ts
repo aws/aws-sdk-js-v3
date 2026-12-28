@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import { CloudFrontClient } from "../CloudFrontClient";
 import {
@@ -17,8 +17,9 @@ export const paginateListStreamingDistributions: (
   config: CloudFrontPaginationConfiguration,
   input: ListStreamingDistributionsCommandInput,
   ...rest: any[]
-) => Paginator<ListStreamingDistributionsCommandOutput> = createPaginator<
+) => ItemsPaginator<ListStreamingDistributionsCommandOutput, NonNullable<NonNullable<ListStreamingDistributionsCommandOutput["StreamingDistributionList"]>["Items"]>[number]> = createPaginator<
   CloudFrontPaginationConfiguration,
   ListStreamingDistributionsCommandInput,
-  ListStreamingDistributionsCommandOutput
->(CloudFrontClient, ListStreamingDistributionsCommand, "Marker", "StreamingDistributionList.NextMarker", "MaxItems");
+  ListStreamingDistributionsCommandOutput,
+  NonNullable<NonNullable<ListStreamingDistributionsCommandOutput["StreamingDistributionList"]>["Items"]>[number]
+>(CloudFrontClient, ListStreamingDistributionsCommand, "Marker", "StreamingDistributionList.NextMarker", "MaxItems", "StreamingDistributionList.Items");

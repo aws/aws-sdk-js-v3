@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListOpenWorkflowExecutionsCommand,
@@ -17,8 +17,9 @@ export const paginateListOpenWorkflowExecutions: (
   config: SWFPaginationConfiguration,
   input: ListOpenWorkflowExecutionsCommandInput,
   ...rest: any[]
-) => Paginator<ListOpenWorkflowExecutionsCommandOutput> = createPaginator<
+) => ItemsPaginator<ListOpenWorkflowExecutionsCommandOutput, NonNullable<ListOpenWorkflowExecutionsCommandOutput["executionInfos"]>[number]> = createPaginator<
   SWFPaginationConfiguration,
   ListOpenWorkflowExecutionsCommandInput,
-  ListOpenWorkflowExecutionsCommandOutput
->(SWFClient, ListOpenWorkflowExecutionsCommand, "nextPageToken", "nextPageToken", "maximumPageSize");
+  ListOpenWorkflowExecutionsCommandOutput,
+  NonNullable<ListOpenWorkflowExecutionsCommandOutput["executionInfos"]>[number]
+>(SWFClient, ListOpenWorkflowExecutionsCommand, "nextPageToken", "nextPageToken", "maximumPageSize", "executionInfos");

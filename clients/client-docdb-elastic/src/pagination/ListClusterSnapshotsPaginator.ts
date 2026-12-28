@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListClusterSnapshotsCommand,
@@ -17,8 +17,9 @@ export const paginateListClusterSnapshots: (
   config: DocDBElasticPaginationConfiguration,
   input: ListClusterSnapshotsCommandInput,
   ...rest: any[]
-) => Paginator<ListClusterSnapshotsCommandOutput> = createPaginator<
+) => ItemsPaginator<ListClusterSnapshotsCommandOutput, NonNullable<ListClusterSnapshotsCommandOutput["snapshots"]>[number]> = createPaginator<
   DocDBElasticPaginationConfiguration,
   ListClusterSnapshotsCommandInput,
-  ListClusterSnapshotsCommandOutput
->(DocDBElasticClient, ListClusterSnapshotsCommand, "nextToken", "nextToken", "maxResults");
+  ListClusterSnapshotsCommandOutput,
+  NonNullable<ListClusterSnapshotsCommandOutput["snapshots"]>[number]
+>(DocDBElasticClient, ListClusterSnapshotsCommand, "nextToken", "nextToken", "maxResults", "snapshots");

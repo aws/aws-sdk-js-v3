@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListAccountPermissionsCommand,
@@ -17,8 +17,9 @@ export const paginateListAccountPermissions: (
   config: Inspector2PaginationConfiguration,
   input: ListAccountPermissionsCommandInput,
   ...rest: any[]
-) => Paginator<ListAccountPermissionsCommandOutput> = createPaginator<
+) => ItemsPaginator<ListAccountPermissionsCommandOutput, NonNullable<ListAccountPermissionsCommandOutput["permissions"]>[number]> = createPaginator<
   Inspector2PaginationConfiguration,
   ListAccountPermissionsCommandInput,
-  ListAccountPermissionsCommandOutput
->(Inspector2Client, ListAccountPermissionsCommand, "nextToken", "nextToken", "maxResults");
+  ListAccountPermissionsCommandOutput,
+  NonNullable<ListAccountPermissionsCommandOutput["permissions"]>[number]
+>(Inspector2Client, ListAccountPermissionsCommand, "nextToken", "nextToken", "maxResults", "permissions");

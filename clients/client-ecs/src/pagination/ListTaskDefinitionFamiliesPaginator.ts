@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListTaskDefinitionFamiliesCommand,
@@ -17,8 +17,9 @@ export const paginateListTaskDefinitionFamilies: (
   config: ECSPaginationConfiguration,
   input: ListTaskDefinitionFamiliesCommandInput,
   ...rest: any[]
-) => Paginator<ListTaskDefinitionFamiliesCommandOutput> = createPaginator<
+) => ItemsPaginator<ListTaskDefinitionFamiliesCommandOutput, NonNullable<ListTaskDefinitionFamiliesCommandOutput["families"]>[number]> = createPaginator<
   ECSPaginationConfiguration,
   ListTaskDefinitionFamiliesCommandInput,
-  ListTaskDefinitionFamiliesCommandOutput
->(ECSClient, ListTaskDefinitionFamiliesCommand, "nextToken", "nextToken", "maxResults");
+  ListTaskDefinitionFamiliesCommandOutput,
+  NonNullable<ListTaskDefinitionFamiliesCommandOutput["families"]>[number]
+>(ECSClient, ListTaskDefinitionFamiliesCommand, "nextToken", "nextToken", "maxResults", "families");

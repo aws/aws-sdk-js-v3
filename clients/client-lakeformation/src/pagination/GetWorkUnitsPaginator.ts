@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   GetWorkUnitsCommand,
@@ -17,8 +17,9 @@ export const paginateGetWorkUnits: (
   config: LakeFormationPaginationConfiguration,
   input: GetWorkUnitsCommandInput,
   ...rest: any[]
-) => Paginator<GetWorkUnitsCommandOutput> = createPaginator<
+) => ItemsPaginator<GetWorkUnitsCommandOutput, NonNullable<GetWorkUnitsCommandOutput["WorkUnitRanges"]>[number]> = createPaginator<
   LakeFormationPaginationConfiguration,
   GetWorkUnitsCommandInput,
-  GetWorkUnitsCommandOutput
->(LakeFormationClient, GetWorkUnitsCommand, "NextToken", "NextToken", "PageSize");
+  GetWorkUnitsCommandOutput,
+  NonNullable<GetWorkUnitsCommandOutput["WorkUnitRanges"]>[number]
+>(LakeFormationClient, GetWorkUnitsCommand, "NextToken", "NextToken", "PageSize", "WorkUnitRanges");

@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import { BatchClient } from "../BatchClient";
 import {
@@ -17,8 +17,9 @@ export const paginateListQuotaShares: (
   config: BatchPaginationConfiguration,
   input: ListQuotaSharesCommandInput,
   ...rest: any[]
-) => Paginator<ListQuotaSharesCommandOutput> = createPaginator<
+) => ItemsPaginator<ListQuotaSharesCommandOutput, NonNullable<ListQuotaSharesCommandOutput["quotaShares"]>[number]> = createPaginator<
   BatchPaginationConfiguration,
   ListQuotaSharesCommandInput,
-  ListQuotaSharesCommandOutput
->(BatchClient, ListQuotaSharesCommand, "nextToken", "nextToken", "maxResults");
+  ListQuotaSharesCommandOutput,
+  NonNullable<ListQuotaSharesCommandOutput["quotaShares"]>[number]
+>(BatchClient, ListQuotaSharesCommand, "nextToken", "nextToken", "maxResults", "quotaShares");

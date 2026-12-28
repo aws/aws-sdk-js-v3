@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import { ARCRegionSwitchClient } from "../ARCRegionSwitchClient";
 import {
@@ -17,8 +17,9 @@ export const paginateListRoute53HealthChecks: (
   config: ARCRegionSwitchPaginationConfiguration,
   input: ListRoute53HealthChecksCommandInput,
   ...rest: any[]
-) => Paginator<ListRoute53HealthChecksCommandOutput> = createPaginator<
+) => ItemsPaginator<ListRoute53HealthChecksCommandOutput, NonNullable<ListRoute53HealthChecksCommandOutput["healthChecks"]>[number]> = createPaginator<
   ARCRegionSwitchPaginationConfiguration,
   ListRoute53HealthChecksCommandInput,
-  ListRoute53HealthChecksCommandOutput
->(ARCRegionSwitchClient, ListRoute53HealthChecksCommand, "nextToken", "nextToken", "maxResults");
+  ListRoute53HealthChecksCommandOutput,
+  NonNullable<ListRoute53HealthChecksCommandOutput["healthChecks"]>[number]
+>(ARCRegionSwitchClient, ListRoute53HealthChecksCommand, "nextToken", "nextToken", "maxResults", "healthChecks");

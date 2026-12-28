@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListWorkspaceEnforcedPoliciesCommand,
@@ -17,8 +17,9 @@ export const paginateListWorkspaceEnforcedPolicies: (
   config: WorkSpacesPaginationConfiguration,
   input: ListWorkspaceEnforcedPoliciesCommandInput,
   ...rest: any[]
-) => Paginator<ListWorkspaceEnforcedPoliciesCommandOutput> = createPaginator<
+) => ItemsPaginator<ListWorkspaceEnforcedPoliciesCommandOutput, NonNullable<ListWorkspaceEnforcedPoliciesCommandOutput["PolicySummaries"]>[number]> = createPaginator<
   WorkSpacesPaginationConfiguration,
   ListWorkspaceEnforcedPoliciesCommandInput,
-  ListWorkspaceEnforcedPoliciesCommandOutput
->(WorkSpacesClient, ListWorkspaceEnforcedPoliciesCommand, "NextToken", "NextToken", "MaxResults");
+  ListWorkspaceEnforcedPoliciesCommandOutput,
+  NonNullable<ListWorkspaceEnforcedPoliciesCommandOutput["PolicySummaries"]>[number]
+>(WorkSpacesClient, ListWorkspaceEnforcedPoliciesCommand, "NextToken", "NextToken", "MaxResults", "PolicySummaries");

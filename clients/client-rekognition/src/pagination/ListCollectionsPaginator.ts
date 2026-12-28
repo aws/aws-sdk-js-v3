@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListCollectionsCommand,
@@ -17,8 +17,9 @@ export const paginateListCollections: (
   config: RekognitionPaginationConfiguration,
   input: ListCollectionsCommandInput,
   ...rest: any[]
-) => Paginator<ListCollectionsCommandOutput> = createPaginator<
+) => ItemsPaginator<ListCollectionsCommandOutput, NonNullable<ListCollectionsCommandOutput["CollectionIds"]>[number]> = createPaginator<
   RekognitionPaginationConfiguration,
   ListCollectionsCommandInput,
-  ListCollectionsCommandOutput
->(RekognitionClient, ListCollectionsCommand, "NextToken", "NextToken", "MaxResults");
+  ListCollectionsCommandOutput,
+  NonNullable<ListCollectionsCommandOutput["CollectionIds"]>[number]
+>(RekognitionClient, ListCollectionsCommand, "NextToken", "NextToken", "MaxResults", "CollectionIds");

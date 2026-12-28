@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   QueryVectorsCommand,
@@ -17,8 +17,9 @@ export const paginateQueryVectors: (
   config: S3VectorsPaginationConfiguration,
   input: QueryVectorsCommandInput,
   ...rest: any[]
-) => Paginator<QueryVectorsCommandOutput> = createPaginator<
+) => ItemsPaginator<QueryVectorsCommandOutput, NonNullable<QueryVectorsCommandOutput["vectors"]>[number]> = createPaginator<
   S3VectorsPaginationConfiguration,
   QueryVectorsCommandInput,
-  QueryVectorsCommandOutput
->(S3VectorsClient, QueryVectorsCommand, "nextToken", "nextToken", "");
+  QueryVectorsCommandOutput,
+  NonNullable<QueryVectorsCommandOutput["vectors"]>[number]
+>(S3VectorsClient, QueryVectorsCommand, "nextToken", "nextToken", "", "vectors");

@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListCustomPermissionsCommand,
@@ -17,8 +17,9 @@ export const paginateListCustomPermissions: (
   config: QuickSightPaginationConfiguration,
   input: ListCustomPermissionsCommandInput,
   ...rest: any[]
-) => Paginator<ListCustomPermissionsCommandOutput> = createPaginator<
+) => ItemsPaginator<ListCustomPermissionsCommandOutput, NonNullable<ListCustomPermissionsCommandOutput["CustomPermissionsList"]>[number]> = createPaginator<
   QuickSightPaginationConfiguration,
   ListCustomPermissionsCommandInput,
-  ListCustomPermissionsCommandOutput
->(QuickSightClient, ListCustomPermissionsCommand, "NextToken", "NextToken", "MaxResults");
+  ListCustomPermissionsCommandOutput,
+  NonNullable<ListCustomPermissionsCommandOutput["CustomPermissionsList"]>[number]
+>(QuickSightClient, ListCustomPermissionsCommand, "NextToken", "NextToken", "MaxResults", "CustomPermissionsList");

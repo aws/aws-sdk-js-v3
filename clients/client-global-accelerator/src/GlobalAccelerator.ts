@@ -2,9 +2,9 @@
 import { createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
-  Paginator,
 } from "@smithy/types";
 
 import {
@@ -1348,7 +1348,7 @@ export interface GlobalAccelerator {
   paginateListAccelerators(
     args?: ListAcceleratorsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListAcceleratorsCommandOutput>;
+  ): ItemsPaginator<ListAcceleratorsCommandOutput, NonNullable<ListAcceleratorsCommandOutput["Accelerators"]>[number]>;
 
   /**
    * @see {@link ListByoipCidrsCommand}
@@ -1359,7 +1359,7 @@ export interface GlobalAccelerator {
   paginateListByoipCidrs(
     args?: ListByoipCidrsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListByoipCidrsCommandOutput>;
+  ): ItemsPaginator<ListByoipCidrsCommandOutput, NonNullable<ListByoipCidrsCommandOutput["ByoipCidrs"]>[number]>;
 
   /**
    * @see {@link ListCrossAccountAttachmentsCommand}
@@ -1370,7 +1370,7 @@ export interface GlobalAccelerator {
   paginateListCrossAccountAttachments(
     args?: ListCrossAccountAttachmentsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListCrossAccountAttachmentsCommandOutput>;
+  ): ItemsPaginator<ListCrossAccountAttachmentsCommandOutput, NonNullable<ListCrossAccountAttachmentsCommandOutput["CrossAccountAttachments"]>[number]>;
 
   /**
    * @see {@link ListCrossAccountResourcesCommand}
@@ -1381,7 +1381,7 @@ export interface GlobalAccelerator {
   paginateListCrossAccountResources(
     args: ListCrossAccountResourcesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListCrossAccountResourcesCommandOutput>;
+  ): ItemsPaginator<ListCrossAccountResourcesCommandOutput, NonNullable<ListCrossAccountResourcesCommandOutput["CrossAccountResources"]>[number]>;
 
   /**
    * @see {@link ListCustomRoutingAcceleratorsCommand}
@@ -1392,7 +1392,7 @@ export interface GlobalAccelerator {
   paginateListCustomRoutingAccelerators(
     args?: ListCustomRoutingAcceleratorsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListCustomRoutingAcceleratorsCommandOutput>;
+  ): ItemsPaginator<ListCustomRoutingAcceleratorsCommandOutput, NonNullable<ListCustomRoutingAcceleratorsCommandOutput["Accelerators"]>[number]>;
 
   /**
    * @see {@link ListCustomRoutingEndpointGroupsCommand}
@@ -1403,7 +1403,7 @@ export interface GlobalAccelerator {
   paginateListCustomRoutingEndpointGroups(
     args: ListCustomRoutingEndpointGroupsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListCustomRoutingEndpointGroupsCommandOutput>;
+  ): ItemsPaginator<ListCustomRoutingEndpointGroupsCommandOutput, NonNullable<ListCustomRoutingEndpointGroupsCommandOutput["EndpointGroups"]>[number]>;
 
   /**
    * @see {@link ListCustomRoutingListenersCommand}
@@ -1414,7 +1414,7 @@ export interface GlobalAccelerator {
   paginateListCustomRoutingListeners(
     args: ListCustomRoutingListenersCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListCustomRoutingListenersCommandOutput>;
+  ): ItemsPaginator<ListCustomRoutingListenersCommandOutput, NonNullable<ListCustomRoutingListenersCommandOutput["Listeners"]>[number]>;
 
   /**
    * @see {@link ListCustomRoutingPortMappingsCommand}
@@ -1425,7 +1425,7 @@ export interface GlobalAccelerator {
   paginateListCustomRoutingPortMappings(
     args: ListCustomRoutingPortMappingsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListCustomRoutingPortMappingsCommandOutput>;
+  ): ItemsPaginator<ListCustomRoutingPortMappingsCommandOutput, NonNullable<ListCustomRoutingPortMappingsCommandOutput["PortMappings"]>[number]>;
 
   /**
    * @see {@link ListCustomRoutingPortMappingsByDestinationCommand}
@@ -1436,7 +1436,7 @@ export interface GlobalAccelerator {
   paginateListCustomRoutingPortMappingsByDestination(
     args: ListCustomRoutingPortMappingsByDestinationCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListCustomRoutingPortMappingsByDestinationCommandOutput>;
+  ): ItemsPaginator<ListCustomRoutingPortMappingsByDestinationCommandOutput, NonNullable<ListCustomRoutingPortMappingsByDestinationCommandOutput["DestinationPortMappings"]>[number]>;
 
   /**
    * @see {@link ListEndpointGroupsCommand}
@@ -1447,7 +1447,7 @@ export interface GlobalAccelerator {
   paginateListEndpointGroups(
     args: ListEndpointGroupsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListEndpointGroupsCommandOutput>;
+  ): ItemsPaginator<ListEndpointGroupsCommandOutput, NonNullable<ListEndpointGroupsCommandOutput["EndpointGroups"]>[number]>;
 
   /**
    * @see {@link ListListenersCommand}
@@ -1458,7 +1458,7 @@ export interface GlobalAccelerator {
   paginateListListeners(
     args: ListListenersCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListListenersCommandOutput>;
+  ): ItemsPaginator<ListListenersCommandOutput, NonNullable<ListListenersCommandOutput["Listeners"]>[number]>;
 }
 
 /**

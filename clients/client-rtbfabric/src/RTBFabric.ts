@@ -2,9 +2,9 @@
 import { type WaiterResult, createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
-  Paginator,
   WaiterConfiguration,
 } from "@smithy/types";
 
@@ -1062,7 +1062,7 @@ export interface RTBFabric {
   paginateListAvailableModules(
     args?: ListAvailableModulesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListAvailableModulesCommandOutput>;
+  ): ItemsPaginator<ListAvailableModulesCommandOutput, NonNullable<ListAvailableModulesCommandOutput["modules"]>[number]>;
 
   /**
    * @see {@link ListAvailableModuleVersionsCommand}
@@ -1073,7 +1073,7 @@ export interface RTBFabric {
   paginateListAvailableModuleVersions(
     args: ListAvailableModuleVersionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListAvailableModuleVersionsCommandOutput>;
+  ): ItemsPaginator<ListAvailableModuleVersionsCommandOutput, NonNullable<ListAvailableModuleVersionsCommandOutput["versions"]>[number]>;
 
   /**
    * @see {@link ListCertificateAssociationsCommand}
@@ -1084,7 +1084,7 @@ export interface RTBFabric {
   paginateListCertificateAssociations(
     args: ListCertificateAssociationsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListCertificateAssociationsCommandOutput>;
+  ): ItemsPaginator<ListCertificateAssociationsCommandOutput, NonNullable<ListCertificateAssociationsCommandOutput["certificateAssociations"]>[number]>;
 
   /**
    * @see {@link ListLinkRoutingRulesCommand}
@@ -1095,7 +1095,7 @@ export interface RTBFabric {
   paginateListLinkRoutingRules(
     args: ListLinkRoutingRulesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListLinkRoutingRulesCommandOutput>;
+  ): ItemsPaginator<ListLinkRoutingRulesCommandOutput, NonNullable<ListLinkRoutingRulesCommandOutput["rules"]>[number]>;
 
   /**
    * @see {@link ListLinksCommand}
@@ -1106,7 +1106,7 @@ export interface RTBFabric {
   paginateListLinks(
     args: ListLinksCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListLinksCommandOutput>;
+  ): ItemsPaginator<ListLinksCommandOutput, NonNullable<ListLinksCommandOutput["links"]>[number]>;
 
   /**
    * @see {@link ListRequesterGatewaysCommand}
@@ -1117,7 +1117,7 @@ export interface RTBFabric {
   paginateListRequesterGateways(
     args?: ListRequesterGatewaysCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListRequesterGatewaysCommandOutput>;
+  ): ItemsPaginator<ListRequesterGatewaysCommandOutput, NonNullable<ListRequesterGatewaysCommandOutput["gatewayIds"]>[number]>;
 
   /**
    * @see {@link ListResponderGatewaysCommand}
@@ -1128,7 +1128,7 @@ export interface RTBFabric {
   paginateListResponderGateways(
     args?: ListResponderGatewaysCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListResponderGatewaysCommandOutput>;
+  ): ItemsPaginator<ListResponderGatewaysCommandOutput, NonNullable<ListResponderGatewaysCommandOutput["gatewayIds"]>[number]>;
 
   /**
    * @see {@link ListUpdatesCommand}
@@ -1139,7 +1139,7 @@ export interface RTBFabric {
   paginateListUpdates(
     args: ListUpdatesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListUpdatesCommandOutput>;
+  ): ItemsPaginator<ListUpdatesCommandOutput, NonNullable<ListUpdatesCommandOutput["updates"]>[number]>;
 
   /**
    * @see {@link GetCertificateAssociationCommand}

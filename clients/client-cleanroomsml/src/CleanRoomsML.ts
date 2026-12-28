@@ -2,9 +2,9 @@
 import { createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
-  Paginator,
 } from "@smithy/types";
 
 import { CleanRoomsMLClient } from "./CleanRoomsMLClient";
@@ -1434,7 +1434,7 @@ export interface CleanRoomsML {
   paginateListAudienceExportJobs(
     args?: ListAudienceExportJobsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListAudienceExportJobsCommandOutput>;
+  ): ItemsPaginator<ListAudienceExportJobsCommandOutput, NonNullable<ListAudienceExportJobsCommandOutput["audienceExportJobs"]>[number]>;
 
   /**
    * @see {@link ListAudienceGenerationJobsCommand}
@@ -1445,7 +1445,7 @@ export interface CleanRoomsML {
   paginateListAudienceGenerationJobs(
     args?: ListAudienceGenerationJobsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListAudienceGenerationJobsCommandOutput>;
+  ): ItemsPaginator<ListAudienceGenerationJobsCommandOutput, NonNullable<ListAudienceGenerationJobsCommandOutput["audienceGenerationJobs"]>[number]>;
 
   /**
    * @see {@link ListAudienceModelsCommand}
@@ -1456,7 +1456,7 @@ export interface CleanRoomsML {
   paginateListAudienceModels(
     args?: ListAudienceModelsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListAudienceModelsCommandOutput>;
+  ): ItemsPaginator<ListAudienceModelsCommandOutput, NonNullable<ListAudienceModelsCommandOutput["audienceModels"]>[number]>;
 
   /**
    * @see {@link ListCollaborationConfiguredModelAlgorithmAssociationsCommand}
@@ -1467,7 +1467,7 @@ export interface CleanRoomsML {
   paginateListCollaborationConfiguredModelAlgorithmAssociations(
     args: ListCollaborationConfiguredModelAlgorithmAssociationsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListCollaborationConfiguredModelAlgorithmAssociationsCommandOutput>;
+  ): ItemsPaginator<ListCollaborationConfiguredModelAlgorithmAssociationsCommandOutput, NonNullable<ListCollaborationConfiguredModelAlgorithmAssociationsCommandOutput["collaborationConfiguredModelAlgorithmAssociations"]>[number]>;
 
   /**
    * @see {@link ListCollaborationMLInputChannelsCommand}
@@ -1478,7 +1478,7 @@ export interface CleanRoomsML {
   paginateListCollaborationMLInputChannels(
     args: ListCollaborationMLInputChannelsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListCollaborationMLInputChannelsCommandOutput>;
+  ): ItemsPaginator<ListCollaborationMLInputChannelsCommandOutput, NonNullable<ListCollaborationMLInputChannelsCommandOutput["collaborationMLInputChannelsList"]>[number]>;
 
   /**
    * @see {@link ListCollaborationTrainedModelExportJobsCommand}
@@ -1489,7 +1489,7 @@ export interface CleanRoomsML {
   paginateListCollaborationTrainedModelExportJobs(
     args: ListCollaborationTrainedModelExportJobsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListCollaborationTrainedModelExportJobsCommandOutput>;
+  ): ItemsPaginator<ListCollaborationTrainedModelExportJobsCommandOutput, NonNullable<ListCollaborationTrainedModelExportJobsCommandOutput["collaborationTrainedModelExportJobs"]>[number]>;
 
   /**
    * @see {@link ListCollaborationTrainedModelInferenceJobsCommand}
@@ -1500,7 +1500,7 @@ export interface CleanRoomsML {
   paginateListCollaborationTrainedModelInferenceJobs(
     args: ListCollaborationTrainedModelInferenceJobsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListCollaborationTrainedModelInferenceJobsCommandOutput>;
+  ): ItemsPaginator<ListCollaborationTrainedModelInferenceJobsCommandOutput, NonNullable<ListCollaborationTrainedModelInferenceJobsCommandOutput["collaborationTrainedModelInferenceJobs"]>[number]>;
 
   /**
    * @see {@link ListCollaborationTrainedModelsCommand}
@@ -1511,7 +1511,7 @@ export interface CleanRoomsML {
   paginateListCollaborationTrainedModels(
     args: ListCollaborationTrainedModelsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListCollaborationTrainedModelsCommandOutput>;
+  ): ItemsPaginator<ListCollaborationTrainedModelsCommandOutput, NonNullable<ListCollaborationTrainedModelsCommandOutput["collaborationTrainedModels"]>[number]>;
 
   /**
    * @see {@link ListConfiguredAudienceModelsCommand}
@@ -1522,7 +1522,7 @@ export interface CleanRoomsML {
   paginateListConfiguredAudienceModels(
     args?: ListConfiguredAudienceModelsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListConfiguredAudienceModelsCommandOutput>;
+  ): ItemsPaginator<ListConfiguredAudienceModelsCommandOutput, NonNullable<ListConfiguredAudienceModelsCommandOutput["configuredAudienceModels"]>[number]>;
 
   /**
    * @see {@link ListConfiguredModelAlgorithmAssociationsCommand}
@@ -1533,7 +1533,7 @@ export interface CleanRoomsML {
   paginateListConfiguredModelAlgorithmAssociations(
     args: ListConfiguredModelAlgorithmAssociationsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListConfiguredModelAlgorithmAssociationsCommandOutput>;
+  ): ItemsPaginator<ListConfiguredModelAlgorithmAssociationsCommandOutput, NonNullable<ListConfiguredModelAlgorithmAssociationsCommandOutput["configuredModelAlgorithmAssociations"]>[number]>;
 
   /**
    * @see {@link ListConfiguredModelAlgorithmsCommand}
@@ -1544,7 +1544,7 @@ export interface CleanRoomsML {
   paginateListConfiguredModelAlgorithms(
     args?: ListConfiguredModelAlgorithmsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListConfiguredModelAlgorithmsCommandOutput>;
+  ): ItemsPaginator<ListConfiguredModelAlgorithmsCommandOutput, NonNullable<ListConfiguredModelAlgorithmsCommandOutput["configuredModelAlgorithms"]>[number]>;
 
   /**
    * @see {@link ListMLInputChannelsCommand}
@@ -1555,7 +1555,7 @@ export interface CleanRoomsML {
   paginateListMLInputChannels(
     args: ListMLInputChannelsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListMLInputChannelsCommandOutput>;
+  ): ItemsPaginator<ListMLInputChannelsCommandOutput, NonNullable<ListMLInputChannelsCommandOutput["mlInputChannelsList"]>[number]>;
 
   /**
    * @see {@link ListTrainedModelInferenceJobsCommand}
@@ -1566,7 +1566,7 @@ export interface CleanRoomsML {
   paginateListTrainedModelInferenceJobs(
     args: ListTrainedModelInferenceJobsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListTrainedModelInferenceJobsCommandOutput>;
+  ): ItemsPaginator<ListTrainedModelInferenceJobsCommandOutput, NonNullable<ListTrainedModelInferenceJobsCommandOutput["trainedModelInferenceJobs"]>[number]>;
 
   /**
    * @see {@link ListTrainedModelsCommand}
@@ -1577,7 +1577,7 @@ export interface CleanRoomsML {
   paginateListTrainedModels(
     args: ListTrainedModelsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListTrainedModelsCommandOutput>;
+  ): ItemsPaginator<ListTrainedModelsCommandOutput, NonNullable<ListTrainedModelsCommandOutput["trainedModels"]>[number]>;
 
   /**
    * @see {@link ListTrainedModelVersionsCommand}
@@ -1588,7 +1588,7 @@ export interface CleanRoomsML {
   paginateListTrainedModelVersions(
     args: ListTrainedModelVersionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListTrainedModelVersionsCommandOutput>;
+  ): ItemsPaginator<ListTrainedModelVersionsCommandOutput, NonNullable<ListTrainedModelVersionsCommandOutput["trainedModels"]>[number]>;
 
   /**
    * @see {@link ListTrainingDatasetsCommand}
@@ -1599,7 +1599,7 @@ export interface CleanRoomsML {
   paginateListTrainingDatasets(
     args?: ListTrainingDatasetsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListTrainingDatasetsCommandOutput>;
+  ): ItemsPaginator<ListTrainingDatasetsCommandOutput, NonNullable<ListTrainingDatasetsCommandOutput["trainingDatasets"]>[number]>;
 }
 
 /**

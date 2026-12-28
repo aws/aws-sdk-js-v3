@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListHarvestJobsCommand,
@@ -17,8 +17,9 @@ export const paginateListHarvestJobs: (
   config: MediaPackagePaginationConfiguration,
   input: ListHarvestJobsCommandInput,
   ...rest: any[]
-) => Paginator<ListHarvestJobsCommandOutput> = createPaginator<
+) => ItemsPaginator<ListHarvestJobsCommandOutput, NonNullable<ListHarvestJobsCommandOutput["HarvestJobs"]>[number]> = createPaginator<
   MediaPackagePaginationConfiguration,
   ListHarvestJobsCommandInput,
-  ListHarvestJobsCommandOutput
->(MediaPackageClient, ListHarvestJobsCommand, "NextToken", "NextToken", "MaxResults");
+  ListHarvestJobsCommandOutput,
+  NonNullable<ListHarvestJobsCommandOutput["HarvestJobs"]>[number]
+>(MediaPackageClient, ListHarvestJobsCommand, "NextToken", "NextToken", "MaxResults", "HarvestJobs");

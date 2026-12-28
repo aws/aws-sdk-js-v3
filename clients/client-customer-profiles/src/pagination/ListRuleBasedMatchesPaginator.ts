@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListRuleBasedMatchesCommand,
@@ -17,8 +17,9 @@ export const paginateListRuleBasedMatches: (
   config: CustomerProfilesPaginationConfiguration,
   input: ListRuleBasedMatchesCommandInput,
   ...rest: any[]
-) => Paginator<ListRuleBasedMatchesCommandOutput> = createPaginator<
+) => ItemsPaginator<ListRuleBasedMatchesCommandOutput, NonNullable<ListRuleBasedMatchesCommandOutput["MatchIds"]>[number]> = createPaginator<
   CustomerProfilesPaginationConfiguration,
   ListRuleBasedMatchesCommandInput,
-  ListRuleBasedMatchesCommandOutput
->(CustomerProfilesClient, ListRuleBasedMatchesCommand, "NextToken", "NextToken", "MaxResults");
+  ListRuleBasedMatchesCommandOutput,
+  NonNullable<ListRuleBasedMatchesCommandOutput["MatchIds"]>[number]
+>(CustomerProfilesClient, ListRuleBasedMatchesCommand, "NextToken", "NextToken", "MaxResults", "MatchIds");

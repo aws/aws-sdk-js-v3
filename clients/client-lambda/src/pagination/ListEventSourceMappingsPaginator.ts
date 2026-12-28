@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListEventSourceMappingsCommand,
@@ -17,8 +17,9 @@ export const paginateListEventSourceMappings: (
   config: LambdaPaginationConfiguration,
   input: ListEventSourceMappingsCommandInput,
   ...rest: any[]
-) => Paginator<ListEventSourceMappingsCommandOutput> = createPaginator<
+) => ItemsPaginator<ListEventSourceMappingsCommandOutput, NonNullable<ListEventSourceMappingsCommandOutput["EventSourceMappings"]>[number]> = createPaginator<
   LambdaPaginationConfiguration,
   ListEventSourceMappingsCommandInput,
-  ListEventSourceMappingsCommandOutput
->(LambdaClient, ListEventSourceMappingsCommand, "Marker", "NextMarker", "MaxItems");
+  ListEventSourceMappingsCommandOutput,
+  NonNullable<ListEventSourceMappingsCommandOutput["EventSourceMappings"]>[number]
+>(LambdaClient, ListEventSourceMappingsCommand, "Marker", "NextMarker", "MaxItems", "EventSourceMappings");

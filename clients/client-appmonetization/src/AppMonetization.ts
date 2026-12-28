@@ -2,9 +2,9 @@
 import { createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
-  Paginator,
 } from "@smithy/types";
 
 import { AppMonetizationClient } from "./AppMonetizationClient";
@@ -1116,7 +1116,7 @@ export interface AppMonetization {
   paginateGetMetricUsage(
     args: GetMetricUsageCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<GetMetricUsageCommandOutput>;
+  ): ItemsPaginator<GetMetricUsageCommandOutput, NonNullable<GetMetricUsageCommandOutput["usage"]>[number]>;
 
   /**
    * @see {@link GetSubscriptionHistoryCommand}
@@ -1127,7 +1127,7 @@ export interface AppMonetization {
   paginateGetSubscriptionHistory(
     args: GetSubscriptionHistoryCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<GetSubscriptionHistoryCommandOutput>;
+  ): ItemsPaginator<GetSubscriptionHistoryCommandOutput, NonNullable<GetSubscriptionHistoryCommandOutput["items"]>[number]>;
 
   /**
    * @see {@link ListAppsCommand}
@@ -1138,7 +1138,7 @@ export interface AppMonetization {
   paginateListApps(
     args?: ListAppsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListAppsCommandOutput>;
+  ): ItemsPaginator<ListAppsCommandOutput, NonNullable<ListAppsCommandOutput["apps"]>[number]>;
 
   /**
    * @see {@link ListMetricsCommand}
@@ -1149,7 +1149,7 @@ export interface AppMonetization {
   paginateListMetrics(
     args: ListMetricsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListMetricsCommandOutput>;
+  ): ItemsPaginator<ListMetricsCommandOutput, NonNullable<ListMetricsCommandOutput["metrics"]>[number]>;
 
   /**
    * @see {@link ListOneTimePricesCommand}
@@ -1160,7 +1160,7 @@ export interface AppMonetization {
   paginateListOneTimePrices(
     args: ListOneTimePricesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListOneTimePricesCommandOutput>;
+  ): ItemsPaginator<ListOneTimePricesCommandOutput, NonNullable<ListOneTimePricesCommandOutput["oneTimePrices"]>[number]>;
 
   /**
    * @see {@link ListPlansCommand}
@@ -1171,7 +1171,7 @@ export interface AppMonetization {
   paginateListPlans(
     args: ListPlansCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListPlansCommandOutput>;
+  ): ItemsPaginator<ListPlansCommandOutput, NonNullable<ListPlansCommandOutput["plans"]>[number]>;
 
   /**
    * @see {@link ListSubscriptionsCommand}
@@ -1182,7 +1182,7 @@ export interface AppMonetization {
   paginateListSubscriptions(
     args: ListSubscriptionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListSubscriptionsCommandOutput>;
+  ): ItemsPaginator<ListSubscriptionsCommandOutput, NonNullable<ListSubscriptionsCommandOutput["items"]>[number]>;
 
   /**
    * @see {@link ListThirdPartyCostsCommand}
@@ -1193,7 +1193,7 @@ export interface AppMonetization {
   paginateListThirdPartyCosts(
     args: ListThirdPartyCostsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListThirdPartyCostsCommandOutput>;
+  ): ItemsPaginator<ListThirdPartyCostsCommandOutput, NonNullable<ListThirdPartyCostsCommandOutput["items"]>[number]>;
 }
 
 /**

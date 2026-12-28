@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   SearchResourcesCommand,
@@ -17,8 +17,9 @@ export const paginateSearchResources: (
   config: ResourceGroupsPaginationConfiguration,
   input: SearchResourcesCommandInput,
   ...rest: any[]
-) => Paginator<SearchResourcesCommandOutput> = createPaginator<
+) => ItemsPaginator<SearchResourcesCommandOutput, NonNullable<SearchResourcesCommandOutput["ResourceIdentifiers"]>[number]> = createPaginator<
   ResourceGroupsPaginationConfiguration,
   SearchResourcesCommandInput,
-  SearchResourcesCommandOutput
->(ResourceGroupsClient, SearchResourcesCommand, "NextToken", "NextToken", "MaxResults");
+  SearchResourcesCommandOutput,
+  NonNullable<SearchResourcesCommandOutput["ResourceIdentifiers"]>[number]
+>(ResourceGroupsClient, SearchResourcesCommand, "NextToken", "NextToken", "MaxResults", "ResourceIdentifiers");

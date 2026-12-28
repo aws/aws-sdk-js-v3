@@ -2,6 +2,7 @@
 import { createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
   Paginator,
@@ -2803,7 +2804,7 @@ export interface CloudWatchLogs {
   paginateDescribeConfigurationTemplates(
     args?: DescribeConfigurationTemplatesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeConfigurationTemplatesCommandOutput>;
+  ): ItemsPaginator<DescribeConfigurationTemplatesCommandOutput, NonNullable<DescribeConfigurationTemplatesCommandOutput["configurationTemplates"]>[number]>;
 
   /**
    * @see {@link DescribeDeliveriesCommand}
@@ -2814,7 +2815,7 @@ export interface CloudWatchLogs {
   paginateDescribeDeliveries(
     args?: DescribeDeliveriesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeDeliveriesCommandOutput>;
+  ): ItemsPaginator<DescribeDeliveriesCommandOutput, NonNullable<DescribeDeliveriesCommandOutput["deliveries"]>[number]>;
 
   /**
    * @see {@link DescribeDeliveryDestinationsCommand}
@@ -2825,7 +2826,7 @@ export interface CloudWatchLogs {
   paginateDescribeDeliveryDestinations(
     args?: DescribeDeliveryDestinationsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeDeliveryDestinationsCommandOutput>;
+  ): ItemsPaginator<DescribeDeliveryDestinationsCommandOutput, NonNullable<DescribeDeliveryDestinationsCommandOutput["deliveryDestinations"]>[number]>;
 
   /**
    * @see {@link DescribeDeliverySourcesCommand}
@@ -2836,7 +2837,7 @@ export interface CloudWatchLogs {
   paginateDescribeDeliverySources(
     args?: DescribeDeliverySourcesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeDeliverySourcesCommandOutput>;
+  ): ItemsPaginator<DescribeDeliverySourcesCommandOutput, NonNullable<DescribeDeliverySourcesCommandOutput["deliverySources"]>[number]>;
 
   /**
    * @see {@link DescribeDestinationsCommand}
@@ -2847,7 +2848,7 @@ export interface CloudWatchLogs {
   paginateDescribeDestinations(
     args?: DescribeDestinationsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeDestinationsCommandOutput>;
+  ): ItemsPaginator<DescribeDestinationsCommandOutput, NonNullable<DescribeDestinationsCommandOutput["destinations"]>[number]>;
 
   /**
    * @see {@link DescribeLogGroupsCommand}
@@ -2858,7 +2859,7 @@ export interface CloudWatchLogs {
   paginateDescribeLogGroups(
     args?: DescribeLogGroupsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeLogGroupsCommandOutput>;
+  ): ItemsPaginator<DescribeLogGroupsCommandOutput, NonNullable<DescribeLogGroupsCommandOutput["logGroups"]>[number]>;
 
   /**
    * @see {@link DescribeLogStreamsCommand}
@@ -2869,7 +2870,7 @@ export interface CloudWatchLogs {
   paginateDescribeLogStreams(
     args?: DescribeLogStreamsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeLogStreamsCommandOutput>;
+  ): ItemsPaginator<DescribeLogStreamsCommandOutput, NonNullable<DescribeLogStreamsCommandOutput["logStreams"]>[number]>;
 
   /**
    * @see {@link DescribeMetricFiltersCommand}
@@ -2880,7 +2881,7 @@ export interface CloudWatchLogs {
   paginateDescribeMetricFilters(
     args?: DescribeMetricFiltersCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeMetricFiltersCommandOutput>;
+  ): ItemsPaginator<DescribeMetricFiltersCommandOutput, NonNullable<DescribeMetricFiltersCommandOutput["metricFilters"]>[number]>;
 
   /**
    * @see {@link DescribeSubscriptionFiltersCommand}
@@ -2891,7 +2892,7 @@ export interface CloudWatchLogs {
   paginateDescribeSubscriptionFilters(
     args: DescribeSubscriptionFiltersCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeSubscriptionFiltersCommandOutput>;
+  ): ItemsPaginator<DescribeSubscriptionFiltersCommandOutput, NonNullable<DescribeSubscriptionFiltersCommandOutput["subscriptionFilters"]>[number]>;
 
   /**
    * @see {@link FilterLogEventsCommand}
@@ -2913,7 +2914,7 @@ export interface CloudWatchLogs {
   paginateGetLogEvents(
     args: GetLogEventsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<GetLogEventsCommandOutput>;
+  ): ItemsPaginator<GetLogEventsCommandOutput, NonNullable<GetLogEventsCommandOutput["events"]>[number]>;
 
   /**
    * @see {@link GetScheduledQueryHistoryCommand}
@@ -2924,7 +2925,7 @@ export interface CloudWatchLogs {
   paginateGetScheduledQueryHistory(
     args: GetScheduledQueryHistoryCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<GetScheduledQueryHistoryCommandOutput>;
+  ): ItemsPaginator<GetScheduledQueryHistoryCommandOutput, NonNullable<GetScheduledQueryHistoryCommandOutput["triggerHistory"]>[number]>;
 
   /**
    * @see {@link ListAggregateLogGroupSummariesCommand}
@@ -2935,7 +2936,7 @@ export interface CloudWatchLogs {
   paginateListAggregateLogGroupSummaries(
     args: ListAggregateLogGroupSummariesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListAggregateLogGroupSummariesCommandOutput>;
+  ): ItemsPaginator<ListAggregateLogGroupSummariesCommandOutput, NonNullable<ListAggregateLogGroupSummariesCommandOutput["aggregateLogGroupSummaries"]>[number]>;
 
   /**
    * @see {@link ListAnomaliesCommand}
@@ -2946,7 +2947,7 @@ export interface CloudWatchLogs {
   paginateListAnomalies(
     args?: ListAnomaliesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListAnomaliesCommandOutput>;
+  ): ItemsPaginator<ListAnomaliesCommandOutput, NonNullable<ListAnomaliesCommandOutput["anomalies"]>[number]>;
 
   /**
    * @see {@link ListLogAnomalyDetectorsCommand}
@@ -2957,7 +2958,7 @@ export interface CloudWatchLogs {
   paginateListLogAnomalyDetectors(
     args?: ListLogAnomalyDetectorsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListLogAnomalyDetectorsCommandOutput>;
+  ): ItemsPaginator<ListLogAnomalyDetectorsCommandOutput, NonNullable<ListLogAnomalyDetectorsCommandOutput["anomalyDetectors"]>[number]>;
 
   /**
    * @see {@link ListLogGroupsForQueryCommand}
@@ -2968,7 +2969,7 @@ export interface CloudWatchLogs {
   paginateListLogGroupsForQuery(
     args: ListLogGroupsForQueryCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListLogGroupsForQueryCommandOutput>;
+  ): ItemsPaginator<ListLogGroupsForQueryCommandOutput, NonNullable<ListLogGroupsForQueryCommandOutput["logGroupIdentifiers"]>[number]>;
 
   /**
    * @see {@link ListScheduledQueriesCommand}
@@ -2979,7 +2980,7 @@ export interface CloudWatchLogs {
   paginateListScheduledQueries(
     args?: ListScheduledQueriesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListScheduledQueriesCommandOutput>;
+  ): ItemsPaginator<ListScheduledQueriesCommandOutput, NonNullable<ListScheduledQueriesCommandOutput["scheduledQueries"]>[number]>;
 
   /**
    * @see {@link ListSourcesForS3TableIntegrationCommand}
@@ -2990,7 +2991,7 @@ export interface CloudWatchLogs {
   paginateListSourcesForS3TableIntegration(
     args: ListSourcesForS3TableIntegrationCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListSourcesForS3TableIntegrationCommandOutput>;
+  ): ItemsPaginator<ListSourcesForS3TableIntegrationCommandOutput, NonNullable<ListSourcesForS3TableIntegrationCommandOutput["sources"]>[number]>;
 }
 
 /**

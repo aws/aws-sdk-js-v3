@@ -2,9 +2,9 @@
 import { createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
-  Paginator,
 } from "@smithy/types";
 
 import { BedrockAgentRuntimeClient } from "./BedrockAgentRuntimeClient";
@@ -846,7 +846,7 @@ export interface BedrockAgentRuntime {
   paginateGetAgentMemory(
     args: GetAgentMemoryCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<GetAgentMemoryCommandOutput>;
+  ): ItemsPaginator<GetAgentMemoryCommandOutput, NonNullable<GetAgentMemoryCommandOutput["memoryContents"]>[number]>;
 
   /**
    * @see {@link ListFlowExecutionEventsCommand}
@@ -857,7 +857,7 @@ export interface BedrockAgentRuntime {
   paginateListFlowExecutionEvents(
     args: ListFlowExecutionEventsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListFlowExecutionEventsCommandOutput>;
+  ): ItemsPaginator<ListFlowExecutionEventsCommandOutput, NonNullable<ListFlowExecutionEventsCommandOutput["flowExecutionEvents"]>[number]>;
 
   /**
    * @see {@link ListFlowExecutionsCommand}
@@ -868,7 +868,7 @@ export interface BedrockAgentRuntime {
   paginateListFlowExecutions(
     args: ListFlowExecutionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListFlowExecutionsCommandOutput>;
+  ): ItemsPaginator<ListFlowExecutionsCommandOutput, NonNullable<ListFlowExecutionsCommandOutput["flowExecutionSummaries"]>[number]>;
 
   /**
    * @see {@link ListInvocationsCommand}
@@ -879,7 +879,7 @@ export interface BedrockAgentRuntime {
   paginateListInvocations(
     args: ListInvocationsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListInvocationsCommandOutput>;
+  ): ItemsPaginator<ListInvocationsCommandOutput, NonNullable<ListInvocationsCommandOutput["invocationSummaries"]>[number]>;
 
   /**
    * @see {@link ListInvocationStepsCommand}
@@ -890,7 +890,7 @@ export interface BedrockAgentRuntime {
   paginateListInvocationSteps(
     args: ListInvocationStepsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListInvocationStepsCommandOutput>;
+  ): ItemsPaginator<ListInvocationStepsCommandOutput, NonNullable<ListInvocationStepsCommandOutput["invocationStepSummaries"]>[number]>;
 
   /**
    * @see {@link ListSessionsCommand}
@@ -901,7 +901,7 @@ export interface BedrockAgentRuntime {
   paginateListSessions(
     args?: ListSessionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListSessionsCommandOutput>;
+  ): ItemsPaginator<ListSessionsCommandOutput, NonNullable<ListSessionsCommandOutput["sessionSummaries"]>[number]>;
 
   /**
    * @see {@link RerankCommand}
@@ -912,7 +912,7 @@ export interface BedrockAgentRuntime {
   paginateRerank(
     args: RerankCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<RerankCommandOutput>;
+  ): ItemsPaginator<RerankCommandOutput, NonNullable<RerankCommandOutput["results"]>[number]>;
 
   /**
    * @see {@link RetrieveCommand}
@@ -923,7 +923,7 @@ export interface BedrockAgentRuntime {
   paginateRetrieve(
     args: RetrieveCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<RetrieveCommandOutput>;
+  ): ItemsPaginator<RetrieveCommandOutput, NonNullable<RetrieveCommandOutput["retrievalResults"]>[number]>;
 }
 
 /**

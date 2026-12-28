@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListRecommendationEventsCommand,
@@ -17,8 +17,9 @@ export const paginateListRecommendationEvents: (
   config: SESv2PaginationConfiguration,
   input: ListRecommendationEventsCommandInput,
   ...rest: any[]
-) => Paginator<ListRecommendationEventsCommandOutput> = createPaginator<
+) => ItemsPaginator<ListRecommendationEventsCommandOutput, NonNullable<ListRecommendationEventsCommandOutput["Events"]>[number]> = createPaginator<
   SESv2PaginationConfiguration,
   ListRecommendationEventsCommandInput,
-  ListRecommendationEventsCommandOutput
->(SESv2Client, ListRecommendationEventsCommand, "NextToken", "NextToken", "PageSize");
+  ListRecommendationEventsCommandOutput,
+  NonNullable<ListRecommendationEventsCommandOutput["Events"]>[number]
+>(SESv2Client, ListRecommendationEventsCommand, "NextToken", "NextToken", "PageSize", "Events");

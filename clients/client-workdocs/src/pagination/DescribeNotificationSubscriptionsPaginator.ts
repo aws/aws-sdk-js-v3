@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   DescribeNotificationSubscriptionsCommand,
@@ -17,8 +17,9 @@ export const paginateDescribeNotificationSubscriptions: (
   config: WorkDocsPaginationConfiguration,
   input: DescribeNotificationSubscriptionsCommandInput,
   ...rest: any[]
-) => Paginator<DescribeNotificationSubscriptionsCommandOutput> = createPaginator<
+) => ItemsPaginator<DescribeNotificationSubscriptionsCommandOutput, NonNullable<DescribeNotificationSubscriptionsCommandOutput["Subscriptions"]>[number]> = createPaginator<
   WorkDocsPaginationConfiguration,
   DescribeNotificationSubscriptionsCommandInput,
-  DescribeNotificationSubscriptionsCommandOutput
->(WorkDocsClient, DescribeNotificationSubscriptionsCommand, "Marker", "Marker", "Limit");
+  DescribeNotificationSubscriptionsCommandOutput,
+  NonNullable<DescribeNotificationSubscriptionsCommandOutput["Subscriptions"]>[number]
+>(WorkDocsClient, DescribeNotificationSubscriptionsCommand, "Marker", "Marker", "Limit", "Subscriptions");

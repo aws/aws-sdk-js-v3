@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListDatasetDataSegmentsCommand,
@@ -17,8 +17,9 @@ export const paginateListDatasetDataSegments: (
   config: IoTSiteWisePaginationConfiguration,
   input: ListDatasetDataSegmentsCommandInput,
   ...rest: any[]
-) => Paginator<ListDatasetDataSegmentsCommandOutput> = createPaginator<
+) => ItemsPaginator<ListDatasetDataSegmentsCommandOutput, NonNullable<ListDatasetDataSegmentsCommandOutput["dataSegments"]>[number]> = createPaginator<
   IoTSiteWisePaginationConfiguration,
   ListDatasetDataSegmentsCommandInput,
-  ListDatasetDataSegmentsCommandOutput
->(IoTSiteWiseClient, ListDatasetDataSegmentsCommand, "nextToken", "nextToken", "maxResults");
+  ListDatasetDataSegmentsCommandOutput,
+  NonNullable<ListDatasetDataSegmentsCommandOutput["dataSegments"]>[number]
+>(IoTSiteWiseClient, ListDatasetDataSegmentsCommand, "nextToken", "nextToken", "maxResults", "dataSegments");

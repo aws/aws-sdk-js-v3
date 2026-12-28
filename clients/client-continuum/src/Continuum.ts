@@ -2,9 +2,9 @@
 import { type WaiterResult, createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
-  Paginator,
   WaiterConfiguration,
 } from "@smithy/types";
 
@@ -1998,7 +1998,7 @@ export interface Continuum {
   paginateListAssociatedCollectors(
     args: ListAssociatedCollectorsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListAssociatedCollectorsCommandOutput>;
+  ): ItemsPaginator<ListAssociatedCollectorsCommandOutput, NonNullable<ListAssociatedCollectorsCommandOutput["associatedCollectors"]>[number]>;
 
   /**
    * @see {@link ListAssociatedEnvironmentsCommand}
@@ -2009,7 +2009,7 @@ export interface Continuum {
   paginateListAssociatedEnvironments(
     args: ListAssociatedEnvironmentsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListAssociatedEnvironmentsCommandOutput>;
+  ): ItemsPaginator<ListAssociatedEnvironmentsCommandOutput, NonNullable<ListAssociatedEnvironmentsCommandOutput["associatedEnvironments"]>[number]>;
 
   /**
    * @see {@link ListCodeFindingsCommand}
@@ -2020,7 +2020,7 @@ export interface Continuum {
   paginateListCodeFindings(
     args: ListCodeFindingsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListCodeFindingsCommandOutput>;
+  ): ItemsPaginator<ListCodeFindingsCommandOutput, NonNullable<ListCodeFindingsCommandOutput["items"]>[number]>;
 
   /**
    * @see {@link ListCodeIssueArtifactsCommand}
@@ -2031,7 +2031,7 @@ export interface Continuum {
   paginateListCodeIssueArtifacts(
     args: ListCodeIssueArtifactsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListCodeIssueArtifactsCommandOutput>;
+  ): ItemsPaginator<ListCodeIssueArtifactsCommandOutput, NonNullable<ListCodeIssueArtifactsCommandOutput["items"]>[number]>;
 
   /**
    * @see {@link ListCodeIssuesCommand}
@@ -2042,7 +2042,7 @@ export interface Continuum {
   paginateListCodeIssues(
     args: ListCodeIssuesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListCodeIssuesCommandOutput>;
+  ): ItemsPaginator<ListCodeIssuesCommandOutput, NonNullable<ListCodeIssuesCommandOutput["items"]>[number]>;
 
   /**
    * @see {@link ListCodeScansCommand}
@@ -2053,7 +2053,7 @@ export interface Continuum {
   paginateListCodeScans(
     args: ListCodeScansCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListCodeScansCommandOutput>;
+  ): ItemsPaginator<ListCodeScansCommandOutput, NonNullable<ListCodeScansCommandOutput["scans"]>[number]>;
 
   /**
    * @see {@link ListDecisionEvidenceCommand}
@@ -2064,7 +2064,7 @@ export interface Continuum {
   paginateListDecisionEvidence(
     args: ListDecisionEvidenceCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListDecisionEvidenceCommandOutput>;
+  ): ItemsPaginator<ListDecisionEvidenceCommandOutput, NonNullable<ListDecisionEvidenceCommandOutput["evidence"]>[number]>;
 
   /**
    * @see {@link ListEnvironmentsCommand}
@@ -2075,7 +2075,7 @@ export interface Continuum {
   paginateListEnvironments(
     args?: ListEnvironmentsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListEnvironmentsCommandOutput>;
+  ): ItemsPaginator<ListEnvironmentsCommandOutput, NonNullable<ListEnvironmentsCommandOutput["items"]>[number]>;
 
   /**
    * @see {@link ListIntegrationsCommand}
@@ -2086,7 +2086,7 @@ export interface Continuum {
   paginateListIntegrations(
     args?: ListIntegrationsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListIntegrationsCommandOutput>;
+  ): ItemsPaginator<ListIntegrationsCommandOutput, NonNullable<ListIntegrationsCommandOutput["items"]>[number]>;
 
   /**
    * @see {@link ListPackageDecisionsCommand}
@@ -2097,7 +2097,7 @@ export interface Continuum {
   paginateListPackageDecisions(
     args?: ListPackageDecisionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListPackageDecisionsCommandOutput>;
+  ): ItemsPaginator<ListPackageDecisionsCommandOutput, NonNullable<ListPackageDecisionsCommandOutput["decisions"]>[number]>;
 
   /**
    * @see {@link ListPentestActorMessagesCommand}
@@ -2108,7 +2108,7 @@ export interface Continuum {
   paginateListPentestActorMessages(
     args: ListPentestActorMessagesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListPentestActorMessagesCommandOutput>;
+  ): ItemsPaginator<ListPentestActorMessagesCommandOutput, NonNullable<ListPentestActorMessagesCommandOutput["messages"]>[number]>;
 
   /**
    * @see {@link ListPentestDiscoveredEndpointsCommand}
@@ -2119,7 +2119,7 @@ export interface Continuum {
   paginateListPentestDiscoveredEndpoints(
     args: ListPentestDiscoveredEndpointsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListPentestDiscoveredEndpointsCommandOutput>;
+  ): ItemsPaginator<ListPentestDiscoveredEndpointsCommandOutput, NonNullable<ListPentestDiscoveredEndpointsCommandOutput["discoveredEndpoints"]>[number]>;
 
   /**
    * @see {@link ListPentestFindingsCommand}
@@ -2130,7 +2130,7 @@ export interface Continuum {
   paginateListPentestFindings(
     args: ListPentestFindingsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListPentestFindingsCommandOutput>;
+  ): ItemsPaginator<ListPentestFindingsCommandOutput, NonNullable<ListPentestFindingsCommandOutput["findingsSummaries"]>[number]>;
 
   /**
    * @see {@link ListPentestIntegratedResourcesCommand}
@@ -2141,7 +2141,7 @@ export interface Continuum {
   paginateListPentestIntegratedResources(
     args: ListPentestIntegratedResourcesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListPentestIntegratedResourcesCommandOutput>;
+  ): ItemsPaginator<ListPentestIntegratedResourcesCommandOutput, NonNullable<ListPentestIntegratedResourcesCommandOutput["integratedResourceSummaries"]>[number]>;
 
   /**
    * @see {@link ListPentestJobsCommand}
@@ -2152,7 +2152,7 @@ export interface Continuum {
   paginateListPentestJobs(
     args: ListPentestJobsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListPentestJobsCommandOutput>;
+  ): ItemsPaginator<ListPentestJobsCommandOutput, NonNullable<ListPentestJobsCommandOutput["pentestJobSummaries"]>[number]>;
 
   /**
    * @see {@link ListPentestJobTasksCommand}
@@ -2163,7 +2163,7 @@ export interface Continuum {
   paginateListPentestJobTasks(
     args: ListPentestJobTasksCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListPentestJobTasksCommandOutput>;
+  ): ItemsPaginator<ListPentestJobTasksCommandOutput, NonNullable<ListPentestJobTasksCommandOutput["taskSummaries"]>[number]>;
 
   /**
    * @see {@link ListPentestsCommand}
@@ -2174,7 +2174,7 @@ export interface Continuum {
   paginateListPentests(
     args: ListPentestsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListPentestsCommandOutput>;
+  ): ItemsPaginator<ListPentestsCommandOutput, NonNullable<ListPentestsCommandOutput["pentestSummaries"]>[number]>;
 
   /**
    * @see {@link ListPentestThreatModelRunsCommand}
@@ -2185,7 +2185,7 @@ export interface Continuum {
   paginateListPentestThreatModelRuns(
     args: ListPentestThreatModelRunsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListPentestThreatModelRunsCommandOutput>;
+  ): ItemsPaginator<ListPentestThreatModelRunsCommandOutput, NonNullable<ListPentestThreatModelRunsCommandOutput["pentestThreatModelRunSummaries"]>[number]>;
 
   /**
    * @see {@link ListPentestThreatsCommand}
@@ -2196,7 +2196,7 @@ export interface Continuum {
   paginateListPentestThreats(
     args: ListPentestThreatsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListPentestThreatsCommandOutput>;
+  ): ItemsPaginator<ListPentestThreatsCommandOutput, NonNullable<ListPentestThreatsCommandOutput["threats"]>[number]>;
 
   /**
    * @see {@link ListSupplyChainPoliciesCommand}
@@ -2207,7 +2207,7 @@ export interface Continuum {
   paginateListSupplyChainPolicies(
     args?: ListSupplyChainPoliciesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListSupplyChainPoliciesCommandOutput>;
+  ): ItemsPaginator<ListSupplyChainPoliciesCommandOutput, NonNullable<ListSupplyChainPoliciesCommandOutput["policies"]>[number]>;
 
   /**
    * @see {@link ListSupplyChainPolicyExceptionsCommand}
@@ -2218,7 +2218,7 @@ export interface Continuum {
   paginateListSupplyChainPolicyExceptions(
     args?: ListSupplyChainPolicyExceptionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListSupplyChainPolicyExceptionsCommandOutput>;
+  ): ItemsPaginator<ListSupplyChainPolicyExceptionsCommandOutput, NonNullable<ListSupplyChainPolicyExceptionsCommandOutput["exceptions"]>[number]>;
 
   /**
    * @see {@link ListTargetDomainsCommand}
@@ -2229,7 +2229,7 @@ export interface Continuum {
   paginateListTargetDomains(
     args?: ListTargetDomainsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListTargetDomainsCommandOutput>;
+  ): ItemsPaginator<ListTargetDomainsCommandOutput, NonNullable<ListTargetDomainsCommandOutput["targetDomainSummaries"]>[number]>;
 
   /**
    * @see {@link GetCodeScanCommand}

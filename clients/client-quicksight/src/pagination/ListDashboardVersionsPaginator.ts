@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListDashboardVersionsCommand,
@@ -17,8 +17,9 @@ export const paginateListDashboardVersions: (
   config: QuickSightPaginationConfiguration,
   input: ListDashboardVersionsCommandInput,
   ...rest: any[]
-) => Paginator<ListDashboardVersionsCommandOutput> = createPaginator<
+) => ItemsPaginator<ListDashboardVersionsCommandOutput, NonNullable<ListDashboardVersionsCommandOutput["DashboardVersionSummaryList"]>[number]> = createPaginator<
   QuickSightPaginationConfiguration,
   ListDashboardVersionsCommandInput,
-  ListDashboardVersionsCommandOutput
->(QuickSightClient, ListDashboardVersionsCommand, "NextToken", "NextToken", "MaxResults");
+  ListDashboardVersionsCommandOutput,
+  NonNullable<ListDashboardVersionsCommandOutput["DashboardVersionSummaryList"]>[number]
+>(QuickSightClient, ListDashboardVersionsCommand, "NextToken", "NextToken", "MaxResults", "DashboardVersionSummaryList");

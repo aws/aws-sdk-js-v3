@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   GetRequestAuthorizationDetailsCommand,
@@ -17,8 +17,9 @@ export const paginateGetRequestAuthorizationDetails: (
   config: IAMToolboxPaginationConfiguration,
   input: GetRequestAuthorizationDetailsCommandInput,
   ...rest: any[]
-) => Paginator<GetRequestAuthorizationDetailsCommandOutput> = createPaginator<
+) => ItemsPaginator<GetRequestAuthorizationDetailsCommandOutput, NonNullable<GetRequestAuthorizationDetailsCommandOutput["evaluations"]>[number]> = createPaginator<
   IAMToolboxPaginationConfiguration,
   GetRequestAuthorizationDetailsCommandInput,
-  GetRequestAuthorizationDetailsCommandOutput
->(IAMToolboxClient, GetRequestAuthorizationDetailsCommand, "nextToken", "nextToken", "");
+  GetRequestAuthorizationDetailsCommandOutput,
+  NonNullable<GetRequestAuthorizationDetailsCommandOutput["evaluations"]>[number]
+>(IAMToolboxClient, GetRequestAuthorizationDetailsCommand, "nextToken", "nextToken", "", "evaluations");

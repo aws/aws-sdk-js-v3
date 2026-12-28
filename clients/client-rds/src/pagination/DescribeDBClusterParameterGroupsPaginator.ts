@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   DescribeDBClusterParameterGroupsCommand,
@@ -17,8 +17,9 @@ export const paginateDescribeDBClusterParameterGroups: (
   config: RDSPaginationConfiguration,
   input: DescribeDBClusterParameterGroupsCommandInput,
   ...rest: any[]
-) => Paginator<DescribeDBClusterParameterGroupsCommandOutput> = createPaginator<
+) => ItemsPaginator<DescribeDBClusterParameterGroupsCommandOutput, NonNullable<DescribeDBClusterParameterGroupsCommandOutput["DBClusterParameterGroups"]>[number]> = createPaginator<
   RDSPaginationConfiguration,
   DescribeDBClusterParameterGroupsCommandInput,
-  DescribeDBClusterParameterGroupsCommandOutput
->(RDSClient, DescribeDBClusterParameterGroupsCommand, "Marker", "Marker", "MaxRecords");
+  DescribeDBClusterParameterGroupsCommandOutput,
+  NonNullable<DescribeDBClusterParameterGroupsCommandOutput["DBClusterParameterGroups"]>[number]
+>(RDSClient, DescribeDBClusterParameterGroupsCommand, "Marker", "Marker", "MaxRecords", "DBClusterParameterGroups");

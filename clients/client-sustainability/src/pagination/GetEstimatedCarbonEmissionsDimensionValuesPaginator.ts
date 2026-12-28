@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   GetEstimatedCarbonEmissionsDimensionValuesCommand,
@@ -17,8 +17,9 @@ export const paginateGetEstimatedCarbonEmissionsDimensionValues: (
   config: SustainabilityPaginationConfiguration,
   input: GetEstimatedCarbonEmissionsDimensionValuesCommandInput,
   ...rest: any[]
-) => Paginator<GetEstimatedCarbonEmissionsDimensionValuesCommandOutput> = createPaginator<
+) => ItemsPaginator<GetEstimatedCarbonEmissionsDimensionValuesCommandOutput, NonNullable<GetEstimatedCarbonEmissionsDimensionValuesCommandOutput["Results"]>[number]> = createPaginator<
   SustainabilityPaginationConfiguration,
   GetEstimatedCarbonEmissionsDimensionValuesCommandInput,
-  GetEstimatedCarbonEmissionsDimensionValuesCommandOutput
->(SustainabilityClient, GetEstimatedCarbonEmissionsDimensionValuesCommand, "NextToken", "NextToken", "MaxResults");
+  GetEstimatedCarbonEmissionsDimensionValuesCommandOutput,
+  NonNullable<GetEstimatedCarbonEmissionsDimensionValuesCommandOutput["Results"]>[number]
+>(SustainabilityClient, GetEstimatedCarbonEmissionsDimensionValuesCommand, "NextToken", "NextToken", "MaxResults", "Results");

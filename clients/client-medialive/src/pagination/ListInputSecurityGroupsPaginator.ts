@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListInputSecurityGroupsCommand,
@@ -17,8 +17,9 @@ export const paginateListInputSecurityGroups: (
   config: MediaLivePaginationConfiguration,
   input: ListInputSecurityGroupsCommandInput,
   ...rest: any[]
-) => Paginator<ListInputSecurityGroupsCommandOutput> = createPaginator<
+) => ItemsPaginator<ListInputSecurityGroupsCommandOutput, NonNullable<ListInputSecurityGroupsCommandOutput["InputSecurityGroups"]>[number]> = createPaginator<
   MediaLivePaginationConfiguration,
   ListInputSecurityGroupsCommandInput,
-  ListInputSecurityGroupsCommandOutput
->(MediaLiveClient, ListInputSecurityGroupsCommand, "NextToken", "NextToken", "MaxResults");
+  ListInputSecurityGroupsCommandOutput,
+  NonNullable<ListInputSecurityGroupsCommandOutput["InputSecurityGroups"]>[number]
+>(MediaLiveClient, ListInputSecurityGroupsCommand, "NextToken", "NextToken", "MaxResults", "InputSecurityGroups");

@@ -2,9 +2,9 @@
 import { createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
-  Paginator,
 } from "@smithy/types";
 
 import { BillingClient } from "./BillingClient";
@@ -845,7 +845,7 @@ export interface Billing {
   paginateGetCreditAllocationHistory(
     args: GetCreditAllocationHistoryCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<GetCreditAllocationHistoryCommandOutput>;
+  ): ItemsPaginator<GetCreditAllocationHistoryCommandOutput, NonNullable<GetCreditAllocationHistoryCommandOutput["creditAllocationHistoryList"]>[number]>;
 
   /**
    * @see {@link ListBillingViewsCommand}
@@ -856,7 +856,7 @@ export interface Billing {
   paginateListBillingViews(
     args?: ListBillingViewsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListBillingViewsCommandOutput>;
+  ): ItemsPaginator<ListBillingViewsCommandOutput, NonNullable<ListBillingViewsCommandOutput["billingViews"]>[number]>;
 
   /**
    * @see {@link ListBillingViewSegmentsCommand}
@@ -867,7 +867,7 @@ export interface Billing {
   paginateListBillingViewSegments(
     args?: ListBillingViewSegmentsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListBillingViewSegmentsCommandOutput>;
+  ): ItemsPaginator<ListBillingViewSegmentsCommandOutput, NonNullable<ListBillingViewSegmentsCommandOutput["items"]>[number]>;
 
   /**
    * @see {@link ListBusinessSupportAccountChargesCommand}
@@ -878,7 +878,7 @@ export interface Billing {
   paginateListBusinessSupportAccountCharges(
     args: ListBusinessSupportAccountChargesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListBusinessSupportAccountChargesCommandOutput>;
+  ): ItemsPaginator<ListBusinessSupportAccountChargesCommandOutput, NonNullable<ListBusinessSupportAccountChargesCommandOutput["accountCharges"]>[number]>;
 
   /**
    * @see {@link ListBusinessSupportSubscriptionHistoryCommand}
@@ -889,7 +889,7 @@ export interface Billing {
   paginateListBusinessSupportSubscriptionHistory(
     args?: ListBusinessSupportSubscriptionHistoryCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListBusinessSupportSubscriptionHistoryCommandOutput>;
+  ): ItemsPaginator<ListBusinessSupportSubscriptionHistoryCommandOutput, NonNullable<ListBusinessSupportSubscriptionHistoryCommandOutput["subscriptionContracts"]>[number]>;
 
   /**
    * @see {@link ListContractsCommand}
@@ -900,7 +900,7 @@ export interface Billing {
   paginateListContracts(
     args?: ListContractsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListContractsCommandOutput>;
+  ): ItemsPaginator<ListContractsCommandOutput, NonNullable<ListContractsCommandOutput["items"]>[number]>;
 
   /**
    * @see {@link ListContractualInvestmentAttestationsCommand}
@@ -911,7 +911,7 @@ export interface Billing {
   paginateListContractualInvestmentAttestations(
     args: ListContractualInvestmentAttestationsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListContractualInvestmentAttestationsCommandOutput>;
+  ): ItemsPaginator<ListContractualInvestmentAttestationsCommandOutput, NonNullable<ListContractualInvestmentAttestationsCommandOutput["items"]>[number]>;
 
   /**
    * @see {@link ListContractualInvestmentsCommand}
@@ -922,7 +922,7 @@ export interface Billing {
   paginateListContractualInvestments(
     args: ListContractualInvestmentsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListContractualInvestmentsCommandOutput>;
+  ): ItemsPaginator<ListContractualInvestmentsCommandOutput, NonNullable<ListContractualInvestmentsCommandOutput["items"]>[number]>;
 
   /**
    * @see {@link ListContractualInvestmentSummariesCommand}
@@ -933,7 +933,7 @@ export interface Billing {
   paginateListContractualInvestmentSummaries(
     args: ListContractualInvestmentSummariesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListContractualInvestmentSummariesCommandOutput>;
+  ): ItemsPaginator<ListContractualInvestmentSummariesCommandOutput, NonNullable<ListContractualInvestmentSummariesCommandOutput["items"]>[number]>;
 
   /**
    * @see {@link ListEnterpriseSupportLinkedAccountChargesCommand}
@@ -944,7 +944,7 @@ export interface Billing {
   paginateListEnterpriseSupportLinkedAccountCharges(
     args: ListEnterpriseSupportLinkedAccountChargesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListEnterpriseSupportLinkedAccountChargesCommandOutput>;
+  ): ItemsPaginator<ListEnterpriseSupportLinkedAccountChargesCommandOutput, NonNullable<ListEnterpriseSupportLinkedAccountChargesCommandOutput["linkedAccount"]>[number]>;
 
   /**
    * @see {@link ListSourceViewsForBillingViewCommand}
@@ -955,7 +955,7 @@ export interface Billing {
   paginateListSourceViewsForBillingView(
     args: ListSourceViewsForBillingViewCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListSourceViewsForBillingViewCommandOutput>;
+  ): ItemsPaginator<ListSourceViewsForBillingViewCommandOutput, NonNullable<ListSourceViewsForBillingViewCommandOutput["sourceViews"]>[number]>;
 }
 
 /**

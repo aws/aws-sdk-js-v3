@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ValidateCloudConnectorCommand,
@@ -17,8 +17,9 @@ export const paginateValidateCloudConnector: (
   config: SSMPaginationConfiguration,
   input: ValidateCloudConnectorCommandInput,
   ...rest: any[]
-) => Paginator<ValidateCloudConnectorCommandOutput> = createPaginator<
+) => ItemsPaginator<ValidateCloudConnectorCommandOutput, NonNullable<ValidateCloudConnectorCommandOutput["ValidationFindings"]>[number]> = createPaginator<
   SSMPaginationConfiguration,
   ValidateCloudConnectorCommandInput,
-  ValidateCloudConnectorCommandOutput
->(SSMClient, ValidateCloudConnectorCommand, "NextToken", "NextToken", "MaxResults");
+  ValidateCloudConnectorCommandOutput,
+  NonNullable<ValidateCloudConnectorCommandOutput["ValidationFindings"]>[number]
+>(SSMClient, ValidateCloudConnectorCommand, "NextToken", "NextToken", "MaxResults", "ValidationFindings");

@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListQuestionSetVersionsCommand,
@@ -17,8 +17,9 @@ export const paginateListQuestionSetVersions: (
   config: ElementalInferencePaginationConfiguration,
   input: ListQuestionSetVersionsCommandInput,
   ...rest: any[]
-) => Paginator<ListQuestionSetVersionsCommandOutput> = createPaginator<
+) => ItemsPaginator<ListQuestionSetVersionsCommandOutput, NonNullable<ListQuestionSetVersionsCommandOutput["versions"]>[number]> = createPaginator<
   ElementalInferencePaginationConfiguration,
   ListQuestionSetVersionsCommandInput,
-  ListQuestionSetVersionsCommandOutput
->(ElementalInferenceClient, ListQuestionSetVersionsCommand, "nextToken", "nextToken", "maxResults");
+  ListQuestionSetVersionsCommandOutput,
+  NonNullable<ListQuestionSetVersionsCommandOutput["versions"]>[number]
+>(ElementalInferenceClient, ListQuestionSetVersionsCommand, "nextToken", "nextToken", "maxResults", "versions");

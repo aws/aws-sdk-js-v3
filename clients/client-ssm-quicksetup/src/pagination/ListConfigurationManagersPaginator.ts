@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListConfigurationManagersCommand,
@@ -17,8 +17,9 @@ export const paginateListConfigurationManagers: (
   config: SSMQuickSetupPaginationConfiguration,
   input: ListConfigurationManagersCommandInput,
   ...rest: any[]
-) => Paginator<ListConfigurationManagersCommandOutput> = createPaginator<
+) => ItemsPaginator<ListConfigurationManagersCommandOutput, NonNullable<ListConfigurationManagersCommandOutput["ConfigurationManagersList"]>[number]> = createPaginator<
   SSMQuickSetupPaginationConfiguration,
   ListConfigurationManagersCommandInput,
-  ListConfigurationManagersCommandOutput
->(SSMQuickSetupClient, ListConfigurationManagersCommand, "StartingToken", "NextToken", "MaxItems");
+  ListConfigurationManagersCommandOutput,
+  NonNullable<ListConfigurationManagersCommandOutput["ConfigurationManagersList"]>[number]
+>(SSMQuickSetupClient, ListConfigurationManagersCommand, "StartingToken", "NextToken", "MaxItems", "ConfigurationManagersList");

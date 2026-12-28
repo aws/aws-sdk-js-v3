@@ -2,9 +2,9 @@
 import { type WaiterResult, createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
-  Paginator,
   WaiterConfiguration,
 } from "@smithy/types";
 
@@ -226,7 +226,7 @@ export interface CloudControl {
   paginateListResourceRequests(
     args?: ListResourceRequestsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListResourceRequestsCommandOutput>;
+  ): ItemsPaginator<ListResourceRequestsCommandOutput, NonNullable<ListResourceRequestsCommandOutput["ResourceRequestStatusSummaries"]>[number]>;
 
   /**
    * @see {@link ListResourcesCommand}
@@ -237,7 +237,7 @@ export interface CloudControl {
   paginateListResources(
     args: ListResourcesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListResourcesCommandOutput>;
+  ): ItemsPaginator<ListResourcesCommandOutput, NonNullable<ListResourcesCommandOutput["ResourceDescriptions"]>[number]>;
 
   /**
    * @see {@link GetResourceRequestStatusCommand}

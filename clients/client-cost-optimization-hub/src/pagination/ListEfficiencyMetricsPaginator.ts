@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListEfficiencyMetricsCommand,
@@ -17,8 +17,9 @@ export const paginateListEfficiencyMetrics: (
   config: CostOptimizationHubPaginationConfiguration,
   input: ListEfficiencyMetricsCommandInput,
   ...rest: any[]
-) => Paginator<ListEfficiencyMetricsCommandOutput> = createPaginator<
+) => ItemsPaginator<ListEfficiencyMetricsCommandOutput, NonNullable<ListEfficiencyMetricsCommandOutput["efficiencyMetricsByGroup"]>[number]> = createPaginator<
   CostOptimizationHubPaginationConfiguration,
   ListEfficiencyMetricsCommandInput,
-  ListEfficiencyMetricsCommandOutput
->(CostOptimizationHubClient, ListEfficiencyMetricsCommand, "nextToken", "nextToken", "maxResults");
+  ListEfficiencyMetricsCommandOutput,
+  NonNullable<ListEfficiencyMetricsCommandOutput["efficiencyMetricsByGroup"]>[number]
+>(CostOptimizationHubClient, ListEfficiencyMetricsCommand, "nextToken", "nextToken", "maxResults", "efficiencyMetricsByGroup");

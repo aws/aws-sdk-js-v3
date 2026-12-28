@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import { BatchClient } from "../BatchClient";
 import {
@@ -17,8 +17,9 @@ export const paginateDescribeJobDefinitions: (
   config: BatchPaginationConfiguration,
   input: DescribeJobDefinitionsCommandInput,
   ...rest: any[]
-) => Paginator<DescribeJobDefinitionsCommandOutput> = createPaginator<
+) => ItemsPaginator<DescribeJobDefinitionsCommandOutput, NonNullable<DescribeJobDefinitionsCommandOutput["jobDefinitions"]>[number]> = createPaginator<
   BatchPaginationConfiguration,
   DescribeJobDefinitionsCommandInput,
-  DescribeJobDefinitionsCommandOutput
->(BatchClient, DescribeJobDefinitionsCommand, "nextToken", "nextToken", "maxResults");
+  DescribeJobDefinitionsCommandOutput,
+  NonNullable<DescribeJobDefinitionsCommandOutput["jobDefinitions"]>[number]
+>(BatchClient, DescribeJobDefinitionsCommand, "nextToken", "nextToken", "maxResults", "jobDefinitions");

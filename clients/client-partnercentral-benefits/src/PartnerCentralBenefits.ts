@@ -2,9 +2,9 @@
 import { createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
-  Paginator,
 } from "@smithy/types";
 
 import {
@@ -428,7 +428,7 @@ export interface PartnerCentralBenefits {
   paginateListBenefitAllocations(
     args: ListBenefitAllocationsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListBenefitAllocationsCommandOutput>;
+  ): ItemsPaginator<ListBenefitAllocationsCommandOutput, NonNullable<ListBenefitAllocationsCommandOutput["BenefitAllocationSummaries"]>[number]>;
 
   /**
    * @see {@link ListBenefitApplicationsCommand}
@@ -439,7 +439,7 @@ export interface PartnerCentralBenefits {
   paginateListBenefitApplications(
     args: ListBenefitApplicationsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListBenefitApplicationsCommandOutput>;
+  ): ItemsPaginator<ListBenefitApplicationsCommandOutput, NonNullable<ListBenefitApplicationsCommandOutput["BenefitApplicationSummaries"]>[number]>;
 
   /**
    * @see {@link ListBenefitsCommand}
@@ -450,7 +450,7 @@ export interface PartnerCentralBenefits {
   paginateListBenefits(
     args: ListBenefitsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListBenefitsCommandOutput>;
+  ): ItemsPaginator<ListBenefitsCommandOutput, NonNullable<ListBenefitsCommandOutput["BenefitSummaries"]>[number]>;
 }
 
 /**

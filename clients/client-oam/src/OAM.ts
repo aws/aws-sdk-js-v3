@@ -2,9 +2,9 @@
 import { createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
-  Paginator,
 } from "@smithy/types";
 
 import {
@@ -368,7 +368,7 @@ export interface OAM {
   paginateListAttachedLinks(
     args: ListAttachedLinksCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListAttachedLinksCommandOutput>;
+  ): ItemsPaginator<ListAttachedLinksCommandOutput, NonNullable<ListAttachedLinksCommandOutput["Items"]>[number]>;
 
   /**
    * @see {@link ListLinksCommand}
@@ -379,7 +379,7 @@ export interface OAM {
   paginateListLinks(
     args?: ListLinksCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListLinksCommandOutput>;
+  ): ItemsPaginator<ListLinksCommandOutput, NonNullable<ListLinksCommandOutput["Items"]>[number]>;
 
   /**
    * @see {@link ListSinksCommand}
@@ -390,7 +390,7 @@ export interface OAM {
   paginateListSinks(
     args?: ListSinksCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListSinksCommandOutput>;
+  ): ItemsPaginator<ListSinksCommandOutput, NonNullable<ListSinksCommandOutput["Items"]>[number]>;
 }
 
 /**

@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListServicesCommand,
@@ -17,8 +17,9 @@ export const paginateListServices: (
   config: UxcPaginationConfiguration,
   input: ListServicesCommandInput,
   ...rest: any[]
-) => Paginator<ListServicesCommandOutput> = createPaginator<
+) => ItemsPaginator<ListServicesCommandOutput, NonNullable<ListServicesCommandOutput["services"]>[number]> = createPaginator<
   UxcPaginationConfiguration,
   ListServicesCommandInput,
-  ListServicesCommandOutput
->(UxcClient, ListServicesCommand, "nextToken", "nextToken", "");
+  ListServicesCommandOutput,
+  NonNullable<ListServicesCommandOutput["services"]>[number]
+>(UxcClient, ListServicesCommand, "nextToken", "nextToken", "", "services");

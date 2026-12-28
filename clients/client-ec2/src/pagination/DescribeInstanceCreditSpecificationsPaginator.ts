@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   DescribeInstanceCreditSpecificationsCommand,
@@ -17,8 +17,9 @@ export const paginateDescribeInstanceCreditSpecifications: (
   config: EC2PaginationConfiguration,
   input: DescribeInstanceCreditSpecificationsCommandInput,
   ...rest: any[]
-) => Paginator<DescribeInstanceCreditSpecificationsCommandOutput> = createPaginator<
+) => ItemsPaginator<DescribeInstanceCreditSpecificationsCommandOutput, NonNullable<DescribeInstanceCreditSpecificationsCommandOutput["InstanceCreditSpecifications"]>[number]> = createPaginator<
   EC2PaginationConfiguration,
   DescribeInstanceCreditSpecificationsCommandInput,
-  DescribeInstanceCreditSpecificationsCommandOutput
->(EC2Client, DescribeInstanceCreditSpecificationsCommand, "NextToken", "NextToken", "MaxResults");
+  DescribeInstanceCreditSpecificationsCommandOutput,
+  NonNullable<DescribeInstanceCreditSpecificationsCommandOutput["InstanceCreditSpecifications"]>[number]
+>(EC2Client, DescribeInstanceCreditSpecificationsCommand, "NextToken", "NextToken", "MaxResults", "InstanceCreditSpecifications");

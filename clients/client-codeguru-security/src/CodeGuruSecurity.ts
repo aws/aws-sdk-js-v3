@@ -2,9 +2,9 @@
 import { createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
-  Paginator,
 } from "@smithy/types";
 
 import { CodeGuruSecurityClient } from "./CodeGuruSecurityClient";
@@ -330,7 +330,7 @@ export interface CodeGuruSecurity {
   paginateGetFindings(
     args: GetFindingsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<GetFindingsCommandOutput>;
+  ): ItemsPaginator<GetFindingsCommandOutput, NonNullable<GetFindingsCommandOutput["findings"]>[number]>;
 
   /**
    * @see {@link ListFindingsMetricsCommand}
@@ -341,7 +341,7 @@ export interface CodeGuruSecurity {
   paginateListFindingsMetrics(
     args: ListFindingsMetricsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListFindingsMetricsCommandOutput>;
+  ): ItemsPaginator<ListFindingsMetricsCommandOutput, NonNullable<ListFindingsMetricsCommandOutput["findingsMetrics"]>[number]>;
 
   /**
    * @see {@link ListScansCommand}
@@ -352,7 +352,7 @@ export interface CodeGuruSecurity {
   paginateListScans(
     args?: ListScansCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListScansCommandOutput>;
+  ): ItemsPaginator<ListScansCommandOutput, NonNullable<ListScansCommandOutput["summaries"]>[number]>;
 }
 
 /**

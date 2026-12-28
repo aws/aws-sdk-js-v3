@@ -2,9 +2,9 @@
 import { type WaiterResult, createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
-  Paginator,
   WaiterConfiguration,
 } from "@smithy/types";
 
@@ -691,7 +691,7 @@ export interface MachineLearning {
   paginateDescribeBatchPredictions(
     args?: DescribeBatchPredictionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeBatchPredictionsCommandOutput>;
+  ): ItemsPaginator<DescribeBatchPredictionsCommandOutput, NonNullable<DescribeBatchPredictionsCommandOutput["Results"]>[number]>;
 
   /**
    * @see {@link DescribeDataSourcesCommand}
@@ -702,7 +702,7 @@ export interface MachineLearning {
   paginateDescribeDataSources(
     args?: DescribeDataSourcesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeDataSourcesCommandOutput>;
+  ): ItemsPaginator<DescribeDataSourcesCommandOutput, NonNullable<DescribeDataSourcesCommandOutput["Results"]>[number]>;
 
   /**
    * @see {@link DescribeEvaluationsCommand}
@@ -713,7 +713,7 @@ export interface MachineLearning {
   paginateDescribeEvaluations(
     args?: DescribeEvaluationsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeEvaluationsCommandOutput>;
+  ): ItemsPaginator<DescribeEvaluationsCommandOutput, NonNullable<DescribeEvaluationsCommandOutput["Results"]>[number]>;
 
   /**
    * @see {@link DescribeMLModelsCommand}
@@ -724,7 +724,7 @@ export interface MachineLearning {
   paginateDescribeMLModels(
     args?: DescribeMLModelsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeMLModelsCommandOutput>;
+  ): ItemsPaginator<DescribeMLModelsCommandOutput, NonNullable<DescribeMLModelsCommandOutput["Results"]>[number]>;
 
   /**
    * @see {@link DescribeBatchPredictionsCommand}

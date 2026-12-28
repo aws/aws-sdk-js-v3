@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import { ChatbotClient } from "../ChatbotClient";
 import {
@@ -17,8 +17,9 @@ export const paginateDescribeChimeWebhookConfigurations: (
   config: ChatbotPaginationConfiguration,
   input: DescribeChimeWebhookConfigurationsCommandInput,
   ...rest: any[]
-) => Paginator<DescribeChimeWebhookConfigurationsCommandOutput> = createPaginator<
+) => ItemsPaginator<DescribeChimeWebhookConfigurationsCommandOutput, NonNullable<DescribeChimeWebhookConfigurationsCommandOutput["WebhookConfigurations"]>[number]> = createPaginator<
   ChatbotPaginationConfiguration,
   DescribeChimeWebhookConfigurationsCommandInput,
-  DescribeChimeWebhookConfigurationsCommandOutput
->(ChatbotClient, DescribeChimeWebhookConfigurationsCommand, "NextToken", "NextToken", "MaxResults");
+  DescribeChimeWebhookConfigurationsCommandOutput,
+  NonNullable<DescribeChimeWebhookConfigurationsCommandOutput["WebhookConfigurations"]>[number]
+>(ChatbotClient, DescribeChimeWebhookConfigurationsCommand, "NextToken", "NextToken", "MaxResults", "WebhookConfigurations");

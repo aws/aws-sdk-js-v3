@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListCredentialProviderPoolsCommand,
@@ -17,8 +17,9 @@ export const paginateListCredentialProviderPools: (
   config: CredentialBrokerControlPaginationConfiguration,
   input: ListCredentialProviderPoolsCommandInput,
   ...rest: any[]
-) => Paginator<ListCredentialProviderPoolsCommandOutput> = createPaginator<
+) => ItemsPaginator<ListCredentialProviderPoolsCommandOutput, NonNullable<ListCredentialProviderPoolsCommandOutput["items"]>[number]> = createPaginator<
   CredentialBrokerControlPaginationConfiguration,
   ListCredentialProviderPoolsCommandInput,
-  ListCredentialProviderPoolsCommandOutput
->(CredentialBrokerControlClient, ListCredentialProviderPoolsCommand, "nextToken", "nextToken", "maxResults");
+  ListCredentialProviderPoolsCommandOutput,
+  NonNullable<ListCredentialProviderPoolsCommandOutput["items"]>[number]
+>(CredentialBrokerControlClient, ListCredentialProviderPoolsCommand, "nextToken", "nextToken", "maxResults", "items");

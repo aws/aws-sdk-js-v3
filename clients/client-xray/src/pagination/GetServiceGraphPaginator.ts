@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   GetServiceGraphCommand,
@@ -17,8 +17,9 @@ export const paginateGetServiceGraph: (
   config: XRayPaginationConfiguration,
   input: GetServiceGraphCommandInput,
   ...rest: any[]
-) => Paginator<GetServiceGraphCommandOutput> = createPaginator<
+) => ItemsPaginator<GetServiceGraphCommandOutput, NonNullable<GetServiceGraphCommandOutput["Services"]>[number]> = createPaginator<
   XRayPaginationConfiguration,
   GetServiceGraphCommandInput,
-  GetServiceGraphCommandOutput
->(XRayClient, GetServiceGraphCommand, "NextToken", "NextToken", "");
+  GetServiceGraphCommandOutput,
+  NonNullable<GetServiceGraphCommandOutput["Services"]>[number]
+>(XRayClient, GetServiceGraphCommand, "NextToken", "NextToken", "", "Services");

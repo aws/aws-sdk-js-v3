@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import { BillingconductorClient } from "../BillingconductorClient";
 import {
@@ -17,8 +17,9 @@ export const paginateListPricingRulesAssociatedToPricingPlan: (
   config: BillingconductorPaginationConfiguration,
   input: ListPricingRulesAssociatedToPricingPlanCommandInput,
   ...rest: any[]
-) => Paginator<ListPricingRulesAssociatedToPricingPlanCommandOutput> = createPaginator<
+) => ItemsPaginator<ListPricingRulesAssociatedToPricingPlanCommandOutput, NonNullable<ListPricingRulesAssociatedToPricingPlanCommandOutput["PricingRuleArns"]>[number]> = createPaginator<
   BillingconductorPaginationConfiguration,
   ListPricingRulesAssociatedToPricingPlanCommandInput,
-  ListPricingRulesAssociatedToPricingPlanCommandOutput
->(BillingconductorClient, ListPricingRulesAssociatedToPricingPlanCommand, "NextToken", "NextToken", "MaxResults");
+  ListPricingRulesAssociatedToPricingPlanCommandOutput,
+  NonNullable<ListPricingRulesAssociatedToPricingPlanCommandOutput["PricingRuleArns"]>[number]
+>(BillingconductorClient, ListPricingRulesAssociatedToPricingPlanCommand, "NextToken", "NextToken", "MaxResults", "PricingRuleArns");

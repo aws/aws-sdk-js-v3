@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import { BedrockAgentRuntimeClient } from "../BedrockAgentRuntimeClient";
 import {
@@ -17,8 +17,9 @@ export const paginateGetAgentMemory: (
   config: BedrockAgentRuntimePaginationConfiguration,
   input: GetAgentMemoryCommandInput,
   ...rest: any[]
-) => Paginator<GetAgentMemoryCommandOutput> = createPaginator<
+) => ItemsPaginator<GetAgentMemoryCommandOutput, NonNullable<GetAgentMemoryCommandOutput["memoryContents"]>[number]> = createPaginator<
   BedrockAgentRuntimePaginationConfiguration,
   GetAgentMemoryCommandInput,
-  GetAgentMemoryCommandOutput
->(BedrockAgentRuntimeClient, GetAgentMemoryCommand, "nextToken", "nextToken", "maxItems");
+  GetAgentMemoryCommandOutput,
+  NonNullable<GetAgentMemoryCommandOutput["memoryContents"]>[number]
+>(BedrockAgentRuntimeClient, GetAgentMemoryCommand, "nextToken", "nextToken", "maxItems", "memoryContents");

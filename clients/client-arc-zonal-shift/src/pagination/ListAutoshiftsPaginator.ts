@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import { ARCZonalShiftClient } from "../ARCZonalShiftClient";
 import {
@@ -17,8 +17,9 @@ export const paginateListAutoshifts: (
   config: ARCZonalShiftPaginationConfiguration,
   input: ListAutoshiftsCommandInput,
   ...rest: any[]
-) => Paginator<ListAutoshiftsCommandOutput> = createPaginator<
+) => ItemsPaginator<ListAutoshiftsCommandOutput, NonNullable<ListAutoshiftsCommandOutput["items"]>[number]> = createPaginator<
   ARCZonalShiftPaginationConfiguration,
   ListAutoshiftsCommandInput,
-  ListAutoshiftsCommandOutput
->(ARCZonalShiftClient, ListAutoshiftsCommand, "nextToken", "nextToken", "maxResults");
+  ListAutoshiftsCommandOutput,
+  NonNullable<ListAutoshiftsCommandOutput["items"]>[number]
+>(ARCZonalShiftClient, ListAutoshiftsCommand, "nextToken", "nextToken", "maxResults", "items");

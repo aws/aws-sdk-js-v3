@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListResourceRecordSetProtectionsCommand,
@@ -17,8 +17,9 @@ export const paginateListResourceRecordSetProtections: (
   config: Route53PaginationConfiguration,
   input: ListResourceRecordSetProtectionsCommandInput,
   ...rest: any[]
-) => Paginator<ListResourceRecordSetProtectionsCommandOutput> = createPaginator<
+) => ItemsPaginator<ListResourceRecordSetProtectionsCommandOutput, NonNullable<ListResourceRecordSetProtectionsCommandOutput["ResourceRecordSetProtections"]>[number]> = createPaginator<
   Route53PaginationConfiguration,
   ListResourceRecordSetProtectionsCommandInput,
-  ListResourceRecordSetProtectionsCommandOutput
->(Route53Client, ListResourceRecordSetProtectionsCommand, "NextToken", "NextToken", "MaxResults");
+  ListResourceRecordSetProtectionsCommandOutput,
+  NonNullable<ListResourceRecordSetProtectionsCommandOutput["ResourceRecordSetProtections"]>[number]
+>(Route53Client, ListResourceRecordSetProtectionsCommand, "NextToken", "NextToken", "MaxResults", "ResourceRecordSetProtections");

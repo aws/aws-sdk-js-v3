@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListResolverDnssecConfigsCommand,
@@ -17,8 +17,9 @@ export const paginateListResolverDnssecConfigs: (
   config: Route53ResolverPaginationConfiguration,
   input: ListResolverDnssecConfigsCommandInput,
   ...rest: any[]
-) => Paginator<ListResolverDnssecConfigsCommandOutput> = createPaginator<
+) => ItemsPaginator<ListResolverDnssecConfigsCommandOutput, NonNullable<ListResolverDnssecConfigsCommandOutput["ResolverDnssecConfigs"]>[number]> = createPaginator<
   Route53ResolverPaginationConfiguration,
   ListResolverDnssecConfigsCommandInput,
-  ListResolverDnssecConfigsCommandOutput
->(Route53ResolverClient, ListResolverDnssecConfigsCommand, "NextToken", "NextToken", "MaxResults");
+  ListResolverDnssecConfigsCommandOutput,
+  NonNullable<ListResolverDnssecConfigsCommandOutput["ResolverDnssecConfigs"]>[number]
+>(Route53ResolverClient, ListResolverDnssecConfigsCommand, "NextToken", "NextToken", "MaxResults", "ResolverDnssecConfigs");

@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListMFADevicesCommand,
@@ -17,8 +17,9 @@ export const paginateListMFADevices: (
   config: IAMPaginationConfiguration,
   input: ListMFADevicesCommandInput,
   ...rest: any[]
-) => Paginator<ListMFADevicesCommandOutput> = createPaginator<
+) => ItemsPaginator<ListMFADevicesCommandOutput, NonNullable<ListMFADevicesCommandOutput["MFADevices"]>[number]> = createPaginator<
   IAMPaginationConfiguration,
   ListMFADevicesCommandInput,
-  ListMFADevicesCommandOutput
->(IAMClient, ListMFADevicesCommand, "Marker", "Marker", "MaxItems");
+  ListMFADevicesCommandOutput,
+  NonNullable<ListMFADevicesCommandOutput["MFADevices"]>[number]
+>(IAMClient, ListMFADevicesCommand, "Marker", "Marker", "MaxItems", "MFADevices");

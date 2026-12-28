@@ -2,9 +2,9 @@
 import { type WaiterResult, createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
-  Paginator,
   WaiterConfiguration,
 } from "@smithy/types";
 
@@ -558,7 +558,7 @@ export interface ARCRegionSwitch {
   paginateGetPlanEvaluationStatus(
     args: GetPlanEvaluationStatusCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<GetPlanEvaluationStatusCommandOutput>;
+  ): ItemsPaginator<GetPlanEvaluationStatusCommandOutput, NonNullable<GetPlanEvaluationStatusCommandOutput["warnings"]>[number]>;
 
   /**
    * @see {@link GetPlanExecutionCommand}
@@ -569,7 +569,7 @@ export interface ARCRegionSwitch {
   paginateGetPlanExecution(
     args: GetPlanExecutionCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<GetPlanExecutionCommandOutput>;
+  ): ItemsPaginator<GetPlanExecutionCommandOutput, NonNullable<GetPlanExecutionCommandOutput["stepStates"]>[number]>;
 
   /**
    * @see {@link ListPlanExecutionEventsCommand}
@@ -580,7 +580,7 @@ export interface ARCRegionSwitch {
   paginateListPlanExecutionEvents(
     args: ListPlanExecutionEventsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListPlanExecutionEventsCommandOutput>;
+  ): ItemsPaginator<ListPlanExecutionEventsCommandOutput, NonNullable<ListPlanExecutionEventsCommandOutput["items"]>[number]>;
 
   /**
    * @see {@link ListPlanExecutionsCommand}
@@ -591,7 +591,7 @@ export interface ARCRegionSwitch {
   paginateListPlanExecutions(
     args: ListPlanExecutionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListPlanExecutionsCommandOutput>;
+  ): ItemsPaginator<ListPlanExecutionsCommandOutput, NonNullable<ListPlanExecutionsCommandOutput["items"]>[number]>;
 
   /**
    * @see {@link ListPlansCommand}
@@ -602,7 +602,7 @@ export interface ARCRegionSwitch {
   paginateListPlans(
     args?: ListPlansCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListPlansCommandOutput>;
+  ): ItemsPaginator<ListPlansCommandOutput, NonNullable<ListPlansCommandOutput["plans"]>[number]>;
 
   /**
    * @see {@link ListPlansInRegionCommand}
@@ -613,7 +613,7 @@ export interface ARCRegionSwitch {
   paginateListPlansInRegion(
     args?: ListPlansInRegionCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListPlansInRegionCommandOutput>;
+  ): ItemsPaginator<ListPlansInRegionCommandOutput, NonNullable<ListPlansInRegionCommandOutput["plans"]>[number]>;
 
   /**
    * @see {@link ListRoute53HealthChecksCommand}
@@ -624,7 +624,7 @@ export interface ARCRegionSwitch {
   paginateListRoute53HealthChecks(
     args: ListRoute53HealthChecksCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListRoute53HealthChecksCommandOutput>;
+  ): ItemsPaginator<ListRoute53HealthChecksCommandOutput, NonNullable<ListRoute53HealthChecksCommandOutput["healthChecks"]>[number]>;
 
   /**
    * @see {@link ListRoute53HealthChecksInRegionCommand}
@@ -635,7 +635,7 @@ export interface ARCRegionSwitch {
   paginateListRoute53HealthChecksInRegion(
     args: ListRoute53HealthChecksInRegionCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListRoute53HealthChecksInRegionCommandOutput>;
+  ): ItemsPaginator<ListRoute53HealthChecksInRegionCommandOutput, NonNullable<ListRoute53HealthChecksInRegionCommandOutput["healthChecks"]>[number]>;
 
   /**
    * @see {@link ListServiceQuotaWarningsCommand}
@@ -646,7 +646,7 @@ export interface ARCRegionSwitch {
   paginateListServiceQuotaWarnings(
     args?: ListServiceQuotaWarningsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListServiceQuotaWarningsCommandOutput>;
+  ): ItemsPaginator<ListServiceQuotaWarningsCommandOutput, NonNullable<ListServiceQuotaWarningsCommandOutput["serviceQuotaWarningSummaries"]>[number]>;
 
   /**
    * @see {@link GetPlanEvaluationStatusCommand}

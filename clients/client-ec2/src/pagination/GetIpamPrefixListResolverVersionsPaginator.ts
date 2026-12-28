@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   GetIpamPrefixListResolverVersionsCommand,
@@ -17,8 +17,9 @@ export const paginateGetIpamPrefixListResolverVersions: (
   config: EC2PaginationConfiguration,
   input: GetIpamPrefixListResolverVersionsCommandInput,
   ...rest: any[]
-) => Paginator<GetIpamPrefixListResolverVersionsCommandOutput> = createPaginator<
+) => ItemsPaginator<GetIpamPrefixListResolverVersionsCommandOutput, NonNullable<GetIpamPrefixListResolverVersionsCommandOutput["IpamPrefixListResolverVersions"]>[number]> = createPaginator<
   EC2PaginationConfiguration,
   GetIpamPrefixListResolverVersionsCommandInput,
-  GetIpamPrefixListResolverVersionsCommandOutput
->(EC2Client, GetIpamPrefixListResolverVersionsCommand, "NextToken", "NextToken", "MaxResults");
+  GetIpamPrefixListResolverVersionsCommandOutput,
+  NonNullable<GetIpamPrefixListResolverVersionsCommandOutput["IpamPrefixListResolverVersions"]>[number]
+>(EC2Client, GetIpamPrefixListResolverVersionsCommand, "NextToken", "NextToken", "MaxResults", "IpamPrefixListResolverVersions");

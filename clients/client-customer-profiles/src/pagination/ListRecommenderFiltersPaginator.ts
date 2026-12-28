@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListRecommenderFiltersCommand,
@@ -17,8 +17,9 @@ export const paginateListRecommenderFilters: (
   config: CustomerProfilesPaginationConfiguration,
   input: ListRecommenderFiltersCommandInput,
   ...rest: any[]
-) => Paginator<ListRecommenderFiltersCommandOutput> = createPaginator<
+) => ItemsPaginator<ListRecommenderFiltersCommandOutput, NonNullable<ListRecommenderFiltersCommandOutput["RecommenderFilters"]>[number]> = createPaginator<
   CustomerProfilesPaginationConfiguration,
   ListRecommenderFiltersCommandInput,
-  ListRecommenderFiltersCommandOutput
->(CustomerProfilesClient, ListRecommenderFiltersCommand, "NextToken", "NextToken", "MaxResults");
+  ListRecommenderFiltersCommandOutput,
+  NonNullable<ListRecommenderFiltersCommandOutput["RecommenderFilters"]>[number]
+>(CustomerProfilesClient, ListRecommenderFiltersCommand, "NextToken", "NextToken", "MaxResults", "RecommenderFilters");

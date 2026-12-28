@@ -2,9 +2,9 @@
 import { createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
-  Paginator,
 } from "@smithy/types";
 
 import {
@@ -3153,7 +3153,7 @@ export interface NetworkManager {
   paginateDescribeGlobalNetworks(
     args?: DescribeGlobalNetworksCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeGlobalNetworksCommandOutput>;
+  ): ItemsPaginator<DescribeGlobalNetworksCommandOutput, NonNullable<DescribeGlobalNetworksCommandOutput["GlobalNetworks"]>[number]>;
 
   /**
    * @see {@link GetConnectionsCommand}
@@ -3164,7 +3164,7 @@ export interface NetworkManager {
   paginateGetConnections(
     args: GetConnectionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<GetConnectionsCommandOutput>;
+  ): ItemsPaginator<GetConnectionsCommandOutput, NonNullable<GetConnectionsCommandOutput["Connections"]>[number]>;
 
   /**
    * @see {@link GetConnectPeerAssociationsCommand}
@@ -3175,7 +3175,7 @@ export interface NetworkManager {
   paginateGetConnectPeerAssociations(
     args: GetConnectPeerAssociationsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<GetConnectPeerAssociationsCommandOutput>;
+  ): ItemsPaginator<GetConnectPeerAssociationsCommandOutput, NonNullable<GetConnectPeerAssociationsCommandOutput["ConnectPeerAssociations"]>[number]>;
 
   /**
    * @see {@link GetCoreNetworkChangeEventsCommand}
@@ -3186,7 +3186,7 @@ export interface NetworkManager {
   paginateGetCoreNetworkChangeEvents(
     args: GetCoreNetworkChangeEventsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<GetCoreNetworkChangeEventsCommandOutput>;
+  ): ItemsPaginator<GetCoreNetworkChangeEventsCommandOutput, NonNullable<GetCoreNetworkChangeEventsCommandOutput["CoreNetworkChangeEvents"]>[number]>;
 
   /**
    * @see {@link GetCoreNetworkChangeSetCommand}
@@ -3197,7 +3197,7 @@ export interface NetworkManager {
   paginateGetCoreNetworkChangeSet(
     args: GetCoreNetworkChangeSetCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<GetCoreNetworkChangeSetCommandOutput>;
+  ): ItemsPaginator<GetCoreNetworkChangeSetCommandOutput, NonNullable<GetCoreNetworkChangeSetCommandOutput["CoreNetworkChanges"]>[number]>;
 
   /**
    * @see {@link GetCustomerGatewayAssociationsCommand}
@@ -3208,7 +3208,7 @@ export interface NetworkManager {
   paginateGetCustomerGatewayAssociations(
     args: GetCustomerGatewayAssociationsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<GetCustomerGatewayAssociationsCommandOutput>;
+  ): ItemsPaginator<GetCustomerGatewayAssociationsCommandOutput, NonNullable<GetCustomerGatewayAssociationsCommandOutput["CustomerGatewayAssociations"]>[number]>;
 
   /**
    * @see {@link GetDevicesCommand}
@@ -3219,7 +3219,7 @@ export interface NetworkManager {
   paginateGetDevices(
     args: GetDevicesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<GetDevicesCommandOutput>;
+  ): ItemsPaginator<GetDevicesCommandOutput, NonNullable<GetDevicesCommandOutput["Devices"]>[number]>;
 
   /**
    * @see {@link GetLinkAssociationsCommand}
@@ -3230,7 +3230,7 @@ export interface NetworkManager {
   paginateGetLinkAssociations(
     args: GetLinkAssociationsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<GetLinkAssociationsCommandOutput>;
+  ): ItemsPaginator<GetLinkAssociationsCommandOutput, NonNullable<GetLinkAssociationsCommandOutput["LinkAssociations"]>[number]>;
 
   /**
    * @see {@link GetLinksCommand}
@@ -3241,7 +3241,7 @@ export interface NetworkManager {
   paginateGetLinks(
     args: GetLinksCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<GetLinksCommandOutput>;
+  ): ItemsPaginator<GetLinksCommandOutput, NonNullable<GetLinksCommandOutput["Links"]>[number]>;
 
   /**
    * @see {@link GetNetworkResourceCountsCommand}
@@ -3252,7 +3252,7 @@ export interface NetworkManager {
   paginateGetNetworkResourceCounts(
     args: GetNetworkResourceCountsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<GetNetworkResourceCountsCommandOutput>;
+  ): ItemsPaginator<GetNetworkResourceCountsCommandOutput, NonNullable<GetNetworkResourceCountsCommandOutput["NetworkResourceCounts"]>[number]>;
 
   /**
    * @see {@link GetNetworkResourceRelationshipsCommand}
@@ -3263,7 +3263,7 @@ export interface NetworkManager {
   paginateGetNetworkResourceRelationships(
     args: GetNetworkResourceRelationshipsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<GetNetworkResourceRelationshipsCommandOutput>;
+  ): ItemsPaginator<GetNetworkResourceRelationshipsCommandOutput, NonNullable<GetNetworkResourceRelationshipsCommandOutput["Relationships"]>[number]>;
 
   /**
    * @see {@link GetNetworkResourcesCommand}
@@ -3274,7 +3274,7 @@ export interface NetworkManager {
   paginateGetNetworkResources(
     args: GetNetworkResourcesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<GetNetworkResourcesCommandOutput>;
+  ): ItemsPaginator<GetNetworkResourcesCommandOutput, NonNullable<GetNetworkResourcesCommandOutput["NetworkResources"]>[number]>;
 
   /**
    * @see {@link GetNetworkRoutesCommand}
@@ -3285,7 +3285,7 @@ export interface NetworkManager {
   paginateGetNetworkRoutes(
     args: GetNetworkRoutesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<GetNetworkRoutesCommandOutput>;
+  ): ItemsPaginator<GetNetworkRoutesCommandOutput, NonNullable<GetNetworkRoutesCommandOutput["NetworkRoutes"]>[number]>;
 
   /**
    * @see {@link GetNetworkTelemetryCommand}
@@ -3296,7 +3296,7 @@ export interface NetworkManager {
   paginateGetNetworkTelemetry(
     args: GetNetworkTelemetryCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<GetNetworkTelemetryCommandOutput>;
+  ): ItemsPaginator<GetNetworkTelemetryCommandOutput, NonNullable<GetNetworkTelemetryCommandOutput["NetworkTelemetry"]>[number]>;
 
   /**
    * @see {@link GetSitesCommand}
@@ -3307,7 +3307,7 @@ export interface NetworkManager {
   paginateGetSites(
     args: GetSitesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<GetSitesCommandOutput>;
+  ): ItemsPaginator<GetSitesCommandOutput, NonNullable<GetSitesCommandOutput["Sites"]>[number]>;
 
   /**
    * @see {@link GetSseConnectRoutesCommand}
@@ -3318,7 +3318,7 @@ export interface NetworkManager {
   paginateGetSseConnectRoutes(
     args: GetSseConnectRoutesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<GetSseConnectRoutesCommandOutput>;
+  ): ItemsPaginator<GetSseConnectRoutesCommandOutput, NonNullable<GetSseConnectRoutesCommandOutput["Routes"]>[number]>;
 
   /**
    * @see {@link GetTransitGatewayConnectPeerAssociationsCommand}
@@ -3329,7 +3329,7 @@ export interface NetworkManager {
   paginateGetTransitGatewayConnectPeerAssociations(
     args: GetTransitGatewayConnectPeerAssociationsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<GetTransitGatewayConnectPeerAssociationsCommandOutput>;
+  ): ItemsPaginator<GetTransitGatewayConnectPeerAssociationsCommandOutput, NonNullable<GetTransitGatewayConnectPeerAssociationsCommandOutput["TransitGatewayConnectPeerAssociations"]>[number]>;
 
   /**
    * @see {@link GetTransitGatewayRegistrationsCommand}
@@ -3340,7 +3340,7 @@ export interface NetworkManager {
   paginateGetTransitGatewayRegistrations(
     args: GetTransitGatewayRegistrationsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<GetTransitGatewayRegistrationsCommandOutput>;
+  ): ItemsPaginator<GetTransitGatewayRegistrationsCommandOutput, NonNullable<GetTransitGatewayRegistrationsCommandOutput["TransitGatewayRegistrations"]>[number]>;
 
   /**
    * @see {@link ListAttachmentNatConfigurationsCommand}
@@ -3351,7 +3351,7 @@ export interface NetworkManager {
   paginateListAttachmentNatConfigurations(
     args?: ListAttachmentNatConfigurationsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListAttachmentNatConfigurationsCommandOutput>;
+  ): ItemsPaginator<ListAttachmentNatConfigurationsCommandOutput, NonNullable<ListAttachmentNatConfigurationsCommandOutput["AttachmentNatConfigurations"]>[number]>;
 
   /**
    * @see {@link ListAttachmentRoutingPolicyAssociationsCommand}
@@ -3362,7 +3362,7 @@ export interface NetworkManager {
   paginateListAttachmentRoutingPolicyAssociations(
     args: ListAttachmentRoutingPolicyAssociationsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListAttachmentRoutingPolicyAssociationsCommandOutput>;
+  ): ItemsPaginator<ListAttachmentRoutingPolicyAssociationsCommandOutput, NonNullable<ListAttachmentRoutingPolicyAssociationsCommandOutput["AttachmentRoutingPolicyAssociations"]>[number]>;
 
   /**
    * @see {@link ListAttachmentsCommand}
@@ -3373,7 +3373,7 @@ export interface NetworkManager {
   paginateListAttachments(
     args?: ListAttachmentsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListAttachmentsCommandOutput>;
+  ): ItemsPaginator<ListAttachmentsCommandOutput, NonNullable<ListAttachmentsCommandOutput["Attachments"]>[number]>;
 
   /**
    * @see {@link ListConnectPeersCommand}
@@ -3384,7 +3384,7 @@ export interface NetworkManager {
   paginateListConnectPeers(
     args?: ListConnectPeersCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListConnectPeersCommandOutput>;
+  ): ItemsPaginator<ListConnectPeersCommandOutput, NonNullable<ListConnectPeersCommandOutput["ConnectPeers"]>[number]>;
 
   /**
    * @see {@link ListContextChangesCommand}
@@ -3395,7 +3395,7 @@ export interface NetworkManager {
   paginateListContextChanges(
     args: ListContextChangesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListContextChangesCommandOutput>;
+  ): ItemsPaginator<ListContextChangesCommandOutput, NonNullable<ListContextChangesCommandOutput["ContextChanges"]>[number]>;
 
   /**
    * @see {@link ListContextsCommand}
@@ -3406,7 +3406,7 @@ export interface NetworkManager {
   paginateListContexts(
     args: ListContextsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListContextsCommandOutput>;
+  ): ItemsPaginator<ListContextsCommandOutput, NonNullable<ListContextsCommandOutput["Contexts"]>[number]>;
 
   /**
    * @see {@link ListContextStoreAssociationsCommand}
@@ -3417,7 +3417,7 @@ export interface NetworkManager {
   paginateListContextStoreAssociations(
     args: ListContextStoreAssociationsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListContextStoreAssociationsCommandOutput>;
+  ): ItemsPaginator<ListContextStoreAssociationsCommandOutput, NonNullable<ListContextStoreAssociationsCommandOutput["ContextStoreAssociations"]>[number]>;
 
   /**
    * @see {@link ListContextStoresCommand}
@@ -3428,7 +3428,7 @@ export interface NetworkManager {
   paginateListContextStores(
     args?: ListContextStoresCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListContextStoresCommandOutput>;
+  ): ItemsPaginator<ListContextStoresCommandOutput, NonNullable<ListContextStoresCommandOutput["ContextStores"]>[number]>;
 
   /**
    * @see {@link ListCoreNetworkDryRunRoutesCommand}
@@ -3439,7 +3439,7 @@ export interface NetworkManager {
   paginateListCoreNetworkDryRunRoutes(
     args: ListCoreNetworkDryRunRoutesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListCoreNetworkDryRunRoutesCommandOutput>;
+  ): ItemsPaginator<ListCoreNetworkDryRunRoutesCommandOutput, NonNullable<ListCoreNetworkDryRunRoutesCommandOutput["NetworkRoutes"]>[number]>;
 
   /**
    * @see {@link ListCoreNetworkPolicyVersionsCommand}
@@ -3450,7 +3450,7 @@ export interface NetworkManager {
   paginateListCoreNetworkPolicyVersions(
     args: ListCoreNetworkPolicyVersionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListCoreNetworkPolicyVersionsCommandOutput>;
+  ): ItemsPaginator<ListCoreNetworkPolicyVersionsCommandOutput, NonNullable<ListCoreNetworkPolicyVersionsCommandOutput["CoreNetworkPolicyVersions"]>[number]>;
 
   /**
    * @see {@link ListCoreNetworkPrefixListAssociationsCommand}
@@ -3461,7 +3461,7 @@ export interface NetworkManager {
   paginateListCoreNetworkPrefixListAssociations(
     args: ListCoreNetworkPrefixListAssociationsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListCoreNetworkPrefixListAssociationsCommandOutput>;
+  ): ItemsPaginator<ListCoreNetworkPrefixListAssociationsCommandOutput, NonNullable<ListCoreNetworkPrefixListAssociationsCommandOutput["PrefixListAssociations"]>[number]>;
 
   /**
    * @see {@link ListCoreNetworkRoutingInformationCommand}
@@ -3472,7 +3472,7 @@ export interface NetworkManager {
   paginateListCoreNetworkRoutingInformation(
     args: ListCoreNetworkRoutingInformationCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListCoreNetworkRoutingInformationCommandOutput>;
+  ): ItemsPaginator<ListCoreNetworkRoutingInformationCommandOutput, NonNullable<ListCoreNetworkRoutingInformationCommandOutput["CoreNetworkRoutingInformation"]>[number]>;
 
   /**
    * @see {@link ListCoreNetworksCommand}
@@ -3483,7 +3483,7 @@ export interface NetworkManager {
   paginateListCoreNetworks(
     args?: ListCoreNetworksCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListCoreNetworksCommandOutput>;
+  ): ItemsPaginator<ListCoreNetworksCommandOutput, NonNullable<ListCoreNetworksCommandOutput["CoreNetworks"]>[number]>;
 
   /**
    * @see {@link ListNetworkScopePrincipalsCommand}
@@ -3494,7 +3494,7 @@ export interface NetworkManager {
   paginateListNetworkScopePrincipals(
     args: ListNetworkScopePrincipalsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListNetworkScopePrincipalsCommandOutput>;
+  ): ItemsPaginator<ListNetworkScopePrincipalsCommandOutput, NonNullable<ListNetworkScopePrincipalsCommandOutput["NetworkScopePrincipals"]>[number]>;
 
   /**
    * @see {@link ListNetworkScopesCommand}
@@ -3505,7 +3505,7 @@ export interface NetworkManager {
   paginateListNetworkScopes(
     args?: ListNetworkScopesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListNetworkScopesCommandOutput>;
+  ): ItemsPaginator<ListNetworkScopesCommandOutput, NonNullable<ListNetworkScopesCommandOutput["NetworkScopes"]>[number]>;
 
   /**
    * @see {@link ListPeeringsCommand}
@@ -3516,7 +3516,7 @@ export interface NetworkManager {
   paginateListPeerings(
     args?: ListPeeringsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListPeeringsCommandOutput>;
+  ): ItemsPaginator<ListPeeringsCommandOutput, NonNullable<ListPeeringsCommandOutput["Peerings"]>[number]>;
 
   /**
    * @see {@link ListSseConnectsCommand}
@@ -3527,7 +3527,7 @@ export interface NetworkManager {
   paginateListSseConnects(
     args?: ListSseConnectsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListSseConnectsCommandOutput>;
+  ): ItemsPaginator<ListSseConnectsCommandOutput, NonNullable<ListSseConnectsCommandOutput["SseConnects"]>[number]>;
 
   /**
    * @see {@link ListSseConnectTransitGatewayAttachmentsCommand}
@@ -3538,7 +3538,7 @@ export interface NetworkManager {
   paginateListSseConnectTransitGatewayAttachments(
     args?: ListSseConnectTransitGatewayAttachmentsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListSseConnectTransitGatewayAttachmentsCommandOutput>;
+  ): ItemsPaginator<ListSseConnectTransitGatewayAttachmentsCommandOutput, NonNullable<ListSseConnectTransitGatewayAttachmentsCommandOutput["SseConnectTransitGatewayAttachments"]>[number]>;
 
   /**
    * @see {@link ListSSERegionsCommand}
@@ -3549,7 +3549,7 @@ export interface NetworkManager {
   paginateListSSERegions(
     args: ListSSERegionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListSSERegionsCommandOutput>;
+  ): ItemsPaginator<ListSSERegionsCommandOutput, NonNullable<ListSSERegionsCommandOutput["Regions"]>[number]>;
 }
 
 /**

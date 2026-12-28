@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListChangeSetsCommand,
@@ -17,8 +17,9 @@ export const paginateListChangeSets: (
   config: MarketplaceCatalogPaginationConfiguration,
   input: ListChangeSetsCommandInput,
   ...rest: any[]
-) => Paginator<ListChangeSetsCommandOutput> = createPaginator<
+) => ItemsPaginator<ListChangeSetsCommandOutput, NonNullable<ListChangeSetsCommandOutput["ChangeSetSummaryList"]>[number]> = createPaginator<
   MarketplaceCatalogPaginationConfiguration,
   ListChangeSetsCommandInput,
-  ListChangeSetsCommandOutput
->(MarketplaceCatalogClient, ListChangeSetsCommand, "NextToken", "NextToken", "MaxResults");
+  ListChangeSetsCommandOutput,
+  NonNullable<ListChangeSetsCommandOutput["ChangeSetSummaryList"]>[number]
+>(MarketplaceCatalogClient, ListChangeSetsCommand, "NextToken", "NextToken", "MaxResults", "ChangeSetSummaryList");

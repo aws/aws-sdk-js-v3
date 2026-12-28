@@ -2,9 +2,9 @@
 import { createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
-  Paginator,
 } from "@smithy/types";
 
 import {
@@ -602,7 +602,7 @@ export interface Mq {
   paginateDescribeSharedResources(
     args: DescribeSharedResourcesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeSharedResourcesCommandOutput>;
+  ): ItemsPaginator<DescribeSharedResourcesCommandOutput, NonNullable<DescribeSharedResourcesCommandOutput["SharedResources"]>[number]>;
 
   /**
    * @see {@link ListBrokersCommand}
@@ -613,7 +613,7 @@ export interface Mq {
   paginateListBrokers(
     args?: ListBrokersCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListBrokersCommandOutput>;
+  ): ItemsPaginator<ListBrokersCommandOutput, NonNullable<ListBrokersCommandOutput["BrokerSummaries"]>[number]>;
 }
 
 /**

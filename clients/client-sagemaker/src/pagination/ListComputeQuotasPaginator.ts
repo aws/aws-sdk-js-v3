@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListComputeQuotasCommand,
@@ -17,8 +17,9 @@ export const paginateListComputeQuotas: (
   config: SageMakerPaginationConfiguration,
   input: ListComputeQuotasCommandInput,
   ...rest: any[]
-) => Paginator<ListComputeQuotasCommandOutput> = createPaginator<
+) => ItemsPaginator<ListComputeQuotasCommandOutput, NonNullable<ListComputeQuotasCommandOutput["ComputeQuotaSummaries"]>[number]> = createPaginator<
   SageMakerPaginationConfiguration,
   ListComputeQuotasCommandInput,
-  ListComputeQuotasCommandOutput
->(SageMakerClient, ListComputeQuotasCommand, "NextToken", "NextToken", "MaxResults");
+  ListComputeQuotasCommandOutput,
+  NonNullable<ListComputeQuotasCommandOutput["ComputeQuotaSummaries"]>[number]
+>(SageMakerClient, ListComputeQuotasCommand, "NextToken", "NextToken", "MaxResults", "ComputeQuotaSummaries");

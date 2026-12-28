@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   GetQueryResultsPerformanceMonitorCommand,
@@ -17,8 +17,9 @@ export const paginateGetQueryResultsPerformanceMonitor: (
   config: NetworkFlowMonitorPaginationConfiguration,
   input: GetQueryResultsPerformanceMonitorCommandInput,
   ...rest: any[]
-) => Paginator<GetQueryResultsPerformanceMonitorCommandOutput> = createPaginator<
+) => ItemsPaginator<GetQueryResultsPerformanceMonitorCommandOutput, NonNullable<GetQueryResultsPerformanceMonitorCommandOutput["data"]>[number]> = createPaginator<
   NetworkFlowMonitorPaginationConfiguration,
   GetQueryResultsPerformanceMonitorCommandInput,
-  GetQueryResultsPerformanceMonitorCommandOutput
->(NetworkFlowMonitorClient, GetQueryResultsPerformanceMonitorCommand, "nextToken", "nextToken", "maxResults");
+  GetQueryResultsPerformanceMonitorCommandOutput,
+  NonNullable<GetQueryResultsPerformanceMonitorCommandOutput["data"]>[number]
+>(NetworkFlowMonitorClient, GetQueryResultsPerformanceMonitorCommand, "nextToken", "nextToken", "maxResults", "data");

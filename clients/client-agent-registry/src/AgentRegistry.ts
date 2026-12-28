@@ -2,9 +2,9 @@
 import { createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
-  Paginator,
 } from "@smithy/types";
 
 import { AgentRegistryClient } from "./AgentRegistryClient";
@@ -104,7 +104,7 @@ export interface AgentRegistry {
   paginateListDiscoverableRegistryRecords(
     args: ListDiscoverableRegistryRecordsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListDiscoverableRegistryRecordsCommandOutput>;
+  ): ItemsPaginator<ListDiscoverableRegistryRecordsCommandOutput, NonNullable<ListDiscoverableRegistryRecordsCommandOutput["registryRecords"]>[number]>;
 
   /**
    * @see {@link SearchDiscoverableRegistryRecordsCommand}
@@ -115,7 +115,7 @@ export interface AgentRegistry {
   paginateSearchDiscoverableRegistryRecords(
     args: SearchDiscoverableRegistryRecordsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<SearchDiscoverableRegistryRecordsCommandOutput>;
+  ): ItemsPaginator<SearchDiscoverableRegistryRecordsCommandOutput, NonNullable<SearchDiscoverableRegistryRecordsCommandOutput["registryRecords"]>[number]>;
 }
 
 /**

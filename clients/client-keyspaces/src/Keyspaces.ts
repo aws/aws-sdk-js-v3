@@ -2,9 +2,9 @@
 import { createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
-  Paginator,
 } from "@smithy/types";
 
 import {
@@ -465,7 +465,7 @@ export interface Keyspaces {
   paginateListKeyspaces(
     args?: ListKeyspacesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListKeyspacesCommandOutput>;
+  ): ItemsPaginator<ListKeyspacesCommandOutput, NonNullable<ListKeyspacesCommandOutput["keyspaces"]>[number]>;
 
   /**
    * @see {@link ListTablesCommand}
@@ -476,7 +476,7 @@ export interface Keyspaces {
   paginateListTables(
     args: ListTablesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListTablesCommandOutput>;
+  ): ItemsPaginator<ListTablesCommandOutput, NonNullable<ListTablesCommandOutput["tables"]>[number]>;
 
   /**
    * @see {@link ListTagsForResourceCommand}
@@ -487,7 +487,7 @@ export interface Keyspaces {
   paginateListTagsForResource(
     args: ListTagsForResourceCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListTagsForResourceCommandOutput>;
+  ): ItemsPaginator<ListTagsForResourceCommandOutput, NonNullable<ListTagsForResourceCommandOutput["tags"]>[number]>;
 
   /**
    * @see {@link ListTypesCommand}
@@ -498,7 +498,7 @@ export interface Keyspaces {
   paginateListTypes(
     args: ListTypesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListTypesCommandOutput>;
+  ): ItemsPaginator<ListTypesCommandOutput, NonNullable<ListTypesCommandOutput["types"]>[number]>;
 }
 
 /**

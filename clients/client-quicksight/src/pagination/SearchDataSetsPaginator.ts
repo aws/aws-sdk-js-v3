@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   SearchDataSetsCommand,
@@ -17,8 +17,9 @@ export const paginateSearchDataSets: (
   config: QuickSightPaginationConfiguration,
   input: SearchDataSetsCommandInput,
   ...rest: any[]
-) => Paginator<SearchDataSetsCommandOutput> = createPaginator<
+) => ItemsPaginator<SearchDataSetsCommandOutput, NonNullable<SearchDataSetsCommandOutput["DataSetSummaries"]>[number]> = createPaginator<
   QuickSightPaginationConfiguration,
   SearchDataSetsCommandInput,
-  SearchDataSetsCommandOutput
->(QuickSightClient, SearchDataSetsCommand, "NextToken", "NextToken", "MaxResults");
+  SearchDataSetsCommandOutput,
+  NonNullable<SearchDataSetsCommandOutput["DataSetSummaries"]>[number]
+>(QuickSightClient, SearchDataSetsCommand, "NextToken", "NextToken", "MaxResults", "DataSetSummaries");

@@ -2,9 +2,9 @@
 import { createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
-  Paginator,
 } from "@smithy/types";
 
 import {
@@ -336,7 +336,7 @@ export interface SnowDeviceManagement {
   paginateListDeviceResources(
     args: ListDeviceResourcesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListDeviceResourcesCommandOutput>;
+  ): ItemsPaginator<ListDeviceResourcesCommandOutput, NonNullable<ListDeviceResourcesCommandOutput["resources"]>[number]>;
 
   /**
    * @see {@link ListDevicesCommand}
@@ -347,7 +347,7 @@ export interface SnowDeviceManagement {
   paginateListDevices(
     args?: ListDevicesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListDevicesCommandOutput>;
+  ): ItemsPaginator<ListDevicesCommandOutput, NonNullable<ListDevicesCommandOutput["devices"]>[number]>;
 
   /**
    * @see {@link ListExecutionsCommand}
@@ -358,7 +358,7 @@ export interface SnowDeviceManagement {
   paginateListExecutions(
     args: ListExecutionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListExecutionsCommandOutput>;
+  ): ItemsPaginator<ListExecutionsCommandOutput, NonNullable<ListExecutionsCommandOutput["executions"]>[number]>;
 
   /**
    * @see {@link ListTasksCommand}
@@ -369,7 +369,7 @@ export interface SnowDeviceManagement {
   paginateListTasks(
     args?: ListTasksCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListTasksCommandOutput>;
+  ): ItemsPaginator<ListTasksCommandOutput, NonNullable<ListTasksCommandOutput["tasks"]>[number]>;
 }
 
 /**

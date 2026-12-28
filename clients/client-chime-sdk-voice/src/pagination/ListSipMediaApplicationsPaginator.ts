@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import { ChimeSDKVoiceClient } from "../ChimeSDKVoiceClient";
 import {
@@ -17,8 +17,9 @@ export const paginateListSipMediaApplications: (
   config: ChimeSDKVoicePaginationConfiguration,
   input: ListSipMediaApplicationsCommandInput,
   ...rest: any[]
-) => Paginator<ListSipMediaApplicationsCommandOutput> = createPaginator<
+) => ItemsPaginator<ListSipMediaApplicationsCommandOutput, NonNullable<ListSipMediaApplicationsCommandOutput["SipMediaApplications"]>[number]> = createPaginator<
   ChimeSDKVoicePaginationConfiguration,
   ListSipMediaApplicationsCommandInput,
-  ListSipMediaApplicationsCommandOutput
->(ChimeSDKVoiceClient, ListSipMediaApplicationsCommand, "NextToken", "NextToken", "MaxResults");
+  ListSipMediaApplicationsCommandOutput,
+  NonNullable<ListSipMediaApplicationsCommandOutput["SipMediaApplications"]>[number]
+>(ChimeSDKVoiceClient, ListSipMediaApplicationsCommand, "NextToken", "NextToken", "MaxResults", "SipMediaApplications");

@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   GetAgreementRequestApprovalPlansCommand,
@@ -17,8 +17,9 @@ export const paginateGetAgreementRequestApprovalPlans: (
   config: MarketplaceAgreementPaginationConfiguration,
   input: GetAgreementRequestApprovalPlansCommandInput,
   ...rest: any[]
-) => Paginator<GetAgreementRequestApprovalPlansCommandOutput> = createPaginator<
+) => ItemsPaginator<GetAgreementRequestApprovalPlansCommandOutput, NonNullable<GetAgreementRequestApprovalPlansCommandOutput["items"]>[number]> = createPaginator<
   MarketplaceAgreementPaginationConfiguration,
   GetAgreementRequestApprovalPlansCommandInput,
-  GetAgreementRequestApprovalPlansCommandOutput
->(MarketplaceAgreementClient, GetAgreementRequestApprovalPlansCommand, "nextToken", "nextToken", "maxResults");
+  GetAgreementRequestApprovalPlansCommandOutput,
+  NonNullable<GetAgreementRequestApprovalPlansCommandOutput["items"]>[number]
+>(MarketplaceAgreementClient, GetAgreementRequestApprovalPlansCommand, "nextToken", "nextToken", "maxResults", "items");

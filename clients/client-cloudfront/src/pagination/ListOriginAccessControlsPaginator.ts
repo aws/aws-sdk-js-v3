@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import { CloudFrontClient } from "../CloudFrontClient";
 import {
@@ -17,8 +17,9 @@ export const paginateListOriginAccessControls: (
   config: CloudFrontPaginationConfiguration,
   input: ListOriginAccessControlsCommandInput,
   ...rest: any[]
-) => Paginator<ListOriginAccessControlsCommandOutput> = createPaginator<
+) => ItemsPaginator<ListOriginAccessControlsCommandOutput, NonNullable<NonNullable<ListOriginAccessControlsCommandOutput["OriginAccessControlList"]>["Items"]>[number]> = createPaginator<
   CloudFrontPaginationConfiguration,
   ListOriginAccessControlsCommandInput,
-  ListOriginAccessControlsCommandOutput
->(CloudFrontClient, ListOriginAccessControlsCommand, "Marker", "OriginAccessControlList.NextMarker", "MaxItems");
+  ListOriginAccessControlsCommandOutput,
+  NonNullable<NonNullable<ListOriginAccessControlsCommandOutput["OriginAccessControlList"]>["Items"]>[number]
+>(CloudFrontClient, ListOriginAccessControlsCommand, "Marker", "OriginAccessControlList.NextMarker", "MaxItems", "OriginAccessControlList.Items");

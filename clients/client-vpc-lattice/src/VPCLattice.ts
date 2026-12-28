@@ -2,9 +2,9 @@
 import { createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
-  Paginator,
 } from "@smithy/types";
 
 import {
@@ -1747,7 +1747,7 @@ export interface VPCLattice {
   paginateListAccessLogSubscriptions(
     args: ListAccessLogSubscriptionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListAccessLogSubscriptionsCommandOutput>;
+  ): ItemsPaginator<ListAccessLogSubscriptionsCommandOutput, NonNullable<ListAccessLogSubscriptionsCommandOutput["items"]>[number]>;
 
   /**
    * @see {@link ListDomainVerificationsCommand}
@@ -1758,7 +1758,7 @@ export interface VPCLattice {
   paginateListDomainVerifications(
     args?: ListDomainVerificationsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListDomainVerificationsCommandOutput>;
+  ): ItemsPaginator<ListDomainVerificationsCommandOutput, NonNullable<ListDomainVerificationsCommandOutput["items"]>[number]>;
 
   /**
    * @see {@link ListListenersCommand}
@@ -1769,7 +1769,7 @@ export interface VPCLattice {
   paginateListListeners(
     args: ListListenersCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListListenersCommandOutput>;
+  ): ItemsPaginator<ListListenersCommandOutput, NonNullable<ListListenersCommandOutput["items"]>[number]>;
 
   /**
    * @see {@link ListResourceConfigurationsCommand}
@@ -1780,7 +1780,7 @@ export interface VPCLattice {
   paginateListResourceConfigurations(
     args?: ListResourceConfigurationsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListResourceConfigurationsCommandOutput>;
+  ): ItemsPaginator<ListResourceConfigurationsCommandOutput, NonNullable<ListResourceConfigurationsCommandOutput["items"]>[number]>;
 
   /**
    * @see {@link ListResourceEndpointAssociationsCommand}
@@ -1791,7 +1791,7 @@ export interface VPCLattice {
   paginateListResourceEndpointAssociations(
     args: ListResourceEndpointAssociationsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListResourceEndpointAssociationsCommandOutput>;
+  ): ItemsPaginator<ListResourceEndpointAssociationsCommandOutput, NonNullable<ListResourceEndpointAssociationsCommandOutput["items"]>[number]>;
 
   /**
    * @see {@link ListResourceGatewaysCommand}
@@ -1802,7 +1802,7 @@ export interface VPCLattice {
   paginateListResourceGateways(
     args?: ListResourceGatewaysCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListResourceGatewaysCommandOutput>;
+  ): ItemsPaginator<ListResourceGatewaysCommandOutput, NonNullable<ListResourceGatewaysCommandOutput["items"]>[number]>;
 
   /**
    * @see {@link ListRulesCommand}
@@ -1813,7 +1813,7 @@ export interface VPCLattice {
   paginateListRules(
     args: ListRulesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListRulesCommandOutput>;
+  ): ItemsPaginator<ListRulesCommandOutput, NonNullable<ListRulesCommandOutput["items"]>[number]>;
 
   /**
    * @see {@link ListServiceNetworkResourceAssociationsCommand}
@@ -1824,7 +1824,7 @@ export interface VPCLattice {
   paginateListServiceNetworkResourceAssociations(
     args?: ListServiceNetworkResourceAssociationsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListServiceNetworkResourceAssociationsCommandOutput>;
+  ): ItemsPaginator<ListServiceNetworkResourceAssociationsCommandOutput, NonNullable<ListServiceNetworkResourceAssociationsCommandOutput["items"]>[number]>;
 
   /**
    * @see {@link ListServiceNetworksCommand}
@@ -1835,7 +1835,7 @@ export interface VPCLattice {
   paginateListServiceNetworks(
     args?: ListServiceNetworksCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListServiceNetworksCommandOutput>;
+  ): ItemsPaginator<ListServiceNetworksCommandOutput, NonNullable<ListServiceNetworksCommandOutput["items"]>[number]>;
 
   /**
    * @see {@link ListServiceNetworkServiceAssociationsCommand}
@@ -1846,7 +1846,7 @@ export interface VPCLattice {
   paginateListServiceNetworkServiceAssociations(
     args?: ListServiceNetworkServiceAssociationsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListServiceNetworkServiceAssociationsCommandOutput>;
+  ): ItemsPaginator<ListServiceNetworkServiceAssociationsCommandOutput, NonNullable<ListServiceNetworkServiceAssociationsCommandOutput["items"]>[number]>;
 
   /**
    * @see {@link ListServiceNetworkVpcAssociationsCommand}
@@ -1857,7 +1857,7 @@ export interface VPCLattice {
   paginateListServiceNetworkVpcAssociations(
     args?: ListServiceNetworkVpcAssociationsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListServiceNetworkVpcAssociationsCommandOutput>;
+  ): ItemsPaginator<ListServiceNetworkVpcAssociationsCommandOutput, NonNullable<ListServiceNetworkVpcAssociationsCommandOutput["items"]>[number]>;
 
   /**
    * @see {@link ListServiceNetworkVpcEndpointAssociationsCommand}
@@ -1868,7 +1868,7 @@ export interface VPCLattice {
   paginateListServiceNetworkVpcEndpointAssociations(
     args: ListServiceNetworkVpcEndpointAssociationsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListServiceNetworkVpcEndpointAssociationsCommandOutput>;
+  ): ItemsPaginator<ListServiceNetworkVpcEndpointAssociationsCommandOutput, NonNullable<ListServiceNetworkVpcEndpointAssociationsCommandOutput["items"]>[number]>;
 
   /**
    * @see {@link ListServicesCommand}
@@ -1879,7 +1879,7 @@ export interface VPCLattice {
   paginateListServices(
     args?: ListServicesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListServicesCommandOutput>;
+  ): ItemsPaginator<ListServicesCommandOutput, NonNullable<ListServicesCommandOutput["items"]>[number]>;
 
   /**
    * @see {@link ListTargetGroupsCommand}
@@ -1890,7 +1890,7 @@ export interface VPCLattice {
   paginateListTargetGroups(
     args?: ListTargetGroupsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListTargetGroupsCommandOutput>;
+  ): ItemsPaginator<ListTargetGroupsCommandOutput, NonNullable<ListTargetGroupsCommandOutput["items"]>[number]>;
 
   /**
    * @see {@link ListTargetsCommand}
@@ -1901,7 +1901,7 @@ export interface VPCLattice {
   paginateListTargets(
     args: ListTargetsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListTargetsCommandOutput>;
+  ): ItemsPaginator<ListTargetsCommandOutput, NonNullable<ListTargetsCommandOutput["items"]>[number]>;
 }
 
 /**

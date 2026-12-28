@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListWaitingWorkflowStepsCommand,
@@ -17,8 +17,9 @@ export const paginateListWaitingWorkflowSteps: (
   config: ImagebuilderPaginationConfiguration,
   input: ListWaitingWorkflowStepsCommandInput,
   ...rest: any[]
-) => Paginator<ListWaitingWorkflowStepsCommandOutput> = createPaginator<
+) => ItemsPaginator<ListWaitingWorkflowStepsCommandOutput, NonNullable<ListWaitingWorkflowStepsCommandOutput["steps"]>[number]> = createPaginator<
   ImagebuilderPaginationConfiguration,
   ListWaitingWorkflowStepsCommandInput,
-  ListWaitingWorkflowStepsCommandOutput
->(ImagebuilderClient, ListWaitingWorkflowStepsCommand, "nextToken", "nextToken", "maxResults");
+  ListWaitingWorkflowStepsCommandOutput,
+  NonNullable<ListWaitingWorkflowStepsCommandOutput["steps"]>[number]
+>(ImagebuilderClient, ListWaitingWorkflowStepsCommand, "nextToken", "nextToken", "maxResults", "steps");

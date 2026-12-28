@@ -2,9 +2,9 @@
 import { type WaiterResult, createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
-  Paginator,
   WaiterConfiguration,
 } from "@smithy/types";
 
@@ -2027,7 +2027,7 @@ export interface Inspector2 {
   paginateGetCisScanResultDetails(
     args: GetCisScanResultDetailsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<GetCisScanResultDetailsCommandOutput>;
+  ): ItemsPaginator<GetCisScanResultDetailsCommandOutput, NonNullable<GetCisScanResultDetailsCommandOutput["scanResultDetails"]>[number]>;
 
   /**
    * @see {@link GetClustersForImageCommand}
@@ -2038,7 +2038,7 @@ export interface Inspector2 {
   paginateGetClustersForImage(
     args: GetClustersForImageCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<GetClustersForImageCommandOutput>;
+  ): ItemsPaginator<GetClustersForImageCommandOutput, NonNullable<GetClustersForImageCommandOutput["cluster"]>[number]>;
 
   /**
    * @see {@link ListAccountPermissionsCommand}
@@ -2049,7 +2049,7 @@ export interface Inspector2 {
   paginateListAccountPermissions(
     args?: ListAccountPermissionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListAccountPermissionsCommandOutput>;
+  ): ItemsPaginator<ListAccountPermissionsCommandOutput, NonNullable<ListAccountPermissionsCommandOutput["permissions"]>[number]>;
 
   /**
    * @see {@link ListCisScanConfigurationsCommand}
@@ -2060,7 +2060,7 @@ export interface Inspector2 {
   paginateListCisScanConfigurations(
     args?: ListCisScanConfigurationsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListCisScanConfigurationsCommandOutput>;
+  ): ItemsPaginator<ListCisScanConfigurationsCommandOutput, NonNullable<ListCisScanConfigurationsCommandOutput["scanConfigurations"]>[number]>;
 
   /**
    * @see {@link ListCisScanResultsAggregatedByChecksCommand}
@@ -2071,7 +2071,7 @@ export interface Inspector2 {
   paginateListCisScanResultsAggregatedByChecks(
     args: ListCisScanResultsAggregatedByChecksCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListCisScanResultsAggregatedByChecksCommandOutput>;
+  ): ItemsPaginator<ListCisScanResultsAggregatedByChecksCommandOutput, NonNullable<ListCisScanResultsAggregatedByChecksCommandOutput["checkAggregations"]>[number]>;
 
   /**
    * @see {@link ListCisScanResultsAggregatedByTargetResourceCommand}
@@ -2082,7 +2082,7 @@ export interface Inspector2 {
   paginateListCisScanResultsAggregatedByTargetResource(
     args: ListCisScanResultsAggregatedByTargetResourceCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListCisScanResultsAggregatedByTargetResourceCommandOutput>;
+  ): ItemsPaginator<ListCisScanResultsAggregatedByTargetResourceCommandOutput, NonNullable<ListCisScanResultsAggregatedByTargetResourceCommandOutput["targetResourceAggregations"]>[number]>;
 
   /**
    * @see {@link ListCisScansCommand}
@@ -2093,7 +2093,7 @@ export interface Inspector2 {
   paginateListCisScans(
     args?: ListCisScansCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListCisScansCommandOutput>;
+  ): ItemsPaginator<ListCisScansCommandOutput, NonNullable<ListCisScansCommandOutput["scans"]>[number]>;
 
   /**
    * @see {@link ListConnectorsCommand}
@@ -2104,7 +2104,7 @@ export interface Inspector2 {
   paginateListConnectors(
     args?: ListConnectorsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListConnectorsCommandOutput>;
+  ): ItemsPaginator<ListConnectorsCommandOutput, NonNullable<ListConnectorsCommandOutput["items"]>[number]>;
 
   /**
    * @see {@link ListConnectorScanConfigurationsCommand}
@@ -2115,7 +2115,7 @@ export interface Inspector2 {
   paginateListConnectorScanConfigurations(
     args?: ListConnectorScanConfigurationsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListConnectorScanConfigurationsCommandOutput>;
+  ): ItemsPaginator<ListConnectorScanConfigurationsCommandOutput, NonNullable<ListConnectorScanConfigurationsCommandOutput["scanConfigurations"]>[number]>;
 
   /**
    * @see {@link ListCoverageCommand}
@@ -2126,7 +2126,7 @@ export interface Inspector2 {
   paginateListCoverage(
     args?: ListCoverageCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListCoverageCommandOutput>;
+  ): ItemsPaginator<ListCoverageCommandOutput, NonNullable<ListCoverageCommandOutput["coveredResources"]>[number]>;
 
   /**
    * @see {@link ListCoverageStatisticsCommand}
@@ -2137,7 +2137,7 @@ export interface Inspector2 {
   paginateListCoverageStatistics(
     args?: ListCoverageStatisticsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListCoverageStatisticsCommandOutput>;
+  ): ItemsPaginator<ListCoverageStatisticsCommandOutput, NonNullable<ListCoverageStatisticsCommandOutput["countsByGroup"]>[number]>;
 
   /**
    * @see {@link ListDelegatedAdminAccountsCommand}
@@ -2148,7 +2148,7 @@ export interface Inspector2 {
   paginateListDelegatedAdminAccounts(
     args?: ListDelegatedAdminAccountsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListDelegatedAdminAccountsCommandOutput>;
+  ): ItemsPaginator<ListDelegatedAdminAccountsCommandOutput, NonNullable<ListDelegatedAdminAccountsCommandOutput["delegatedAdminAccounts"]>[number]>;
 
   /**
    * @see {@link ListFiltersCommand}
@@ -2159,7 +2159,7 @@ export interface Inspector2 {
   paginateListFilters(
     args?: ListFiltersCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListFiltersCommandOutput>;
+  ): ItemsPaginator<ListFiltersCommandOutput, NonNullable<ListFiltersCommandOutput["filters"]>[number]>;
 
   /**
    * @see {@link ListFindingAggregationsCommand}
@@ -2170,7 +2170,7 @@ export interface Inspector2 {
   paginateListFindingAggregations(
     args: ListFindingAggregationsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListFindingAggregationsCommandOutput>;
+  ): ItemsPaginator<ListFindingAggregationsCommandOutput, NonNullable<ListFindingAggregationsCommandOutput["responses"]>[number]>;
 
   /**
    * @see {@link ListFindingsCommand}
@@ -2181,7 +2181,7 @@ export interface Inspector2 {
   paginateListFindings(
     args?: ListFindingsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListFindingsCommandOutput>;
+  ): ItemsPaginator<ListFindingsCommandOutput, NonNullable<ListFindingsCommandOutput["findings"]>[number]>;
 
   /**
    * @see {@link ListMembersCommand}
@@ -2192,7 +2192,7 @@ export interface Inspector2 {
   paginateListMembers(
     args?: ListMembersCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListMembersCommandOutput>;
+  ): ItemsPaginator<ListMembersCommandOutput, NonNullable<ListMembersCommandOutput["members"]>[number]>;
 
   /**
    * @see {@link ListOnDemandScansCommand}
@@ -2203,7 +2203,7 @@ export interface Inspector2 {
   paginateListOnDemandScans(
     args: ListOnDemandScansCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListOnDemandScansCommandOutput>;
+  ): ItemsPaginator<ListOnDemandScansCommandOutput, NonNullable<ListOnDemandScansCommandOutput["items"]>[number]>;
 
   /**
    * @see {@link ListUsageTotalsCommand}
@@ -2214,7 +2214,7 @@ export interface Inspector2 {
   paginateListUsageTotals(
     args?: ListUsageTotalsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListUsageTotalsCommandOutput>;
+  ): ItemsPaginator<ListUsageTotalsCommandOutput, NonNullable<ListUsageTotalsCommandOutput["totals"]>[number]>;
 
   /**
    * @see {@link SearchVulnerabilitiesCommand}
@@ -2225,7 +2225,7 @@ export interface Inspector2 {
   paginateSearchVulnerabilities(
     args: SearchVulnerabilitiesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<SearchVulnerabilitiesCommandOutput>;
+  ): ItemsPaginator<SearchVulnerabilitiesCommandOutput, NonNullable<SearchVulnerabilitiesCommandOutput["vulnerabilities"]>[number]>;
 
   /**
    * @see {@link ListConnectorsCommand}

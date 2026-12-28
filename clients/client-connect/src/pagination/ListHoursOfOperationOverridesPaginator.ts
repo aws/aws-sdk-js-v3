@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListHoursOfOperationOverridesCommand,
@@ -17,8 +17,9 @@ export const paginateListHoursOfOperationOverrides: (
   config: ConnectPaginationConfiguration,
   input: ListHoursOfOperationOverridesCommandInput,
   ...rest: any[]
-) => Paginator<ListHoursOfOperationOverridesCommandOutput> = createPaginator<
+) => ItemsPaginator<ListHoursOfOperationOverridesCommandOutput, NonNullable<ListHoursOfOperationOverridesCommandOutput["HoursOfOperationOverrideList"]>[number]> = createPaginator<
   ConnectPaginationConfiguration,
   ListHoursOfOperationOverridesCommandInput,
-  ListHoursOfOperationOverridesCommandOutput
->(ConnectClient, ListHoursOfOperationOverridesCommand, "NextToken", "NextToken", "MaxResults");
+  ListHoursOfOperationOverridesCommandOutput,
+  NonNullable<ListHoursOfOperationOverridesCommandOutput["HoursOfOperationOverrideList"]>[number]
+>(ConnectClient, ListHoursOfOperationOverridesCommand, "NextToken", "NextToken", "MaxResults", "HoursOfOperationOverrideList");

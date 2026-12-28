@@ -2,9 +2,9 @@
 import { createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
-  Paginator,
 } from "@smithy/types";
 
 import {
@@ -542,7 +542,7 @@ export interface EMRServerless {
   paginateListApplications(
     args?: ListApplicationsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListApplicationsCommandOutput>;
+  ): ItemsPaginator<ListApplicationsCommandOutput, NonNullable<ListApplicationsCommandOutput["applications"]>[number]>;
 
   /**
    * @see {@link ListJobRunAttemptsCommand}
@@ -553,7 +553,7 @@ export interface EMRServerless {
   paginateListJobRunAttempts(
     args: ListJobRunAttemptsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListJobRunAttemptsCommandOutput>;
+  ): ItemsPaginator<ListJobRunAttemptsCommandOutput, NonNullable<ListJobRunAttemptsCommandOutput["jobRunAttempts"]>[number]>;
 
   /**
    * @see {@link ListJobRunsCommand}
@@ -564,7 +564,7 @@ export interface EMRServerless {
   paginateListJobRuns(
     args: ListJobRunsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListJobRunsCommandOutput>;
+  ): ItemsPaginator<ListJobRunsCommandOutput, NonNullable<ListJobRunsCommandOutput["jobRuns"]>[number]>;
 
   /**
    * @see {@link ListSessionsCommand}
@@ -575,7 +575,7 @@ export interface EMRServerless {
   paginateListSessions(
     args: ListSessionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListSessionsCommandOutput>;
+  ): ItemsPaginator<ListSessionsCommandOutput, NonNullable<ListSessionsCommandOutput["sessions"]>[number]>;
 }
 
 /**

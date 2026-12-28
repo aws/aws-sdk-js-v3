@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListWorkflowStepGroupsCommand,
@@ -17,8 +17,9 @@ export const paginateListWorkflowStepGroups: (
   config: MigrationHubOrchestratorPaginationConfiguration,
   input: ListWorkflowStepGroupsCommandInput,
   ...rest: any[]
-) => Paginator<ListWorkflowStepGroupsCommandOutput> = createPaginator<
+) => ItemsPaginator<ListWorkflowStepGroupsCommandOutput, NonNullable<ListWorkflowStepGroupsCommandOutput["workflowStepGroupsSummary"]>[number]> = createPaginator<
   MigrationHubOrchestratorPaginationConfiguration,
   ListWorkflowStepGroupsCommandInput,
-  ListWorkflowStepGroupsCommandOutput
->(MigrationHubOrchestratorClient, ListWorkflowStepGroupsCommand, "nextToken", "nextToken", "maxResults");
+  ListWorkflowStepGroupsCommandOutput,
+  NonNullable<ListWorkflowStepGroupsCommandOutput["workflowStepGroupsSummary"]>[number]
+>(MigrationHubOrchestratorClient, ListWorkflowStepGroupsCommand, "nextToken", "nextToken", "maxResults", "workflowStepGroupsSummary");

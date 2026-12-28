@@ -2,9 +2,9 @@
 import { createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
-  Paginator,
 } from "@smithy/types";
 
 import {
@@ -685,7 +685,7 @@ export interface ComputeOptimizerAutomation {
   paginateListAccounts(
     args?: ListAccountsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListAccountsCommandOutput>;
+  ): ItemsPaginator<ListAccountsCommandOutput, NonNullable<ListAccountsCommandOutput["accounts"]>[number]>;
 
   /**
    * @see {@link ListAutomationEventsCommand}
@@ -696,7 +696,7 @@ export interface ComputeOptimizerAutomation {
   paginateListAutomationEvents(
     args?: ListAutomationEventsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListAutomationEventsCommandOutput>;
+  ): ItemsPaginator<ListAutomationEventsCommandOutput, NonNullable<ListAutomationEventsCommandOutput["automationEvents"]>[number]>;
 
   /**
    * @see {@link ListAutomationEventStepsCommand}
@@ -707,7 +707,7 @@ export interface ComputeOptimizerAutomation {
   paginateListAutomationEventSteps(
     args: ListAutomationEventStepsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListAutomationEventStepsCommandOutput>;
+  ): ItemsPaginator<ListAutomationEventStepsCommandOutput, NonNullable<ListAutomationEventStepsCommandOutput["automationEventSteps"]>[number]>;
 
   /**
    * @see {@link ListAutomationEventSummariesCommand}
@@ -718,7 +718,7 @@ export interface ComputeOptimizerAutomation {
   paginateListAutomationEventSummaries(
     args?: ListAutomationEventSummariesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListAutomationEventSummariesCommandOutput>;
+  ): ItemsPaginator<ListAutomationEventSummariesCommandOutput, NonNullable<ListAutomationEventSummariesCommandOutput["automationEventSummaries"]>[number]>;
 
   /**
    * @see {@link ListAutomationRulePreviewCommand}
@@ -729,7 +729,7 @@ export interface ComputeOptimizerAutomation {
   paginateListAutomationRulePreview(
     args: ListAutomationRulePreviewCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListAutomationRulePreviewCommandOutput>;
+  ): ItemsPaginator<ListAutomationRulePreviewCommandOutput, NonNullable<ListAutomationRulePreviewCommandOutput["previewResults"]>[number]>;
 
   /**
    * @see {@link ListAutomationRulePreviewSummariesCommand}
@@ -740,7 +740,7 @@ export interface ComputeOptimizerAutomation {
   paginateListAutomationRulePreviewSummaries(
     args: ListAutomationRulePreviewSummariesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListAutomationRulePreviewSummariesCommandOutput>;
+  ): ItemsPaginator<ListAutomationRulePreviewSummariesCommandOutput, NonNullable<ListAutomationRulePreviewSummariesCommandOutput["previewResultSummaries"]>[number]>;
 
   /**
    * @see {@link ListAutomationRulesCommand}
@@ -751,7 +751,7 @@ export interface ComputeOptimizerAutomation {
   paginateListAutomationRules(
     args?: ListAutomationRulesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListAutomationRulesCommandOutput>;
+  ): ItemsPaginator<ListAutomationRulesCommandOutput, NonNullable<ListAutomationRulesCommandOutput["automationRules"]>[number]>;
 
   /**
    * @see {@link ListOrganizationalUnitsCommand}
@@ -762,7 +762,7 @@ export interface ComputeOptimizerAutomation {
   paginateListOrganizationalUnits(
     args?: ListOrganizationalUnitsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListOrganizationalUnitsCommandOutput>;
+  ): ItemsPaginator<ListOrganizationalUnitsCommandOutput, NonNullable<ListOrganizationalUnitsCommandOutput["organizationalUnits"]>[number]>;
 
   /**
    * @see {@link ListOrganizationEnrollmentConfigurationsCommand}
@@ -773,7 +773,7 @@ export interface ComputeOptimizerAutomation {
   paginateListOrganizationEnrollmentConfigurations(
     args?: ListOrganizationEnrollmentConfigurationsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListOrganizationEnrollmentConfigurationsCommandOutput>;
+  ): ItemsPaginator<ListOrganizationEnrollmentConfigurationsCommandOutput, NonNullable<ListOrganizationEnrollmentConfigurationsCommandOutput["organizationEnrollmentConfigurations"]>[number]>;
 
   /**
    * @see {@link ListRecommendedActionsCommand}
@@ -784,7 +784,7 @@ export interface ComputeOptimizerAutomation {
   paginateListRecommendedActions(
     args?: ListRecommendedActionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListRecommendedActionsCommandOutput>;
+  ): ItemsPaginator<ListRecommendedActionsCommandOutput, NonNullable<ListRecommendedActionsCommandOutput["recommendedActions"]>[number]>;
 
   /**
    * @see {@link ListRecommendedActionSummariesCommand}
@@ -795,7 +795,7 @@ export interface ComputeOptimizerAutomation {
   paginateListRecommendedActionSummaries(
     args?: ListRecommendedActionSummariesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListRecommendedActionSummariesCommandOutput>;
+  ): ItemsPaginator<ListRecommendedActionSummariesCommandOutput, NonNullable<ListRecommendedActionSummariesCommandOutput["recommendedActionSummaries"]>[number]>;
 }
 
 /**

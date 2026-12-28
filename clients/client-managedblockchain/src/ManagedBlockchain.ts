@@ -2,6 +2,7 @@
 import { createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
   Paginator,
@@ -657,7 +658,7 @@ export interface ManagedBlockchain {
   paginateListAccessors(
     args?: ListAccessorsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListAccessorsCommandOutput>;
+  ): ItemsPaginator<ListAccessorsCommandOutput, NonNullable<ListAccessorsCommandOutput["Accessors"]>[number]>;
 
   /**
    * @see {@link ListInvitationsCommand}

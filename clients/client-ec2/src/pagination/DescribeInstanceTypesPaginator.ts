@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   DescribeInstanceTypesCommand,
@@ -17,8 +17,9 @@ export const paginateDescribeInstanceTypes: (
   config: EC2PaginationConfiguration,
   input: DescribeInstanceTypesCommandInput,
   ...rest: any[]
-) => Paginator<DescribeInstanceTypesCommandOutput> = createPaginator<
+) => ItemsPaginator<DescribeInstanceTypesCommandOutput, NonNullable<DescribeInstanceTypesCommandOutput["InstanceTypes"]>[number]> = createPaginator<
   EC2PaginationConfiguration,
   DescribeInstanceTypesCommandInput,
-  DescribeInstanceTypesCommandOutput
->(EC2Client, DescribeInstanceTypesCommand, "NextToken", "NextToken", "MaxResults");
+  DescribeInstanceTypesCommandOutput,
+  NonNullable<DescribeInstanceTypesCommandOutput["InstanceTypes"]>[number]
+>(EC2Client, DescribeInstanceTypesCommand, "NextToken", "NextToken", "MaxResults", "InstanceTypes");

@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import { AmplifyGen3Client } from "../AmplifyGen3Client";
 import {
@@ -17,8 +17,9 @@ export const paginateListEnvironmentVariables: (
   config: AmplifyGen3PaginationConfiguration,
   input: ListEnvironmentVariablesCommandInput,
   ...rest: any[]
-) => Paginator<ListEnvironmentVariablesCommandOutput> = createPaginator<
+) => ItemsPaginator<ListEnvironmentVariablesCommandOutput, NonNullable<ListEnvironmentVariablesCommandOutput["EnvironmentVariables"]>[number]> = createPaginator<
   AmplifyGen3PaginationConfiguration,
   ListEnvironmentVariablesCommandInput,
-  ListEnvironmentVariablesCommandOutput
->(AmplifyGen3Client, ListEnvironmentVariablesCommand, "NextToken", "NextToken", "MaxResults");
+  ListEnvironmentVariablesCommandOutput,
+  NonNullable<ListEnvironmentVariablesCommandOutput["EnvironmentVariables"]>[number]
+>(AmplifyGen3Client, ListEnvironmentVariablesCommand, "NextToken", "NextToken", "MaxResults", "EnvironmentVariables");

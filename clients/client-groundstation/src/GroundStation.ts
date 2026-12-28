@@ -2,9 +2,9 @@
 import { type WaiterResult, createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
-  Paginator,
   WaiterConfiguration,
 } from "@smithy/types";
 
@@ -980,7 +980,7 @@ export interface GroundStation {
   paginateListAntennas(
     args: ListAntennasCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListAntennasCommandOutput>;
+  ): ItemsPaginator<ListAntennasCommandOutput, NonNullable<ListAntennasCommandOutput["antennaList"]>[number]>;
 
   /**
    * @see {@link ListConfigsCommand}
@@ -991,7 +991,7 @@ export interface GroundStation {
   paginateListConfigs(
     args?: ListConfigsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListConfigsCommandOutput>;
+  ): ItemsPaginator<ListConfigsCommandOutput, NonNullable<ListConfigsCommandOutput["configList"]>[number]>;
 
   /**
    * @see {@link ListContactsCommand}
@@ -1002,7 +1002,7 @@ export interface GroundStation {
   paginateListContacts(
     args: ListContactsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListContactsCommandOutput>;
+  ): ItemsPaginator<ListContactsCommandOutput, NonNullable<ListContactsCommandOutput["contactList"]>[number]>;
 
   /**
    * @see {@link ListContactVersionsCommand}
@@ -1013,7 +1013,7 @@ export interface GroundStation {
   paginateListContactVersions(
     args: ListContactVersionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListContactVersionsCommandOutput>;
+  ): ItemsPaginator<ListContactVersionsCommandOutput, NonNullable<ListContactVersionsCommandOutput["contactVersionsList"]>[number]>;
 
   /**
    * @see {@link ListDataflowEndpointGroupsCommand}
@@ -1024,7 +1024,7 @@ export interface GroundStation {
   paginateListDataflowEndpointGroups(
     args?: ListDataflowEndpointGroupsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListDataflowEndpointGroupsCommandOutput>;
+  ): ItemsPaginator<ListDataflowEndpointGroupsCommandOutput, NonNullable<ListDataflowEndpointGroupsCommandOutput["dataflowEndpointGroupList"]>[number]>;
 
   /**
    * @see {@link ListEphemeridesCommand}
@@ -1035,7 +1035,7 @@ export interface GroundStation {
   paginateListEphemerides(
     args: ListEphemeridesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListEphemeridesCommandOutput>;
+  ): ItemsPaginator<ListEphemeridesCommandOutput, NonNullable<ListEphemeridesCommandOutput["ephemerides"]>[number]>;
 
   /**
    * @see {@link ListGroundStationReservationsCommand}
@@ -1046,7 +1046,7 @@ export interface GroundStation {
   paginateListGroundStationReservations(
     args: ListGroundStationReservationsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListGroundStationReservationsCommandOutput>;
+  ): ItemsPaginator<ListGroundStationReservationsCommandOutput, NonNullable<ListGroundStationReservationsCommandOutput["reservationList"]>[number]>;
 
   /**
    * @see {@link ListGroundStationsCommand}
@@ -1057,7 +1057,7 @@ export interface GroundStation {
   paginateListGroundStations(
     args?: ListGroundStationsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListGroundStationsCommandOutput>;
+  ): ItemsPaginator<ListGroundStationsCommandOutput, NonNullable<ListGroundStationsCommandOutput["groundStationList"]>[number]>;
 
   /**
    * @see {@link ListMissionProfilesCommand}
@@ -1068,7 +1068,7 @@ export interface GroundStation {
   paginateListMissionProfiles(
     args?: ListMissionProfilesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListMissionProfilesCommandOutput>;
+  ): ItemsPaginator<ListMissionProfilesCommandOutput, NonNullable<ListMissionProfilesCommandOutput["missionProfileList"]>[number]>;
 
   /**
    * @see {@link ListSatellitesCommand}
@@ -1079,7 +1079,7 @@ export interface GroundStation {
   paginateListSatellites(
     args?: ListSatellitesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListSatellitesCommandOutput>;
+  ): ItemsPaginator<ListSatellitesCommandOutput, NonNullable<ListSatellitesCommandOutput["satellites"]>[number]>;
 
   /**
    * @see {@link DescribeContactCommand}

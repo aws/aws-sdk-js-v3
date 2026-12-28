@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListSecurityProfilePermissionsCommand,
@@ -17,8 +17,9 @@ export const paginateListSecurityProfilePermissions: (
   config: ConnectPaginationConfiguration,
   input: ListSecurityProfilePermissionsCommandInput,
   ...rest: any[]
-) => Paginator<ListSecurityProfilePermissionsCommandOutput> = createPaginator<
+) => ItemsPaginator<ListSecurityProfilePermissionsCommandOutput, NonNullable<ListSecurityProfilePermissionsCommandOutput["Permissions"]>[number]> = createPaginator<
   ConnectPaginationConfiguration,
   ListSecurityProfilePermissionsCommandInput,
-  ListSecurityProfilePermissionsCommandOutput
->(ConnectClient, ListSecurityProfilePermissionsCommand, "NextToken", "NextToken", "MaxResults");
+  ListSecurityProfilePermissionsCommandOutput,
+  NonNullable<ListSecurityProfilePermissionsCommandOutput["Permissions"]>[number]
+>(ConnectClient, ListSecurityProfilePermissionsCommand, "NextToken", "NextToken", "MaxResults", "Permissions");

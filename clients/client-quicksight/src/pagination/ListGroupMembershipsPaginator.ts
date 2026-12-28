@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListGroupMembershipsCommand,
@@ -17,8 +17,9 @@ export const paginateListGroupMemberships: (
   config: QuickSightPaginationConfiguration,
   input: ListGroupMembershipsCommandInput,
   ...rest: any[]
-) => Paginator<ListGroupMembershipsCommandOutput> = createPaginator<
+) => ItemsPaginator<ListGroupMembershipsCommandOutput, NonNullable<ListGroupMembershipsCommandOutput["GroupMemberList"]>[number]> = createPaginator<
   QuickSightPaginationConfiguration,
   ListGroupMembershipsCommandInput,
-  ListGroupMembershipsCommandOutput
->(QuickSightClient, ListGroupMembershipsCommand, "NextToken", "NextToken", "MaxResults");
+  ListGroupMembershipsCommandOutput,
+  NonNullable<ListGroupMembershipsCommandOutput["GroupMemberList"]>[number]
+>(QuickSightClient, ListGroupMembershipsCommand, "NextToken", "NextToken", "MaxResults", "GroupMemberList");

@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import { ArtifactClient } from "../ArtifactClient";
 import {
@@ -17,8 +17,9 @@ export const paginateListCustomerAgreements: (
   config: ArtifactPaginationConfiguration,
   input: ListCustomerAgreementsCommandInput,
   ...rest: any[]
-) => Paginator<ListCustomerAgreementsCommandOutput> = createPaginator<
+) => ItemsPaginator<ListCustomerAgreementsCommandOutput, NonNullable<ListCustomerAgreementsCommandOutput["customerAgreements"]>[number]> = createPaginator<
   ArtifactPaginationConfiguration,
   ListCustomerAgreementsCommandInput,
-  ListCustomerAgreementsCommandOutput
->(ArtifactClient, ListCustomerAgreementsCommand, "nextToken", "nextToken", "maxResults");
+  ListCustomerAgreementsCommandOutput,
+  NonNullable<ListCustomerAgreementsCommandOutput["customerAgreements"]>[number]
+>(ArtifactClient, ListCustomerAgreementsCommand, "nextToken", "nextToken", "maxResults", "customerAgreements");

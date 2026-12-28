@@ -2,9 +2,9 @@
 import { createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
-  Paginator,
 } from "@smithy/types";
 
 import {
@@ -1747,7 +1747,7 @@ export interface Kafka {
   paginateDescribeTopicPartitions(
     args: DescribeTopicPartitionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeTopicPartitionsCommandOutput>;
+  ): ItemsPaginator<DescribeTopicPartitionsCommandOutput, NonNullable<DescribeTopicPartitionsCommandOutput["Partitions"]>[number]>;
 
   /**
    * @see {@link ListAssessmentFindingsCommand}
@@ -1758,7 +1758,7 @@ export interface Kafka {
   paginateListAssessmentFindings(
     args: ListAssessmentFindingsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListAssessmentFindingsCommandOutput>;
+  ): ItemsPaginator<ListAssessmentFindingsCommandOutput, NonNullable<ListAssessmentFindingsCommandOutput["Findings"]>[number]>;
 
   /**
    * @see {@link ListAssessmentsCommand}
@@ -1769,7 +1769,7 @@ export interface Kafka {
   paginateListAssessments(
     args: ListAssessmentsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListAssessmentsCommandOutput>;
+  ): ItemsPaginator<ListAssessmentsCommandOutput, NonNullable<ListAssessmentsCommandOutput["Assessments"]>[number]>;
 
   /**
    * @see {@link ListClientVpcConnectionsCommand}
@@ -1780,7 +1780,7 @@ export interface Kafka {
   paginateListClientVpcConnections(
     args: ListClientVpcConnectionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListClientVpcConnectionsCommandOutput>;
+  ): ItemsPaginator<ListClientVpcConnectionsCommandOutput, NonNullable<ListClientVpcConnectionsCommandOutput["ClientVpcConnections"]>[number]>;
 
   /**
    * @see {@link ListClusterOperationsCommand}
@@ -1791,7 +1791,7 @@ export interface Kafka {
   paginateListClusterOperations(
     args: ListClusterOperationsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListClusterOperationsCommandOutput>;
+  ): ItemsPaginator<ListClusterOperationsCommandOutput, NonNullable<ListClusterOperationsCommandOutput["ClusterOperationInfoList"]>[number]>;
 
   /**
    * @see {@link ListClusterOperationsV2Command}
@@ -1802,7 +1802,7 @@ export interface Kafka {
   paginateListClusterOperationsV2(
     args: ListClusterOperationsV2CommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListClusterOperationsV2CommandOutput>;
+  ): ItemsPaginator<ListClusterOperationsV2CommandOutput, NonNullable<ListClusterOperationsV2CommandOutput["ClusterOperationInfoList"]>[number]>;
 
   /**
    * @see {@link ListClustersCommand}
@@ -1813,7 +1813,7 @@ export interface Kafka {
   paginateListClusters(
     args?: ListClustersCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListClustersCommandOutput>;
+  ): ItemsPaginator<ListClustersCommandOutput, NonNullable<ListClustersCommandOutput["ClusterInfoList"]>[number]>;
 
   /**
    * @see {@link ListClustersV2Command}
@@ -1824,7 +1824,7 @@ export interface Kafka {
   paginateListClustersV2(
     args?: ListClustersV2CommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListClustersV2CommandOutput>;
+  ): ItemsPaginator<ListClustersV2CommandOutput, NonNullable<ListClustersV2CommandOutput["ClusterInfoList"]>[number]>;
 
   /**
    * @see {@link ListConfigurationRevisionsCommand}
@@ -1835,7 +1835,7 @@ export interface Kafka {
   paginateListConfigurationRevisions(
     args: ListConfigurationRevisionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListConfigurationRevisionsCommandOutput>;
+  ): ItemsPaginator<ListConfigurationRevisionsCommandOutput, NonNullable<ListConfigurationRevisionsCommandOutput["Revisions"]>[number]>;
 
   /**
    * @see {@link ListConfigurationsCommand}
@@ -1846,7 +1846,7 @@ export interface Kafka {
   paginateListConfigurations(
     args?: ListConfigurationsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListConfigurationsCommandOutput>;
+  ): ItemsPaginator<ListConfigurationsCommandOutput, NonNullable<ListConfigurationsCommandOutput["Configurations"]>[number]>;
 
   /**
    * @see {@link ListKafkaVersionsCommand}
@@ -1857,7 +1857,7 @@ export interface Kafka {
   paginateListKafkaVersions(
     args?: ListKafkaVersionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListKafkaVersionsCommandOutput>;
+  ): ItemsPaginator<ListKafkaVersionsCommandOutput, NonNullable<ListKafkaVersionsCommandOutput["KafkaVersions"]>[number]>;
 
   /**
    * @see {@link ListNodesCommand}
@@ -1868,7 +1868,7 @@ export interface Kafka {
   paginateListNodes(
     args: ListNodesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListNodesCommandOutput>;
+  ): ItemsPaginator<ListNodesCommandOutput, NonNullable<ListNodesCommandOutput["NodeInfoList"]>[number]>;
 
   /**
    * @see {@link ListReplicatorsCommand}
@@ -1879,7 +1879,7 @@ export interface Kafka {
   paginateListReplicators(
     args?: ListReplicatorsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListReplicatorsCommandOutput>;
+  ): ItemsPaginator<ListReplicatorsCommandOutput, NonNullable<ListReplicatorsCommandOutput["Replicators"]>[number]>;
 
   /**
    * @see {@link ListScramSecretsCommand}
@@ -1890,7 +1890,7 @@ export interface Kafka {
   paginateListScramSecrets(
     args: ListScramSecretsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListScramSecretsCommandOutput>;
+  ): ItemsPaginator<ListScramSecretsCommandOutput, NonNullable<ListScramSecretsCommandOutput["SecretArnList"]>[number]>;
 
   /**
    * @see {@link ListTopicReassignmentsCommand}
@@ -1901,7 +1901,7 @@ export interface Kafka {
   paginateListTopicReassignments(
     args: ListTopicReassignmentsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListTopicReassignmentsCommandOutput>;
+  ): ItemsPaginator<ListTopicReassignmentsCommandOutput, NonNullable<ListTopicReassignmentsCommandOutput["Reassignments"]>[number]>;
 
   /**
    * @see {@link ListTopicsCommand}
@@ -1912,7 +1912,7 @@ export interface Kafka {
   paginateListTopics(
     args: ListTopicsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListTopicsCommandOutput>;
+  ): ItemsPaginator<ListTopicsCommandOutput, NonNullable<ListTopicsCommandOutput["Topics"]>[number]>;
 
   /**
    * @see {@link ListVpcConnectionsCommand}
@@ -1923,7 +1923,7 @@ export interface Kafka {
   paginateListVpcConnections(
     args?: ListVpcConnectionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListVpcConnectionsCommandOutput>;
+  ): ItemsPaginator<ListVpcConnectionsCommandOutput, NonNullable<ListVpcConnectionsCommandOutput["VpcConnections"]>[number]>;
 }
 
 /**
