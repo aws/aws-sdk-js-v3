@@ -209,8 +209,8 @@ describe(
       batchExecuteStatementReadBack: null as null | BatchExecuteStatementCommandOutput,
       query: null as null | QueryCommandOutput,
       scan: null as null | ScanCommandOutput,
-      queryItems: [] as any[],
-      scanItems: [] as any[],
+      queryItems: [] as any[] | Error,
+      scanItems: [] as any[] | Error,
       update: {} as Record<string, UpdateCommandOutput>,
       updateReadBack: {} as Record<string, GetCommandOutput>,
       delete: {} as Record<string, DeleteItemCommandOutput>,
@@ -541,15 +541,27 @@ describe(
         })
         .catch(passError);
 
-      for await (const item of paginateQuery(
-        { client: doc },
-        { TableName, KeyConditionExpression: `id = :id`, ExpressionAttributeValues: { ":id": "map" } }
-      ).items()) {
-        log.queryItems.push(item);
+      try {
+        const items = [];
+        for await (const item of paginateQuery(
+          { client: doc },
+          { TableName, KeyConditionExpression: `id = :id`, ExpressionAttributeValues: { ":id": "map" } }
+        ).items()) {
+          items.push(item);
+        }
+        log.queryItems = items;
+      } catch (e) {
+        log.queryItems = passError(e);
       }
 
-      for await (const item of paginateScan({ client: doc, pageSize: 10 }, { TableName }).items()) {
-        log.scanItems.push(item);
+      try {
+        const items = [];
+        for await (const item of paginateScan({ client: doc, pageSize: 10 }, { TableName }).items()) {
+          items.push(item);
+        }
+        log.scanItems = items;
+      } catch (e) {
+        log.scanItems = passError(e);
       }
 
       log.undefinedColumnWrite = await doc
@@ -837,11 +849,13 @@ describe(
     });
 
     it("can paginate scan items", () => {
+      throwIfError(log.scanItems);
       expect(log.scanItems).toContainEqual({ id: "map", data: data.map });
       expect(log.scanItems).toContainEqual({ id: "list", data: data.list });
     });
 
     it("can paginate query items", () => {
+      throwIfError(log.queryItems);
       expect(log.queryItems).toEqual([{ id: "map", data: data.map }]);
     });
 
