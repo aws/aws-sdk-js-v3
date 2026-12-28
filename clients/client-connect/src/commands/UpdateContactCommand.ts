@@ -97,6 +97,9 @@ export interface UpdateContactCommandOutput extends UpdateContactResponse, __Met
  *       },
  *     ],
  *   },
+ *   AgentContactHandlingConfig: { // AgentContactHandlingConfig
+ *     AfterContactWorkHandling: "ENABLED" || "DISABLED",
+ *   },
  * };
  * const command = new UpdateContactCommand(input);
  * const response = await client.send(command);

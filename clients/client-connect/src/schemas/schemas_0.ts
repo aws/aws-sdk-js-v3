@@ -33,6 +33,7 @@ const _ABs = "AssociateBot";
 const _AC = "AuthCode";
 const _ACCA = "AssignContactCategoryAction";
 const _ACCAD = "AssignContactCategoryActionDefinition";
+const _ACHC = "AgentContactHandlingConfig";
 const _ACL = "AliasConfigurationList";
 const _ACR = "AgentContactReference";
 const _ACRL = "AgentContactReferenceList";
@@ -44,6 +45,8 @@ const _ACWCPC = "AfterContactWorkConfigPerChannel";
 const _ACWCf = "AfterContactWorkConfigs";
 const _ACWD = "AfterContactWorkDuration";
 const _ACWET = "AfterContactWorkEndTimestamp";
+const _ACWH = "AfterContactWorkHandling";
+const _ACWM = "AfterContactWorkMode";
 const _ACWST = "AfterContactWorkStartTimestamp";
 const _ACWTL = "AfterContactWorkTimeLimit";
 const _ACWU = "AssociateContactWithUser";
@@ -3599,8 +3602,8 @@ export var AdditionalEmailRecipients$: StaticStructureSchema = [3, n0, _AER,
 ];
 export var AfterContactWorkConfig$: StaticStructureSchema = [3, n0, _ACWC,
   0,
-  [_ACWTL],
-  [1]
+  [_ACWM, _ACWTL],
+  [0, 1]
 ];
 export var AfterContactWorkConfigPerChannel$: StaticStructureSchema = [3, n0, _ACWCPC,
   0,
@@ -3611,6 +3614,11 @@ export var AgentConfig$: StaticStructureSchema = [3, n0, _ACg,
   0,
   [_Di],
   [() => DistributionList], 1
+];
+export var AgentContactHandlingConfig$: StaticStructureSchema = [3, n0, _ACHC,
+  0,
+  [_ACWH],
+  [0]
 ];
 export var AgentContactReference$: StaticStructureSchema = [3, n0, _ACR,
   0,
@@ -4409,8 +4417,8 @@ export var ConnectionData$: StaticStructureSchema = [3, n0, _CDo,
 ];
 export var Contact$: StaticStructureSchema = [3, n0, _Cont,
   0,
-  [_A, _I, _ICI, _PCI, _CAI, _IM, _N, _D, _C, _QIu, _AI, _IT, _DT, _LUT, _LPT, _LRT, _RST, _TPC, _TPDIS, _STc, _RCI, _WIi, _CIu, _CEu, _SE, _QTAS, _QP, _Ta, _CTST, _RCo, _Cu, _Cam, _AMDS, _CVA, _QM, _CMh, _DD, _AER, _SAe, _Rec, _DR, _CEo, _TTI, _Cas, _CDon, _OSu, _Attr, _NCe, _GRM, _CLo, _VIo],
-  [0, 0, 0, 0, 0, 0, [() => Name, 0], [() => Description, 0], 0, () => QueueInfo$, () => AgentInfo$, 4, 4, 4, 4, 4, 4, 1, 1, 4, 0, () => WisdomInfo$, 0, () => EndpointInfo$, () => EndpointInfo$, 1, 1, 128 | 0, 4, () => RoutingCriteria$, () => Customer$, () => Campaign$, 0, () => CustomerVoiceActivity$, () => QualityMetrics$, () => ChatMetrics$, () => DisconnectDetails$, () => AdditionalEmailRecipients$, () => SegmentAttributes, () => Recordings, 0, () => ContactEvaluations, () => TaskTemplateInfoV2$, () => CaseEntries, () => ContactDetails$, () => OutboundStrategy$, 128 | 0, () => NextContacts, () => GlobalResiliencyMetadata$, () => ContactLens$, () => VoicemailInfo$]
+  [_A, _I, _ICI, _PCI, _CAI, _IM, _N, _D, _C, _QIu, _AI, _IT, _DT, _LUT, _LPT, _LRT, _RST, _TPC, _TPDIS, _STc, _RCI, _WIi, _CIu, _CEu, _SE, _QTAS, _QP, _Ta, _CTST, _RCo, _Cu, _Cam, _AMDS, _CVA, _QM, _CMh, _DD, _AER, _SAe, _Rec, _DR, _CEo, _TTI, _Cas, _CDon, _OSu, _Attr, _NCe, _GRM, _CLo, _VIo, _ACHC],
+  [0, 0, 0, 0, 0, 0, [() => Name, 0], [() => Description, 0], 0, () => QueueInfo$, () => AgentInfo$, 4, 4, 4, 4, 4, 4, 1, 1, 4, 0, () => WisdomInfo$, 0, () => EndpointInfo$, () => EndpointInfo$, 1, 1, 128 | 0, 4, () => RoutingCriteria$, () => Customer$, () => Campaign$, 0, () => CustomerVoiceActivity$, () => QualityMetrics$, () => ChatMetrics$, () => DisconnectDetails$, () => AdditionalEmailRecipients$, () => SegmentAttributes, () => Recordings, 0, () => ContactEvaluations, () => TaskTemplateInfoV2$, () => CaseEntries, () => ContactDetails$, () => OutboundStrategy$, 128 | 0, () => NextContacts, () => GlobalResiliencyMetadata$, () => ContactLens$, () => VoicemailInfo$, () => AgentContactHandlingConfig$]
 ];
 export var ContactAnalysis$: StaticStructureSchema = [3, n0, _CAo,
   0,
@@ -9829,8 +9837,8 @@ export var UpdateContactFlowNameResponse$: StaticStructureSchema = [3, n0, _UCFN
 ];
 export var UpdateContactRequest$: StaticStructureSchema = [3, n0, _UCRp,
   0,
-  [_II, _CI, _N, _D, _Ref, _SAe, _QIu, _UIs, _CEu, _SE, _ARd],
-  [[0, 1], [0, 1], [() => Name, 0], [() => Description, 0], () => ContactReferences, () => SegmentAttributes, () => QueueInfoInput$, () => UserInfo$, () => Endpoint$, () => Endpoint$, [() => NullableAdditionalRecipients$, 0]], 2
+  [_II, _CI, _N, _D, _Ref, _SAe, _QIu, _UIs, _CEu, _SE, _ARd, _ACHC],
+  [[0, 1], [0, 1], [() => Name, 0], [() => Description, 0], () => ContactReferences, () => SegmentAttributes, () => QueueInfoInput$, () => UserInfo$, () => Endpoint$, () => Endpoint$, [() => NullableAdditionalRecipients$, 0], () => AgentContactHandlingConfig$], 2
 ];
 export var UpdateContactResponse$: StaticStructureSchema = [3, n0, _UCRpd,
   0,

@@ -49,6 +49,7 @@ import type {
   AdditionalEmailRecipients,
   AfterContactWorkConfigPerChannel,
   AgentConfig,
+  AgentContactHandlingConfig,
   AgentInfo,
   AgentStatusSearchFilter,
   AIAgent,
@@ -99,7 +100,6 @@ import type {
   RecurrenceConfig,
   Reference,
   RoutingProfileQueueConfig,
-  RuleAction,
   SingleSelectQuestionRuleCategoryAutomation,
   StringCondition,
   UserInfo,
@@ -131,6 +131,7 @@ import type {
   QualityMetrics,
   QueueInfo,
   RecordingInfo,
+  RuleAction,
   SyntheticCustomerConfiguration,
   TaskTemplateConstraints,
   TaskTemplateContactHooks,
@@ -196,6 +197,86 @@ import type {
   WorkspaceAssociationSearchFilter,
   WorkspaceSearchFilter,
 } from "./models_3";
+
+/**
+ * @public
+ */
+export interface UpdateAuthenticationProfileRequest {
+  /**
+   * A unique identifier for the authentication profile.
+   *
+   * @public
+   */
+  AuthenticationProfileId: string | undefined;
+
+  /**
+   * The identifier of the Connect Customer instance. You can [find the instance
+   * ID](https://docs.aws.amazon.com/connect/latest/adminguide/find-instance-arn.html) in the Amazon Resource Name (ARN) of the instance.
+   *
+   * @public
+   */
+  InstanceId: string | undefined;
+
+  /**
+   * The name for the authentication profile.
+   *
+   * @public
+   */
+  Name?: string | undefined;
+
+  /**
+   * The description for the authentication profile.
+   *
+   * @public
+   */
+  Description?: string | undefined;
+
+  /**
+   * A list of IP address range strings that are allowed to access the instance. For more information on how to configure IP addresses,
+   * see[Configure session
+   * timeouts](https://docs.aws.amazon.com/connect/latest/adminguide/authentication-profiles.html#configure-session-timeouts) in
+   * the *Connect Customer Administrator Guide*.
+   *
+   * @public
+   */
+  AllowedIps?: string[] | undefined;
+
+  /**
+   * A list of IP address range strings that are blocked from accessing the instance. For more information on how to configure IP addresses,
+   * For more information on how to configure IP addresses, see [Configure IP-based access
+   * control](https://docs.aws.amazon.com/connect/latest/adminguide/authentication-profiles.html#configure-ip-based-ac) in the *Connect
+   * Customer Administrator Guide*.
+   *
+   * @public
+   */
+  BlockedIps?: string[] | undefined;
+
+  /**
+   * The short lived session duration configuration for users logged in to Connect Customer, in minutes. This value determines the maximum
+   * possible time before an agent is authenticated. For more information, For more information on how to configure IP addresses, see
+   * [Configure session
+   * timeouts](https://docs.aws.amazon.com/connect/latest/adminguide/authentication-profiles.html#configure-session-timeouts) in
+   * the *Connect Customer Administrator Guide*.
+   *
+   * @deprecated (since 10/31/2025) PeriodicSessionDuration is deprecated. Use SessionInactivityDuration instead.
+   * @public
+   */
+  PeriodicSessionDuration?: number | undefined;
+
+  /**
+   * The period, in minutes, before an agent is automatically signed out of the contact center when they go inactive.
+   *
+   * @public
+   */
+  SessionInactivityDuration?: number | undefined;
+
+  /**
+   * Determines if automatic logout on user inactivity is enabled.
+   *
+   * @public
+   */
+  SessionInactivityHandlingEnabled?: boolean | undefined;
+}
 
 /**
  * The additional recipients of an outbound email that you can update. An empty list of `CcEmailAddresses` clears the existing CC
@@ -6865,6 +6946,23 @@ export interface UpdateContactRequest {
    * @public
    */
   AdditionalRecipients?: NullableAdditionalRecipients | undefined;
+
+  /**
+   * Information about how after contact work (ACW) is handled for the contact. Use this parameter to enable or disable ACW for a contact
+   * that the agent is handling.
+   *
+   * The ACW mode of the agent must be `ON_DEMAND` for the channel of the contact. This parameter cannot be updated for external audio
+   * contacts.
+   *
+   * When you include this parameter, you cannot include `Name`, `Description`, `References`, or `SegmentAttributes` in the same request.
+   *
+   * Only the Connect Customer agent workspace and Contact Control Panel (CCP) can set this parameter. They call `UpdateContact` through the
+   * Connect Customer service-linked role. If you include this parameter in a request made with other credentials, the request fails with
+   * `InvalidRequestException`.
+   *
+   * @public
+   */
+  AgentContactHandlingConfig?: AgentContactHandlingConfig | undefined;
 }
 
 /**
@@ -7739,6 +7837,15 @@ export interface Contact {
    * @public
    */
   VoicemailInfo?: VoicemailInfo | undefined;
+
+  /**
+   * Information about how after contact work (ACW) is handled for the contact. This value is present only when it was set for the contact.
+   *
+   * This value reports the setting that was requested for the contact. It does not report whether the agent entered ACW.
+   *
+   * @public
+   */
+  AgentContactHandlingConfig?: AgentContactHandlingConfig | undefined;
 }
 
 /**

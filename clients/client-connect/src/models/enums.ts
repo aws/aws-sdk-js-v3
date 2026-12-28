@@ -38,6 +38,20 @@ export type ActionType = (typeof ActionType)[keyof typeof ActionType];
  * @public
  * @enum
  */
+export const AfterContactWorkMode = {
+  OFF: "OFF",
+  ON: "ON",
+  ON_DEMAND: "ON_DEMAND",
+} as const;
+/**
+ * @public
+ */
+export type AfterContactWorkMode = (typeof AfterContactWorkMode)[keyof typeof AfterContactWorkMode];
+
+/**
+ * @public
+ * @enum
+ */
 export const Channel = {
   CHAT: "CHAT",
   EMAIL: "EMAIL",
@@ -48,6 +62,19 @@ export const Channel = {
  * @public
  */
 export type Channel = (typeof Channel)[keyof typeof Channel];
+
+/**
+ * @public
+ * @enum
+ */
+export const AfterContactWorkHandling = {
+  DISABLED: "DISABLED",
+  ENABLED: "ENABLED",
+} as const;
+/**
+ * @public
+ */
+export type AfterContactWorkHandling = (typeof AfterContactWorkHandling)[keyof typeof AfterContactWorkHandling];
 
 /**
  * @public

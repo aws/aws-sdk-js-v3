@@ -11,8 +11,11 @@ import {
   AdditionalEmailRecipients$,
   AfterContactWorkConfig$,
   AfterContactWorkConfigPerChannel$,
+  AfterContactWorkHandling,
+  AfterContactWorkMode,
   AgentAvailabilityTimer,
   AgentConfig$,
+  AgentContactHandlingConfig$,
   AgentContactReference$,
   AgentFirst$,
   AgentHierarchyGroup$,
@@ -3499,6 +3502,7 @@ assert(typeof AdditionalEmailRecipients$ === "object");
 assert(typeof AfterContactWorkConfig$ === "object");
 assert(typeof AfterContactWorkConfigPerChannel$ === "object");
 assert(typeof AgentConfig$ === "object");
+assert(typeof AgentContactHandlingConfig$ === "object");
 assert(typeof AgentContactReference$ === "object");
 assert(typeof AgentFirst$ === "object");
 assert(typeof AgentHierarchyGroup$ === "object");
@@ -4913,6 +4917,8 @@ assert(typeof WorkspaceThemeTypography$ === "object");
 // enums
 assert(typeof AccessType === "object");
 assert(typeof ActionType === "object");
+assert(typeof AfterContactWorkHandling === "object");
+assert(typeof AfterContactWorkMode === "object");
 assert(typeof AgentAvailabilityTimer === "object");
 assert(typeof AgentStatusState === "object");
 assert(typeof AgentStatusType === "object");

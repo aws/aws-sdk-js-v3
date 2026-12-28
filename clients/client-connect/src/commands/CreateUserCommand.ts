@@ -88,9 +88,11 @@ export interface CreateUserCommandOutput extends CreateUserResponse, __MetadataB
  *     { // AfterContactWorkConfigPerChannel
  *       Channel: "VOICE" || "CHAT" || "TASK" || "EMAIL", // required
  *       AfterContactWorkConfig: { // AfterContactWorkConfig
+ *         AfterContactWorkMode: "ON" || "OFF" || "ON_DEMAND",
  *         AfterContactWorkTimeLimit: Number("int"),
  *       },
  *       AgentFirstCallbackAfterContactWorkConfig: {
+ *         AfterContactWorkMode: "ON" || "OFF" || "ON_DEMAND",
  *         AfterContactWorkTimeLimit: Number("int"),
  *       },
  *     },

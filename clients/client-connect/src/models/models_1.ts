@@ -1,6 +1,7 @@
 // smithy-typescript generated code
 import type {
   AccessType,
+  ActionType,
   AgentAvailabilityTimer,
   ApplicationType,
   AttachmentScope,
@@ -88,13 +89,20 @@ import type {
   AiAgentInfo,
   AliasConfiguration,
   AllowedExtension,
+  AssignContactCategoryActionDefinition,
+  AssignSlaActionDefinition,
   AudioQualityMetricsInfo,
+  CreateCaseActionDefinition,
   CreatedByInfo,
   DataTableLockVersion,
   DeviceInfo,
+  EndAssociatedEmailsActionDefinition,
+  EndAssociatedTasksActionDefinition,
   EvaluationFormItemEnablementSource,
   EvaluationFormItemEnablementSourceValue,
+  EventBridgeActionDefinition,
   ExternalInvocationConfiguration,
+  ExtractInformationActionDefinition,
   ExtractionConfiguration,
   ExtractionDefinitionDisplay,
   FlowModule,
@@ -109,9 +117,135 @@ import type {
   PredefinedAttributeValues,
   QuickConnectConfig,
   RecurrenceConfig,
-  RuleAction,
+  SendInAppNotificationActionDefinition,
+  SendNotificationActionDefinition,
+  SubmitAutoEvaluationActionDefinition,
+  TaskActionDefinition,
+  UpdateCaseActionDefinition,
   Validation,
 } from "./models_0";
+
+/**
+ * Information about the action to be performed when a rule is triggered.
+ *
+ * @public
+ */
+export interface RuleAction {
+  /**
+   * The type of action that creates a rule.
+   *
+   * @public
+   */
+  ActionType: ActionType | undefined;
+
+  /**
+   * Information about the task action. This field is required if `TriggerEventSource` is one of the following values:
+   * `OnZendeskTicketCreate` | `OnZendeskTicketStatusUpdate` | `OnSalesforceCaseCreate`
+   *
+   * @public
+   */
+  TaskAction?: TaskActionDefinition | undefined;
+
+  /**
+   * Information about the EventBridge action.
+   *
+   * Supported only for `TriggerEventSource` values: `OnPostCallAnalysisAvailable` | `OnRealTimeCallAnalysisAvailable` |
+   * `OnRealTimeChatAnalysisAvailable` | `OnPostChatAnalysisAvailable` | `OnContactEvaluationSubmit` | `OnMetricDataUpdate`
+   *
+   * @public
+   */
+  EventBridgeAction?: EventBridgeActionDefinition | undefined;
+
+  /**
+   * Information about the contact category action.
+   *
+   * Supported only for `TriggerEventSource` values: `OnPostCallAnalysisAvailable` | `OnRealTimeCallAnalysisAvailable` |
+   * `OnRealTimeChatAnalysisAvailable` | `OnPostChatAnalysisAvailable` | `OnZendeskTicketCreate` | `OnZendeskTicketStatusUpdate` |
+   * `OnSalesforceCaseCreate`
+   *
+   * @public
+   */
+  AssignContactCategoryAction?: AssignContactCategoryActionDefinition | undefined;
+
+  /**
+   * Information about the send notification action.
+   *
+   * Supported only for `TriggerEventSource` values: `OnPostCallAnalysisAvailable` | `OnRealTimeCallAnalysisAvailable` |
+   * `OnRealTimeChatAnalysisAvailable` | `OnPostChatAnalysisAvailable` | `OnContactEvaluationSubmit` | `OnMetricDataUpdate`
+   *
+   * @public
+   */
+  SendNotificationAction?: SendNotificationActionDefinition | undefined;
+
+  /**
+   * Information about the create case action.
+   *
+   * Supported only for `TriggerEventSource` values: `OnPostCallAnalysisAvailable` | `OnPostChatAnalysisAvailable`.
+   *
+   * @public
+   */
+  CreateCaseAction?: CreateCaseActionDefinition | undefined;
+
+  /**
+   * Information about the update case action.
+   *
+   * Supported only for `TriggerEventSource` values: `OnCaseCreate` | `OnCaseUpdate`.
+   *
+   * @public
+   */
+  UpdateCaseAction?: UpdateCaseActionDefinition | undefined;
+
+  /**
+   * Information about the assign SLA action.
+   *
+   * @public
+   */
+  AssignSlaAction?: AssignSlaActionDefinition | undefined;
+
+  /**
+   * Information about the end associated tasks action.
+   *
+   * Supported only for `TriggerEventSource` values: `OnCaseUpdate`.
+   *
+   * @public
+   */
+  EndAssociatedTasksAction?: EndAssociatedTasksActionDefinition | undefined;
+
+  /**
+   * Information about the end associated emails action.
+   *
+   * Supported only for `TriggerEventSource` values: `OnCaseUpdate`.
+   *
+   * @public
+   */
+  EndAssociatedEmailsAction?: EndAssociatedEmailsActionDefinition | undefined;
+
+  /**
+   * Information about the submit automated evaluation action.
+   *
+   * @public
+   */
+  SubmitAutoEvaluationAction?: SubmitAutoEvaluationActionDefinition | undefined;
+
+  /**
+   * Information about the extract information action.
+   *
+   * @public
+   */
+  ExtractInformationAction?: ExtractInformationActionDefinition | undefined;
+
+  /**
+   * Information about the send in-app notification action.
+   *
+   * Supported only for `TriggerEventSource` values: `OnPostCallAnalysisAvailable` | `OnRealTimeCallAnalysisAvailable` |
+   * `OnRealTimeChatAnalysisAvailable` | `OnPostChatAnalysisAvailable` | `OnAfterCallWorkAvailable` | `OnAfterChatWorkAvailable` |
+   * `OnEmailAnalysisAvailable` | `OnContactEvaluationSubmit` | `OnCaseCreate` | `OnCaseUpdate` | `OnSlaBreach` | `OnSchedulePublish` |
+   * `OnScheduleUpdate` | `OnScheduleTimeOffRequestActivity`
+   *
+   * @public
+   */
+  SendInAppNotificationAction?: SendInAppNotificationActionDefinition | undefined;
+}
 
 /**
  * A single pre-evaluation filter condition. Specifies a resource type, filter type, key, value, and operator to match against a resource
@@ -9254,67 +9388,4 @@ export interface HierarchyPath {
    * @public
    */
   LevelFive?: HierarchyGroupSummary | undefined;
-}
-
-/**
- * Contains information about a hierarchy group.
- *
- * @public
- */
-export interface HierarchyGroup {
-  /**
-   * The identifier of the hierarchy group.
-   *
-   * @public
-   */
-  Id?: string | undefined;
-
-  /**
-   * The Amazon Resource Name (ARN) of the hierarchy group.
-   *
-   * @public
-   */
-  Arn?: string | undefined;
-
-  /**
-   * The name of the hierarchy group.
-   *
-   * @public
-   */
-  Name?: string | undefined;
-
-  /**
-   * The identifier of the level in the hierarchy group.
-   *
-   * @public
-   */
-  LevelId?: string | undefined;
-
-  /**
-   * Information about the levels in the hierarchy group.
-   *
-   * @public
-   */
-  HierarchyPath?: HierarchyPath | undefined;
-
-  /**
-   * The tags used to organize, track, or control access for this resource. For example, \{ "Tags": \{"key1":"value1", "key2":"value2"\} \}.
-   *
-   * @public
-   */
-  Tags?: Record<string, string> | undefined;
-
-  /**
-   * The timestamp when this resource was last modified.
-   *
-   * @public
-   */
-  LastModifiedTime?: Date | undefined;
-
-  /**
-   * The Amazon Web Services Region where this resource was last modified.
-   *
-   * @public
-   */
-  LastModifiedRegion?: string | undefined;
 }

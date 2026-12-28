@@ -174,9 +174,11 @@ export interface SearchUsersCommandOutput extends SearchUsersResponse, __Metadat
  * //         { // AfterContactWorkConfigPerChannel
  * //           Channel: "VOICE" || "CHAT" || "TASK" || "EMAIL", // required
  * //           AfterContactWorkConfig: { // AfterContactWorkConfig
+ * //             AfterContactWorkMode: "ON" || "OFF" || "ON_DEMAND",
  * //             AfterContactWorkTimeLimit: Number("int"),
  * //           },
  * //           AgentFirstCallbackAfterContactWorkConfig: {
+ * //             AfterContactWorkMode: "ON" || "OFF" || "ON_DEMAND",
  * //             AfterContactWorkTimeLimit: Number("int"),
  * //           },
  * //         },

@@ -106,7 +106,6 @@ import type {
   EvaluationContactParticipant,
   EvaluationNote,
   ExtensionConfiguration,
-  HierarchyGroup,
   HierarchyGroupSummary,
   HoursOfOperation,
   HoursOfOperationOverride,
@@ -125,6 +124,26 @@ import type {
   View,
   VoiceEnhancementConfig,
 } from "./models_1";
+import type { HierarchyGroup, RoutingProfileSummary } from "./models_2";
+
+/**
+ * @public
+ */
+export interface ListRoutingProfilesResponse {
+  /**
+   * Information about the routing profiles.
+   *
+   * @public
+   */
+  RoutingProfileSummaryList?: RoutingProfileSummary[] | undefined;
+
+  /**
+   * If there are additional results, this is the token for the next set of results.
+   *
+   * @public
+   */
+  NextToken?: string | undefined;
+}
 
 /**
  * @public
@@ -8876,84 +8895,4 @@ export interface UpdateAttachedFilesConfigurationResponse {
    * @public
    */
   LastModifiedTime?: Date | undefined;
-}
-
-/**
- * @public
- */
-export interface UpdateAuthenticationProfileRequest {
-  /**
-   * A unique identifier for the authentication profile.
-   *
-   * @public
-   */
-  AuthenticationProfileId: string | undefined;
-
-  /**
-   * The identifier of the Connect Customer instance. You can [find the instance
-   * ID](https://docs.aws.amazon.com/connect/latest/adminguide/find-instance-arn.html) in the Amazon Resource Name (ARN) of the instance.
-   *
-   * @public
-   */
-  InstanceId: string | undefined;
-
-  /**
-   * The name for the authentication profile.
-   *
-   * @public
-   */
-  Name?: string | undefined;
-
-  /**
-   * The description for the authentication profile.
-   *
-   * @public
-   */
-  Description?: string | undefined;
-
-  /**
-   * A list of IP address range strings that are allowed to access the instance. For more information on how to configure IP addresses,
-   * see[Configure session
-   * timeouts](https://docs.aws.amazon.com/connect/latest/adminguide/authentication-profiles.html#configure-session-timeouts) in
-   * the *Connect Customer Administrator Guide*.
-   *
-   * @public
-   */
-  AllowedIps?: string[] | undefined;
-
-  /**
-   * A list of IP address range strings that are blocked from accessing the instance. For more information on how to configure IP addresses,
-   * For more information on how to configure IP addresses, see [Configure IP-based access
-   * control](https://docs.aws.amazon.com/connect/latest/adminguide/authentication-profiles.html#configure-ip-based-ac) in the *Connect
-   * Customer Administrator Guide*.
-   *
-   * @public
-   */
-  BlockedIps?: string[] | undefined;
-
-  /**
-   * The short lived session duration configuration for users logged in to Connect Customer, in minutes. This value determines the maximum
-   * possible time before an agent is authenticated. For more information, For more information on how to configure IP addresses, see
-   * [Configure session
-   * timeouts](https://docs.aws.amazon.com/connect/latest/adminguide/authentication-profiles.html#configure-session-timeouts) in
-   * the *Connect Customer Administrator Guide*.
-   *
-   * @deprecated (since 10/31/2025) PeriodicSessionDuration is deprecated. Use SessionInactivityDuration instead.
-   * @public
-   */
-  PeriodicSessionDuration?: number | undefined;
-
-  /**
-   * The period, in minutes, before an agent is automatically signed out of the contact center when they go inactive.
-   *
-   * @public
-   */
-  SessionInactivityDuration?: number | undefined;
-
-  /**
-   * Determines if automatic logout on user inactivity is enabled.
-   *
-   * @public
-   */
-  SessionInactivityHandlingEnabled?: boolean | undefined;
 }

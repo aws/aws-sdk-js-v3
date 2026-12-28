@@ -103,7 +103,7 @@ import type {
   EvaluationContactParticipant,
   EvaluationScore,
   ExtensionConfiguration,
-  HierarchyGroup,
+  HierarchyPath,
   HoursOfOperationOverride,
   HoursOfOperationsIdentifier,
   Notification,
@@ -114,6 +114,69 @@ import type {
   View,
   WorkspaceTheme,
 } from "./models_1";
+
+/**
+ * Contains information about a hierarchy group.
+ *
+ * @public
+ */
+export interface HierarchyGroup {
+  /**
+   * The identifier of the hierarchy group.
+   *
+   * @public
+   */
+  Id?: string | undefined;
+
+  /**
+   * The Amazon Resource Name (ARN) of the hierarchy group.
+   *
+   * @public
+   */
+  Arn?: string | undefined;
+
+  /**
+   * The name of the hierarchy group.
+   *
+   * @public
+   */
+  Name?: string | undefined;
+
+  /**
+   * The identifier of the level in the hierarchy group.
+   *
+   * @public
+   */
+  LevelId?: string | undefined;
+
+  /**
+   * Information about the levels in the hierarchy group.
+   *
+   * @public
+   */
+  HierarchyPath?: HierarchyPath | undefined;
+
+  /**
+   * The tags used to organize, track, or control access for this resource. For example, \{ "Tags": \{"key1":"value1", "key2":"value2"\} \}.
+   *
+   * @public
+   */
+  Tags?: Record<string, string> | undefined;
+
+  /**
+   * The timestamp when this resource was last modified.
+   *
+   * @public
+   */
+  LastModifiedTime?: Date | undefined;
+
+  /**
+   * The Amazon Web Services Region where this resource was last modified.
+   *
+   * @public
+   */
+  LastModifiedRegion?: string | undefined;
+}
 
 /**
  * @public
@@ -12722,23 +12785,4 @@ export interface RoutingProfileSummary {
    * @public
    */
   LastModifiedRegion?: string | undefined;
-}
-
-/**
- * @public
- */
-export interface ListRoutingProfilesResponse {
-  /**
-   * Information about the routing profiles.
-   *
-   * @public
-   */
-  RoutingProfileSummaryList?: RoutingProfileSummary[] | undefined;
-
-  /**
-   * If there are additional results, this is the token for the next set of results.
-   *
-   * @public
-   */
-  NextToken?: string | undefined;
 }

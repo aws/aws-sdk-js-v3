@@ -80,9 +80,11 @@ export interface DescribeUserCommandOutput extends DescribeUserResponse, __Metad
  * //       { // AfterContactWorkConfigPerChannel
  * //         Channel: "VOICE" || "CHAT" || "TASK" || "EMAIL", // required
  * //         AfterContactWorkConfig: { // AfterContactWorkConfig
+ * //           AfterContactWorkMode: "ON" || "OFF" || "ON_DEMAND",
  * //           AfterContactWorkTimeLimit: Number("int"),
  * //         },
  * //         AgentFirstCallbackAfterContactWorkConfig: {
+ * //           AfterContactWorkMode: "ON" || "OFF" || "ON_DEMAND",
  * //           AfterContactWorkTimeLimit: Number("int"),
  * //         },
  * //       },

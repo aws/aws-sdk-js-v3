@@ -1,6 +1,8 @@
 // smithy-typescript generated code
 import type {
   ActionType,
+  AfterContactWorkHandling,
+  AfterContactWorkMode,
   AgentAvailabilityTimer,
   AgentStatusState,
   AgentStatusType,
@@ -205,15 +207,55 @@ export interface AdditionalEmailRecipients {
 }
 
 /**
- * Configuration settings for after contact work (ACW) timeout.
+ * Configuration settings for after contact work (ACW). These settings specify whether ACW begins when a contact ends, and how long it
+ * lasts.
  *
  * @public
  */
 export interface AfterContactWorkConfig {
   /**
+   * Specifies how after contact work (ACW) begins when a contact ends.
+   *
+   * - `ON` – ACW starts automatically when the contact ends. ACW ends when the agent closes the contact. If `AfterContactWorkTimeLimit` is
+   *   greater than 0, ACW also ends when that limit elapses.
+   * - `OFF` – ACW does not start. The agent becomes available for the next contact when the contact ends, and `AfterContactWorkTimeLimit`
+   *   is not applied.
+   * - `ON_DEMAND` – ACW does not start automatically. The agent becomes available for the next contact, but can request ACW for the contact
+   *   that ended. `AfterContactWorkTimeLimit` applies to ACW that the agent requests.
+   *
+   * If you don't specify a mode, the default is `ON`.
+   *
+   * @public
+   */
+  AfterContactWorkMode?: AfterContactWorkMode | undefined;
+
+  /**
    * The after contact work (ACW) timeout duration in seconds. Minimum: 1 second. Maximum: 2,000,000 seconds (24 days). For the CHAT
    * channel, the maximum for a specific duration is 5,400 seconds (90 minutes); higher values end ACW after 90 minutes. For all channels,
    * including chat, you can enter 0 for an indefinite amount of time, meaning agents must manually choose to end ACW.
+   *
+   * This value applies when `AfterContactWorkMode` is `ON`, and to ACW that the agent requests when the mode is `ON_DEMAND`. It is not
+   * applied when the mode is `OFF`.
+   *
+   * This parameter is optional. If you omit it in an `UpdateUserConfig` request, the stored value is unchanged. If you omit it in a
+   * `CreateUser` request, it is set to 0.
+   *
+   * > **Note:**
+   * >
+   * > Newer Amazon Web Services SDK for Go v2, Rust, and Kotlin versions model this parameter as optional. Upgrading to one of these
+   * > versions can cause compile errors in existing code.
+   * >
+   * > - Amazon Web Services SDK for Go v2 – The field type changes from `int32` to `*int32`. Set it with `aws.Int32(n)` and read it with
+   * >   `aws.ToInt32`.
+   * > - Amazon Web Services SDK for Rust – The accessor returns `Option<i32>` instead of `i32`. Builder calls are unchanged. Handle the
+   * >   returned value, for example with `unwrap_or(0)`.
+   * > - Amazon Web Services SDK for Kotlin – The property type changes from `Int` to `Int?`. Assignments are unchanged. Handle the returned
+   * >   value, for example with `?: 0`.
+   * >
+   * > The Amazon Web Services SDKs for Java, Python, JavaScript, and .NET, and the Amazon Web Services CLI, are not affected.
+   *
+   * We recommend that you set `AfterContactWorkTimeLimit` explicitly when you want a specific value, including 0 for indefinite ACW time.
+   * Treat a missing value in a response as not set.
    *
    * @public
    */
@@ -281,6 +323,28 @@ export interface AgentConfig {
    * @public
    */
   Distributions: Distribution[] | undefined;
+}
+
+/**
+ * Information about how after contact work (ACW) is handled for a contact.
+ *
+ * @public
+ */
+export interface AgentContactHandlingConfig {
+  /**
+   * Specifies whether after contact work (ACW) is enabled for this contact.
+   *
+   * - `ENABLED` – The agent enters ACW when the contact ends.
+   * - `DISABLED` – The agent does not enter ACW when the contact ends. The agent becomes available for the next contact.
+   *
+   * This value applies only when the ACW mode of the agent is `ON_DEMAND` for the channel of the contact. If the mode is `ON_DEMAND` and
+   * this value is not set, the agent does not enter ACW.
+   *
+   * The `AfterContactWorkTimeLimit` value of the agent applies to ACW that is enabled for this contact.
+   *
+   * @public
+   */
+  AfterContactWorkHandling?: AfterContactWorkHandling | undefined;
 }
 
 /**
@@ -8811,126 +8875,4 @@ export interface UpdateCaseActionDefinition {
    * @public
    */
   Fields: FieldValue[] | undefined;
-}
-
-/**
- * Information about the action to be performed when a rule is triggered.
- *
- * @public
- */
-export interface RuleAction {
-  /**
-   * The type of action that creates a rule.
-   *
-   * @public
-   */
-  ActionType: ActionType | undefined;
-
-  /**
-   * Information about the task action. This field is required if `TriggerEventSource` is one of the following values:
-   * `OnZendeskTicketCreate` | `OnZendeskTicketStatusUpdate` | `OnSalesforceCaseCreate`
-   *
-   * @public
-   */
-  TaskAction?: TaskActionDefinition | undefined;
-
-  /**
-   * Information about the EventBridge action.
-   *
-   * Supported only for `TriggerEventSource` values: `OnPostCallAnalysisAvailable` | `OnRealTimeCallAnalysisAvailable` |
-   * `OnRealTimeChatAnalysisAvailable` | `OnPostChatAnalysisAvailable` | `OnContactEvaluationSubmit` | `OnMetricDataUpdate`
-   *
-   * @public
-   */
-  EventBridgeAction?: EventBridgeActionDefinition | undefined;
-
-  /**
-   * Information about the contact category action.
-   *
-   * Supported only for `TriggerEventSource` values: `OnPostCallAnalysisAvailable` | `OnRealTimeCallAnalysisAvailable` |
-   * `OnRealTimeChatAnalysisAvailable` | `OnPostChatAnalysisAvailable` | `OnZendeskTicketCreate` | `OnZendeskTicketStatusUpdate` |
-   * `OnSalesforceCaseCreate`
-   *
-   * @public
-   */
-  AssignContactCategoryAction?: AssignContactCategoryActionDefinition | undefined;
-
-  /**
-   * Information about the send notification action.
-   *
-   * Supported only for `TriggerEventSource` values: `OnPostCallAnalysisAvailable` | `OnRealTimeCallAnalysisAvailable` |
-   * `OnRealTimeChatAnalysisAvailable` | `OnPostChatAnalysisAvailable` | `OnContactEvaluationSubmit` | `OnMetricDataUpdate`
-   *
-   * @public
-   */
-  SendNotificationAction?: SendNotificationActionDefinition | undefined;
-
-  /**
-   * Information about the create case action.
-   *
-   * Supported only for `TriggerEventSource` values: `OnPostCallAnalysisAvailable` | `OnPostChatAnalysisAvailable`.
-   *
-   * @public
-   */
-  CreateCaseAction?: CreateCaseActionDefinition | undefined;
-
-  /**
-   * Information about the update case action.
-   *
-   * Supported only for `TriggerEventSource` values: `OnCaseCreate` | `OnCaseUpdate`.
-   *
-   * @public
-   */
-  UpdateCaseAction?: UpdateCaseActionDefinition | undefined;
-
-  /**
-   * Information about the assign SLA action.
-   *
-   * @public
-   */
-  AssignSlaAction?: AssignSlaActionDefinition | undefined;
-
-  /**
-   * Information about the end associated tasks action.
-   *
-   * Supported only for `TriggerEventSource` values: `OnCaseUpdate`.
-   *
-   * @public
-   */
-  EndAssociatedTasksAction?: EndAssociatedTasksActionDefinition | undefined;
-
-  /**
-   * Information about the end associated emails action.
-   *
-   * Supported only for `TriggerEventSource` values: `OnCaseUpdate`.
-   *
-   * @public
-   */
-  EndAssociatedEmailsAction?: EndAssociatedEmailsActionDefinition | undefined;
-
-  /**
-   * Information about the submit automated evaluation action.
-   *
-   * @public
-   */
-  SubmitAutoEvaluationAction?: SubmitAutoEvaluationActionDefinition | undefined;
-
-  /**
-   * Information about the extract information action.
-   *
-   * @public
-   */
-  ExtractInformationAction?: ExtractInformationActionDefinition | undefined;
-
-  /**
-   * Information about the send in-app notification action.
-   *
-   * Supported only for `TriggerEventSource` values: `OnPostCallAnalysisAvailable` | `OnRealTimeCallAnalysisAvailable` |
-   * `OnRealTimeChatAnalysisAvailable` | `OnPostChatAnalysisAvailable` | `OnAfterCallWorkAvailable` | `OnAfterChatWorkAvailable` |
-   * `OnEmailAnalysisAvailable` | `OnContactEvaluationSubmit` | `OnCaseCreate` | `OnCaseUpdate` | `OnSlaBreach` | `OnSchedulePublish` |
-   * `OnScheduleUpdate` | `OnScheduleTimeOffRequestActivity`
-   *
-   * @public
-   */
-  SendInAppNotificationAction?: SendInAppNotificationActionDefinition | undefined;
 }
