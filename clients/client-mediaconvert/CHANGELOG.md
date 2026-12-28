@@ -3,6 +3,17 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [3.1198.0](https://github.com/aws/aws-sdk-js-v3/compare/v3.1197.0...v3.1198.0) (2026-12-28)
+
+
+### Features
+
+* **client-mediaconvert:** This release adds final segment fill for HLS, DASH ISO, and CMAF outputs, border width for Dynamic Multiview, Duration and EndTime settings for motion image overlays, and support for the AS-10 MXF profile. ([023fbc0](https://github.com/aws/aws-sdk-js-v3/commit/023fbc03a4bd7f8042ce7b51591b697d7878ce48))
+
+
+
+
+
 # [3.1197.0](https://github.com/aws/aws-sdk-js-v3/compare/v3.1196.0...v3.1197.0) (2026-12-23)
 
 **Note:** Version bump only for package @aws-sdk/client-mediaconvert

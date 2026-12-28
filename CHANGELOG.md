@@ -3,6 +3,30 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [3.1198.0](https://github.com/aws/aws-sdk-js-v3/compare/v3.1197.0...v3.1198.0) (2026-12-28)
+
+
+### Bug Fixes
+
+* **core/protocols:** improve error handling in query serializer ([#8516](https://github.com/aws/aws-sdk-js-v3/issues/8516)) ([3f67069](https://github.com/aws/aws-sdk-js-v3/commit/3f670697f99eca3cf2760ef6a872b013f48b153b))
+* **crc64-nvme-crt:** copy digest bytes out of DataView ([#8515](https://github.com/aws/aws-sdk-js-v3/issues/8515)) ([a08b18f](https://github.com/aws/aws-sdk-js-v3/commit/a08b18f2509d3ce17881cc7ef727b0ace14d68d9))
+
+
+### Features
+
+* **client-agent-registry-control:** Update API parameter public documentation. ([3bb6f7a](https://github.com/aws/aws-sdk-js-v3/commit/3bb6f7ae06d060c1ae29b68896ca289fdd494078))
+* **client-connect:** This release makes AfterContactWorkTimeLimit optional and adds AfterContactWorkMode to AfterContactWorkConfig, letting agents enter after contact work always, never, or on demand per channel. Also adds AgentContactHandlingConfig to UpdateContact and DescribeContact . ([e292dc2](https://github.com/aws/aws-sdk-js-v3/commit/e292dc2d7436b72add3e856f4fc269f5d107658e))
+* **client-kiro-admin:** Initial release of the Kiro Admin API, which lets administrators subscribe users and groups to Kiro subscription tiers, and manage credit pools and credit usage limits for their organization. ([1f2b3a1](https://github.com/aws/aws-sdk-js-v3/commit/1f2b3a1c3402a96f62d3c3cbf520bdaabb498891))
+* **client-mediaconvert:** This release adds final segment fill for HLS, DASH ISO, and CMAF outputs, border width for Dynamic Multiview, Duration and EndTime settings for motion image overlays, and support for the AS-10 MXF profile. ([023fbc0](https://github.com/aws/aws-sdk-js-v3/commit/023fbc03a4bd7f8042ce7b51591b697d7878ce48))
+* **client-medialive:** Adds support for switching set IDs for CMAF ingest Outputs and AC4 Encode. ([c109248](https://github.com/aws/aws-sdk-js-v3/commit/c109248e454fa42457d20436cebe712eac19eb9c))
+* **client-sagemaker:** This release adds t3 instance types for SageMaker inference endpoints. ([c811b61](https://github.com/aws/aws-sdk-js-v3/commit/c811b615a18de09ad25700b17c20a2b09560f3cb))
+* **client-workspaces:** This release adds support for IAM roles for WorkSpaces. Use the new ModifyWorkspaceIamProperties API to set the IAM role for a WorkSpace or the default role for a directory, and the new IamProperties member to set a role when you create a WorkSpace. ([dc116eb](https://github.com/aws/aws-sdk-js-v3/commit/dc116eb057e195a32280e490df1339a08e59c4eb))
+* **clients:** update client endpoints as of 2026-12-28 ([0ce3aa0](https://github.com/aws/aws-sdk-js-v3/commit/0ce3aa03243e65cdcebb92ffe04e0e48b0c2dde4))
+
+
+
+
+
 # [3.1197.0](https://github.com/aws/aws-sdk-js-v3/compare/v3.1196.0...v3.1197.0) (2026-12-23)
 
 

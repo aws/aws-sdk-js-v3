@@ -31,6 +31,13 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 
 
 
+
+# 3.972.29 (2026-12-28)
+### Chores
+* **util-dns:** update dependencies.
+
+
+
 # 3.972.28 (2026-12-04)
 ### Chores
 * **util-dns:** update dependencies.

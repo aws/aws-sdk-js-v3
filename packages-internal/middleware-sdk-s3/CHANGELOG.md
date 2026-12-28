@@ -102,6 +102,13 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 
 
 
+
+# 3.972.100 (2026-12-28)
+### Chores
+* **codegen:** sync for paginator items, endpoint and schema performance, and date parsing fixes ([#8517](https://github.com/aws/aws-sdk-js-v3/issues/8517)) ([8d115d0](https://github.com/aws/aws-sdk-js-v3/commit/8d115d00e335f61c71d06e2a2ff57baf534489dd))
+
+
+
 # 3.972.99 (2026-12-23)
 ### Bug Fixes
 * **middleware-sdk-s3:** stop S3 Express cache purge deadlock ([#8467](https://github.com/aws/aws-sdk-js-v3/issues/8467)) ([550c7e1](https://github.com/aws/aws-sdk-js-v3/commit/550c7e1e729f171f33b4950cb165056da5831e97))

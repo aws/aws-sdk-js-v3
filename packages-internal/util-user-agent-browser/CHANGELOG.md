@@ -69,6 +69,13 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 
 
 
+
+# 3.972.67 (2026-12-28)
+### Chores
+* **util-user-agent-browser:** update dependencies.
+
+
+
 # 3.972.66 (2026-12-17)
 ### Chores
 * **util-user-agent-browser:** update dependencies.

@@ -32,6 +32,13 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 
 
 
+
+# 0.4.2 (2026-12-28)
+### Chores
+* **codegen:** sync for paginator items, endpoint and schema performance, and date parsing fixes ([#8517](https://github.com/aws/aws-sdk-js-v3/issues/8517)) ([8d115d0](https://github.com/aws/aws-sdk-js-v3/commit/8d115d00e335f61c71d06e2a2ff57baf534489dd))
+
+
+
 # 0.4.1 (2026-12-23)
 ### Bug Fixes
 * **lib-transfer-manager:** support PART downloads of objects with unequal part sizes ([#8508](https://github.com/aws/aws-sdk-js-v3/issues/8508)) ([99957d4](https://github.com/aws/aws-sdk-js-v3/commit/99957d4c82e1d7e9ad2becf85d767cd95886695b))

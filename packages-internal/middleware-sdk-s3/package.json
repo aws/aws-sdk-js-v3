@@ -1,6 +1,6 @@
 {
   "name": "@aws-sdk/middleware-sdk-s3",
-  "version": "3.972.99",
+  "version": "3.972.100",
   "homepage": "https://github.com/aws/aws-sdk-js-v3/tree/main/packages-internal/middleware-sdk-s3",
   "license": "Apache-2.0",
   "author": {
@@ -94,9 +94,9 @@
     "test:types": "tsc -p tsconfig.test.json"
   },
   "dependencies": {
-    "@aws-sdk/core": "workspace:^3.982.2",
-    "@aws-sdk/signature-v4-multi-region": "workspace:^3.996.53",
-    "@aws-sdk/types": "workspace:^3.975.2",
+    "@aws-sdk/core": "workspace:^3.982.3",
+    "@aws-sdk/signature-v4-multi-region": "workspace:^3.996.54",
+    "@aws-sdk/types": "workspace:^3.975.3",
     "@smithy/core": "^3.44.0",
     "@smithy/types": "^4.22.0",
     "tslib": "^2.6.2"

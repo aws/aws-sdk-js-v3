@@ -3,6 +3,17 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [3.1198.0](https://github.com/aws/aws-sdk-js-v3/compare/v3.1197.0...v3.1198.0) (2026-12-28)
+
+
+### Bug Fixes
+
+* **crc64-nvme-crt:** copy digest bytes out of DataView ([#8515](https://github.com/aws/aws-sdk-js-v3/issues/8515)) ([a08b18f](https://github.com/aws/aws-sdk-js-v3/commit/a08b18f2509d3ce17881cc7ef727b0ace14d68d9))
+
+
+
+
+
 # [3.1197.0](https://github.com/aws/aws-sdk-js-v3/compare/v3.1196.0...v3.1197.0) (2026-12-23)
 
 **Note:** Version bump only for package @aws-sdk/crc64-nvme-crt

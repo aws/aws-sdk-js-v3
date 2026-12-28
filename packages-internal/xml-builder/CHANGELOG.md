@@ -29,6 +29,13 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 
 
 
+
+# 3.972.46 (2026-12-28)
+### Chores
+* **codegen:** sync for paginator items, endpoint and schema performance, and date parsing fixes ([#8517](https://github.com/aws/aws-sdk-js-v3/issues/8517)) ([8d115d0](https://github.com/aws/aws-sdk-js-v3/commit/8d115d00e335f61c71d06e2a2ff57baf534489dd))
+
+
+
 # 3.972.45 (2026-12-09)
 ### Docs
 * on DOMParser polyfill ([#8463](https://github.com/aws/aws-sdk-js-v3/issues/8463)) ([e33f24e](https://github.com/aws/aws-sdk-js-v3/commit/e33f24e4548aa90388777c933d796b2e9579269c))

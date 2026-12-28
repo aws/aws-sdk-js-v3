@@ -3,6 +3,17 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [3.1198.0](https://github.com/aws/aws-sdk-js-v3/compare/v3.1197.0...v3.1198.0) (2026-12-28)
+
+
+### Features
+
+* **client-medialive:** Adds support for switching set IDs for CMAF ingest Outputs and AC4 Encode. ([c109248](https://github.com/aws/aws-sdk-js-v3/commit/c109248e454fa42457d20436cebe712eac19eb9c))
+
+
+
+
+
 # [3.1197.0](https://github.com/aws/aws-sdk-js-v3/compare/v3.1196.0...v3.1197.0) (2026-12-23)
 
 

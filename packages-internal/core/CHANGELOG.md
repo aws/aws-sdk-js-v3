@@ -97,6 +97,15 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 
 
 
+
+# 3.982.3 (2026-12-28)
+### Bug Fixes
+* **core/protocols:** improve error handling in query serializer ([#8516](https://github.com/aws/aws-sdk-js-v3/issues/8516)) ([3f67069](https://github.com/aws/aws-sdk-js-v3/commit/3f670697f99eca3cf2760ef6a872b013f48b153b))
+### Chores
+* **codegen:** sync for paginator items, endpoint and schema performance, and date parsing fixes ([#8517](https://github.com/aws/aws-sdk-js-v3/issues/8517)) ([8d115d0](https://github.com/aws/aws-sdk-js-v3/commit/8d115d00e335f61c71d06e2a2ff57baf534489dd))
+
+
+
 # 3.982.2 (2026-12-17)
 ### Chores
 * **codegen:** sync for event stream header bounds checks ([#8487](https://github.com/aws/aws-sdk-js-v3/issues/8487)) ([84ae176](https://github.com/aws/aws-sdk-js-v3/commit/84ae17607fe678d5bae88f666060a80280925e21))

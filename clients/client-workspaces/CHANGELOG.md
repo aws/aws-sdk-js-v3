@@ -3,6 +3,17 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [3.1198.0](https://github.com/aws/aws-sdk-js-v3/compare/v3.1197.0...v3.1198.0) (2026-12-28)
+
+
+### Features
+
+* **client-workspaces:** This release adds support for IAM roles for WorkSpaces. Use the new ModifyWorkspaceIamProperties API to set the IAM role for a WorkSpace or the default role for a directory, and the new IamProperties member to set a role when you create a WorkSpace. ([dc116eb](https://github.com/aws/aws-sdk-js-v3/commit/dc116eb057e195a32280e490df1339a08e59c4eb))
+
+
+
+
+
 # [3.1197.0](https://github.com/aws/aws-sdk-js-v3/compare/v3.1196.0...v3.1197.0) (2026-12-23)
 
 **Note:** Version bump only for package @aws-sdk/client-workspaces

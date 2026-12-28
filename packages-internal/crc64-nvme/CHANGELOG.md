@@ -63,6 +63,13 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 
 
 
+
+# 3.972.61 (2026-12-28)
+### Chores
+* **crc64-nvme:** update dependencies.
+
+
+
 # 3.972.60 (2026-12-17)
 ### Chores
 * **crc64-nvme:** update dependencies.

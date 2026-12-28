@@ -3,6 +3,17 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [3.1198.0](https://github.com/aws/aws-sdk-js-v3/compare/v3.1197.0...v3.1198.0) (2026-12-28)
+
+
+### Features
+
+* **client-agent-registry-control:** Update API parameter public documentation. ([3bb6f7a](https://github.com/aws/aws-sdk-js-v3/commit/3bb6f7ae06d060c1ae29b68896ca289fdd494078))
+
+
+
+
+
 # [3.1197.0](https://github.com/aws/aws-sdk-js-v3/compare/v3.1196.0...v3.1197.0) (2026-12-23)
 
 **Note:** Version bump only for package @aws-sdk/client-agent-registry-control

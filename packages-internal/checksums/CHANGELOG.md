@@ -51,6 +51,13 @@
 
 
 
+
+# 3.1003.1 (2026-12-28)
+### Chores
+* **codegen:** sync for paginator items, endpoint and schema performance, and date parsing fixes ([#8517](https://github.com/aws/aws-sdk-js-v3/issues/8517)) ([8d115d0](https://github.com/aws/aws-sdk-js-v3/commit/8d115d00e335f61c71d06e2a2ff57baf534489dd))
+
+
+
 # 3.1003.0 (2026-12-17)
 ### Features
 * **checksums:** make SHA WebCrypto buffering limit configurable ([#8471](https://github.com/aws/aws-sdk-js-v3/issues/8471)) ([1f37183](https://github.com/aws/aws-sdk-js-v3/commit/1f371837df8473c0478aba9789265162451f11dd))
