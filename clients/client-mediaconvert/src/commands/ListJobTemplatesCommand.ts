@@ -401,6 +401,8 @@ export interface ListJobTemplatesCommandOutput extends ListJobTemplatesResponse,
  * //           Metadata8: "STRING_VALUE",
  * //         },
  * //         MotionImageInserter: { // MotionImageInserter
+ * //           Duration: Number("int"),
+ * //           EndTime: "STRING_VALUE",
  * //           Framerate: { // MotionImageInsertionFramerate
  * //             FramerateDenominator: Number("int"),
  * //             FramerateNumerator: Number("int"),
@@ -416,6 +418,8 @@ export interface ListJobTemplatesCommandOutput extends ListJobTemplatesResponse,
  * //         },
  * //         MotionImageInserters: [ // __listOfMotionImageInserter
  * //           {
+ * //             Duration: Number("int"),
+ * //             EndTime: "STRING_VALUE",
  * //             Framerate: {
  * //               FramerateDenominator: Number("int"),
  * //               FramerateNumerator: Number("int"),
@@ -545,6 +549,7 @@ export interface ListJobTemplatesCommandOutput extends ListJobTemplatesResponse,
  * //                   },
  * //                   Type: "SPEKE" || "STATIC_KEY",
  * //                 },
+ * //                 FinalSegmentFill: "DISABLED" || "BLACK" || "LAST_FRAME",
  * //                 FragmentLength: Number("int"),
  * //                 ImageBasedTrickPlay: "NONE" || "THUMBNAIL" || "THUMBNAIL_AND_FULLFRAME" || "ADVANCED" || "VARIANTS",
  * //                 ImageBasedTrickPlaySettings: { // CmafImageBasedTrickPlaySettings
@@ -627,6 +632,7 @@ export interface ListJobTemplatesCommandOutput extends ListJobTemplatesResponse,
  * //                     Url: "STRING_VALUE",
  * //                   },
  * //                 },
+ * //                 FinalSegmentFill: "DISABLED" || "BLACK" || "LAST_FRAME",
  * //                 FragmentLength: Number("int"),
  * //                 HbbtvCompliance: "HBBTV_1_5" || "NONE",
  * //                 ImageBasedTrickPlay: "NONE" || "THUMBNAIL" || "THUMBNAIL_AND_FULLFRAME" || "ADVANCED" || "VARIANTS",
@@ -741,6 +747,7 @@ export interface ListJobTemplatesCommandOutput extends ListJobTemplatesResponse,
  * //                   },
  * //                   Type: "SPEKE" || "STATIC_KEY",
  * //                 },
+ * //                 FinalSegmentFill: "DISABLED" || "BLACK" || "LAST_FRAME",
  * //                 ImageBasedTrickPlay: "NONE" || "THUMBNAIL" || "THUMBNAIL_AND_FULLFRAME" || "ADVANCED" || "VARIANTS",
  * //                 ImageBasedTrickPlaySettings: { // HlsImageBasedTrickPlaySettings
  * //                   IntervalCadence: "FOLLOW_IFRAME" || "FOLLOW_CUSTOM" || "FOLLOW_SEGMENTATION",
@@ -1250,7 +1257,10 @@ export interface ListJobTemplatesCommandOutput extends ListJobTemplatesResponse,
  * //                   },
  * //                   MxfSettings: { // MxfSettings
  * //                     AfdSignaling: "NO_COPY" || "COPY_FROM_VIDEO",
- * //                     Profile: "D_10" || "XDCAM" || "OP1A" || "XAVC" || "XDCAM_RDD9",
+ * //                     As10ProfileSettings: { // MxfAs10ProfileSettings
+ * //                       ShimName: "HIGH_HD_2014",
+ * //                     },
+ * //                     Profile: "D_10" || "XDCAM" || "OP1A" || "XAVC" || "XDCAM_RDD9" || "AS10",
  * //                     UncompressedAudioWrapping: "AUTO" || "AES3",
  * //                     XavcProfileSettings: { // MxfXavcProfileSettings
  * //                       DurationMode: "ALLOW_ANY_DURATION" || "DROP_FRAMES_FOR_COMPLIANCE",
@@ -1627,6 +1637,7 @@ export interface ListJobTemplatesCommandOutput extends ListJobTemplatesResponse,
  * //                   },
  * //                   DropFrameTimecode: "DISABLED" || "ENABLED",
  * //                   DynamicMultiviewSettings: { // DynamicMultiviewSettings
+ * //                     BorderWidth: Number("int"),
  * //                     Enabled: "DISABLED" || "ENABLED",
  * //                     Regions: [ // __listOfRectangle
  * //                       "<Rectangle>",

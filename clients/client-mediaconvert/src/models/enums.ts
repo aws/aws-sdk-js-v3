@@ -2589,6 +2589,20 @@ export type CmafKeyProviderType = (typeof CmafKeyProviderType)[keyof typeof Cmaf
  * @public
  * @enum
  */
+export const CmafFinalSegmentFill = {
+  BLACK: "BLACK",
+  DISABLED: "DISABLED",
+  LAST_FRAME: "LAST_FRAME",
+} as const;
+/**
+ * @public
+ */
+export type CmafFinalSegmentFill = (typeof CmafFinalSegmentFill)[keyof typeof CmafFinalSegmentFill];
+
+/**
+ * @public
+ * @enum
+ */
 export const CmafImageBasedTrickPlay = {
   ADVANCED: "ADVANCED",
   NONE: "NONE",
@@ -2804,6 +2818,20 @@ export const DashIsoPlaybackDeviceCompatibility = {
  */
 export type DashIsoPlaybackDeviceCompatibility =
   (typeof DashIsoPlaybackDeviceCompatibility)[keyof typeof DashIsoPlaybackDeviceCompatibility];
+
+/**
+ * @public
+ * @enum
+ */
+export const DashIsoFinalSegmentFill = {
+  BLACK: "BLACK",
+  DISABLED: "DISABLED",
+  LAST_FRAME: "LAST_FRAME",
+} as const;
+/**
+ * @public
+ */
+export type DashIsoFinalSegmentFill = (typeof DashIsoFinalSegmentFill)[keyof typeof DashIsoFinalSegmentFill];
 
 /**
  * @public
@@ -3063,6 +3091,20 @@ export const HlsKeyProviderType = {
  * @public
  */
 export type HlsKeyProviderType = (typeof HlsKeyProviderType)[keyof typeof HlsKeyProviderType];
+
+/**
+ * @public
+ * @enum
+ */
+export const HlsFinalSegmentFill = {
+  BLACK: "BLACK",
+  DISABLED: "DISABLED",
+  LAST_FRAME: "LAST_FRAME",
+} as const;
+/**
+ * @public
+ */
+export type HlsFinalSegmentFill = (typeof HlsFinalSegmentFill)[keyof typeof HlsFinalSegmentFill];
 
 /**
  * @public
@@ -4045,7 +4087,20 @@ export type MxfAfdSignaling = (typeof MxfAfdSignaling)[keyof typeof MxfAfdSignal
  * @public
  * @enum
  */
+export const MxfAs10ShimName = {
+  HIGH_HD_2014: "HIGH_HD_2014",
+} as const;
+/**
+ * @public
+ */
+export type MxfAs10ShimName = (typeof MxfAs10ShimName)[keyof typeof MxfAs10ShimName];
+
+/**
+ * @public
+ * @enum
+ */
 export const MxfProfile = {
+  AS10: "AS10",
   D_10: "D_10",
   OP1A: "OP1A",
   XAVC: "XAVC",

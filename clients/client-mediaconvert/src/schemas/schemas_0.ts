@@ -48,6 +48,7 @@ const _AOH = "AudioOnlyHeader";
 const _AP = "AudioProperties";
 const _APCS = "AudioPitchCorrectionSettings";
 const _APOD = "AudioPtsOffsetDelta";
+const _APS = "As10ProfileSettings";
 const _APu = "AudioPids";
 const _AQ = "AdaptiveQuantization";
 const _AQS = "Av1QvbrSettings";
@@ -101,6 +102,7 @@ const _BRF = "BandwidthReductionFilter";
 const _BRL = "ByteRateLimit";
 const _BTS = "BillingTagsSource";
 const _BU = "BaseUrl";
+const _BW = "BorderWidth";
 const _Br = "Brightness";
 const _C = "Channels";
 const _CA = "CreatedAt";
@@ -321,7 +323,8 @@ const _ESs = "EsamSettings";
 const _ET = "EndTimecode";
 const _ETO = "EmbeddedTimecodeOverride";
 const _ETa = "ETag";
-const _ETn = "EncryptionType";
+const _ETn = "EndTime";
+const _ETnc = "EncryptionType";
 const _EWP = "ExplicitWeightedPrediction";
 const _En = "Endpoints";
 const _Ena = "Enabled";
@@ -367,6 +370,7 @@ const _FR = "FrameRate";
 const _FRo = "FontResolution";
 const _FS = "FlacSettings";
 const _FSB = "FreeSpaceBox";
+const _FSF = "FinalSegmentFill";
 const _FSS = "FileSourceSettings";
 const _FSi = "FilterStrength";
 const _FSil = "FileSize";
@@ -555,6 +559,7 @@ const _MAB = "MaxAbrBitrate";
 const _MABa = "MaxAverageBitrate";
 const _MABi = "MinAbrBitrate";
 const _MADS = "MaxAncDataSize";
+const _MAPS = "MxfAs10ProfileSettings";
 const _MB = "MaxBitrate";
 const _MBRS = "MinBottomRenditionSize";
 const _MBT = "MinBufferTime";
@@ -824,6 +829,7 @@ const _SMeg = "SegmentationMarkers";
 const _SMegm = "SegmentationMode";
 const _SN = "StreamName";
 const _SNe = "ServiceName";
+const _SNh = "ShimName";
 const _SNt = "StreamNumber";
 const _SO = "ShadowOpacity";
 const _SOe = "SelectedOutputs";
@@ -1070,6 +1076,7 @@ const _aOH = "audioOnlyHeader";
 const _aP = "audioPids";
 const _aPCS = "audioPitchCorrectionSettings";
 const _aPOD = "audioPtsOffsetDelta";
+const _aPS = "as10ProfileSettings";
 const _aPu = "audioProperties";
 const _aQ = "adaptiveQuantization";
 const _aR = "allowedRenditions";
@@ -1117,6 +1124,7 @@ const _bRF = "bandwidthReductionFilter";
 const _bRL = "byteRateLimit";
 const _bTS = "billingTagsSource";
 const _bU = "baseUrl";
+const _bW = "borderWidth";
 const _br = "brightness";
 const _c = "client";
 const _cA = "createdAt";
@@ -1278,7 +1286,8 @@ const _eSS = "embeddedSourceSettings";
 const _eT = "endTimecode";
 const _eTO = "embeddedTimecodeOverride";
 const _eTa = "eTag";
-const _eTn = "encryptionType";
+const _eTn = "endTime";
+const _eTnc = "encryptionType";
 const _eWP = "explicitWeightedPrediction";
 const _en = "encryption";
 const _ena = "enabled";
@@ -1322,6 +1331,7 @@ const _fR = "frameRate";
 const _fRo = "fontResolution";
 const _fS = "flacSettings";
 const _fSB = "freeSpaceBox";
+const _fSF = "finalSegmentFill";
 const _fSS = "fileSourceSettings";
 const _fSi = "filterStrength";
 const _fSil = "fileSize";
@@ -1739,6 +1749,7 @@ const _sMeg = "segmentationMarkers";
 const _sMegm = "segmentationMode";
 const _sN = "streamName";
 const _sNe = "serviceName";
+const _sNh = "shimName";
 const _sNt = "streamNumber";
 const _sO = "shadowOpacity";
 const _sOe = "selectedOutputs";
@@ -2206,8 +2217,8 @@ export var CmafEncryptionSettings$: StaticStructureSchema = [3, n0, _CES,
 ];
 export var CmafGroupSettings$: StaticStructureSchema = [3, n0, _CGS,
   0,
-  [_AM, _BU, _CC, _CSo, _DASG, _DIFTPNM, _DMS, _Des, _DSes, _E, _FL, _IBTP, _IBTPS, _IBTPV, _MCa, _MDF, _MBT, _MFSL, _MMBT, _MP, _POHFBF, _SCe, _SL, _SLC, _SIR, _TDCM, _VCO, _WDM, _WHM, _WSTIR],
-  [[() => __listOfCmafAdditionalManifest, { [_jN]: _aM }], [0, { [_jN]: _bU }], [0, { [_jN]: _cC }], [0, { [_jN]: _cSo }], [64 | 0, { [_jN]: _dASG }], [0, { [_jN]: _dIFTPNM }], [0, { [_jN]: _dMS }], [0, { [_jN]: _des }], [() => DestinationSettings$, { [_jN]: _dSes }], [() => CmafEncryptionSettings$, { [_jN]: _en }], [1, { [_jN]: _fL }], [0, { [_jN]: _iBTP }], [() => CmafImageBasedTrickPlaySettings$, { [_jN]: _iBTPS }], [() => __listOfCmafImageBasedTrickPlayVariant, { [_jN]: _iBTPV }], [0, { [_jN]: _mCa }], [0, { [_jN]: _mDF }], [1, { [_jN]: _mBT }], [1, { [_jN]: _mFSL }], [0, { [_jN]: _mMBT }], [0, { [_jN]: _mP }], [0, { [_jN]: _pOHFBF }], [0, { [_jN]: _sCe }], [1, { [_jN]: _sL }], [0, { [_jN]: _sLC }], [0, { [_jN]: _sIR }], [0, { [_jN]: _tDCM }], [0, { [_jN]: _vCO }], [0, { [_jN]: _wDM }], [0, { [_jN]: _wHM }], [0, { [_jN]: _wSTIR }]]
+  [_AM, _BU, _CC, _CSo, _DASG, _DIFTPNM, _DMS, _Des, _DSes, _E, _FSF, _FL, _IBTP, _IBTPS, _IBTPV, _MCa, _MDF, _MBT, _MFSL, _MMBT, _MP, _POHFBF, _SCe, _SL, _SLC, _SIR, _TDCM, _VCO, _WDM, _WHM, _WSTIR],
+  [[() => __listOfCmafAdditionalManifest, { [_jN]: _aM }], [0, { [_jN]: _bU }], [0, { [_jN]: _cC }], [0, { [_jN]: _cSo }], [64 | 0, { [_jN]: _dASG }], [0, { [_jN]: _dIFTPNM }], [0, { [_jN]: _dMS }], [0, { [_jN]: _des }], [() => DestinationSettings$, { [_jN]: _dSes }], [() => CmafEncryptionSettings$, { [_jN]: _en }], [0, { [_jN]: _fSF }], [1, { [_jN]: _fL }], [0, { [_jN]: _iBTP }], [() => CmafImageBasedTrickPlaySettings$, { [_jN]: _iBTPS }], [() => __listOfCmafImageBasedTrickPlayVariant, { [_jN]: _iBTPV }], [0, { [_jN]: _mCa }], [0, { [_jN]: _mDF }], [1, { [_jN]: _mBT }], [1, { [_jN]: _mFSL }], [0, { [_jN]: _mMBT }], [0, { [_jN]: _mP }], [0, { [_jN]: _pOHFBF }], [0, { [_jN]: _sCe }], [1, { [_jN]: _sL }], [0, { [_jN]: _sLC }], [0, { [_jN]: _sIR }], [0, { [_jN]: _tDCM }], [0, { [_jN]: _vCO }], [0, { [_jN]: _wDM }], [0, { [_jN]: _wHM }], [0, { [_jN]: _wSTIR }]]
 ];
 export var CmafImageBasedTrickPlaySettings$: StaticStructureSchema = [3, n0, _CIBTPS,
   0,
@@ -2316,8 +2327,8 @@ export var DashIsoEncryptionSettings$: StaticStructureSchema = [3, n0, _DIES,
 ];
 export var DashIsoGroupSettings$: StaticStructureSchema = [3, n0, _DIGS,
   0,
-  [_AM, _ACCSIU, _BU, _DASG, _DIFTPNM, _DMS, _Des, _DSes, _E, _FL, _HC, _IBTP, _IBTPS, _IBTPV, _MBT, _MFSL, _MMBT, _MP, _POHFBF, _SCe, _SL, _SLC, _VCO, _WSTIR],
-  [[() => __listOfDashAdditionalManifest, { [_jN]: _aM }], [0, { [_jN]: _aCCSIU }], [0, { [_jN]: _bU }], [64 | 0, { [_jN]: _dASG }], [0, { [_jN]: _dIFTPNM }], [0, { [_jN]: _dMS }], [0, { [_jN]: _des }], [() => DestinationSettings$, { [_jN]: _dSes }], [() => DashIsoEncryptionSettings$, { [_jN]: _en }], [1, { [_jN]: _fL }], [0, { [_jN]: _hC }], [0, { [_jN]: _iBTP }], [() => DashIsoImageBasedTrickPlaySettings$, { [_jN]: _iBTPS }], [() => __listOfDashIsoImageBasedTrickPlayVariant, { [_jN]: _iBTPV }], [1, { [_jN]: _mBT }], [1, { [_jN]: _mFSL }], [0, { [_jN]: _mMBT }], [0, { [_jN]: _mP }], [0, { [_jN]: _pOHFBF }], [0, { [_jN]: _sCe }], [1, { [_jN]: _sL }], [0, { [_jN]: _sLC }], [0, { [_jN]: _vCO }], [0, { [_jN]: _wSTIR }]]
+  [_AM, _ACCSIU, _BU, _DASG, _DIFTPNM, _DMS, _Des, _DSes, _E, _FSF, _FL, _HC, _IBTP, _IBTPS, _IBTPV, _MBT, _MFSL, _MMBT, _MP, _POHFBF, _SCe, _SL, _SLC, _VCO, _WSTIR],
+  [[() => __listOfDashAdditionalManifest, { [_jN]: _aM }], [0, { [_jN]: _aCCSIU }], [0, { [_jN]: _bU }], [64 | 0, { [_jN]: _dASG }], [0, { [_jN]: _dIFTPNM }], [0, { [_jN]: _dMS }], [0, { [_jN]: _des }], [() => DestinationSettings$, { [_jN]: _dSes }], [() => DashIsoEncryptionSettings$, { [_jN]: _en }], [0, { [_jN]: _fSF }], [1, { [_jN]: _fL }], [0, { [_jN]: _hC }], [0, { [_jN]: _iBTP }], [() => DashIsoImageBasedTrickPlaySettings$, { [_jN]: _iBTPS }], [() => __listOfDashIsoImageBasedTrickPlayVariant, { [_jN]: _iBTPV }], [1, { [_jN]: _mBT }], [1, { [_jN]: _mFSL }], [0, { [_jN]: _mMBT }], [0, { [_jN]: _mP }], [0, { [_jN]: _pOHFBF }], [0, { [_jN]: _sCe }], [1, { [_jN]: _sL }], [0, { [_jN]: _sLC }], [0, { [_jN]: _vCO }], [0, { [_jN]: _wSTIR }]]
 ];
 export var DashIsoImageBasedTrickPlaySettings$: StaticStructureSchema = [3, n0, _DIIBTPS,
   0,
@@ -2466,8 +2477,8 @@ export var DynamicAudioSelector$: StaticStructureSchema = [3, n0, _DAS,
 ];
 export var DynamicMultiviewSettings$: StaticStructureSchema = [3, n0, _DMSy,
   0,
-  [_Ena, _Re],
-  [[0, { [_jN]: _ena }], [() => __listOfRectangle, { [_jN]: _re }]]
+  [_BW, _Ena, _Re],
+  [[1, { [_jN]: _bW }], [0, { [_jN]: _ena }], [() => __listOfRectangle, { [_jN]: _re }]]
 ];
 export var Eac3AtmosSettings$: StaticStructureSchema = [3, n0, _EAS,
   0,
@@ -2691,8 +2702,8 @@ export var HlsEncryptionSettings$: StaticStructureSchema = [3, n0, _HES,
 ];
 export var HlsGroupSettings$: StaticStructureSchema = [3, n0, _HGS,
   0,
-  [_AMd, _AM, _AOH, _BU, _CLM, _CLSa, _CSLC, _CC, _CSo, _Des, _DSes, _DSi, _E, _IBTP, _IBTPS, _IBTPV, _MCa, _MDF, _MFSL, _MSL, _OSutp, _PDT, _PDTP, _PWHM, _SCe, _SL, _SLC, _SPS, _SIR, _TDCM, _TMIF, _TMIP, _TDM],
-  [[64 | 0, { [_jN]: _aMd }], [() => __listOfHlsAdditionalManifest, { [_jN]: _aM }], [0, { [_jN]: _aOH }], [0, { [_jN]: _bU }], [() => __listOfHlsCaptionLanguageMapping, { [_jN]: _cLM }], [0, { [_jN]: _cLSa }], [0, { [_jN]: _cSLC }], [0, { [_jN]: _cC }], [0, { [_jN]: _cSo }], [0, { [_jN]: _des }], [() => DestinationSettings$, { [_jN]: _dSes }], [0, { [_jN]: _dSi }], [() => HlsEncryptionSettings$, { [_jN]: _en }], [0, { [_jN]: _iBTP }], [() => HlsImageBasedTrickPlaySettings$, { [_jN]: _iBTPS }], [() => __listOfHlsImageBasedTrickPlayVariant, { [_jN]: _iBTPV }], [0, { [_jN]: _mCa }], [0, { [_jN]: _mDF }], [1, { [_jN]: _mFSL }], [1, { [_jN]: _mSL }], [0, { [_jN]: _oSutp }], [0, { [_jN]: _pDT }], [1, { [_jN]: _pDTP }], [0, { [_jN]: _pWHM }], [0, { [_jN]: _sCe }], [1, { [_jN]: _sL }], [0, { [_jN]: _sLC }], [1, { [_jN]: _sPS }], [0, { [_jN]: _sIR }], [0, { [_jN]: _tDCM }], [0, { [_jN]: _tMIF }], [1, { [_jN]: _tMIP }], [1, { [_jN]: _tDM }]]
+  [_AMd, _AM, _AOH, _BU, _CLM, _CLSa, _CSLC, _CC, _CSo, _Des, _DSes, _DSi, _E, _FSF, _IBTP, _IBTPS, _IBTPV, _MCa, _MDF, _MFSL, _MSL, _OSutp, _PDT, _PDTP, _PWHM, _SCe, _SL, _SLC, _SPS, _SIR, _TDCM, _TMIF, _TMIP, _TDM],
+  [[64 | 0, { [_jN]: _aMd }], [() => __listOfHlsAdditionalManifest, { [_jN]: _aM }], [0, { [_jN]: _aOH }], [0, { [_jN]: _bU }], [() => __listOfHlsCaptionLanguageMapping, { [_jN]: _cLM }], [0, { [_jN]: _cLSa }], [0, { [_jN]: _cSLC }], [0, { [_jN]: _cC }], [0, { [_jN]: _cSo }], [0, { [_jN]: _des }], [() => DestinationSettings$, { [_jN]: _dSes }], [0, { [_jN]: _dSi }], [() => HlsEncryptionSettings$, { [_jN]: _en }], [0, { [_jN]: _fSF }], [0, { [_jN]: _iBTP }], [() => HlsImageBasedTrickPlaySettings$, { [_jN]: _iBTPS }], [() => __listOfHlsImageBasedTrickPlayVariant, { [_jN]: _iBTPV }], [0, { [_jN]: _mCa }], [0, { [_jN]: _mDF }], [1, { [_jN]: _mFSL }], [1, { [_jN]: _mSL }], [0, { [_jN]: _oSutp }], [0, { [_jN]: _pDT }], [1, { [_jN]: _pDTP }], [0, { [_jN]: _pWHM }], [0, { [_jN]: _sCe }], [1, { [_jN]: _sL }], [0, { [_jN]: _sLC }], [1, { [_jN]: _sPS }], [0, { [_jN]: _sIR }], [0, { [_jN]: _tDCM }], [0, { [_jN]: _tMIF }], [1, { [_jN]: _tMIP }], [1, { [_jN]: _tDM }]]
 ];
 export var HlsImageBasedTrickPlaySettings$: StaticStructureSchema = [3, n0, _HIBTPS,
   0,
@@ -2906,8 +2917,8 @@ export var MinTopRenditionSize$: StaticStructureSchema = [3, n0, _MTRS,
 ];
 export var MotionImageInserter$: StaticStructureSchema = [3, n0, _MIIo,
   0,
-  [_Fr, _In, _IMn, _O, _Pl, _STta],
-  [[() => MotionImageInsertionFramerate$, { [_jN]: _fr }], [0, { [_jN]: _inpu }], [0, { [_jN]: _iMn }], [() => MotionImageInsertionOffset$, { [_jN]: _o }], [0, { [_jN]: _pl }], [0, { [_jN]: _sTta }]]
+  [_Du, _ETn, _Fr, _In, _IMn, _O, _Pl, _STta],
+  [[1, { [_jN]: _du }], [0, { [_jN]: _eTn }], [() => MotionImageInsertionFramerate$, { [_jN]: _fr }], [0, { [_jN]: _inpu }], [0, { [_jN]: _iMn }], [() => MotionImageInsertionOffset$, { [_jN]: _o }], [0, { [_jN]: _pl }], [0, { [_jN]: _sTta }]]
 ];
 export var MotionImageInsertionFramerate$: StaticStructureSchema = [3, n0, _MIIF,
   0,
@@ -2974,10 +2985,15 @@ export var MultiViewSettings$: StaticStructureSchema = [3, n0, _MVS,
   [_In],
   [[() => MultiViewInput$, { [_jN]: _inpu }]]
 ];
+export var MxfAs10ProfileSettings$: StaticStructureSchema = [3, n0, _MAPS,
+  0,
+  [_SNh],
+  [[0, { [_jN]: _sNh }]]
+];
 export var MxfSettings$: StaticStructureSchema = [3, n0, _MSx,
   0,
-  [_ASf, _Pr, _UAW, _XPS],
-  [[0, { [_jN]: _aSf }], [0, { [_jN]: _pr }], [0, { [_jN]: _uAW }], [() => MxfXavcProfileSettings$, { [_jN]: _xPS }]]
+  [_ASf, _APS, _Pr, _UAW, _XPS],
+  [[0, { [_jN]: _aSf }], [() => MxfAs10ProfileSettings$, { [_jN]: _aPS }], [0, { [_jN]: _pr }], [0, { [_jN]: _uAW }], [() => MxfXavcProfileSettings$, { [_jN]: _xPS }]]
 ];
 export var MxfXavcProfileSettings$: StaticStructureSchema = [3, n0, _MXPS,
   0,
@@ -3166,8 +3182,8 @@ export var S3DestinationSettings$: StaticStructureSchema = [3, n0, _SDSe,
 ];
 export var S3EncryptionSettings$: StaticStructureSchema = [3, n0, _SES,
   0,
-  [_ETn, _KEC, _KKA],
-  [[0, { [_jN]: _eTn }], [0, { [_jN]: _kEC }], [0, { [_jN]: _kKA }]]
+  [_ETnc, _KEC, _KKA],
+  [[0, { [_jN]: _eTnc }], [0, { [_jN]: _kEC }], [0, { [_jN]: _kKA }]]
 ];
 export var SccDestinationSettings$: StaticStructureSchema = [3, n0, _SDS,
   0,

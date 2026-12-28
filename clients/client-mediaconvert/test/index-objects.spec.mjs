@@ -129,6 +129,7 @@ import {
   CmafCodecSpecification,
   CmafEncryptionSettings$,
   CmafEncryptionType,
+  CmafFinalSegmentFill,
   CmafGroupSettings$,
   CmafImageBasedTrickPlay,
   CmafImageBasedTrickPlaySettings$,
@@ -201,6 +202,7 @@ import {
   DashAdaptationSetGrouping,
   DashAdditionalManifest$,
   DashIsoEncryptionSettings$,
+  DashIsoFinalSegmentFill,
   DashIsoGroupAudioChannelConfigSchemeIdUri,
   DashIsoGroupSettings$,
   DashIsoHbbtvCompliance,
@@ -450,6 +452,7 @@ import {
   HlsDirectoryStructure,
   HlsEncryptionSettings$,
   HlsEncryptionType,
+  HlsFinalSegmentFill,
   HlsGroupSettings$,
   HlsIFrameOnlyManifest,
   HlsImageBasedTrickPlay,
@@ -625,6 +628,8 @@ import {
   MultiViewInput$,
   MultiViewSettings$,
   MxfAfdSignaling,
+  MxfAs10ProfileSettings$,
+  MxfAs10ShimName,
   MxfProfile,
   MxfSettings$,
   MxfUncompressedAudioWrapping,
@@ -1141,6 +1146,7 @@ assert(typeof MsSmoothEncryptionSettings$ === "object");
 assert(typeof MsSmoothGroupSettings$ === "object");
 assert(typeof MultiViewInput$ === "object");
 assert(typeof MultiViewSettings$ === "object");
+assert(typeof MxfAs10ProfileSettings$ === "object");
 assert(typeof MxfSettings$ === "object");
 assert(typeof MxfXavcProfileSettings$ === "object");
 assert(typeof NexGuardFileMarkerSettings$ === "object");
@@ -1321,6 +1327,7 @@ assert(typeof ChromaPositionMode === "object");
 assert(typeof CmafClientCache === "object");
 assert(typeof CmafCodecSpecification === "object");
 assert(typeof CmafEncryptionType === "object");
+assert(typeof CmafFinalSegmentFill === "object");
 assert(typeof CmafImageBasedTrickPlay === "object");
 assert(typeof CmafInitializationVectorInManifest === "object");
 assert(typeof CmafIntervalCadence === "object");
@@ -1359,6 +1366,7 @@ assert(typeof Commitment === "object");
 assert(typeof ContainerType === "object");
 assert(typeof CopyProtectionAction === "object");
 assert(typeof DashAdaptationSetGrouping === "object");
+assert(typeof DashIsoFinalSegmentFill === "object");
 assert(typeof DashIsoGroupAudioChannelConfigSchemeIdUri === "object");
 assert(typeof DashIsoHbbtvCompliance === "object");
 assert(typeof DashIsoImageBasedTrickPlay === "object");
@@ -1507,6 +1515,7 @@ assert(typeof HlsCodecSpecification === "object");
 assert(typeof HlsDescriptiveVideoServiceFlag === "object");
 assert(typeof HlsDirectoryStructure === "object");
 assert(typeof HlsEncryptionType === "object");
+assert(typeof HlsFinalSegmentFill === "object");
 assert(typeof HlsIFrameOnlyManifest === "object");
 assert(typeof HlsImageBasedTrickPlay === "object");
 assert(typeof HlsInitializationVectorInManifest === "object");
@@ -1608,6 +1617,7 @@ assert(typeof MsSmoothAudioDeduplication === "object");
 assert(typeof MsSmoothFragmentLengthControl === "object");
 assert(typeof MsSmoothManifestEncoding === "object");
 assert(typeof MxfAfdSignaling === "object");
+assert(typeof MxfAs10ShimName === "object");
 assert(typeof MxfProfile === "object");
 assert(typeof MxfUncompressedAudioWrapping === "object");
 assert(typeof MxfXavcDurationMode === "object");

@@ -490,7 +490,10 @@ export interface ListPresetsCommandOutput extends ListPresetsResponse, __Metadat
  * //           },
  * //           MxfSettings: { // MxfSettings
  * //             AfdSignaling: "NO_COPY" || "COPY_FROM_VIDEO",
- * //             Profile: "D_10" || "XDCAM" || "OP1A" || "XAVC" || "XDCAM_RDD9",
+ * //             As10ProfileSettings: { // MxfAs10ProfileSettings
+ * //               ShimName: "HIGH_HD_2014",
+ * //             },
+ * //             Profile: "D_10" || "XDCAM" || "OP1A" || "XAVC" || "XDCAM_RDD9" || "AS10",
  * //             UncompressedAudioWrapping: "AUTO" || "AES3",
  * //             XavcProfileSettings: { // MxfXavcProfileSettings
  * //               DurationMode: "ALLOW_ANY_DURATION" || "DROP_FRAMES_FOR_COMPLIANCE",
@@ -855,6 +858,7 @@ export interface ListPresetsCommandOutput extends ListPresetsResponse, __Metadat
  * //           },
  * //           DropFrameTimecode: "DISABLED" || "ENABLED",
  * //           DynamicMultiviewSettings: { // DynamicMultiviewSettings
+ * //             BorderWidth: Number("int"),
  * //             Enabled: "DISABLED" || "ENABLED",
  * //             Regions: [ // __listOfRectangle
  * //               {
