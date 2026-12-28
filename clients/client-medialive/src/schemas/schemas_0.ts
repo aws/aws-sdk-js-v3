@@ -1,9 +1,10 @@
 const _A = "Algorithm";
 const _AAF = "ArchiveAllowedFlag";
 const _AAO = "AdAvailOffset";
-const _AB = "AvailBlanking";
+const _AB = "Ac4Bed";
 const _ABI = "AvailBlankingImage";
 const _ABM = "AudioBufferModel";
+const _ABv = "AvailBlanking";
 const _AC = "AttenuationControl";
 const _ACI = "AssociatedClusterIds";
 const _ACM = "AudioChannelMapping";
@@ -57,11 +58,12 @@ const _AOHS = "AudioOnlyHlsSettings";
 const _AOI = "AudioOnlyImage";
 const _AOS = "ArchiveOutputSettings";
 const _AOTC = "AudioOnlyTimecodeControl";
-const _AP = "AudioPid";
+const _AP = "Ac4Presentation";
 const _API = "AcquisitionPointId";
 const _APMS = "AudioPreMixerSettings";
 const _APS = "AudioPidSelection";
-const _APu = "AudioPids";
+const _APu = "AudioPid";
+const _APud = "AudioPids";
 const _AQ = "AdaptiveQuantization";
 const _AR = "AutomaticRenewal";
 const _ARS = "AudioRenditionSets";
@@ -76,6 +78,7 @@ const _ASSud = "AudioSilenceSettings";
 const _AST = "AudioStreamType";
 const _ASTM = "AudioSilenceThresholdMsec";
 const _ASc = "Ac3Settings";
+const _ASce = "Ac4Settings";
 const _ASf = "AfdSignaling";
 const _ASn = "AnywhereSettings";
 const _ASnc = "AncillarySdps";
@@ -146,6 +149,7 @@ const _BUS = "BatchUpdateSchedule";
 const _BUSR = "BatchUpdateScheduleRequest";
 const _BUSRa = "BatchUpdateScheduleResponse";
 const _Ba = "Bandwidth";
+const _Be = "Bed";
 const _Bo = "Body";
 const _Bor = "Border";
 const _C = "Channels";
@@ -354,6 +358,7 @@ const _DEBRTG = "DeleteEventBridgeRuleTemplateGroup";
 const _DEBRTGR = "DeleteEventBridgeRuleTemplateGroupRequest";
 const _DEBRTR = "DeleteEventBridgeRuleTemplateRequest";
 const _DED = "DolbyEDecode";
+const _DEMG = "DialogueEnhancementMaxGain";
 const _DEPA = "DiscoveryEntryPointArn";
 const _DF = "DcFilter";
 const _DFCS = "DescribeFollowerChannelSettings";
@@ -417,6 +422,10 @@ const _DORe = "DescribeOfferingResponse";
 const _DP = "DrcProfile";
 const _DPCS = "DescribePrimaryChannelSettings";
 const _DR = "DefaultRoute";
+const _DRCFPT = "DynamicRangeCompressionFlatPanelTv";
+const _DRCHT = "DynamicRangeCompressionHomeTheater";
+const _DRCPH = "DynamicRangeCompressionPortableHeadphones";
+const _DRCPS = "DynamicRangeCompressionPortableSpeakers";
 const _DRI = "DestinationRefId";
 const _DRR = "DeleteReservationRequest";
 const _DRRe = "DeleteReservationResponse";
@@ -604,7 +613,9 @@ const _HCS = "HlsCdnSettings";
 const _HCSS = "H264ColorSpaceSettings";
 const _HCSSo = "H265ColorSpaceSettings";
 const _HD = "HlsDefault";
+const _HDG = "HeightDownmixGain";
 const _HDS = "HdDeviceSettings";
+const _HDT = "HeightDownmixTarget";
 const _HFS = "H264FilterSettings";
 const _HFSi = "H265FilterSettings";
 const _HGS = "HlsGroupSettings";
@@ -1097,7 +1108,8 @@ const _Pipel = "Pipelines";
 const _Po = "Position";
 const _Por = "Port";
 const _Pr = "Preset";
-const _Pre = "Prefix";
+const _Pre = "Presentations";
+const _Pref = "Prefix";
 const _Pri = "Priority";
 const _QL = "QualityLevel";
 const _QQL = "QvbrQualityLevel";
@@ -1301,6 +1313,7 @@ const _SSIS = "Scte35SpliceInsertSettings";
 const _SSISAS = "Scte35SpliceInsertScheduleActionSettings";
 const _SSId = "SdiSourceId";
 const _SSIe = "SecondarySourceIp";
+const _SSIw = "SwitchingSetId";
 const _SSM = "SdiSourceMappings";
 const _SSMUR = "SdiSourceMappingUpdateRequest";
 const _SSMURd = "SdiSourceMappingsUpdateRequest";
@@ -1597,6 +1610,7 @@ const _aSSu = "audioSilenceSettings";
 const _aST = "audioStreamType";
 const _aSTM = "audioSilenceThresholdMsec";
 const _aSc = "ac3Settings";
+const _aSce = "ac4Settings";
 const _aSf = "afdSignaling";
 const _aSn = "anywhereSettings";
 const _aSnc = "ancillarySdps";
@@ -1642,6 +1656,7 @@ const _bUCa = "baseUrlContent1";
 const _bUM = "baseUrlManifest";
 const _bUMa = "baseUrlManifest1";
 const _ba = "bandwidth";
+const _be = "bed";
 const _bo = "body";
 const _bor = "border";
 const _c = "client";
@@ -1736,6 +1751,7 @@ const _dA = "dnsAddresses";
 const _dAR = "displayAspectRatio";
 const _dDA = "dvbDashAccessibility";
 const _dED = "dolbyEDecode";
+const _dEMG = "dialogueEnhancementMaxGain";
 const _dEPA = "discoveryEntryPointArn";
 const _dF = "dcFilter";
 const _dFS = "defaultFontSize";
@@ -1748,6 +1764,10 @@ const _dLS = "disabledLockingSettings";
 const _dNS = "dvbNitSettings";
 const _dP = "drcProfile";
 const _dR = "defaultRoute";
+const _dRCFPT = "dynamicRangeCompressionFlatPanelTv";
+const _dRCHT = "dynamicRangeCompressionHomeTheater";
+const _dRCPH = "dynamicRangeCompressionPortableHeadphones";
+const _dRCPS = "dynamicRangeCompressionPortableSpeakers";
 const _dRI = "destinationRefId";
 const _dRe = "deviceRestrictions";
 const _dRel = "deliveryRestrictions";
@@ -1886,7 +1906,9 @@ const _hASl = "hlsAutoSelect";
 const _hBPS = "hlsBasicPutSettings";
 const _hCS = "hlsCdnSettings";
 const _hD = "hlsDefault";
+const _hDG = "heightDownmixGain";
 const _hDS = "hdDeviceSettings";
+const _hDT = "heightDownmixTarget";
 const _hE = "httpError";
 const _hGS = "hlsGroupSettings";
 const _hH = "httpHeader";
@@ -2008,7 +2030,8 @@ const _lOACM = "__listOfAudioChannelMapping";
 const _lOAD = "__listOfAdditionalDestinations";
 const _lOADi = "__listOfAudioDescription";
 const _lOAFI = "__listOfAudioFeedInput";
-const _lOAP = "__listOfAudioPid";
+const _lOAP = "__listOfAc4Presentation";
+const _lOAPi = "__listOfAudioPid";
 const _lOAS = "__listOfAudioSelector";
 const _lOAT = "__listOfAudioTrack";
 const _lOBFRM = "__listOfBatchFailedResultModel";
@@ -2309,7 +2332,8 @@ const _pipel = "pipelines";
 const _po = "position";
 const _por = "port";
 const _pr = "preset";
-const _pre = "prefix";
+const _pre = "presentations";
+const _pref = "prefix";
 const _pri = "priority";
 const _qL = "qualityLevel";
 const _qQL = "qvbrQualityLevel";
@@ -2445,6 +2469,7 @@ const _sSE = "subSegmentsExpected";
 const _sSI = "scte35SpliceInsert";
 const _sSIS = "scte35SpliceInsertSettings";
 const _sSIe = "secondarySourceIp";
+const _sSIw = "switchingSetId";
 const _sSM = "sdiSourceMappings";
 const _sSN = "subSegmentNum";
 const _sSS = "scte35SegmentationScope";
@@ -2710,6 +2735,21 @@ export var Ac3Settings$: StaticStructureSchema = [3, n0, _ASc,
   [_B, _BM, _CM, _D, _DP, _LF, _MC, _AC],
   [[1, { [_jN]: _b }], [0, { [_jN]: _bM }], [0, { [_jN]: _cM }], [1, { [_jN]: _d }], [0, { [_jN]: _dP }], [0, { [_jN]: _lF }], [0, { [_jN]: _mC }], [0, { [_jN]: _aC }]]
 ];
+export var Ac4Bed$: StaticStructureSchema = [3, n0, _AB,
+  0,
+  [_BM, _CM],
+  [[0, { [_jN]: _bM }], [0, { [_jN]: _cM }]]
+];
+export var Ac4Presentation$: StaticStructureSchema = [3, n0, _AP,
+  0,
+  [_Be, _N],
+  [[() => Ac4Bed$, { [_jN]: _be }], [0, { [_jN]: _n }]]
+];
+export var Ac4Settings$: StaticStructureSchema = [3, n0, _ASce,
+  0,
+  [_B, _DEMG, _DRCFPT, _DRCHT, _DRCPH, _DRCPS, _HDG, _HDT, _LRCML, _LRSML, _LRCMLt, _LRSMLt, _Pre, _SD],
+  [[1, { [_jN]: _b }], [1, { [_jN]: _dEMG }], [0, { [_jN]: _dRCFPT }], [0, { [_jN]: _dRCHT }], [0, { [_jN]: _dRCPH }], [0, { [_jN]: _dRCPS }], [0, { [_jN]: _hDG }], [0, { [_jN]: _hDT }], [0, { [_jN]: _lRCML }], [0, { [_jN]: _lRSML }], [0, { [_jN]: _lRCMLt }], [0, { [_jN]: _lRSMLt }], [() => __listOfAc4Presentation, { [_jN]: _pre }], [0, { [_jN]: _sD }]]
+];
 export var AcceptInputDeviceTransferRequest$: StaticStructureSchema = [3, n0, _AIDTR,
   0,
   [_IDI],
@@ -2782,8 +2822,8 @@ export var AudioChannelMapping$: StaticStructureSchema = [3, n0, _ACM,
 ];
 export var AudioCodecSettings$: StaticStructureSchema = [3, n0, _ACSu,
   0,
-  [_AS, _ASc, _EAS, _ES, _MSp, _PTS, _WS],
-  [[() => AacSettings$, { [_jN]: _aS }], [() => Ac3Settings$, { [_jN]: _aSc }], [() => Eac3AtmosSettings$, { [_jN]: _eAS }], [() => Eac3Settings$, { [_jN]: _eS }], [() => Mp2Settings$, { [_jN]: _mSp }], [() => PassThroughSettings$, { [_jN]: _pTS }], [() => WavSettings$, { [_jN]: _wS }]]
+  [_AS, _ASc, _EAS, _ES, _MSp, _PTS, _WS, _ASce],
+  [[() => AacSettings$, { [_jN]: _aS }], [() => Ac3Settings$, { [_jN]: _aSc }], [() => Eac3AtmosSettings$, { [_jN]: _eAS }], [() => Eac3Settings$, { [_jN]: _eS }], [() => Mp2Settings$, { [_jN]: _mSp }], [() => PassThroughSettings$, { [_jN]: _pTS }], [() => WavSettings$, { [_jN]: _wS }], [() => Ac4Settings$, { [_jN]: _aSce }]]
 ];
 export var AudioDescription$: StaticStructureSchema = [3, n0, _ADu,
   0,
@@ -2820,7 +2860,7 @@ export var AudioOnlyHlsSettings$: StaticStructureSchema = [3, n0, _AOHS,
   [_AGI, _AOI, _ATT, _ST],
   [[0, { [_jN]: _aGI }], [() => InputLocation$, { [_jN]: _aOI }], [0, { [_jN]: _aTT }], [0, { [_jN]: _sT }]]
 ];
-export var AudioPid$: StaticStructureSchema = [3, n0, _AP,
+export var AudioPid$: StaticStructureSchema = [3, n0, _APu,
   0,
   [_Pi, _DED, _PSr],
   [[1, { [_jN]: _pi }], [() => AudioDolbyEDecode$, { [_jN]: _dED }], [() => AudioPreMixerSettings$, { [_jN]: _pSr }]], 1
@@ -2890,7 +2930,7 @@ export var Av1Settings$: StaticStructureSchema = [3, n0, _ASv,
   [_FD, _FN, _ASf, _BS, _CSS, _FA, _GS, _GSU, _L, _LARC, _MB, _MII, _PD, _PN, _QQL, _SCD, _TBS, _B, _RCM, _MBi, _SA, _TA, _TI, _BD, _FS],
   [[1, { [_jN]: _fD }], [1, { [_jN]: _fN }], [0, { [_jN]: _aSf }], [1, { [_jN]: _bS }], [() => Av1ColorSpaceSettings$, { [_jN]: _cSS }], [0, { [_jN]: _fA }], [1, { [_jN]: _gS }], [0, { [_jN]: _gSU }], [0, { [_jN]: _l }], [0, { [_jN]: _lARC }], [1, { [_jN]: _mB }], [1, { [_jN]: _mII }], [1, { [_jN]: _pD }], [1, { [_jN]: _pN }], [1, { [_jN]: _qQL }], [0, { [_jN]: _sCD }], [() => TimecodeBurninSettings$, { [_jN]: _tBS }], [1, { [_jN]: _b }], [0, { [_jN]: _rCM }], [1, { [_jN]: _mBi }], [0, { [_jN]: _sA }], [0, { [_jN]: _tA }], [0, { [_jN]: _tI }], [0, { [_jN]: _bD }], [() => Av1FilterSettings$, { [_jN]: _fS }]], 2
 ];
-export var AvailBlanking$: StaticStructureSchema = [3, n0, _AB,
+export var AvailBlanking$: StaticStructureSchema = [3, n0, _ABv,
   0,
   [_ABI, _Sta],
   [[() => InputLocation$, { [_jN]: _aBI }], [0, { [_jN]: _sta }]]
@@ -3122,8 +3162,8 @@ export var CmafIngestGroupSettings$: StaticStructureSchema = [3, n0, _CIGS,
 ];
 export var CmafIngestOutputSettings$: StaticStructureSchema = [3, n0, _CIOS,
   0,
-  [_NM],
-  [[0, { [_jN]: _nM }]]
+  [_NM, _SSIw],
+  [[0, { [_jN]: _nM }], [0, { [_jN]: _sSIw }]]
 ];
 export var CmafIngestWatermarkingSettings$: StaticStructureSchema = [3, n0, _CIWS,
   0,
@@ -3762,7 +3802,7 @@ export var EmbeddedSourceSettings$: StaticStructureSchema = [3, n0, _ESS,
 ];
 export var EncoderSettings$: StaticStructureSchema = [3, n0, _ESn,
   0,
-  [_ADud, _OG, _TCi, _VD, _AB, _ACv, _BSl, _CDa, _FAea, _GC, _MGC, _NC, _TCh, _CCS],
+  [_ADud, _OG, _TCi, _VD, _ABv, _ACv, _BSl, _CDa, _FAea, _GC, _MGC, _NC, _TCh, _CCS],
   [[() => __listOfAudioDescription, { [_jN]: _aDu }], [() => __listOfOutputGroup, { [_jN]: _oG }], [() => TimecodeConfig$, { [_jN]: _tCi }], [() => __listOfVideoDescription, { [_jN]: _vD }], [() => AvailBlanking$, { [_jN]: _aB }], [() => AvailConfiguration$, { [_jN]: _aCv }], [() => BlackoutSlate$, { [_jN]: _bSl }], [() => __listOfCaptionDescription, { [_jN]: _cD }], [() => FeatureActivations$, { [_jN]: _fAea }], [() => GlobalConfiguration$, { [_jN]: _gC }], [() => MotionGraphicsConfiguration$, { [_jN]: _mGC }], [() => NielsenConfiguration$, { [_jN]: _nC }], [() => ThumbnailConfiguration$, { [_jN]: _tCh }], [() => ColorCorrectionSettings$, { [_jN]: _cCS }]], 4
 ];
 export var EpochLockingSettings$: StaticStructureSchema = [3, n0, _ELS,
@@ -4492,12 +4532,12 @@ export var ListVersionsResponse$: StaticStructureSchema = [3, n0, _LVRi,
 ];
 export var M2tsSettings$: StaticStructureSchema = [3, n0, _MS,
   0,
-  [_AIAB, _Ari, _ACPr, _ACPC, _ABM, _AFPP, _APu, _AST, _B, _BMu, _CDc, _DNSv, _DSS, _DSP, _DTS, _DTP, _Eb, _EAI, _ELM, _EPb, _EPc, _ERIP, _EPP, _ESP, _FT, _K, _KDP, _NIB, _NPB, _PIa, _PCc, _PPc, _PPcr, _PIm, _PPm, _PNro, _RMa, _SPc, _SCc, _SP, _SMegm, _SSe, _STeg, _TMB, _TMPi, _TSI, _VPi, _SPPM],
+  [_AIAB, _Ari, _ACPr, _ACPC, _ABM, _AFPP, _APud, _AST, _B, _BMu, _CDc, _DNSv, _DSS, _DSP, _DTS, _DTP, _Eb, _EAI, _ELM, _EPb, _EPc, _ERIP, _EPP, _ESP, _FT, _K, _KDP, _NIB, _NPB, _PIa, _PCc, _PPc, _PPcr, _PIm, _PPm, _PNro, _RMa, _SPc, _SCc, _SP, _SMegm, _SSe, _STeg, _TMB, _TMPi, _TSI, _VPi, _SPPM],
   [[0, { [_jN]: _aIAB }], [0, { [_jN]: _ari }], [0, { [_jN]: _aCPr }], [0, { [_jN]: _aCPC }], [0, { [_jN]: _aBM }], [1, { [_jN]: _aFPP }], [0, { [_jN]: _aP }], [0, { [_jN]: _aST }], [1, { [_jN]: _b }], [0, { [_jN]: _bMu }], [0, { [_jN]: _cDc }], [() => DvbNitSettings$, { [_jN]: _dNS }], [() => DvbSdtSettings$, { [_jN]: _dSS }], [0, { [_jN]: _dSP }], [() => DvbTdtSettings$, { [_jN]: _dTS }], [0, { [_jN]: _dTP }], [0, { [_jN]: _eb }], [0, { [_jN]: _eAI }], [1, { [_jN]: _eLM }], [0, { [_jN]: _ePb }], [0, { [_jN]: _ePc }], [0, { [_jN]: _eRIP }], [0, { [_jN]: _ePP }], [0, { [_jN]: _eSP }], [1, { [_jN]: _fT }], [0, { [_jN]: _k }], [0, { [_jN]: _kDP }], [0, { [_jN]: _nIB }], [1, { [_jN]: _nPB }], [1, { [_jN]: _pIa }], [0, { [_jN]: _pCc }], [1, { [_jN]: _pPc }], [0, { [_jN]: _pPcr }], [1, { [_jN]: _pIm }], [0, { [_jN]: _pPm }], [1, { [_jN]: _pNro }], [0, { [_jN]: _rMa }], [0, { [_jN]: _sPc }], [0, { [_jN]: _sCc }], [0, { [_jN]: _sP }], [0, { [_jN]: _sMegm }], [0, { [_jN]: _sSe }], [1, { [_jN]: _sTeg }], [0, { [_jN]: _tMB }], [0, { [_jN]: _tMPi }], [1, { [_jN]: _tSI }], [0, { [_jN]: _vPi }], [1, { [_jN]: _sPPM }]]
 ];
 export var M3u8Settings$: StaticStructureSchema = [3, n0, _MSue,
   0,
-  [_AFPP, _APu, _EPc, _NIB, _PIa, _PCc, _PPc, _PPcr, _PIm, _PPm, _PNro, _SB, _SP, _TMB, _TMPi, _TSI, _VPi, _KB, _KDP],
+  [_AFPP, _APud, _EPc, _NIB, _PIa, _PCc, _PPc, _PPcr, _PIm, _PPm, _PNro, _SB, _SP, _TMB, _TMPi, _TSI, _VPi, _KB, _KDP],
   [[1, { [_jN]: _aFPP }], [0, { [_jN]: _aP }], [0, { [_jN]: _ePc }], [0, { [_jN]: _nIB }], [1, { [_jN]: _pIa }], [0, { [_jN]: _pCc }], [1, { [_jN]: _pPc }], [0, { [_jN]: _pPcr }], [1, { [_jN]: _pIm }], [0, { [_jN]: _pPm }], [1, { [_jN]: _pNro }], [0, { [_jN]: _sB }], [0, { [_jN]: _sP }], [0, { [_jN]: _tMB }], [0, { [_jN]: _tMPi }], [1, { [_jN]: _tSI }], [0, { [_jN]: _vPi }], [0, { [_jN]: _kB }], [0, { [_jN]: _kDP }]]
 ];
 export var MaintenanceCreateSettings$: StaticStructureSchema = [3, n0, _MCS,
@@ -4752,7 +4792,7 @@ export var MultiplexProgramChannelDestinationSettings$: StaticStructureSchema = 
 ];
 export var MultiplexProgramPacketIdentifiersMap$: StaticStructureSchema = [3, n0, _MPPIM,
   0,
-  [_APu, _DSP, _DTP, _EPP, _ESP, _KDP, _PPcr, _PPm, _PMP, _SPc, _SP, _TMPi, _VPi, _ACPr, _DTPv, _EPc, _SPm],
+  [_APud, _DSP, _DTP, _EPP, _ESP, _KDP, _PPcr, _PPm, _PMP, _SPc, _SP, _TMPi, _VPi, _ACPr, _DTPv, _EPc, _SPm],
   [[64 | 1, { [_jN]: _aP }], [64 | 1, { [_jN]: _dSP }], [1, { [_jN]: _dTP }], [1, { [_jN]: _ePP }], [1, { [_jN]: _eSP }], [64 | 1, { [_jN]: _kDP }], [1, { [_jN]: _pPcr }], [1, { [_jN]: _pPm }], [1, { [_jN]: _pMP }], [64 | 1, { [_jN]: _sPc }], [1, { [_jN]: _sP }], [1, { [_jN]: _tMPi }], [1, { [_jN]: _vPi }], [1, { [_jN]: _aCPr }], [64 | 1, { [_jN]: _dTPv }], [1, { [_jN]: _ePc }], [1, { [_jN]: _sPm }]]
 ];
 export var MultiplexProgramPipelineDetail$: StaticStructureSchema = [3, n0, _MPPD,
@@ -5437,8 +5477,8 @@ export var ThumbnailDetail$: StaticStructureSchema = [3, n0, _TDh,
 ];
 export var TimecodeBurninSettings$: StaticStructureSchema = [3, n0, _TBS,
   0,
-  [_FSo, _Po, _Pre],
-  [[0, { [_jN]: _fSo }], [0, { [_jN]: _po }], [0, { [_jN]: _pre }]], 2
+  [_FSo, _Po, _Pref],
+  [[0, { [_jN]: _fSo }], [0, { [_jN]: _po }], [0, { [_jN]: _pref }]], 2
 ];
 export var TimecodeConfig$: StaticStructureSchema = [3, n0, _TCi,
   0,
@@ -5755,6 +5795,10 @@ var __listOf__integer = 64 | 1;
 var __listOf__string = 64 | 0;
 var __listOf__stringMin7Max11PatternAws097 = 64 | 0;
 var __listOf__stringPatternS = 64 | 0;
+var __listOfAc4Presentation: StaticListSchema = [1, n0, _lOAP,
+  0, [() => Ac4Presentation$,
+    0]
+];
 var __listOfAdditionalDestinations: StaticListSchema = [1, n0, _lOAD,
   0, [() => AdditionalDestinations$,
     0]
@@ -5771,7 +5815,7 @@ var __listOfAudioFeedInput: StaticListSchema = [1, n0, _lOAFI,
   0, [() => AudioFeedInput$,
     0]
 ];
-var __listOfAudioPid: StaticListSchema = [1, n0, _lOAP,
+var __listOfAudioPid: StaticListSchema = [1, n0, _lOAPi,
   0, [() => AudioPid$,
     0]
 ];

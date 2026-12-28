@@ -190,6 +190,30 @@ export interface StopChannelCommandOutput extends StopChannelResponse, __Metadat
  * //             CodingMode: "CODING_MODE_1_0" || "CODING_MODE_2_0" || "CODING_MODE_4_0" || "CODING_MODE_8_0",
  * //             SampleRate: Number("double"),
  * //           },
+ * //           Ac4Settings: { // Ac4Settings
+ * //             Bitrate: Number("double"),
+ * //             DialogueEnhancementMaxGain: Number("double"),
+ * //             DynamicRangeCompressionFlatPanelTv: "AUTO" || "FILM_LIGHT" || "FILM_STANDARD" || "MUSIC_LIGHT" || "MUSIC_STANDARD" || "NONE" || "SPEECH",
+ * //             DynamicRangeCompressionHomeTheater: "AUTO" || "FILM_LIGHT" || "FILM_STANDARD" || "MUSIC_LIGHT" || "MUSIC_STANDARD" || "NONE" || "SPEECH",
+ * //             DynamicRangeCompressionPortableHeadphones: "AUTO" || "FILM_LIGHT" || "FILM_STANDARD" || "MUSIC_LIGHT" || "MUSIC_STANDARD" || "NONE" || "SPEECH",
+ * //             DynamicRangeCompressionPortableSpeakers: "AUTO" || "FILM_LIGHT" || "FILM_STANDARD" || "MUSIC_LIGHT" || "MUSIC_STANDARD" || "NONE" || "SPEECH",
+ * //             HeightDownmixGain: "AUTO" || "GAIN_0_0" || "GAIN_MINUS_12_0" || "GAIN_MINUS_1_5" || "GAIN_MINUS_3_0" || "GAIN_MINUS_4_5" || "GAIN_MINUS_6_0" || "GAIN_MINUS_9_0" || "GAIN_MINUS_INF",
+ * //             HeightDownmixTarget: "AUTO" || "FRONT" || "FRONT_AND_SURROUND" || "SURROUND",
+ * //             LoRoCenterMixLevel: "AUTO" || "LEVEL_0_0" || "LEVEL_MINUS_1_5" || "LEVEL_MINUS_3_0" || "LEVEL_MINUS_4_5" || "LEVEL_MINUS_6_0" || "LEVEL_PLUS_1_5" || "LEVEL_PLUS_3_0",
+ * //             LoRoSurroundMixLevel: "AUTO" || "LEVEL_0_0" || "LEVEL_MINUS_1_5" || "LEVEL_MINUS_3_0" || "LEVEL_MINUS_4_5" || "LEVEL_MINUS_6_0" || "LEVEL_MINUS_INF",
+ * //             LtRtCenterMixLevel: "AUTO" || "LEVEL_0_0" || "LEVEL_MINUS_1_5" || "LEVEL_MINUS_3_0" || "LEVEL_MINUS_4_5" || "LEVEL_MINUS_6_0" || "LEVEL_PLUS_1_5" || "LEVEL_PLUS_3_0",
+ * //             LtRtSurroundMixLevel: "AUTO" || "LEVEL_0_0" || "LEVEL_MINUS_1_5" || "LEVEL_MINUS_3_0" || "LEVEL_MINUS_4_5" || "LEVEL_MINUS_6_0" || "LEVEL_MINUS_INF",
+ * //             Presentations: [ // __listOfAc4Presentation
+ * //               { // Ac4Presentation
+ * //                 Bed: { // Ac4Bed
+ * //                   BitstreamMode: "COMPLETE_MAIN" || "EMERGENCY",
+ * //                   CodingMode: "CODING_MODE_2_0" || "CODING_MODE_5_1" || "CODING_MODE_5_1_4",
+ * //                 },
+ * //                 Name: "STRING_VALUE",
+ * //               },
+ * //             ],
+ * //             StereoDownmix: "AUTO" || "LO_RO" || "LT_RT",
+ * //           },
  * //         },
  * //         LanguageCode: "STRING_VALUE",
  * //         LanguageCodeControl: "FOLLOW_INPUT" || "USE_CONFIGURED",
@@ -929,6 +953,7 @@ export interface StopChannelCommandOutput extends StopChannelResponse, __Metadat
  * //               },
  * //               CmafIngestOutputSettings: { // CmafIngestOutputSettings
  * //                 NameModifier: "STRING_VALUE",
+ * //                 SwitchingSetId: "STRING_VALUE",
  * //               },
  * //               SrtOutputSettings: { // SrtOutputSettings
  * //                 BufferMsec: Number("int"),

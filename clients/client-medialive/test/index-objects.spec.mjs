@@ -20,6 +20,17 @@ import {
   Ac3LfeFilter,
   Ac3MetadataControl,
   Ac3Settings$,
+  Ac4Bed$,
+  Ac4BitstreamMode,
+  Ac4CenterMixLevel,
+  Ac4CodingMode,
+  Ac4DrcProfile,
+  Ac4HeightDownmixGain,
+  Ac4HeightDownmixTarget,
+  Ac4Presentation$,
+  Ac4Settings$,
+  Ac4StereoDownmix,
+  Ac4SurroundMixLevel,
   AcceptHeader,
   AcceptInputDeviceTransfer$,
   AcceptInputDeviceTransferCommand,
@@ -1557,6 +1568,9 @@ assert(typeof AacSettings$ === "object");
 assert(typeof AbWatermarkingCustomProfile$ === "object");
 assert(typeof AbWatermarkingVmaskProfile$ === "object");
 assert(typeof Ac3Settings$ === "object");
+assert(typeof Ac4Bed$ === "object");
+assert(typeof Ac4Presentation$ === "object");
+assert(typeof Ac4Settings$ === "object");
 assert(typeof AcceptInputDeviceTransferRequest$ === "object");
 assert(typeof AcceptInputDeviceTransferResponse$ === "object");
 assert(typeof AccountConfiguration$ === "object");
@@ -2183,6 +2197,14 @@ assert(typeof Ac3CodingMode === "object");
 assert(typeof Ac3DrcProfile === "object");
 assert(typeof Ac3LfeFilter === "object");
 assert(typeof Ac3MetadataControl === "object");
+assert(typeof Ac4BitstreamMode === "object");
+assert(typeof Ac4CenterMixLevel === "object");
+assert(typeof Ac4CodingMode === "object");
+assert(typeof Ac4DrcProfile === "object");
+assert(typeof Ac4HeightDownmixGain === "object");
+assert(typeof Ac4HeightDownmixTarget === "object");
+assert(typeof Ac4StereoDownmix === "object");
+assert(typeof Ac4SurroundMixLevel === "object");
 assert(typeof AcceptHeader === "object");
 assert(typeof AccessibilityType === "object");
 assert(typeof AfdSignaling === "object");

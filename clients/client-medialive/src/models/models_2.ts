@@ -18,7 +18,80 @@ import type {
   RouteUpdateRequest,
   SdiSourceMapping,
 } from "./models_0";
-import type { MultiplexProgram, SdiSource } from "./models_1";
+import type {
+  Multiplex,
+  MultiplexProgram,
+  MultiplexProgramPacketIdentifiersMap,
+  MultiplexProgramSettings,
+  MultiplexSettings,
+  SdiSource,
+} from "./models_1";
+
+/**
+ * A request to update a multiplex.
+ * @public
+ */
+export interface UpdateMultiplexRequest {
+  /**
+   * ID of the multiplex to update.
+   * @public
+   */
+  MultiplexId: string | undefined;
+
+  /**
+   * The new settings for a multiplex.
+   * @public
+   */
+  MultiplexSettings?: MultiplexSettings | undefined;
+
+  /**
+   * Name of the multiplex.
+   * @public
+   */
+  Name?: string | undefined;
+
+  /**
+   * Placeholder documentation for MultiplexPacketIdentifiersMapping
+   * @public
+   */
+  PacketIdentifiersMapping?: Record<string, MultiplexProgramPacketIdentifiersMap> | undefined;
+}
+
+/**
+ * Placeholder documentation for UpdateMultiplexResponse
+ * @public
+ */
+export interface UpdateMultiplexResponse {
+  /**
+   * The updated multiplex.
+   * @public
+   */
+  Multiplex?: Multiplex | undefined;
+}
+
+/**
+ * A request to update a program in a multiplex.
+ * @public
+ */
+export interface UpdateMultiplexProgramRequest {
+  /**
+   * The ID of the multiplex of the program to update.
+   * @public
+   */
+  MultiplexId: string | undefined;
+
+  /**
+   * The new settings for a multiplex program.
+   * @public
+   */
+  MultiplexProgramSettings?: MultiplexProgramSettings | undefined;
+
+  /**
+   * The name of the program to update.
+   * @public
+   */
+  ProgramName: string | undefined;
+}
 
 /**
  * Placeholder documentation for UpdateMultiplexProgramResponse

@@ -3,6 +3,33 @@
  * @public
  * @enum
  */
+export const Ac4BitstreamMode = {
+  COMPLETE_MAIN: "COMPLETE_MAIN",
+  EMERGENCY: "EMERGENCY",
+} as const;
+/**
+ * @public
+ */
+export type Ac4BitstreamMode = (typeof Ac4BitstreamMode)[keyof typeof Ac4BitstreamMode];
+
+/**
+ * @public
+ * @enum
+ */
+export const Ac4CodingMode = {
+  CODING_MODE_2_0: "CODING_MODE_2_0",
+  CODING_MODE_5_1: "CODING_MODE_5_1",
+  CODING_MODE_5_1_4: "CODING_MODE_5_1_4",
+} as const;
+/**
+ * @public
+ */
+export type Ac4CodingMode = (typeof Ac4CodingMode)[keyof typeof Ac4CodingMode];
+
+/**
+ * @public
+ * @enum
+ */
 export const DashRoleAudio = {
   ALTERNATE: "ALTERNATE",
   COMMENTARY: "COMMENTARY",
@@ -322,6 +349,110 @@ export const Ac3MetadataControl = {
  * @public
  */
 export type Ac3MetadataControl = (typeof Ac3MetadataControl)[keyof typeof Ac3MetadataControl];
+
+/**
+ * @public
+ * @enum
+ */
+export const Ac4DrcProfile = {
+  AUTO: "AUTO",
+  FILM_LIGHT: "FILM_LIGHT",
+  FILM_STANDARD: "FILM_STANDARD",
+  MUSIC_LIGHT: "MUSIC_LIGHT",
+  MUSIC_STANDARD: "MUSIC_STANDARD",
+  NONE: "NONE",
+  SPEECH: "SPEECH",
+} as const;
+/**
+ * @public
+ */
+export type Ac4DrcProfile = (typeof Ac4DrcProfile)[keyof typeof Ac4DrcProfile];
+
+/**
+ * @public
+ * @enum
+ */
+export const Ac4HeightDownmixGain = {
+  AUTO: "AUTO",
+  GAIN_0_0: "GAIN_0_0",
+  GAIN_MINUS_12_0: "GAIN_MINUS_12_0",
+  GAIN_MINUS_1_5: "GAIN_MINUS_1_5",
+  GAIN_MINUS_3_0: "GAIN_MINUS_3_0",
+  GAIN_MINUS_4_5: "GAIN_MINUS_4_5",
+  GAIN_MINUS_6_0: "GAIN_MINUS_6_0",
+  GAIN_MINUS_9_0: "GAIN_MINUS_9_0",
+  GAIN_MINUS_INF: "GAIN_MINUS_INF",
+} as const;
+/**
+ * @public
+ */
+export type Ac4HeightDownmixGain = (typeof Ac4HeightDownmixGain)[keyof typeof Ac4HeightDownmixGain];
+
+/**
+ * @public
+ * @enum
+ */
+export const Ac4HeightDownmixTarget = {
+  AUTO: "AUTO",
+  FRONT: "FRONT",
+  FRONT_AND_SURROUND: "FRONT_AND_SURROUND",
+  SURROUND: "SURROUND",
+} as const;
+/**
+ * @public
+ */
+export type Ac4HeightDownmixTarget = (typeof Ac4HeightDownmixTarget)[keyof typeof Ac4HeightDownmixTarget];
+
+/**
+ * @public
+ * @enum
+ */
+export const Ac4CenterMixLevel = {
+  AUTO: "AUTO",
+  LEVEL_0_0: "LEVEL_0_0",
+  LEVEL_MINUS_1_5: "LEVEL_MINUS_1_5",
+  LEVEL_MINUS_3_0: "LEVEL_MINUS_3_0",
+  LEVEL_MINUS_4_5: "LEVEL_MINUS_4_5",
+  LEVEL_MINUS_6_0: "LEVEL_MINUS_6_0",
+  LEVEL_PLUS_1_5: "LEVEL_PLUS_1_5",
+  LEVEL_PLUS_3_0: "LEVEL_PLUS_3_0",
+} as const;
+/**
+ * @public
+ */
+export type Ac4CenterMixLevel = (typeof Ac4CenterMixLevel)[keyof typeof Ac4CenterMixLevel];
+
+/**
+ * @public
+ * @enum
+ */
+export const Ac4SurroundMixLevel = {
+  AUTO: "AUTO",
+  LEVEL_0_0: "LEVEL_0_0",
+  LEVEL_MINUS_1_5: "LEVEL_MINUS_1_5",
+  LEVEL_MINUS_3_0: "LEVEL_MINUS_3_0",
+  LEVEL_MINUS_4_5: "LEVEL_MINUS_4_5",
+  LEVEL_MINUS_6_0: "LEVEL_MINUS_6_0",
+  LEVEL_MINUS_INF: "LEVEL_MINUS_INF",
+} as const;
+/**
+ * @public
+ */
+export type Ac4SurroundMixLevel = (typeof Ac4SurroundMixLevel)[keyof typeof Ac4SurroundMixLevel];
+
+/**
+ * @public
+ * @enum
+ */
+export const Ac4StereoDownmix = {
+  AUTO: "AUTO",
+  LO_RO: "LO_RO",
+  LT_RT: "LT_RT",
+} as const;
+/**
+ * @public
+ */
+export type Ac4StereoDownmix = (typeof Ac4StereoDownmix)[keyof typeof Ac4StereoDownmix];
 
 /**
  * @public

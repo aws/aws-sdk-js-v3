@@ -17,6 +17,14 @@ import type {
   Ac3DrcProfile,
   Ac3LfeFilter,
   Ac3MetadataControl,
+  Ac4BitstreamMode,
+  Ac4CenterMixLevel,
+  Ac4CodingMode,
+  Ac4DrcProfile,
+  Ac4HeightDownmixGain,
+  Ac4HeightDownmixTarget,
+  Ac4StereoDownmix,
+  Ac4SurroundMixLevel,
   AccessibilityType,
   AfdSignaling,
   Algorithm,
@@ -39,8 +47,6 @@ import type {
   Av1SpatialAq,
   Av1TemporalAq,
   Av1TimecodeInsertionBehavior,
-  BandwidthReductionFilterStrength,
-  BandwidthReductionPostFilterSharpening,
   BurnInAlignment,
   BurnInBackgroundColor,
   BurnInDestinationSubtitleRows,
@@ -266,8 +272,6 @@ import type {
   SmoothGroupTimestampOffsetMode,
   Smpte2038DataPreference,
   SrtEncryptionType,
-  TemporalFilterPostFilterSharpening,
-  TemporalFilterStrength,
   ThumbnailType,
   TimecodeBurninFontSize,
   TimecodeBurninPosition,
@@ -278,6 +282,43 @@ import type {
   WavCodingMode,
   WebvttDestinationStyleControl,
 } from "./enums";
+
+/**
+ * The bed of an AC-4 presentation: the channel-based audio the program is built on. Its coding mode sets the number
+ * and arrangement of channels, and its bitstream mode indicates the audio service the program carries.
+ * @public
+ */
+export interface Ac4Bed {
+  /**
+   * The bitstream mode, which indicates the audio service the program carries, such as a complete main program.
+   * @public
+   */
+  BitstreamMode?: Ac4BitstreamMode | undefined;
+
+  /**
+   * AC-4 coding mode. Determines the number of output channels.
+   * @public
+   */
+  CodingMode?: Ac4CodingMode | undefined;
+}
+
+/**
+ * A single AC-4 presentation: a complete audio program that a playback device renders, built on a bed.
+ * @public
+ */
+export interface Ac4Presentation {
+  /**
+   * The bed (channel program) this presentation selects for playback.
+   * @public
+   */
+  Bed?: Ac4Bed | undefined;
+
+  /**
+   * The presentation name.
+   * @public
+   */
+  Name?: string | undefined;
+}
 
 /**
  * Reference to an OutputDestination ID defined in the channel
@@ -634,6 +675,99 @@ export interface Ac3Settings {
 }
 
 /**
+ * Ac4 Settings
+ * @public
+ */
+export interface Ac4Settings {
+  /**
+   * Average bitrate in bits/second. A single bitrate is shared across all presentations and must be valid for each
+   * presentation's coding mode. Leave blank to use the default bitrate for your configuration.
+   * @public
+   */
+  Bitrate?: number | undefined;
+
+  /**
+   * Maximum gain that a decoder may apply for dialogue enhancement, in dB.
+   * @public
+   */
+  DialogueEnhancementMaxGain?: number | undefined;
+
+  /**
+   * Dolby dynamic range compression profile presented to flat-panel-TV playback devices.
+   * @public
+   */
+  DynamicRangeCompressionFlatPanelTv?: Ac4DrcProfile | undefined;
+
+  /**
+   * Dolby dynamic range compression profile presented to home-theater playback devices.
+   * @public
+   */
+  DynamicRangeCompressionHomeTheater?: Ac4DrcProfile | undefined;
+
+  /**
+   * Dolby dynamic range compression profile presented to portable-headphone playback devices.
+   * @public
+   */
+  DynamicRangeCompressionPortableHeadphones?: Ac4DrcProfile | undefined;
+
+  /**
+   * Dolby dynamic range compression profile presented to portable-speaker playback devices.
+   * @public
+   */
+  DynamicRangeCompressionPortableSpeakers?: Ac4DrcProfile | undefined;
+
+  /**
+   * Attenuation applied to the height channels when they are folded down, in dB.
+   * @public
+   */
+  HeightDownmixGain?: Ac4HeightDownmixGain | undefined;
+
+  /**
+   * Selects which channels the height content is folded into when downmixing.
+   * @public
+   */
+  HeightDownmixTarget?: Ac4HeightDownmixTarget | undefined;
+
+  /**
+   * Left only/Right only center mix level, in dB.
+   * @public
+   */
+  LoRoCenterMixLevel?: Ac4CenterMixLevel | undefined;
+
+  /**
+   * Left only/Right only surround mix level, in dB.
+   * @public
+   */
+  LoRoSurroundMixLevel?: Ac4SurroundMixLevel | undefined;
+
+  /**
+   * Left total/Right total center mix level, in dB.
+   * @public
+   */
+  LtRtCenterMixLevel?: Ac4CenterMixLevel | undefined;
+
+  /**
+   * Left total/Right total surround mix level, in dB.
+   * @public
+   */
+  LtRtSurroundMixLevel?: Ac4SurroundMixLevel | undefined;
+
+  /**
+   * The AC-4 presentations. A presentation is the complete audio program that playback devices render; it is built
+   * on a bed, the program's channel-based audio whose coding mode determines the number and arrangement of channels.
+   * Exactly one presentation is supported.
+   * @public
+   */
+  Presentations?: Ac4Presentation[] | undefined;
+
+  /**
+   * Preferred stereo downmix mode.
+   * @public
+   */
+  StereoDownmix?: Ac4StereoDownmix | undefined;
+}
+
+/**
  * Eac3 Atmos Settings
  * @public
  */
@@ -913,6 +1047,12 @@ export interface AudioCodecSettings {
    * @public
    */
   WavSettings?: WavSettings | undefined;
+
+  /**
+   * Ac4 Settings
+   * @public
+   */
+  Ac4Settings?: Ac4Settings | undefined;
 }
 
 /**
@@ -6238,6 +6378,13 @@ export interface CmafIngestOutputSettings {
    * @public
    */
   NameModifier?: string | undefined;
+
+  /**
+   * Identifies the switching set (alternative encodings of the same content) that this output belongs to. Outputs that share an ID must
+   * conform to the CMAF switching set constraints.
+   * @public
+   */
+  SwitchingSetId?: string | undefined;
 }
 
 /**
@@ -10367,93 +10514,4 @@ export interface H264ColorSpaceSettings {
    * @public
    */
   Rec709Settings?: Rec709Settings | undefined;
-}
-
-/**
- * Bandwidth Reduction Filter Settings
- * @public
- */
-export interface BandwidthReductionFilterSettings {
-  /**
-   * Configures the sharpening control, which is available when the bandwidth reduction filter is enabled. This
-   * control sharpens edges and contours, which produces a specific artistic effect that you might want.
-   *
-   * We recommend that you test each of the values (including DISABLED) to observe the sharpening effect on the
-   * content.
-   * @public
-   */
-  PostFilterSharpening?: BandwidthReductionPostFilterSharpening | undefined;
-
-  /**
-   * Enables the bandwidth reduction filter. The filter strengths range from 1 to 4. We recommend that you always
-   * enable this filter and use AUTO, to let MediaLive apply the optimum filtering for the context.
-   * @public
-   */
-  Strength?: BandwidthReductionFilterStrength | undefined;
-}
-
-/**
- * Temporal Filter Settings
- * @public
- */
-export interface TemporalFilterSettings {
-  /**
-   * If you enable this filter, the results are the following:
-   * - If the source content is noisy (it contains excessive digital artifacts), the filter cleans up the source.
-   * - If the source content is already clean, the filter tends to decrease the bitrate, especially when the rate control mode is QVBR.
-   * @public
-   */
-  PostFilterSharpening?: TemporalFilterPostFilterSharpening | undefined;
-
-  /**
-   * Choose a filter strength. We recommend a strength of 1 or 2. A higher strength might take out good information, resulting in an image
-   * that is overly soft.
-   * @public
-   */
-  Strength?: TemporalFilterStrength | undefined;
-}
-
-/**
- * H264 Filter Settings
- * @public
- */
-export interface H264FilterSettings {
-  /**
-   * Temporal Filter Settings
-   * @public
-   */
-  TemporalFilterSettings?: TemporalFilterSettings | undefined;
-
-  /**
-   * Bandwidth Reduction Filter Settings
-   * @public
-   */
-  BandwidthReductionFilterSettings?: BandwidthReductionFilterSettings | undefined;
-
-  /**
-   * System-managed filter selection. Resolves to the perceptual filter at strength 1 where the codec
-   * is eligible (AV1 and H.265 unconditionally; H.264 only at enhanced_quality), and to no filter
-   * otherwise. An empty / undefined filter_settings_choice is treated as "auto".
-   *
-   * Carries no body (extends EmptySettings, which sets additionalProperties: false), mirroring the
-   * ColorSpacePassthroughSettings empty-settings pattern.
-   * @public
-   */
-  AutoFilterSettings?: AutoFilterSettings | undefined;
-
-  /**
-   * Explicitly disables the video filter. This is the customer opt-out: a video description set to
-   * "none" never has a filter applied and is never overridden by the system-managed "auto" default.
-   *
-   * Carries no body (extends EmptySettings, which sets additionalProperties: false), mirroring the
-   * ColorSpacePassthroughSettings empty-settings pattern.
-   * @public
-   */
-  NoneFilterSettings?: NoneFilterSettings | undefined;
-
-  /**
-   * Perceptual Filter Settings
-   * @public
-   */
-  PerceptualFilterSettings?: PerceptualFilterSettings | undefined;
 }

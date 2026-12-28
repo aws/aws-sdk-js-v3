@@ -6,6 +6,8 @@ import type {
   AfdSignaling,
   Algorithm,
   AvailBlankingState,
+  BandwidthReductionFilterStrength,
+  BandwidthReductionPostFilterSharpening,
   BlackoutSlateNetworkEndBlackout,
   BlackoutSlateState,
   ChannelClass,
@@ -119,6 +121,8 @@ import type {
   SdiSourceType,
   SignalMapMonitorDeploymentStatus,
   SignalMapStatus,
+  TemporalFilterPostFilterSharpening,
+  TemporalFilterStrength,
   ThumbnailState,
   TimecodeConfigSource,
   VideoDescriptionRespondToAfd,
@@ -129,7 +133,6 @@ import type {
   AudioFeedInput,
   AutoFilterSettings,
   Av1Settings,
-  BandwidthReductionFilterSettings,
   BatchFailedResultModel,
   BatchSuccessfulResultModel,
   CaptionDescription,
@@ -156,7 +159,6 @@ import type {
   EventBridgeRuleTemplateTarget,
   FrameCaptureSettings,
   H264ColorSpaceSettings,
-  H264FilterSettings,
   Hdr10Settings,
   Hlg2020Settings,
   Input,
@@ -219,12 +221,100 @@ import type {
   Smpte2110ReceiverGroupSettings,
   SrtCallerSourceRequest,
   SrtSettings,
-  TemporalFilterSettings,
   ThumbnailDetail,
   TimecodeBurninSettings,
   TransferringInputDeviceSummary,
   VpcOutputSettingsDescription,
 } from "./models_0";
+
+/**
+ * Bandwidth Reduction Filter Settings
+ * @public
+ */
+export interface BandwidthReductionFilterSettings {
+  /**
+   * Configures the sharpening control, which is available when the bandwidth reduction filter is enabled. This
+   * control sharpens edges and contours, which produces a specific artistic effect that you might want.
+   *
+   * We recommend that you test each of the values (including DISABLED) to observe the sharpening effect on the
+   * content.
+   * @public
+   */
+  PostFilterSharpening?: BandwidthReductionPostFilterSharpening | undefined;
+
+  /**
+   * Enables the bandwidth reduction filter. The filter strengths range from 1 to 4. We recommend that you always
+   * enable this filter and use AUTO, to let MediaLive apply the optimum filtering for the context.
+   * @public
+   */
+  Strength?: BandwidthReductionFilterStrength | undefined;
+}
+
+/**
+ * Temporal Filter Settings
+ * @public
+ */
+export interface TemporalFilterSettings {
+  /**
+   * If you enable this filter, the results are the following:
+   * - If the source content is noisy (it contains excessive digital artifacts), the filter cleans up the source.
+   * - If the source content is already clean, the filter tends to decrease the bitrate, especially when the rate control mode is QVBR.
+   * @public
+   */
+  PostFilterSharpening?: TemporalFilterPostFilterSharpening | undefined;
+
+  /**
+   * Choose a filter strength. We recommend a strength of 1 or 2. A higher strength might take out good information, resulting in an image
+   * that is overly soft.
+   * @public
+   */
+  Strength?: TemporalFilterStrength | undefined;
+}
+
+/**
+ * H264 Filter Settings
+ * @public
+ */
+export interface H264FilterSettings {
+  /**
+   * Temporal Filter Settings
+   * @public
+   */
+  TemporalFilterSettings?: TemporalFilterSettings | undefined;
+
+  /**
+   * Bandwidth Reduction Filter Settings
+   * @public
+   */
+  BandwidthReductionFilterSettings?: BandwidthReductionFilterSettings | undefined;
+
+  /**
+   * System-managed filter selection. Resolves to the perceptual filter at strength 1 where the codec
+   * is eligible (AV1 and H.265 unconditionally; H.264 only at enhanced_quality), and to no filter
+   * otherwise. An empty / undefined filter_settings_choice is treated as "auto".
+   *
+   * Carries no body (extends EmptySettings, which sets additionalProperties: false), mirroring the
+   * ColorSpacePassthroughSettings empty-settings pattern.
+   * @public
+   */
+  AutoFilterSettings?: AutoFilterSettings | undefined;
+
+  /**
+   * Explicitly disables the video filter. This is the customer opt-out: a video description set to
+   * "none" never has a filter applied and is never overridden by the system-managed "auto" default.
+   *
+   * Carries no body (extends EmptySettings, which sets additionalProperties: false), mirroring the
+   * ColorSpacePassthroughSettings empty-settings pattern.
+   * @public
+   */
+  NoneFilterSettings?: NoneFilterSettings | undefined;
+
+  /**
+   * Perceptual Filter Settings
+   * @public
+   */
+  PerceptualFilterSettings?: PerceptualFilterSettings | undefined;
+}
 
 /**
  * H264 Settings
@@ -10887,70 +10977,4 @@ export interface UpdateInputSecurityGroupResponse {
    * @public
    */
   SecurityGroup?: InputSecurityGroup | undefined;
-}
-
-/**
- * A request to update a multiplex.
- * @public
- */
-export interface UpdateMultiplexRequest {
-  /**
-   * ID of the multiplex to update.
-   * @public
-   */
-  MultiplexId: string | undefined;
-
-  /**
-   * The new settings for a multiplex.
-   * @public
-   */
-  MultiplexSettings?: MultiplexSettings | undefined;
-
-  /**
-   * Name of the multiplex.
-   * @public
-   */
-  Name?: string | undefined;
-
-  /**
-   * Placeholder documentation for MultiplexPacketIdentifiersMapping
-   * @public
-   */
-  PacketIdentifiersMapping?: Record<string, MultiplexProgramPacketIdentifiersMap> | undefined;
-}
-
-/**
- * Placeholder documentation for UpdateMultiplexResponse
- * @public
- */
-export interface UpdateMultiplexResponse {
-  /**
-   * The updated multiplex.
-   * @public
-   */
-  Multiplex?: Multiplex | undefined;
-}
-
-/**
- * A request to update a program in a multiplex.
- * @public
- */
-export interface UpdateMultiplexProgramRequest {
-  /**
-   * The ID of the multiplex of the program to update.
-   * @public
-   */
-  MultiplexId: string | undefined;
-
-  /**
-   * The new settings for a multiplex program.
-   * @public
-   */
-  MultiplexProgramSettings?: MultiplexProgramSettings | undefined;
-
-  /**
-   * The name of the program to update.
-   * @public
-   */
-  ProgramName: string | undefined;
 }
