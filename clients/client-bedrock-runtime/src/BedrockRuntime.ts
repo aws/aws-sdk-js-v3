@@ -2,9 +2,9 @@
 import { createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
-  Paginator,
 } from "@smithy/types";
 
 import { BedrockRuntimeClient } from "./BedrockRuntimeClient";
@@ -283,7 +283,7 @@ export interface BedrockRuntime {
   paginateListAsyncInvokes(
     args?: ListAsyncInvokesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListAsyncInvokesCommandOutput>;
+  ): ItemsPaginator<ListAsyncInvokesCommandOutput, NonNullable<ListAsyncInvokesCommandOutput["asyncInvokeSummaries"]>[number]>;
 }
 
 /**

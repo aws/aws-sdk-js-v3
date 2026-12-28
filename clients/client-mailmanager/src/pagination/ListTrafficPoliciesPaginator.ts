@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListTrafficPoliciesCommand,
@@ -17,8 +17,9 @@ export const paginateListTrafficPolicies: (
   config: MailManagerPaginationConfiguration,
   input: ListTrafficPoliciesCommandInput,
   ...rest: any[]
-) => Paginator<ListTrafficPoliciesCommandOutput> = createPaginator<
+) => ItemsPaginator<ListTrafficPoliciesCommandOutput, NonNullable<ListTrafficPoliciesCommandOutput["TrafficPolicies"]>[number]> = createPaginator<
   MailManagerPaginationConfiguration,
   ListTrafficPoliciesCommandInput,
-  ListTrafficPoliciesCommandOutput
->(MailManagerClient, ListTrafficPoliciesCommand, "NextToken", "NextToken", "PageSize");
+  ListTrafficPoliciesCommandOutput,
+  NonNullable<ListTrafficPoliciesCommandOutput["TrafficPolicies"]>[number]
+>(MailManagerClient, ListTrafficPoliciesCommand, "NextToken", "NextToken", "PageSize", "TrafficPolicies");

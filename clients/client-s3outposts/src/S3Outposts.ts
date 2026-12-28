@@ -2,9 +2,9 @@
 import { createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
-  Paginator,
 } from "@smithy/types";
 
 import {
@@ -154,7 +154,7 @@ export interface S3Outposts {
   paginateListEndpoints(
     args?: ListEndpointsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListEndpointsCommandOutput>;
+  ): ItemsPaginator<ListEndpointsCommandOutput, NonNullable<ListEndpointsCommandOutput["Endpoints"]>[number]>;
 
   /**
    * @see {@link ListOutpostsWithS3Command}
@@ -165,7 +165,7 @@ export interface S3Outposts {
   paginateListOutpostsWithS3(
     args?: ListOutpostsWithS3CommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListOutpostsWithS3CommandOutput>;
+  ): ItemsPaginator<ListOutpostsWithS3CommandOutput, NonNullable<ListOutpostsWithS3CommandOutput["Outposts"]>[number]>;
 
   /**
    * @see {@link ListSharedEndpointsCommand}
@@ -176,7 +176,7 @@ export interface S3Outposts {
   paginateListSharedEndpoints(
     args: ListSharedEndpointsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListSharedEndpointsCommandOutput>;
+  ): ItemsPaginator<ListSharedEndpointsCommandOutput, NonNullable<ListSharedEndpointsCommandOutput["Endpoints"]>[number]>;
 }
 
 /**

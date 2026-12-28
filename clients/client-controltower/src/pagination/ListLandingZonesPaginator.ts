@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListLandingZonesCommand,
@@ -17,8 +17,9 @@ export const paginateListLandingZones: (
   config: ControlTowerPaginationConfiguration,
   input: ListLandingZonesCommandInput,
   ...rest: any[]
-) => Paginator<ListLandingZonesCommandOutput> = createPaginator<
+) => ItemsPaginator<ListLandingZonesCommandOutput, NonNullable<ListLandingZonesCommandOutput["landingZones"]>[number]> = createPaginator<
   ControlTowerPaginationConfiguration,
   ListLandingZonesCommandInput,
-  ListLandingZonesCommandOutput
->(ControlTowerClient, ListLandingZonesCommand, "nextToken", "nextToken", "maxResults");
+  ListLandingZonesCommandOutput,
+  NonNullable<ListLandingZonesCommandOutput["landingZones"]>[number]
+>(ControlTowerClient, ListLandingZonesCommand, "nextToken", "nextToken", "maxResults", "landingZones");

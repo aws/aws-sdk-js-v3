@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import { CloudTrailClient } from "../CloudTrailClient";
 import {
@@ -17,8 +17,9 @@ export const paginateListImportFailures: (
   config: CloudTrailPaginationConfiguration,
   input: ListImportFailuresCommandInput,
   ...rest: any[]
-) => Paginator<ListImportFailuresCommandOutput> = createPaginator<
+) => ItemsPaginator<ListImportFailuresCommandOutput, NonNullable<ListImportFailuresCommandOutput["Failures"]>[number]> = createPaginator<
   CloudTrailPaginationConfiguration,
   ListImportFailuresCommandInput,
-  ListImportFailuresCommandOutput
->(CloudTrailClient, ListImportFailuresCommand, "NextToken", "NextToken", "MaxResults");
+  ListImportFailuresCommandOutput,
+  NonNullable<ListImportFailuresCommandOutput["Failures"]>[number]
+>(CloudTrailClient, ListImportFailuresCommand, "NextToken", "NextToken", "MaxResults", "Failures");

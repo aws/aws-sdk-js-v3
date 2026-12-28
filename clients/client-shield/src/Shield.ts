@@ -2,6 +2,7 @@
 import { createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
   Paginator,
@@ -883,7 +884,7 @@ export interface Shield {
   paginateListAttacks(
     args?: ListAttacksCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListAttacksCommandOutput>;
+  ): ItemsPaginator<ListAttacksCommandOutput, NonNullable<ListAttacksCommandOutput["AttackSummaries"]>[number]>;
 
   /**
    * @see {@link ListProtectionGroupsCommand}
@@ -905,7 +906,7 @@ export interface Shield {
   paginateListProtections(
     args?: ListProtectionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListProtectionsCommandOutput>;
+  ): ItemsPaginator<ListProtectionsCommandOutput, NonNullable<ListProtectionsCommandOutput["Protections"]>[number]>;
 
   /**
    * @see {@link ListResourcesInProtectionGroupCommand}

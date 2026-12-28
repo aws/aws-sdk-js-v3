@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import { ACMClient } from "../ACMClient";
 import {
@@ -17,8 +17,9 @@ export const paginateListCertificates: (
   config: ACMPaginationConfiguration,
   input: ListCertificatesCommandInput,
   ...rest: any[]
-) => Paginator<ListCertificatesCommandOutput> = createPaginator<
+) => ItemsPaginator<ListCertificatesCommandOutput, NonNullable<ListCertificatesCommandOutput["CertificateSummaryList"]>[number]> = createPaginator<
   ACMPaginationConfiguration,
   ListCertificatesCommandInput,
-  ListCertificatesCommandOutput
->(ACMClient, ListCertificatesCommand, "NextToken", "NextToken", "MaxItems");
+  ListCertificatesCommandOutput,
+  NonNullable<ListCertificatesCommandOutput["CertificateSummaryList"]>[number]
+>(ACMClient, ListCertificatesCommand, "NextToken", "NextToken", "MaxItems", "CertificateSummaryList");

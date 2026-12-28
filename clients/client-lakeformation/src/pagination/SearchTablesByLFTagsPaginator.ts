@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   SearchTablesByLFTagsCommand,
@@ -17,8 +17,9 @@ export const paginateSearchTablesByLFTags: (
   config: LakeFormationPaginationConfiguration,
   input: SearchTablesByLFTagsCommandInput,
   ...rest: any[]
-) => Paginator<SearchTablesByLFTagsCommandOutput> = createPaginator<
+) => ItemsPaginator<SearchTablesByLFTagsCommandOutput, NonNullable<SearchTablesByLFTagsCommandOutput["TableList"]>[number]> = createPaginator<
   LakeFormationPaginationConfiguration,
   SearchTablesByLFTagsCommandInput,
-  SearchTablesByLFTagsCommandOutput
->(LakeFormationClient, SearchTablesByLFTagsCommand, "NextToken", "NextToken", "MaxResults");
+  SearchTablesByLFTagsCommandOutput,
+  NonNullable<SearchTablesByLFTagsCommandOutput["TableList"]>[number]
+>(LakeFormationClient, SearchTablesByLFTagsCommand, "NextToken", "NextToken", "MaxResults", "TableList");

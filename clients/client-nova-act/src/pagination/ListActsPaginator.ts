@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import { ListActsCommand, ListActsCommandInput, ListActsCommandOutput } from "../commands/ListActsCommand";
 import { NovaActClient } from "../NovaActClient";
@@ -13,8 +13,9 @@ export const paginateListActs: (
   config: NovaActPaginationConfiguration,
   input: ListActsCommandInput,
   ...rest: any[]
-) => Paginator<ListActsCommandOutput> = createPaginator<
+) => ItemsPaginator<ListActsCommandOutput, NonNullable<ListActsCommandOutput["actSummaries"]>[number]> = createPaginator<
   NovaActPaginationConfiguration,
   ListActsCommandInput,
-  ListActsCommandOutput
->(NovaActClient, ListActsCommand, "nextToken", "nextToken", "maxResults");
+  ListActsCommandOutput,
+  NonNullable<ListActsCommandOutput["actSummaries"]>[number]
+>(NovaActClient, ListActsCommand, "nextToken", "nextToken", "maxResults", "actSummaries");

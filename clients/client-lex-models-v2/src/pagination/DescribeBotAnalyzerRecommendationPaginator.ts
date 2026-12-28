@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   DescribeBotAnalyzerRecommendationCommand,
@@ -17,8 +17,9 @@ export const paginateDescribeBotAnalyzerRecommendation: (
   config: LexModelsV2PaginationConfiguration,
   input: DescribeBotAnalyzerRecommendationCommandInput,
   ...rest: any[]
-) => Paginator<DescribeBotAnalyzerRecommendationCommandOutput> = createPaginator<
+) => ItemsPaginator<DescribeBotAnalyzerRecommendationCommandOutput, NonNullable<DescribeBotAnalyzerRecommendationCommandOutput["botAnalyzerRecommendationList"]>[number]> = createPaginator<
   LexModelsV2PaginationConfiguration,
   DescribeBotAnalyzerRecommendationCommandInput,
-  DescribeBotAnalyzerRecommendationCommandOutput
->(LexModelsV2Client, DescribeBotAnalyzerRecommendationCommand, "nextToken", "nextToken", "maxResults");
+  DescribeBotAnalyzerRecommendationCommandOutput,
+  NonNullable<DescribeBotAnalyzerRecommendationCommandOutput["botAnalyzerRecommendationList"]>[number]
+>(LexModelsV2Client, DescribeBotAnalyzerRecommendationCommand, "nextToken", "nextToken", "maxResults", "botAnalyzerRecommendationList");

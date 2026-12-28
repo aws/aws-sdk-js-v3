@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import { CodeGuruSecurityClient } from "../CodeGuruSecurityClient";
 import { GetFindingsCommand, GetFindingsCommandInput, GetFindingsCommandOutput } from "../commands/GetFindingsCommand";
@@ -13,8 +13,9 @@ export const paginateGetFindings: (
   config: CodeGuruSecurityPaginationConfiguration,
   input: GetFindingsCommandInput,
   ...rest: any[]
-) => Paginator<GetFindingsCommandOutput> = createPaginator<
+) => ItemsPaginator<GetFindingsCommandOutput, NonNullable<GetFindingsCommandOutput["findings"]>[number]> = createPaginator<
   CodeGuruSecurityPaginationConfiguration,
   GetFindingsCommandInput,
-  GetFindingsCommandOutput
->(CodeGuruSecurityClient, GetFindingsCommand, "nextToken", "nextToken", "maxResults");
+  GetFindingsCommandOutput,
+  NonNullable<GetFindingsCommandOutput["findings"]>[number]
+>(CodeGuruSecurityClient, GetFindingsCommand, "nextToken", "nextToken", "maxResults", "findings");

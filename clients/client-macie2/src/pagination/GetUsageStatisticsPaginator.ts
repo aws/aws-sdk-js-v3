@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   GetUsageStatisticsCommand,
@@ -17,8 +17,9 @@ export const paginateGetUsageStatistics: (
   config: Macie2PaginationConfiguration,
   input: GetUsageStatisticsCommandInput,
   ...rest: any[]
-) => Paginator<GetUsageStatisticsCommandOutput> = createPaginator<
+) => ItemsPaginator<GetUsageStatisticsCommandOutput, NonNullable<GetUsageStatisticsCommandOutput["records"]>[number]> = createPaginator<
   Macie2PaginationConfiguration,
   GetUsageStatisticsCommandInput,
-  GetUsageStatisticsCommandOutput
->(Macie2Client, GetUsageStatisticsCommand, "nextToken", "nextToken", "maxResults");
+  GetUsageStatisticsCommandOutput,
+  NonNullable<GetUsageStatisticsCommandOutput["records"]>[number]
+>(Macie2Client, GetUsageStatisticsCommand, "nextToken", "nextToken", "maxResults", "records");

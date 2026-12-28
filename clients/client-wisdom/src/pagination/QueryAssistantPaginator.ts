@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   QueryAssistantCommand,
@@ -17,8 +17,9 @@ export const paginateQueryAssistant: (
   config: WisdomPaginationConfiguration,
   input: QueryAssistantCommandInput,
   ...rest: any[]
-) => Paginator<QueryAssistantCommandOutput> = createPaginator<
+) => ItemsPaginator<QueryAssistantCommandOutput, NonNullable<QueryAssistantCommandOutput["results"]>[number]> = createPaginator<
   WisdomPaginationConfiguration,
   QueryAssistantCommandInput,
-  QueryAssistantCommandOutput
->(WisdomClient, QueryAssistantCommand, "nextToken", "nextToken", "maxResults");
+  QueryAssistantCommandOutput,
+  NonNullable<QueryAssistantCommandOutput["results"]>[number]
+>(WisdomClient, QueryAssistantCommand, "nextToken", "nextToken", "maxResults", "results");

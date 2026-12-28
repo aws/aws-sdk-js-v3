@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListPartnersCommand,
@@ -17,8 +17,9 @@ export const paginateListPartners: (
   config: PartnerCentralAccountPaginationConfiguration,
   input: ListPartnersCommandInput,
   ...rest: any[]
-) => Paginator<ListPartnersCommandOutput> = createPaginator<
+) => ItemsPaginator<ListPartnersCommandOutput, NonNullable<ListPartnersCommandOutput["PartnerSummaryList"]>[number]> = createPaginator<
   PartnerCentralAccountPaginationConfiguration,
   ListPartnersCommandInput,
-  ListPartnersCommandOutput
->(PartnerCentralAccountClient, ListPartnersCommand, "NextToken", "NextToken", "");
+  ListPartnersCommandOutput,
+  NonNullable<ListPartnersCommandOutput["PartnerSummaryList"]>[number]
+>(PartnerCentralAccountClient, ListPartnersCommand, "NextToken", "NextToken", "", "PartnerSummaryList");

@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   GetBehaviorModelTrainingSummariesCommand,
@@ -17,8 +17,9 @@ export const paginateGetBehaviorModelTrainingSummaries: (
   config: IoTPaginationConfiguration,
   input: GetBehaviorModelTrainingSummariesCommandInput,
   ...rest: any[]
-) => Paginator<GetBehaviorModelTrainingSummariesCommandOutput> = createPaginator<
+) => ItemsPaginator<GetBehaviorModelTrainingSummariesCommandOutput, NonNullable<GetBehaviorModelTrainingSummariesCommandOutput["summaries"]>[number]> = createPaginator<
   IoTPaginationConfiguration,
   GetBehaviorModelTrainingSummariesCommandInput,
-  GetBehaviorModelTrainingSummariesCommandOutput
->(IoTClient, GetBehaviorModelTrainingSummariesCommand, "nextToken", "nextToken", "maxResults");
+  GetBehaviorModelTrainingSummariesCommandOutput,
+  NonNullable<GetBehaviorModelTrainingSummariesCommandOutput["summaries"]>[number]
+>(IoTClient, GetBehaviorModelTrainingSummariesCommand, "nextToken", "nextToken", "maxResults", "summaries");

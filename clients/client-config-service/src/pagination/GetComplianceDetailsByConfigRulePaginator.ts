@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   GetComplianceDetailsByConfigRuleCommand,
@@ -17,8 +17,9 @@ export const paginateGetComplianceDetailsByConfigRule: (
   config: ConfigServicePaginationConfiguration,
   input: GetComplianceDetailsByConfigRuleCommandInput,
   ...rest: any[]
-) => Paginator<GetComplianceDetailsByConfigRuleCommandOutput> = createPaginator<
+) => ItemsPaginator<GetComplianceDetailsByConfigRuleCommandOutput, NonNullable<GetComplianceDetailsByConfigRuleCommandOutput["EvaluationResults"]>[number]> = createPaginator<
   ConfigServicePaginationConfiguration,
   GetComplianceDetailsByConfigRuleCommandInput,
-  GetComplianceDetailsByConfigRuleCommandOutput
->(ConfigServiceClient, GetComplianceDetailsByConfigRuleCommand, "NextToken", "NextToken", "Limit");
+  GetComplianceDetailsByConfigRuleCommandOutput,
+  NonNullable<GetComplianceDetailsByConfigRuleCommandOutput["EvaluationResults"]>[number]
+>(ConfigServiceClient, GetComplianceDetailsByConfigRuleCommand, "NextToken", "NextToken", "Limit", "EvaluationResults");

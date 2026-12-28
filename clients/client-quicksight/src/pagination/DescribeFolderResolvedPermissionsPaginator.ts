@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   DescribeFolderResolvedPermissionsCommand,
@@ -17,8 +17,9 @@ export const paginateDescribeFolderResolvedPermissions: (
   config: QuickSightPaginationConfiguration,
   input: DescribeFolderResolvedPermissionsCommandInput,
   ...rest: any[]
-) => Paginator<DescribeFolderResolvedPermissionsCommandOutput> = createPaginator<
+) => ItemsPaginator<DescribeFolderResolvedPermissionsCommandOutput, NonNullable<DescribeFolderResolvedPermissionsCommandOutput["Permissions"]>[number]> = createPaginator<
   QuickSightPaginationConfiguration,
   DescribeFolderResolvedPermissionsCommandInput,
-  DescribeFolderResolvedPermissionsCommandOutput
->(QuickSightClient, DescribeFolderResolvedPermissionsCommand, "NextToken", "NextToken", "MaxResults");
+  DescribeFolderResolvedPermissionsCommandOutput,
+  NonNullable<DescribeFolderResolvedPermissionsCommandOutput["Permissions"]>[number]
+>(QuickSightClient, DescribeFolderResolvedPermissionsCommand, "NextToken", "NextToken", "MaxResults", "Permissions");

@@ -2,6 +2,7 @@
 import { createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
   Paginator,
@@ -411,7 +412,7 @@ export interface PI {
   paginateListPerformanceAnalysisReportRecommendations(
     args: ListPerformanceAnalysisReportRecommendationsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListPerformanceAnalysisReportRecommendationsCommandOutput>;
+  ): ItemsPaginator<ListPerformanceAnalysisReportRecommendationsCommandOutput, NonNullable<ListPerformanceAnalysisReportRecommendationsCommandOutput["Recommendations"]>[number]>;
 
   /**
    * @see {@link ListPerformanceAnalysisReportsCommand}

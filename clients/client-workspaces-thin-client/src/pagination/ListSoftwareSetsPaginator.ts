@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListSoftwareSetsCommand,
@@ -17,8 +17,9 @@ export const paginateListSoftwareSets: (
   config: WorkSpacesThinClientPaginationConfiguration,
   input: ListSoftwareSetsCommandInput,
   ...rest: any[]
-) => Paginator<ListSoftwareSetsCommandOutput> = createPaginator<
+) => ItemsPaginator<ListSoftwareSetsCommandOutput, NonNullable<ListSoftwareSetsCommandOutput["softwareSets"]>[number]> = createPaginator<
   WorkSpacesThinClientPaginationConfiguration,
   ListSoftwareSetsCommandInput,
-  ListSoftwareSetsCommandOutput
->(WorkSpacesThinClientClient, ListSoftwareSetsCommand, "nextToken", "nextToken", "maxResults");
+  ListSoftwareSetsCommandOutput,
+  NonNullable<ListSoftwareSetsCommandOutput["softwareSets"]>[number]
+>(WorkSpacesThinClientClient, ListSoftwareSetsCommand, "nextToken", "nextToken", "maxResults", "softwareSets");

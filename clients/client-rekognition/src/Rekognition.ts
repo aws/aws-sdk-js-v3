@@ -2,6 +2,7 @@
 import { type WaiterResult, createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
   Paginator,
@@ -1797,7 +1798,7 @@ export interface Rekognition {
   paginateDescribeProjects(
     args?: DescribeProjectsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeProjectsCommandOutput>;
+  ): ItemsPaginator<DescribeProjectsCommandOutput, NonNullable<DescribeProjectsCommandOutput["ProjectDescriptions"]>[number]>;
 
   /**
    * @see {@link DescribeProjectVersionsCommand}
@@ -1808,7 +1809,7 @@ export interface Rekognition {
   paginateDescribeProjectVersions(
     args: DescribeProjectVersionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeProjectVersionsCommandOutput>;
+  ): ItemsPaginator<DescribeProjectVersionsCommandOutput, NonNullable<DescribeProjectVersionsCommandOutput["ProjectVersionDescriptions"]>[number]>;
 
   /**
    * @see {@link GetCelebrityRecognitionCommand}
@@ -1907,7 +1908,7 @@ export interface Rekognition {
   paginateListCollections(
     args?: ListCollectionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListCollectionsCommandOutput>;
+  ): ItemsPaginator<ListCollectionsCommandOutput, NonNullable<ListCollectionsCommandOutput["CollectionIds"]>[number]>;
 
   /**
    * @see {@link ListDatasetEntriesCommand}
@@ -1918,7 +1919,7 @@ export interface Rekognition {
   paginateListDatasetEntries(
     args: ListDatasetEntriesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListDatasetEntriesCommandOutput>;
+  ): ItemsPaginator<ListDatasetEntriesCommandOutput, NonNullable<ListDatasetEntriesCommandOutput["DatasetEntries"]>[number]>;
 
   /**
    * @see {@link ListDatasetLabelsCommand}
@@ -1929,7 +1930,7 @@ export interface Rekognition {
   paginateListDatasetLabels(
     args: ListDatasetLabelsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListDatasetLabelsCommandOutput>;
+  ): ItemsPaginator<ListDatasetLabelsCommandOutput, NonNullable<ListDatasetLabelsCommandOutput["DatasetLabelDescriptions"]>[number]>;
 
   /**
    * @see {@link ListFacesCommand}
@@ -1940,7 +1941,7 @@ export interface Rekognition {
   paginateListFaces(
     args: ListFacesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListFacesCommandOutput>;
+  ): ItemsPaginator<ListFacesCommandOutput, NonNullable<ListFacesCommandOutput["Faces"]>[number]>;
 
   /**
    * @see {@link ListMediaAnalysisJobsCommand}
@@ -1962,7 +1963,7 @@ export interface Rekognition {
   paginateListProjectPolicies(
     args: ListProjectPoliciesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListProjectPoliciesCommandOutput>;
+  ): ItemsPaginator<ListProjectPoliciesCommandOutput, NonNullable<ListProjectPoliciesCommandOutput["ProjectPolicies"]>[number]>;
 
   /**
    * @see {@link ListStreamProcessorsCommand}
@@ -1984,7 +1985,7 @@ export interface Rekognition {
   paginateListUsers(
     args: ListUsersCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListUsersCommandOutput>;
+  ): ItemsPaginator<ListUsersCommandOutput, NonNullable<ListUsersCommandOutput["Users"]>[number]>;
 
   /**
    * @see {@link DescribeProjectVersionsCommand}

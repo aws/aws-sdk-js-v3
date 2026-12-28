@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListWorkflowVersionsCommand,
@@ -17,8 +17,9 @@ export const paginateListWorkflowVersions: (
   config: MWAAServerlessPaginationConfiguration,
   input: ListWorkflowVersionsCommandInput,
   ...rest: any[]
-) => Paginator<ListWorkflowVersionsCommandOutput> = createPaginator<
+) => ItemsPaginator<ListWorkflowVersionsCommandOutput, NonNullable<ListWorkflowVersionsCommandOutput["WorkflowVersions"]>[number]> = createPaginator<
   MWAAServerlessPaginationConfiguration,
   ListWorkflowVersionsCommandInput,
-  ListWorkflowVersionsCommandOutput
->(MWAAServerlessClient, ListWorkflowVersionsCommand, "NextToken", "NextToken", "MaxResults");
+  ListWorkflowVersionsCommandOutput,
+  NonNullable<ListWorkflowVersionsCommandOutput["WorkflowVersions"]>[number]
+>(MWAAServerlessClient, ListWorkflowVersionsCommand, "NextToken", "NextToken", "MaxResults", "WorkflowVersions");

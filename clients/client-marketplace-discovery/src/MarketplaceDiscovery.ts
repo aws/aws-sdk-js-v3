@@ -2,9 +2,9 @@
 import { createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
-  Paginator,
 } from "@smithy/types";
 
 import {
@@ -74,6 +74,7 @@ import {
   SearchListingsCommand,
 } from "./commands/SearchListingsCommand";
 import { MarketplaceDiscoveryClient } from "./MarketplaceDiscoveryClient";
+import type { SearchFacetType } from "./models/enums";
 import { paginateGetOfferTerms } from "./pagination/GetOfferTermsPaginator";
 import { paginateGetPrincipalOfferTerms } from "./pagination/GetPrincipalOfferTermsPaginator";
 import { paginateListFulfillmentOptions } from "./pagination/ListFulfillmentOptionsPaginator";
@@ -366,7 +367,7 @@ export interface MarketplaceDiscovery {
   paginateGetOfferTerms(
     args: GetOfferTermsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<GetOfferTermsCommandOutput>;
+  ): ItemsPaginator<GetOfferTermsCommandOutput, NonNullable<GetOfferTermsCommandOutput["offerTerms"]>[number]>;
 
   /**
    * @see {@link GetPrincipalOfferTermsCommand}
@@ -377,7 +378,7 @@ export interface MarketplaceDiscovery {
   paginateGetPrincipalOfferTerms(
     args: GetPrincipalOfferTermsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<GetPrincipalOfferTermsCommandOutput>;
+  ): ItemsPaginator<GetPrincipalOfferTermsCommandOutput, NonNullable<GetPrincipalOfferTermsCommandOutput["terms"]>[number]>;
 
   /**
    * @see {@link ListFulfillmentOptionsCommand}
@@ -388,7 +389,7 @@ export interface MarketplaceDiscovery {
   paginateListFulfillmentOptions(
     args: ListFulfillmentOptionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListFulfillmentOptionsCommandOutput>;
+  ): ItemsPaginator<ListFulfillmentOptionsCommandOutput, NonNullable<ListFulfillmentOptionsCommandOutput["fulfillmentOptions"]>[number]>;
 
   /**
    * @see {@link ListListingAttributesCommand}
@@ -399,7 +400,7 @@ export interface MarketplaceDiscovery {
   paginateListListingAttributes(
     args: ListListingAttributesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListListingAttributesCommandOutput>;
+  ): ItemsPaginator<ListListingAttributesCommandOutput, NonNullable<ListListingAttributesCommandOutput["listingAttributes"]>[number]>;
 
   /**
    * @see {@link ListPurchaseOptionsCommand}
@@ -410,7 +411,7 @@ export interface MarketplaceDiscovery {
   paginateListPurchaseOptions(
     args?: ListPurchaseOptionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListPurchaseOptionsCommandOutput>;
+  ): ItemsPaginator<ListPurchaseOptionsCommandOutput, NonNullable<ListPurchaseOptionsCommandOutput["purchaseOptions"]>[number]>;
 
   /**
    * @see {@link SearchFacetsCommand}
@@ -421,7 +422,7 @@ export interface MarketplaceDiscovery {
   paginateSearchFacets(
     args?: SearchFacetsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<SearchFacetsCommandOutput>;
+  ): ItemsPaginator<SearchFacetsCommandOutput, [SearchFacetType, Exclude<NonNullable<SearchFacetsCommandOutput["listingFacets"]>[SearchFacetType], undefined>]>;
 
   /**
    * @see {@link SearchListingsCommand}
@@ -432,7 +433,7 @@ export interface MarketplaceDiscovery {
   paginateSearchListings(
     args?: SearchListingsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<SearchListingsCommandOutput>;
+  ): ItemsPaginator<SearchListingsCommandOutput, NonNullable<SearchListingsCommandOutput["listingSummaries"]>[number]>;
 }
 
 /**

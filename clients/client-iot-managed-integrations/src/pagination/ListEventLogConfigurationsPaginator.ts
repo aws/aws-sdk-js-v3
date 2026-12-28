@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListEventLogConfigurationsCommand,
@@ -17,8 +17,9 @@ export const paginateListEventLogConfigurations: (
   config: IoTManagedIntegrationsPaginationConfiguration,
   input: ListEventLogConfigurationsCommandInput,
   ...rest: any[]
-) => Paginator<ListEventLogConfigurationsCommandOutput> = createPaginator<
+) => ItemsPaginator<ListEventLogConfigurationsCommandOutput, NonNullable<ListEventLogConfigurationsCommandOutput["EventLogConfigurationList"]>[number]> = createPaginator<
   IoTManagedIntegrationsPaginationConfiguration,
   ListEventLogConfigurationsCommandInput,
-  ListEventLogConfigurationsCommandOutput
->(IoTManagedIntegrationsClient, ListEventLogConfigurationsCommand, "NextToken", "NextToken", "MaxResults");
+  ListEventLogConfigurationsCommandOutput,
+  NonNullable<ListEventLogConfigurationsCommandOutput["EventLogConfigurationList"]>[number]
+>(IoTManagedIntegrationsClient, ListEventLogConfigurationsCommand, "NextToken", "NextToken", "MaxResults", "EventLogConfigurationList");

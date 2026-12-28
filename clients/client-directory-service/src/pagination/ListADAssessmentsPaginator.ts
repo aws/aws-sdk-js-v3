@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListADAssessmentsCommand,
@@ -17,8 +17,9 @@ export const paginateListADAssessments: (
   config: DirectoryServicePaginationConfiguration,
   input: ListADAssessmentsCommandInput,
   ...rest: any[]
-) => Paginator<ListADAssessmentsCommandOutput> = createPaginator<
+) => ItemsPaginator<ListADAssessmentsCommandOutput, NonNullable<ListADAssessmentsCommandOutput["Assessments"]>[number]> = createPaginator<
   DirectoryServicePaginationConfiguration,
   ListADAssessmentsCommandInput,
-  ListADAssessmentsCommandOutput
->(DirectoryServiceClient, ListADAssessmentsCommand, "NextToken", "NextToken", "Limit");
+  ListADAssessmentsCommandOutput,
+  NonNullable<ListADAssessmentsCommandOutput["Assessments"]>[number]
+>(DirectoryServiceClient, ListADAssessmentsCommand, "NextToken", "NextToken", "Limit", "Assessments");

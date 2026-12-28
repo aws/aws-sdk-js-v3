@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListDlpSettingsCommand,
@@ -17,8 +17,9 @@ export const paginateListDlpSettings: (
   config: QuickSightPaginationConfiguration,
   input: ListDlpSettingsCommandInput,
   ...rest: any[]
-) => Paginator<ListDlpSettingsCommandOutput> = createPaginator<
+) => ItemsPaginator<ListDlpSettingsCommandOutput, NonNullable<ListDlpSettingsCommandOutput["DlpSettingSummaries"]>[number]> = createPaginator<
   QuickSightPaginationConfiguration,
   ListDlpSettingsCommandInput,
-  ListDlpSettingsCommandOutput
->(QuickSightClient, ListDlpSettingsCommand, "NextToken", "NextToken", "MaxResults");
+  ListDlpSettingsCommandOutput,
+  NonNullable<ListDlpSettingsCommandOutput["DlpSettingSummaries"]>[number]
+>(QuickSightClient, ListDlpSettingsCommand, "NextToken", "NextToken", "MaxResults", "DlpSettingSummaries");

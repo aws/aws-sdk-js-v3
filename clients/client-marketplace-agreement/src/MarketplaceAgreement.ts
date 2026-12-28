@@ -2,9 +2,9 @@
 import { createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
-  Paginator,
 } from "@smithy/types";
 
 import {
@@ -889,7 +889,7 @@ export interface MarketplaceAgreement {
   paginateGetAgreementEntitlements(
     args: GetAgreementEntitlementsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<GetAgreementEntitlementsCommandOutput>;
+  ): ItemsPaginator<GetAgreementEntitlementsCommandOutput, NonNullable<GetAgreementEntitlementsCommandOutput["agreementEntitlements"]>[number]>;
 
   /**
    * @see {@link GetAgreementRequestApprovalPlansCommand}
@@ -900,7 +900,7 @@ export interface MarketplaceAgreement {
   paginateGetAgreementRequestApprovalPlans(
     args: GetAgreementRequestApprovalPlansCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<GetAgreementRequestApprovalPlansCommandOutput>;
+  ): ItemsPaginator<GetAgreementRequestApprovalPlansCommandOutput, NonNullable<GetAgreementRequestApprovalPlansCommandOutput["items"]>[number]>;
 
   /**
    * @see {@link GetAgreementRequestTermsCommand}
@@ -911,7 +911,7 @@ export interface MarketplaceAgreement {
   paginateGetAgreementRequestTerms(
     args: GetAgreementRequestTermsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<GetAgreementRequestTermsCommandOutput>;
+  ): ItemsPaginator<GetAgreementRequestTermsCommandOutput, NonNullable<GetAgreementRequestTermsCommandOutput["terms"]>[number]>;
 
   /**
    * @see {@link GetAgreementTermsCommand}
@@ -922,7 +922,7 @@ export interface MarketplaceAgreement {
   paginateGetAgreementTerms(
     args: GetAgreementTermsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<GetAgreementTermsCommandOutput>;
+  ): ItemsPaginator<GetAgreementTermsCommandOutput, NonNullable<GetAgreementTermsCommandOutput["acceptedTerms"]>[number]>;
 
   /**
    * @see {@link ListAgreementApprovalsCommand}
@@ -933,7 +933,7 @@ export interface MarketplaceAgreement {
   paginateListAgreementApprovals(
     args: ListAgreementApprovalsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListAgreementApprovalsCommandOutput>;
+  ): ItemsPaginator<ListAgreementApprovalsCommandOutput, NonNullable<ListAgreementApprovalsCommandOutput["items"]>[number]>;
 
   /**
    * @see {@link ListAgreementCancellationRequestsCommand}
@@ -944,7 +944,7 @@ export interface MarketplaceAgreement {
   paginateListAgreementCancellationRequests(
     args: ListAgreementCancellationRequestsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListAgreementCancellationRequestsCommandOutput>;
+  ): ItemsPaginator<ListAgreementCancellationRequestsCommandOutput, NonNullable<ListAgreementCancellationRequestsCommandOutput["items"]>[number]>;
 
   /**
    * @see {@link ListAgreementChargesCommand}
@@ -955,7 +955,7 @@ export interface MarketplaceAgreement {
   paginateListAgreementCharges(
     args?: ListAgreementChargesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListAgreementChargesCommandOutput>;
+  ): ItemsPaginator<ListAgreementChargesCommandOutput, NonNullable<ListAgreementChargesCommandOutput["items"]>[number]>;
 
   /**
    * @see {@link ListAgreementInvoiceLineItemsCommand}
@@ -966,7 +966,7 @@ export interface MarketplaceAgreement {
   paginateListAgreementInvoiceLineItems(
     args: ListAgreementInvoiceLineItemsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListAgreementInvoiceLineItemsCommandOutput>;
+  ): ItemsPaginator<ListAgreementInvoiceLineItemsCommandOutput, NonNullable<ListAgreementInvoiceLineItemsCommandOutput["agreementInvoiceLineItemGroupSummaries"]>[number]>;
 
   /**
    * @see {@link ListAgreementPaymentRequestsCommand}
@@ -977,7 +977,7 @@ export interface MarketplaceAgreement {
   paginateListAgreementPaymentRequests(
     args: ListAgreementPaymentRequestsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListAgreementPaymentRequestsCommandOutput>;
+  ): ItemsPaginator<ListAgreementPaymentRequestsCommandOutput, NonNullable<ListAgreementPaymentRequestsCommandOutput["items"]>[number]>;
 
   /**
    * @see {@link ListAgreementRequestsCommand}
@@ -988,7 +988,7 @@ export interface MarketplaceAgreement {
   paginateListAgreementRequests(
     args?: ListAgreementRequestsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListAgreementRequestsCommandOutput>;
+  ): ItemsPaginator<ListAgreementRequestsCommandOutput, NonNullable<ListAgreementRequestsCommandOutput["items"]>[number]>;
 
   /**
    * @see {@link ListBillingAdjustmentRequestsCommand}
@@ -999,7 +999,7 @@ export interface MarketplaceAgreement {
   paginateListBillingAdjustmentRequests(
     args?: ListBillingAdjustmentRequestsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListBillingAdjustmentRequestsCommandOutput>;
+  ): ItemsPaginator<ListBillingAdjustmentRequestsCommandOutput, NonNullable<ListBillingAdjustmentRequestsCommandOutput["items"]>[number]>;
 
   /**
    * @see {@link SearchAgreementsCommand}
@@ -1010,7 +1010,7 @@ export interface MarketplaceAgreement {
   paginateSearchAgreements(
     args?: SearchAgreementsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<SearchAgreementsCommandOutput>;
+  ): ItemsPaginator<SearchAgreementsCommandOutput, NonNullable<SearchAgreementsCommandOutput["agreementViewSummaries"]>[number]>;
 }
 
 /**

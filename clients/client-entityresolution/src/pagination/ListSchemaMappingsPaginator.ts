@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListSchemaMappingsCommand,
@@ -17,8 +17,9 @@ export const paginateListSchemaMappings: (
   config: EntityResolutionPaginationConfiguration,
   input: ListSchemaMappingsCommandInput,
   ...rest: any[]
-) => Paginator<ListSchemaMappingsCommandOutput> = createPaginator<
+) => ItemsPaginator<ListSchemaMappingsCommandOutput, NonNullable<ListSchemaMappingsCommandOutput["schemaList"]>[number]> = createPaginator<
   EntityResolutionPaginationConfiguration,
   ListSchemaMappingsCommandInput,
-  ListSchemaMappingsCommandOutput
->(EntityResolutionClient, ListSchemaMappingsCommand, "nextToken", "nextToken", "maxResults");
+  ListSchemaMappingsCommandOutput,
+  NonNullable<ListSchemaMappingsCommandOutput["schemaList"]>[number]
+>(EntityResolutionClient, ListSchemaMappingsCommand, "nextToken", "nextToken", "maxResults", "schemaList");

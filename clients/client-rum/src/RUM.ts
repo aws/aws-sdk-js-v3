@@ -2,9 +2,9 @@
 import { createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
-  Paginator,
 } from "@smithy/types";
 
 import {
@@ -500,7 +500,7 @@ export interface RUM {
   paginateBatchGetRumMetricDefinitions(
     args: BatchGetRumMetricDefinitionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<BatchGetRumMetricDefinitionsCommandOutput>;
+  ): ItemsPaginator<BatchGetRumMetricDefinitionsCommandOutput, NonNullable<BatchGetRumMetricDefinitionsCommandOutput["MetricDefinitions"]>[number]>;
 
   /**
    * @see {@link GetAppMonitorDataCommand}
@@ -511,7 +511,7 @@ export interface RUM {
   paginateGetAppMonitorData(
     args: GetAppMonitorDataCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<GetAppMonitorDataCommandOutput>;
+  ): ItemsPaginator<GetAppMonitorDataCommandOutput, NonNullable<GetAppMonitorDataCommandOutput["Events"]>[number]>;
 
   /**
    * @see {@link ListAppMonitorsCommand}
@@ -522,7 +522,7 @@ export interface RUM {
   paginateListAppMonitors(
     args?: ListAppMonitorsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListAppMonitorsCommandOutput>;
+  ): ItemsPaginator<ListAppMonitorsCommandOutput, NonNullable<ListAppMonitorsCommandOutput["AppMonitorSummaries"]>[number]>;
 
   /**
    * @see {@link ListRumMetricsDestinationsCommand}
@@ -533,7 +533,7 @@ export interface RUM {
   paginateListRumMetricsDestinations(
     args: ListRumMetricsDestinationsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListRumMetricsDestinationsCommandOutput>;
+  ): ItemsPaginator<ListRumMetricsDestinationsCommandOutput, NonNullable<ListRumMetricsDestinationsCommandOutput["Destinations"]>[number]>;
 }
 
 /**

@@ -2,9 +2,9 @@
 import { createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
-  Paginator,
 } from "@smithy/types";
 
 import { CloudFrontKeyValueStoreClient } from "./CloudFrontKeyValueStoreClient";
@@ -155,7 +155,7 @@ export interface CloudFrontKeyValueStore {
   paginateListKeys(
     args: ListKeysCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListKeysCommandOutput>;
+  ): ItemsPaginator<ListKeysCommandOutput, NonNullable<ListKeysCommandOutput["Items"]>[number]>;
 }
 
 /**

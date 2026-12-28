@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   DescribeTrustStoresCommand,
@@ -17,8 +17,9 @@ export const paginateDescribeTrustStores: (
   config: ElasticLoadBalancingV2PaginationConfiguration,
   input: DescribeTrustStoresCommandInput,
   ...rest: any[]
-) => Paginator<DescribeTrustStoresCommandOutput> = createPaginator<
+) => ItemsPaginator<DescribeTrustStoresCommandOutput, NonNullable<DescribeTrustStoresCommandOutput["TrustStores"]>[number]> = createPaginator<
   ElasticLoadBalancingV2PaginationConfiguration,
   DescribeTrustStoresCommandInput,
-  DescribeTrustStoresCommandOutput
->(ElasticLoadBalancingV2Client, DescribeTrustStoresCommand, "Marker", "NextMarker", "PageSize");
+  DescribeTrustStoresCommandOutput,
+  NonNullable<DescribeTrustStoresCommandOutput["TrustStores"]>[number]
+>(ElasticLoadBalancingV2Client, DescribeTrustStoresCommand, "Marker", "NextMarker", "PageSize", "TrustStores");

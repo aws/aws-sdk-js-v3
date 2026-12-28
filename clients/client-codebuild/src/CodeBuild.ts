@@ -2,6 +2,7 @@
 import { createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
   Paginator,
@@ -1431,7 +1432,7 @@ export interface CodeBuild {
   paginateDescribeCodeCoverages(
     args: DescribeCodeCoveragesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeCodeCoveragesCommandOutput>;
+  ): ItemsPaginator<DescribeCodeCoveragesCommandOutput, NonNullable<DescribeCodeCoveragesCommandOutput["codeCoverages"]>[number]>;
 
   /**
    * @see {@link DescribeTestCasesCommand}
@@ -1442,7 +1443,7 @@ export interface CodeBuild {
   paginateDescribeTestCases(
     args: DescribeTestCasesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeTestCasesCommandOutput>;
+  ): ItemsPaginator<DescribeTestCasesCommandOutput, NonNullable<DescribeTestCasesCommandOutput["testCases"]>[number]>;
 
   /**
    * @see {@link ListBuildBatchesCommand}
@@ -1453,7 +1454,7 @@ export interface CodeBuild {
   paginateListBuildBatches(
     args?: ListBuildBatchesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListBuildBatchesCommandOutput>;
+  ): ItemsPaginator<ListBuildBatchesCommandOutput, NonNullable<ListBuildBatchesCommandOutput["ids"]>[number]>;
 
   /**
    * @see {@link ListBuildBatchesForProjectCommand}
@@ -1464,7 +1465,7 @@ export interface CodeBuild {
   paginateListBuildBatchesForProject(
     args?: ListBuildBatchesForProjectCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListBuildBatchesForProjectCommandOutput>;
+  ): ItemsPaginator<ListBuildBatchesForProjectCommandOutput, NonNullable<ListBuildBatchesForProjectCommandOutput["ids"]>[number]>;
 
   /**
    * @see {@link ListBuildsCommand}
@@ -1475,7 +1476,7 @@ export interface CodeBuild {
   paginateListBuilds(
     args?: ListBuildsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListBuildsCommandOutput>;
+  ): ItemsPaginator<ListBuildsCommandOutput, NonNullable<ListBuildsCommandOutput["ids"]>[number]>;
 
   /**
    * @see {@link ListBuildsForProjectCommand}
@@ -1486,7 +1487,7 @@ export interface CodeBuild {
   paginateListBuildsForProject(
     args: ListBuildsForProjectCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListBuildsForProjectCommandOutput>;
+  ): ItemsPaginator<ListBuildsForProjectCommandOutput, NonNullable<ListBuildsForProjectCommandOutput["ids"]>[number]>;
 
   /**
    * @see {@link ListCommandExecutionsForSandboxCommand}
@@ -1497,7 +1498,7 @@ export interface CodeBuild {
   paginateListCommandExecutionsForSandbox(
     args: ListCommandExecutionsForSandboxCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListCommandExecutionsForSandboxCommandOutput>;
+  ): ItemsPaginator<ListCommandExecutionsForSandboxCommandOutput, NonNullable<ListCommandExecutionsForSandboxCommandOutput["commandExecutions"]>[number]>;
 
   /**
    * @see {@link ListFleetsCommand}
@@ -1519,7 +1520,7 @@ export interface CodeBuild {
   paginateListProjects(
     args?: ListProjectsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListProjectsCommandOutput>;
+  ): ItemsPaginator<ListProjectsCommandOutput, NonNullable<ListProjectsCommandOutput["projects"]>[number]>;
 
   /**
    * @see {@link ListReportGroupsCommand}
@@ -1530,7 +1531,7 @@ export interface CodeBuild {
   paginateListReportGroups(
     args?: ListReportGroupsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListReportGroupsCommandOutput>;
+  ): ItemsPaginator<ListReportGroupsCommandOutput, NonNullable<ListReportGroupsCommandOutput["reportGroups"]>[number]>;
 
   /**
    * @see {@link ListReportsCommand}
@@ -1541,7 +1542,7 @@ export interface CodeBuild {
   paginateListReports(
     args?: ListReportsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListReportsCommandOutput>;
+  ): ItemsPaginator<ListReportsCommandOutput, NonNullable<ListReportsCommandOutput["reports"]>[number]>;
 
   /**
    * @see {@link ListReportsForReportGroupCommand}
@@ -1552,7 +1553,7 @@ export interface CodeBuild {
   paginateListReportsForReportGroup(
     args: ListReportsForReportGroupCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListReportsForReportGroupCommandOutput>;
+  ): ItemsPaginator<ListReportsForReportGroupCommandOutput, NonNullable<ListReportsForReportGroupCommandOutput["reports"]>[number]>;
 
   /**
    * @see {@link ListSandboxesCommand}
@@ -1563,7 +1564,7 @@ export interface CodeBuild {
   paginateListSandboxes(
     args?: ListSandboxesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListSandboxesCommandOutput>;
+  ): ItemsPaginator<ListSandboxesCommandOutput, NonNullable<ListSandboxesCommandOutput["ids"]>[number]>;
 
   /**
    * @see {@link ListSandboxesForProjectCommand}
@@ -1574,7 +1575,7 @@ export interface CodeBuild {
   paginateListSandboxesForProject(
     args: ListSandboxesForProjectCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListSandboxesForProjectCommandOutput>;
+  ): ItemsPaginator<ListSandboxesForProjectCommandOutput, NonNullable<ListSandboxesForProjectCommandOutput["ids"]>[number]>;
 
   /**
    * @see {@link ListSharedProjectsCommand}
@@ -1585,7 +1586,7 @@ export interface CodeBuild {
   paginateListSharedProjects(
     args?: ListSharedProjectsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListSharedProjectsCommandOutput>;
+  ): ItemsPaginator<ListSharedProjectsCommandOutput, NonNullable<ListSharedProjectsCommandOutput["projects"]>[number]>;
 
   /**
    * @see {@link ListSharedReportGroupsCommand}
@@ -1596,7 +1597,7 @@ export interface CodeBuild {
   paginateListSharedReportGroups(
     args?: ListSharedReportGroupsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListSharedReportGroupsCommandOutput>;
+  ): ItemsPaginator<ListSharedReportGroupsCommandOutput, NonNullable<ListSharedReportGroupsCommandOutput["reportGroups"]>[number]>;
 }
 
 /**

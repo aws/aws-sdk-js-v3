@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import { ListRecordsCommand, ListRecordsCommandInput, ListRecordsCommandOutput } from "../commands/ListRecordsCommand";
 import { SageMakerFeatureStoreRuntimeClient } from "../SageMakerFeatureStoreRuntimeClient";
@@ -13,8 +13,9 @@ export const paginateListRecords: (
   config: SageMakerFeatureStoreRuntimePaginationConfiguration,
   input: ListRecordsCommandInput,
   ...rest: any[]
-) => Paginator<ListRecordsCommandOutput> = createPaginator<
+) => ItemsPaginator<ListRecordsCommandOutput, NonNullable<ListRecordsCommandOutput["RecordIdentifiers"]>[number]> = createPaginator<
   SageMakerFeatureStoreRuntimePaginationConfiguration,
   ListRecordsCommandInput,
-  ListRecordsCommandOutput
->(SageMakerFeatureStoreRuntimeClient, ListRecordsCommand, "NextToken", "NextToken", "MaxResults");
+  ListRecordsCommandOutput,
+  NonNullable<ListRecordsCommandOutput["RecordIdentifiers"]>[number]
+>(SageMakerFeatureStoreRuntimeClient, ListRecordsCommand, "NextToken", "NextToken", "MaxResults", "RecordIdentifiers");

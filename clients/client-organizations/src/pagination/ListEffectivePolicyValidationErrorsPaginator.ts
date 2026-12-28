@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListEffectivePolicyValidationErrorsCommand,
@@ -17,8 +17,9 @@ export const paginateListEffectivePolicyValidationErrors: (
   config: OrganizationsPaginationConfiguration,
   input: ListEffectivePolicyValidationErrorsCommandInput,
   ...rest: any[]
-) => Paginator<ListEffectivePolicyValidationErrorsCommandOutput> = createPaginator<
+) => ItemsPaginator<ListEffectivePolicyValidationErrorsCommandOutput, NonNullable<ListEffectivePolicyValidationErrorsCommandOutput["EffectivePolicyValidationErrors"]>[number]> = createPaginator<
   OrganizationsPaginationConfiguration,
   ListEffectivePolicyValidationErrorsCommandInput,
-  ListEffectivePolicyValidationErrorsCommandOutput
->(OrganizationsClient, ListEffectivePolicyValidationErrorsCommand, "NextToken", "NextToken", "MaxResults");
+  ListEffectivePolicyValidationErrorsCommandOutput,
+  NonNullable<ListEffectivePolicyValidationErrorsCommandOutput["EffectivePolicyValidationErrors"]>[number]
+>(OrganizationsClient, ListEffectivePolicyValidationErrorsCommand, "NextToken", "NextToken", "MaxResults", "EffectivePolicyValidationErrors");

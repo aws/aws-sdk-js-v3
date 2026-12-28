@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import { CloudFormationClient } from "../CloudFormationClient";
 import { ListExportsCommand, ListExportsCommandInput, ListExportsCommandOutput } from "../commands/ListExportsCommand";
@@ -13,8 +13,9 @@ export const paginateListExports: (
   config: CloudFormationPaginationConfiguration,
   input: ListExportsCommandInput,
   ...rest: any[]
-) => Paginator<ListExportsCommandOutput> = createPaginator<
+) => ItemsPaginator<ListExportsCommandOutput, NonNullable<ListExportsCommandOutput["Exports"]>[number]> = createPaginator<
   CloudFormationPaginationConfiguration,
   ListExportsCommandInput,
-  ListExportsCommandOutput
->(CloudFormationClient, ListExportsCommand, "NextToken", "NextToken", "");
+  ListExportsCommandOutput,
+  NonNullable<ListExportsCommandOutput["Exports"]>[number]
+>(CloudFormationClient, ListExportsCommand, "NextToken", "NextToken", "", "Exports");

@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListConnectorOperationsCommand,
@@ -17,8 +17,9 @@ export const paginateListConnectorOperations: (
   config: KafkaConnectPaginationConfiguration,
   input: ListConnectorOperationsCommandInput,
   ...rest: any[]
-) => Paginator<ListConnectorOperationsCommandOutput> = createPaginator<
+) => ItemsPaginator<ListConnectorOperationsCommandOutput, NonNullable<ListConnectorOperationsCommandOutput["connectorOperations"]>[number]> = createPaginator<
   KafkaConnectPaginationConfiguration,
   ListConnectorOperationsCommandInput,
-  ListConnectorOperationsCommandOutput
->(KafkaConnectClient, ListConnectorOperationsCommand, "nextToken", "nextToken", "maxResults");
+  ListConnectorOperationsCommandOutput,
+  NonNullable<ListConnectorOperationsCommandOutput["connectorOperations"]>[number]
+>(KafkaConnectClient, ListConnectorOperationsCommand, "nextToken", "nextToken", "maxResults", "connectorOperations");

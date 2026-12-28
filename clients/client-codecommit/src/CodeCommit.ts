@@ -2,6 +2,7 @@
 import { createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
   Paginator,
@@ -1906,7 +1907,7 @@ export interface CodeCommit {
   paginateGetBlobDifferences(
     args: GetBlobDifferencesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<GetBlobDifferencesCommandOutput>;
+  ): ItemsPaginator<GetBlobDifferencesCommandOutput, NonNullable<GetBlobDifferencesCommandOutput["hunks"]>[number]>;
 
   /**
    * @see {@link GetCommentReactionsCommand}
@@ -1994,7 +1995,7 @@ export interface CodeCommit {
   paginateListBranches(
     args: ListBranchesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListBranchesCommandOutput>;
+  ): ItemsPaginator<ListBranchesCommandOutput, NonNullable<ListBranchesCommandOutput["branches"]>[number]>;
 
   /**
    * @see {@link ListFileCommitHistoryCommand}
@@ -2027,7 +2028,7 @@ export interface CodeCommit {
   paginateListRepositories(
     args?: ListRepositoriesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListRepositoriesCommandOutput>;
+  ): ItemsPaginator<ListRepositoriesCommandOutput, NonNullable<ListRepositoriesCommandOutput["repositories"]>[number]>;
 
   /**
    * @see {@link ListRepositoriesForApprovalRuleTemplateCommand}

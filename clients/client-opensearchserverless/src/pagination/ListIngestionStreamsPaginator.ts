@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListIngestionStreamsCommand,
@@ -17,8 +17,9 @@ export const paginateListIngestionStreams: (
   config: OpenSearchServerlessPaginationConfiguration,
   input: ListIngestionStreamsCommandInput,
   ...rest: any[]
-) => Paginator<ListIngestionStreamsCommandOutput> = createPaginator<
+) => ItemsPaginator<ListIngestionStreamsCommandOutput, NonNullable<ListIngestionStreamsCommandOutput["ingestionStreamSummaries"]>[number]> = createPaginator<
   OpenSearchServerlessPaginationConfiguration,
   ListIngestionStreamsCommandInput,
-  ListIngestionStreamsCommandOutput
->(OpenSearchServerlessClient, ListIngestionStreamsCommand, "nextToken", "nextToken", "");
+  ListIngestionStreamsCommandOutput,
+  NonNullable<ListIngestionStreamsCommandOutput["ingestionStreamSummaries"]>[number]
+>(OpenSearchServerlessClient, ListIngestionStreamsCommand, "nextToken", "nextToken", "", "ingestionStreamSummaries");

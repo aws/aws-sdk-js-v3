@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   GetServerDetailsCommand,
@@ -17,8 +17,9 @@ export const paginateGetServerDetails: (
   config: MigrationHubStrategyPaginationConfiguration,
   input: GetServerDetailsCommandInput,
   ...rest: any[]
-) => Paginator<GetServerDetailsCommandOutput> = createPaginator<
+) => ItemsPaginator<GetServerDetailsCommandOutput, NonNullable<GetServerDetailsCommandOutput["associatedApplications"]>[number]> = createPaginator<
   MigrationHubStrategyPaginationConfiguration,
   GetServerDetailsCommandInput,
-  GetServerDetailsCommandOutput
->(MigrationHubStrategyClient, GetServerDetailsCommand, "nextToken", "nextToken", "maxResults");
+  GetServerDetailsCommandOutput,
+  NonNullable<GetServerDetailsCommandOutput["associatedApplications"]>[number]
+>(MigrationHubStrategyClient, GetServerDetailsCommand, "nextToken", "nextToken", "maxResults", "associatedApplications");

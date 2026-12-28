@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import { APIGatewayClient } from "../APIGatewayClient";
 import {
@@ -17,8 +17,9 @@ export const paginateGetUsagePlanKeys: (
   config: APIGatewayPaginationConfiguration,
   input: GetUsagePlanKeysCommandInput,
   ...rest: any[]
-) => Paginator<GetUsagePlanKeysCommandOutput> = createPaginator<
+) => ItemsPaginator<GetUsagePlanKeysCommandOutput, NonNullable<GetUsagePlanKeysCommandOutput["items"]>[number]> = createPaginator<
   APIGatewayPaginationConfiguration,
   GetUsagePlanKeysCommandInput,
-  GetUsagePlanKeysCommandOutput
->(APIGatewayClient, GetUsagePlanKeysCommand, "position", "position", "limit");
+  GetUsagePlanKeysCommandOutput,
+  NonNullable<GetUsagePlanKeysCommandOutput["items"]>[number]
+>(APIGatewayClient, GetUsagePlanKeysCommand, "position", "position", "limit", "items");

@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListHostedZonesByVPCCommand,
@@ -17,8 +17,9 @@ export const paginateListHostedZonesByVPC: (
   config: Route53PaginationConfiguration,
   input: ListHostedZonesByVPCCommandInput,
   ...rest: any[]
-) => Paginator<ListHostedZonesByVPCCommandOutput> = createPaginator<
+) => ItemsPaginator<ListHostedZonesByVPCCommandOutput, NonNullable<ListHostedZonesByVPCCommandOutput["HostedZoneSummaries"]>[number]> = createPaginator<
   Route53PaginationConfiguration,
   ListHostedZonesByVPCCommandInput,
-  ListHostedZonesByVPCCommandOutput
->(Route53Client, ListHostedZonesByVPCCommand, "NextToken", "NextToken", "MaxItems");
+  ListHostedZonesByVPCCommandOutput,
+  NonNullable<ListHostedZonesByVPCCommandOutput["HostedZoneSummaries"]>[number]
+>(Route53Client, ListHostedZonesByVPCCommand, "NextToken", "NextToken", "MaxItems", "HostedZoneSummaries");

@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListReservationOfferingsCommand,
@@ -17,8 +17,9 @@ export const paginateListReservationOfferings: (
   config: RedshiftServerlessPaginationConfiguration,
   input: ListReservationOfferingsCommandInput,
   ...rest: any[]
-) => Paginator<ListReservationOfferingsCommandOutput> = createPaginator<
+) => ItemsPaginator<ListReservationOfferingsCommandOutput, NonNullable<ListReservationOfferingsCommandOutput["reservationOfferingsList"]>[number]> = createPaginator<
   RedshiftServerlessPaginationConfiguration,
   ListReservationOfferingsCommandInput,
-  ListReservationOfferingsCommandOutput
->(RedshiftServerlessClient, ListReservationOfferingsCommand, "nextToken", "nextToken", "maxResults");
+  ListReservationOfferingsCommandOutput,
+  NonNullable<ListReservationOfferingsCommandOutput["reservationOfferingsList"]>[number]
+>(RedshiftServerlessClient, ListReservationOfferingsCommand, "nextToken", "nextToken", "maxResults", "reservationOfferingsList");

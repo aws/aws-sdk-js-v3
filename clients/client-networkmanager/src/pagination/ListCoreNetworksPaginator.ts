@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListCoreNetworksCommand,
@@ -17,8 +17,9 @@ export const paginateListCoreNetworks: (
   config: NetworkManagerPaginationConfiguration,
   input: ListCoreNetworksCommandInput,
   ...rest: any[]
-) => Paginator<ListCoreNetworksCommandOutput> = createPaginator<
+) => ItemsPaginator<ListCoreNetworksCommandOutput, NonNullable<ListCoreNetworksCommandOutput["CoreNetworks"]>[number]> = createPaginator<
   NetworkManagerPaginationConfiguration,
   ListCoreNetworksCommandInput,
-  ListCoreNetworksCommandOutput
->(NetworkManagerClient, ListCoreNetworksCommand, "NextToken", "NextToken", "MaxResults");
+  ListCoreNetworksCommandOutput,
+  NonNullable<ListCoreNetworksCommandOutput["CoreNetworks"]>[number]
+>(NetworkManagerClient, ListCoreNetworksCommand, "NextToken", "NextToken", "MaxResults", "CoreNetworks");

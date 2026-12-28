@@ -2,9 +2,9 @@
 import { createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
-  Paginator,
 } from "@smithy/types";
 
 import {
@@ -123,7 +123,7 @@ export interface SSO {
   paginateListAccountRoles(
     args: ListAccountRolesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListAccountRolesCommandOutput>;
+  ): ItemsPaginator<ListAccountRolesCommandOutput, NonNullable<ListAccountRolesCommandOutput["roleList"]>[number]>;
 
   /**
    * @see {@link ListAccountsCommand}
@@ -134,7 +134,7 @@ export interface SSO {
   paginateListAccounts(
     args: ListAccountsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListAccountsCommandOutput>;
+  ): ItemsPaginator<ListAccountsCommandOutput, NonNullable<ListAccountsCommandOutput["accountList"]>[number]>;
 }
 
 /**

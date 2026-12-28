@@ -2,9 +2,9 @@
 import { createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
-  Paginator,
 } from "@smithy/types";
 
 import {
@@ -985,7 +985,7 @@ export interface Notifications {
   paginateListChannels(
     args: ListChannelsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListChannelsCommandOutput>;
+  ): ItemsPaginator<ListChannelsCommandOutput, NonNullable<ListChannelsCommandOutput["channels"]>[number]>;
 
   /**
    * @see {@link ListEventRulesCommand}
@@ -996,7 +996,7 @@ export interface Notifications {
   paginateListEventRules(
     args: ListEventRulesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListEventRulesCommandOutput>;
+  ): ItemsPaginator<ListEventRulesCommandOutput, NonNullable<ListEventRulesCommandOutput["eventRules"]>[number]>;
 
   /**
    * @see {@link ListManagedNotificationChannelAssociationsCommand}
@@ -1007,7 +1007,7 @@ export interface Notifications {
   paginateListManagedNotificationChannelAssociations(
     args: ListManagedNotificationChannelAssociationsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListManagedNotificationChannelAssociationsCommandOutput>;
+  ): ItemsPaginator<ListManagedNotificationChannelAssociationsCommandOutput, NonNullable<ListManagedNotificationChannelAssociationsCommandOutput["channelAssociations"]>[number]>;
 
   /**
    * @see {@link ListManagedNotificationChildEventsCommand}
@@ -1018,7 +1018,7 @@ export interface Notifications {
   paginateListManagedNotificationChildEvents(
     args: ListManagedNotificationChildEventsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListManagedNotificationChildEventsCommandOutput>;
+  ): ItemsPaginator<ListManagedNotificationChildEventsCommandOutput, NonNullable<ListManagedNotificationChildEventsCommandOutput["managedNotificationChildEvents"]>[number]>;
 
   /**
    * @see {@link ListManagedNotificationConfigurationsCommand}
@@ -1029,7 +1029,7 @@ export interface Notifications {
   paginateListManagedNotificationConfigurations(
     args?: ListManagedNotificationConfigurationsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListManagedNotificationConfigurationsCommandOutput>;
+  ): ItemsPaginator<ListManagedNotificationConfigurationsCommandOutput, NonNullable<ListManagedNotificationConfigurationsCommandOutput["managedNotificationConfigurations"]>[number]>;
 
   /**
    * @see {@link ListManagedNotificationEventsCommand}
@@ -1040,7 +1040,7 @@ export interface Notifications {
   paginateListManagedNotificationEvents(
     args?: ListManagedNotificationEventsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListManagedNotificationEventsCommandOutput>;
+  ): ItemsPaginator<ListManagedNotificationEventsCommandOutput, NonNullable<ListManagedNotificationEventsCommandOutput["managedNotificationEvents"]>[number]>;
 
   /**
    * @see {@link ListMemberAccountsCommand}
@@ -1051,7 +1051,7 @@ export interface Notifications {
   paginateListMemberAccounts(
     args: ListMemberAccountsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListMemberAccountsCommandOutput>;
+  ): ItemsPaginator<ListMemberAccountsCommandOutput, NonNullable<ListMemberAccountsCommandOutput["memberAccounts"]>[number]>;
 
   /**
    * @see {@link ListNotificationConfigurationsCommand}
@@ -1062,7 +1062,7 @@ export interface Notifications {
   paginateListNotificationConfigurations(
     args?: ListNotificationConfigurationsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListNotificationConfigurationsCommandOutput>;
+  ): ItemsPaginator<ListNotificationConfigurationsCommandOutput, NonNullable<ListNotificationConfigurationsCommandOutput["notificationConfigurations"]>[number]>;
 
   /**
    * @see {@link ListNotificationEventsCommand}
@@ -1073,7 +1073,7 @@ export interface Notifications {
   paginateListNotificationEvents(
     args?: ListNotificationEventsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListNotificationEventsCommandOutput>;
+  ): ItemsPaginator<ListNotificationEventsCommandOutput, NonNullable<ListNotificationEventsCommandOutput["notificationEvents"]>[number]>;
 
   /**
    * @see {@link ListNotificationHubsCommand}
@@ -1084,7 +1084,7 @@ export interface Notifications {
   paginateListNotificationHubs(
     args?: ListNotificationHubsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListNotificationHubsCommandOutput>;
+  ): ItemsPaginator<ListNotificationHubsCommandOutput, NonNullable<ListNotificationHubsCommandOutput["notificationHubs"]>[number]>;
 
   /**
    * @see {@link ListOrganizationalUnitsCommand}
@@ -1095,7 +1095,7 @@ export interface Notifications {
   paginateListOrganizationalUnits(
     args: ListOrganizationalUnitsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListOrganizationalUnitsCommandOutput>;
+  ): ItemsPaginator<ListOrganizationalUnitsCommandOutput, NonNullable<ListOrganizationalUnitsCommandOutput["organizationalUnits"]>[number]>;
 }
 
 /**

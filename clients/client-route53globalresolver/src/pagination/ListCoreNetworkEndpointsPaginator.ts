@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListCoreNetworkEndpointsCommand,
@@ -17,8 +17,9 @@ export const paginateListCoreNetworkEndpoints: (
   config: Route53GlobalResolverPaginationConfiguration,
   input: ListCoreNetworkEndpointsCommandInput,
   ...rest: any[]
-) => Paginator<ListCoreNetworkEndpointsCommandOutput> = createPaginator<
+) => ItemsPaginator<ListCoreNetworkEndpointsCommandOutput, NonNullable<ListCoreNetworkEndpointsCommandOutput["coreNetworkEndpoints"]>[number]> = createPaginator<
   Route53GlobalResolverPaginationConfiguration,
   ListCoreNetworkEndpointsCommandInput,
-  ListCoreNetworkEndpointsCommandOutput
->(Route53GlobalResolverClient, ListCoreNetworkEndpointsCommand, "nextToken", "nextToken", "maxResults");
+  ListCoreNetworkEndpointsCommandOutput,
+  NonNullable<ListCoreNetworkEndpointsCommandOutput["coreNetworkEndpoints"]>[number]
+>(Route53GlobalResolverClient, ListCoreNetworkEndpointsCommand, "nextToken", "nextToken", "maxResults", "coreNetworkEndpoints");

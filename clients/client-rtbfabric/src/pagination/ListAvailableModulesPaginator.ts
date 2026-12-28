@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListAvailableModulesCommand,
@@ -17,8 +17,9 @@ export const paginateListAvailableModules: (
   config: RTBFabricPaginationConfiguration,
   input: ListAvailableModulesCommandInput,
   ...rest: any[]
-) => Paginator<ListAvailableModulesCommandOutput> = createPaginator<
+) => ItemsPaginator<ListAvailableModulesCommandOutput, NonNullable<ListAvailableModulesCommandOutput["modules"]>[number]> = createPaginator<
   RTBFabricPaginationConfiguration,
   ListAvailableModulesCommandInput,
-  ListAvailableModulesCommandOutput
->(RTBFabricClient, ListAvailableModulesCommand, "nextToken", "nextToken", "maxResults");
+  ListAvailableModulesCommandOutput,
+  NonNullable<ListAvailableModulesCommandOutput["modules"]>[number]
+>(RTBFabricClient, ListAvailableModulesCommand, "nextToken", "nextToken", "maxResults", "modules");

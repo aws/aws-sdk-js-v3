@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ForecastGeofenceEventsCommand,
@@ -17,8 +17,9 @@ export const paginateForecastGeofenceEvents: (
   config: LocationPaginationConfiguration,
   input: ForecastGeofenceEventsCommandInput,
   ...rest: any[]
-) => Paginator<ForecastGeofenceEventsCommandOutput> = createPaginator<
+) => ItemsPaginator<ForecastGeofenceEventsCommandOutput, NonNullable<ForecastGeofenceEventsCommandOutput["ForecastedEvents"]>[number]> = createPaginator<
   LocationPaginationConfiguration,
   ForecastGeofenceEventsCommandInput,
-  ForecastGeofenceEventsCommandOutput
->(LocationClient, ForecastGeofenceEventsCommand, "NextToken", "NextToken", "MaxResults");
+  ForecastGeofenceEventsCommandOutput,
+  NonNullable<ForecastGeofenceEventsCommandOutput["ForecastedEvents"]>[number]
+>(LocationClient, ForecastGeofenceEventsCommand, "NextToken", "NextToken", "MaxResults", "ForecastedEvents");

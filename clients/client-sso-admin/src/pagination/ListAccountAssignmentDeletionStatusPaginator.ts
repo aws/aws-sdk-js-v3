@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListAccountAssignmentDeletionStatusCommand,
@@ -17,8 +17,9 @@ export const paginateListAccountAssignmentDeletionStatus: (
   config: SSOAdminPaginationConfiguration,
   input: ListAccountAssignmentDeletionStatusCommandInput,
   ...rest: any[]
-) => Paginator<ListAccountAssignmentDeletionStatusCommandOutput> = createPaginator<
+) => ItemsPaginator<ListAccountAssignmentDeletionStatusCommandOutput, NonNullable<ListAccountAssignmentDeletionStatusCommandOutput["AccountAssignmentsDeletionStatus"]>[number]> = createPaginator<
   SSOAdminPaginationConfiguration,
   ListAccountAssignmentDeletionStatusCommandInput,
-  ListAccountAssignmentDeletionStatusCommandOutput
->(SSOAdminClient, ListAccountAssignmentDeletionStatusCommand, "NextToken", "NextToken", "MaxResults");
+  ListAccountAssignmentDeletionStatusCommandOutput,
+  NonNullable<ListAccountAssignmentDeletionStatusCommandOutput["AccountAssignmentsDeletionStatus"]>[number]
+>(SSOAdminClient, ListAccountAssignmentDeletionStatusCommand, "NextToken", "NextToken", "MaxResults", "AccountAssignmentsDeletionStatus");

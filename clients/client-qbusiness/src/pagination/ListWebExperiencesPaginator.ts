@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListWebExperiencesCommand,
@@ -17,8 +17,9 @@ export const paginateListWebExperiences: (
   config: QBusinessPaginationConfiguration,
   input: ListWebExperiencesCommandInput,
   ...rest: any[]
-) => Paginator<ListWebExperiencesCommandOutput> = createPaginator<
+) => ItemsPaginator<ListWebExperiencesCommandOutput, NonNullable<ListWebExperiencesCommandOutput["webExperiences"]>[number]> = createPaginator<
   QBusinessPaginationConfiguration,
   ListWebExperiencesCommandInput,
-  ListWebExperiencesCommandOutput
->(QBusinessClient, ListWebExperiencesCommand, "nextToken", "nextToken", "maxResults");
+  ListWebExperiencesCommandOutput,
+  NonNullable<ListWebExperiencesCommandOutput["webExperiences"]>[number]
+>(QBusinessClient, ListWebExperiencesCommand, "nextToken", "nextToken", "maxResults", "webExperiences");

@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListCertificateAssociationsCommand,
@@ -17,8 +17,9 @@ export const paginateListCertificateAssociations: (
   config: RTBFabricPaginationConfiguration,
   input: ListCertificateAssociationsCommandInput,
   ...rest: any[]
-) => Paginator<ListCertificateAssociationsCommandOutput> = createPaginator<
+) => ItemsPaginator<ListCertificateAssociationsCommandOutput, NonNullable<ListCertificateAssociationsCommandOutput["certificateAssociations"]>[number]> = createPaginator<
   RTBFabricPaginationConfiguration,
   ListCertificateAssociationsCommandInput,
-  ListCertificateAssociationsCommandOutput
->(RTBFabricClient, ListCertificateAssociationsCommand, "nextToken", "nextToken", "maxResults");
+  ListCertificateAssociationsCommandOutput,
+  NonNullable<ListCertificateAssociationsCommandOutput["certificateAssociations"]>[number]
+>(RTBFabricClient, ListCertificateAssociationsCommand, "nextToken", "nextToken", "maxResults", "certificateAssociations");

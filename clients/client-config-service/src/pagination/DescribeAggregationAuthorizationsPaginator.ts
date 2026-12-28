@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   DescribeAggregationAuthorizationsCommand,
@@ -17,8 +17,9 @@ export const paginateDescribeAggregationAuthorizations: (
   config: ConfigServicePaginationConfiguration,
   input: DescribeAggregationAuthorizationsCommandInput,
   ...rest: any[]
-) => Paginator<DescribeAggregationAuthorizationsCommandOutput> = createPaginator<
+) => ItemsPaginator<DescribeAggregationAuthorizationsCommandOutput, NonNullable<DescribeAggregationAuthorizationsCommandOutput["AggregationAuthorizations"]>[number]> = createPaginator<
   ConfigServicePaginationConfiguration,
   DescribeAggregationAuthorizationsCommandInput,
-  DescribeAggregationAuthorizationsCommandOutput
->(ConfigServiceClient, DescribeAggregationAuthorizationsCommand, "NextToken", "NextToken", "Limit");
+  DescribeAggregationAuthorizationsCommandOutput,
+  NonNullable<DescribeAggregationAuthorizationsCommandOutput["AggregationAuthorizations"]>[number]
+>(ConfigServiceClient, DescribeAggregationAuthorizationsCommand, "NextToken", "NextToken", "Limit", "AggregationAuthorizations");

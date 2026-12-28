@@ -2,6 +2,7 @@
 import { createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
   Paginator,
@@ -345,6 +346,7 @@ import {
   UpdateVPCEConfigurationCommand,
 } from "./commands/UpdateVPCEConfigurationCommand";
 import { DeviceFarmClient } from "./DeviceFarmClient";
+import type { ExecutionResult } from "./models/enums";
 import { paginateGetOfferingStatus } from "./pagination/GetOfferingStatusPaginator";
 import { paginateListArtifacts } from "./pagination/ListArtifactsPaginator";
 import { paginateListDevicePools } from "./pagination/ListDevicePoolsPaginator";
@@ -1813,7 +1815,7 @@ export interface DeviceFarm {
   paginateListArtifacts(
     args: ListArtifactsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListArtifactsCommandOutput>;
+  ): ItemsPaginator<ListArtifactsCommandOutput, NonNullable<ListArtifactsCommandOutput["artifacts"]>[number]>;
 
   /**
    * @see {@link ListDevicePoolsCommand}
@@ -1824,7 +1826,7 @@ export interface DeviceFarm {
   paginateListDevicePools(
     args: ListDevicePoolsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListDevicePoolsCommandOutput>;
+  ): ItemsPaginator<ListDevicePoolsCommandOutput, NonNullable<ListDevicePoolsCommandOutput["devicePools"]>[number]>;
 
   /**
    * @see {@link ListDevicesCommand}
@@ -1835,7 +1837,7 @@ export interface DeviceFarm {
   paginateListDevices(
     args?: ListDevicesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListDevicesCommandOutput>;
+  ): ItemsPaginator<ListDevicesCommandOutput, NonNullable<ListDevicesCommandOutput["devices"]>[number]>;
 
   /**
    * @see {@link ListJobsCommand}
@@ -1846,7 +1848,7 @@ export interface DeviceFarm {
   paginateListJobs(
     args: ListJobsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListJobsCommandOutput>;
+  ): ItemsPaginator<ListJobsCommandOutput, NonNullable<ListJobsCommandOutput["jobs"]>[number]>;
 
   /**
    * @see {@link ListOfferingsCommand}
@@ -1857,7 +1859,7 @@ export interface DeviceFarm {
   paginateListOfferings(
     args?: ListOfferingsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListOfferingsCommandOutput>;
+  ): ItemsPaginator<ListOfferingsCommandOutput, NonNullable<ListOfferingsCommandOutput["offerings"]>[number]>;
 
   /**
    * @see {@link ListOfferingTransactionsCommand}
@@ -1868,7 +1870,7 @@ export interface DeviceFarm {
   paginateListOfferingTransactions(
     args?: ListOfferingTransactionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListOfferingTransactionsCommandOutput>;
+  ): ItemsPaginator<ListOfferingTransactionsCommandOutput, NonNullable<ListOfferingTransactionsCommandOutput["offeringTransactions"]>[number]>;
 
   /**
    * @see {@link ListProjectsCommand}
@@ -1879,7 +1881,7 @@ export interface DeviceFarm {
   paginateListProjects(
     args?: ListProjectsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListProjectsCommandOutput>;
+  ): ItemsPaginator<ListProjectsCommandOutput, NonNullable<ListProjectsCommandOutput["projects"]>[number]>;
 
   /**
    * @see {@link ListRunsCommand}
@@ -1890,7 +1892,7 @@ export interface DeviceFarm {
   paginateListRuns(
     args: ListRunsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListRunsCommandOutput>;
+  ): ItemsPaginator<ListRunsCommandOutput, NonNullable<ListRunsCommandOutput["runs"]>[number]>;
 
   /**
    * @see {@link ListSamplesCommand}
@@ -1901,7 +1903,7 @@ export interface DeviceFarm {
   paginateListSamples(
     args: ListSamplesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListSamplesCommandOutput>;
+  ): ItemsPaginator<ListSamplesCommandOutput, NonNullable<ListSamplesCommandOutput["samples"]>[number]>;
 
   /**
    * @see {@link ListSuitesCommand}
@@ -1912,7 +1914,7 @@ export interface DeviceFarm {
   paginateListSuites(
     args: ListSuitesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListSuitesCommandOutput>;
+  ): ItemsPaginator<ListSuitesCommandOutput, NonNullable<ListSuitesCommandOutput["suites"]>[number]>;
 
   /**
    * @see {@link ListTestGridProjectsCommand}
@@ -1967,7 +1969,7 @@ export interface DeviceFarm {
   paginateListTests(
     args: ListTestsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListTestsCommandOutput>;
+  ): ItemsPaginator<ListTestsCommandOutput, NonNullable<ListTestsCommandOutput["tests"]>[number]>;
 
   /**
    * @see {@link ListUniqueProblemsCommand}
@@ -1978,7 +1980,7 @@ export interface DeviceFarm {
   paginateListUniqueProblems(
     args: ListUniqueProblemsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListUniqueProblemsCommandOutput>;
+  ): ItemsPaginator<ListUniqueProblemsCommandOutput, [ExecutionResult, Exclude<NonNullable<ListUniqueProblemsCommandOutput["uniqueProblems"]>[ExecutionResult], undefined>]>;
 
   /**
    * @see {@link ListUploadsCommand}
@@ -1989,7 +1991,7 @@ export interface DeviceFarm {
   paginateListUploads(
     args: ListUploadsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListUploadsCommandOutput>;
+  ): ItemsPaginator<ListUploadsCommandOutput, NonNullable<ListUploadsCommandOutput["uploads"]>[number]>;
 }
 
 /**

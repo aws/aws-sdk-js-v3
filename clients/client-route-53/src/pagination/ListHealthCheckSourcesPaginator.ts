@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListHealthCheckSourcesCommand,
@@ -17,8 +17,9 @@ export const paginateListHealthCheckSources: (
   config: Route53PaginationConfiguration,
   input: ListHealthCheckSourcesCommandInput,
   ...rest: any[]
-) => Paginator<ListHealthCheckSourcesCommandOutput> = createPaginator<
+) => ItemsPaginator<ListHealthCheckSourcesCommandOutput, NonNullable<ListHealthCheckSourcesCommandOutput["HealthCheckSources"]>[number]> = createPaginator<
   Route53PaginationConfiguration,
   ListHealthCheckSourcesCommandInput,
-  ListHealthCheckSourcesCommandOutput
->(Route53Client, ListHealthCheckSourcesCommand, "NextToken", "NextToken", "MaxResults");
+  ListHealthCheckSourcesCommandOutput,
+  NonNullable<ListHealthCheckSourcesCommandOutput["HealthCheckSources"]>[number]
+>(Route53Client, ListHealthCheckSourcesCommand, "NextToken", "NextToken", "MaxResults", "HealthCheckSources");

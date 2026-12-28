@@ -2,6 +2,7 @@
 import { createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
   Paginator,
@@ -2706,7 +2707,7 @@ export interface OpenSearch {
   paginateListApplications(
     args?: ListApplicationsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListApplicationsCommandOutput>;
+  ): ItemsPaginator<ListApplicationsCommandOutput, NonNullable<ListApplicationsCommandOutput["ApplicationSummaries"]>[number]>;
 
   /**
    * @see {@link ListDomainMaintenancesCommand}
@@ -2739,7 +2740,7 @@ export interface OpenSearch {
   paginateListIngestionJobs(
     args: ListIngestionJobsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListIngestionJobsCommandOutput>;
+  ): ItemsPaginator<ListIngestionJobsCommandOutput, NonNullable<ListIngestionJobsCommandOutput["IngestionJobSummaries"]>[number]>;
 
   /**
    * @see {@link ListIngestionStreamsCommand}
@@ -2750,7 +2751,7 @@ export interface OpenSearch {
   paginateListIngestionStreams(
     args: ListIngestionStreamsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListIngestionStreamsCommandOutput>;
+  ): ItemsPaginator<ListIngestionStreamsCommandOutput, NonNullable<ListIngestionStreamsCommandOutput["IngestionStreamSummaries"]>[number]>;
 
   /**
    * @see {@link ListInstanceTypeDetailsCommand}

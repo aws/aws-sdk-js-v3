@@ -2,6 +2,7 @@
 import { createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
   Paginator,
@@ -1466,7 +1467,7 @@ export interface CloudTrail {
   paginateListImportFailures(
     args: ListImportFailuresCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListImportFailuresCommandOutput>;
+  ): ItemsPaginator<ListImportFailuresCommandOutput, NonNullable<ListImportFailuresCommandOutput["Failures"]>[number]>;
 
   /**
    * @see {@link ListImportsCommand}
@@ -1477,7 +1478,7 @@ export interface CloudTrail {
   paginateListImports(
     args?: ListImportsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListImportsCommandOutput>;
+  ): ItemsPaginator<ListImportsCommandOutput, NonNullable<ListImportsCommandOutput["Imports"]>[number]>;
 
   /**
    * @see {@link ListInsightsDataCommand}
@@ -1488,7 +1489,7 @@ export interface CloudTrail {
   paginateListInsightsData(
     args: ListInsightsDataCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListInsightsDataCommandOutput>;
+  ): ItemsPaginator<ListInsightsDataCommandOutput, NonNullable<ListInsightsDataCommandOutput["Events"]>[number]>;
 
   /**
    * @see {@link ListInsightsMetricDataCommand}
@@ -1510,7 +1511,7 @@ export interface CloudTrail {
   paginateListPublicKeys(
     args?: ListPublicKeysCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListPublicKeysCommandOutput>;
+  ): ItemsPaginator<ListPublicKeysCommandOutput, NonNullable<ListPublicKeysCommandOutput["PublicKeyList"]>[number]>;
 
   /**
    * @see {@link ListQueriesCommand}
@@ -1532,7 +1533,7 @@ export interface CloudTrail {
   paginateListTags(
     args: ListTagsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListTagsCommandOutput>;
+  ): ItemsPaginator<ListTagsCommandOutput, NonNullable<ListTagsCommandOutput["ResourceTagList"]>[number]>;
 
   /**
    * @see {@link ListTrailsCommand}
@@ -1543,7 +1544,7 @@ export interface CloudTrail {
   paginateListTrails(
     args?: ListTrailsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListTrailsCommandOutput>;
+  ): ItemsPaginator<ListTrailsCommandOutput, NonNullable<ListTrailsCommandOutput["Trails"]>[number]>;
 
   /**
    * @see {@link LookupEventsCommand}
@@ -1554,7 +1555,7 @@ export interface CloudTrail {
   paginateLookupEvents(
     args?: LookupEventsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<LookupEventsCommandOutput>;
+  ): ItemsPaginator<LookupEventsCommandOutput, NonNullable<LookupEventsCommandOutput["Events"]>[number]>;
 }
 
 /**

@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListS3TableIntegrationsCommand,
@@ -17,8 +17,9 @@ export const paginateListS3TableIntegrations: (
   config: ObservabilityAdminPaginationConfiguration,
   input: ListS3TableIntegrationsCommandInput,
   ...rest: any[]
-) => Paginator<ListS3TableIntegrationsCommandOutput> = createPaginator<
+) => ItemsPaginator<ListS3TableIntegrationsCommandOutput, NonNullable<ListS3TableIntegrationsCommandOutput["IntegrationSummaries"]>[number]> = createPaginator<
   ObservabilityAdminPaginationConfiguration,
   ListS3TableIntegrationsCommandInput,
-  ListS3TableIntegrationsCommandOutput
->(ObservabilityAdminClient, ListS3TableIntegrationsCommand, "NextToken", "NextToken", "MaxResults");
+  ListS3TableIntegrationsCommandOutput,
+  NonNullable<ListS3TableIntegrationsCommandOutput["IntegrationSummaries"]>[number]
+>(ObservabilityAdminClient, ListS3TableIntegrationsCommand, "NextToken", "NextToken", "MaxResults", "IntegrationSummaries");

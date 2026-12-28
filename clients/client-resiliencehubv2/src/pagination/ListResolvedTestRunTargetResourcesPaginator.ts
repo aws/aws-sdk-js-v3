@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListResolvedTestRunTargetResourcesCommand,
@@ -17,8 +17,9 @@ export const paginateListResolvedTestRunTargetResources: (
   config: Resiliencehubv2PaginationConfiguration,
   input: ListResolvedTestRunTargetResourcesCommandInput,
   ...rest: any[]
-) => Paginator<ListResolvedTestRunTargetResourcesCommandOutput> = createPaginator<
+) => ItemsPaginator<ListResolvedTestRunTargetResourcesCommandOutput, NonNullable<ListResolvedTestRunTargetResourcesCommandOutput["resolvedTargetResources"]>[number]> = createPaginator<
   Resiliencehubv2PaginationConfiguration,
   ListResolvedTestRunTargetResourcesCommandInput,
-  ListResolvedTestRunTargetResourcesCommandOutput
->(Resiliencehubv2Client, ListResolvedTestRunTargetResourcesCommand, "nextToken", "nextToken", "maxResults");
+  ListResolvedTestRunTargetResourcesCommandOutput,
+  NonNullable<ListResolvedTestRunTargetResourcesCommandOutput["resolvedTargetResources"]>[number]
+>(Resiliencehubv2Client, ListResolvedTestRunTargetResourcesCommand, "nextToken", "nextToken", "maxResults", "resolvedTargetResources");

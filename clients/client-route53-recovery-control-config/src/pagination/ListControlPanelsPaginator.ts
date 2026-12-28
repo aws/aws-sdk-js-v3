@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListControlPanelsCommand,
@@ -17,8 +17,9 @@ export const paginateListControlPanels: (
   config: Route53RecoveryControlConfigPaginationConfiguration,
   input: ListControlPanelsCommandInput,
   ...rest: any[]
-) => Paginator<ListControlPanelsCommandOutput> = createPaginator<
+) => ItemsPaginator<ListControlPanelsCommandOutput, NonNullable<ListControlPanelsCommandOutput["ControlPanels"]>[number]> = createPaginator<
   Route53RecoveryControlConfigPaginationConfiguration,
   ListControlPanelsCommandInput,
-  ListControlPanelsCommandOutput
->(Route53RecoveryControlConfigClient, ListControlPanelsCommand, "NextToken", "NextToken", "MaxResults");
+  ListControlPanelsCommandOutput,
+  NonNullable<ListControlPanelsCommandOutput["ControlPanels"]>[number]
+>(Route53RecoveryControlConfigClient, ListControlPanelsCommand, "NextToken", "NextToken", "MaxResults", "ControlPanels");

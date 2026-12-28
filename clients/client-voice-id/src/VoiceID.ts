@@ -2,9 +2,9 @@
 import { createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
-  Paginator,
 } from "@smithy/types";
 
 import {
@@ -711,7 +711,7 @@ export interface VoiceID {
   paginateListDomains(
     args?: ListDomainsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListDomainsCommandOutput>;
+  ): ItemsPaginator<ListDomainsCommandOutput, NonNullable<ListDomainsCommandOutput["DomainSummaries"]>[number]>;
 
   /**
    * @see {@link ListFraudsterRegistrationJobsCommand}
@@ -722,7 +722,7 @@ export interface VoiceID {
   paginateListFraudsterRegistrationJobs(
     args: ListFraudsterRegistrationJobsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListFraudsterRegistrationJobsCommandOutput>;
+  ): ItemsPaginator<ListFraudsterRegistrationJobsCommandOutput, NonNullable<ListFraudsterRegistrationJobsCommandOutput["JobSummaries"]>[number]>;
 
   /**
    * @see {@link ListFraudstersCommand}
@@ -733,7 +733,7 @@ export interface VoiceID {
   paginateListFraudsters(
     args: ListFraudstersCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListFraudstersCommandOutput>;
+  ): ItemsPaginator<ListFraudstersCommandOutput, NonNullable<ListFraudstersCommandOutput["FraudsterSummaries"]>[number]>;
 
   /**
    * @see {@link ListSpeakerEnrollmentJobsCommand}
@@ -744,7 +744,7 @@ export interface VoiceID {
   paginateListSpeakerEnrollmentJobs(
     args: ListSpeakerEnrollmentJobsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListSpeakerEnrollmentJobsCommandOutput>;
+  ): ItemsPaginator<ListSpeakerEnrollmentJobsCommandOutput, NonNullable<ListSpeakerEnrollmentJobsCommandOutput["JobSummaries"]>[number]>;
 
   /**
    * @see {@link ListSpeakersCommand}
@@ -755,7 +755,7 @@ export interface VoiceID {
   paginateListSpeakers(
     args: ListSpeakersCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListSpeakersCommandOutput>;
+  ): ItemsPaginator<ListSpeakersCommandOutput, NonNullable<ListSpeakersCommandOutput["SpeakerSummaries"]>[number]>;
 
   /**
    * @see {@link ListWatchlistsCommand}
@@ -766,7 +766,7 @@ export interface VoiceID {
   paginateListWatchlists(
     args: ListWatchlistsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListWatchlistsCommandOutput>;
+  ): ItemsPaginator<ListWatchlistsCommandOutput, NonNullable<ListWatchlistsCommandOutput["WatchlistSummaries"]>[number]>;
 }
 
 /**

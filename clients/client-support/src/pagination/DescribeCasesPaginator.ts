@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   DescribeCasesCommand,
@@ -17,8 +17,9 @@ export const paginateDescribeCases: (
   config: SupportPaginationConfiguration,
   input: DescribeCasesCommandInput,
   ...rest: any[]
-) => Paginator<DescribeCasesCommandOutput> = createPaginator<
+) => ItemsPaginator<DescribeCasesCommandOutput, NonNullable<DescribeCasesCommandOutput["cases"]>[number]> = createPaginator<
   SupportPaginationConfiguration,
   DescribeCasesCommandInput,
-  DescribeCasesCommandOutput
->(SupportClient, DescribeCasesCommand, "nextToken", "nextToken", "maxResults");
+  DescribeCasesCommandOutput,
+  NonNullable<DescribeCasesCommandOutput["cases"]>[number]
+>(SupportClient, DescribeCasesCommand, "nextToken", "nextToken", "maxResults", "cases");

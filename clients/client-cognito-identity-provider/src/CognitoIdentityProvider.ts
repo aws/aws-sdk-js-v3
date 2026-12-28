@@ -2,9 +2,9 @@
 import { createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
-  Paginator,
 } from "@smithy/types";
 
 import { CognitoIdentityProviderClient } from "./CognitoIdentityProviderClient";
@@ -3711,7 +3711,7 @@ export interface CognitoIdentityProvider {
   paginateAdminListGroupsForUser(
     args: AdminListGroupsForUserCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<AdminListGroupsForUserCommandOutput>;
+  ): ItemsPaginator<AdminListGroupsForUserCommandOutput, NonNullable<AdminListGroupsForUserCommandOutput["Groups"]>[number]>;
 
   /**
    * @see {@link AdminListUserAuthEventsCommand}
@@ -3722,7 +3722,7 @@ export interface CognitoIdentityProvider {
   paginateAdminListUserAuthEvents(
     args: AdminListUserAuthEventsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<AdminListUserAuthEventsCommandOutput>;
+  ): ItemsPaginator<AdminListUserAuthEventsCommandOutput, NonNullable<AdminListUserAuthEventsCommandOutput["AuthEvents"]>[number]>;
 
   /**
    * @see {@link ListCIMDPoliciesCommand}
@@ -3733,7 +3733,7 @@ export interface CognitoIdentityProvider {
   paginateListCIMDPolicies(
     args: ListCIMDPoliciesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListCIMDPoliciesCommandOutput>;
+  ): ItemsPaginator<ListCIMDPoliciesCommandOutput, NonNullable<ListCIMDPoliciesCommandOutput["CIMDPolicies"]>[number]>;
 
   /**
    * @see {@link ListClientMetadataURLsCommand}
@@ -3744,7 +3744,7 @@ export interface CognitoIdentityProvider {
   paginateListClientMetadataURLs(
     args: ListClientMetadataURLsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListClientMetadataURLsCommandOutput>;
+  ): ItemsPaginator<ListClientMetadataURLsCommandOutput, NonNullable<ListClientMetadataURLsCommandOutput["ClientMetadataURLs"]>[number]>;
 
   /**
    * @see {@link ListGroupsCommand}
@@ -3755,7 +3755,7 @@ export interface CognitoIdentityProvider {
   paginateListGroups(
     args: ListGroupsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListGroupsCommandOutput>;
+  ): ItemsPaginator<ListGroupsCommandOutput, NonNullable<ListGroupsCommandOutput["Groups"]>[number]>;
 
   /**
    * @see {@link ListIdentityProvidersCommand}
@@ -3766,7 +3766,7 @@ export interface CognitoIdentityProvider {
   paginateListIdentityProviders(
     args: ListIdentityProvidersCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListIdentityProvidersCommandOutput>;
+  ): ItemsPaginator<ListIdentityProvidersCommandOutput, NonNullable<ListIdentityProvidersCommandOutput["Providers"]>[number]>;
 
   /**
    * @see {@link ListResourceServersCommand}
@@ -3777,7 +3777,7 @@ export interface CognitoIdentityProvider {
   paginateListResourceServers(
     args: ListResourceServersCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListResourceServersCommandOutput>;
+  ): ItemsPaginator<ListResourceServersCommandOutput, NonNullable<ListResourceServersCommandOutput["ResourceServers"]>[number]>;
 
   /**
    * @see {@link ListUserPoolClientsCommand}
@@ -3788,7 +3788,7 @@ export interface CognitoIdentityProvider {
   paginateListUserPoolClients(
     args: ListUserPoolClientsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListUserPoolClientsCommandOutput>;
+  ): ItemsPaginator<ListUserPoolClientsCommandOutput, NonNullable<ListUserPoolClientsCommandOutput["UserPoolClients"]>[number]>;
 
   /**
    * @see {@link ListUserPoolsCommand}
@@ -3799,7 +3799,7 @@ export interface CognitoIdentityProvider {
   paginateListUserPools(
     args: ListUserPoolsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListUserPoolsCommandOutput>;
+  ): ItemsPaginator<ListUserPoolsCommandOutput, NonNullable<ListUserPoolsCommandOutput["UserPools"]>[number]>;
 
   /**
    * @see {@link ListUsersCommand}
@@ -3810,7 +3810,7 @@ export interface CognitoIdentityProvider {
   paginateListUsers(
     args: ListUsersCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListUsersCommandOutput>;
+  ): ItemsPaginator<ListUsersCommandOutput, NonNullable<ListUsersCommandOutput["Users"]>[number]>;
 
   /**
    * @see {@link ListUsersInGroupCommand}
@@ -3821,7 +3821,7 @@ export interface CognitoIdentityProvider {
   paginateListUsersInGroup(
     args: ListUsersInGroupCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListUsersInGroupCommandOutput>;
+  ): ItemsPaginator<ListUsersInGroupCommandOutput, NonNullable<ListUsersInGroupCommandOutput["Users"]>[number]>;
 }
 
 /**

@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListThreatModelJobsCommand,
@@ -17,8 +17,9 @@ export const paginateListThreatModelJobs: (
   config: SecurityAgentPaginationConfiguration,
   input: ListThreatModelJobsCommandInput,
   ...rest: any[]
-) => Paginator<ListThreatModelJobsCommandOutput> = createPaginator<
+) => ItemsPaginator<ListThreatModelJobsCommandOutput, NonNullable<ListThreatModelJobsCommandOutput["threatModelJobSummaries"]>[number]> = createPaginator<
   SecurityAgentPaginationConfiguration,
   ListThreatModelJobsCommandInput,
-  ListThreatModelJobsCommandOutput
->(SecurityAgentClient, ListThreatModelJobsCommand, "nextToken", "nextToken", "maxResults");
+  ListThreatModelJobsCommandOutput,
+  NonNullable<ListThreatModelJobsCommandOutput["threatModelJobSummaries"]>[number]
+>(SecurityAgentClient, ListThreatModelJobsCommand, "nextToken", "nextToken", "maxResults", "threatModelJobSummaries");

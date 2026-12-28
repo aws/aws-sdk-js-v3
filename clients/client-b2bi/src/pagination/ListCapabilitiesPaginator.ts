@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import { B2biClient } from "../B2biClient";
 import {
@@ -17,8 +17,9 @@ export const paginateListCapabilities: (
   config: B2biPaginationConfiguration,
   input: ListCapabilitiesCommandInput,
   ...rest: any[]
-) => Paginator<ListCapabilitiesCommandOutput> = createPaginator<
+) => ItemsPaginator<ListCapabilitiesCommandOutput, NonNullable<ListCapabilitiesCommandOutput["capabilities"]>[number]> = createPaginator<
   B2biPaginationConfiguration,
   ListCapabilitiesCommandInput,
-  ListCapabilitiesCommandOutput
->(B2biClient, ListCapabilitiesCommand, "nextToken", "nextToken", "maxResults");
+  ListCapabilitiesCommandOutput,
+  NonNullable<ListCapabilitiesCommandOutput["capabilities"]>[number]
+>(B2biClient, ListCapabilitiesCommand, "nextToken", "nextToken", "maxResults", "capabilities");

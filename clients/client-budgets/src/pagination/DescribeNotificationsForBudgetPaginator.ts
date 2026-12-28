@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import { BudgetsClient } from "../BudgetsClient";
 import {
@@ -17,8 +17,9 @@ export const paginateDescribeNotificationsForBudget: (
   config: BudgetsPaginationConfiguration,
   input: DescribeNotificationsForBudgetCommandInput,
   ...rest: any[]
-) => Paginator<DescribeNotificationsForBudgetCommandOutput> = createPaginator<
+) => ItemsPaginator<DescribeNotificationsForBudgetCommandOutput, NonNullable<DescribeNotificationsForBudgetCommandOutput["Notifications"]>[number]> = createPaginator<
   BudgetsPaginationConfiguration,
   DescribeNotificationsForBudgetCommandInput,
-  DescribeNotificationsForBudgetCommandOutput
->(BudgetsClient, DescribeNotificationsForBudgetCommand, "NextToken", "NextToken", "MaxResults");
+  DescribeNotificationsForBudgetCommandOutput,
+  NonNullable<DescribeNotificationsForBudgetCommandOutput["Notifications"]>[number]
+>(BudgetsClient, DescribeNotificationsForBudgetCommand, "NextToken", "NextToken", "MaxResults", "Notifications");

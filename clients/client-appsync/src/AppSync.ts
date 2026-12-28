@@ -2,9 +2,9 @@
 import { createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
-  Paginator,
 } from "@smithy/types";
 
 import { AppSyncClient } from "./AppSyncClient";
@@ -1733,7 +1733,7 @@ export interface AppSync {
   paginateListApiKeys(
     args: ListApiKeysCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListApiKeysCommandOutput>;
+  ): ItemsPaginator<ListApiKeysCommandOutput, NonNullable<ListApiKeysCommandOutput["apiKeys"]>[number]>;
 
   /**
    * @see {@link ListApisCommand}
@@ -1744,7 +1744,7 @@ export interface AppSync {
   paginateListApis(
     args?: ListApisCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListApisCommandOutput>;
+  ): ItemsPaginator<ListApisCommandOutput, NonNullable<ListApisCommandOutput["apis"]>[number]>;
 
   /**
    * @see {@link ListChannelNamespacesCommand}
@@ -1755,7 +1755,7 @@ export interface AppSync {
   paginateListChannelNamespaces(
     args: ListChannelNamespacesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListChannelNamespacesCommandOutput>;
+  ): ItemsPaginator<ListChannelNamespacesCommandOutput, NonNullable<ListChannelNamespacesCommandOutput["channelNamespaces"]>[number]>;
 
   /**
    * @see {@link ListDataSourcesCommand}
@@ -1766,7 +1766,7 @@ export interface AppSync {
   paginateListDataSources(
     args: ListDataSourcesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListDataSourcesCommandOutput>;
+  ): ItemsPaginator<ListDataSourcesCommandOutput, NonNullable<ListDataSourcesCommandOutput["dataSources"]>[number]>;
 
   /**
    * @see {@link ListDomainNamesCommand}
@@ -1777,7 +1777,7 @@ export interface AppSync {
   paginateListDomainNames(
     args?: ListDomainNamesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListDomainNamesCommandOutput>;
+  ): ItemsPaginator<ListDomainNamesCommandOutput, NonNullable<ListDomainNamesCommandOutput["domainNameConfigs"]>[number]>;
 
   /**
    * @see {@link ListFunctionsCommand}
@@ -1788,7 +1788,7 @@ export interface AppSync {
   paginateListFunctions(
     args: ListFunctionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListFunctionsCommandOutput>;
+  ): ItemsPaginator<ListFunctionsCommandOutput, NonNullable<ListFunctionsCommandOutput["functions"]>[number]>;
 
   /**
    * @see {@link ListGraphqlApisCommand}
@@ -1799,7 +1799,7 @@ export interface AppSync {
   paginateListGraphqlApis(
     args?: ListGraphqlApisCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListGraphqlApisCommandOutput>;
+  ): ItemsPaginator<ListGraphqlApisCommandOutput, NonNullable<ListGraphqlApisCommandOutput["graphqlApis"]>[number]>;
 
   /**
    * @see {@link ListResolversCommand}
@@ -1810,7 +1810,7 @@ export interface AppSync {
   paginateListResolvers(
     args: ListResolversCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListResolversCommandOutput>;
+  ): ItemsPaginator<ListResolversCommandOutput, NonNullable<ListResolversCommandOutput["resolvers"]>[number]>;
 
   /**
    * @see {@link ListResolversByFunctionCommand}
@@ -1821,7 +1821,7 @@ export interface AppSync {
   paginateListResolversByFunction(
     args: ListResolversByFunctionCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListResolversByFunctionCommandOutput>;
+  ): ItemsPaginator<ListResolversByFunctionCommandOutput, NonNullable<ListResolversByFunctionCommandOutput["resolvers"]>[number]>;
 
   /**
    * @see {@link ListSourceApiAssociationsCommand}
@@ -1832,7 +1832,7 @@ export interface AppSync {
   paginateListSourceApiAssociations(
     args: ListSourceApiAssociationsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListSourceApiAssociationsCommandOutput>;
+  ): ItemsPaginator<ListSourceApiAssociationsCommandOutput, NonNullable<ListSourceApiAssociationsCommandOutput["sourceApiAssociationSummaries"]>[number]>;
 
   /**
    * @see {@link ListTypesCommand}
@@ -1843,7 +1843,7 @@ export interface AppSync {
   paginateListTypes(
     args: ListTypesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListTypesCommandOutput>;
+  ): ItemsPaginator<ListTypesCommandOutput, NonNullable<ListTypesCommandOutput["types"]>[number]>;
 
   /**
    * @see {@link ListTypesByAssociationCommand}
@@ -1854,7 +1854,7 @@ export interface AppSync {
   paginateListTypesByAssociation(
     args: ListTypesByAssociationCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListTypesByAssociationCommandOutput>;
+  ): ItemsPaginator<ListTypesByAssociationCommandOutput, NonNullable<ListTypesByAssociationCommandOutput["types"]>[number]>;
 }
 
 /**

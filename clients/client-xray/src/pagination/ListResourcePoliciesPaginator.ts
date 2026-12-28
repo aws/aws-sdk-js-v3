@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListResourcePoliciesCommand,
@@ -17,8 +17,9 @@ export const paginateListResourcePolicies: (
   config: XRayPaginationConfiguration,
   input: ListResourcePoliciesCommandInput,
   ...rest: any[]
-) => Paginator<ListResourcePoliciesCommandOutput> = createPaginator<
+) => ItemsPaginator<ListResourcePoliciesCommandOutput, NonNullable<ListResourcePoliciesCommandOutput["ResourcePolicies"]>[number]> = createPaginator<
   XRayPaginationConfiguration,
   ListResourcePoliciesCommandInput,
-  ListResourcePoliciesCommandOutput
->(XRayClient, ListResourcePoliciesCommand, "NextToken", "NextToken", "");
+  ListResourcePoliciesCommandOutput,
+  NonNullable<ListResourcePoliciesCommandOutput["ResourcePolicies"]>[number]
+>(XRayClient, ListResourcePoliciesCommand, "NextToken", "NextToken", "", "ResourcePolicies");

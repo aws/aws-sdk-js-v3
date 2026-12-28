@@ -2,9 +2,9 @@
 import { createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
-  Paginator,
 } from "@smithy/types";
 
 import { BedrockAgentCoreClient } from "./BedrockAgentCoreClient";
@@ -1935,7 +1935,7 @@ export interface BedrockAgentCore {
   paginateListABTests(
     args?: ListABTestsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListABTestsCommandOutput>;
+  ): ItemsPaginator<ListABTestsCommandOutput, NonNullable<ListABTestsCommandOutput["abTests"]>[number]>;
 
   /**
    * @see {@link ListActorsCommand}
@@ -1946,7 +1946,7 @@ export interface BedrockAgentCore {
   paginateListActors(
     args: ListActorsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListActorsCommandOutput>;
+  ): ItemsPaginator<ListActorsCommandOutput, NonNullable<ListActorsCommandOutput["actorSummaries"]>[number]>;
 
   /**
    * @see {@link ListAgentInsightsCommand}
@@ -1957,7 +1957,7 @@ export interface BedrockAgentCore {
   paginateListAgentInsights(
     args?: ListAgentInsightsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListAgentInsightsCommandOutput>;
+  ): ItemsPaginator<ListAgentInsightsCommandOutput, NonNullable<ListAgentInsightsCommandOutput["agentInsights"]>[number]>;
 
   /**
    * @see {@link ListBatchEvaluationsCommand}
@@ -1968,7 +1968,7 @@ export interface BedrockAgentCore {
   paginateListBatchEvaluations(
     args?: ListBatchEvaluationsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListBatchEvaluationsCommandOutput>;
+  ): ItemsPaginator<ListBatchEvaluationsCommandOutput, NonNullable<ListBatchEvaluationsCommandOutput["batchEvaluations"]>[number]>;
 
   /**
    * @see {@link ListDatasetGenerationsCommand}
@@ -1979,7 +1979,7 @@ export interface BedrockAgentCore {
   paginateListDatasetGenerations(
     args: ListDatasetGenerationsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListDatasetGenerationsCommandOutput>;
+  ): ItemsPaginator<ListDatasetGenerationsCommandOutput, NonNullable<ListDatasetGenerationsCommandOutput["datasetGenerations"]>[number]>;
 
   /**
    * @see {@link ListEventsCommand}
@@ -1990,7 +1990,7 @@ export interface BedrockAgentCore {
   paginateListEvents(
     args: ListEventsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListEventsCommandOutput>;
+  ): ItemsPaginator<ListEventsCommandOutput, NonNullable<ListEventsCommandOutput["events"]>[number]>;
 
   /**
    * @see {@link ListMemoryExtractionJobsCommand}
@@ -2001,7 +2001,7 @@ export interface BedrockAgentCore {
   paginateListMemoryExtractionJobs(
     args: ListMemoryExtractionJobsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListMemoryExtractionJobsCommandOutput>;
+  ): ItemsPaginator<ListMemoryExtractionJobsCommandOutput, NonNullable<ListMemoryExtractionJobsCommandOutput["jobs"]>[number]>;
 
   /**
    * @see {@link ListMemoryRecordsCommand}
@@ -2012,7 +2012,7 @@ export interface BedrockAgentCore {
   paginateListMemoryRecords(
     args: ListMemoryRecordsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListMemoryRecordsCommandOutput>;
+  ): ItemsPaginator<ListMemoryRecordsCommandOutput, NonNullable<ListMemoryRecordsCommandOutput["memoryRecordSummaries"]>[number]>;
 
   /**
    * @see {@link ListPaymentInstrumentsCommand}
@@ -2023,7 +2023,7 @@ export interface BedrockAgentCore {
   paginateListPaymentInstruments(
     args: ListPaymentInstrumentsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListPaymentInstrumentsCommandOutput>;
+  ): ItemsPaginator<ListPaymentInstrumentsCommandOutput, NonNullable<ListPaymentInstrumentsCommandOutput["paymentInstruments"]>[number]>;
 
   /**
    * @see {@link ListPaymentSessionsCommand}
@@ -2034,7 +2034,7 @@ export interface BedrockAgentCore {
   paginateListPaymentSessions(
     args: ListPaymentSessionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListPaymentSessionsCommandOutput>;
+  ): ItemsPaginator<ListPaymentSessionsCommandOutput, NonNullable<ListPaymentSessionsCommandOutput["paymentSessions"]>[number]>;
 
   /**
    * @see {@link ListRecommendationsCommand}
@@ -2045,7 +2045,7 @@ export interface BedrockAgentCore {
   paginateListRecommendations(
     args?: ListRecommendationsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListRecommendationsCommandOutput>;
+  ): ItemsPaginator<ListRecommendationsCommandOutput, NonNullable<ListRecommendationsCommandOutput["recommendationSummaries"]>[number]>;
 
   /**
    * @see {@link ListSessionsCommand}
@@ -2056,7 +2056,7 @@ export interface BedrockAgentCore {
   paginateListSessions(
     args: ListSessionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListSessionsCommandOutput>;
+  ): ItemsPaginator<ListSessionsCommandOutput, NonNullable<ListSessionsCommandOutput["sessionSummaries"]>[number]>;
 
   /**
    * @see {@link RetrieveMemoryRecordsCommand}
@@ -2067,7 +2067,7 @@ export interface BedrockAgentCore {
   paginateRetrieveMemoryRecords(
     args: RetrieveMemoryRecordsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<RetrieveMemoryRecordsCommandOutput>;
+  ): ItemsPaginator<RetrieveMemoryRecordsCommandOutput, NonNullable<RetrieveMemoryRecordsCommandOutput["memoryRecordSummaries"]>[number]>;
 }
 
 /**

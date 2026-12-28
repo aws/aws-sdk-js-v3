@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListMultiRegionEndpointsCommand,
@@ -17,8 +17,9 @@ export const paginateListMultiRegionEndpoints: (
   config: SESv2PaginationConfiguration,
   input: ListMultiRegionEndpointsCommandInput,
   ...rest: any[]
-) => Paginator<ListMultiRegionEndpointsCommandOutput> = createPaginator<
+) => ItemsPaginator<ListMultiRegionEndpointsCommandOutput, NonNullable<ListMultiRegionEndpointsCommandOutput["MultiRegionEndpoints"]>[number]> = createPaginator<
   SESv2PaginationConfiguration,
   ListMultiRegionEndpointsCommandInput,
-  ListMultiRegionEndpointsCommandOutput
->(SESv2Client, ListMultiRegionEndpointsCommand, "NextToken", "NextToken", "PageSize");
+  ListMultiRegionEndpointsCommandOutput,
+  NonNullable<ListMultiRegionEndpointsCommandOutput["MultiRegionEndpoints"]>[number]
+>(SESv2Client, ListMultiRegionEndpointsCommand, "NextToken", "NextToken", "PageSize", "MultiRegionEndpoints");

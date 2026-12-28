@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import { CodeCatalystClient } from "../CodeCatalystClient";
 import {
@@ -17,8 +17,9 @@ export const paginateListWorkflows: (
   config: CodeCatalystPaginationConfiguration,
   input: ListWorkflowsCommandInput,
   ...rest: any[]
-) => Paginator<ListWorkflowsCommandOutput> = createPaginator<
+) => ItemsPaginator<ListWorkflowsCommandOutput, NonNullable<ListWorkflowsCommandOutput["items"]>[number]> = createPaginator<
   CodeCatalystPaginationConfiguration,
   ListWorkflowsCommandInput,
-  ListWorkflowsCommandOutput
->(CodeCatalystClient, ListWorkflowsCommand, "nextToken", "nextToken", "maxResults");
+  ListWorkflowsCommandOutput,
+  NonNullable<ListWorkflowsCommandOutput["items"]>[number]
+>(CodeCatalystClient, ListWorkflowsCommand, "nextToken", "nextToken", "maxResults", "items");

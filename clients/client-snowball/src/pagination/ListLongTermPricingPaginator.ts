@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListLongTermPricingCommand,
@@ -17,8 +17,9 @@ export const paginateListLongTermPricing: (
   config: SnowballPaginationConfiguration,
   input: ListLongTermPricingCommandInput,
   ...rest: any[]
-) => Paginator<ListLongTermPricingCommandOutput> = createPaginator<
+) => ItemsPaginator<ListLongTermPricingCommandOutput, NonNullable<ListLongTermPricingCommandOutput["LongTermPricingEntries"]>[number]> = createPaginator<
   SnowballPaginationConfiguration,
   ListLongTermPricingCommandInput,
-  ListLongTermPricingCommandOutput
->(SnowballClient, ListLongTermPricingCommand, "NextToken", "NextToken", "MaxResults");
+  ListLongTermPricingCommandOutput,
+  NonNullable<ListLongTermPricingCommandOutput["LongTermPricingEntries"]>[number]
+>(SnowballClient, ListLongTermPricingCommand, "NextToken", "NextToken", "MaxResults", "LongTermPricingEntries");

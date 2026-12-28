@@ -2,9 +2,9 @@
 import { createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
-  Paginator,
 } from "@smithy/types";
 
 import {
@@ -560,7 +560,7 @@ export interface MigrationHubStrategy {
   paginateGetServerDetails(
     args: GetServerDetailsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<GetServerDetailsCommandOutput>;
+  ): ItemsPaginator<GetServerDetailsCommandOutput, NonNullable<GetServerDetailsCommandOutput["associatedApplications"]>[number]>;
 
   /**
    * @see {@link ListAnalyzableServersCommand}
@@ -571,7 +571,7 @@ export interface MigrationHubStrategy {
   paginateListAnalyzableServers(
     args?: ListAnalyzableServersCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListAnalyzableServersCommandOutput>;
+  ): ItemsPaginator<ListAnalyzableServersCommandOutput, NonNullable<ListAnalyzableServersCommandOutput["analyzableServers"]>[number]>;
 
   /**
    * @see {@link ListApplicationComponentsCommand}
@@ -582,7 +582,7 @@ export interface MigrationHubStrategy {
   paginateListApplicationComponents(
     args?: ListApplicationComponentsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListApplicationComponentsCommandOutput>;
+  ): ItemsPaginator<ListApplicationComponentsCommandOutput, NonNullable<ListApplicationComponentsCommandOutput["applicationComponentInfos"]>[number]>;
 
   /**
    * @see {@link ListCollectorsCommand}
@@ -593,7 +593,7 @@ export interface MigrationHubStrategy {
   paginateListCollectors(
     args?: ListCollectorsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListCollectorsCommandOutput>;
+  ): ItemsPaginator<ListCollectorsCommandOutput, NonNullable<ListCollectorsCommandOutput["Collectors"]>[number]>;
 
   /**
    * @see {@link ListImportFileTaskCommand}
@@ -604,7 +604,7 @@ export interface MigrationHubStrategy {
   paginateListImportFileTask(
     args?: ListImportFileTaskCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListImportFileTaskCommandOutput>;
+  ): ItemsPaginator<ListImportFileTaskCommandOutput, NonNullable<ListImportFileTaskCommandOutput["taskInfos"]>[number]>;
 
   /**
    * @see {@link ListServersCommand}
@@ -615,7 +615,7 @@ export interface MigrationHubStrategy {
   paginateListServers(
     args?: ListServersCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListServersCommandOutput>;
+  ): ItemsPaginator<ListServersCommandOutput, NonNullable<ListServersCommandOutput["serverInfos"]>[number]>;
 }
 
 /**

@@ -2,9 +2,9 @@
 import { createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
-  Paginator,
 } from "@smithy/types";
 
 import {
@@ -873,7 +873,7 @@ export interface Route53Domains {
   paginateListDomains(
     args?: ListDomainsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListDomainsCommandOutput>;
+  ): ItemsPaginator<ListDomainsCommandOutput, NonNullable<ListDomainsCommandOutput["Domains"]>[number]>;
 
   /**
    * @see {@link ListOperationsCommand}
@@ -884,7 +884,7 @@ export interface Route53Domains {
   paginateListOperations(
     args?: ListOperationsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListOperationsCommandOutput>;
+  ): ItemsPaginator<ListOperationsCommandOutput, NonNullable<ListOperationsCommandOutput["Operations"]>[number]>;
 
   /**
    * @see {@link ListPricesCommand}
@@ -895,7 +895,7 @@ export interface Route53Domains {
   paginateListPrices(
     args?: ListPricesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListPricesCommandOutput>;
+  ): ItemsPaginator<ListPricesCommandOutput, NonNullable<ListPricesCommandOutput["Prices"]>[number]>;
 
   /**
    * @see {@link ViewBillingCommand}
@@ -906,7 +906,7 @@ export interface Route53Domains {
   paginateViewBilling(
     args?: ViewBillingCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ViewBillingCommandOutput>;
+  ): ItemsPaginator<ViewBillingCommandOutput, NonNullable<ViewBillingCommandOutput["BillingRecords"]>[number]>;
 }
 
 /**

@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListSignalMapsCommand,
@@ -17,8 +17,9 @@ export const paginateListSignalMaps: (
   config: MediaLivePaginationConfiguration,
   input: ListSignalMapsCommandInput,
   ...rest: any[]
-) => Paginator<ListSignalMapsCommandOutput> = createPaginator<
+) => ItemsPaginator<ListSignalMapsCommandOutput, NonNullable<ListSignalMapsCommandOutput["SignalMaps"]>[number]> = createPaginator<
   MediaLivePaginationConfiguration,
   ListSignalMapsCommandInput,
-  ListSignalMapsCommandOutput
->(MediaLiveClient, ListSignalMapsCommand, "NextToken", "NextToken", "MaxResults");
+  ListSignalMapsCommandOutput,
+  NonNullable<ListSignalMapsCommandOutput["SignalMaps"]>[number]
+>(MediaLiveClient, ListSignalMapsCommand, "NextToken", "NextToken", "MaxResults", "SignalMaps");

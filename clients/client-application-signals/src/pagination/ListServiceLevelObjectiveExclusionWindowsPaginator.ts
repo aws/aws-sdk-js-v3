@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import { ApplicationSignalsClient } from "../ApplicationSignalsClient";
 import {
@@ -17,8 +17,9 @@ export const paginateListServiceLevelObjectiveExclusionWindows: (
   config: ApplicationSignalsPaginationConfiguration,
   input: ListServiceLevelObjectiveExclusionWindowsCommandInput,
   ...rest: any[]
-) => Paginator<ListServiceLevelObjectiveExclusionWindowsCommandOutput> = createPaginator<
+) => ItemsPaginator<ListServiceLevelObjectiveExclusionWindowsCommandOutput, NonNullable<ListServiceLevelObjectiveExclusionWindowsCommandOutput["ExclusionWindows"]>[number]> = createPaginator<
   ApplicationSignalsPaginationConfiguration,
   ListServiceLevelObjectiveExclusionWindowsCommandInput,
-  ListServiceLevelObjectiveExclusionWindowsCommandOutput
->(ApplicationSignalsClient, ListServiceLevelObjectiveExclusionWindowsCommand, "NextToken", "NextToken", "MaxResults");
+  ListServiceLevelObjectiveExclusionWindowsCommandOutput,
+  NonNullable<ListServiceLevelObjectiveExclusionWindowsCommandOutput["ExclusionWindows"]>[number]
+>(ApplicationSignalsClient, ListServiceLevelObjectiveExclusionWindowsCommand, "NextToken", "NextToken", "MaxResults", "ExclusionWindows");

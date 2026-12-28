@@ -2,6 +2,7 @@
 import { createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
   Paginator,
@@ -588,7 +589,7 @@ export interface CodeGuruProfiler {
   paginateListProfileTimes(
     args: ListProfileTimesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListProfileTimesCommandOutput>;
+  ): ItemsPaginator<ListProfileTimesCommandOutput, NonNullable<ListProfileTimesCommandOutput["profileTimes"]>[number]>;
 
   /**
    * @see {@link ListProfilingGroupsCommand}

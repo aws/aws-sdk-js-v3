@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   GetMonitorScopeSuggestionsCommand,
@@ -17,8 +17,9 @@ export const paginateGetMonitorScopeSuggestions: (
   config: NetworkFlowMonitorPaginationConfiguration,
   input: GetMonitorScopeSuggestionsCommandInput,
   ...rest: any[]
-) => Paginator<GetMonitorScopeSuggestionsCommandOutput> = createPaginator<
+) => ItemsPaginator<GetMonitorScopeSuggestionsCommandOutput, NonNullable<GetMonitorScopeSuggestionsCommandOutput["accountsToAdd"]>[number]> = createPaginator<
   NetworkFlowMonitorPaginationConfiguration,
   GetMonitorScopeSuggestionsCommandInput,
-  GetMonitorScopeSuggestionsCommandOutput
->(NetworkFlowMonitorClient, GetMonitorScopeSuggestionsCommand, "nextToken", "nextToken", "maxResults");
+  GetMonitorScopeSuggestionsCommandOutput,
+  NonNullable<GetMonitorScopeSuggestionsCommandOutput["accountsToAdd"]>[number]
+>(NetworkFlowMonitorClient, GetMonitorScopeSuggestionsCommand, "nextToken", "nextToken", "maxResults", "accountsToAdd");

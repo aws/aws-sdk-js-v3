@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListOTAUpdatesCommand,
@@ -17,8 +17,9 @@ export const paginateListOTAUpdates: (
   config: IoTPaginationConfiguration,
   input: ListOTAUpdatesCommandInput,
   ...rest: any[]
-) => Paginator<ListOTAUpdatesCommandOutput> = createPaginator<
+) => ItemsPaginator<ListOTAUpdatesCommandOutput, NonNullable<ListOTAUpdatesCommandOutput["otaUpdates"]>[number]> = createPaginator<
   IoTPaginationConfiguration,
   ListOTAUpdatesCommandInput,
-  ListOTAUpdatesCommandOutput
->(IoTClient, ListOTAUpdatesCommand, "nextToken", "nextToken", "maxResults");
+  ListOTAUpdatesCommandOutput,
+  NonNullable<ListOTAUpdatesCommandOutput["otaUpdates"]>[number]
+>(IoTClient, ListOTAUpdatesCommand, "nextToken", "nextToken", "maxResults", "otaUpdates");

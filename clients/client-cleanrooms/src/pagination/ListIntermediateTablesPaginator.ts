@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import { CleanRoomsClient } from "../CleanRoomsClient";
 import {
@@ -17,8 +17,9 @@ export const paginateListIntermediateTables: (
   config: CleanRoomsPaginationConfiguration,
   input: ListIntermediateTablesCommandInput,
   ...rest: any[]
-) => Paginator<ListIntermediateTablesCommandOutput> = createPaginator<
+) => ItemsPaginator<ListIntermediateTablesCommandOutput, NonNullable<ListIntermediateTablesCommandOutput["intermediateTableSummaries"]>[number]> = createPaginator<
   CleanRoomsPaginationConfiguration,
   ListIntermediateTablesCommandInput,
-  ListIntermediateTablesCommandOutput
->(CleanRoomsClient, ListIntermediateTablesCommand, "nextToken", "nextToken", "maxResults");
+  ListIntermediateTablesCommandOutput,
+  NonNullable<ListIntermediateTablesCommandOutput["intermediateTableSummaries"]>[number]
+>(CleanRoomsClient, ListIntermediateTablesCommand, "nextToken", "nextToken", "maxResults", "intermediateTableSummaries");

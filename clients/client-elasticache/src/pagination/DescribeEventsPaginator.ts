@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   DescribeEventsCommand,
@@ -17,8 +17,9 @@ export const paginateDescribeEvents: (
   config: ElastiCachePaginationConfiguration,
   input: DescribeEventsCommandInput,
   ...rest: any[]
-) => Paginator<DescribeEventsCommandOutput> = createPaginator<
+) => ItemsPaginator<DescribeEventsCommandOutput, NonNullable<DescribeEventsCommandOutput["Events"]>[number]> = createPaginator<
   ElastiCachePaginationConfiguration,
   DescribeEventsCommandInput,
-  DescribeEventsCommandOutput
->(ElastiCacheClient, DescribeEventsCommand, "Marker", "Marker", "MaxRecords");
+  DescribeEventsCommandOutput,
+  NonNullable<DescribeEventsCommandOutput["Events"]>[number]
+>(ElastiCacheClient, DescribeEventsCommand, "Marker", "Marker", "MaxRecords", "Events");

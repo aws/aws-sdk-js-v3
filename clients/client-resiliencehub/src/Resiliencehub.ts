@@ -2,6 +2,7 @@
 import { createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
   Paginator,
@@ -1534,7 +1535,7 @@ export interface Resiliencehub {
   paginateListAppAssessmentResourceDrifts(
     args: ListAppAssessmentResourceDriftsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListAppAssessmentResourceDriftsCommandOutput>;
+  ): ItemsPaginator<ListAppAssessmentResourceDriftsCommandOutput, NonNullable<ListAppAssessmentResourceDriftsCommandOutput["resourceDrifts"]>[number]>;
 
   /**
    * @see {@link ListAppAssessmentsCommand}
@@ -1644,7 +1645,7 @@ export interface Resiliencehub {
   paginateListMetrics(
     args?: ListMetricsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListMetricsCommandOutput>;
+  ): ItemsPaginator<ListMetricsCommandOutput, NonNullable<ListMetricsCommandOutput["rows"]>[number]>;
 
   /**
    * @see {@link ListRecommendationTemplatesCommand}
@@ -1677,7 +1678,7 @@ export interface Resiliencehub {
   paginateListResourceGroupingRecommendations(
     args?: ListResourceGroupingRecommendationsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListResourceGroupingRecommendationsCommandOutput>;
+  ): ItemsPaginator<ListResourceGroupingRecommendationsCommandOutput, NonNullable<ListResourceGroupingRecommendationsCommandOutput["groupingRecommendations"]>[number]>;
 
   /**
    * @see {@link ListSopRecommendationsCommand}

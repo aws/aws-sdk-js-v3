@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListEdgeAgentConfigurationsCommand,
@@ -17,8 +17,9 @@ export const paginateListEdgeAgentConfigurations: (
   config: KinesisVideoPaginationConfiguration,
   input: ListEdgeAgentConfigurationsCommandInput,
   ...rest: any[]
-) => Paginator<ListEdgeAgentConfigurationsCommandOutput> = createPaginator<
+) => ItemsPaginator<ListEdgeAgentConfigurationsCommandOutput, NonNullable<ListEdgeAgentConfigurationsCommandOutput["EdgeConfigs"]>[number]> = createPaginator<
   KinesisVideoPaginationConfiguration,
   ListEdgeAgentConfigurationsCommandInput,
-  ListEdgeAgentConfigurationsCommandOutput
->(KinesisVideoClient, ListEdgeAgentConfigurationsCommand, "NextToken", "NextToken", "MaxResults");
+  ListEdgeAgentConfigurationsCommandOutput,
+  NonNullable<ListEdgeAgentConfigurationsCommandOutput["EdgeConfigs"]>[number]
+>(KinesisVideoClient, ListEdgeAgentConfigurationsCommand, "NextToken", "NextToken", "MaxResults", "EdgeConfigs");

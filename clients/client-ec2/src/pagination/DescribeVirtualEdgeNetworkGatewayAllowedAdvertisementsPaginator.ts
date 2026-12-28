@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   DescribeVirtualEdgeNetworkGatewayAllowedAdvertisementsCommand,
@@ -17,8 +17,9 @@ export const paginateDescribeVirtualEdgeNetworkGatewayAllowedAdvertisements: (
   config: EC2PaginationConfiguration,
   input: DescribeVirtualEdgeNetworkGatewayAllowedAdvertisementsCommandInput,
   ...rest: any[]
-) => Paginator<DescribeVirtualEdgeNetworkGatewayAllowedAdvertisementsCommandOutput> = createPaginator<
+) => ItemsPaginator<DescribeVirtualEdgeNetworkGatewayAllowedAdvertisementsCommandOutput, NonNullable<DescribeVirtualEdgeNetworkGatewayAllowedAdvertisementsCommandOutput["VirtualEdgeNetworkGatewayAllowedAdvertisements"]>[number]> = createPaginator<
   EC2PaginationConfiguration,
   DescribeVirtualEdgeNetworkGatewayAllowedAdvertisementsCommandInput,
-  DescribeVirtualEdgeNetworkGatewayAllowedAdvertisementsCommandOutput
->(EC2Client, DescribeVirtualEdgeNetworkGatewayAllowedAdvertisementsCommand, "NextToken", "NextToken", "MaxResults");
+  DescribeVirtualEdgeNetworkGatewayAllowedAdvertisementsCommandOutput,
+  NonNullable<DescribeVirtualEdgeNetworkGatewayAllowedAdvertisementsCommandOutput["VirtualEdgeNetworkGatewayAllowedAdvertisements"]>[number]
+>(EC2Client, DescribeVirtualEdgeNetworkGatewayAllowedAdvertisementsCommand, "NextToken", "NextToken", "MaxResults", "VirtualEdgeNetworkGatewayAllowedAdvertisements");

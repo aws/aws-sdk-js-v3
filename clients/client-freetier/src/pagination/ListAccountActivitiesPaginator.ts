@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListAccountActivitiesCommand,
@@ -17,8 +17,9 @@ export const paginateListAccountActivities: (
   config: FreeTierPaginationConfiguration,
   input: ListAccountActivitiesCommandInput,
   ...rest: any[]
-) => Paginator<ListAccountActivitiesCommandOutput> = createPaginator<
+) => ItemsPaginator<ListAccountActivitiesCommandOutput, NonNullable<ListAccountActivitiesCommandOutput["activities"]>[number]> = createPaginator<
   FreeTierPaginationConfiguration,
   ListAccountActivitiesCommandInput,
-  ListAccountActivitiesCommandOutput
->(FreeTierClient, ListAccountActivitiesCommand, "nextToken", "nextToken", "maxResults");
+  ListAccountActivitiesCommandOutput,
+  NonNullable<ListAccountActivitiesCommandOutput["activities"]>[number]
+>(FreeTierClient, ListAccountActivitiesCommand, "nextToken", "nextToken", "maxResults", "activities");

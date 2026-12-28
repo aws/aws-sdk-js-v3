@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListRuntimeVersionsCommand,
@@ -17,8 +17,9 @@ export const paginateListRuntimeVersions: (
   config: LambdaCorePaginationConfiguration,
   input: ListRuntimeVersionsCommandInput,
   ...rest: any[]
-) => Paginator<ListRuntimeVersionsCommandOutput> = createPaginator<
+) => ItemsPaginator<ListRuntimeVersionsCommandOutput, NonNullable<ListRuntimeVersionsCommandOutput["Items"]>[number]> = createPaginator<
   LambdaCorePaginationConfiguration,
   ListRuntimeVersionsCommandInput,
-  ListRuntimeVersionsCommandOutput
->(LambdaCoreClient, ListRuntimeVersionsCommand, "NextToken", "NextToken", "MaxResults");
+  ListRuntimeVersionsCommandOutput,
+  NonNullable<ListRuntimeVersionsCommandOutput["Items"]>[number]
+>(LambdaCoreClient, ListRuntimeVersionsCommand, "NextToken", "NextToken", "MaxResults", "Items");

@@ -2,9 +2,9 @@
 import { createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
-  Paginator,
 } from "@smithy/types";
 
 import {
@@ -6457,7 +6457,7 @@ export interface IoT {
   paginateGetBehaviorModelTrainingSummaries(
     args?: GetBehaviorModelTrainingSummariesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<GetBehaviorModelTrainingSummariesCommandOutput>;
+  ): ItemsPaginator<GetBehaviorModelTrainingSummariesCommandOutput, NonNullable<GetBehaviorModelTrainingSummariesCommandOutput["summaries"]>[number]>;
 
   /**
    * @see {@link ListActiveViolationsCommand}
@@ -6468,7 +6468,7 @@ export interface IoT {
   paginateListActiveViolations(
     args?: ListActiveViolationsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListActiveViolationsCommandOutput>;
+  ): ItemsPaginator<ListActiveViolationsCommandOutput, NonNullable<ListActiveViolationsCommandOutput["activeViolations"]>[number]>;
 
   /**
    * @see {@link ListAttachedPoliciesCommand}
@@ -6479,7 +6479,7 @@ export interface IoT {
   paginateListAttachedPolicies(
     args: ListAttachedPoliciesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListAttachedPoliciesCommandOutput>;
+  ): ItemsPaginator<ListAttachedPoliciesCommandOutput, NonNullable<ListAttachedPoliciesCommandOutput["policies"]>[number]>;
 
   /**
    * @see {@link ListAuditFindingsCommand}
@@ -6490,7 +6490,7 @@ export interface IoT {
   paginateListAuditFindings(
     args?: ListAuditFindingsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListAuditFindingsCommandOutput>;
+  ): ItemsPaginator<ListAuditFindingsCommandOutput, NonNullable<ListAuditFindingsCommandOutput["findings"]>[number]>;
 
   /**
    * @see {@link ListAuditMitigationActionsExecutionsCommand}
@@ -6501,7 +6501,7 @@ export interface IoT {
   paginateListAuditMitigationActionsExecutions(
     args: ListAuditMitigationActionsExecutionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListAuditMitigationActionsExecutionsCommandOutput>;
+  ): ItemsPaginator<ListAuditMitigationActionsExecutionsCommandOutput, NonNullable<ListAuditMitigationActionsExecutionsCommandOutput["actionsExecutions"]>[number]>;
 
   /**
    * @see {@link ListAuditMitigationActionsTasksCommand}
@@ -6512,7 +6512,7 @@ export interface IoT {
   paginateListAuditMitigationActionsTasks(
     args: ListAuditMitigationActionsTasksCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListAuditMitigationActionsTasksCommandOutput>;
+  ): ItemsPaginator<ListAuditMitigationActionsTasksCommandOutput, NonNullable<ListAuditMitigationActionsTasksCommandOutput["tasks"]>[number]>;
 
   /**
    * @see {@link ListAuditSuppressionsCommand}
@@ -6523,7 +6523,7 @@ export interface IoT {
   paginateListAuditSuppressions(
     args?: ListAuditSuppressionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListAuditSuppressionsCommandOutput>;
+  ): ItemsPaginator<ListAuditSuppressionsCommandOutput, NonNullable<ListAuditSuppressionsCommandOutput["suppressions"]>[number]>;
 
   /**
    * @see {@link ListAuditTasksCommand}
@@ -6534,7 +6534,7 @@ export interface IoT {
   paginateListAuditTasks(
     args: ListAuditTasksCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListAuditTasksCommandOutput>;
+  ): ItemsPaginator<ListAuditTasksCommandOutput, NonNullable<ListAuditTasksCommandOutput["tasks"]>[number]>;
 
   /**
    * @see {@link ListAuthorizersCommand}
@@ -6545,7 +6545,7 @@ export interface IoT {
   paginateListAuthorizers(
     args?: ListAuthorizersCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListAuthorizersCommandOutput>;
+  ): ItemsPaginator<ListAuthorizersCommandOutput, NonNullable<ListAuthorizersCommandOutput["authorizers"]>[number]>;
 
   /**
    * @see {@link ListBillingGroupsCommand}
@@ -6556,7 +6556,7 @@ export interface IoT {
   paginateListBillingGroups(
     args?: ListBillingGroupsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListBillingGroupsCommandOutput>;
+  ): ItemsPaginator<ListBillingGroupsCommandOutput, NonNullable<ListBillingGroupsCommandOutput["billingGroups"]>[number]>;
 
   /**
    * @see {@link ListCACertificatesCommand}
@@ -6567,7 +6567,7 @@ export interface IoT {
   paginateListCACertificates(
     args?: ListCACertificatesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListCACertificatesCommandOutput>;
+  ): ItemsPaginator<ListCACertificatesCommandOutput, NonNullable<ListCACertificatesCommandOutput["certificates"]>[number]>;
 
   /**
    * @see {@link ListCertificatesCommand}
@@ -6578,7 +6578,7 @@ export interface IoT {
   paginateListCertificates(
     args?: ListCertificatesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListCertificatesCommandOutput>;
+  ): ItemsPaginator<ListCertificatesCommandOutput, NonNullable<ListCertificatesCommandOutput["certificates"]>[number]>;
 
   /**
    * @see {@link ListCertificatesByCACommand}
@@ -6589,7 +6589,7 @@ export interface IoT {
   paginateListCertificatesByCA(
     args: ListCertificatesByCACommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListCertificatesByCACommandOutput>;
+  ): ItemsPaginator<ListCertificatesByCACommandOutput, NonNullable<ListCertificatesByCACommandOutput["certificates"]>[number]>;
 
   /**
    * @see {@link ListCommandExecutionsCommand}
@@ -6600,7 +6600,7 @@ export interface IoT {
   paginateListCommandExecutions(
     args?: ListCommandExecutionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListCommandExecutionsCommandOutput>;
+  ): ItemsPaginator<ListCommandExecutionsCommandOutput, NonNullable<ListCommandExecutionsCommandOutput["commandExecutions"]>[number]>;
 
   /**
    * @see {@link ListCommandsCommand}
@@ -6611,7 +6611,7 @@ export interface IoT {
   paginateListCommands(
     args?: ListCommandsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListCommandsCommandOutput>;
+  ): ItemsPaginator<ListCommandsCommandOutput, NonNullable<ListCommandsCommandOutput["commands"]>[number]>;
 
   /**
    * @see {@link ListCustomMetricsCommand}
@@ -6622,7 +6622,7 @@ export interface IoT {
   paginateListCustomMetrics(
     args?: ListCustomMetricsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListCustomMetricsCommandOutput>;
+  ): ItemsPaginator<ListCustomMetricsCommandOutput, NonNullable<ListCustomMetricsCommandOutput["metricNames"]>[number]>;
 
   /**
    * @see {@link ListDetectMitigationActionsExecutionsCommand}
@@ -6633,7 +6633,7 @@ export interface IoT {
   paginateListDetectMitigationActionsExecutions(
     args?: ListDetectMitigationActionsExecutionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListDetectMitigationActionsExecutionsCommandOutput>;
+  ): ItemsPaginator<ListDetectMitigationActionsExecutionsCommandOutput, NonNullable<ListDetectMitigationActionsExecutionsCommandOutput["actionsExecutions"]>[number]>;
 
   /**
    * @see {@link ListDetectMitigationActionsTasksCommand}
@@ -6644,7 +6644,7 @@ export interface IoT {
   paginateListDetectMitigationActionsTasks(
     args: ListDetectMitigationActionsTasksCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListDetectMitigationActionsTasksCommandOutput>;
+  ): ItemsPaginator<ListDetectMitigationActionsTasksCommandOutput, NonNullable<ListDetectMitigationActionsTasksCommandOutput["tasks"]>[number]>;
 
   /**
    * @see {@link ListDimensionsCommand}
@@ -6655,7 +6655,7 @@ export interface IoT {
   paginateListDimensions(
     args?: ListDimensionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListDimensionsCommandOutput>;
+  ): ItemsPaginator<ListDimensionsCommandOutput, NonNullable<ListDimensionsCommandOutput["dimensionNames"]>[number]>;
 
   /**
    * @see {@link ListDomainConfigurationsCommand}
@@ -6666,7 +6666,7 @@ export interface IoT {
   paginateListDomainConfigurations(
     args?: ListDomainConfigurationsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListDomainConfigurationsCommandOutput>;
+  ): ItemsPaginator<ListDomainConfigurationsCommandOutput, NonNullable<ListDomainConfigurationsCommandOutput["domainConfigurations"]>[number]>;
 
   /**
    * @see {@link ListFleetMetricsCommand}
@@ -6677,7 +6677,7 @@ export interface IoT {
   paginateListFleetMetrics(
     args?: ListFleetMetricsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListFleetMetricsCommandOutput>;
+  ): ItemsPaginator<ListFleetMetricsCommandOutput, NonNullable<ListFleetMetricsCommandOutput["fleetMetrics"]>[number]>;
 
   /**
    * @see {@link ListIndicesCommand}
@@ -6688,7 +6688,7 @@ export interface IoT {
   paginateListIndices(
     args?: ListIndicesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListIndicesCommandOutput>;
+  ): ItemsPaginator<ListIndicesCommandOutput, NonNullable<ListIndicesCommandOutput["indexNames"]>[number]>;
 
   /**
    * @see {@link ListJobExecutionsForJobCommand}
@@ -6699,7 +6699,7 @@ export interface IoT {
   paginateListJobExecutionsForJob(
     args: ListJobExecutionsForJobCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListJobExecutionsForJobCommandOutput>;
+  ): ItemsPaginator<ListJobExecutionsForJobCommandOutput, NonNullable<ListJobExecutionsForJobCommandOutput["executionSummaries"]>[number]>;
 
   /**
    * @see {@link ListJobExecutionsForThingCommand}
@@ -6710,7 +6710,7 @@ export interface IoT {
   paginateListJobExecutionsForThing(
     args: ListJobExecutionsForThingCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListJobExecutionsForThingCommandOutput>;
+  ): ItemsPaginator<ListJobExecutionsForThingCommandOutput, NonNullable<ListJobExecutionsForThingCommandOutput["executionSummaries"]>[number]>;
 
   /**
    * @see {@link ListJobsCommand}
@@ -6721,7 +6721,7 @@ export interface IoT {
   paginateListJobs(
     args?: ListJobsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListJobsCommandOutput>;
+  ): ItemsPaginator<ListJobsCommandOutput, NonNullable<ListJobsCommandOutput["jobs"]>[number]>;
 
   /**
    * @see {@link ListJobTemplatesCommand}
@@ -6732,7 +6732,7 @@ export interface IoT {
   paginateListJobTemplates(
     args?: ListJobTemplatesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListJobTemplatesCommandOutput>;
+  ): ItemsPaginator<ListJobTemplatesCommandOutput, NonNullable<ListJobTemplatesCommandOutput["jobTemplates"]>[number]>;
 
   /**
    * @see {@link ListManagedJobTemplatesCommand}
@@ -6743,7 +6743,7 @@ export interface IoT {
   paginateListManagedJobTemplates(
     args?: ListManagedJobTemplatesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListManagedJobTemplatesCommandOutput>;
+  ): ItemsPaginator<ListManagedJobTemplatesCommandOutput, NonNullable<ListManagedJobTemplatesCommandOutput["managedJobTemplates"]>[number]>;
 
   /**
    * @see {@link ListMetricValuesCommand}
@@ -6754,7 +6754,7 @@ export interface IoT {
   paginateListMetricValues(
     args: ListMetricValuesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListMetricValuesCommandOutput>;
+  ): ItemsPaginator<ListMetricValuesCommandOutput, NonNullable<ListMetricValuesCommandOutput["metricDatumList"]>[number]>;
 
   /**
    * @see {@link ListMitigationActionsCommand}
@@ -6765,7 +6765,7 @@ export interface IoT {
   paginateListMitigationActions(
     args?: ListMitigationActionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListMitigationActionsCommandOutput>;
+  ): ItemsPaginator<ListMitigationActionsCommandOutput, NonNullable<ListMitigationActionsCommandOutput["actionIdentifiers"]>[number]>;
 
   /**
    * @see {@link ListOTAUpdatesCommand}
@@ -6776,7 +6776,7 @@ export interface IoT {
   paginateListOTAUpdates(
     args?: ListOTAUpdatesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListOTAUpdatesCommandOutput>;
+  ): ItemsPaginator<ListOTAUpdatesCommandOutput, NonNullable<ListOTAUpdatesCommandOutput["otaUpdates"]>[number]>;
 
   /**
    * @see {@link ListOutgoingCertificatesCommand}
@@ -6787,7 +6787,7 @@ export interface IoT {
   paginateListOutgoingCertificates(
     args?: ListOutgoingCertificatesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListOutgoingCertificatesCommandOutput>;
+  ): ItemsPaginator<ListOutgoingCertificatesCommandOutput, NonNullable<ListOutgoingCertificatesCommandOutput["outgoingCertificates"]>[number]>;
 
   /**
    * @see {@link ListPackagesCommand}
@@ -6798,7 +6798,7 @@ export interface IoT {
   paginateListPackages(
     args?: ListPackagesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListPackagesCommandOutput>;
+  ): ItemsPaginator<ListPackagesCommandOutput, NonNullable<ListPackagesCommandOutput["packageSummaries"]>[number]>;
 
   /**
    * @see {@link ListPackageVersionsCommand}
@@ -6809,7 +6809,7 @@ export interface IoT {
   paginateListPackageVersions(
     args: ListPackageVersionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListPackageVersionsCommandOutput>;
+  ): ItemsPaginator<ListPackageVersionsCommandOutput, NonNullable<ListPackageVersionsCommandOutput["packageVersionSummaries"]>[number]>;
 
   /**
    * @see {@link ListPoliciesCommand}
@@ -6820,7 +6820,7 @@ export interface IoT {
   paginateListPolicies(
     args?: ListPoliciesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListPoliciesCommandOutput>;
+  ): ItemsPaginator<ListPoliciesCommandOutput, NonNullable<ListPoliciesCommandOutput["policies"]>[number]>;
 
   /**
    * @see {@link ListPolicyPrincipalsCommand}
@@ -6831,7 +6831,7 @@ export interface IoT {
   paginateListPolicyPrincipals(
     args: ListPolicyPrincipalsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListPolicyPrincipalsCommandOutput>;
+  ): ItemsPaginator<ListPolicyPrincipalsCommandOutput, NonNullable<ListPolicyPrincipalsCommandOutput["principals"]>[number]>;
 
   /**
    * @see {@link ListPrincipalPoliciesCommand}
@@ -6842,7 +6842,7 @@ export interface IoT {
   paginateListPrincipalPolicies(
     args: ListPrincipalPoliciesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListPrincipalPoliciesCommandOutput>;
+  ): ItemsPaginator<ListPrincipalPoliciesCommandOutput, NonNullable<ListPrincipalPoliciesCommandOutput["policies"]>[number]>;
 
   /**
    * @see {@link ListPrincipalThingsCommand}
@@ -6853,7 +6853,7 @@ export interface IoT {
   paginateListPrincipalThings(
     args: ListPrincipalThingsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListPrincipalThingsCommandOutput>;
+  ): ItemsPaginator<ListPrincipalThingsCommandOutput, NonNullable<ListPrincipalThingsCommandOutput["things"]>[number]>;
 
   /**
    * @see {@link ListPrincipalThingsV2Command}
@@ -6864,7 +6864,7 @@ export interface IoT {
   paginateListPrincipalThingsV2(
     args: ListPrincipalThingsV2CommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListPrincipalThingsV2CommandOutput>;
+  ): ItemsPaginator<ListPrincipalThingsV2CommandOutput, NonNullable<ListPrincipalThingsV2CommandOutput["principalThingObjects"]>[number]>;
 
   /**
    * @see {@link ListProvisioningTemplatesCommand}
@@ -6875,7 +6875,7 @@ export interface IoT {
   paginateListProvisioningTemplates(
     args?: ListProvisioningTemplatesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListProvisioningTemplatesCommandOutput>;
+  ): ItemsPaginator<ListProvisioningTemplatesCommandOutput, NonNullable<ListProvisioningTemplatesCommandOutput["templates"]>[number]>;
 
   /**
    * @see {@link ListProvisioningTemplateVersionsCommand}
@@ -6886,7 +6886,7 @@ export interface IoT {
   paginateListProvisioningTemplateVersions(
     args: ListProvisioningTemplateVersionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListProvisioningTemplateVersionsCommandOutput>;
+  ): ItemsPaginator<ListProvisioningTemplateVersionsCommandOutput, NonNullable<ListProvisioningTemplateVersionsCommandOutput["versions"]>[number]>;
 
   /**
    * @see {@link ListRelatedResourcesForAuditFindingCommand}
@@ -6897,7 +6897,7 @@ export interface IoT {
   paginateListRelatedResourcesForAuditFinding(
     args: ListRelatedResourcesForAuditFindingCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListRelatedResourcesForAuditFindingCommandOutput>;
+  ): ItemsPaginator<ListRelatedResourcesForAuditFindingCommandOutput, NonNullable<ListRelatedResourcesForAuditFindingCommandOutput["relatedResources"]>[number]>;
 
   /**
    * @see {@link ListRoleAliasesCommand}
@@ -6908,7 +6908,7 @@ export interface IoT {
   paginateListRoleAliases(
     args?: ListRoleAliasesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListRoleAliasesCommandOutput>;
+  ): ItemsPaginator<ListRoleAliasesCommandOutput, NonNullable<ListRoleAliasesCommandOutput["roleAliases"]>[number]>;
 
   /**
    * @see {@link ListSbomValidationResultsCommand}
@@ -6919,7 +6919,7 @@ export interface IoT {
   paginateListSbomValidationResults(
     args: ListSbomValidationResultsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListSbomValidationResultsCommandOutput>;
+  ): ItemsPaginator<ListSbomValidationResultsCommandOutput, NonNullable<ListSbomValidationResultsCommandOutput["validationResultSummaries"]>[number]>;
 
   /**
    * @see {@link ListScheduledAuditsCommand}
@@ -6930,7 +6930,7 @@ export interface IoT {
   paginateListScheduledAudits(
     args?: ListScheduledAuditsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListScheduledAuditsCommandOutput>;
+  ): ItemsPaginator<ListScheduledAuditsCommandOutput, NonNullable<ListScheduledAuditsCommandOutput["scheduledAudits"]>[number]>;
 
   /**
    * @see {@link ListSecurityProfilesCommand}
@@ -6941,7 +6941,7 @@ export interface IoT {
   paginateListSecurityProfiles(
     args?: ListSecurityProfilesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListSecurityProfilesCommandOutput>;
+  ): ItemsPaginator<ListSecurityProfilesCommandOutput, NonNullable<ListSecurityProfilesCommandOutput["securityProfileIdentifiers"]>[number]>;
 
   /**
    * @see {@link ListSecurityProfilesForTargetCommand}
@@ -6952,7 +6952,7 @@ export interface IoT {
   paginateListSecurityProfilesForTarget(
     args: ListSecurityProfilesForTargetCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListSecurityProfilesForTargetCommandOutput>;
+  ): ItemsPaginator<ListSecurityProfilesForTargetCommandOutput, NonNullable<ListSecurityProfilesForTargetCommandOutput["securityProfileTargetMappings"]>[number]>;
 
   /**
    * @see {@link ListStreamsCommand}
@@ -6963,7 +6963,7 @@ export interface IoT {
   paginateListStreams(
     args?: ListStreamsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListStreamsCommandOutput>;
+  ): ItemsPaginator<ListStreamsCommandOutput, NonNullable<ListStreamsCommandOutput["streams"]>[number]>;
 
   /**
    * @see {@link ListTagsForResourceCommand}
@@ -6974,7 +6974,7 @@ export interface IoT {
   paginateListTagsForResource(
     args: ListTagsForResourceCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListTagsForResourceCommandOutput>;
+  ): ItemsPaginator<ListTagsForResourceCommandOutput, NonNullable<ListTagsForResourceCommandOutput["tags"]>[number]>;
 
   /**
    * @see {@link ListTargetsForPolicyCommand}
@@ -6985,7 +6985,7 @@ export interface IoT {
   paginateListTargetsForPolicy(
     args: ListTargetsForPolicyCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListTargetsForPolicyCommandOutput>;
+  ): ItemsPaginator<ListTargetsForPolicyCommandOutput, NonNullable<ListTargetsForPolicyCommandOutput["targets"]>[number]>;
 
   /**
    * @see {@link ListTargetsForSecurityProfileCommand}
@@ -6996,7 +6996,7 @@ export interface IoT {
   paginateListTargetsForSecurityProfile(
     args: ListTargetsForSecurityProfileCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListTargetsForSecurityProfileCommandOutput>;
+  ): ItemsPaginator<ListTargetsForSecurityProfileCommandOutput, NonNullable<ListTargetsForSecurityProfileCommandOutput["securityProfileTargets"]>[number]>;
 
   /**
    * @see {@link ListThingGroupsCommand}
@@ -7007,7 +7007,7 @@ export interface IoT {
   paginateListThingGroups(
     args?: ListThingGroupsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListThingGroupsCommandOutput>;
+  ): ItemsPaginator<ListThingGroupsCommandOutput, NonNullable<ListThingGroupsCommandOutput["thingGroups"]>[number]>;
 
   /**
    * @see {@link ListThingGroupsForThingCommand}
@@ -7018,7 +7018,7 @@ export interface IoT {
   paginateListThingGroupsForThing(
     args: ListThingGroupsForThingCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListThingGroupsForThingCommandOutput>;
+  ): ItemsPaginator<ListThingGroupsForThingCommandOutput, NonNullable<ListThingGroupsForThingCommandOutput["thingGroups"]>[number]>;
 
   /**
    * @see {@link ListThingPrincipalsCommand}
@@ -7029,7 +7029,7 @@ export interface IoT {
   paginateListThingPrincipals(
     args: ListThingPrincipalsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListThingPrincipalsCommandOutput>;
+  ): ItemsPaginator<ListThingPrincipalsCommandOutput, NonNullable<ListThingPrincipalsCommandOutput["principals"]>[number]>;
 
   /**
    * @see {@link ListThingPrincipalsV2Command}
@@ -7040,7 +7040,7 @@ export interface IoT {
   paginateListThingPrincipalsV2(
     args: ListThingPrincipalsV2CommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListThingPrincipalsV2CommandOutput>;
+  ): ItemsPaginator<ListThingPrincipalsV2CommandOutput, NonNullable<ListThingPrincipalsV2CommandOutput["thingPrincipalObjects"]>[number]>;
 
   /**
    * @see {@link ListThingRegistrationTaskReportsCommand}
@@ -7051,7 +7051,7 @@ export interface IoT {
   paginateListThingRegistrationTaskReports(
     args: ListThingRegistrationTaskReportsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListThingRegistrationTaskReportsCommandOutput>;
+  ): ItemsPaginator<ListThingRegistrationTaskReportsCommandOutput, NonNullable<ListThingRegistrationTaskReportsCommandOutput["resourceLinks"]>[number]>;
 
   /**
    * @see {@link ListThingRegistrationTasksCommand}
@@ -7062,7 +7062,7 @@ export interface IoT {
   paginateListThingRegistrationTasks(
     args?: ListThingRegistrationTasksCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListThingRegistrationTasksCommandOutput>;
+  ): ItemsPaginator<ListThingRegistrationTasksCommandOutput, NonNullable<ListThingRegistrationTasksCommandOutput["taskIds"]>[number]>;
 
   /**
    * @see {@link ListThingsCommand}
@@ -7073,7 +7073,7 @@ export interface IoT {
   paginateListThings(
     args?: ListThingsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListThingsCommandOutput>;
+  ): ItemsPaginator<ListThingsCommandOutput, NonNullable<ListThingsCommandOutput["things"]>[number]>;
 
   /**
    * @see {@link ListThingsInBillingGroupCommand}
@@ -7084,7 +7084,7 @@ export interface IoT {
   paginateListThingsInBillingGroup(
     args: ListThingsInBillingGroupCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListThingsInBillingGroupCommandOutput>;
+  ): ItemsPaginator<ListThingsInBillingGroupCommandOutput, NonNullable<ListThingsInBillingGroupCommandOutput["things"]>[number]>;
 
   /**
    * @see {@link ListThingsInThingGroupCommand}
@@ -7095,7 +7095,7 @@ export interface IoT {
   paginateListThingsInThingGroup(
     args: ListThingsInThingGroupCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListThingsInThingGroupCommandOutput>;
+  ): ItemsPaginator<ListThingsInThingGroupCommandOutput, NonNullable<ListThingsInThingGroupCommandOutput["things"]>[number]>;
 
   /**
    * @see {@link ListThingTypesCommand}
@@ -7106,7 +7106,7 @@ export interface IoT {
   paginateListThingTypes(
     args?: ListThingTypesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListThingTypesCommandOutput>;
+  ): ItemsPaginator<ListThingTypesCommandOutput, NonNullable<ListThingTypesCommandOutput["thingTypes"]>[number]>;
 
   /**
    * @see {@link ListTopicRuleDestinationsCommand}
@@ -7117,7 +7117,7 @@ export interface IoT {
   paginateListTopicRuleDestinations(
     args?: ListTopicRuleDestinationsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListTopicRuleDestinationsCommandOutput>;
+  ): ItemsPaginator<ListTopicRuleDestinationsCommandOutput, NonNullable<ListTopicRuleDestinationsCommandOutput["destinationSummaries"]>[number]>;
 
   /**
    * @see {@link ListTopicRulesCommand}
@@ -7128,7 +7128,7 @@ export interface IoT {
   paginateListTopicRules(
     args?: ListTopicRulesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListTopicRulesCommandOutput>;
+  ): ItemsPaginator<ListTopicRulesCommandOutput, NonNullable<ListTopicRulesCommandOutput["rules"]>[number]>;
 
   /**
    * @see {@link ListV2LoggingLevelsCommand}
@@ -7139,7 +7139,7 @@ export interface IoT {
   paginateListV2LoggingLevels(
     args?: ListV2LoggingLevelsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListV2LoggingLevelsCommandOutput>;
+  ): ItemsPaginator<ListV2LoggingLevelsCommandOutput, NonNullable<ListV2LoggingLevelsCommandOutput["logTargetConfigurations"]>[number]>;
 
   /**
    * @see {@link ListViolationEventsCommand}
@@ -7150,7 +7150,7 @@ export interface IoT {
   paginateListViolationEvents(
     args: ListViolationEventsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListViolationEventsCommandOutput>;
+  ): ItemsPaginator<ListViolationEventsCommandOutput, NonNullable<ListViolationEventsCommandOutput["violationEvents"]>[number]>;
 }
 
 /**

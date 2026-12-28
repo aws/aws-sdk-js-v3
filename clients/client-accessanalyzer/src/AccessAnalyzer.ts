@@ -2,9 +2,9 @@
 import { createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
-  Paginator,
 } from "@smithy/types";
 
 import { AccessAnalyzerClient } from "./AccessAnalyzerClient";
@@ -952,7 +952,7 @@ export interface AccessAnalyzer {
   paginateGetFindingRecommendation(
     args: GetFindingRecommendationCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<GetFindingRecommendationCommandOutput>;
+  ): ItemsPaginator<GetFindingRecommendationCommandOutput, NonNullable<GetFindingRecommendationCommandOutput["recommendedSteps"]>[number]>;
 
   /**
    * @see {@link GetFindingV2Command}
@@ -963,7 +963,7 @@ export interface AccessAnalyzer {
   paginateGetFindingV2(
     args: GetFindingV2CommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<GetFindingV2CommandOutput>;
+  ): ItemsPaginator<GetFindingV2CommandOutput, NonNullable<GetFindingV2CommandOutput["findingDetails"]>[number]>;
 
   /**
    * @see {@link ListAccessPreviewFindingsCommand}
@@ -974,7 +974,7 @@ export interface AccessAnalyzer {
   paginateListAccessPreviewFindings(
     args: ListAccessPreviewFindingsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListAccessPreviewFindingsCommandOutput>;
+  ): ItemsPaginator<ListAccessPreviewFindingsCommandOutput, NonNullable<ListAccessPreviewFindingsCommandOutput["findings"]>[number]>;
 
   /**
    * @see {@link ListAccessPreviewsCommand}
@@ -985,7 +985,7 @@ export interface AccessAnalyzer {
   paginateListAccessPreviews(
     args: ListAccessPreviewsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListAccessPreviewsCommandOutput>;
+  ): ItemsPaginator<ListAccessPreviewsCommandOutput, NonNullable<ListAccessPreviewsCommandOutput["accessPreviews"]>[number]>;
 
   /**
    * @see {@link ListAnalyzedResourcesCommand}
@@ -996,7 +996,7 @@ export interface AccessAnalyzer {
   paginateListAnalyzedResources(
     args: ListAnalyzedResourcesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListAnalyzedResourcesCommandOutput>;
+  ): ItemsPaginator<ListAnalyzedResourcesCommandOutput, NonNullable<ListAnalyzedResourcesCommandOutput["analyzedResources"]>[number]>;
 
   /**
    * @see {@link ListAnalyzersCommand}
@@ -1007,7 +1007,7 @@ export interface AccessAnalyzer {
   paginateListAnalyzers(
     args?: ListAnalyzersCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListAnalyzersCommandOutput>;
+  ): ItemsPaginator<ListAnalyzersCommandOutput, NonNullable<ListAnalyzersCommandOutput["analyzers"]>[number]>;
 
   /**
    * @see {@link ListArchiveRulesCommand}
@@ -1018,7 +1018,7 @@ export interface AccessAnalyzer {
   paginateListArchiveRules(
     args: ListArchiveRulesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListArchiveRulesCommandOutput>;
+  ): ItemsPaginator<ListArchiveRulesCommandOutput, NonNullable<ListArchiveRulesCommandOutput["archiveRules"]>[number]>;
 
   /**
    * @see {@link ListFindingsCommand}
@@ -1029,7 +1029,7 @@ export interface AccessAnalyzer {
   paginateListFindings(
     args: ListFindingsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListFindingsCommandOutput>;
+  ): ItemsPaginator<ListFindingsCommandOutput, NonNullable<ListFindingsCommandOutput["findings"]>[number]>;
 
   /**
    * @see {@link ListFindingsV2Command}
@@ -1040,7 +1040,7 @@ export interface AccessAnalyzer {
   paginateListFindingsV2(
     args: ListFindingsV2CommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListFindingsV2CommandOutput>;
+  ): ItemsPaginator<ListFindingsV2CommandOutput, NonNullable<ListFindingsV2CommandOutput["findings"]>[number]>;
 
   /**
    * @see {@link ListPolicyGenerationsCommand}
@@ -1051,7 +1051,7 @@ export interface AccessAnalyzer {
   paginateListPolicyGenerations(
     args?: ListPolicyGenerationsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListPolicyGenerationsCommandOutput>;
+  ): ItemsPaginator<ListPolicyGenerationsCommandOutput, NonNullable<ListPolicyGenerationsCommandOutput["policyGenerations"]>[number]>;
 
   /**
    * @see {@link ValidatePolicyCommand}
@@ -1062,7 +1062,7 @@ export interface AccessAnalyzer {
   paginateValidatePolicy(
     args: ValidatePolicyCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ValidatePolicyCommandOutput>;
+  ): ItemsPaginator<ValidatePolicyCommandOutput, NonNullable<ValidatePolicyCommandOutput["findings"]>[number]>;
 }
 
 /**

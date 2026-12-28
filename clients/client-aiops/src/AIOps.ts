@@ -2,9 +2,9 @@
 import { createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
-  Paginator,
 } from "@smithy/types";
 
 import { AIOpsClient } from "./AIOpsClient";
@@ -287,7 +287,7 @@ export interface AIOps {
   paginateListInvestigationGroups(
     args?: ListInvestigationGroupsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListInvestigationGroupsCommandOutput>;
+  ): ItemsPaginator<ListInvestigationGroupsCommandOutput, NonNullable<ListInvestigationGroupsCommandOutput["investigationGroups"]>[number]>;
 }
 
 /**

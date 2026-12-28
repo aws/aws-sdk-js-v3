@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListOdbNetworksCommand,
@@ -17,8 +17,9 @@ export const paginateListOdbNetworks: (
   config: OdbPaginationConfiguration,
   input: ListOdbNetworksCommandInput,
   ...rest: any[]
-) => Paginator<ListOdbNetworksCommandOutput> = createPaginator<
+) => ItemsPaginator<ListOdbNetworksCommandOutput, NonNullable<ListOdbNetworksCommandOutput["odbNetworks"]>[number]> = createPaginator<
   OdbPaginationConfiguration,
   ListOdbNetworksCommandInput,
-  ListOdbNetworksCommandOutput
->(OdbClient, ListOdbNetworksCommand, "nextToken", "nextToken", "maxResults");
+  ListOdbNetworksCommandOutput,
+  NonNullable<ListOdbNetworksCommandOutput["odbNetworks"]>[number]
+>(OdbClient, ListOdbNetworksCommand, "nextToken", "nextToken", "maxResults", "odbNetworks");

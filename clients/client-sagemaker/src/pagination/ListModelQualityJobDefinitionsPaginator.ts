@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListModelQualityJobDefinitionsCommand,
@@ -17,8 +17,9 @@ export const paginateListModelQualityJobDefinitions: (
   config: SageMakerPaginationConfiguration,
   input: ListModelQualityJobDefinitionsCommandInput,
   ...rest: any[]
-) => Paginator<ListModelQualityJobDefinitionsCommandOutput> = createPaginator<
+) => ItemsPaginator<ListModelQualityJobDefinitionsCommandOutput, NonNullable<ListModelQualityJobDefinitionsCommandOutput["JobDefinitionSummaries"]>[number]> = createPaginator<
   SageMakerPaginationConfiguration,
   ListModelQualityJobDefinitionsCommandInput,
-  ListModelQualityJobDefinitionsCommandOutput
->(SageMakerClient, ListModelQualityJobDefinitionsCommand, "NextToken", "NextToken", "MaxResults");
+  ListModelQualityJobDefinitionsCommandOutput,
+  NonNullable<ListModelQualityJobDefinitionsCommandOutput["JobDefinitionSummaries"]>[number]
+>(SageMakerClient, ListModelQualityJobDefinitionsCommand, "NextToken", "NextToken", "MaxResults", "JobDefinitionSummaries");

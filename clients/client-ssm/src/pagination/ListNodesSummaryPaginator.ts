@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListNodesSummaryCommand,
@@ -17,8 +17,9 @@ export const paginateListNodesSummary: (
   config: SSMPaginationConfiguration,
   input: ListNodesSummaryCommandInput,
   ...rest: any[]
-) => Paginator<ListNodesSummaryCommandOutput> = createPaginator<
+) => ItemsPaginator<ListNodesSummaryCommandOutput, NonNullable<ListNodesSummaryCommandOutput["Summary"]>[number]> = createPaginator<
   SSMPaginationConfiguration,
   ListNodesSummaryCommandInput,
-  ListNodesSummaryCommandOutput
->(SSMClient, ListNodesSummaryCommand, "NextToken", "NextToken", "MaxResults");
+  ListNodesSummaryCommandOutput,
+  NonNullable<ListNodesSummaryCommandOutput["Summary"]>[number]
+>(SSMClient, ListNodesSummaryCommand, "NextToken", "NextToken", "MaxResults", "Summary");

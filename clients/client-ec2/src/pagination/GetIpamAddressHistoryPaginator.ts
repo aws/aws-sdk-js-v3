@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   GetIpamAddressHistoryCommand,
@@ -17,8 +17,9 @@ export const paginateGetIpamAddressHistory: (
   config: EC2PaginationConfiguration,
   input: GetIpamAddressHistoryCommandInput,
   ...rest: any[]
-) => Paginator<GetIpamAddressHistoryCommandOutput> = createPaginator<
+) => ItemsPaginator<GetIpamAddressHistoryCommandOutput, NonNullable<GetIpamAddressHistoryCommandOutput["HistoryRecords"]>[number]> = createPaginator<
   EC2PaginationConfiguration,
   GetIpamAddressHistoryCommandInput,
-  GetIpamAddressHistoryCommandOutput
->(EC2Client, GetIpamAddressHistoryCommand, "NextToken", "NextToken", "MaxResults");
+  GetIpamAddressHistoryCommandOutput,
+  NonNullable<GetIpamAddressHistoryCommandOutput["HistoryRecords"]>[number]
+>(EC2Client, GetIpamAddressHistoryCommand, "NextToken", "NextToken", "MaxResults", "HistoryRecords");

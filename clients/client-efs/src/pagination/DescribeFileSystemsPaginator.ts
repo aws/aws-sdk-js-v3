@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   DescribeFileSystemsCommand,
@@ -17,8 +17,9 @@ export const paginateDescribeFileSystems: (
   config: EFSPaginationConfiguration,
   input: DescribeFileSystemsCommandInput,
   ...rest: any[]
-) => Paginator<DescribeFileSystemsCommandOutput> = createPaginator<
+) => ItemsPaginator<DescribeFileSystemsCommandOutput, NonNullable<DescribeFileSystemsCommandOutput["FileSystems"]>[number]> = createPaginator<
   EFSPaginationConfiguration,
   DescribeFileSystemsCommandInput,
-  DescribeFileSystemsCommandOutput
->(EFSClient, DescribeFileSystemsCommand, "Marker", "NextMarker", "MaxItems");
+  DescribeFileSystemsCommandOutput,
+  NonNullable<DescribeFileSystemsCommandOutput["FileSystems"]>[number]
+>(EFSClient, DescribeFileSystemsCommand, "Marker", "NextMarker", "MaxItems", "FileSystems");

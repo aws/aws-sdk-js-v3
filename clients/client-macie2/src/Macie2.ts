@@ -2,9 +2,9 @@
 import { type WaiterResult, createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
-  Paginator,
   WaiterConfiguration,
 } from "@smithy/types";
 
@@ -1965,7 +1965,7 @@ export interface Macie2 {
   paginateDescribeBuckets(
     args?: DescribeBucketsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeBucketsCommandOutput>;
+  ): ItemsPaginator<DescribeBucketsCommandOutput, NonNullable<DescribeBucketsCommandOutput["buckets"]>[number]>;
 
   /**
    * @see {@link GetUsageStatisticsCommand}
@@ -1976,7 +1976,7 @@ export interface Macie2 {
   paginateGetUsageStatistics(
     args?: GetUsageStatisticsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<GetUsageStatisticsCommandOutput>;
+  ): ItemsPaginator<GetUsageStatisticsCommandOutput, NonNullable<GetUsageStatisticsCommandOutput["records"]>[number]>;
 
   /**
    * @see {@link ListAllowListsCommand}
@@ -1987,7 +1987,7 @@ export interface Macie2 {
   paginateListAllowLists(
     args?: ListAllowListsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListAllowListsCommandOutput>;
+  ): ItemsPaginator<ListAllowListsCommandOutput, NonNullable<ListAllowListsCommandOutput["allowLists"]>[number]>;
 
   /**
    * @see {@link ListAutomatedDiscoveryAccountsCommand}
@@ -1998,7 +1998,7 @@ export interface Macie2 {
   paginateListAutomatedDiscoveryAccounts(
     args?: ListAutomatedDiscoveryAccountsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListAutomatedDiscoveryAccountsCommandOutput>;
+  ): ItemsPaginator<ListAutomatedDiscoveryAccountsCommandOutput, NonNullable<ListAutomatedDiscoveryAccountsCommandOutput["items"]>[number]>;
 
   /**
    * @see {@link ListClassificationJobsCommand}
@@ -2009,7 +2009,7 @@ export interface Macie2 {
   paginateListClassificationJobs(
     args?: ListClassificationJobsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListClassificationJobsCommandOutput>;
+  ): ItemsPaginator<ListClassificationJobsCommandOutput, NonNullable<ListClassificationJobsCommandOutput["items"]>[number]>;
 
   /**
    * @see {@link ListClassificationScopesCommand}
@@ -2020,7 +2020,7 @@ export interface Macie2 {
   paginateListClassificationScopes(
     args?: ListClassificationScopesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListClassificationScopesCommandOutput>;
+  ): ItemsPaginator<ListClassificationScopesCommandOutput, NonNullable<ListClassificationScopesCommandOutput["classificationScopes"]>[number]>;
 
   /**
    * @see {@link ListCustomDataIdentifiersCommand}
@@ -2031,7 +2031,7 @@ export interface Macie2 {
   paginateListCustomDataIdentifiers(
     args?: ListCustomDataIdentifiersCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListCustomDataIdentifiersCommandOutput>;
+  ): ItemsPaginator<ListCustomDataIdentifiersCommandOutput, NonNullable<ListCustomDataIdentifiersCommandOutput["items"]>[number]>;
 
   /**
    * @see {@link ListFindingsCommand}
@@ -2042,7 +2042,7 @@ export interface Macie2 {
   paginateListFindings(
     args?: ListFindingsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListFindingsCommandOutput>;
+  ): ItemsPaginator<ListFindingsCommandOutput, NonNullable<ListFindingsCommandOutput["findingIds"]>[number]>;
 
   /**
    * @see {@link ListFindingsFiltersCommand}
@@ -2053,7 +2053,7 @@ export interface Macie2 {
   paginateListFindingsFilters(
     args?: ListFindingsFiltersCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListFindingsFiltersCommandOutput>;
+  ): ItemsPaginator<ListFindingsFiltersCommandOutput, NonNullable<ListFindingsFiltersCommandOutput["findingsFilterListItems"]>[number]>;
 
   /**
    * @see {@link ListInvitationsCommand}
@@ -2064,7 +2064,7 @@ export interface Macie2 {
   paginateListInvitations(
     args?: ListInvitationsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListInvitationsCommandOutput>;
+  ): ItemsPaginator<ListInvitationsCommandOutput, NonNullable<ListInvitationsCommandOutput["invitations"]>[number]>;
 
   /**
    * @see {@link ListManagedDataIdentifiersCommand}
@@ -2075,7 +2075,7 @@ export interface Macie2 {
   paginateListManagedDataIdentifiers(
     args?: ListManagedDataIdentifiersCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListManagedDataIdentifiersCommandOutput>;
+  ): ItemsPaginator<ListManagedDataIdentifiersCommandOutput, NonNullable<ListManagedDataIdentifiersCommandOutput["items"]>[number]>;
 
   /**
    * @see {@link ListMembersCommand}
@@ -2086,7 +2086,7 @@ export interface Macie2 {
   paginateListMembers(
     args?: ListMembersCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListMembersCommandOutput>;
+  ): ItemsPaginator<ListMembersCommandOutput, NonNullable<ListMembersCommandOutput["members"]>[number]>;
 
   /**
    * @see {@link ListOrganizationAdminAccountsCommand}
@@ -2097,7 +2097,7 @@ export interface Macie2 {
   paginateListOrganizationAdminAccounts(
     args?: ListOrganizationAdminAccountsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListOrganizationAdminAccountsCommandOutput>;
+  ): ItemsPaginator<ListOrganizationAdminAccountsCommandOutput, NonNullable<ListOrganizationAdminAccountsCommandOutput["adminAccounts"]>[number]>;
 
   /**
    * @see {@link ListResourceProfileArtifactsCommand}
@@ -2108,7 +2108,7 @@ export interface Macie2 {
   paginateListResourceProfileArtifacts(
     args: ListResourceProfileArtifactsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListResourceProfileArtifactsCommandOutput>;
+  ): ItemsPaginator<ListResourceProfileArtifactsCommandOutput, NonNullable<ListResourceProfileArtifactsCommandOutput["artifacts"]>[number]>;
 
   /**
    * @see {@link ListResourceProfileDetectionsCommand}
@@ -2119,7 +2119,7 @@ export interface Macie2 {
   paginateListResourceProfileDetections(
     args: ListResourceProfileDetectionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListResourceProfileDetectionsCommandOutput>;
+  ): ItemsPaginator<ListResourceProfileDetectionsCommandOutput, NonNullable<ListResourceProfileDetectionsCommandOutput["detections"]>[number]>;
 
   /**
    * @see {@link ListSensitivityInspectionTemplatesCommand}
@@ -2130,7 +2130,7 @@ export interface Macie2 {
   paginateListSensitivityInspectionTemplates(
     args?: ListSensitivityInspectionTemplatesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListSensitivityInspectionTemplatesCommandOutput>;
+  ): ItemsPaginator<ListSensitivityInspectionTemplatesCommandOutput, NonNullable<ListSensitivityInspectionTemplatesCommandOutput["sensitivityInspectionTemplates"]>[number]>;
 
   /**
    * @see {@link SearchResourcesCommand}
@@ -2141,7 +2141,7 @@ export interface Macie2 {
   paginateSearchResources(
     args?: SearchResourcesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<SearchResourcesCommandOutput>;
+  ): ItemsPaginator<SearchResourcesCommandOutput, NonNullable<SearchResourcesCommandOutput["matchingResources"]>[number]>;
 
   /**
    * @see {@link GetSensitiveDataOccurrencesCommand}

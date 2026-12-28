@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListThreatEntitySetsCommand,
@@ -17,8 +17,9 @@ export const paginateListThreatEntitySets: (
   config: GuardDutyPaginationConfiguration,
   input: ListThreatEntitySetsCommandInput,
   ...rest: any[]
-) => Paginator<ListThreatEntitySetsCommandOutput> = createPaginator<
+) => ItemsPaginator<ListThreatEntitySetsCommandOutput, NonNullable<ListThreatEntitySetsCommandOutput["ThreatEntitySetIds"]>[number]> = createPaginator<
   GuardDutyPaginationConfiguration,
   ListThreatEntitySetsCommandInput,
-  ListThreatEntitySetsCommandOutput
->(GuardDutyClient, ListThreatEntitySetsCommand, "NextToken", "NextToken", "MaxResults");
+  ListThreatEntitySetsCommandOutput,
+  NonNullable<ListThreatEntitySetsCommandOutput["ThreatEntitySetIds"]>[number]
+>(GuardDutyClient, ListThreatEntitySetsCommand, "NextToken", "NextToken", "MaxResults", "ThreatEntitySetIds");

@@ -2,9 +2,9 @@
 import { createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
-  Paginator,
 } from "@smithy/types";
 
 import {
@@ -761,7 +761,7 @@ export interface MigrationHubOrchestrator {
   paginateListPlugins(
     args?: ListPluginsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListPluginsCommandOutput>;
+  ): ItemsPaginator<ListPluginsCommandOutput, NonNullable<ListPluginsCommandOutput["plugins"]>[number]>;
 
   /**
    * @see {@link ListTemplatesCommand}
@@ -772,7 +772,7 @@ export interface MigrationHubOrchestrator {
   paginateListTemplates(
     args?: ListTemplatesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListTemplatesCommandOutput>;
+  ): ItemsPaginator<ListTemplatesCommandOutput, NonNullable<ListTemplatesCommandOutput["templateSummary"]>[number]>;
 
   /**
    * @see {@link ListTemplateStepGroupsCommand}
@@ -783,7 +783,7 @@ export interface MigrationHubOrchestrator {
   paginateListTemplateStepGroups(
     args: ListTemplateStepGroupsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListTemplateStepGroupsCommandOutput>;
+  ): ItemsPaginator<ListTemplateStepGroupsCommandOutput, NonNullable<ListTemplateStepGroupsCommandOutput["templateStepGroupSummary"]>[number]>;
 
   /**
    * @see {@link ListTemplateStepsCommand}
@@ -794,7 +794,7 @@ export interface MigrationHubOrchestrator {
   paginateListTemplateSteps(
     args: ListTemplateStepsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListTemplateStepsCommandOutput>;
+  ): ItemsPaginator<ListTemplateStepsCommandOutput, NonNullable<ListTemplateStepsCommandOutput["templateStepSummaryList"]>[number]>;
 
   /**
    * @see {@link ListWorkflowsCommand}
@@ -805,7 +805,7 @@ export interface MigrationHubOrchestrator {
   paginateListWorkflows(
     args?: ListWorkflowsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListWorkflowsCommandOutput>;
+  ): ItemsPaginator<ListWorkflowsCommandOutput, NonNullable<ListWorkflowsCommandOutput["migrationWorkflowSummary"]>[number]>;
 
   /**
    * @see {@link ListWorkflowStepGroupsCommand}
@@ -816,7 +816,7 @@ export interface MigrationHubOrchestrator {
   paginateListWorkflowStepGroups(
     args: ListWorkflowStepGroupsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListWorkflowStepGroupsCommandOutput>;
+  ): ItemsPaginator<ListWorkflowStepGroupsCommandOutput, NonNullable<ListWorkflowStepGroupsCommandOutput["workflowStepGroupsSummary"]>[number]>;
 
   /**
    * @see {@link ListWorkflowStepsCommand}
@@ -827,7 +827,7 @@ export interface MigrationHubOrchestrator {
   paginateListWorkflowSteps(
     args: ListWorkflowStepsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListWorkflowStepsCommandOutput>;
+  ): ItemsPaginator<ListWorkflowStepsCommandOutput, NonNullable<ListWorkflowStepsCommandOutput["workflowStepsSummary"]>[number]>;
 }
 
 /**

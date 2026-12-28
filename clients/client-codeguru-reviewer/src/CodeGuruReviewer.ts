@@ -2,6 +2,7 @@
 import { type WaiterResult, createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
   Paginator,
@@ -403,7 +404,7 @@ export interface CodeGuruReviewer {
   paginateListRepositoryAssociations(
     args?: ListRepositoryAssociationsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListRepositoryAssociationsCommandOutput>;
+  ): ItemsPaginator<ListRepositoryAssociationsCommandOutput, NonNullable<ListRepositoryAssociationsCommandOutput["RepositoryAssociationSummaries"]>[number]>;
 
   /**
    * @see {@link DescribeCodeReviewCommand}

@@ -2,9 +2,9 @@
 import { createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
-  Paginator,
 } from "@smithy/types";
 
 import {
@@ -1539,7 +1539,7 @@ export interface DevOpsAgent {
   paginateListAgentSpaces(
     args?: ListAgentSpacesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListAgentSpacesCommandOutput>;
+  ): ItemsPaginator<ListAgentSpacesCommandOutput, NonNullable<ListAgentSpacesCommandOutput["agentSpaces"]>[number]>;
 
   /**
    * @see {@link ListAssetFilesCommand}
@@ -1550,7 +1550,7 @@ export interface DevOpsAgent {
   paginateListAssetFiles(
     args: ListAssetFilesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListAssetFilesCommandOutput>;
+  ): ItemsPaginator<ListAssetFilesCommandOutput, NonNullable<ListAssetFilesCommandOutput["items"]>[number]>;
 
   /**
    * @see {@link ListAssetsCommand}
@@ -1561,7 +1561,7 @@ export interface DevOpsAgent {
   paginateListAssets(
     args: ListAssetsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListAssetsCommandOutput>;
+  ): ItemsPaginator<ListAssetsCommandOutput, NonNullable<ListAssetsCommandOutput["items"]>[number]>;
 
   /**
    * @see {@link ListAssetTypesCommand}
@@ -1572,7 +1572,7 @@ export interface DevOpsAgent {
   paginateListAssetTypes(
     args?: ListAssetTypesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListAssetTypesCommandOutput>;
+  ): ItemsPaginator<ListAssetTypesCommandOutput, NonNullable<ListAssetTypesCommandOutput["items"]>[number]>;
 
   /**
    * @see {@link ListAssetVersionsCommand}
@@ -1583,7 +1583,7 @@ export interface DevOpsAgent {
   paginateListAssetVersions(
     args: ListAssetVersionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListAssetVersionsCommandOutput>;
+  ): ItemsPaginator<ListAssetVersionsCommandOutput, NonNullable<ListAssetVersionsCommandOutput["items"]>[number]>;
 
   /**
    * @see {@link ListAssociationsCommand}
@@ -1594,7 +1594,7 @@ export interface DevOpsAgent {
   paginateListAssociations(
     args: ListAssociationsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListAssociationsCommandOutput>;
+  ): ItemsPaginator<ListAssociationsCommandOutput, NonNullable<ListAssociationsCommandOutput["associations"]>[number]>;
 
   /**
    * @see {@link ListBacklogTasksCommand}
@@ -1605,7 +1605,7 @@ export interface DevOpsAgent {
   paginateListBacklogTasks(
     args: ListBacklogTasksCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListBacklogTasksCommandOutput>;
+  ): ItemsPaginator<ListBacklogTasksCommandOutput, NonNullable<ListBacklogTasksCommandOutput["tasks"]>[number]>;
 
   /**
    * @see {@link ListExecutionsCommand}
@@ -1616,7 +1616,7 @@ export interface DevOpsAgent {
   paginateListExecutions(
     args: ListExecutionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListExecutionsCommandOutput>;
+  ): ItemsPaginator<ListExecutionsCommandOutput, NonNullable<ListExecutionsCommandOutput["executions"]>[number]>;
 
   /**
    * @see {@link ListGoalsCommand}
@@ -1627,7 +1627,7 @@ export interface DevOpsAgent {
   paginateListGoals(
     args: ListGoalsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListGoalsCommandOutput>;
+  ): ItemsPaginator<ListGoalsCommandOutput, NonNullable<ListGoalsCommandOutput["goals"]>[number]>;
 
   /**
    * @see {@link ListJournalRecordsCommand}
@@ -1638,7 +1638,7 @@ export interface DevOpsAgent {
   paginateListJournalRecords(
     args: ListJournalRecordsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListJournalRecordsCommandOutput>;
+  ): ItemsPaginator<ListJournalRecordsCommandOutput, NonNullable<ListJournalRecordsCommandOutput["records"]>[number]>;
 
   /**
    * @see {@link ListServicesCommand}
@@ -1649,7 +1649,7 @@ export interface DevOpsAgent {
   paginateListServices(
     args?: ListServicesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListServicesCommandOutput>;
+  ): ItemsPaginator<ListServicesCommandOutput, NonNullable<ListServicesCommandOutput["services"]>[number]>;
 
   /**
    * @see {@link ListTriggersCommand}
@@ -1660,7 +1660,7 @@ export interface DevOpsAgent {
   paginateListTriggers(
     args: ListTriggersCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListTriggersCommandOutput>;
+  ): ItemsPaginator<ListTriggersCommandOutput, NonNullable<ListTriggersCommandOutput["items"]>[number]>;
 }
 
 /**

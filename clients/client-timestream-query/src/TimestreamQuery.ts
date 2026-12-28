@@ -2,9 +2,9 @@
 import { createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
-  Paginator,
 } from "@smithy/types";
 
 import {
@@ -382,7 +382,7 @@ export interface TimestreamQuery {
   paginateListScheduledQueries(
     args?: ListScheduledQueriesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListScheduledQueriesCommandOutput>;
+  ): ItemsPaginator<ListScheduledQueriesCommandOutput, NonNullable<ListScheduledQueriesCommandOutput["ScheduledQueries"]>[number]>;
 
   /**
    * @see {@link ListTagsForResourceCommand}
@@ -393,7 +393,7 @@ export interface TimestreamQuery {
   paginateListTagsForResource(
     args: ListTagsForResourceCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListTagsForResourceCommandOutput>;
+  ): ItemsPaginator<ListTagsForResourceCommandOutput, NonNullable<ListTagsForResourceCommandOutput["Tags"]>[number]>;
 
   /**
    * @see {@link QueryCommand}
@@ -404,7 +404,7 @@ export interface TimestreamQuery {
   paginateQuery(
     args: QueryCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<QueryCommandOutput>;
+  ): ItemsPaginator<QueryCommandOutput, NonNullable<QueryCommandOutput["Rows"]>[number]>;
 }
 
 /**

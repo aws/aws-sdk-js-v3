@@ -2,9 +2,9 @@
 import { createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
-  Paginator,
 } from "@smithy/types";
 
 import { CognitoIdentityClient } from "./CognitoIdentityClient";
@@ -558,7 +558,7 @@ export interface CognitoIdentity {
   paginateListIdentityPools(
     args: ListIdentityPoolsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListIdentityPoolsCommandOutput>;
+  ): ItemsPaginator<ListIdentityPoolsCommandOutput, NonNullable<ListIdentityPoolsCommandOutput["IdentityPools"]>[number]>;
 }
 
 /**

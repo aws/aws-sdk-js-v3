@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListResourceProfileArtifactsCommand,
@@ -17,8 +17,9 @@ export const paginateListResourceProfileArtifacts: (
   config: Macie2PaginationConfiguration,
   input: ListResourceProfileArtifactsCommandInput,
   ...rest: any[]
-) => Paginator<ListResourceProfileArtifactsCommandOutput> = createPaginator<
+) => ItemsPaginator<ListResourceProfileArtifactsCommandOutput, NonNullable<ListResourceProfileArtifactsCommandOutput["artifacts"]>[number]> = createPaginator<
   Macie2PaginationConfiguration,
   ListResourceProfileArtifactsCommandInput,
-  ListResourceProfileArtifactsCommandOutput
->(Macie2Client, ListResourceProfileArtifactsCommand, "nextToken", "nextToken", "");
+  ListResourceProfileArtifactsCommandOutput,
+  NonNullable<ListResourceProfileArtifactsCommandOutput["artifacts"]>[number]
+>(Macie2Client, ListResourceProfileArtifactsCommand, "nextToken", "nextToken", "", "artifacts");

@@ -2,9 +2,9 @@
 import { createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
-  Paginator,
 } from "@smithy/types";
 
 import {
@@ -789,7 +789,7 @@ export interface ResourceExplorer2 {
   paginateGetResourceExplorerSetup(
     args: GetResourceExplorerSetupCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<GetResourceExplorerSetupCommandOutput>;
+  ): ItemsPaginator<GetResourceExplorerSetupCommandOutput, NonNullable<GetResourceExplorerSetupCommandOutput["Regions"]>[number]>;
 
   /**
    * @see {@link ListIndexesCommand}
@@ -800,7 +800,7 @@ export interface ResourceExplorer2 {
   paginateListIndexes(
     args?: ListIndexesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListIndexesCommandOutput>;
+  ): ItemsPaginator<ListIndexesCommandOutput, NonNullable<ListIndexesCommandOutput["Indexes"]>[number]>;
 
   /**
    * @see {@link ListIndexesForMembersCommand}
@@ -811,7 +811,7 @@ export interface ResourceExplorer2 {
   paginateListIndexesForMembers(
     args: ListIndexesForMembersCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListIndexesForMembersCommandOutput>;
+  ): ItemsPaginator<ListIndexesForMembersCommandOutput, NonNullable<ListIndexesForMembersCommandOutput["Indexes"]>[number]>;
 
   /**
    * @see {@link ListManagedViewsCommand}
@@ -822,7 +822,7 @@ export interface ResourceExplorer2 {
   paginateListManagedViews(
     args?: ListManagedViewsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListManagedViewsCommandOutput>;
+  ): ItemsPaginator<ListManagedViewsCommandOutput, NonNullable<ListManagedViewsCommandOutput["ManagedViews"]>[number]>;
 
   /**
    * @see {@link ListResourcesCommand}
@@ -833,7 +833,7 @@ export interface ResourceExplorer2 {
   paginateListResources(
     args?: ListResourcesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListResourcesCommandOutput>;
+  ): ItemsPaginator<ListResourcesCommandOutput, NonNullable<ListResourcesCommandOutput["Resources"]>[number]>;
 
   /**
    * @see {@link ListServiceIndexesCommand}
@@ -844,7 +844,7 @@ export interface ResourceExplorer2 {
   paginateListServiceIndexes(
     args?: ListServiceIndexesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListServiceIndexesCommandOutput>;
+  ): ItemsPaginator<ListServiceIndexesCommandOutput, NonNullable<ListServiceIndexesCommandOutput["Indexes"]>[number]>;
 
   /**
    * @see {@link ListServiceViewsCommand}
@@ -855,7 +855,7 @@ export interface ResourceExplorer2 {
   paginateListServiceViews(
     args?: ListServiceViewsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListServiceViewsCommandOutput>;
+  ): ItemsPaginator<ListServiceViewsCommandOutput, NonNullable<ListServiceViewsCommandOutput["ServiceViews"]>[number]>;
 
   /**
    * @see {@link ListStreamingAccessForServicesCommand}
@@ -866,7 +866,7 @@ export interface ResourceExplorer2 {
   paginateListStreamingAccessForServices(
     args?: ListStreamingAccessForServicesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListStreamingAccessForServicesCommandOutput>;
+  ): ItemsPaginator<ListStreamingAccessForServicesCommandOutput, NonNullable<ListStreamingAccessForServicesCommandOutput["StreamingAccessForServices"]>[number]>;
 
   /**
    * @see {@link ListSupportedResourceTypesCommand}
@@ -877,7 +877,7 @@ export interface ResourceExplorer2 {
   paginateListSupportedResourceTypes(
     args?: ListSupportedResourceTypesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListSupportedResourceTypesCommandOutput>;
+  ): ItemsPaginator<ListSupportedResourceTypesCommandOutput, NonNullable<ListSupportedResourceTypesCommandOutput["ResourceTypes"]>[number]>;
 
   /**
    * @see {@link ListViewsCommand}
@@ -888,7 +888,7 @@ export interface ResourceExplorer2 {
   paginateListViews(
     args?: ListViewsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListViewsCommandOutput>;
+  ): ItemsPaginator<ListViewsCommandOutput, NonNullable<ListViewsCommandOutput["Views"]>[number]>;
 
   /**
    * @see {@link SearchCommand}
@@ -899,7 +899,7 @@ export interface ResourceExplorer2 {
   paginateSearch(
     args: SearchCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<SearchCommandOutput>;
+  ): ItemsPaginator<SearchCommandOutput, NonNullable<SearchCommandOutput["Resources"]>[number]>;
 }
 
 /**

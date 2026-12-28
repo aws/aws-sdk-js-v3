@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListApplicationComponentsCommand,
@@ -17,8 +17,9 @@ export const paginateListApplicationComponents: (
   config: MigrationHubStrategyPaginationConfiguration,
   input: ListApplicationComponentsCommandInput,
   ...rest: any[]
-) => Paginator<ListApplicationComponentsCommandOutput> = createPaginator<
+) => ItemsPaginator<ListApplicationComponentsCommandOutput, NonNullable<ListApplicationComponentsCommandOutput["applicationComponentInfos"]>[number]> = createPaginator<
   MigrationHubStrategyPaginationConfiguration,
   ListApplicationComponentsCommandInput,
-  ListApplicationComponentsCommandOutput
->(MigrationHubStrategyClient, ListApplicationComponentsCommand, "nextToken", "nextToken", "maxResults");
+  ListApplicationComponentsCommandOutput,
+  NonNullable<ListApplicationComponentsCommandOutput["applicationComponentInfos"]>[number]
+>(MigrationHubStrategyClient, ListApplicationComponentsCommand, "nextToken", "nextToken", "maxResults", "applicationComponentInfos");

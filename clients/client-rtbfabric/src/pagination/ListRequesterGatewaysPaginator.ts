@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListRequesterGatewaysCommand,
@@ -17,8 +17,9 @@ export const paginateListRequesterGateways: (
   config: RTBFabricPaginationConfiguration,
   input: ListRequesterGatewaysCommandInput,
   ...rest: any[]
-) => Paginator<ListRequesterGatewaysCommandOutput> = createPaginator<
+) => ItemsPaginator<ListRequesterGatewaysCommandOutput, NonNullable<ListRequesterGatewaysCommandOutput["gatewayIds"]>[number]> = createPaginator<
   RTBFabricPaginationConfiguration,
   ListRequesterGatewaysCommandInput,
-  ListRequesterGatewaysCommandOutput
->(RTBFabricClient, ListRequesterGatewaysCommand, "nextToken", "nextToken", "maxResults");
+  ListRequesterGatewaysCommandOutput,
+  NonNullable<ListRequesterGatewaysCommandOutput["gatewayIds"]>[number]
+>(RTBFabricClient, ListRequesterGatewaysCommand, "nextToken", "nextToken", "maxResults", "gatewayIds");

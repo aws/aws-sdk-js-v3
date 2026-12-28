@@ -2,9 +2,9 @@
 import { type WaiterResult, createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
-  Paginator,
   WaiterConfiguration,
 } from "@smithy/types";
 
@@ -739,7 +739,7 @@ export interface B2bi {
   paginateListCapabilities(
     args?: ListCapabilitiesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListCapabilitiesCommandOutput>;
+  ): ItemsPaginator<ListCapabilitiesCommandOutput, NonNullable<ListCapabilitiesCommandOutput["capabilities"]>[number]>;
 
   /**
    * @see {@link ListPartnershipsCommand}
@@ -750,7 +750,7 @@ export interface B2bi {
   paginateListPartnerships(
     args?: ListPartnershipsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListPartnershipsCommandOutput>;
+  ): ItemsPaginator<ListPartnershipsCommandOutput, NonNullable<ListPartnershipsCommandOutput["partnerships"]>[number]>;
 
   /**
    * @see {@link ListProfilesCommand}
@@ -761,7 +761,7 @@ export interface B2bi {
   paginateListProfiles(
     args?: ListProfilesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListProfilesCommandOutput>;
+  ): ItemsPaginator<ListProfilesCommandOutput, NonNullable<ListProfilesCommandOutput["profiles"]>[number]>;
 
   /**
    * @see {@link ListTransformersCommand}
@@ -772,7 +772,7 @@ export interface B2bi {
   paginateListTransformers(
     args?: ListTransformersCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListTransformersCommandOutput>;
+  ): ItemsPaginator<ListTransformersCommandOutput, NonNullable<ListTransformersCommandOutput["transformers"]>[number]>;
 
   /**
    * @see {@link GetTransformerJobCommand}

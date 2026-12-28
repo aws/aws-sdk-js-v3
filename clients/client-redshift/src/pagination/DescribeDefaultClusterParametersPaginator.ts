@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   DescribeDefaultClusterParametersCommand,
@@ -17,8 +17,9 @@ export const paginateDescribeDefaultClusterParameters: (
   config: RedshiftPaginationConfiguration,
   input: DescribeDefaultClusterParametersCommandInput,
   ...rest: any[]
-) => Paginator<DescribeDefaultClusterParametersCommandOutput> = createPaginator<
+) => ItemsPaginator<DescribeDefaultClusterParametersCommandOutput, NonNullable<NonNullable<DescribeDefaultClusterParametersCommandOutput["DefaultClusterParameters"]>["Parameters"]>[number]> = createPaginator<
   RedshiftPaginationConfiguration,
   DescribeDefaultClusterParametersCommandInput,
-  DescribeDefaultClusterParametersCommandOutput
->(RedshiftClient, DescribeDefaultClusterParametersCommand, "Marker", "DefaultClusterParameters.Marker", "MaxRecords");
+  DescribeDefaultClusterParametersCommandOutput,
+  NonNullable<NonNullable<DescribeDefaultClusterParametersCommandOutput["DefaultClusterParameters"]>["Parameters"]>[number]
+>(RedshiftClient, DescribeDefaultClusterParametersCommand, "Marker", "DefaultClusterParameters.Marker", "MaxRecords", "DefaultClusterParameters.Parameters");

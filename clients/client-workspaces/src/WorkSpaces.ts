@@ -2,6 +2,7 @@
 import { createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
   Paginator,
@@ -3049,7 +3050,7 @@ export interface WorkSpaces {
   paginateDescribeWorkspaceBundles(
     args?: DescribeWorkspaceBundlesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeWorkspaceBundlesCommandOutput>;
+  ): ItemsPaginator<DescribeWorkspaceBundlesCommandOutput, NonNullable<DescribeWorkspaceBundlesCommandOutput["Bundles"]>[number]>;
 
   /**
    * @see {@link DescribeWorkspaceDirectoriesCommand}
@@ -3060,7 +3061,7 @@ export interface WorkSpaces {
   paginateDescribeWorkspaceDirectories(
     args?: DescribeWorkspaceDirectoriesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeWorkspaceDirectoriesCommandOutput>;
+  ): ItemsPaginator<DescribeWorkspaceDirectoriesCommandOutput, NonNullable<DescribeWorkspaceDirectoriesCommandOutput["Directories"]>[number]>;
 
   /**
    * @see {@link DescribeWorkspacesCommand}
@@ -3071,7 +3072,7 @@ export interface WorkSpaces {
   paginateDescribeWorkspaces(
     args?: DescribeWorkspacesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeWorkspacesCommandOutput>;
+  ): ItemsPaginator<DescribeWorkspacesCommandOutput, NonNullable<DescribeWorkspacesCommandOutput["Workspaces"]>[number]>;
 
   /**
    * @see {@link ListAccountLinksCommand}
@@ -3082,7 +3083,7 @@ export interface WorkSpaces {
   paginateListAccountLinks(
     args?: ListAccountLinksCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListAccountLinksCommandOutput>;
+  ): ItemsPaginator<ListAccountLinksCommandOutput, NonNullable<ListAccountLinksCommandOutput["AccountLinks"]>[number]>;
 
   /**
    * @see {@link ListAccountModelsCommand}
@@ -3093,7 +3094,7 @@ export interface WorkSpaces {
   paginateListAccountModels(
     args?: ListAccountModelsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListAccountModelsCommandOutput>;
+  ): ItemsPaginator<ListAccountModelsCommandOutput, NonNullable<ListAccountModelsCommandOutput["Models"]>[number]>;
 
   /**
    * @see {@link ListAgentEnforcedPoliciesCommand}
@@ -3104,7 +3105,7 @@ export interface WorkSpaces {
   paginateListAgentEnforcedPolicies(
     args?: ListAgentEnforcedPoliciesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListAgentEnforcedPoliciesCommandOutput>;
+  ): ItemsPaginator<ListAgentEnforcedPoliciesCommandOutput, NonNullable<ListAgentEnforcedPoliciesCommandOutput["PolicySummaries"]>[number]>;
 
   /**
    * @see {@link ListAgenticConnectorsCommand}
@@ -3115,7 +3116,7 @@ export interface WorkSpaces {
   paginateListAgenticConnectors(
     args?: ListAgenticConnectorsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListAgenticConnectorsCommandOutput>;
+  ): ItemsPaginator<ListAgenticConnectorsCommandOutput, NonNullable<ListAgenticConnectorsCommandOutput["AgenticConnectorSummaries"]>[number]>;
 
   /**
    * @see {@link ListAgenticContextsCommand}
@@ -3126,7 +3127,7 @@ export interface WorkSpaces {
   paginateListAgenticContexts(
     args?: ListAgenticContextsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListAgenticContextsCommandOutput>;
+  ): ItemsPaginator<ListAgenticContextsCommandOutput, NonNullable<ListAgenticContextsCommandOutput["AgenticContextSummaries"]>[number]>;
 
   /**
    * @see {@link ListAgenticPersonaConfigurationsCommand}
@@ -3137,7 +3138,7 @@ export interface WorkSpaces {
   paginateListAgenticPersonaConfigurations(
     args?: ListAgenticPersonaConfigurationsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListAgenticPersonaConfigurationsCommandOutput>;
+  ): ItemsPaginator<ListAgenticPersonaConfigurationsCommandOutput, NonNullable<ListAgenticPersonaConfigurationsCommandOutput["AgenticPersonaConfigurationSummaries"]>[number]>;
 
   /**
    * @see {@link ListSupportedModelsCommand}
@@ -3148,7 +3149,7 @@ export interface WorkSpaces {
   paginateListSupportedModels(
     args?: ListSupportedModelsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListSupportedModelsCommandOutput>;
+  ): ItemsPaginator<ListSupportedModelsCommandOutput, NonNullable<ListSupportedModelsCommandOutput["ModelSummaries"]>[number]>;
 
   /**
    * @see {@link ListWorkspaceEnforcedPoliciesCommand}
@@ -3159,7 +3160,7 @@ export interface WorkSpaces {
   paginateListWorkspaceEnforcedPolicies(
     args?: ListWorkspaceEnforcedPoliciesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListWorkspaceEnforcedPoliciesCommandOutput>;
+  ): ItemsPaginator<ListWorkspaceEnforcedPoliciesCommandOutput, NonNullable<ListWorkspaceEnforcedPoliciesCommandOutput["PolicySummaries"]>[number]>;
 }
 
 /**

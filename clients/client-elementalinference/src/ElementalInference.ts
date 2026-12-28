@@ -2,9 +2,9 @@
 import { type WaiterResult, createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
-  Paginator,
   WaiterConfiguration,
 } from "@smithy/types";
 
@@ -899,7 +899,7 @@ export interface ElementalInference {
   paginateListDictionaries(
     args?: ListDictionariesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListDictionariesCommandOutput>;
+  ): ItemsPaginator<ListDictionariesCommandOutput, NonNullable<ListDictionariesCommandOutput["dictionaries"]>[number]>;
 
   /**
    * @see {@link ListFeedsCommand}
@@ -910,7 +910,7 @@ export interface ElementalInference {
   paginateListFeeds(
     args?: ListFeedsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListFeedsCommandOutput>;
+  ): ItemsPaginator<ListFeedsCommandOutput, NonNullable<ListFeedsCommandOutput["feeds"]>[number]>;
 
   /**
    * @see {@link ListFunctionsCommand}
@@ -921,7 +921,7 @@ export interface ElementalInference {
   paginateListFunctions(
     args?: ListFunctionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListFunctionsCommandOutput>;
+  ): ItemsPaginator<ListFunctionsCommandOutput, NonNullable<ListFunctionsCommandOutput["functions"]>[number]>;
 
   /**
    * @see {@link ListQuestionSetsCommand}
@@ -932,7 +932,7 @@ export interface ElementalInference {
   paginateListQuestionSets(
     args?: ListQuestionSetsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListQuestionSetsCommandOutput>;
+  ): ItemsPaginator<ListQuestionSetsCommandOutput, NonNullable<ListQuestionSetsCommandOutput["questionSets"]>[number]>;
 
   /**
    * @see {@link ListQuestionSetVersionsCommand}
@@ -943,7 +943,7 @@ export interface ElementalInference {
   paginateListQuestionSetVersions(
     args: ListQuestionSetVersionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListQuestionSetVersionsCommandOutput>;
+  ): ItemsPaginator<ListQuestionSetVersionsCommandOutput, NonNullable<ListQuestionSetVersionsCommandOutput["versions"]>[number]>;
 
   /**
    * @see {@link ListScheduleActionsCommand}
@@ -954,7 +954,7 @@ export interface ElementalInference {
   paginateListScheduleActions(
     args: ListScheduleActionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListScheduleActionsCommandOutput>;
+  ): ItemsPaginator<ListScheduleActionsCommandOutput, NonNullable<ListScheduleActionsCommandOutput["scheduleActions"]>[number]>;
 
   /**
    * @see {@link SearchFixturesCommand}
@@ -965,7 +965,7 @@ export interface ElementalInference {
   paginateSearchFixtures(
     args: SearchFixturesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<SearchFixturesCommandOutput>;
+  ): ItemsPaginator<SearchFixturesCommandOutput, NonNullable<SearchFixturesCommandOutput["fixtures"]>[number]>;
 
   /**
    * @see {@link GetFeedCommand}

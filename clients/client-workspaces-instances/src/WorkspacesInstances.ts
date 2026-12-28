@@ -2,9 +2,9 @@
 import { createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
-  Paginator,
 } from "@smithy/types";
 
 import {
@@ -362,7 +362,7 @@ export interface WorkspacesInstances {
   paginateListInstanceTypes(
     args?: ListInstanceTypesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListInstanceTypesCommandOutput>;
+  ): ItemsPaginator<ListInstanceTypesCommandOutput, NonNullable<ListInstanceTypesCommandOutput["InstanceTypes"]>[number]>;
 
   /**
    * @see {@link ListRegionsCommand}
@@ -373,7 +373,7 @@ export interface WorkspacesInstances {
   paginateListRegions(
     args?: ListRegionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListRegionsCommandOutput>;
+  ): ItemsPaginator<ListRegionsCommandOutput, NonNullable<ListRegionsCommandOutput["Regions"]>[number]>;
 
   /**
    * @see {@link ListWorkspaceInstancesCommand}
@@ -384,7 +384,7 @@ export interface WorkspacesInstances {
   paginateListWorkspaceInstances(
     args?: ListWorkspaceInstancesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListWorkspaceInstancesCommandOutput>;
+  ): ItemsPaginator<ListWorkspaceInstancesCommandOutput, NonNullable<ListWorkspaceInstancesCommandOutput["WorkspaceInstances"]>[number]>;
 }
 
 /**

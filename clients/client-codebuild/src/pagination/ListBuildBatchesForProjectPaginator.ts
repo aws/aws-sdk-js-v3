@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import { CodeBuildClient } from "../CodeBuildClient";
 import {
@@ -17,8 +17,9 @@ export const paginateListBuildBatchesForProject: (
   config: CodeBuildPaginationConfiguration,
   input: ListBuildBatchesForProjectCommandInput,
   ...rest: any[]
-) => Paginator<ListBuildBatchesForProjectCommandOutput> = createPaginator<
+) => ItemsPaginator<ListBuildBatchesForProjectCommandOutput, NonNullable<ListBuildBatchesForProjectCommandOutput["ids"]>[number]> = createPaginator<
   CodeBuildPaginationConfiguration,
   ListBuildBatchesForProjectCommandInput,
-  ListBuildBatchesForProjectCommandOutput
->(CodeBuildClient, ListBuildBatchesForProjectCommand, "nextToken", "nextToken", "maxResults");
+  ListBuildBatchesForProjectCommandOutput,
+  NonNullable<ListBuildBatchesForProjectCommandOutput["ids"]>[number]
+>(CodeBuildClient, ListBuildBatchesForProjectCommand, "nextToken", "nextToken", "maxResults", "ids");

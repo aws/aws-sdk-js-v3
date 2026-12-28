@@ -2,9 +2,9 @@
 import { createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
-  Paginator,
 } from "@smithy/types";
 
 import {
@@ -1216,7 +1216,7 @@ export interface Wickr {
   paginateListBlockedGuestUsers(
     args: ListBlockedGuestUsersCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListBlockedGuestUsersCommandOutput>;
+  ): ItemsPaginator<ListBlockedGuestUsersCommandOutput, NonNullable<ListBlockedGuestUsersCommandOutput["blocklist"]>[number]>;
 
   /**
    * @see {@link ListBotsCommand}
@@ -1227,7 +1227,7 @@ export interface Wickr {
   paginateListBots(
     args: ListBotsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListBotsCommandOutput>;
+  ): ItemsPaginator<ListBotsCommandOutput, NonNullable<ListBotsCommandOutput["bots"]>[number]>;
 
   /**
    * @see {@link ListDevicesForUserCommand}
@@ -1238,7 +1238,7 @@ export interface Wickr {
   paginateListDevicesForUser(
     args: ListDevicesForUserCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListDevicesForUserCommandOutput>;
+  ): ItemsPaginator<ListDevicesForUserCommandOutput, NonNullable<ListDevicesForUserCommandOutput["devices"]>[number]>;
 
   /**
    * @see {@link ListGuestUsersCommand}
@@ -1249,7 +1249,7 @@ export interface Wickr {
   paginateListGuestUsers(
     args: ListGuestUsersCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListGuestUsersCommandOutput>;
+  ): ItemsPaginator<ListGuestUsersCommandOutput, NonNullable<ListGuestUsersCommandOutput["guestlist"]>[number]>;
 
   /**
    * @see {@link ListNetworksCommand}
@@ -1260,7 +1260,7 @@ export interface Wickr {
   paginateListNetworks(
     args?: ListNetworksCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListNetworksCommandOutput>;
+  ): ItemsPaginator<ListNetworksCommandOutput, NonNullable<ListNetworksCommandOutput["networks"]>[number]>;
 
   /**
    * @see {@link ListSecurityGroupsCommand}
@@ -1271,7 +1271,7 @@ export interface Wickr {
   paginateListSecurityGroups(
     args: ListSecurityGroupsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListSecurityGroupsCommandOutput>;
+  ): ItemsPaginator<ListSecurityGroupsCommandOutput, NonNullable<ListSecurityGroupsCommandOutput["securityGroups"]>[number]>;
 
   /**
    * @see {@link ListSecurityGroupUsersCommand}
@@ -1282,7 +1282,7 @@ export interface Wickr {
   paginateListSecurityGroupUsers(
     args: ListSecurityGroupUsersCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListSecurityGroupUsersCommandOutput>;
+  ): ItemsPaginator<ListSecurityGroupUsersCommandOutput, NonNullable<ListSecurityGroupUsersCommandOutput["users"]>[number]>;
 
   /**
    * @see {@link ListUsersCommand}
@@ -1293,7 +1293,7 @@ export interface Wickr {
   paginateListUsers(
     args: ListUsersCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListUsersCommandOutput>;
+  ): ItemsPaginator<ListUsersCommandOutput, NonNullable<ListUsersCommandOutput["users"]>[number]>;
 }
 
 /**

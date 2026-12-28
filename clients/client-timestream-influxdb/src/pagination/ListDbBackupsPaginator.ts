@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListDbBackupsCommand,
@@ -17,8 +17,9 @@ export const paginateListDbBackups: (
   config: TimestreamInfluxDBPaginationConfiguration,
   input: ListDbBackupsCommandInput,
   ...rest: any[]
-) => Paginator<ListDbBackupsCommandOutput> = createPaginator<
+) => ItemsPaginator<ListDbBackupsCommandOutput, NonNullable<ListDbBackupsCommandOutput["items"]>[number]> = createPaginator<
   TimestreamInfluxDBPaginationConfiguration,
   ListDbBackupsCommandInput,
-  ListDbBackupsCommandOutput
->(TimestreamInfluxDBClient, ListDbBackupsCommand, "nextToken", "nextToken", "maxResults");
+  ListDbBackupsCommandOutput,
+  NonNullable<ListDbBackupsCommandOutput["items"]>[number]
+>(TimestreamInfluxDBClient, ListDbBackupsCommand, "nextToken", "nextToken", "maxResults", "items");

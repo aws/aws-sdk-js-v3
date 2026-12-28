@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import { CloudWatchLogsClient } from "../CloudWatchLogsClient";
 import {
@@ -17,8 +17,9 @@ export const paginateDescribeLogGroups: (
   config: CloudWatchLogsPaginationConfiguration,
   input: DescribeLogGroupsCommandInput,
   ...rest: any[]
-) => Paginator<DescribeLogGroupsCommandOutput> = createPaginator<
+) => ItemsPaginator<DescribeLogGroupsCommandOutput, NonNullable<DescribeLogGroupsCommandOutput["logGroups"]>[number]> = createPaginator<
   CloudWatchLogsPaginationConfiguration,
   DescribeLogGroupsCommandInput,
-  DescribeLogGroupsCommandOutput
->(CloudWatchLogsClient, DescribeLogGroupsCommand, "nextToken", "nextToken", "limit");
+  DescribeLogGroupsCommandOutput,
+  NonNullable<DescribeLogGroupsCommandOutput["logGroups"]>[number]
+>(CloudWatchLogsClient, DescribeLogGroupsCommand, "nextToken", "nextToken", "limit", "logGroups");

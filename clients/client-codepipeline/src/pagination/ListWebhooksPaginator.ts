@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import { CodePipelineClient } from "../CodePipelineClient";
 import {
@@ -17,8 +17,9 @@ export const paginateListWebhooks: (
   config: CodePipelinePaginationConfiguration,
   input: ListWebhooksCommandInput,
   ...rest: any[]
-) => Paginator<ListWebhooksCommandOutput> = createPaginator<
+) => ItemsPaginator<ListWebhooksCommandOutput, NonNullable<ListWebhooksCommandOutput["webhooks"]>[number]> = createPaginator<
   CodePipelinePaginationConfiguration,
   ListWebhooksCommandInput,
-  ListWebhooksCommandOutput
->(CodePipelineClient, ListWebhooksCommand, "NextToken", "NextToken", "MaxResults");
+  ListWebhooksCommandOutput,
+  NonNullable<ListWebhooksCommandOutput["webhooks"]>[number]
+>(CodePipelineClient, ListWebhooksCommand, "NextToken", "NextToken", "MaxResults", "webhooks");

@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListNetworkMigrationDefinitionsCommand,
@@ -17,8 +17,9 @@ export const paginateListNetworkMigrationDefinitions: (
   config: MgnPaginationConfiguration,
   input: ListNetworkMigrationDefinitionsCommandInput,
   ...rest: any[]
-) => Paginator<ListNetworkMigrationDefinitionsCommandOutput> = createPaginator<
+) => ItemsPaginator<ListNetworkMigrationDefinitionsCommandOutput, NonNullable<ListNetworkMigrationDefinitionsCommandOutput["items"]>[number]> = createPaginator<
   MgnPaginationConfiguration,
   ListNetworkMigrationDefinitionsCommandInput,
-  ListNetworkMigrationDefinitionsCommandOutput
->(MgnClient, ListNetworkMigrationDefinitionsCommand, "nextToken", "nextToken", "maxResults");
+  ListNetworkMigrationDefinitionsCommandOutput,
+  NonNullable<ListNetworkMigrationDefinitionsCommandOutput["items"]>[number]
+>(MgnClient, ListNetworkMigrationDefinitionsCommand, "nextToken", "nextToken", "maxResults", "items");

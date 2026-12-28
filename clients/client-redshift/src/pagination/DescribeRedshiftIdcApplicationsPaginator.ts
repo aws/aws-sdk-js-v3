@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   DescribeRedshiftIdcApplicationsCommand,
@@ -17,8 +17,9 @@ export const paginateDescribeRedshiftIdcApplications: (
   config: RedshiftPaginationConfiguration,
   input: DescribeRedshiftIdcApplicationsCommandInput,
   ...rest: any[]
-) => Paginator<DescribeRedshiftIdcApplicationsCommandOutput> = createPaginator<
+) => ItemsPaginator<DescribeRedshiftIdcApplicationsCommandOutput, NonNullable<DescribeRedshiftIdcApplicationsCommandOutput["RedshiftIdcApplications"]>[number]> = createPaginator<
   RedshiftPaginationConfiguration,
   DescribeRedshiftIdcApplicationsCommandInput,
-  DescribeRedshiftIdcApplicationsCommandOutput
->(RedshiftClient, DescribeRedshiftIdcApplicationsCommand, "Marker", "Marker", "MaxRecords");
+  DescribeRedshiftIdcApplicationsCommandOutput,
+  NonNullable<DescribeRedshiftIdcApplicationsCommandOutput["RedshiftIdcApplications"]>[number]
+>(RedshiftClient, DescribeRedshiftIdcApplicationsCommand, "Marker", "Marker", "MaxRecords", "RedshiftIdcApplications");

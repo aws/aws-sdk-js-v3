@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   DescribeScalingPoliciesCommand,
@@ -17,8 +17,9 @@ export const paginateDescribeScalingPolicies: (
   config: GameLiftPaginationConfiguration,
   input: DescribeScalingPoliciesCommandInput,
   ...rest: any[]
-) => Paginator<DescribeScalingPoliciesCommandOutput> = createPaginator<
+) => ItemsPaginator<DescribeScalingPoliciesCommandOutput, NonNullable<DescribeScalingPoliciesCommandOutput["ScalingPolicies"]>[number]> = createPaginator<
   GameLiftPaginationConfiguration,
   DescribeScalingPoliciesCommandInput,
-  DescribeScalingPoliciesCommandOutput
->(GameLiftClient, DescribeScalingPoliciesCommand, "NextToken", "NextToken", "Limit");
+  DescribeScalingPoliciesCommandOutput,
+  NonNullable<DescribeScalingPoliciesCommandOutput["ScalingPolicies"]>[number]
+>(GameLiftClient, DescribeScalingPoliciesCommand, "NextToken", "NextToken", "Limit", "ScalingPolicies");

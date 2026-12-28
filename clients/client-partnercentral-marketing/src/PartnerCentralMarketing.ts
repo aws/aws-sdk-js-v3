@@ -2,9 +2,9 @@
 import { createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
-  Paginator,
 } from "@smithy/types";
 
 import {
@@ -568,7 +568,7 @@ export interface PartnerCentralMarketing {
   paginateListCampaignAssets(
     args: ListCampaignAssetsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListCampaignAssetsCommandOutput>;
+  ): ItemsPaginator<ListCampaignAssetsCommandOutput, NonNullable<ListCampaignAssetsCommandOutput["Items"]>[number]>;
 
   /**
    * @see {@link ListCampaignsCommand}
@@ -579,7 +579,7 @@ export interface PartnerCentralMarketing {
   paginateListCampaigns(
     args: ListCampaignsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListCampaignsCommandOutput>;
+  ): ItemsPaginator<ListCampaignsCommandOutput, NonNullable<ListCampaignsCommandOutput["Items"]>[number]>;
 
   /**
    * @see {@link ListSocialConnectionsCommand}
@@ -590,7 +590,7 @@ export interface PartnerCentralMarketing {
   paginateListSocialConnections(
     args: ListSocialConnectionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListSocialConnectionsCommandOutput>;
+  ): ItemsPaginator<ListSocialConnectionsCommandOutput, NonNullable<ListSocialConnectionsCommandOutput["Items"]>[number]>;
 
   /**
    * @see {@link SearchCampaignTemplatesCommand}
@@ -601,7 +601,7 @@ export interface PartnerCentralMarketing {
   paginateSearchCampaignTemplates(
     args: SearchCampaignTemplatesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<SearchCampaignTemplatesCommandOutput>;
+  ): ItemsPaginator<SearchCampaignTemplatesCommandOutput, NonNullable<SearchCampaignTemplatesCommandOutput["CampaignTemplates"]>[number]>;
 }
 
 /**

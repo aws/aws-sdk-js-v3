@@ -2,9 +2,9 @@
 import { createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
-  Paginator,
 } from "@smithy/types";
 
 import {
@@ -124,7 +124,7 @@ export interface KeyspacesStreams {
   paginateGetStream(
     args: GetStreamCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<GetStreamCommandOutput>;
+  ): ItemsPaginator<GetStreamCommandOutput, NonNullable<GetStreamCommandOutput["shards"]>[number]>;
 
   /**
    * @see {@link ListStreamsCommand}
@@ -135,7 +135,7 @@ export interface KeyspacesStreams {
   paginateListStreams(
     args?: ListStreamsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListStreamsCommandOutput>;
+  ): ItemsPaginator<ListStreamsCommandOutput, NonNullable<ListStreamsCommandOutput["streams"]>[number]>;
 }
 
 /**

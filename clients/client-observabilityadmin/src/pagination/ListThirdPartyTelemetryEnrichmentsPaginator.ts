@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListThirdPartyTelemetryEnrichmentsCommand,
@@ -17,8 +17,9 @@ export const paginateListThirdPartyTelemetryEnrichments: (
   config: ObservabilityAdminPaginationConfiguration,
   input: ListThirdPartyTelemetryEnrichmentsCommandInput,
   ...rest: any[]
-) => Paginator<ListThirdPartyTelemetryEnrichmentsCommandOutput> = createPaginator<
+) => ItemsPaginator<ListThirdPartyTelemetryEnrichmentsCommandOutput, NonNullable<ListThirdPartyTelemetryEnrichmentsCommandOutput["TelemetryEnrichments"]>[number]> = createPaginator<
   ObservabilityAdminPaginationConfiguration,
   ListThirdPartyTelemetryEnrichmentsCommandInput,
-  ListThirdPartyTelemetryEnrichmentsCommandOutput
->(ObservabilityAdminClient, ListThirdPartyTelemetryEnrichmentsCommand, "NextToken", "NextToken", "MaxResults");
+  ListThirdPartyTelemetryEnrichmentsCommandOutput,
+  NonNullable<ListThirdPartyTelemetryEnrichmentsCommandOutput["TelemetryEnrichments"]>[number]
+>(ObservabilityAdminClient, ListThirdPartyTelemetryEnrichmentsCommand, "NextToken", "NextToken", "MaxResults", "TelemetryEnrichments");

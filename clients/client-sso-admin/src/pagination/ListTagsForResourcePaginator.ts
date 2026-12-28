@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListTagsForResourceCommand,
@@ -17,8 +17,9 @@ export const paginateListTagsForResource: (
   config: SSOAdminPaginationConfiguration,
   input: ListTagsForResourceCommandInput,
   ...rest: any[]
-) => Paginator<ListTagsForResourceCommandOutput> = createPaginator<
+) => ItemsPaginator<ListTagsForResourceCommandOutput, NonNullable<ListTagsForResourceCommandOutput["Tags"]>[number]> = createPaginator<
   SSOAdminPaginationConfiguration,
   ListTagsForResourceCommandInput,
-  ListTagsForResourceCommandOutput
->(SSOAdminClient, ListTagsForResourceCommand, "NextToken", "NextToken", "");
+  ListTagsForResourceCommandOutput,
+  NonNullable<ListTagsForResourceCommandOutput["Tags"]>[number]
+>(SSOAdminClient, ListTagsForResourceCommand, "NextToken", "NextToken", "", "Tags");

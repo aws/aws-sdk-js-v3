@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListCustomDomainAssociationsCommand,
@@ -17,8 +17,9 @@ export const paginateListCustomDomainAssociations: (
   config: RedshiftServerlessPaginationConfiguration,
   input: ListCustomDomainAssociationsCommandInput,
   ...rest: any[]
-) => Paginator<ListCustomDomainAssociationsCommandOutput> = createPaginator<
+) => ItemsPaginator<ListCustomDomainAssociationsCommandOutput, NonNullable<ListCustomDomainAssociationsCommandOutput["associations"]>[number]> = createPaginator<
   RedshiftServerlessPaginationConfiguration,
   ListCustomDomainAssociationsCommandInput,
-  ListCustomDomainAssociationsCommandOutput
->(RedshiftServerlessClient, ListCustomDomainAssociationsCommand, "nextToken", "nextToken", "maxResults");
+  ListCustomDomainAssociationsCommandOutput,
+  NonNullable<ListCustomDomainAssociationsCommandOutput["associations"]>[number]
+>(RedshiftServerlessClient, ListCustomDomainAssociationsCommand, "nextToken", "nextToken", "maxResults", "associations");

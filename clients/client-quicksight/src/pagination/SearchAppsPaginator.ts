@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import { SearchAppsCommand, SearchAppsCommandInput, SearchAppsCommandOutput } from "../commands/SearchAppsCommand";
 import { QuickSightClient } from "../QuickSightClient";
@@ -13,8 +13,9 @@ export const paginateSearchApps: (
   config: QuickSightPaginationConfiguration,
   input: SearchAppsCommandInput,
   ...rest: any[]
-) => Paginator<SearchAppsCommandOutput> = createPaginator<
+) => ItemsPaginator<SearchAppsCommandOutput, NonNullable<SearchAppsCommandOutput["AppSummaryList"]>[number]> = createPaginator<
   QuickSightPaginationConfiguration,
   SearchAppsCommandInput,
-  SearchAppsCommandOutput
->(QuickSightClient, SearchAppsCommand, "NextToken", "NextToken", "MaxResults");
+  SearchAppsCommandOutput,
+  NonNullable<SearchAppsCommandOutput["AppSummaryList"]>[number]
+>(QuickSightClient, SearchAppsCommand, "NextToken", "NextToken", "MaxResults", "AppSummaryList");

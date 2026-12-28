@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import { AthenaClient } from "../AthenaClient";
 import {
@@ -17,8 +17,9 @@ export const paginateListTableMetadata: (
   config: AthenaPaginationConfiguration,
   input: ListTableMetadataCommandInput,
   ...rest: any[]
-) => Paginator<ListTableMetadataCommandOutput> = createPaginator<
+) => ItemsPaginator<ListTableMetadataCommandOutput, NonNullable<ListTableMetadataCommandOutput["TableMetadataList"]>[number]> = createPaginator<
   AthenaPaginationConfiguration,
   ListTableMetadataCommandInput,
-  ListTableMetadataCommandOutput
->(AthenaClient, ListTableMetadataCommand, "NextToken", "NextToken", "MaxResults");
+  ListTableMetadataCommandOutput,
+  NonNullable<ListTableMetadataCommandOutput["TableMetadataList"]>[number]
+>(AthenaClient, ListTableMetadataCommand, "NextToken", "NextToken", "MaxResults", "TableMetadataList");

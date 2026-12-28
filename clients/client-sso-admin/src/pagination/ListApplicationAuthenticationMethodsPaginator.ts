@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListApplicationAuthenticationMethodsCommand,
@@ -17,8 +17,9 @@ export const paginateListApplicationAuthenticationMethods: (
   config: SSOAdminPaginationConfiguration,
   input: ListApplicationAuthenticationMethodsCommandInput,
   ...rest: any[]
-) => Paginator<ListApplicationAuthenticationMethodsCommandOutput> = createPaginator<
+) => ItemsPaginator<ListApplicationAuthenticationMethodsCommandOutput, NonNullable<ListApplicationAuthenticationMethodsCommandOutput["AuthenticationMethods"]>[number]> = createPaginator<
   SSOAdminPaginationConfiguration,
   ListApplicationAuthenticationMethodsCommandInput,
-  ListApplicationAuthenticationMethodsCommandOutput
->(SSOAdminClient, ListApplicationAuthenticationMethodsCommand, "NextToken", "NextToken", "");
+  ListApplicationAuthenticationMethodsCommandOutput,
+  NonNullable<ListApplicationAuthenticationMethodsCommandOutput["AuthenticationMethods"]>[number]
+>(SSOAdminClient, ListApplicationAuthenticationMethodsCommand, "NextToken", "NextToken", "", "AuthenticationMethods");

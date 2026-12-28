@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   DescribeDocumentVersionsCommand,
@@ -17,8 +17,9 @@ export const paginateDescribeDocumentVersions: (
   config: WorkDocsPaginationConfiguration,
   input: DescribeDocumentVersionsCommandInput,
   ...rest: any[]
-) => Paginator<DescribeDocumentVersionsCommandOutput> = createPaginator<
+) => ItemsPaginator<DescribeDocumentVersionsCommandOutput, NonNullable<DescribeDocumentVersionsCommandOutput["DocumentVersions"]>[number]> = createPaginator<
   WorkDocsPaginationConfiguration,
   DescribeDocumentVersionsCommandInput,
-  DescribeDocumentVersionsCommandOutput
->(WorkDocsClient, DescribeDocumentVersionsCommand, "Marker", "Marker", "Limit");
+  DescribeDocumentVersionsCommandOutput,
+  NonNullable<DescribeDocumentVersionsCommandOutput["DocumentVersions"]>[number]
+>(WorkDocsClient, DescribeDocumentVersionsCommand, "Marker", "Marker", "Limit", "DocumentVersions");

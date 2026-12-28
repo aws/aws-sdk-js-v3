@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListAllowListsCommand,
@@ -17,8 +17,9 @@ export const paginateListAllowLists: (
   config: Macie2PaginationConfiguration,
   input: ListAllowListsCommandInput,
   ...rest: any[]
-) => Paginator<ListAllowListsCommandOutput> = createPaginator<
+) => ItemsPaginator<ListAllowListsCommandOutput, NonNullable<ListAllowListsCommandOutput["allowLists"]>[number]> = createPaginator<
   Macie2PaginationConfiguration,
   ListAllowListsCommandInput,
-  ListAllowListsCommandOutput
->(Macie2Client, ListAllowListsCommand, "nextToken", "nextToken", "maxResults");
+  ListAllowListsCommandOutput,
+  NonNullable<ListAllowListsCommandOutput["allowLists"]>[number]
+>(Macie2Client, ListAllowListsCommand, "nextToken", "nextToken", "maxResults", "allowLists");

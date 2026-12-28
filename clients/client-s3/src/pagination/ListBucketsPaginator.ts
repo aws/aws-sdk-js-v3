@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import { ListBucketsCommand, ListBucketsCommandInput, ListBucketsCommandOutput } from "../commands/ListBucketsCommand";
 import { S3Client } from "../S3Client";
@@ -13,8 +13,9 @@ export const paginateListBuckets: (
   config: S3PaginationConfiguration,
   input: ListBucketsCommandInput,
   ...rest: any[]
-) => Paginator<ListBucketsCommandOutput> = createPaginator<
+) => ItemsPaginator<ListBucketsCommandOutput, NonNullable<ListBucketsCommandOutput["Buckets"]>[number]> = createPaginator<
   S3PaginationConfiguration,
   ListBucketsCommandInput,
-  ListBucketsCommandOutput
->(S3Client, ListBucketsCommand, "ContinuationToken", "ContinuationToken", "MaxBuckets");
+  ListBucketsCommandOutput,
+  NonNullable<ListBucketsCommandOutput["Buckets"]>[number]
+>(S3Client, ListBucketsCommand, "ContinuationToken", "ContinuationToken", "MaxBuckets", "Buckets");

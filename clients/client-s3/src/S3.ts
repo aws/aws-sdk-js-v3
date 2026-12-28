@@ -2,6 +2,7 @@
 import { type WaiterResult, createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
   Paginator,
@@ -2685,7 +2686,7 @@ export interface S3 {
   paginateListBuckets(
     args?: ListBucketsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListBucketsCommandOutput>;
+  ): ItemsPaginator<ListBucketsCommandOutput, NonNullable<ListBucketsCommandOutput["Buckets"]>[number]>;
 
   /**
    * @see {@link ListDirectoryBucketsCommand}
@@ -2696,7 +2697,7 @@ export interface S3 {
   paginateListDirectoryBuckets(
     args?: ListDirectoryBucketsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListDirectoryBucketsCommandOutput>;
+  ): ItemsPaginator<ListDirectoryBucketsCommandOutput, NonNullable<ListDirectoryBucketsCommandOutput["Buckets"]>[number]>;
 
   /**
    * @see {@link ListObjectAnnotationsCommand}
@@ -2707,7 +2708,7 @@ export interface S3 {
   paginateListObjectAnnotations(
     args: ListObjectAnnotationsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListObjectAnnotationsCommandOutput>;
+  ): ItemsPaginator<ListObjectAnnotationsCommandOutput, NonNullable<ListObjectAnnotationsCommandOutput["Annotations"]>[number]>;
 
   /**
    * @see {@link ListObjectsV2Command}
@@ -2729,7 +2730,7 @@ export interface S3 {
   paginateListParts(
     args: ListPartsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListPartsCommandOutput>;
+  ): ItemsPaginator<ListPartsCommandOutput, NonNullable<ListPartsCommandOutput["Parts"]>[number]>;
 
   /**
    * @see {@link HeadBucketCommand}

@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import { AppSyncClient } from "../AppSyncClient";
 import { ListApisCommand, ListApisCommandInput, ListApisCommandOutput } from "../commands/ListApisCommand";
@@ -13,8 +13,9 @@ export const paginateListApis: (
   config: AppSyncPaginationConfiguration,
   input: ListApisCommandInput,
   ...rest: any[]
-) => Paginator<ListApisCommandOutput> = createPaginator<
+) => ItemsPaginator<ListApisCommandOutput, NonNullable<ListApisCommandOutput["apis"]>[number]> = createPaginator<
   AppSyncPaginationConfiguration,
   ListApisCommandInput,
-  ListApisCommandOutput
->(AppSyncClient, ListApisCommand, "nextToken", "nextToken", "maxResults");
+  ListApisCommandOutput,
+  NonNullable<ListApisCommandOutput["apis"]>[number]
+>(AppSyncClient, ListApisCommand, "nextToken", "nextToken", "maxResults", "apis");

@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListSecurityConfigurationsCommand,
@@ -17,8 +17,9 @@ export const paginateListSecurityConfigurations: (
   config: EMRPaginationConfiguration,
   input: ListSecurityConfigurationsCommandInput,
   ...rest: any[]
-) => Paginator<ListSecurityConfigurationsCommandOutput> = createPaginator<
+) => ItemsPaginator<ListSecurityConfigurationsCommandOutput, NonNullable<ListSecurityConfigurationsCommandOutput["SecurityConfigurations"]>[number]> = createPaginator<
   EMRPaginationConfiguration,
   ListSecurityConfigurationsCommandInput,
-  ListSecurityConfigurationsCommandOutput
->(EMRClient, ListSecurityConfigurationsCommand, "Marker", "Marker", "");
+  ListSecurityConfigurationsCommandOutput,
+  NonNullable<ListSecurityConfigurationsCommandOutput["SecurityConfigurations"]>[number]
+>(EMRClient, ListSecurityConfigurationsCommand, "Marker", "Marker", "", "SecurityConfigurations");

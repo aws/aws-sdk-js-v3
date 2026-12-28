@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import { BCMDataExportsClient } from "../BCMDataExportsClient";
 import { ListExportsCommand, ListExportsCommandInput, ListExportsCommandOutput } from "../commands/ListExportsCommand";
@@ -13,8 +13,9 @@ export const paginateListExports: (
   config: BCMDataExportsPaginationConfiguration,
   input: ListExportsCommandInput,
   ...rest: any[]
-) => Paginator<ListExportsCommandOutput> = createPaginator<
+) => ItemsPaginator<ListExportsCommandOutput, NonNullable<ListExportsCommandOutput["Exports"]>[number]> = createPaginator<
   BCMDataExportsPaginationConfiguration,
   ListExportsCommandInput,
-  ListExportsCommandOutput
->(BCMDataExportsClient, ListExportsCommand, "NextToken", "NextToken", "MaxResults");
+  ListExportsCommandOutput,
+  NonNullable<ListExportsCommandOutput["Exports"]>[number]
+>(BCMDataExportsClient, ListExportsCommand, "NextToken", "NextToken", "MaxResults", "Exports");

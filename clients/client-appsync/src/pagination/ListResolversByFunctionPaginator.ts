@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import { AppSyncClient } from "../AppSyncClient";
 import {
@@ -17,8 +17,9 @@ export const paginateListResolversByFunction: (
   config: AppSyncPaginationConfiguration,
   input: ListResolversByFunctionCommandInput,
   ...rest: any[]
-) => Paginator<ListResolversByFunctionCommandOutput> = createPaginator<
+) => ItemsPaginator<ListResolversByFunctionCommandOutput, NonNullable<ListResolversByFunctionCommandOutput["resolvers"]>[number]> = createPaginator<
   AppSyncPaginationConfiguration,
   ListResolversByFunctionCommandInput,
-  ListResolversByFunctionCommandOutput
->(AppSyncClient, ListResolversByFunctionCommand, "nextToken", "nextToken", "maxResults");
+  ListResolversByFunctionCommandOutput,
+  NonNullable<ListResolversByFunctionCommandOutput["resolvers"]>[number]
+>(AppSyncClient, ListResolversByFunctionCommand, "nextToken", "nextToken", "maxResults", "resolvers");

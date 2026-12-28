@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListCustomRoutingAcceleratorsCommand,
@@ -17,8 +17,9 @@ export const paginateListCustomRoutingAccelerators: (
   config: GlobalAcceleratorPaginationConfiguration,
   input: ListCustomRoutingAcceleratorsCommandInput,
   ...rest: any[]
-) => Paginator<ListCustomRoutingAcceleratorsCommandOutput> = createPaginator<
+) => ItemsPaginator<ListCustomRoutingAcceleratorsCommandOutput, NonNullable<ListCustomRoutingAcceleratorsCommandOutput["Accelerators"]>[number]> = createPaginator<
   GlobalAcceleratorPaginationConfiguration,
   ListCustomRoutingAcceleratorsCommandInput,
-  ListCustomRoutingAcceleratorsCommandOutput
->(GlobalAcceleratorClient, ListCustomRoutingAcceleratorsCommand, "NextToken", "NextToken", "MaxResults");
+  ListCustomRoutingAcceleratorsCommandOutput,
+  NonNullable<ListCustomRoutingAcceleratorsCommandOutput["Accelerators"]>[number]
+>(GlobalAcceleratorClient, ListCustomRoutingAcceleratorsCommand, "NextToken", "NextToken", "MaxResults", "Accelerators");

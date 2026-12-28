@@ -2,6 +2,7 @@
 import { type WaiterResult, createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
   Paginator,
@@ -1611,7 +1612,7 @@ export interface EMR {
   paginateListBootstrapActions(
     args: ListBootstrapActionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListBootstrapActionsCommandOutput>;
+  ): ItemsPaginator<ListBootstrapActionsCommandOutput, NonNullable<ListBootstrapActionsCommandOutput["BootstrapActions"]>[number]>;
 
   /**
    * @see {@link ListClustersCommand}
@@ -1622,7 +1623,7 @@ export interface EMR {
   paginateListClusters(
     args?: ListClustersCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListClustersCommandOutput>;
+  ): ItemsPaginator<ListClustersCommandOutput, NonNullable<ListClustersCommandOutput["Clusters"]>[number]>;
 
   /**
    * @see {@link ListInstanceFleetsCommand}
@@ -1633,7 +1634,7 @@ export interface EMR {
   paginateListInstanceFleets(
     args: ListInstanceFleetsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListInstanceFleetsCommandOutput>;
+  ): ItemsPaginator<ListInstanceFleetsCommandOutput, NonNullable<ListInstanceFleetsCommandOutput["InstanceFleets"]>[number]>;
 
   /**
    * @see {@link ListInstanceGroupsCommand}
@@ -1644,7 +1645,7 @@ export interface EMR {
   paginateListInstanceGroups(
     args: ListInstanceGroupsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListInstanceGroupsCommandOutput>;
+  ): ItemsPaginator<ListInstanceGroupsCommandOutput, NonNullable<ListInstanceGroupsCommandOutput["InstanceGroups"]>[number]>;
 
   /**
    * @see {@link ListInstancesCommand}
@@ -1655,7 +1656,7 @@ export interface EMR {
   paginateListInstances(
     args: ListInstancesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListInstancesCommandOutput>;
+  ): ItemsPaginator<ListInstancesCommandOutput, NonNullable<ListInstancesCommandOutput["Instances"]>[number]>;
 
   /**
    * @see {@link ListNotebookExecutionsCommand}
@@ -1666,7 +1667,7 @@ export interface EMR {
   paginateListNotebookExecutions(
     args?: ListNotebookExecutionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListNotebookExecutionsCommandOutput>;
+  ): ItemsPaginator<ListNotebookExecutionsCommandOutput, NonNullable<ListNotebookExecutionsCommandOutput["NotebookExecutions"]>[number]>;
 
   /**
    * @see {@link ListReleaseLabelsCommand}
@@ -1688,7 +1689,7 @@ export interface EMR {
   paginateListSecurityConfigurations(
     args?: ListSecurityConfigurationsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListSecurityConfigurationsCommandOutput>;
+  ): ItemsPaginator<ListSecurityConfigurationsCommandOutput, NonNullable<ListSecurityConfigurationsCommandOutput["SecurityConfigurations"]>[number]>;
 
   /**
    * @see {@link ListSessionsCommand}
@@ -1699,7 +1700,7 @@ export interface EMR {
   paginateListSessions(
     args: ListSessionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListSessionsCommandOutput>;
+  ): ItemsPaginator<ListSessionsCommandOutput, NonNullable<ListSessionsCommandOutput["Sessions"]>[number]>;
 
   /**
    * @see {@link ListStepsCommand}
@@ -1710,7 +1711,7 @@ export interface EMR {
   paginateListSteps(
     args: ListStepsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListStepsCommandOutput>;
+  ): ItemsPaginator<ListStepsCommandOutput, NonNullable<ListStepsCommandOutput["Steps"]>[number]>;
 
   /**
    * @see {@link ListStudiosCommand}
@@ -1721,7 +1722,7 @@ export interface EMR {
   paginateListStudios(
     args?: ListStudiosCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListStudiosCommandOutput>;
+  ): ItemsPaginator<ListStudiosCommandOutput, NonNullable<ListStudiosCommandOutput["Studios"]>[number]>;
 
   /**
    * @see {@link ListStudioSessionMappingsCommand}
@@ -1732,7 +1733,7 @@ export interface EMR {
   paginateListStudioSessionMappings(
     args?: ListStudioSessionMappingsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListStudioSessionMappingsCommandOutput>;
+  ): ItemsPaginator<ListStudioSessionMappingsCommandOutput, NonNullable<ListStudioSessionMappingsCommandOutput["SessionMappings"]>[number]>;
 
   /**
    * @see {@link ListSupportedInstanceTypesCommand}

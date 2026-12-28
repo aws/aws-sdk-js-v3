@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   GetCapacityManagerMonitoredTagKeysCommand,
@@ -17,8 +17,9 @@ export const paginateGetCapacityManagerMonitoredTagKeys: (
   config: EC2PaginationConfiguration,
   input: GetCapacityManagerMonitoredTagKeysCommandInput,
   ...rest: any[]
-) => Paginator<GetCapacityManagerMonitoredTagKeysCommandOutput> = createPaginator<
+) => ItemsPaginator<GetCapacityManagerMonitoredTagKeysCommandOutput, NonNullable<GetCapacityManagerMonitoredTagKeysCommandOutput["CapacityManagerTagKeys"]>[number]> = createPaginator<
   EC2PaginationConfiguration,
   GetCapacityManagerMonitoredTagKeysCommandInput,
-  GetCapacityManagerMonitoredTagKeysCommandOutput
->(EC2Client, GetCapacityManagerMonitoredTagKeysCommand, "NextToken", "NextToken", "MaxResults");
+  GetCapacityManagerMonitoredTagKeysCommandOutput,
+  NonNullable<GetCapacityManagerMonitoredTagKeysCommandOutput["CapacityManagerTagKeys"]>[number]
+>(EC2Client, GetCapacityManagerMonitoredTagKeysCommand, "NextToken", "NextToken", "MaxResults", "CapacityManagerTagKeys");

@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   GetSessionsStatisticsAggregationCommand,
@@ -17,8 +17,9 @@ export const paginateGetSessionsStatisticsAggregation: (
   config: DeadlinePaginationConfiguration,
   input: GetSessionsStatisticsAggregationCommandInput,
   ...rest: any[]
-) => Paginator<GetSessionsStatisticsAggregationCommandOutput> = createPaginator<
+) => ItemsPaginator<GetSessionsStatisticsAggregationCommandOutput, NonNullable<GetSessionsStatisticsAggregationCommandOutput["statistics"]>[number]> = createPaginator<
   DeadlinePaginationConfiguration,
   GetSessionsStatisticsAggregationCommandInput,
-  GetSessionsStatisticsAggregationCommandOutput
->(DeadlineClient, GetSessionsStatisticsAggregationCommand, "nextToken", "nextToken", "maxResults");
+  GetSessionsStatisticsAggregationCommandOutput,
+  NonNullable<GetSessionsStatisticsAggregationCommandOutput["statistics"]>[number]
+>(DeadlineClient, GetSessionsStatisticsAggregationCommand, "nextToken", "nextToken", "maxResults", "statistics");

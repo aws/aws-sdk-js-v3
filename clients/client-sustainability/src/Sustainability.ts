@@ -2,9 +2,9 @@
 import { createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
-  Paginator,
 } from "@smithy/types";
 
 import {
@@ -135,7 +135,7 @@ export interface Sustainability {
   paginateGetEstimatedCarbonEmissions(
     args: GetEstimatedCarbonEmissionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<GetEstimatedCarbonEmissionsCommandOutput>;
+  ): ItemsPaginator<GetEstimatedCarbonEmissionsCommandOutput, NonNullable<GetEstimatedCarbonEmissionsCommandOutput["Results"]>[number]>;
 
   /**
    * @see {@link GetEstimatedCarbonEmissionsDimensionValuesCommand}
@@ -146,7 +146,7 @@ export interface Sustainability {
   paginateGetEstimatedCarbonEmissionsDimensionValues(
     args: GetEstimatedCarbonEmissionsDimensionValuesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<GetEstimatedCarbonEmissionsDimensionValuesCommandOutput>;
+  ): ItemsPaginator<GetEstimatedCarbonEmissionsDimensionValuesCommandOutput, NonNullable<GetEstimatedCarbonEmissionsDimensionValuesCommandOutput["Results"]>[number]>;
 
   /**
    * @see {@link GetEstimatedWaterAllocationCommand}
@@ -157,7 +157,7 @@ export interface Sustainability {
   paginateGetEstimatedWaterAllocation(
     args: GetEstimatedWaterAllocationCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<GetEstimatedWaterAllocationCommandOutput>;
+  ): ItemsPaginator<GetEstimatedWaterAllocationCommandOutput, NonNullable<GetEstimatedWaterAllocationCommandOutput["Results"]>[number]>;
 
   /**
    * @see {@link GetEstimatedWaterAllocationDimensionValuesCommand}
@@ -168,7 +168,7 @@ export interface Sustainability {
   paginateGetEstimatedWaterAllocationDimensionValues(
     args: GetEstimatedWaterAllocationDimensionValuesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<GetEstimatedWaterAllocationDimensionValuesCommandOutput>;
+  ): ItemsPaginator<GetEstimatedWaterAllocationDimensionValuesCommandOutput, NonNullable<GetEstimatedWaterAllocationDimensionValuesCommandOutput["Results"]>[number]>;
 }
 
 /**

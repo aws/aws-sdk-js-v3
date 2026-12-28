@@ -2,9 +2,9 @@
 import { createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
-  Paginator,
 } from "@smithy/types";
 
 import {
@@ -1408,7 +1408,7 @@ export interface ObservabilityAdmin {
   paginateListCentralizationRulesForOrganization(
     args?: ListCentralizationRulesForOrganizationCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListCentralizationRulesForOrganizationCommandOutput>;
+  ): ItemsPaginator<ListCentralizationRulesForOrganizationCommandOutput, NonNullable<ListCentralizationRulesForOrganizationCommandOutput["CentralizationRuleSummaries"]>[number]>;
 
   /**
    * @see {@link ListConnectorsCommand}
@@ -1419,7 +1419,7 @@ export interface ObservabilityAdmin {
   paginateListConnectors(
     args?: ListConnectorsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListConnectorsCommandOutput>;
+  ): ItemsPaginator<ListConnectorsCommandOutput, NonNullable<ListConnectorsCommandOutput["ConnectorSummaries"]>[number]>;
 
   /**
    * @see {@link ListDatasetIntegrationsCommand}
@@ -1430,7 +1430,7 @@ export interface ObservabilityAdmin {
   paginateListDatasetIntegrations(
     args?: ListDatasetIntegrationsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListDatasetIntegrationsCommandOutput>;
+  ): ItemsPaginator<ListDatasetIntegrationsCommandOutput, NonNullable<ListDatasetIntegrationsCommandOutput["DatasetIntegrationSummaries"]>[number]>;
 
   /**
    * @see {@link ListResourceTelemetryCommand}
@@ -1441,7 +1441,7 @@ export interface ObservabilityAdmin {
   paginateListResourceTelemetry(
     args?: ListResourceTelemetryCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListResourceTelemetryCommandOutput>;
+  ): ItemsPaginator<ListResourceTelemetryCommandOutput, NonNullable<ListResourceTelemetryCommandOutput["TelemetryConfigurations"]>[number]>;
 
   /**
    * @see {@link ListResourceTelemetryForOrganizationCommand}
@@ -1452,7 +1452,7 @@ export interface ObservabilityAdmin {
   paginateListResourceTelemetryForOrganization(
     args?: ListResourceTelemetryForOrganizationCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListResourceTelemetryForOrganizationCommandOutput>;
+  ): ItemsPaginator<ListResourceTelemetryForOrganizationCommandOutput, NonNullable<ListResourceTelemetryForOrganizationCommandOutput["TelemetryConfigurations"]>[number]>;
 
   /**
    * @see {@link ListS3TableIntegrationsCommand}
@@ -1463,7 +1463,7 @@ export interface ObservabilityAdmin {
   paginateListS3TableIntegrations(
     args?: ListS3TableIntegrationsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListS3TableIntegrationsCommandOutput>;
+  ): ItemsPaginator<ListS3TableIntegrationsCommandOutput, NonNullable<ListS3TableIntegrationsCommandOutput["IntegrationSummaries"]>[number]>;
 
   /**
    * @see {@link ListTelemetryPipelinesCommand}
@@ -1474,7 +1474,7 @@ export interface ObservabilityAdmin {
   paginateListTelemetryPipelines(
     args?: ListTelemetryPipelinesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListTelemetryPipelinesCommandOutput>;
+  ): ItemsPaginator<ListTelemetryPipelinesCommandOutput, NonNullable<ListTelemetryPipelinesCommandOutput["PipelineSummaries"]>[number]>;
 
   /**
    * @see {@link ListTelemetryRulesCommand}
@@ -1485,7 +1485,7 @@ export interface ObservabilityAdmin {
   paginateListTelemetryRules(
     args?: ListTelemetryRulesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListTelemetryRulesCommandOutput>;
+  ): ItemsPaginator<ListTelemetryRulesCommandOutput, NonNullable<ListTelemetryRulesCommandOutput["TelemetryRuleSummaries"]>[number]>;
 
   /**
    * @see {@link ListTelemetryRulesForOrganizationCommand}
@@ -1496,7 +1496,7 @@ export interface ObservabilityAdmin {
   paginateListTelemetryRulesForOrganization(
     args?: ListTelemetryRulesForOrganizationCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListTelemetryRulesForOrganizationCommandOutput>;
+  ): ItemsPaginator<ListTelemetryRulesForOrganizationCommandOutput, NonNullable<ListTelemetryRulesForOrganizationCommandOutput["TelemetryRuleSummaries"]>[number]>;
 
   /**
    * @see {@link ListThirdPartyTelemetryEnrichmentsCommand}
@@ -1507,7 +1507,7 @@ export interface ObservabilityAdmin {
   paginateListThirdPartyTelemetryEnrichments(
     args?: ListThirdPartyTelemetryEnrichmentsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListThirdPartyTelemetryEnrichmentsCommandOutput>;
+  ): ItemsPaginator<ListThirdPartyTelemetryEnrichmentsCommandOutput, NonNullable<ListThirdPartyTelemetryEnrichmentsCommandOutput["TelemetryEnrichments"]>[number]>;
 }
 
 /**

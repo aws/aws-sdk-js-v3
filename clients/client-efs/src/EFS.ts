@@ -2,6 +2,7 @@
 import { createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
   Paginator,
@@ -784,7 +785,7 @@ export interface EFS {
   paginateDescribeAccessPoints(
     args?: DescribeAccessPointsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeAccessPointsCommandOutput>;
+  ): ItemsPaginator<DescribeAccessPointsCommandOutput, NonNullable<DescribeAccessPointsCommandOutput["AccessPoints"]>[number]>;
 
   /**
    * @see {@link DescribeFileSystemsCommand}
@@ -795,7 +796,7 @@ export interface EFS {
   paginateDescribeFileSystems(
     args?: DescribeFileSystemsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeFileSystemsCommandOutput>;
+  ): ItemsPaginator<DescribeFileSystemsCommandOutput, NonNullable<DescribeFileSystemsCommandOutput["FileSystems"]>[number]>;
 
   /**
    * @see {@link DescribeMountTargetsCommand}
@@ -806,7 +807,7 @@ export interface EFS {
   paginateDescribeMountTargets(
     args?: DescribeMountTargetsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeMountTargetsCommandOutput>;
+  ): ItemsPaginator<DescribeMountTargetsCommandOutput, NonNullable<DescribeMountTargetsCommandOutput["MountTargets"]>[number]>;
 
   /**
    * @see {@link DescribeReplicationConfigurationsCommand}
@@ -817,7 +818,7 @@ export interface EFS {
   paginateDescribeReplicationConfigurations(
     args?: DescribeReplicationConfigurationsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeReplicationConfigurationsCommandOutput>;
+  ): ItemsPaginator<DescribeReplicationConfigurationsCommandOutput, NonNullable<DescribeReplicationConfigurationsCommandOutput["Replications"]>[number]>;
 
   /**
    * @see {@link DescribeTagsCommand}
@@ -828,7 +829,7 @@ export interface EFS {
   paginateDescribeTags(
     args: DescribeTagsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeTagsCommandOutput>;
+  ): ItemsPaginator<DescribeTagsCommandOutput, NonNullable<DescribeTagsCommandOutput["Tags"]>[number]>;
 
   /**
    * @see {@link ListTagsForResourceCommand}

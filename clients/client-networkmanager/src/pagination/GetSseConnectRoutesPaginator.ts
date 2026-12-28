@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   GetSseConnectRoutesCommand,
@@ -17,8 +17,9 @@ export const paginateGetSseConnectRoutes: (
   config: NetworkManagerPaginationConfiguration,
   input: GetSseConnectRoutesCommandInput,
   ...rest: any[]
-) => Paginator<GetSseConnectRoutesCommandOutput> = createPaginator<
+) => ItemsPaginator<GetSseConnectRoutesCommandOutput, NonNullable<GetSseConnectRoutesCommandOutput["Routes"]>[number]> = createPaginator<
   NetworkManagerPaginationConfiguration,
   GetSseConnectRoutesCommandInput,
-  GetSseConnectRoutesCommandOutput
->(NetworkManagerClient, GetSseConnectRoutesCommand, "NextToken", "NextToken", "MaxResults");
+  GetSseConnectRoutesCommandOutput,
+  NonNullable<GetSseConnectRoutesCommandOutput["Routes"]>[number]
+>(NetworkManagerClient, GetSseConnectRoutesCommand, "NextToken", "NextToken", "MaxResults", "Routes");

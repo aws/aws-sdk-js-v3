@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   DescribeRcsAgentsCommand,
@@ -17,8 +17,9 @@ export const paginateDescribeRcsAgents: (
   config: PinpointSMSVoiceV2PaginationConfiguration,
   input: DescribeRcsAgentsCommandInput,
   ...rest: any[]
-) => Paginator<DescribeRcsAgentsCommandOutput> = createPaginator<
+) => ItemsPaginator<DescribeRcsAgentsCommandOutput, NonNullable<DescribeRcsAgentsCommandOutput["RcsAgents"]>[number]> = createPaginator<
   PinpointSMSVoiceV2PaginationConfiguration,
   DescribeRcsAgentsCommandInput,
-  DescribeRcsAgentsCommandOutput
->(PinpointSMSVoiceV2Client, DescribeRcsAgentsCommand, "NextToken", "NextToken", "MaxResults");
+  DescribeRcsAgentsCommandOutput,
+  NonNullable<DescribeRcsAgentsCommandOutput["RcsAgents"]>[number]
+>(PinpointSMSVoiceV2Client, DescribeRcsAgentsCommand, "NextToken", "NextToken", "MaxResults", "RcsAgents");

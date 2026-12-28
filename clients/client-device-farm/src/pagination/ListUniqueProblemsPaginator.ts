@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListUniqueProblemsCommand,
@@ -8,6 +8,7 @@ import {
   ListUniqueProblemsCommandOutput,
 } from "../commands/ListUniqueProblemsCommand";
 import { DeviceFarmClient } from "../DeviceFarmClient";
+import type { ExecutionResult } from "../models/enums";
 import type { DeviceFarmPaginationConfiguration } from "./Interfaces";
 
 /**
@@ -17,8 +18,9 @@ export const paginateListUniqueProblems: (
   config: DeviceFarmPaginationConfiguration,
   input: ListUniqueProblemsCommandInput,
   ...rest: any[]
-) => Paginator<ListUniqueProblemsCommandOutput> = createPaginator<
+) => ItemsPaginator<ListUniqueProblemsCommandOutput, [ExecutionResult, Exclude<NonNullable<ListUniqueProblemsCommandOutput["uniqueProblems"]>[ExecutionResult], undefined>]> = createPaginator<
   DeviceFarmPaginationConfiguration,
   ListUniqueProblemsCommandInput,
-  ListUniqueProblemsCommandOutput
->(DeviceFarmClient, ListUniqueProblemsCommand, "nextToken", "nextToken", "");
+  ListUniqueProblemsCommandOutput,
+  [ExecutionResult, Exclude<NonNullable<ListUniqueProblemsCommandOutput["uniqueProblems"]>[ExecutionResult], undefined>]
+>(DeviceFarmClient, ListUniqueProblemsCommand, "nextToken", "nextToken", "", "uniqueProblems");

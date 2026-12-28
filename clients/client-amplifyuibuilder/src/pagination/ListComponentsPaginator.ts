@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import { AmplifyUIBuilderClient } from "../AmplifyUIBuilderClient";
 import {
@@ -17,8 +17,9 @@ export const paginateListComponents: (
   config: AmplifyUIBuilderPaginationConfiguration,
   input: ListComponentsCommandInput,
   ...rest: any[]
-) => Paginator<ListComponentsCommandOutput> = createPaginator<
+) => ItemsPaginator<ListComponentsCommandOutput, NonNullable<ListComponentsCommandOutput["entities"]>[number]> = createPaginator<
   AmplifyUIBuilderPaginationConfiguration,
   ListComponentsCommandInput,
-  ListComponentsCommandOutput
->(AmplifyUIBuilderClient, ListComponentsCommand, "nextToken", "nextToken", "maxResults");
+  ListComponentsCommandOutput,
+  NonNullable<ListComponentsCommandOutput["entities"]>[number]
+>(AmplifyUIBuilderClient, ListComponentsCommand, "nextToken", "nextToken", "maxResults", "entities");

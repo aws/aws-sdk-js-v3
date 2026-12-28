@@ -2,9 +2,9 @@
 import { type WaiterResult, createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
-  Paginator,
   WaiterConfiguration,
 } from "@smithy/types";
 
@@ -295,7 +295,7 @@ export interface AccountAccess {
   paginateListApplications(
     args?: ListApplicationsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListApplicationsCommandOutput>;
+  ): ItemsPaginator<ListApplicationsCommandOutput, NonNullable<ListApplicationsCommandOutput["applications"]>[number]>;
 
   /**
    * @see {@link ListEntitlementsCommand}
@@ -306,7 +306,7 @@ export interface AccountAccess {
   paginateListEntitlements(
     args: ListEntitlementsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListEntitlementsCommandOutput>;
+  ): ItemsPaginator<ListEntitlementsCommandOutput, NonNullable<ListEntitlementsCommandOutput["entitlements"]>[number]>;
 
   /**
    * @see {@link GetApplicationCommand}

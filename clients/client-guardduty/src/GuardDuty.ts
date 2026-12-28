@@ -2,6 +2,7 @@
 import { createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
   Paginator,
@@ -2447,7 +2448,7 @@ export interface GuardDuty {
   paginateDescribeMalwareScans(
     args: DescribeMalwareScansCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeMalwareScansCommandOutput>;
+  ): ItemsPaginator<DescribeMalwareScansCommandOutput, NonNullable<DescribeMalwareScansCommandOutput["Scans"]>[number]>;
 
   /**
    * @see {@link DescribeOrganizationConfigurationCommand}
@@ -2480,7 +2481,7 @@ export interface GuardDuty {
   paginateListCoverage(
     args: ListCoverageCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListCoverageCommandOutput>;
+  ): ItemsPaginator<ListCoverageCommandOutput, NonNullable<ListCoverageCommandOutput["Resources"]>[number]>;
 
   /**
    * @see {@link ListCustomDetectionRuleAssociationsCommand}
@@ -2491,7 +2492,7 @@ export interface GuardDuty {
   paginateListCustomDetectionRuleAssociations(
     args?: ListCustomDetectionRuleAssociationsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListCustomDetectionRuleAssociationsCommandOutput>;
+  ): ItemsPaginator<ListCustomDetectionRuleAssociationsCommandOutput, NonNullable<ListCustomDetectionRuleAssociationsCommandOutput["RuleAssociations"]>[number]>;
 
   /**
    * @see {@link ListCustomDetectionRuleOrgConfigurationsCommand}
@@ -2502,7 +2503,7 @@ export interface GuardDuty {
   paginateListCustomDetectionRuleOrgConfigurations(
     args?: ListCustomDetectionRuleOrgConfigurationsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListCustomDetectionRuleOrgConfigurationsCommandOutput>;
+  ): ItemsPaginator<ListCustomDetectionRuleOrgConfigurationsCommandOutput, NonNullable<ListCustomDetectionRuleOrgConfigurationsCommandOutput["Configurations"]>[number]>;
 
   /**
    * @see {@link ListCustomDetectionRulesCommand}
@@ -2513,7 +2514,7 @@ export interface GuardDuty {
   paginateListCustomDetectionRules(
     args?: ListCustomDetectionRulesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListCustomDetectionRulesCommandOutput>;
+  ): ItemsPaginator<ListCustomDetectionRulesCommandOutput, NonNullable<ListCustomDetectionRulesCommandOutput["Rules"]>[number]>;
 
   /**
    * @see {@link ListDetectorsCommand}
@@ -2524,7 +2525,7 @@ export interface GuardDuty {
   paginateListDetectors(
     args?: ListDetectorsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListDetectorsCommandOutput>;
+  ): ItemsPaginator<ListDetectorsCommandOutput, NonNullable<ListDetectorsCommandOutput["DetectorIds"]>[number]>;
 
   /**
    * @see {@link ListFiltersCommand}
@@ -2535,7 +2536,7 @@ export interface GuardDuty {
   paginateListFilters(
     args: ListFiltersCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListFiltersCommandOutput>;
+  ): ItemsPaginator<ListFiltersCommandOutput, NonNullable<ListFiltersCommandOutput["FilterNames"]>[number]>;
 
   /**
    * @see {@link ListFindingsCommand}
@@ -2546,7 +2547,7 @@ export interface GuardDuty {
   paginateListFindings(
     args: ListFindingsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListFindingsCommandOutput>;
+  ): ItemsPaginator<ListFindingsCommandOutput, NonNullable<ListFindingsCommandOutput["FindingIds"]>[number]>;
 
   /**
    * @see {@link ListInvestigationRecordsCommand}
@@ -2557,7 +2558,7 @@ export interface GuardDuty {
   paginateListInvestigationRecords(
     args: ListInvestigationRecordsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListInvestigationRecordsCommandOutput>;
+  ): ItemsPaginator<ListInvestigationRecordsCommandOutput, NonNullable<ListInvestigationRecordsCommandOutput["Records"]>[number]>;
 
   /**
    * @see {@link ListInvestigationsCommand}
@@ -2568,7 +2569,7 @@ export interface GuardDuty {
   paginateListInvestigations(
     args: ListInvestigationsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListInvestigationsCommandOutput>;
+  ): ItemsPaginator<ListInvestigationsCommandOutput, NonNullable<ListInvestigationsCommandOutput["Investigations"]>[number]>;
 
   /**
    * @see {@link ListInvitationsCommand}
@@ -2579,7 +2580,7 @@ export interface GuardDuty {
   paginateListInvitations(
     args?: ListInvitationsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListInvitationsCommandOutput>;
+  ): ItemsPaginator<ListInvitationsCommandOutput, NonNullable<ListInvitationsCommandOutput["Invitations"]>[number]>;
 
   /**
    * @see {@link ListIPSetsCommand}
@@ -2590,7 +2591,7 @@ export interface GuardDuty {
   paginateListIPSets(
     args: ListIPSetsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListIPSetsCommandOutput>;
+  ): ItemsPaginator<ListIPSetsCommandOutput, NonNullable<ListIPSetsCommandOutput["IpSetIds"]>[number]>;
 
   /**
    * @see {@link ListMalwareScansCommand}
@@ -2601,7 +2602,7 @@ export interface GuardDuty {
   paginateListMalwareScans(
     args?: ListMalwareScansCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListMalwareScansCommandOutput>;
+  ): ItemsPaginator<ListMalwareScansCommandOutput, NonNullable<ListMalwareScansCommandOutput["Scans"]>[number]>;
 
   /**
    * @see {@link ListMembersCommand}
@@ -2612,7 +2613,7 @@ export interface GuardDuty {
   paginateListMembers(
     args: ListMembersCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListMembersCommandOutput>;
+  ): ItemsPaginator<ListMembersCommandOutput, NonNullable<ListMembersCommandOutput["Members"]>[number]>;
 
   /**
    * @see {@link ListOrganizationAdminAccountsCommand}
@@ -2623,7 +2624,7 @@ export interface GuardDuty {
   paginateListOrganizationAdminAccounts(
     args?: ListOrganizationAdminAccountsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListOrganizationAdminAccountsCommandOutput>;
+  ): ItemsPaginator<ListOrganizationAdminAccountsCommandOutput, NonNullable<ListOrganizationAdminAccountsCommandOutput["AdminAccounts"]>[number]>;
 
   /**
    * @see {@link ListPublishingDestinationsCommand}
@@ -2645,7 +2646,7 @@ export interface GuardDuty {
   paginateListThreatEntitySets(
     args: ListThreatEntitySetsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListThreatEntitySetsCommandOutput>;
+  ): ItemsPaginator<ListThreatEntitySetsCommandOutput, NonNullable<ListThreatEntitySetsCommandOutput["ThreatEntitySetIds"]>[number]>;
 
   /**
    * @see {@link ListThreatIntelSetsCommand}
@@ -2656,7 +2657,7 @@ export interface GuardDuty {
   paginateListThreatIntelSets(
     args: ListThreatIntelSetsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListThreatIntelSetsCommandOutput>;
+  ): ItemsPaginator<ListThreatIntelSetsCommandOutput, NonNullable<ListThreatIntelSetsCommandOutput["ThreatIntelSetIds"]>[number]>;
 
   /**
    * @see {@link ListTrustedEntitySetsCommand}
@@ -2667,7 +2668,7 @@ export interface GuardDuty {
   paginateListTrustedEntitySets(
     args: ListTrustedEntitySetsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListTrustedEntitySetsCommandOutput>;
+  ): ItemsPaginator<ListTrustedEntitySetsCommandOutput, NonNullable<ListTrustedEntitySetsCommandOutput["TrustedEntitySetIds"]>[number]>;
 }
 
 /**

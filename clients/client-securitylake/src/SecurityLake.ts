@@ -2,9 +2,9 @@
 import { createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
-  Paginator,
 } from "@smithy/types";
 
 import {
@@ -763,7 +763,7 @@ export interface SecurityLake {
   paginateGetDataLakeSources(
     args?: GetDataLakeSourcesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<GetDataLakeSourcesCommandOutput>;
+  ): ItemsPaginator<GetDataLakeSourcesCommandOutput, NonNullable<GetDataLakeSourcesCommandOutput["dataLakeSources"]>[number]>;
 
   /**
    * @see {@link ListDataLakeExceptionsCommand}
@@ -774,7 +774,7 @@ export interface SecurityLake {
   paginateListDataLakeExceptions(
     args?: ListDataLakeExceptionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListDataLakeExceptionsCommandOutput>;
+  ): ItemsPaginator<ListDataLakeExceptionsCommandOutput, NonNullable<ListDataLakeExceptionsCommandOutput["exceptions"]>[number]>;
 
   /**
    * @see {@link ListLogSourcesCommand}
@@ -785,7 +785,7 @@ export interface SecurityLake {
   paginateListLogSources(
     args?: ListLogSourcesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListLogSourcesCommandOutput>;
+  ): ItemsPaginator<ListLogSourcesCommandOutput, NonNullable<ListLogSourcesCommandOutput["sources"]>[number]>;
 
   /**
    * @see {@link ListSubscribersCommand}
@@ -796,7 +796,7 @@ export interface SecurityLake {
   paginateListSubscribers(
     args?: ListSubscribersCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListSubscribersCommandOutput>;
+  ): ItemsPaginator<ListSubscribersCommandOutput, NonNullable<ListSubscribersCommandOutput["subscribers"]>[number]>;
 }
 
 /**

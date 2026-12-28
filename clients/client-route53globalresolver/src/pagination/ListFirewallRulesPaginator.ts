@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListFirewallRulesCommand,
@@ -17,8 +17,9 @@ export const paginateListFirewallRules: (
   config: Route53GlobalResolverPaginationConfiguration,
   input: ListFirewallRulesCommandInput,
   ...rest: any[]
-) => Paginator<ListFirewallRulesCommandOutput> = createPaginator<
+) => ItemsPaginator<ListFirewallRulesCommandOutput, NonNullable<ListFirewallRulesCommandOutput["firewallRules"]>[number]> = createPaginator<
   Route53GlobalResolverPaginationConfiguration,
   ListFirewallRulesCommandInput,
-  ListFirewallRulesCommandOutput
->(Route53GlobalResolverClient, ListFirewallRulesCommand, "nextToken", "nextToken", "maxResults");
+  ListFirewallRulesCommandOutput,
+  NonNullable<ListFirewallRulesCommandOutput["firewallRules"]>[number]
+>(Route53GlobalResolverClient, ListFirewallRulesCommand, "nextToken", "nextToken", "maxResults", "firewallRules");

@@ -2,9 +2,9 @@
 import { createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
-  Paginator,
 } from "@smithy/types";
 
 import { CloudExtensionsClient } from "./CloudExtensionsClient";
@@ -409,7 +409,7 @@ export interface CloudExtensions {
   paginateListExtensions(
     args?: ListExtensionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListExtensionsCommandOutput>;
+  ): ItemsPaginator<ListExtensionsCommandOutput, NonNullable<ListExtensionsCommandOutput["items"]>[number]>;
 
   /**
    * @see {@link ListExtensionVersionsCommand}
@@ -420,7 +420,7 @@ export interface CloudExtensions {
   paginateListExtensionVersions(
     args: ListExtensionVersionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListExtensionVersionsCommandOutput>;
+  ): ItemsPaginator<ListExtensionVersionsCommandOutput, NonNullable<ListExtensionVersionsCommandOutput["items"]>[number]>;
 
   /**
    * @see {@link ListProfileEntriesCommand}
@@ -431,7 +431,7 @@ export interface CloudExtensions {
   paginateListProfileEntries(
     args: ListProfileEntriesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListProfileEntriesCommandOutput>;
+  ): ItemsPaginator<ListProfileEntriesCommandOutput, NonNullable<ListProfileEntriesCommandOutput["items"]>[number]>;
 
   /**
    * @see {@link ListProfilesCommand}
@@ -442,7 +442,7 @@ export interface CloudExtensions {
   paginateListProfiles(
     args?: ListProfilesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListProfilesCommandOutput>;
+  ): ItemsPaginator<ListProfilesCommandOutput, NonNullable<ListProfilesCommandOutput["items"]>[number]>;
 }
 
 /**

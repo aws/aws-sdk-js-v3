@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListManagedNotificationChannelAssociationsCommand,
@@ -17,8 +17,9 @@ export const paginateListManagedNotificationChannelAssociations: (
   config: NotificationsPaginationConfiguration,
   input: ListManagedNotificationChannelAssociationsCommandInput,
   ...rest: any[]
-) => Paginator<ListManagedNotificationChannelAssociationsCommandOutput> = createPaginator<
+) => ItemsPaginator<ListManagedNotificationChannelAssociationsCommandOutput, NonNullable<ListManagedNotificationChannelAssociationsCommandOutput["channelAssociations"]>[number]> = createPaginator<
   NotificationsPaginationConfiguration,
   ListManagedNotificationChannelAssociationsCommandInput,
-  ListManagedNotificationChannelAssociationsCommandOutput
->(NotificationsClient, ListManagedNotificationChannelAssociationsCommand, "nextToken", "nextToken", "maxResults");
+  ListManagedNotificationChannelAssociationsCommandOutput,
+  NonNullable<ListManagedNotificationChannelAssociationsCommandOutput["channelAssociations"]>[number]
+>(NotificationsClient, ListManagedNotificationChannelAssociationsCommand, "nextToken", "nextToken", "maxResults", "channelAssociations");

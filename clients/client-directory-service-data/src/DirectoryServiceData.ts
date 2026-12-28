@@ -2,9 +2,9 @@
 import { createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
-  Paginator,
 } from "@smithy/types";
 
 import {
@@ -430,7 +430,7 @@ export interface DirectoryServiceData {
   paginateListGroupMembers(
     args: ListGroupMembersCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListGroupMembersCommandOutput>;
+  ): ItemsPaginator<ListGroupMembersCommandOutput, NonNullable<ListGroupMembersCommandOutput["Members"]>[number]>;
 
   /**
    * @see {@link ListGroupsCommand}
@@ -441,7 +441,7 @@ export interface DirectoryServiceData {
   paginateListGroups(
     args: ListGroupsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListGroupsCommandOutput>;
+  ): ItemsPaginator<ListGroupsCommandOutput, NonNullable<ListGroupsCommandOutput["Groups"]>[number]>;
 
   /**
    * @see {@link ListGroupsForMemberCommand}
@@ -452,7 +452,7 @@ export interface DirectoryServiceData {
   paginateListGroupsForMember(
     args: ListGroupsForMemberCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListGroupsForMemberCommandOutput>;
+  ): ItemsPaginator<ListGroupsForMemberCommandOutput, NonNullable<ListGroupsForMemberCommandOutput["Groups"]>[number]>;
 
   /**
    * @see {@link ListUsersCommand}
@@ -463,7 +463,7 @@ export interface DirectoryServiceData {
   paginateListUsers(
     args: ListUsersCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListUsersCommandOutput>;
+  ): ItemsPaginator<ListUsersCommandOutput, NonNullable<ListUsersCommandOutput["Users"]>[number]>;
 
   /**
    * @see {@link SearchGroupsCommand}
@@ -474,7 +474,7 @@ export interface DirectoryServiceData {
   paginateSearchGroups(
     args: SearchGroupsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<SearchGroupsCommandOutput>;
+  ): ItemsPaginator<SearchGroupsCommandOutput, NonNullable<SearchGroupsCommandOutput["Groups"]>[number]>;
 
   /**
    * @see {@link SearchUsersCommand}
@@ -485,7 +485,7 @@ export interface DirectoryServiceData {
   paginateSearchUsers(
     args: SearchUsersCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<SearchUsersCommandOutput>;
+  ): ItemsPaginator<SearchUsersCommandOutput, NonNullable<SearchUsersCommandOutput["Users"]>[number]>;
 }
 
 /**

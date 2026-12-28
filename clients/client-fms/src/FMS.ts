@@ -2,9 +2,9 @@
 import { createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
-  Paginator,
 } from "@smithy/types";
 
 import {
@@ -1016,7 +1016,7 @@ export interface FMS {
   paginateListAdminAccountsForOrganization(
     args?: ListAdminAccountsForOrganizationCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListAdminAccountsForOrganizationCommandOutput>;
+  ): ItemsPaginator<ListAdminAccountsForOrganizationCommandOutput, NonNullable<ListAdminAccountsForOrganizationCommandOutput["AdminAccounts"]>[number]>;
 
   /**
    * @see {@link ListAdminsManagingAccountCommand}
@@ -1027,7 +1027,7 @@ export interface FMS {
   paginateListAdminsManagingAccount(
     args?: ListAdminsManagingAccountCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListAdminsManagingAccountCommandOutput>;
+  ): ItemsPaginator<ListAdminsManagingAccountCommandOutput, NonNullable<ListAdminsManagingAccountCommandOutput["AdminAccounts"]>[number]>;
 
   /**
    * @see {@link ListAppsListsCommand}
@@ -1038,7 +1038,7 @@ export interface FMS {
   paginateListAppsLists(
     args: ListAppsListsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListAppsListsCommandOutput>;
+  ): ItemsPaginator<ListAppsListsCommandOutput, NonNullable<ListAppsListsCommandOutput["AppsLists"]>[number]>;
 
   /**
    * @see {@link ListComplianceStatusCommand}
@@ -1049,7 +1049,7 @@ export interface FMS {
   paginateListComplianceStatus(
     args: ListComplianceStatusCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListComplianceStatusCommandOutput>;
+  ): ItemsPaginator<ListComplianceStatusCommandOutput, NonNullable<ListComplianceStatusCommandOutput["PolicyComplianceStatusList"]>[number]>;
 
   /**
    * @see {@link ListMemberAccountsCommand}
@@ -1060,7 +1060,7 @@ export interface FMS {
   paginateListMemberAccounts(
     args?: ListMemberAccountsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListMemberAccountsCommandOutput>;
+  ): ItemsPaginator<ListMemberAccountsCommandOutput, NonNullable<ListMemberAccountsCommandOutput["MemberAccounts"]>[number]>;
 
   /**
    * @see {@link ListPoliciesCommand}
@@ -1071,7 +1071,7 @@ export interface FMS {
   paginateListPolicies(
     args?: ListPoliciesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListPoliciesCommandOutput>;
+  ): ItemsPaginator<ListPoliciesCommandOutput, NonNullable<ListPoliciesCommandOutput["PolicyList"]>[number]>;
 
   /**
    * @see {@link ListProtocolsListsCommand}
@@ -1082,7 +1082,7 @@ export interface FMS {
   paginateListProtocolsLists(
     args: ListProtocolsListsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListProtocolsListsCommandOutput>;
+  ): ItemsPaginator<ListProtocolsListsCommandOutput, NonNullable<ListProtocolsListsCommandOutput["ProtocolsLists"]>[number]>;
 
   /**
    * @see {@link ListThirdPartyFirewallFirewallPoliciesCommand}
@@ -1093,7 +1093,7 @@ export interface FMS {
   paginateListThirdPartyFirewallFirewallPolicies(
     args: ListThirdPartyFirewallFirewallPoliciesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListThirdPartyFirewallFirewallPoliciesCommandOutput>;
+  ): ItemsPaginator<ListThirdPartyFirewallFirewallPoliciesCommandOutput, NonNullable<ListThirdPartyFirewallFirewallPoliciesCommandOutput["ThirdPartyFirewallFirewallPolicies"]>[number]>;
 }
 
 /**

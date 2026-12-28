@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import { QueryGraphCommand, QueryGraphCommandInput, QueryGraphCommandOutput } from "../commands/QueryGraphCommand";
 import { DataZoneClient } from "../DataZoneClient";
@@ -13,8 +13,9 @@ export const paginateQueryGraph: (
   config: DataZonePaginationConfiguration,
   input: QueryGraphCommandInput,
   ...rest: any[]
-) => Paginator<QueryGraphCommandOutput> = createPaginator<
+) => ItemsPaginator<QueryGraphCommandOutput, NonNullable<QueryGraphCommandOutput["items"]>[number]> = createPaginator<
   DataZonePaginationConfiguration,
   QueryGraphCommandInput,
-  QueryGraphCommandOutput
->(DataZoneClient, QueryGraphCommand, "nextToken", "nextToken", "maxResults");
+  QueryGraphCommandOutput,
+  NonNullable<QueryGraphCommandOutput["items"]>[number]
+>(DataZoneClient, QueryGraphCommand, "nextToken", "nextToken", "maxResults", "items");

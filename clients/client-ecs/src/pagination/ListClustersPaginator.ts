@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListClustersCommand,
@@ -17,8 +17,9 @@ export const paginateListClusters: (
   config: ECSPaginationConfiguration,
   input: ListClustersCommandInput,
   ...rest: any[]
-) => Paginator<ListClustersCommandOutput> = createPaginator<
+) => ItemsPaginator<ListClustersCommandOutput, NonNullable<ListClustersCommandOutput["clusterArns"]>[number]> = createPaginator<
   ECSPaginationConfiguration,
   ListClustersCommandInput,
-  ListClustersCommandOutput
->(ECSClient, ListClustersCommand, "nextToken", "nextToken", "maxResults");
+  ListClustersCommandOutput,
+  NonNullable<ListClustersCommandOutput["clusterArns"]>[number]
+>(ECSClient, ListClustersCommand, "nextToken", "nextToken", "maxResults", "clusterArns");

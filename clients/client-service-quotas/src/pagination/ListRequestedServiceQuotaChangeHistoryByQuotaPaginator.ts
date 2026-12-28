@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListRequestedServiceQuotaChangeHistoryByQuotaCommand,
@@ -17,8 +17,9 @@ export const paginateListRequestedServiceQuotaChangeHistoryByQuota: (
   config: ServiceQuotasPaginationConfiguration,
   input: ListRequestedServiceQuotaChangeHistoryByQuotaCommandInput,
   ...rest: any[]
-) => Paginator<ListRequestedServiceQuotaChangeHistoryByQuotaCommandOutput> = createPaginator<
+) => ItemsPaginator<ListRequestedServiceQuotaChangeHistoryByQuotaCommandOutput, NonNullable<ListRequestedServiceQuotaChangeHistoryByQuotaCommandOutput["RequestedQuotas"]>[number]> = createPaginator<
   ServiceQuotasPaginationConfiguration,
   ListRequestedServiceQuotaChangeHistoryByQuotaCommandInput,
-  ListRequestedServiceQuotaChangeHistoryByQuotaCommandOutput
->(ServiceQuotasClient, ListRequestedServiceQuotaChangeHistoryByQuotaCommand, "NextToken", "NextToken", "MaxResults");
+  ListRequestedServiceQuotaChangeHistoryByQuotaCommandOutput,
+  NonNullable<ListRequestedServiceQuotaChangeHistoryByQuotaCommandOutput["RequestedQuotas"]>[number]
+>(ServiceQuotasClient, ListRequestedServiceQuotaChangeHistoryByQuotaCommand, "NextToken", "NextToken", "MaxResults", "RequestedQuotas");

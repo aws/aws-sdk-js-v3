@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import { BraketClient } from "../BraketClient";
 import { SearchJobsCommand, SearchJobsCommandInput, SearchJobsCommandOutput } from "../commands/SearchJobsCommand";
@@ -13,8 +13,9 @@ export const paginateSearchJobs: (
   config: BraketPaginationConfiguration,
   input: SearchJobsCommandInput,
   ...rest: any[]
-) => Paginator<SearchJobsCommandOutput> = createPaginator<
+) => ItemsPaginator<SearchJobsCommandOutput, NonNullable<SearchJobsCommandOutput["jobs"]>[number]> = createPaginator<
   BraketPaginationConfiguration,
   SearchJobsCommandInput,
-  SearchJobsCommandOutput
->(BraketClient, SearchJobsCommand, "nextToken", "nextToken", "maxResults");
+  SearchJobsCommandOutput,
+  NonNullable<SearchJobsCommandOutput["jobs"]>[number]
+>(BraketClient, SearchJobsCommand, "nextToken", "nextToken", "maxResults", "jobs");

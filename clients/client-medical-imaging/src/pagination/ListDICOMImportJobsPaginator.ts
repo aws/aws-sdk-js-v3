@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListDICOMImportJobsCommand,
@@ -17,8 +17,9 @@ export const paginateListDICOMImportJobs: (
   config: MedicalImagingPaginationConfiguration,
   input: ListDICOMImportJobsCommandInput,
   ...rest: any[]
-) => Paginator<ListDICOMImportJobsCommandOutput> = createPaginator<
+) => ItemsPaginator<ListDICOMImportJobsCommandOutput, NonNullable<ListDICOMImportJobsCommandOutput["jobSummaries"]>[number]> = createPaginator<
   MedicalImagingPaginationConfiguration,
   ListDICOMImportJobsCommandInput,
-  ListDICOMImportJobsCommandOutput
->(MedicalImagingClient, ListDICOMImportJobsCommand, "nextToken", "nextToken", "maxResults");
+  ListDICOMImportJobsCommandOutput,
+  NonNullable<ListDICOMImportJobsCommandOutput["jobSummaries"]>[number]
+>(MedicalImagingClient, ListDICOMImportJobsCommand, "nextToken", "nextToken", "maxResults", "jobSummaries");

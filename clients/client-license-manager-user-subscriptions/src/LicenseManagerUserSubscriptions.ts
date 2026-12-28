@@ -2,9 +2,9 @@
 import { createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
-  Paginator,
 } from "@smithy/types";
 
 import {
@@ -438,7 +438,7 @@ export interface LicenseManagerUserSubscriptions {
   paginateListIdentityProviders(
     args?: ListIdentityProvidersCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListIdentityProvidersCommandOutput>;
+  ): ItemsPaginator<ListIdentityProvidersCommandOutput, NonNullable<ListIdentityProvidersCommandOutput["IdentityProviderSummaries"]>[number]>;
 
   /**
    * @see {@link ListInstancesCommand}
@@ -449,7 +449,7 @@ export interface LicenseManagerUserSubscriptions {
   paginateListInstances(
     args?: ListInstancesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListInstancesCommandOutput>;
+  ): ItemsPaginator<ListInstancesCommandOutput, NonNullable<ListInstancesCommandOutput["InstanceSummaries"]>[number]>;
 
   /**
    * @see {@link ListLicenseServerEndpointsCommand}
@@ -460,7 +460,7 @@ export interface LicenseManagerUserSubscriptions {
   paginateListLicenseServerEndpoints(
     args?: ListLicenseServerEndpointsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListLicenseServerEndpointsCommandOutput>;
+  ): ItemsPaginator<ListLicenseServerEndpointsCommandOutput, NonNullable<ListLicenseServerEndpointsCommandOutput["LicenseServerEndpoints"]>[number]>;
 
   /**
    * @see {@link ListProductSubscriptionsCommand}
@@ -471,7 +471,7 @@ export interface LicenseManagerUserSubscriptions {
   paginateListProductSubscriptions(
     args: ListProductSubscriptionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListProductSubscriptionsCommandOutput>;
+  ): ItemsPaginator<ListProductSubscriptionsCommandOutput, NonNullable<ListProductSubscriptionsCommandOutput["ProductUserSummaries"]>[number]>;
 
   /**
    * @see {@link ListUserAssociationsCommand}
@@ -482,7 +482,7 @@ export interface LicenseManagerUserSubscriptions {
   paginateListUserAssociations(
     args: ListUserAssociationsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListUserAssociationsCommandOutput>;
+  ): ItemsPaginator<ListUserAssociationsCommandOutput, NonNullable<ListUserAssociationsCommandOutput["InstanceUserSummaries"]>[number]>;
 }
 
 /**

@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   DescribeByoipCidrsCommand,
@@ -17,8 +17,9 @@ export const paginateDescribeByoipCidrs: (
   config: EC2PaginationConfiguration,
   input: DescribeByoipCidrsCommandInput,
   ...rest: any[]
-) => Paginator<DescribeByoipCidrsCommandOutput> = createPaginator<
+) => ItemsPaginator<DescribeByoipCidrsCommandOutput, NonNullable<DescribeByoipCidrsCommandOutput["ByoipCidrs"]>[number]> = createPaginator<
   EC2PaginationConfiguration,
   DescribeByoipCidrsCommandInput,
-  DescribeByoipCidrsCommandOutput
->(EC2Client, DescribeByoipCidrsCommand, "NextToken", "NextToken", "MaxResults");
+  DescribeByoipCidrsCommandOutput,
+  NonNullable<DescribeByoipCidrsCommandOutput["ByoipCidrs"]>[number]
+>(EC2Client, DescribeByoipCidrsCommand, "NextToken", "NextToken", "MaxResults", "ByoipCidrs");

@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListDefaultVocabulariesCommand,
@@ -17,8 +17,9 @@ export const paginateListDefaultVocabularies: (
   config: ConnectPaginationConfiguration,
   input: ListDefaultVocabulariesCommandInput,
   ...rest: any[]
-) => Paginator<ListDefaultVocabulariesCommandOutput> = createPaginator<
+) => ItemsPaginator<ListDefaultVocabulariesCommandOutput, NonNullable<ListDefaultVocabulariesCommandOutput["DefaultVocabularyList"]>[number]> = createPaginator<
   ConnectPaginationConfiguration,
   ListDefaultVocabulariesCommandInput,
-  ListDefaultVocabulariesCommandOutput
->(ConnectClient, ListDefaultVocabulariesCommand, "NextToken", "NextToken", "MaxResults");
+  ListDefaultVocabulariesCommandOutput,
+  NonNullable<ListDefaultVocabulariesCommandOutput["DefaultVocabularyList"]>[number]
+>(ConnectClient, ListDefaultVocabulariesCommand, "NextToken", "NextToken", "MaxResults", "DefaultVocabularyList");

@@ -2,9 +2,9 @@
 import { createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
-  Paginator,
 } from "@smithy/types";
 
 import { BedrockDataAutomationClient } from "./BedrockDataAutomationClient";
@@ -667,7 +667,7 @@ export interface BedrockDataAutomation {
   paginateListBlueprints(
     args?: ListBlueprintsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListBlueprintsCommandOutput>;
+  ): ItemsPaginator<ListBlueprintsCommandOutput, NonNullable<ListBlueprintsCommandOutput["blueprints"]>[number]>;
 
   /**
    * @see {@link ListDataAutomationLibrariesCommand}
@@ -678,7 +678,7 @@ export interface BedrockDataAutomation {
   paginateListDataAutomationLibraries(
     args?: ListDataAutomationLibrariesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListDataAutomationLibrariesCommandOutput>;
+  ): ItemsPaginator<ListDataAutomationLibrariesCommandOutput, NonNullable<ListDataAutomationLibrariesCommandOutput["libraries"]>[number]>;
 
   /**
    * @see {@link ListDataAutomationLibraryEntitiesCommand}
@@ -689,7 +689,7 @@ export interface BedrockDataAutomation {
   paginateListDataAutomationLibraryEntities(
     args: ListDataAutomationLibraryEntitiesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListDataAutomationLibraryEntitiesCommandOutput>;
+  ): ItemsPaginator<ListDataAutomationLibraryEntitiesCommandOutput, NonNullable<ListDataAutomationLibraryEntitiesCommandOutput["entities"]>[number]>;
 
   /**
    * @see {@link ListDataAutomationLibraryIngestionJobsCommand}
@@ -700,7 +700,7 @@ export interface BedrockDataAutomation {
   paginateListDataAutomationLibraryIngestionJobs(
     args: ListDataAutomationLibraryIngestionJobsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListDataAutomationLibraryIngestionJobsCommandOutput>;
+  ): ItemsPaginator<ListDataAutomationLibraryIngestionJobsCommandOutput, NonNullable<ListDataAutomationLibraryIngestionJobsCommandOutput["jobs"]>[number]>;
 
   /**
    * @see {@link ListDataAutomationProjectsCommand}
@@ -711,7 +711,7 @@ export interface BedrockDataAutomation {
   paginateListDataAutomationProjects(
     args?: ListDataAutomationProjectsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListDataAutomationProjectsCommandOutput>;
+  ): ItemsPaginator<ListDataAutomationProjectsCommandOutput, NonNullable<ListDataAutomationProjectsCommandOutput["projects"]>[number]>;
 }
 
 /**

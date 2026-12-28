@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   DescribeRegionsCommand,
@@ -17,8 +17,9 @@ export const paginateDescribeRegions: (
   config: DirectoryServicePaginationConfiguration,
   input: DescribeRegionsCommandInput,
   ...rest: any[]
-) => Paginator<DescribeRegionsCommandOutput> = createPaginator<
+) => ItemsPaginator<DescribeRegionsCommandOutput, NonNullable<DescribeRegionsCommandOutput["RegionsDescription"]>[number]> = createPaginator<
   DirectoryServicePaginationConfiguration,
   DescribeRegionsCommandInput,
-  DescribeRegionsCommandOutput
->(DirectoryServiceClient, DescribeRegionsCommand, "NextToken", "NextToken", "");
+  DescribeRegionsCommandOutput,
+  NonNullable<DescribeRegionsCommandOutput["RegionsDescription"]>[number]
+>(DirectoryServiceClient, DescribeRegionsCommand, "NextToken", "NextToken", "", "RegionsDescription");

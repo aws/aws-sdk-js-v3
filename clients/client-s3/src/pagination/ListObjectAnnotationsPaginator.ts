@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListObjectAnnotationsCommand,
@@ -17,8 +17,9 @@ export const paginateListObjectAnnotations: (
   config: S3PaginationConfiguration,
   input: ListObjectAnnotationsCommandInput,
   ...rest: any[]
-) => Paginator<ListObjectAnnotationsCommandOutput> = createPaginator<
+) => ItemsPaginator<ListObjectAnnotationsCommandOutput, NonNullable<ListObjectAnnotationsCommandOutput["Annotations"]>[number]> = createPaginator<
   S3PaginationConfiguration,
   ListObjectAnnotationsCommandInput,
-  ListObjectAnnotationsCommandOutput
->(S3Client, ListObjectAnnotationsCommand, "ContinuationToken", "NextContinuationToken", "MaxAnnotationResults");
+  ListObjectAnnotationsCommandOutput,
+  NonNullable<ListObjectAnnotationsCommandOutput["Annotations"]>[number]
+>(S3Client, ListObjectAnnotationsCommand, "ContinuationToken", "NextContinuationToken", "MaxAnnotationResults", "Annotations");

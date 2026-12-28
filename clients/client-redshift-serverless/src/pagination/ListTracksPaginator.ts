@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import { ListTracksCommand, ListTracksCommandInput, ListTracksCommandOutput } from "../commands/ListTracksCommand";
 import { RedshiftServerlessClient } from "../RedshiftServerlessClient";
@@ -13,8 +13,9 @@ export const paginateListTracks: (
   config: RedshiftServerlessPaginationConfiguration,
   input: ListTracksCommandInput,
   ...rest: any[]
-) => Paginator<ListTracksCommandOutput> = createPaginator<
+) => ItemsPaginator<ListTracksCommandOutput, NonNullable<ListTracksCommandOutput["tracks"]>[number]> = createPaginator<
   RedshiftServerlessPaginationConfiguration,
   ListTracksCommandInput,
-  ListTracksCommandOutput
->(RedshiftServerlessClient, ListTracksCommand, "nextToken", "nextToken", "maxResults");
+  ListTracksCommandOutput,
+  NonNullable<ListTracksCommandOutput["tracks"]>[number]
+>(RedshiftServerlessClient, ListTracksCommand, "nextToken", "nextToken", "maxResults", "tracks");

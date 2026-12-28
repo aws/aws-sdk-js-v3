@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import { ListUsersCommand, ListUsersCommandInput, ListUsersCommandOutput } from "../commands/ListUsersCommand";
 import { ConnectClient } from "../ConnectClient";
@@ -13,8 +13,9 @@ export const paginateListUsers: (
   config: ConnectPaginationConfiguration,
   input: ListUsersCommandInput,
   ...rest: any[]
-) => Paginator<ListUsersCommandOutput> = createPaginator<
+) => ItemsPaginator<ListUsersCommandOutput, NonNullable<ListUsersCommandOutput["UserSummaryList"]>[number]> = createPaginator<
   ConnectPaginationConfiguration,
   ListUsersCommandInput,
-  ListUsersCommandOutput
->(ConnectClient, ListUsersCommand, "NextToken", "NextToken", "MaxResults");
+  ListUsersCommandOutput,
+  NonNullable<ListUsersCommandOutput["UserSummaryList"]>[number]
+>(ConnectClient, ListUsersCommand, "NextToken", "NextToken", "MaxResults", "UserSummaryList");

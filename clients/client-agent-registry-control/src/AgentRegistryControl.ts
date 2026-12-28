@@ -2,9 +2,9 @@
 import { type WaiterResult, createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
-  Paginator,
   WaiterConfiguration,
 } from "@smithy/types";
 
@@ -648,7 +648,7 @@ export interface AgentRegistryControl {
   paginateListPublisherAssociations(
     args?: ListPublisherAssociationsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListPublisherAssociationsCommandOutput>;
+  ): ItemsPaginator<ListPublisherAssociationsCommandOutput, NonNullable<ListPublisherAssociationsCommandOutput["items"]>[number]>;
 
   /**
    * @see {@link ListPublishersCommand}
@@ -659,7 +659,7 @@ export interface AgentRegistryControl {
   paginateListPublishers(
     args?: ListPublishersCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListPublishersCommandOutput>;
+  ): ItemsPaginator<ListPublishersCommandOutput, NonNullable<ListPublishersCommandOutput["items"]>[number]>;
 
   /**
    * @see {@link ListRegistriesCommand}
@@ -670,7 +670,7 @@ export interface AgentRegistryControl {
   paginateListRegistries(
     args?: ListRegistriesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListRegistriesCommandOutput>;
+  ): ItemsPaginator<ListRegistriesCommandOutput, NonNullable<ListRegistriesCommandOutput["registries"]>[number]>;
 
   /**
    * @see {@link ListRegistryRecordsCommand}
@@ -681,7 +681,7 @@ export interface AgentRegistryControl {
   paginateListRegistryRecords(
     args: ListRegistryRecordsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListRegistryRecordsCommandOutput>;
+  ): ItemsPaginator<ListRegistryRecordsCommandOutput, NonNullable<ListRegistryRecordsCommandOutput["registryRecords"]>[number]>;
 
   /**
    * @see {@link GetRegistryCommand}

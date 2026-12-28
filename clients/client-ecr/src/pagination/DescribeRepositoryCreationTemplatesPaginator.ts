@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   DescribeRepositoryCreationTemplatesCommand,
@@ -17,8 +17,9 @@ export const paginateDescribeRepositoryCreationTemplates: (
   config: ECRPaginationConfiguration,
   input: DescribeRepositoryCreationTemplatesCommandInput,
   ...rest: any[]
-) => Paginator<DescribeRepositoryCreationTemplatesCommandOutput> = createPaginator<
+) => ItemsPaginator<DescribeRepositoryCreationTemplatesCommandOutput, NonNullable<DescribeRepositoryCreationTemplatesCommandOutput["repositoryCreationTemplates"]>[number]> = createPaginator<
   ECRPaginationConfiguration,
   DescribeRepositoryCreationTemplatesCommandInput,
-  DescribeRepositoryCreationTemplatesCommandOutput
->(ECRClient, DescribeRepositoryCreationTemplatesCommand, "nextToken", "nextToken", "maxResults");
+  DescribeRepositoryCreationTemplatesCommandOutput,
+  NonNullable<DescribeRepositoryCreationTemplatesCommandOutput["repositoryCreationTemplates"]>[number]
+>(ECRClient, DescribeRepositoryCreationTemplatesCommand, "nextToken", "nextToken", "maxResults", "repositoryCreationTemplates");

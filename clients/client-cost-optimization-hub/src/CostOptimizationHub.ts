@@ -2,9 +2,9 @@
 import { createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
-  Paginator,
 } from "@smithy/types";
 
 import {
@@ -227,7 +227,7 @@ export interface CostOptimizationHub {
   paginateListEfficiencyMetrics(
     args: ListEfficiencyMetricsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListEfficiencyMetricsCommandOutput>;
+  ): ItemsPaginator<ListEfficiencyMetricsCommandOutput, NonNullable<ListEfficiencyMetricsCommandOutput["efficiencyMetricsByGroup"]>[number]>;
 
   /**
    * @see {@link ListEnrollmentStatusesCommand}
@@ -238,7 +238,7 @@ export interface CostOptimizationHub {
   paginateListEnrollmentStatuses(
     args?: ListEnrollmentStatusesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListEnrollmentStatusesCommandOutput>;
+  ): ItemsPaginator<ListEnrollmentStatusesCommandOutput, NonNullable<ListEnrollmentStatusesCommandOutput["items"]>[number]>;
 
   /**
    * @see {@link ListRecommendationsCommand}
@@ -249,7 +249,7 @@ export interface CostOptimizationHub {
   paginateListRecommendations(
     args?: ListRecommendationsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListRecommendationsCommandOutput>;
+  ): ItemsPaginator<ListRecommendationsCommandOutput, NonNullable<ListRecommendationsCommandOutput["items"]>[number]>;
 
   /**
    * @see {@link ListRecommendationSummariesCommand}
@@ -260,7 +260,7 @@ export interface CostOptimizationHub {
   paginateListRecommendationSummaries(
     args: ListRecommendationSummariesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListRecommendationSummariesCommandOutput>;
+  ): ItemsPaginator<ListRecommendationSummariesCommandOutput, NonNullable<ListRecommendationSummariesCommandOutput["items"]>[number]>;
 }
 
 /**

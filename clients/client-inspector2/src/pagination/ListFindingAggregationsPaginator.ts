@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListFindingAggregationsCommand,
@@ -17,8 +17,9 @@ export const paginateListFindingAggregations: (
   config: Inspector2PaginationConfiguration,
   input: ListFindingAggregationsCommandInput,
   ...rest: any[]
-) => Paginator<ListFindingAggregationsCommandOutput> = createPaginator<
+) => ItemsPaginator<ListFindingAggregationsCommandOutput, NonNullable<ListFindingAggregationsCommandOutput["responses"]>[number]> = createPaginator<
   Inspector2PaginationConfiguration,
   ListFindingAggregationsCommandInput,
-  ListFindingAggregationsCommandOutput
->(Inspector2Client, ListFindingAggregationsCommand, "nextToken", "nextToken", "maxResults");
+  ListFindingAggregationsCommandOutput,
+  NonNullable<ListFindingAggregationsCommandOutput["responses"]>[number]
+>(Inspector2Client, ListFindingAggregationsCommand, "nextToken", "nextToken", "maxResults", "responses");

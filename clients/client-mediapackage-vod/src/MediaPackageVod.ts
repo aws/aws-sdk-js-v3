@@ -2,9 +2,9 @@
 import { createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
-  Paginator,
 } from "@smithy/types";
 
 import {
@@ -431,7 +431,7 @@ export interface MediaPackageVod {
   paginateListAssets(
     args?: ListAssetsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListAssetsCommandOutput>;
+  ): ItemsPaginator<ListAssetsCommandOutput, NonNullable<ListAssetsCommandOutput["Assets"]>[number]>;
 
   /**
    * @see {@link ListPackagingConfigurationsCommand}
@@ -442,7 +442,7 @@ export interface MediaPackageVod {
   paginateListPackagingConfigurations(
     args?: ListPackagingConfigurationsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListPackagingConfigurationsCommandOutput>;
+  ): ItemsPaginator<ListPackagingConfigurationsCommandOutput, NonNullable<ListPackagingConfigurationsCommandOutput["PackagingConfigurations"]>[number]>;
 
   /**
    * @see {@link ListPackagingGroupsCommand}
@@ -453,7 +453,7 @@ export interface MediaPackageVod {
   paginateListPackagingGroups(
     args?: ListPackagingGroupsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListPackagingGroupsCommandOutput>;
+  ): ItemsPaginator<ListPackagingGroupsCommandOutput, NonNullable<ListPackagingGroupsCommandOutput["PackagingGroups"]>[number]>;
 }
 
 /**

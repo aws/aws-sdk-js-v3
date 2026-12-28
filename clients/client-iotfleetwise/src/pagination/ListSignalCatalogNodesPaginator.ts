@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListSignalCatalogNodesCommand,
@@ -17,8 +17,9 @@ export const paginateListSignalCatalogNodes: (
   config: IoTFleetWisePaginationConfiguration,
   input: ListSignalCatalogNodesCommandInput,
   ...rest: any[]
-) => Paginator<ListSignalCatalogNodesCommandOutput> = createPaginator<
+) => ItemsPaginator<ListSignalCatalogNodesCommandOutput, NonNullable<ListSignalCatalogNodesCommandOutput["nodes"]>[number]> = createPaginator<
   IoTFleetWisePaginationConfiguration,
   ListSignalCatalogNodesCommandInput,
-  ListSignalCatalogNodesCommandOutput
->(IoTFleetWiseClient, ListSignalCatalogNodesCommand, "nextToken", "nextToken", "maxResults");
+  ListSignalCatalogNodesCommandOutput,
+  NonNullable<ListSignalCatalogNodesCommandOutput["nodes"]>[number]
+>(IoTFleetWiseClient, ListSignalCatalogNodesCommand, "nextToken", "nextToken", "maxResults", "nodes");

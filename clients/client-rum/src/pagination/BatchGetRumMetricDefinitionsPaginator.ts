@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   BatchGetRumMetricDefinitionsCommand,
@@ -17,8 +17,9 @@ export const paginateBatchGetRumMetricDefinitions: (
   config: RUMPaginationConfiguration,
   input: BatchGetRumMetricDefinitionsCommandInput,
   ...rest: any[]
-) => Paginator<BatchGetRumMetricDefinitionsCommandOutput> = createPaginator<
+) => ItemsPaginator<BatchGetRumMetricDefinitionsCommandOutput, NonNullable<BatchGetRumMetricDefinitionsCommandOutput["MetricDefinitions"]>[number]> = createPaginator<
   RUMPaginationConfiguration,
   BatchGetRumMetricDefinitionsCommandInput,
-  BatchGetRumMetricDefinitionsCommandOutput
->(RUMClient, BatchGetRumMetricDefinitionsCommand, "NextToken", "NextToken", "MaxResults");
+  BatchGetRumMetricDefinitionsCommandOutput,
+  NonNullable<BatchGetRumMetricDefinitionsCommandOutput["MetricDefinitions"]>[number]
+>(RUMClient, BatchGetRumMetricDefinitionsCommand, "NextToken", "NextToken", "MaxResults", "MetricDefinitions");

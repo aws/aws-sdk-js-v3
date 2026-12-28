@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListFileSharesCommand,
@@ -17,8 +17,9 @@ export const paginateListFileShares: (
   config: StorageGatewayPaginationConfiguration,
   input: ListFileSharesCommandInput,
   ...rest: any[]
-) => Paginator<ListFileSharesCommandOutput> = createPaginator<
+) => ItemsPaginator<ListFileSharesCommandOutput, NonNullable<ListFileSharesCommandOutput["FileShareInfoList"]>[number]> = createPaginator<
   StorageGatewayPaginationConfiguration,
   ListFileSharesCommandInput,
-  ListFileSharesCommandOutput
->(StorageGatewayClient, ListFileSharesCommand, "Marker", "NextMarker", "Limit");
+  ListFileSharesCommandOutput,
+  NonNullable<ListFileSharesCommandOutput["FileShareInfoList"]>[number]
+>(StorageGatewayClient, ListFileSharesCommand, "Marker", "NextMarker", "Limit", "FileShareInfoList");

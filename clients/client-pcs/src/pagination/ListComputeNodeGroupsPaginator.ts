@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListComputeNodeGroupsCommand,
@@ -17,8 +17,9 @@ export const paginateListComputeNodeGroups: (
   config: PCSPaginationConfiguration,
   input: ListComputeNodeGroupsCommandInput,
   ...rest: any[]
-) => Paginator<ListComputeNodeGroupsCommandOutput> = createPaginator<
+) => ItemsPaginator<ListComputeNodeGroupsCommandOutput, NonNullable<ListComputeNodeGroupsCommandOutput["computeNodeGroups"]>[number]> = createPaginator<
   PCSPaginationConfiguration,
   ListComputeNodeGroupsCommandInput,
-  ListComputeNodeGroupsCommandOutput
->(PCSClient, ListComputeNodeGroupsCommand, "nextToken", "nextToken", "maxResults");
+  ListComputeNodeGroupsCommandOutput,
+  NonNullable<ListComputeNodeGroupsCommandOutput["computeNodeGroups"]>[number]
+>(PCSClient, ListComputeNodeGroupsCommand, "nextToken", "nextToken", "maxResults", "computeNodeGroups");

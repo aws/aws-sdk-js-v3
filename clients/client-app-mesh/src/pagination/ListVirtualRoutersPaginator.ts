@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import { AppMeshClient } from "../AppMeshClient";
 import {
@@ -17,8 +17,9 @@ export const paginateListVirtualRouters: (
   config: AppMeshPaginationConfiguration,
   input: ListVirtualRoutersCommandInput,
   ...rest: any[]
-) => Paginator<ListVirtualRoutersCommandOutput> = createPaginator<
+) => ItemsPaginator<ListVirtualRoutersCommandOutput, NonNullable<ListVirtualRoutersCommandOutput["virtualRouters"]>[number]> = createPaginator<
   AppMeshPaginationConfiguration,
   ListVirtualRoutersCommandInput,
-  ListVirtualRoutersCommandOutput
->(AppMeshClient, ListVirtualRoutersCommand, "nextToken", "nextToken", "limit");
+  ListVirtualRoutersCommandOutput,
+  NonNullable<ListVirtualRoutersCommandOutput["virtualRouters"]>[number]
+>(AppMeshClient, ListVirtualRoutersCommand, "nextToken", "nextToken", "limit", "virtualRouters");

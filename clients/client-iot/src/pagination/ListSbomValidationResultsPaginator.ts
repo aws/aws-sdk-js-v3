@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListSbomValidationResultsCommand,
@@ -17,8 +17,9 @@ export const paginateListSbomValidationResults: (
   config: IoTPaginationConfiguration,
   input: ListSbomValidationResultsCommandInput,
   ...rest: any[]
-) => Paginator<ListSbomValidationResultsCommandOutput> = createPaginator<
+) => ItemsPaginator<ListSbomValidationResultsCommandOutput, NonNullable<ListSbomValidationResultsCommandOutput["validationResultSummaries"]>[number]> = createPaginator<
   IoTPaginationConfiguration,
   ListSbomValidationResultsCommandInput,
-  ListSbomValidationResultsCommandOutput
->(IoTClient, ListSbomValidationResultsCommand, "nextToken", "nextToken", "maxResults");
+  ListSbomValidationResultsCommandOutput,
+  NonNullable<ListSbomValidationResultsCommandOutput["validationResultSummaries"]>[number]
+>(IoTClient, ListSbomValidationResultsCommand, "nextToken", "nextToken", "maxResults", "validationResultSummaries");

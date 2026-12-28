@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import { CodePipelineClient } from "../CodePipelineClient";
 import {
@@ -17,8 +17,9 @@ export const paginateListTagsForResource: (
   config: CodePipelinePaginationConfiguration,
   input: ListTagsForResourceCommandInput,
   ...rest: any[]
-) => Paginator<ListTagsForResourceCommandOutput> = createPaginator<
+) => ItemsPaginator<ListTagsForResourceCommandOutput, NonNullable<ListTagsForResourceCommandOutput["tags"]>[number]> = createPaginator<
   CodePipelinePaginationConfiguration,
   ListTagsForResourceCommandInput,
-  ListTagsForResourceCommandOutput
->(CodePipelineClient, ListTagsForResourceCommand, "nextToken", "nextToken", "maxResults");
+  ListTagsForResourceCommandOutput,
+  NonNullable<ListTagsForResourceCommandOutput["tags"]>[number]
+>(CodePipelineClient, ListTagsForResourceCommand, "nextToken", "nextToken", "maxResults", "tags");

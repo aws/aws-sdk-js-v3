@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListKeyRotationsCommand,
@@ -17,8 +17,9 @@ export const paginateListKeyRotations: (
   config: KMSPaginationConfiguration,
   input: ListKeyRotationsCommandInput,
   ...rest: any[]
-) => Paginator<ListKeyRotationsCommandOutput> = createPaginator<
+) => ItemsPaginator<ListKeyRotationsCommandOutput, NonNullable<ListKeyRotationsCommandOutput["Rotations"]>[number]> = createPaginator<
   KMSPaginationConfiguration,
   ListKeyRotationsCommandInput,
-  ListKeyRotationsCommandOutput
->(KMSClient, ListKeyRotationsCommand, "Marker", "NextMarker", "Limit");
+  ListKeyRotationsCommandOutput,
+  NonNullable<ListKeyRotationsCommandOutput["Rotations"]>[number]
+>(KMSClient, ListKeyRotationsCommand, "Marker", "NextMarker", "Limit", "Rotations");

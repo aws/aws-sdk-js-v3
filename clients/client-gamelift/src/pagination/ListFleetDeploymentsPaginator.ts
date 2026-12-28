@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListFleetDeploymentsCommand,
@@ -17,8 +17,9 @@ export const paginateListFleetDeployments: (
   config: GameLiftPaginationConfiguration,
   input: ListFleetDeploymentsCommandInput,
   ...rest: any[]
-) => Paginator<ListFleetDeploymentsCommandOutput> = createPaginator<
+) => ItemsPaginator<ListFleetDeploymentsCommandOutput, NonNullable<ListFleetDeploymentsCommandOutput["FleetDeployments"]>[number]> = createPaginator<
   GameLiftPaginationConfiguration,
   ListFleetDeploymentsCommandInput,
-  ListFleetDeploymentsCommandOutput
->(GameLiftClient, ListFleetDeploymentsCommand, "NextToken", "NextToken", "Limit");
+  ListFleetDeploymentsCommandOutput,
+  NonNullable<ListFleetDeploymentsCommandOutput["FleetDeployments"]>[number]
+>(GameLiftClient, ListFleetDeploymentsCommand, "NextToken", "NextToken", "Limit", "FleetDeployments");

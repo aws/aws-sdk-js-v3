@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import { AccessAnalyzerClient } from "../AccessAnalyzerClient";
 import {
@@ -17,8 +17,9 @@ export const paginateValidatePolicy: (
   config: AccessAnalyzerPaginationConfiguration,
   input: ValidatePolicyCommandInput,
   ...rest: any[]
-) => Paginator<ValidatePolicyCommandOutput> = createPaginator<
+) => ItemsPaginator<ValidatePolicyCommandOutput, NonNullable<ValidatePolicyCommandOutput["findings"]>[number]> = createPaginator<
   AccessAnalyzerPaginationConfiguration,
   ValidatePolicyCommandInput,
-  ValidatePolicyCommandOutput
->(AccessAnalyzerClient, ValidatePolicyCommand, "nextToken", "nextToken", "maxResults");
+  ValidatePolicyCommandOutput,
+  NonNullable<ValidatePolicyCommandOutput["findings"]>[number]
+>(AccessAnalyzerClient, ValidatePolicyCommand, "nextToken", "nextToken", "maxResults", "findings");

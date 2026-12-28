@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListScheduledQueriesCommand,
@@ -17,8 +17,9 @@ export const paginateListScheduledQueries: (
   config: TimestreamQueryPaginationConfiguration,
   input: ListScheduledQueriesCommandInput,
   ...rest: any[]
-) => Paginator<ListScheduledQueriesCommandOutput> = createPaginator<
+) => ItemsPaginator<ListScheduledQueriesCommandOutput, NonNullable<ListScheduledQueriesCommandOutput["ScheduledQueries"]>[number]> = createPaginator<
   TimestreamQueryPaginationConfiguration,
   ListScheduledQueriesCommandInput,
-  ListScheduledQueriesCommandOutput
->(TimestreamQueryClient, ListScheduledQueriesCommand, "NextToken", "NextToken", "MaxResults");
+  ListScheduledQueriesCommandOutput,
+  NonNullable<ListScheduledQueriesCommandOutput["ScheduledQueries"]>[number]
+>(TimestreamQueryClient, ListScheduledQueriesCommand, "NextToken", "NextToken", "MaxResults", "ScheduledQueries");

@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import { BackupGatewayClient } from "../BackupGatewayClient";
 import {
@@ -17,8 +17,9 @@ export const paginateListVirtualMachines: (
   config: BackupGatewayPaginationConfiguration,
   input: ListVirtualMachinesCommandInput,
   ...rest: any[]
-) => Paginator<ListVirtualMachinesCommandOutput> = createPaginator<
+) => ItemsPaginator<ListVirtualMachinesCommandOutput, NonNullable<ListVirtualMachinesCommandOutput["VirtualMachines"]>[number]> = createPaginator<
   BackupGatewayPaginationConfiguration,
   ListVirtualMachinesCommandInput,
-  ListVirtualMachinesCommandOutput
->(BackupGatewayClient, ListVirtualMachinesCommand, "NextToken", "NextToken", "MaxResults");
+  ListVirtualMachinesCommandOutput,
+  NonNullable<ListVirtualMachinesCommandOutput["VirtualMachines"]>[number]
+>(BackupGatewayClient, ListVirtualMachinesCommand, "NextToken", "NextToken", "MaxResults", "VirtualMachines");

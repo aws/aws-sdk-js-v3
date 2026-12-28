@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListMultipartReadSetUploadsCommand,
@@ -17,8 +17,9 @@ export const paginateListMultipartReadSetUploads: (
   config: OmicsPaginationConfiguration,
   input: ListMultipartReadSetUploadsCommandInput,
   ...rest: any[]
-) => Paginator<ListMultipartReadSetUploadsCommandOutput> = createPaginator<
+) => ItemsPaginator<ListMultipartReadSetUploadsCommandOutput, NonNullable<ListMultipartReadSetUploadsCommandOutput["uploads"]>[number]> = createPaginator<
   OmicsPaginationConfiguration,
   ListMultipartReadSetUploadsCommandInput,
-  ListMultipartReadSetUploadsCommandOutput
->(OmicsClient, ListMultipartReadSetUploadsCommand, "nextToken", "nextToken", "maxResults");
+  ListMultipartReadSetUploadsCommandOutput,
+  NonNullable<ListMultipartReadSetUploadsCommandOutput["uploads"]>[number]
+>(OmicsClient, ListMultipartReadSetUploadsCommand, "nextToken", "nextToken", "maxResults", "uploads");

@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   DescribeFpgaImagesCommand,
@@ -17,8 +17,9 @@ export const paginateDescribeFpgaImages: (
   config: EC2PaginationConfiguration,
   input: DescribeFpgaImagesCommandInput,
   ...rest: any[]
-) => Paginator<DescribeFpgaImagesCommandOutput> = createPaginator<
+) => ItemsPaginator<DescribeFpgaImagesCommandOutput, NonNullable<DescribeFpgaImagesCommandOutput["FpgaImages"]>[number]> = createPaginator<
   EC2PaginationConfiguration,
   DescribeFpgaImagesCommandInput,
-  DescribeFpgaImagesCommandOutput
->(EC2Client, DescribeFpgaImagesCommand, "NextToken", "NextToken", "MaxResults");
+  DescribeFpgaImagesCommandOutput,
+  NonNullable<DescribeFpgaImagesCommandOutput["FpgaImages"]>[number]
+>(EC2Client, DescribeFpgaImagesCommand, "NextToken", "NextToken", "MaxResults", "FpgaImages");

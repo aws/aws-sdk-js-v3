@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   DescribeLocalGatewayRouteTableVirtualInterfaceGroupAssociationsCommand,
@@ -17,8 +17,9 @@ export const paginateDescribeLocalGatewayRouteTableVirtualInterfaceGroupAssociat
   config: EC2PaginationConfiguration,
   input: DescribeLocalGatewayRouteTableVirtualInterfaceGroupAssociationsCommandInput,
   ...rest: any[]
-) => Paginator<DescribeLocalGatewayRouteTableVirtualInterfaceGroupAssociationsCommandOutput> = createPaginator<
+) => ItemsPaginator<DescribeLocalGatewayRouteTableVirtualInterfaceGroupAssociationsCommandOutput, NonNullable<DescribeLocalGatewayRouteTableVirtualInterfaceGroupAssociationsCommandOutput["LocalGatewayRouteTableVirtualInterfaceGroupAssociations"]>[number]> = createPaginator<
   EC2PaginationConfiguration,
   DescribeLocalGatewayRouteTableVirtualInterfaceGroupAssociationsCommandInput,
-  DescribeLocalGatewayRouteTableVirtualInterfaceGroupAssociationsCommandOutput
->(EC2Client, DescribeLocalGatewayRouteTableVirtualInterfaceGroupAssociationsCommand, "NextToken", "NextToken", "MaxResults");
+  DescribeLocalGatewayRouteTableVirtualInterfaceGroupAssociationsCommandOutput,
+  NonNullable<DescribeLocalGatewayRouteTableVirtualInterfaceGroupAssociationsCommandOutput["LocalGatewayRouteTableVirtualInterfaceGroupAssociations"]>[number]
+>(EC2Client, DescribeLocalGatewayRouteTableVirtualInterfaceGroupAssociationsCommand, "NextToken", "NextToken", "MaxResults", "LocalGatewayRouteTableVirtualInterfaceGroupAssociations");

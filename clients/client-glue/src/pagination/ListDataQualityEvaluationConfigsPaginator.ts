@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListDataQualityEvaluationConfigsCommand,
@@ -17,8 +17,9 @@ export const paginateListDataQualityEvaluationConfigs: (
   config: GluePaginationConfiguration,
   input: ListDataQualityEvaluationConfigsCommandInput,
   ...rest: any[]
-) => Paginator<ListDataQualityEvaluationConfigsCommandOutput> = createPaginator<
+) => ItemsPaginator<ListDataQualityEvaluationConfigsCommandOutput, NonNullable<ListDataQualityEvaluationConfigsCommandOutput["DataQualityEvaluationConfigs"]>[number]> = createPaginator<
   GluePaginationConfiguration,
   ListDataQualityEvaluationConfigsCommandInput,
-  ListDataQualityEvaluationConfigsCommandOutput
->(GlueClient, ListDataQualityEvaluationConfigsCommand, "NextToken", "NextToken", "MaxResults");
+  ListDataQualityEvaluationConfigsCommandOutput,
+  NonNullable<ListDataQualityEvaluationConfigsCommandOutput["DataQualityEvaluationConfigs"]>[number]
+>(GlueClient, ListDataQualityEvaluationConfigsCommand, "NextToken", "NextToken", "MaxResults", "DataQualityEvaluationConfigs");

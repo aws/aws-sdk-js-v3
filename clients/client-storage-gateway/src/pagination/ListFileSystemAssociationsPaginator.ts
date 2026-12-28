@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListFileSystemAssociationsCommand,
@@ -17,8 +17,9 @@ export const paginateListFileSystemAssociations: (
   config: StorageGatewayPaginationConfiguration,
   input: ListFileSystemAssociationsCommandInput,
   ...rest: any[]
-) => Paginator<ListFileSystemAssociationsCommandOutput> = createPaginator<
+) => ItemsPaginator<ListFileSystemAssociationsCommandOutput, NonNullable<ListFileSystemAssociationsCommandOutput["FileSystemAssociationSummaryList"]>[number]> = createPaginator<
   StorageGatewayPaginationConfiguration,
   ListFileSystemAssociationsCommandInput,
-  ListFileSystemAssociationsCommandOutput
->(StorageGatewayClient, ListFileSystemAssociationsCommand, "Marker", "NextMarker", "Limit");
+  ListFileSystemAssociationsCommandOutput,
+  NonNullable<ListFileSystemAssociationsCommandOutput["FileSystemAssociationSummaryList"]>[number]
+>(StorageGatewayClient, ListFileSystemAssociationsCommand, "Marker", "NextMarker", "Limit", "FileSystemAssociationSummaryList");

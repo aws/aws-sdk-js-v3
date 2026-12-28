@@ -2,9 +2,9 @@
 import { createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
-  Paginator,
 } from "@smithy/types";
 
 import {
@@ -563,7 +563,7 @@ export interface ConnectHealth {
   paginateListDatasets(
     args: ListDatasetsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListDatasetsCommandOutput>;
+  ): ItemsPaginator<ListDatasetsCommandOutput, NonNullable<ListDatasetsCommandOutput["items"]>[number]>;
 
   /**
    * @see {@link ListDomainsCommand}
@@ -574,7 +574,7 @@ export interface ConnectHealth {
   paginateListDomains(
     args?: ListDomainsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListDomainsCommandOutput>;
+  ): ItemsPaginator<ListDomainsCommandOutput, NonNullable<ListDomainsCommandOutput["domains"]>[number]>;
 
   /**
    * @see {@link ListSubscriptionsCommand}
@@ -585,7 +585,7 @@ export interface ConnectHealth {
   paginateListSubscriptions(
     args: ListSubscriptionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListSubscriptionsCommandOutput>;
+  ): ItemsPaginator<ListSubscriptionsCommandOutput, NonNullable<ListSubscriptionsCommandOutput["subscriptions"]>[number]>;
 }
 
 /**

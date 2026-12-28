@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListUsageLimitsCommand,
@@ -17,8 +17,9 @@ export const paginateListUsageLimits: (
   config: RedshiftServerlessPaginationConfiguration,
   input: ListUsageLimitsCommandInput,
   ...rest: any[]
-) => Paginator<ListUsageLimitsCommandOutput> = createPaginator<
+) => ItemsPaginator<ListUsageLimitsCommandOutput, NonNullable<ListUsageLimitsCommandOutput["usageLimits"]>[number]> = createPaginator<
   RedshiftServerlessPaginationConfiguration,
   ListUsageLimitsCommandInput,
-  ListUsageLimitsCommandOutput
->(RedshiftServerlessClient, ListUsageLimitsCommand, "nextToken", "nextToken", "maxResults");
+  ListUsageLimitsCommandOutput,
+  NonNullable<ListUsageLimitsCommandOutput["usageLimits"]>[number]
+>(RedshiftServerlessClient, ListUsageLimitsCommand, "nextToken", "nextToken", "maxResults", "usageLimits");

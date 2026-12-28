@@ -2,9 +2,9 @@
 import { createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
-  Paginator,
 } from "@smithy/types";
 
 import {
@@ -540,7 +540,7 @@ export interface Identitystore {
   paginateListGroupMemberships(
     args: ListGroupMembershipsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListGroupMembershipsCommandOutput>;
+  ): ItemsPaginator<ListGroupMembershipsCommandOutput, NonNullable<ListGroupMembershipsCommandOutput["GroupMemberships"]>[number]>;
 
   /**
    * @see {@link ListGroupMembershipsForMemberCommand}
@@ -551,7 +551,7 @@ export interface Identitystore {
   paginateListGroupMembershipsForMember(
     args: ListGroupMembershipsForMemberCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListGroupMembershipsForMemberCommandOutput>;
+  ): ItemsPaginator<ListGroupMembershipsForMemberCommandOutput, NonNullable<ListGroupMembershipsForMemberCommandOutput["GroupMemberships"]>[number]>;
 
   /**
    * @see {@link ListGroupsCommand}
@@ -562,7 +562,7 @@ export interface Identitystore {
   paginateListGroups(
     args: ListGroupsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListGroupsCommandOutput>;
+  ): ItemsPaginator<ListGroupsCommandOutput, NonNullable<ListGroupsCommandOutput["Groups"]>[number]>;
 
   /**
    * @see {@link ListIdentityStoresCommand}
@@ -573,7 +573,7 @@ export interface Identitystore {
   paginateListIdentityStores(
     args?: ListIdentityStoresCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListIdentityStoresCommandOutput>;
+  ): ItemsPaginator<ListIdentityStoresCommandOutput, NonNullable<ListIdentityStoresCommandOutput["IdentityStores"]>[number]>;
 
   /**
    * @see {@link ListUsersCommand}
@@ -584,7 +584,7 @@ export interface Identitystore {
   paginateListUsers(
     args: ListUsersCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListUsersCommandOutput>;
+  ): ItemsPaginator<ListUsersCommandOutput, NonNullable<ListUsersCommandOutput["Users"]>[number]>;
 }
 
 /**

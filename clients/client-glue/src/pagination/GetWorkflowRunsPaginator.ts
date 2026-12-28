@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   GetWorkflowRunsCommand,
@@ -17,8 +17,9 @@ export const paginateGetWorkflowRuns: (
   config: GluePaginationConfiguration,
   input: GetWorkflowRunsCommandInput,
   ...rest: any[]
-) => Paginator<GetWorkflowRunsCommandOutput> = createPaginator<
+) => ItemsPaginator<GetWorkflowRunsCommandOutput, NonNullable<GetWorkflowRunsCommandOutput["Runs"]>[number]> = createPaginator<
   GluePaginationConfiguration,
   GetWorkflowRunsCommandInput,
-  GetWorkflowRunsCommandOutput
->(GlueClient, GetWorkflowRunsCommand, "NextToken", "NextToken", "MaxResults");
+  GetWorkflowRunsCommandOutput,
+  NonNullable<GetWorkflowRunsCommandOutput["Runs"]>[number]
+>(GlueClient, GetWorkflowRunsCommand, "NextToken", "NextToken", "MaxResults", "Runs");

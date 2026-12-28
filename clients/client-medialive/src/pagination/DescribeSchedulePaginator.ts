@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   DescribeScheduleCommand,
@@ -17,8 +17,9 @@ export const paginateDescribeSchedule: (
   config: MediaLivePaginationConfiguration,
   input: DescribeScheduleCommandInput,
   ...rest: any[]
-) => Paginator<DescribeScheduleCommandOutput> = createPaginator<
+) => ItemsPaginator<DescribeScheduleCommandOutput, NonNullable<DescribeScheduleCommandOutput["ScheduleActions"]>[number]> = createPaginator<
   MediaLivePaginationConfiguration,
   DescribeScheduleCommandInput,
-  DescribeScheduleCommandOutput
->(MediaLiveClient, DescribeScheduleCommand, "NextToken", "NextToken", "MaxResults");
+  DescribeScheduleCommandOutput,
+  NonNullable<DescribeScheduleCommandOutput["ScheduleActions"]>[number]
+>(MediaLiveClient, DescribeScheduleCommand, "NextToken", "NextToken", "MaxResults", "ScheduleActions");

@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   DescribeTrafficMirrorSessionsCommand,
@@ -17,8 +17,9 @@ export const paginateDescribeTrafficMirrorSessions: (
   config: EC2PaginationConfiguration,
   input: DescribeTrafficMirrorSessionsCommandInput,
   ...rest: any[]
-) => Paginator<DescribeTrafficMirrorSessionsCommandOutput> = createPaginator<
+) => ItemsPaginator<DescribeTrafficMirrorSessionsCommandOutput, NonNullable<DescribeTrafficMirrorSessionsCommandOutput["TrafficMirrorSessions"]>[number]> = createPaginator<
   EC2PaginationConfiguration,
   DescribeTrafficMirrorSessionsCommandInput,
-  DescribeTrafficMirrorSessionsCommandOutput
->(EC2Client, DescribeTrafficMirrorSessionsCommand, "NextToken", "NextToken", "MaxResults");
+  DescribeTrafficMirrorSessionsCommandOutput,
+  NonNullable<DescribeTrafficMirrorSessionsCommandOutput["TrafficMirrorSessions"]>[number]
+>(EC2Client, DescribeTrafficMirrorSessionsCommand, "NextToken", "NextToken", "MaxResults", "TrafficMirrorSessions");

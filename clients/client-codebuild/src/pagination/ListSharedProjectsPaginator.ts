@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import { CodeBuildClient } from "../CodeBuildClient";
 import {
@@ -17,8 +17,9 @@ export const paginateListSharedProjects: (
   config: CodeBuildPaginationConfiguration,
   input: ListSharedProjectsCommandInput,
   ...rest: any[]
-) => Paginator<ListSharedProjectsCommandOutput> = createPaginator<
+) => ItemsPaginator<ListSharedProjectsCommandOutput, NonNullable<ListSharedProjectsCommandOutput["projects"]>[number]> = createPaginator<
   CodeBuildPaginationConfiguration,
   ListSharedProjectsCommandInput,
-  ListSharedProjectsCommandOutput
->(CodeBuildClient, ListSharedProjectsCommand, "nextToken", "nextToken", "maxResults");
+  ListSharedProjectsCommandOutput,
+  NonNullable<ListSharedProjectsCommandOutput["projects"]>[number]
+>(CodeBuildClient, ListSharedProjectsCommand, "nextToken", "nextToken", "maxResults", "projects");

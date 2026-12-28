@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import { AssuranceClient } from "../AssuranceClient";
 import {
@@ -17,8 +17,9 @@ export const paginateListEnabledFrameworks: (
   config: AssurancePaginationConfiguration,
   input: ListEnabledFrameworksCommandInput,
   ...rest: any[]
-) => Paginator<ListEnabledFrameworksCommandOutput> = createPaginator<
+) => ItemsPaginator<ListEnabledFrameworksCommandOutput, NonNullable<ListEnabledFrameworksCommandOutput["enabledFrameworks"]>[number]> = createPaginator<
   AssurancePaginationConfiguration,
   ListEnabledFrameworksCommandInput,
-  ListEnabledFrameworksCommandOutput
->(AssuranceClient, ListEnabledFrameworksCommand, "nextToken", "nextToken", "maxResults");
+  ListEnabledFrameworksCommandOutput,
+  NonNullable<ListEnabledFrameworksCommandOutput["enabledFrameworks"]>[number]
+>(AssuranceClient, ListEnabledFrameworksCommand, "nextToken", "nextToken", "maxResults", "enabledFrameworks");

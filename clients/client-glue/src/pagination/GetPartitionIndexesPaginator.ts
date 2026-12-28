@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   GetPartitionIndexesCommand,
@@ -17,8 +17,9 @@ export const paginateGetPartitionIndexes: (
   config: GluePaginationConfiguration,
   input: GetPartitionIndexesCommandInput,
   ...rest: any[]
-) => Paginator<GetPartitionIndexesCommandOutput> = createPaginator<
+) => ItemsPaginator<GetPartitionIndexesCommandOutput, NonNullable<GetPartitionIndexesCommandOutput["PartitionIndexDescriptorList"]>[number]> = createPaginator<
   GluePaginationConfiguration,
   GetPartitionIndexesCommandInput,
-  GetPartitionIndexesCommandOutput
->(GlueClient, GetPartitionIndexesCommand, "NextToken", "NextToken", "");
+  GetPartitionIndexesCommandOutput,
+  NonNullable<GetPartitionIndexesCommandOutput["PartitionIndexDescriptorList"]>[number]
+>(GlueClient, GetPartitionIndexesCommand, "NextToken", "NextToken", "", "PartitionIndexDescriptorList");

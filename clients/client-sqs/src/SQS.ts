@@ -2,9 +2,9 @@
 import { createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
-  Paginator,
 } from "@smithy/types";
 
 import {
@@ -561,7 +561,7 @@ export interface SQS {
   paginateListDeadLetterSourceQueues(
     args: ListDeadLetterSourceQueuesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListDeadLetterSourceQueuesCommandOutput>;
+  ): ItemsPaginator<ListDeadLetterSourceQueuesCommandOutput, NonNullable<ListDeadLetterSourceQueuesCommandOutput["queueUrls"]>[number]>;
 
   /**
    * @see {@link ListQueuesCommand}
@@ -572,7 +572,7 @@ export interface SQS {
   paginateListQueues(
     args?: ListQueuesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListQueuesCommandOutput>;
+  ): ItemsPaginator<ListQueuesCommandOutput, NonNullable<ListQueuesCommandOutput["QueueUrls"]>[number]>;
 }
 
 /**

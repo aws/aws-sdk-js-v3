@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListHostedZonesCommand,
@@ -17,8 +17,9 @@ export const paginateListHostedZones: (
   config: Route53PaginationConfiguration,
   input: ListHostedZonesCommandInput,
   ...rest: any[]
-) => Paginator<ListHostedZonesCommandOutput> = createPaginator<
+) => ItemsPaginator<ListHostedZonesCommandOutput, NonNullable<ListHostedZonesCommandOutput["HostedZones"]>[number]> = createPaginator<
   Route53PaginationConfiguration,
   ListHostedZonesCommandInput,
-  ListHostedZonesCommandOutput
->(Route53Client, ListHostedZonesCommand, "Marker", "NextMarker", "MaxItems");
+  ListHostedZonesCommandOutput,
+  NonNullable<ListHostedZonesCommandOutput["HostedZones"]>[number]
+>(Route53Client, ListHostedZonesCommand, "Marker", "NextMarker", "MaxItems", "HostedZones");

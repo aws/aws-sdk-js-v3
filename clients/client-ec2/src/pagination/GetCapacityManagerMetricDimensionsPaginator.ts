@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   GetCapacityManagerMetricDimensionsCommand,
@@ -17,8 +17,9 @@ export const paginateGetCapacityManagerMetricDimensions: (
   config: EC2PaginationConfiguration,
   input: GetCapacityManagerMetricDimensionsCommandInput,
   ...rest: any[]
-) => Paginator<GetCapacityManagerMetricDimensionsCommandOutput> = createPaginator<
+) => ItemsPaginator<GetCapacityManagerMetricDimensionsCommandOutput, NonNullable<GetCapacityManagerMetricDimensionsCommandOutput["MetricDimensionResults"]>[number]> = createPaginator<
   EC2PaginationConfiguration,
   GetCapacityManagerMetricDimensionsCommandInput,
-  GetCapacityManagerMetricDimensionsCommandOutput
->(EC2Client, GetCapacityManagerMetricDimensionsCommand, "NextToken", "NextToken", "MaxResults");
+  GetCapacityManagerMetricDimensionsCommandOutput,
+  NonNullable<GetCapacityManagerMetricDimensionsCommandOutput["MetricDimensionResults"]>[number]
+>(EC2Client, GetCapacityManagerMetricDimensionsCommand, "NextToken", "NextToken", "MaxResults", "MetricDimensionResults");

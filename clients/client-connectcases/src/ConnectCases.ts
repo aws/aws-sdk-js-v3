@@ -2,6 +2,7 @@
 import { createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
   Paginator,
@@ -1147,7 +1148,7 @@ export interface ConnectCases {
   paginateListCaseRules(
     args: ListCaseRulesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListCaseRulesCommandOutput>;
+  ): ItemsPaginator<ListCaseRulesCommandOutput, NonNullable<ListCaseRulesCommandOutput["caseRules"]>[number]>;
 
   /**
    * @see {@link ListCasesForContactCommand}
@@ -1224,7 +1225,7 @@ export interface ConnectCases {
   paginateSearchAllRelatedItems(
     args: SearchAllRelatedItemsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<SearchAllRelatedItemsCommandOutput>;
+  ): ItemsPaginator<SearchAllRelatedItemsCommandOutput, NonNullable<SearchAllRelatedItemsCommandOutput["relatedItems"]>[number]>;
 
   /**
    * @see {@link SearchCasesCommand}
@@ -1235,7 +1236,7 @@ export interface ConnectCases {
   paginateSearchCases(
     args: SearchCasesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<SearchCasesCommandOutput>;
+  ): ItemsPaginator<SearchCasesCommandOutput, NonNullable<SearchCasesCommandOutput["cases"]>[number]>;
 
   /**
    * @see {@link SearchRelatedItemsCommand}
@@ -1246,7 +1247,7 @@ export interface ConnectCases {
   paginateSearchRelatedItems(
     args: SearchRelatedItemsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<SearchRelatedItemsCommandOutput>;
+  ): ItemsPaginator<SearchRelatedItemsCommandOutput, NonNullable<SearchRelatedItemsCommandOutput["relatedItems"]>[number]>;
 }
 
 /**

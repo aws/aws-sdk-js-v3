@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   GetTimeSeriesServiceStatisticsCommand,
@@ -17,8 +17,9 @@ export const paginateGetTimeSeriesServiceStatistics: (
   config: XRayPaginationConfiguration,
   input: GetTimeSeriesServiceStatisticsCommandInput,
   ...rest: any[]
-) => Paginator<GetTimeSeriesServiceStatisticsCommandOutput> = createPaginator<
+) => ItemsPaginator<GetTimeSeriesServiceStatisticsCommandOutput, NonNullable<GetTimeSeriesServiceStatisticsCommandOutput["TimeSeriesServiceStatistics"]>[number]> = createPaginator<
   XRayPaginationConfiguration,
   GetTimeSeriesServiceStatisticsCommandInput,
-  GetTimeSeriesServiceStatisticsCommandOutput
->(XRayClient, GetTimeSeriesServiceStatisticsCommand, "NextToken", "NextToken", "");
+  GetTimeSeriesServiceStatisticsCommandOutput,
+  NonNullable<GetTimeSeriesServiceStatisticsCommandOutput["TimeSeriesServiceStatistics"]>[number]
+>(XRayClient, GetTimeSeriesServiceStatisticsCommand, "NextToken", "NextToken", "", "TimeSeriesServiceStatistics");

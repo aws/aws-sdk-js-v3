@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListCostCategoryResourceAssociationsCommand,
@@ -17,8 +17,9 @@ export const paginateListCostCategoryResourceAssociations: (
   config: CostExplorerPaginationConfiguration,
   input: ListCostCategoryResourceAssociationsCommandInput,
   ...rest: any[]
-) => Paginator<ListCostCategoryResourceAssociationsCommandOutput> = createPaginator<
+) => ItemsPaginator<ListCostCategoryResourceAssociationsCommandOutput, NonNullable<ListCostCategoryResourceAssociationsCommandOutput["CostCategoryResourceAssociations"]>[number]> = createPaginator<
   CostExplorerPaginationConfiguration,
   ListCostCategoryResourceAssociationsCommandInput,
-  ListCostCategoryResourceAssociationsCommandOutput
->(CostExplorerClient, ListCostCategoryResourceAssociationsCommand, "NextToken", "NextToken", "MaxResults");
+  ListCostCategoryResourceAssociationsCommandOutput,
+  NonNullable<ListCostCategoryResourceAssociationsCommandOutput["CostCategoryResourceAssociations"]>[number]
+>(CostExplorerClient, ListCostCategoryResourceAssociationsCommand, "NextToken", "NextToken", "MaxResults", "CostCategoryResourceAssociations");

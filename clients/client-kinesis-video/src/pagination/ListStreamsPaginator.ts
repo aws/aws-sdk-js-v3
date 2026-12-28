@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import { ListStreamsCommand, ListStreamsCommandInput, ListStreamsCommandOutput } from "../commands/ListStreamsCommand";
 import { KinesisVideoClient } from "../KinesisVideoClient";
@@ -13,8 +13,9 @@ export const paginateListStreams: (
   config: KinesisVideoPaginationConfiguration,
   input: ListStreamsCommandInput,
   ...rest: any[]
-) => Paginator<ListStreamsCommandOutput> = createPaginator<
+) => ItemsPaginator<ListStreamsCommandOutput, NonNullable<ListStreamsCommandOutput["StreamInfoList"]>[number]> = createPaginator<
   KinesisVideoPaginationConfiguration,
   ListStreamsCommandInput,
-  ListStreamsCommandOutput
->(KinesisVideoClient, ListStreamsCommand, "NextToken", "NextToken", "MaxResults");
+  ListStreamsCommandOutput,
+  NonNullable<ListStreamsCommandOutput["StreamInfoList"]>[number]
+>(KinesisVideoClient, ListStreamsCommand, "NextToken", "NextToken", "MaxResults", "StreamInfoList");

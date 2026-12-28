@@ -2,9 +2,9 @@
 import { createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
-  Paginator,
 } from "@smithy/types";
 
 import { CodeartifactClient } from "./CodeartifactClient";
@@ -1157,7 +1157,7 @@ export interface Codeartifact {
   paginateListAllowedRepositoriesForGroup(
     args: ListAllowedRepositoriesForGroupCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListAllowedRepositoriesForGroupCommandOutput>;
+  ): ItemsPaginator<ListAllowedRepositoriesForGroupCommandOutput, NonNullable<ListAllowedRepositoriesForGroupCommandOutput["allowedRepositories"]>[number]>;
 
   /**
    * @see {@link ListAssociatedPackagesCommand}
@@ -1168,7 +1168,7 @@ export interface Codeartifact {
   paginateListAssociatedPackages(
     args: ListAssociatedPackagesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListAssociatedPackagesCommandOutput>;
+  ): ItemsPaginator<ListAssociatedPackagesCommandOutput, NonNullable<ListAssociatedPackagesCommandOutput["packages"]>[number]>;
 
   /**
    * @see {@link ListDomainsCommand}
@@ -1179,7 +1179,7 @@ export interface Codeartifact {
   paginateListDomains(
     args?: ListDomainsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListDomainsCommandOutput>;
+  ): ItemsPaginator<ListDomainsCommandOutput, NonNullable<ListDomainsCommandOutput["domains"]>[number]>;
 
   /**
    * @see {@link ListPackageGroupsCommand}
@@ -1190,7 +1190,7 @@ export interface Codeartifact {
   paginateListPackageGroups(
     args: ListPackageGroupsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListPackageGroupsCommandOutput>;
+  ): ItemsPaginator<ListPackageGroupsCommandOutput, NonNullable<ListPackageGroupsCommandOutput["packageGroups"]>[number]>;
 
   /**
    * @see {@link ListPackagesCommand}
@@ -1201,7 +1201,7 @@ export interface Codeartifact {
   paginateListPackages(
     args: ListPackagesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListPackagesCommandOutput>;
+  ): ItemsPaginator<ListPackagesCommandOutput, NonNullable<ListPackagesCommandOutput["packages"]>[number]>;
 
   /**
    * @see {@link ListPackageVersionAssetsCommand}
@@ -1212,7 +1212,7 @@ export interface Codeartifact {
   paginateListPackageVersionAssets(
     args: ListPackageVersionAssetsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListPackageVersionAssetsCommandOutput>;
+  ): ItemsPaginator<ListPackageVersionAssetsCommandOutput, NonNullable<ListPackageVersionAssetsCommandOutput["assets"]>[number]>;
 
   /**
    * @see {@link ListPackageVersionsCommand}
@@ -1223,7 +1223,7 @@ export interface Codeartifact {
   paginateListPackageVersions(
     args: ListPackageVersionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListPackageVersionsCommandOutput>;
+  ): ItemsPaginator<ListPackageVersionsCommandOutput, NonNullable<ListPackageVersionsCommandOutput["versions"]>[number]>;
 
   /**
    * @see {@link ListRepositoriesCommand}
@@ -1234,7 +1234,7 @@ export interface Codeartifact {
   paginateListRepositories(
     args?: ListRepositoriesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListRepositoriesCommandOutput>;
+  ): ItemsPaginator<ListRepositoriesCommandOutput, NonNullable<ListRepositoriesCommandOutput["repositories"]>[number]>;
 
   /**
    * @see {@link ListRepositoriesInDomainCommand}
@@ -1245,7 +1245,7 @@ export interface Codeartifact {
   paginateListRepositoriesInDomain(
     args: ListRepositoriesInDomainCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListRepositoriesInDomainCommandOutput>;
+  ): ItemsPaginator<ListRepositoriesInDomainCommandOutput, NonNullable<ListRepositoriesInDomainCommandOutput["repositories"]>[number]>;
 
   /**
    * @see {@link ListSubPackageGroupsCommand}
@@ -1256,7 +1256,7 @@ export interface Codeartifact {
   paginateListSubPackageGroups(
     args: ListSubPackageGroupsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListSubPackageGroupsCommandOutput>;
+  ): ItemsPaginator<ListSubPackageGroupsCommandOutput, NonNullable<ListSubPackageGroupsCommandOutput["packageGroups"]>[number]>;
 }
 
 /**

@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListCampaignsCommand,
@@ -17,8 +17,9 @@ export const paginateListCampaigns: (
   config: PartnerCentralMarketingPaginationConfiguration,
   input: ListCampaignsCommandInput,
   ...rest: any[]
-) => Paginator<ListCampaignsCommandOutput> = createPaginator<
+) => ItemsPaginator<ListCampaignsCommandOutput, NonNullable<ListCampaignsCommandOutput["Items"]>[number]> = createPaginator<
   PartnerCentralMarketingPaginationConfiguration,
   ListCampaignsCommandInput,
-  ListCampaignsCommandOutput
->(PartnerCentralMarketingClient, ListCampaignsCommand, "NextToken", "NextToken", "MaxResults");
+  ListCampaignsCommandOutput,
+  NonNullable<ListCampaignsCommandOutput["Items"]>[number]
+>(PartnerCentralMarketingClient, ListCampaignsCommand, "NextToken", "NextToken", "MaxResults", "Items");

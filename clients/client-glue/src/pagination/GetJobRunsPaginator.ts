@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import { GetJobRunsCommand, GetJobRunsCommandInput, GetJobRunsCommandOutput } from "../commands/GetJobRunsCommand";
 import { GlueClient } from "../GlueClient";
@@ -13,8 +13,9 @@ export const paginateGetJobRuns: (
   config: GluePaginationConfiguration,
   input: GetJobRunsCommandInput,
   ...rest: any[]
-) => Paginator<GetJobRunsCommandOutput> = createPaginator<
+) => ItemsPaginator<GetJobRunsCommandOutput, NonNullable<GetJobRunsCommandOutput["JobRuns"]>[number]> = createPaginator<
   GluePaginationConfiguration,
   GetJobRunsCommandInput,
-  GetJobRunsCommandOutput
->(GlueClient, GetJobRunsCommand, "NextToken", "NextToken", "MaxResults");
+  GetJobRunsCommandOutput,
+  NonNullable<GetJobRunsCommandOutput["JobRuns"]>[number]
+>(GlueClient, GetJobRunsCommand, "NextToken", "NextToken", "MaxResults", "JobRuns");

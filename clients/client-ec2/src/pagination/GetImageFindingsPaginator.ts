@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   GetImageFindingsCommand,
@@ -17,8 +17,9 @@ export const paginateGetImageFindings: (
   config: EC2PaginationConfiguration,
   input: GetImageFindingsCommandInput,
   ...rest: any[]
-) => Paginator<GetImageFindingsCommandOutput> = createPaginator<
+) => ItemsPaginator<GetImageFindingsCommandOutput, NonNullable<GetImageFindingsCommandOutput["ImageFindings"]>[number]> = createPaginator<
   EC2PaginationConfiguration,
   GetImageFindingsCommandInput,
-  GetImageFindingsCommandOutput
->(EC2Client, GetImageFindingsCommand, "NextToken", "NextToken", "MaxResults");
+  GetImageFindingsCommandOutput,
+  NonNullable<GetImageFindingsCommandOutput["ImageFindings"]>[number]
+>(EC2Client, GetImageFindingsCommand, "NextToken", "NextToken", "MaxResults", "ImageFindings");

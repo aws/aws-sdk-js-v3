@@ -2,9 +2,9 @@
 import { createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
-  Paginator,
 } from "@smithy/types";
 
 import {
@@ -641,7 +641,7 @@ export interface Fis {
   paginateListActions(
     args?: ListActionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListActionsCommandOutput>;
+  ): ItemsPaginator<ListActionsCommandOutput, NonNullable<ListActionsCommandOutput["actions"]>[number]>;
 
   /**
    * @see {@link ListExperimentResolvedTargetsCommand}
@@ -652,7 +652,7 @@ export interface Fis {
   paginateListExperimentResolvedTargets(
     args: ListExperimentResolvedTargetsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListExperimentResolvedTargetsCommandOutput>;
+  ): ItemsPaginator<ListExperimentResolvedTargetsCommandOutput, NonNullable<ListExperimentResolvedTargetsCommandOutput["resolvedTargets"]>[number]>;
 
   /**
    * @see {@link ListExperimentsCommand}
@@ -663,7 +663,7 @@ export interface Fis {
   paginateListExperiments(
     args?: ListExperimentsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListExperimentsCommandOutput>;
+  ): ItemsPaginator<ListExperimentsCommandOutput, NonNullable<ListExperimentsCommandOutput["experiments"]>[number]>;
 
   /**
    * @see {@link ListExperimentTemplatesCommand}
@@ -674,7 +674,7 @@ export interface Fis {
   paginateListExperimentTemplates(
     args?: ListExperimentTemplatesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListExperimentTemplatesCommandOutput>;
+  ): ItemsPaginator<ListExperimentTemplatesCommandOutput, NonNullable<ListExperimentTemplatesCommandOutput["experimentTemplates"]>[number]>;
 
   /**
    * @see {@link ListTargetAccountConfigurationsCommand}
@@ -685,7 +685,7 @@ export interface Fis {
   paginateListTargetAccountConfigurations(
     args: ListTargetAccountConfigurationsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListTargetAccountConfigurationsCommandOutput>;
+  ): ItemsPaginator<ListTargetAccountConfigurationsCommandOutput, NonNullable<ListTargetAccountConfigurationsCommandOutput["targetAccountConfigurations"]>[number]>;
 
   /**
    * @see {@link ListTargetResourceTypesCommand}
@@ -696,7 +696,7 @@ export interface Fis {
   paginateListTargetResourceTypes(
     args?: ListTargetResourceTypesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListTargetResourceTypesCommandOutput>;
+  ): ItemsPaginator<ListTargetResourceTypesCommandOutput, NonNullable<ListTargetResourceTypesCommandOutput["targetResourceTypes"]>[number]>;
 }
 
 /**

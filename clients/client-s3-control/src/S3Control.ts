@@ -2,6 +2,7 @@
 import { createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
   Paginator,
@@ -2338,7 +2339,7 @@ export interface S3Control {
   paginateListAccessPointsForDirectoryBuckets(
     args?: ListAccessPointsForDirectoryBucketsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListAccessPointsForDirectoryBucketsCommandOutput>;
+  ): ItemsPaginator<ListAccessPointsForDirectoryBucketsCommandOutput, NonNullable<ListAccessPointsForDirectoryBucketsCommandOutput["AccessPointList"]>[number]>;
 
   /**
    * @see {@link ListAccessPointsForObjectLambdaCommand}
@@ -2349,7 +2350,7 @@ export interface S3Control {
   paginateListAccessPointsForObjectLambda(
     args?: ListAccessPointsForObjectLambdaCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListAccessPointsForObjectLambdaCommandOutput>;
+  ): ItemsPaginator<ListAccessPointsForObjectLambdaCommandOutput, NonNullable<ListAccessPointsForObjectLambdaCommandOutput["ObjectLambdaAccessPointList"]>[number]>;
 
   /**
    * @see {@link ListCallerAccessGrantsCommand}
@@ -2360,7 +2361,7 @@ export interface S3Control {
   paginateListCallerAccessGrants(
     args?: ListCallerAccessGrantsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListCallerAccessGrantsCommandOutput>;
+  ): ItemsPaginator<ListCallerAccessGrantsCommandOutput, NonNullable<ListCallerAccessGrantsCommandOutput["CallerAccessGrantsList"]>[number]>;
 
   /**
    * @see {@link ListJobsCommand}

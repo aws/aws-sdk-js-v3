@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   DescribeEngineDefaultClusterParametersCommand,
@@ -17,8 +17,9 @@ export const paginateDescribeEngineDefaultClusterParameters: (
   config: RDSPaginationConfiguration,
   input: DescribeEngineDefaultClusterParametersCommandInput,
   ...rest: any[]
-) => Paginator<DescribeEngineDefaultClusterParametersCommandOutput> = createPaginator<
+) => ItemsPaginator<DescribeEngineDefaultClusterParametersCommandOutput, NonNullable<NonNullable<DescribeEngineDefaultClusterParametersCommandOutput["EngineDefaults"]>["Parameters"]>[number]> = createPaginator<
   RDSPaginationConfiguration,
   DescribeEngineDefaultClusterParametersCommandInput,
-  DescribeEngineDefaultClusterParametersCommandOutput
->(RDSClient, DescribeEngineDefaultClusterParametersCommand, "Marker", "EngineDefaults.Marker", "MaxRecords");
+  DescribeEngineDefaultClusterParametersCommandOutput,
+  NonNullable<NonNullable<DescribeEngineDefaultClusterParametersCommandOutput["EngineDefaults"]>["Parameters"]>[number]
+>(RDSClient, DescribeEngineDefaultClusterParametersCommand, "Marker", "EngineDefaults.Marker", "MaxRecords", "EngineDefaults.Parameters");

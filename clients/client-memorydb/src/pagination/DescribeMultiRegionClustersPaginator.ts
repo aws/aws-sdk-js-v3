@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   DescribeMultiRegionClustersCommand,
@@ -17,8 +17,9 @@ export const paginateDescribeMultiRegionClusters: (
   config: MemoryDBPaginationConfiguration,
   input: DescribeMultiRegionClustersCommandInput,
   ...rest: any[]
-) => Paginator<DescribeMultiRegionClustersCommandOutput> = createPaginator<
+) => ItemsPaginator<DescribeMultiRegionClustersCommandOutput, NonNullable<DescribeMultiRegionClustersCommandOutput["MultiRegionClusters"]>[number]> = createPaginator<
   MemoryDBPaginationConfiguration,
   DescribeMultiRegionClustersCommandInput,
-  DescribeMultiRegionClustersCommandOutput
->(MemoryDBClient, DescribeMultiRegionClustersCommand, "NextToken", "NextToken", "MaxResults");
+  DescribeMultiRegionClustersCommandOutput,
+  NonNullable<DescribeMultiRegionClustersCommandOutput["MultiRegionClusters"]>[number]
+>(MemoryDBClient, DescribeMultiRegionClustersCommand, "NextToken", "NextToken", "MaxResults", "MultiRegionClusters");

@@ -2,9 +2,9 @@
 import { createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
-  Paginator,
 } from "@smithy/types";
 
 import {
@@ -620,7 +620,7 @@ export interface PcaConnectorAd {
   paginateListConnectors(
     args?: ListConnectorsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListConnectorsCommandOutput>;
+  ): ItemsPaginator<ListConnectorsCommandOutput, NonNullable<ListConnectorsCommandOutput["Connectors"]>[number]>;
 
   /**
    * @see {@link ListDirectoryRegistrationsCommand}
@@ -631,7 +631,7 @@ export interface PcaConnectorAd {
   paginateListDirectoryRegistrations(
     args?: ListDirectoryRegistrationsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListDirectoryRegistrationsCommandOutput>;
+  ): ItemsPaginator<ListDirectoryRegistrationsCommandOutput, NonNullable<ListDirectoryRegistrationsCommandOutput["DirectoryRegistrations"]>[number]>;
 
   /**
    * @see {@link ListServicePrincipalNamesCommand}
@@ -642,7 +642,7 @@ export interface PcaConnectorAd {
   paginateListServicePrincipalNames(
     args: ListServicePrincipalNamesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListServicePrincipalNamesCommandOutput>;
+  ): ItemsPaginator<ListServicePrincipalNamesCommandOutput, NonNullable<ListServicePrincipalNamesCommandOutput["ServicePrincipalNames"]>[number]>;
 
   /**
    * @see {@link ListTemplateGroupAccessControlEntriesCommand}
@@ -653,7 +653,7 @@ export interface PcaConnectorAd {
   paginateListTemplateGroupAccessControlEntries(
     args: ListTemplateGroupAccessControlEntriesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListTemplateGroupAccessControlEntriesCommandOutput>;
+  ): ItemsPaginator<ListTemplateGroupAccessControlEntriesCommandOutput, NonNullable<ListTemplateGroupAccessControlEntriesCommandOutput["AccessControlEntries"]>[number]>;
 
   /**
    * @see {@link ListTemplatesCommand}
@@ -664,7 +664,7 @@ export interface PcaConnectorAd {
   paginateListTemplates(
     args: ListTemplatesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListTemplatesCommandOutput>;
+  ): ItemsPaginator<ListTemplatesCommandOutput, NonNullable<ListTemplatesCommandOutput["Templates"]>[number]>;
 }
 
 /**

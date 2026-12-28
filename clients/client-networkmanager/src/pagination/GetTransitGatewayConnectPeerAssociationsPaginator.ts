@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   GetTransitGatewayConnectPeerAssociationsCommand,
@@ -17,8 +17,9 @@ export const paginateGetTransitGatewayConnectPeerAssociations: (
   config: NetworkManagerPaginationConfiguration,
   input: GetTransitGatewayConnectPeerAssociationsCommandInput,
   ...rest: any[]
-) => Paginator<GetTransitGatewayConnectPeerAssociationsCommandOutput> = createPaginator<
+) => ItemsPaginator<GetTransitGatewayConnectPeerAssociationsCommandOutput, NonNullable<GetTransitGatewayConnectPeerAssociationsCommandOutput["TransitGatewayConnectPeerAssociations"]>[number]> = createPaginator<
   NetworkManagerPaginationConfiguration,
   GetTransitGatewayConnectPeerAssociationsCommandInput,
-  GetTransitGatewayConnectPeerAssociationsCommandOutput
->(NetworkManagerClient, GetTransitGatewayConnectPeerAssociationsCommand, "NextToken", "NextToken", "MaxResults");
+  GetTransitGatewayConnectPeerAssociationsCommandOutput,
+  NonNullable<GetTransitGatewayConnectPeerAssociationsCommandOutput["TransitGatewayConnectPeerAssociations"]>[number]
+>(NetworkManagerClient, GetTransitGatewayConnectPeerAssociationsCommand, "NextToken", "NextToken", "MaxResults", "TransitGatewayConnectPeerAssociations");

@@ -2,9 +2,9 @@
 import { type WaiterResult, createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
-  Paginator,
   WaiterConfiguration,
 } from "@smithy/types";
 
@@ -1701,7 +1701,7 @@ export interface EKS {
   paginateDescribeAddonVersions(
     args?: DescribeAddonVersionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeAddonVersionsCommandOutput>;
+  ): ItemsPaginator<DescribeAddonVersionsCommandOutput, NonNullable<DescribeAddonVersionsCommandOutput["addons"]>[number]>;
 
   /**
    * @see {@link DescribeClusterVersionsCommand}
@@ -1712,7 +1712,7 @@ export interface EKS {
   paginateDescribeClusterVersions(
     args?: DescribeClusterVersionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeClusterVersionsCommandOutput>;
+  ): ItemsPaginator<DescribeClusterVersionsCommandOutput, NonNullable<DescribeClusterVersionsCommandOutput["clusterVersions"]>[number]>;
 
   /**
    * @see {@link ListAccessEntriesCommand}
@@ -1723,7 +1723,7 @@ export interface EKS {
   paginateListAccessEntries(
     args: ListAccessEntriesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListAccessEntriesCommandOutput>;
+  ): ItemsPaginator<ListAccessEntriesCommandOutput, NonNullable<ListAccessEntriesCommandOutput["accessEntries"]>[number]>;
 
   /**
    * @see {@link ListAccessPoliciesCommand}
@@ -1734,7 +1734,7 @@ export interface EKS {
   paginateListAccessPolicies(
     args?: ListAccessPoliciesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListAccessPoliciesCommandOutput>;
+  ): ItemsPaginator<ListAccessPoliciesCommandOutput, NonNullable<ListAccessPoliciesCommandOutput["accessPolicies"]>[number]>;
 
   /**
    * @see {@link ListAddonsCommand}
@@ -1745,7 +1745,7 @@ export interface EKS {
   paginateListAddons(
     args: ListAddonsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListAddonsCommandOutput>;
+  ): ItemsPaginator<ListAddonsCommandOutput, NonNullable<ListAddonsCommandOutput["addons"]>[number]>;
 
   /**
    * @see {@link ListAssociatedAccessPoliciesCommand}
@@ -1756,7 +1756,7 @@ export interface EKS {
   paginateListAssociatedAccessPolicies(
     args: ListAssociatedAccessPoliciesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListAssociatedAccessPoliciesCommandOutput>;
+  ): ItemsPaginator<ListAssociatedAccessPoliciesCommandOutput, NonNullable<ListAssociatedAccessPoliciesCommandOutput["associatedAccessPolicies"]>[number]>;
 
   /**
    * @see {@link ListCapabilitiesCommand}
@@ -1767,7 +1767,7 @@ export interface EKS {
   paginateListCapabilities(
     args: ListCapabilitiesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListCapabilitiesCommandOutput>;
+  ): ItemsPaginator<ListCapabilitiesCommandOutput, NonNullable<ListCapabilitiesCommandOutput["capabilities"]>[number]>;
 
   /**
    * @see {@link ListCertificateAuthoritiesCommand}
@@ -1778,7 +1778,7 @@ export interface EKS {
   paginateListCertificateAuthorities(
     args: ListCertificateAuthoritiesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListCertificateAuthoritiesCommandOutput>;
+  ): ItemsPaginator<ListCertificateAuthoritiesCommandOutput, NonNullable<ListCertificateAuthoritiesCommandOutput["certificateAuthorities"]>[number]>;
 
   /**
    * @see {@link ListClustersCommand}
@@ -1789,7 +1789,7 @@ export interface EKS {
   paginateListClusters(
     args?: ListClustersCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListClustersCommandOutput>;
+  ): ItemsPaginator<ListClustersCommandOutput, NonNullable<ListClustersCommandOutput["clusters"]>[number]>;
 
   /**
    * @see {@link ListEksAnywhereSubscriptionsCommand}
@@ -1800,7 +1800,7 @@ export interface EKS {
   paginateListEksAnywhereSubscriptions(
     args?: ListEksAnywhereSubscriptionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListEksAnywhereSubscriptionsCommandOutput>;
+  ): ItemsPaginator<ListEksAnywhereSubscriptionsCommandOutput, NonNullable<ListEksAnywhereSubscriptionsCommandOutput["subscriptions"]>[number]>;
 
   /**
    * @see {@link ListFargateProfilesCommand}
@@ -1811,7 +1811,7 @@ export interface EKS {
   paginateListFargateProfiles(
     args: ListFargateProfilesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListFargateProfilesCommandOutput>;
+  ): ItemsPaginator<ListFargateProfilesCommandOutput, NonNullable<ListFargateProfilesCommandOutput["fargateProfileNames"]>[number]>;
 
   /**
    * @see {@link ListIdentityProviderConfigsCommand}
@@ -1822,7 +1822,7 @@ export interface EKS {
   paginateListIdentityProviderConfigs(
     args: ListIdentityProviderConfigsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListIdentityProviderConfigsCommandOutput>;
+  ): ItemsPaginator<ListIdentityProviderConfigsCommandOutput, NonNullable<ListIdentityProviderConfigsCommandOutput["identityProviderConfigs"]>[number]>;
 
   /**
    * @see {@link ListInsightsCommand}
@@ -1833,7 +1833,7 @@ export interface EKS {
   paginateListInsights(
     args: ListInsightsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListInsightsCommandOutput>;
+  ): ItemsPaginator<ListInsightsCommandOutput, NonNullable<ListInsightsCommandOutput["insights"]>[number]>;
 
   /**
    * @see {@link ListNodegroupsCommand}
@@ -1844,7 +1844,7 @@ export interface EKS {
   paginateListNodegroups(
     args: ListNodegroupsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListNodegroupsCommandOutput>;
+  ): ItemsPaginator<ListNodegroupsCommandOutput, NonNullable<ListNodegroupsCommandOutput["nodegroups"]>[number]>;
 
   /**
    * @see {@link ListPodIdentityAssociationsCommand}
@@ -1855,7 +1855,7 @@ export interface EKS {
   paginateListPodIdentityAssociations(
     args: ListPodIdentityAssociationsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListPodIdentityAssociationsCommandOutput>;
+  ): ItemsPaginator<ListPodIdentityAssociationsCommandOutput, NonNullable<ListPodIdentityAssociationsCommandOutput["associations"]>[number]>;
 
   /**
    * @see {@link ListUpdatesCommand}
@@ -1866,7 +1866,7 @@ export interface EKS {
   paginateListUpdates(
     args: ListUpdatesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListUpdatesCommandOutput>;
+  ): ItemsPaginator<ListUpdatesCommandOutput, NonNullable<ListUpdatesCommandOutput["updateIds"]>[number]>;
 
   /**
    * @see {@link DescribeAddonCommand}

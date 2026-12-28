@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   DescribeImageScanFindingsCommand,
@@ -17,8 +17,9 @@ export const paginateDescribeImageScanFindings: (
   config: ECRPUBLICPaginationConfiguration,
   input: DescribeImageScanFindingsCommandInput,
   ...rest: any[]
-) => Paginator<DescribeImageScanFindingsCommandOutput> = createPaginator<
+) => ItemsPaginator<DescribeImageScanFindingsCommandOutput, NonNullable<NonNullable<DescribeImageScanFindingsCommandOutput["imageScanFindings"]>["findings"]>[number]> = createPaginator<
   ECRPUBLICPaginationConfiguration,
   DescribeImageScanFindingsCommandInput,
-  DescribeImageScanFindingsCommandOutput
->(ECRPUBLICClient, DescribeImageScanFindingsCommand, "nextToken", "nextToken", "maxResults");
+  DescribeImageScanFindingsCommandOutput,
+  NonNullable<NonNullable<DescribeImageScanFindingsCommandOutput["imageScanFindings"]>["findings"]>[number]
+>(ECRPUBLICClient, DescribeImageScanFindingsCommand, "nextToken", "nextToken", "maxResults", "imageScanFindings.findings");

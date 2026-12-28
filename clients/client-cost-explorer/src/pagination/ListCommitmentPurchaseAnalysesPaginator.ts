@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListCommitmentPurchaseAnalysesCommand,
@@ -17,8 +17,9 @@ export const paginateListCommitmentPurchaseAnalyses: (
   config: CostExplorerPaginationConfiguration,
   input: ListCommitmentPurchaseAnalysesCommandInput,
   ...rest: any[]
-) => Paginator<ListCommitmentPurchaseAnalysesCommandOutput> = createPaginator<
+) => ItemsPaginator<ListCommitmentPurchaseAnalysesCommandOutput, NonNullable<ListCommitmentPurchaseAnalysesCommandOutput["AnalysisSummaryList"]>[number]> = createPaginator<
   CostExplorerPaginationConfiguration,
   ListCommitmentPurchaseAnalysesCommandInput,
-  ListCommitmentPurchaseAnalysesCommandOutput
->(CostExplorerClient, ListCommitmentPurchaseAnalysesCommand, "NextPageToken", "NextPageToken", "PageSize");
+  ListCommitmentPurchaseAnalysesCommandOutput,
+  NonNullable<ListCommitmentPurchaseAnalysesCommandOutput["AnalysisSummaryList"]>[number]
+>(CostExplorerClient, ListCommitmentPurchaseAnalysesCommand, "NextPageToken", "NextPageToken", "PageSize", "AnalysisSummaryList");

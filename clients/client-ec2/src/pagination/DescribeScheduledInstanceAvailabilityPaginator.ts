@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   DescribeScheduledInstanceAvailabilityCommand,
@@ -17,8 +17,9 @@ export const paginateDescribeScheduledInstanceAvailability: (
   config: EC2PaginationConfiguration,
   input: DescribeScheduledInstanceAvailabilityCommandInput,
   ...rest: any[]
-) => Paginator<DescribeScheduledInstanceAvailabilityCommandOutput> = createPaginator<
+) => ItemsPaginator<DescribeScheduledInstanceAvailabilityCommandOutput, NonNullable<DescribeScheduledInstanceAvailabilityCommandOutput["ScheduledInstanceAvailabilitySet"]>[number]> = createPaginator<
   EC2PaginationConfiguration,
   DescribeScheduledInstanceAvailabilityCommandInput,
-  DescribeScheduledInstanceAvailabilityCommandOutput
->(EC2Client, DescribeScheduledInstanceAvailabilityCommand, "NextToken", "NextToken", "MaxResults");
+  DescribeScheduledInstanceAvailabilityCommandOutput,
+  NonNullable<DescribeScheduledInstanceAvailabilityCommandOutput["ScheduledInstanceAvailabilitySet"]>[number]
+>(EC2Client, DescribeScheduledInstanceAvailabilityCommand, "NextToken", "NextToken", "MaxResults", "ScheduledInstanceAvailabilitySet");

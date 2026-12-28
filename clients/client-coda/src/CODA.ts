@@ -2,9 +2,9 @@
 import { createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
-  Paginator,
 } from "@smithy/types";
 
 import { CODAClient } from "./CODAClient";
@@ -900,7 +900,7 @@ export interface CODA {
   paginateListAccessGroups(
     args?: ListAccessGroupsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListAccessGroupsCommandOutput>;
+  ): ItemsPaginator<ListAccessGroupsCommandOutput, NonNullable<ListAccessGroupsCommandOutput["AccessGroups"]>[number]>;
 
   /**
    * @see {@link ListCapabilitiesCommand}
@@ -911,7 +911,7 @@ export interface CODA {
   paginateListCapabilities(
     args: ListCapabilitiesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListCapabilitiesCommandOutput>;
+  ): ItemsPaginator<ListCapabilitiesCommandOutput, NonNullable<ListCapabilitiesCommandOutput["Capabilities"]>[number]>;
 
   /**
    * @see {@link ListCapabilityGrantsCommand}
@@ -922,7 +922,7 @@ export interface CODA {
   paginateListCapabilityGrants(
     args?: ListCapabilityGrantsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListCapabilityGrantsCommandOutput>;
+  ): ItemsPaginator<ListCapabilityGrantsCommandOutput, NonNullable<ListCapabilityGrantsCommandOutput["CapabilityGrants"]>[number]>;
 
   /**
    * @see {@link ListDelegationsCommand}
@@ -933,7 +933,7 @@ export interface CODA {
   paginateListDelegations(
     args?: ListDelegationsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListDelegationsCommandOutput>;
+  ): ItemsPaginator<ListDelegationsCommandOutput, NonNullable<ListDelegationsCommandOutput["Delegations"]>[number]>;
 
   /**
    * @see {@link ListLinkedAccountsCommand}
@@ -944,7 +944,7 @@ export interface CODA {
   paginateListLinkedAccounts(
     args?: ListLinkedAccountsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListLinkedAccountsCommandOutput>;
+  ): ItemsPaginator<ListLinkedAccountsCommandOutput, NonNullable<ListLinkedAccountsCommandOutput["LinkedAccounts"]>[number]>;
 
   /**
    * @see {@link ListPackagesCommand}
@@ -955,7 +955,7 @@ export interface CODA {
   paginateListPackages(
     args?: ListPackagesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListPackagesCommandOutput>;
+  ): ItemsPaginator<ListPackagesCommandOutput, NonNullable<ListPackagesCommandOutput["Packages"]>[number]>;
 }
 
 /**

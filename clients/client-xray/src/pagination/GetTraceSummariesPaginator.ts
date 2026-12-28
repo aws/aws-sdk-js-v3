@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   GetTraceSummariesCommand,
@@ -17,8 +17,9 @@ export const paginateGetTraceSummaries: (
   config: XRayPaginationConfiguration,
   input: GetTraceSummariesCommandInput,
   ...rest: any[]
-) => Paginator<GetTraceSummariesCommandOutput> = createPaginator<
+) => ItemsPaginator<GetTraceSummariesCommandOutput, NonNullable<GetTraceSummariesCommandOutput["TraceSummaries"]>[number]> = createPaginator<
   XRayPaginationConfiguration,
   GetTraceSummariesCommandInput,
-  GetTraceSummariesCommandOutput
->(XRayClient, GetTraceSummariesCommand, "NextToken", "NextToken", "");
+  GetTraceSummariesCommandOutput,
+  NonNullable<GetTraceSummariesCommandOutput["TraceSummaries"]>[number]
+>(XRayClient, GetTraceSummariesCommand, "NextToken", "NextToken", "", "TraceSummaries");

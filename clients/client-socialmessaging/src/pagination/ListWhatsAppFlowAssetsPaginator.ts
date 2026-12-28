@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListWhatsAppFlowAssetsCommand,
@@ -17,8 +17,9 @@ export const paginateListWhatsAppFlowAssets: (
   config: SocialMessagingPaginationConfiguration,
   input: ListWhatsAppFlowAssetsCommandInput,
   ...rest: any[]
-) => Paginator<ListWhatsAppFlowAssetsCommandOutput> = createPaginator<
+) => ItemsPaginator<ListWhatsAppFlowAssetsCommandOutput, NonNullable<ListWhatsAppFlowAssetsCommandOutput["flowAssets"]>[number]> = createPaginator<
   SocialMessagingPaginationConfiguration,
   ListWhatsAppFlowAssetsCommandInput,
-  ListWhatsAppFlowAssetsCommandOutput
->(SocialMessagingClient, ListWhatsAppFlowAssetsCommand, "nextToken", "nextToken", "maxResults");
+  ListWhatsAppFlowAssetsCommandOutput,
+  NonNullable<ListWhatsAppFlowAssetsCommandOutput["flowAssets"]>[number]
+>(SocialMessagingClient, ListWhatsAppFlowAssetsCommand, "nextToken", "nextToken", "maxResults", "flowAssets");

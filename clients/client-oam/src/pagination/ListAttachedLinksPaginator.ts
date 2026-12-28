@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListAttachedLinksCommand,
@@ -17,8 +17,9 @@ export const paginateListAttachedLinks: (
   config: OAMPaginationConfiguration,
   input: ListAttachedLinksCommandInput,
   ...rest: any[]
-) => Paginator<ListAttachedLinksCommandOutput> = createPaginator<
+) => ItemsPaginator<ListAttachedLinksCommandOutput, NonNullable<ListAttachedLinksCommandOutput["Items"]>[number]> = createPaginator<
   OAMPaginationConfiguration,
   ListAttachedLinksCommandInput,
-  ListAttachedLinksCommandOutput
->(OAMClient, ListAttachedLinksCommand, "NextToken", "NextToken", "MaxResults");
+  ListAttachedLinksCommandOutput,
+  NonNullable<ListAttachedLinksCommandOutput["Items"]>[number]
+>(OAMClient, ListAttachedLinksCommand, "NextToken", "NextToken", "MaxResults", "Items");

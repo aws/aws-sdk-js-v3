@@ -2,9 +2,9 @@
 import { createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
-  Paginator,
 } from "@smithy/types";
 
 import {
@@ -594,7 +594,7 @@ export interface LambdaMicrovms {
   paginateListManagedMicrovmImages(
     args?: ListManagedMicrovmImagesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListManagedMicrovmImagesCommandOutput>;
+  ): ItemsPaginator<ListManagedMicrovmImagesCommandOutput, NonNullable<ListManagedMicrovmImagesCommandOutput["items"]>[number]>;
 
   /**
    * @see {@link ListManagedMicrovmImageVersionsCommand}
@@ -605,7 +605,7 @@ export interface LambdaMicrovms {
   paginateListManagedMicrovmImageVersions(
     args: ListManagedMicrovmImageVersionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListManagedMicrovmImageVersionsCommandOutput>;
+  ): ItemsPaginator<ListManagedMicrovmImageVersionsCommandOutput, NonNullable<ListManagedMicrovmImageVersionsCommandOutput["items"]>[number]>;
 
   /**
    * @see {@link ListMicrovmImageBuildsCommand}
@@ -616,7 +616,7 @@ export interface LambdaMicrovms {
   paginateListMicrovmImageBuilds(
     args: ListMicrovmImageBuildsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListMicrovmImageBuildsCommandOutput>;
+  ): ItemsPaginator<ListMicrovmImageBuildsCommandOutput, NonNullable<ListMicrovmImageBuildsCommandOutput["items"]>[number]>;
 
   /**
    * @see {@link ListMicrovmImagesCommand}
@@ -627,7 +627,7 @@ export interface LambdaMicrovms {
   paginateListMicrovmImages(
     args?: ListMicrovmImagesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListMicrovmImagesCommandOutput>;
+  ): ItemsPaginator<ListMicrovmImagesCommandOutput, NonNullable<ListMicrovmImagesCommandOutput["items"]>[number]>;
 
   /**
    * @see {@link ListMicrovmImageVersionsCommand}
@@ -638,7 +638,7 @@ export interface LambdaMicrovms {
   paginateListMicrovmImageVersions(
     args: ListMicrovmImageVersionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListMicrovmImageVersionsCommandOutput>;
+  ): ItemsPaginator<ListMicrovmImageVersionsCommandOutput, NonNullable<ListMicrovmImageVersionsCommandOutput["items"]>[number]>;
 
   /**
    * @see {@link ListMicrovmsCommand}
@@ -649,7 +649,7 @@ export interface LambdaMicrovms {
   paginateListMicrovms(
     args?: ListMicrovmsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListMicrovmsCommandOutput>;
+  ): ItemsPaginator<ListMicrovmsCommandOutput, NonNullable<ListMicrovmsCommandOutput["items"]>[number]>;
 }
 
 /**

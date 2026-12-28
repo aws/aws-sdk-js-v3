@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import { BedrockClient } from "../BedrockClient";
 import {
@@ -17,8 +17,9 @@ export const paginateListPromptRouters: (
   config: BedrockPaginationConfiguration,
   input: ListPromptRoutersCommandInput,
   ...rest: any[]
-) => Paginator<ListPromptRoutersCommandOutput> = createPaginator<
+) => ItemsPaginator<ListPromptRoutersCommandOutput, NonNullable<ListPromptRoutersCommandOutput["promptRouterSummaries"]>[number]> = createPaginator<
   BedrockPaginationConfiguration,
   ListPromptRoutersCommandInput,
-  ListPromptRoutersCommandOutput
->(BedrockClient, ListPromptRoutersCommand, "nextToken", "nextToken", "maxResults");
+  ListPromptRoutersCommandOutput,
+  NonNullable<ListPromptRoutersCommandOutput["promptRouterSummaries"]>[number]
+>(BedrockClient, ListPromptRoutersCommand, "nextToken", "nextToken", "maxResults", "promptRouterSummaries");

@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import { ListRulesCommand, ListRulesCommandInput, ListRulesCommandOutput } from "../commands/ListRulesCommand";
 import { RbinClient } from "../RbinClient";
@@ -13,8 +13,9 @@ export const paginateListRules: (
   config: RbinPaginationConfiguration,
   input: ListRulesCommandInput,
   ...rest: any[]
-) => Paginator<ListRulesCommandOutput> = createPaginator<
+) => ItemsPaginator<ListRulesCommandOutput, NonNullable<ListRulesCommandOutput["Rules"]>[number]> = createPaginator<
   RbinPaginationConfiguration,
   ListRulesCommandInput,
-  ListRulesCommandOutput
->(RbinClient, ListRulesCommand, "NextToken", "NextToken", "MaxResults");
+  ListRulesCommandOutput,
+  NonNullable<ListRulesCommandOutput["Rules"]>[number]
+>(RbinClient, ListRulesCommand, "NextToken", "NextToken", "MaxResults", "Rules");

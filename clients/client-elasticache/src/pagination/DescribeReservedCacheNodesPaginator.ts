@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   DescribeReservedCacheNodesCommand,
@@ -17,8 +17,9 @@ export const paginateDescribeReservedCacheNodes: (
   config: ElastiCachePaginationConfiguration,
   input: DescribeReservedCacheNodesCommandInput,
   ...rest: any[]
-) => Paginator<DescribeReservedCacheNodesCommandOutput> = createPaginator<
+) => ItemsPaginator<DescribeReservedCacheNodesCommandOutput, NonNullable<DescribeReservedCacheNodesCommandOutput["ReservedCacheNodes"]>[number]> = createPaginator<
   ElastiCachePaginationConfiguration,
   DescribeReservedCacheNodesCommandInput,
-  DescribeReservedCacheNodesCommandOutput
->(ElastiCacheClient, DescribeReservedCacheNodesCommand, "Marker", "Marker", "MaxRecords");
+  DescribeReservedCacheNodesCommandOutput,
+  NonNullable<DescribeReservedCacheNodesCommandOutput["ReservedCacheNodes"]>[number]
+>(ElastiCacheClient, DescribeReservedCacheNodesCommand, "Marker", "Marker", "MaxRecords", "ReservedCacheNodes");

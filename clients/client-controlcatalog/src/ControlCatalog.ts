@@ -2,9 +2,9 @@
 import { createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
-  Paginator,
 } from "@smithy/types";
 
 import {
@@ -184,7 +184,7 @@ export interface ControlCatalog {
   paginateListCommonControls(
     args?: ListCommonControlsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListCommonControlsCommandOutput>;
+  ): ItemsPaginator<ListCommonControlsCommandOutput, NonNullable<ListCommonControlsCommandOutput["CommonControls"]>[number]>;
 
   /**
    * @see {@link ListControlMappingsCommand}
@@ -195,7 +195,7 @@ export interface ControlCatalog {
   paginateListControlMappings(
     args?: ListControlMappingsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListControlMappingsCommandOutput>;
+  ): ItemsPaginator<ListControlMappingsCommandOutput, NonNullable<ListControlMappingsCommandOutput["ControlMappings"]>[number]>;
 
   /**
    * @see {@link ListControlsCommand}
@@ -206,7 +206,7 @@ export interface ControlCatalog {
   paginateListControls(
     args?: ListControlsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListControlsCommandOutput>;
+  ): ItemsPaginator<ListControlsCommandOutput, NonNullable<ListControlsCommandOutput["Controls"]>[number]>;
 
   /**
    * @see {@link ListDomainsCommand}
@@ -217,7 +217,7 @@ export interface ControlCatalog {
   paginateListDomains(
     args?: ListDomainsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListDomainsCommandOutput>;
+  ): ItemsPaginator<ListDomainsCommandOutput, NonNullable<ListDomainsCommandOutput["Domains"]>[number]>;
 
   /**
    * @see {@link ListObjectivesCommand}
@@ -228,7 +228,7 @@ export interface ControlCatalog {
   paginateListObjectives(
     args?: ListObjectivesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListObjectivesCommandOutput>;
+  ): ItemsPaginator<ListObjectivesCommandOutput, NonNullable<ListObjectivesCommandOutput["Objectives"]>[number]>;
 }
 
 /**

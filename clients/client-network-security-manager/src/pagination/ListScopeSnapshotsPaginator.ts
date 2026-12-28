@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListScopeSnapshotsCommand,
@@ -17,8 +17,9 @@ export const paginateListScopeSnapshots: (
   config: NetworkSecurityManagerPaginationConfiguration,
   input: ListScopeSnapshotsCommandInput,
   ...rest: any[]
-) => Paginator<ListScopeSnapshotsCommandOutput> = createPaginator<
+) => ItemsPaginator<ListScopeSnapshotsCommandOutput, NonNullable<ListScopeSnapshotsCommandOutput["snapshots"]>[number]> = createPaginator<
   NetworkSecurityManagerPaginationConfiguration,
   ListScopeSnapshotsCommandInput,
-  ListScopeSnapshotsCommandOutput
->(NetworkSecurityManagerClient, ListScopeSnapshotsCommand, "nextToken", "nextToken", "maxResults");
+  ListScopeSnapshotsCommandOutput,
+  NonNullable<ListScopeSnapshotsCommandOutput["snapshots"]>[number]
+>(NetworkSecurityManagerClient, ListScopeSnapshotsCommand, "nextToken", "nextToken", "maxResults", "snapshots");

@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   DescribeAccountAttributesCommand,
@@ -17,8 +17,9 @@ export const paginateDescribeAccountAttributes: (
   config: PinpointSMSVoiceV2PaginationConfiguration,
   input: DescribeAccountAttributesCommandInput,
   ...rest: any[]
-) => Paginator<DescribeAccountAttributesCommandOutput> = createPaginator<
+) => ItemsPaginator<DescribeAccountAttributesCommandOutput, NonNullable<DescribeAccountAttributesCommandOutput["AccountAttributes"]>[number]> = createPaginator<
   PinpointSMSVoiceV2PaginationConfiguration,
   DescribeAccountAttributesCommandInput,
-  DescribeAccountAttributesCommandOutput
->(PinpointSMSVoiceV2Client, DescribeAccountAttributesCommand, "NextToken", "NextToken", "MaxResults");
+  DescribeAccountAttributesCommandOutput,
+  NonNullable<DescribeAccountAttributesCommandOutput["AccountAttributes"]>[number]
+>(PinpointSMSVoiceV2Client, DescribeAccountAttributesCommand, "NextToken", "NextToken", "MaxResults", "AccountAttributes");

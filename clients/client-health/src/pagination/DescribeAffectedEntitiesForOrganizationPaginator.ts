@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   DescribeAffectedEntitiesForOrganizationCommand,
@@ -17,8 +17,9 @@ export const paginateDescribeAffectedEntitiesForOrganization: (
   config: HealthPaginationConfiguration,
   input: DescribeAffectedEntitiesForOrganizationCommandInput,
   ...rest: any[]
-) => Paginator<DescribeAffectedEntitiesForOrganizationCommandOutput> = createPaginator<
+) => ItemsPaginator<DescribeAffectedEntitiesForOrganizationCommandOutput, NonNullable<DescribeAffectedEntitiesForOrganizationCommandOutput["entities"]>[number]> = createPaginator<
   HealthPaginationConfiguration,
   DescribeAffectedEntitiesForOrganizationCommandInput,
-  DescribeAffectedEntitiesForOrganizationCommandOutput
->(HealthClient, DescribeAffectedEntitiesForOrganizationCommand, "nextToken", "nextToken", "maxResults");
+  DescribeAffectedEntitiesForOrganizationCommandOutput,
+  NonNullable<DescribeAffectedEntitiesForOrganizationCommandOutput["entities"]>[number]
+>(HealthClient, DescribeAffectedEntitiesForOrganizationCommand, "nextToken", "nextToken", "maxResults", "entities");

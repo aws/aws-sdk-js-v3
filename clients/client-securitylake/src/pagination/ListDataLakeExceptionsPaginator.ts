@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListDataLakeExceptionsCommand,
@@ -17,8 +17,9 @@ export const paginateListDataLakeExceptions: (
   config: SecurityLakePaginationConfiguration,
   input: ListDataLakeExceptionsCommandInput,
   ...rest: any[]
-) => Paginator<ListDataLakeExceptionsCommandOutput> = createPaginator<
+) => ItemsPaginator<ListDataLakeExceptionsCommandOutput, NonNullable<ListDataLakeExceptionsCommandOutput["exceptions"]>[number]> = createPaginator<
   SecurityLakePaginationConfiguration,
   ListDataLakeExceptionsCommandInput,
-  ListDataLakeExceptionsCommandOutput
->(SecurityLakeClient, ListDataLakeExceptionsCommand, "nextToken", "nextToken", "maxResults");
+  ListDataLakeExceptionsCommandOutput,
+  NonNullable<ListDataLakeExceptionsCommandOutput["exceptions"]>[number]
+>(SecurityLakeClient, ListDataLakeExceptionsCommand, "nextToken", "nextToken", "maxResults", "exceptions");

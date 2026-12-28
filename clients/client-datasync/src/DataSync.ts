@@ -2,9 +2,9 @@
 import { createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
-  Paginator,
 } from "@smithy/types";
 
 import {
@@ -1260,7 +1260,7 @@ export interface DataSync {
   paginateListAgents(
     args?: ListAgentsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListAgentsCommandOutput>;
+  ): ItemsPaginator<ListAgentsCommandOutput, NonNullable<ListAgentsCommandOutput["Agents"]>[number]>;
 
   /**
    * @see {@link ListLocationsCommand}
@@ -1271,7 +1271,7 @@ export interface DataSync {
   paginateListLocations(
     args?: ListLocationsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListLocationsCommandOutput>;
+  ): ItemsPaginator<ListLocationsCommandOutput, NonNullable<ListLocationsCommandOutput["Locations"]>[number]>;
 
   /**
    * @see {@link ListTagsForResourceCommand}
@@ -1282,7 +1282,7 @@ export interface DataSync {
   paginateListTagsForResource(
     args: ListTagsForResourceCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListTagsForResourceCommandOutput>;
+  ): ItemsPaginator<ListTagsForResourceCommandOutput, NonNullable<ListTagsForResourceCommandOutput["Tags"]>[number]>;
 
   /**
    * @see {@link ListTaskExecutionsCommand}
@@ -1293,7 +1293,7 @@ export interface DataSync {
   paginateListTaskExecutions(
     args?: ListTaskExecutionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListTaskExecutionsCommandOutput>;
+  ): ItemsPaginator<ListTaskExecutionsCommandOutput, NonNullable<ListTaskExecutionsCommandOutput["TaskExecutions"]>[number]>;
 
   /**
    * @see {@link ListTasksCommand}
@@ -1304,7 +1304,7 @@ export interface DataSync {
   paginateListTasks(
     args?: ListTasksCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListTasksCommandOutput>;
+  ): ItemsPaginator<ListTasksCommandOutput, NonNullable<ListTasksCommandOutput["Tasks"]>[number]>;
 }
 
 /**

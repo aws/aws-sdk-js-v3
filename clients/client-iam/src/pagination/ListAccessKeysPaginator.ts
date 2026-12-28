@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListAccessKeysCommand,
@@ -17,8 +17,9 @@ export const paginateListAccessKeys: (
   config: IAMPaginationConfiguration,
   input: ListAccessKeysCommandInput,
   ...rest: any[]
-) => Paginator<ListAccessKeysCommandOutput> = createPaginator<
+) => ItemsPaginator<ListAccessKeysCommandOutput, NonNullable<ListAccessKeysCommandOutput["AccessKeyMetadata"]>[number]> = createPaginator<
   IAMPaginationConfiguration,
   ListAccessKeysCommandInput,
-  ListAccessKeysCommandOutput
->(IAMClient, ListAccessKeysCommand, "Marker", "Marker", "MaxItems");
+  ListAccessKeysCommandOutput,
+  NonNullable<ListAccessKeysCommandOutput["AccessKeyMetadata"]>[number]
+>(IAMClient, ListAccessKeysCommand, "Marker", "Marker", "MaxItems", "AccessKeyMetadata");

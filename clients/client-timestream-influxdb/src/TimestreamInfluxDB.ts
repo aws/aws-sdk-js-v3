@@ -2,9 +2,9 @@
 import { createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
-  Paginator,
 } from "@smithy/types";
 
 import {
@@ -597,7 +597,7 @@ export interface TimestreamInfluxDB {
   paginateListDbBackups(
     args?: ListDbBackupsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListDbBackupsCommandOutput>;
+  ): ItemsPaginator<ListDbBackupsCommandOutput, NonNullable<ListDbBackupsCommandOutput["items"]>[number]>;
 
   /**
    * @see {@link ListDbClustersCommand}
@@ -608,7 +608,7 @@ export interface TimestreamInfluxDB {
   paginateListDbClusters(
     args?: ListDbClustersCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListDbClustersCommandOutput>;
+  ): ItemsPaginator<ListDbClustersCommandOutput, NonNullable<ListDbClustersCommandOutput["items"]>[number]>;
 
   /**
    * @see {@link ListDbInstancesCommand}
@@ -619,7 +619,7 @@ export interface TimestreamInfluxDB {
   paginateListDbInstances(
     args?: ListDbInstancesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListDbInstancesCommandOutput>;
+  ): ItemsPaginator<ListDbInstancesCommandOutput, NonNullable<ListDbInstancesCommandOutput["items"]>[number]>;
 
   /**
    * @see {@link ListDbInstancesForClusterCommand}
@@ -630,7 +630,7 @@ export interface TimestreamInfluxDB {
   paginateListDbInstancesForCluster(
     args: ListDbInstancesForClusterCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListDbInstancesForClusterCommandOutput>;
+  ): ItemsPaginator<ListDbInstancesForClusterCommandOutput, NonNullable<ListDbInstancesForClusterCommandOutput["items"]>[number]>;
 
   /**
    * @see {@link ListDbParameterGroupsCommand}
@@ -641,7 +641,7 @@ export interface TimestreamInfluxDB {
   paginateListDbParameterGroups(
     args?: ListDbParameterGroupsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListDbParameterGroupsCommandOutput>;
+  ): ItemsPaginator<ListDbParameterGroupsCommandOutput, NonNullable<ListDbParameterGroupsCommandOutput["items"]>[number]>;
 }
 
 /**

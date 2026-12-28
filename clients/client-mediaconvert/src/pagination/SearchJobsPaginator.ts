@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import { SearchJobsCommand, SearchJobsCommandInput, SearchJobsCommandOutput } from "../commands/SearchJobsCommand";
 import { MediaConvertClient } from "../MediaConvertClient";
@@ -13,8 +13,9 @@ export const paginateSearchJobs: (
   config: MediaConvertPaginationConfiguration,
   input: SearchJobsCommandInput,
   ...rest: any[]
-) => Paginator<SearchJobsCommandOutput> = createPaginator<
+) => ItemsPaginator<SearchJobsCommandOutput, NonNullable<SearchJobsCommandOutput["Jobs"]>[number]> = createPaginator<
   MediaConvertPaginationConfiguration,
   SearchJobsCommandInput,
-  SearchJobsCommandOutput
->(MediaConvertClient, SearchJobsCommand, "NextToken", "NextToken", "MaxResults");
+  SearchJobsCommandOutput,
+  NonNullable<SearchJobsCommandOutput["Jobs"]>[number]
+>(MediaConvertClient, SearchJobsCommand, "NextToken", "NextToken", "MaxResults", "Jobs");

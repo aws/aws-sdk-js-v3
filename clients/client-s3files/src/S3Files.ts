@@ -2,9 +2,9 @@
 import { createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
-  Paginator,
 } from "@smithy/types";
 
 import {
@@ -547,7 +547,7 @@ export interface S3Files {
   paginateListAccessPoints(
     args: ListAccessPointsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListAccessPointsCommandOutput>;
+  ): ItemsPaginator<ListAccessPointsCommandOutput, NonNullable<ListAccessPointsCommandOutput["accessPoints"]>[number]>;
 
   /**
    * @see {@link ListFileSystemsCommand}
@@ -558,7 +558,7 @@ export interface S3Files {
   paginateListFileSystems(
     args?: ListFileSystemsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListFileSystemsCommandOutput>;
+  ): ItemsPaginator<ListFileSystemsCommandOutput, NonNullable<ListFileSystemsCommandOutput["fileSystems"]>[number]>;
 
   /**
    * @see {@link ListMountTargetsCommand}
@@ -569,7 +569,7 @@ export interface S3Files {
   paginateListMountTargets(
     args?: ListMountTargetsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListMountTargetsCommandOutput>;
+  ): ItemsPaginator<ListMountTargetsCommandOutput, NonNullable<ListMountTargetsCommandOutput["mountTargets"]>[number]>;
 
   /**
    * @see {@link ListTagsForResourceCommand}
@@ -580,7 +580,7 @@ export interface S3Files {
   paginateListTagsForResource(
     args: ListTagsForResourceCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListTagsForResourceCommandOutput>;
+  ): ItemsPaginator<ListTagsForResourceCommandOutput, NonNullable<ListTagsForResourceCommandOutput["tags"]>[number]>;
 }
 
 /**

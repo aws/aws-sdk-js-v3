@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   SearchUserHierarchyGroupsCommand,
@@ -17,8 +17,9 @@ export const paginateSearchUserHierarchyGroups: (
   config: ConnectPaginationConfiguration,
   input: SearchUserHierarchyGroupsCommandInput,
   ...rest: any[]
-) => Paginator<SearchUserHierarchyGroupsCommandOutput> = createPaginator<
+) => ItemsPaginator<SearchUserHierarchyGroupsCommandOutput, NonNullable<SearchUserHierarchyGroupsCommandOutput["UserHierarchyGroups"]>[number]> = createPaginator<
   ConnectPaginationConfiguration,
   SearchUserHierarchyGroupsCommandInput,
-  SearchUserHierarchyGroupsCommandOutput
->(ConnectClient, SearchUserHierarchyGroupsCommand, "NextToken", "NextToken", "MaxResults");
+  SearchUserHierarchyGroupsCommandOutput,
+  NonNullable<SearchUserHierarchyGroupsCommandOutput["UserHierarchyGroups"]>[number]
+>(ConnectClient, SearchUserHierarchyGroupsCommand, "NextToken", "NextToken", "MaxResults", "UserHierarchyGroups");

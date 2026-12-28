@@ -2,9 +2,9 @@
 import { type WaiterResult, createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
-  Paginator,
   WaiterConfiguration,
 } from "@smithy/types";
 
@@ -711,7 +711,7 @@ export interface ElasticLoadBalancing {
   paginateDescribeLoadBalancers(
     args?: DescribeLoadBalancersCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeLoadBalancersCommandOutput>;
+  ): ItemsPaginator<DescribeLoadBalancersCommandOutput, NonNullable<DescribeLoadBalancersCommandOutput["LoadBalancerDescriptions"]>[number]>;
 
   /**
    * @see {@link DescribeInstanceHealthCommand}

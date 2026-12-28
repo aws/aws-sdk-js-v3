@@ -2,9 +2,9 @@
 import { createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
-  Paginator,
 } from "@smithy/types";
 
 import {
@@ -253,7 +253,7 @@ export interface ResourceGroupsTaggingAPI {
   paginateGetComplianceSummary(
     args?: GetComplianceSummaryCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<GetComplianceSummaryCommandOutput>;
+  ): ItemsPaginator<GetComplianceSummaryCommandOutput, NonNullable<GetComplianceSummaryCommandOutput["SummaryList"]>[number]>;
 
   /**
    * @see {@link GetResourcesCommand}
@@ -264,7 +264,7 @@ export interface ResourceGroupsTaggingAPI {
   paginateGetResources(
     args?: GetResourcesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<GetResourcesCommandOutput>;
+  ): ItemsPaginator<GetResourcesCommandOutput, NonNullable<GetResourcesCommandOutput["ResourceTagMappingList"]>[number]>;
 
   /**
    * @see {@link GetTagKeysCommand}
@@ -275,7 +275,7 @@ export interface ResourceGroupsTaggingAPI {
   paginateGetTagKeys(
     args?: GetTagKeysCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<GetTagKeysCommandOutput>;
+  ): ItemsPaginator<GetTagKeysCommandOutput, NonNullable<GetTagKeysCommandOutput["TagKeys"]>[number]>;
 
   /**
    * @see {@link GetTagValuesCommand}
@@ -286,7 +286,7 @@ export interface ResourceGroupsTaggingAPI {
   paginateGetTagValues(
     args: GetTagValuesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<GetTagValuesCommandOutput>;
+  ): ItemsPaginator<GetTagValuesCommandOutput, NonNullable<GetTagValuesCommandOutput["TagValues"]>[number]>;
 
   /**
    * @see {@link ListRequiredTagsCommand}
@@ -297,7 +297,7 @@ export interface ResourceGroupsTaggingAPI {
   paginateListRequiredTags(
     args?: ListRequiredTagsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListRequiredTagsCommandOutput>;
+  ): ItemsPaginator<ListRequiredTagsCommandOutput, NonNullable<ListRequiredTagsCommandOutput["RequiredTags"]>[number]>;
 }
 
 /**

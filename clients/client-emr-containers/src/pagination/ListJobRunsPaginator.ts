@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import { ListJobRunsCommand, ListJobRunsCommandInput, ListJobRunsCommandOutput } from "../commands/ListJobRunsCommand";
 import { EMRContainersClient } from "../EMRContainersClient";
@@ -13,8 +13,9 @@ export const paginateListJobRuns: (
   config: EMRContainersPaginationConfiguration,
   input: ListJobRunsCommandInput,
   ...rest: any[]
-) => Paginator<ListJobRunsCommandOutput> = createPaginator<
+) => ItemsPaginator<ListJobRunsCommandOutput, NonNullable<ListJobRunsCommandOutput["jobRuns"]>[number]> = createPaginator<
   EMRContainersPaginationConfiguration,
   ListJobRunsCommandInput,
-  ListJobRunsCommandOutput
->(EMRContainersClient, ListJobRunsCommand, "nextToken", "nextToken", "maxResults");
+  ListJobRunsCommandOutput,
+  NonNullable<ListJobRunsCommandOutput["jobRuns"]>[number]
+>(EMRContainersClient, ListJobRunsCommand, "nextToken", "nextToken", "maxResults", "jobRuns");

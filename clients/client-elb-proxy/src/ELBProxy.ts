@@ -2,9 +2,9 @@
 import { type WaiterResult, createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
-  Paginator,
   WaiterConfiguration,
 } from "@smithy/types";
 
@@ -461,7 +461,7 @@ export interface ELBProxy {
   paginateListCertificateAssociations(
     args: ListCertificateAssociationsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListCertificateAssociationsCommandOutput>;
+  ): ItemsPaginator<ListCertificateAssociationsCommandOutput, NonNullable<ListCertificateAssociationsCommandOutput["items"]>[number]>;
 
   /**
    * @see {@link ListProxiesCommand}
@@ -472,7 +472,7 @@ export interface ELBProxy {
   paginateListProxies(
     args?: ListProxiesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListProxiesCommandOutput>;
+  ): ItemsPaginator<ListProxiesCommandOutput, NonNullable<ListProxiesCommandOutput["items"]>[number]>;
 
   /**
    * @see {@link ListProxyUpdatesCommand}
@@ -483,7 +483,7 @@ export interface ELBProxy {
   paginateListProxyUpdates(
     args: ListProxyUpdatesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListProxyUpdatesCommandOutput>;
+  ): ItemsPaginator<ListProxyUpdatesCommandOutput, NonNullable<ListProxyUpdatesCommandOutput["items"]>[number]>;
 
   /**
    * @see {@link ListProxyVersionsCommand}
@@ -494,7 +494,7 @@ export interface ELBProxy {
   paginateListProxyVersions(
     args: ListProxyVersionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListProxyVersionsCommandOutput>;
+  ): ItemsPaginator<ListProxyVersionsCommandOutput, NonNullable<ListProxyVersionsCommandOutput["items"]>[number]>;
 
   /**
    * @see {@link GetProxyCommand}

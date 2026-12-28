@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListCloudConnectorsCommand,
@@ -17,8 +17,9 @@ export const paginateListCloudConnectors: (
   config: SSMPaginationConfiguration,
   input: ListCloudConnectorsCommandInput,
   ...rest: any[]
-) => Paginator<ListCloudConnectorsCommandOutput> = createPaginator<
+) => ItemsPaginator<ListCloudConnectorsCommandOutput, NonNullable<ListCloudConnectorsCommandOutput["CloudConnectors"]>[number]> = createPaginator<
   SSMPaginationConfiguration,
   ListCloudConnectorsCommandInput,
-  ListCloudConnectorsCommandOutput
->(SSMClient, ListCloudConnectorsCommand, "NextToken", "NextToken", "MaxResults");
+  ListCloudConnectorsCommandOutput,
+  NonNullable<ListCloudConnectorsCommandOutput["CloudConnectors"]>[number]
+>(SSMClient, ListCloudConnectorsCommand, "NextToken", "NextToken", "MaxResults", "CloudConnectors");

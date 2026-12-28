@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import { CodeGuruProfilerClient } from "../CodeGuruProfilerClient";
 import {
@@ -17,8 +17,9 @@ export const paginateListProfileTimes: (
   config: CodeGuruProfilerPaginationConfiguration,
   input: ListProfileTimesCommandInput,
   ...rest: any[]
-) => Paginator<ListProfileTimesCommandOutput> = createPaginator<
+) => ItemsPaginator<ListProfileTimesCommandOutput, NonNullable<ListProfileTimesCommandOutput["profileTimes"]>[number]> = createPaginator<
   CodeGuruProfilerPaginationConfiguration,
   ListProfileTimesCommandInput,
-  ListProfileTimesCommandOutput
->(CodeGuruProfilerClient, ListProfileTimesCommand, "nextToken", "nextToken", "maxResults");
+  ListProfileTimesCommandOutput,
+  NonNullable<ListProfileTimesCommandOutput["profileTimes"]>[number]
+>(CodeGuruProfilerClient, ListProfileTimesCommand, "nextToken", "nextToken", "maxResults", "profileTimes");

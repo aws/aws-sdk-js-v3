@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   DescribeStorageVirtualMachinesCommand,
@@ -17,8 +17,9 @@ export const paginateDescribeStorageVirtualMachines: (
   config: FSxPaginationConfiguration,
   input: DescribeStorageVirtualMachinesCommandInput,
   ...rest: any[]
-) => Paginator<DescribeStorageVirtualMachinesCommandOutput> = createPaginator<
+) => ItemsPaginator<DescribeStorageVirtualMachinesCommandOutput, NonNullable<DescribeStorageVirtualMachinesCommandOutput["StorageVirtualMachines"]>[number]> = createPaginator<
   FSxPaginationConfiguration,
   DescribeStorageVirtualMachinesCommandInput,
-  DescribeStorageVirtualMachinesCommandOutput
->(FSxClient, DescribeStorageVirtualMachinesCommand, "NextToken", "NextToken", "MaxResults");
+  DescribeStorageVirtualMachinesCommandOutput,
+  NonNullable<DescribeStorageVirtualMachinesCommandOutput["StorageVirtualMachines"]>[number]
+>(FSxClient, DescribeStorageVirtualMachinesCommand, "NextToken", "NextToken", "MaxResults", "StorageVirtualMachines");

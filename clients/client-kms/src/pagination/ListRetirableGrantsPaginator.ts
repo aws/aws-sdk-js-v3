@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListRetirableGrantsCommand,
@@ -17,8 +17,9 @@ export const paginateListRetirableGrants: (
   config: KMSPaginationConfiguration,
   input: ListRetirableGrantsCommandInput,
   ...rest: any[]
-) => Paginator<ListRetirableGrantsCommandOutput> = createPaginator<
+) => ItemsPaginator<ListRetirableGrantsCommandOutput, NonNullable<ListRetirableGrantsCommandOutput["Grants"]>[number]> = createPaginator<
   KMSPaginationConfiguration,
   ListRetirableGrantsCommandInput,
-  ListRetirableGrantsCommandOutput
->(KMSClient, ListRetirableGrantsCommand, "Marker", "NextMarker", "Limit");
+  ListRetirableGrantsCommandOutput,
+  NonNullable<ListRetirableGrantsCommandOutput["Grants"]>[number]
+>(KMSClient, ListRetirableGrantsCommand, "Marker", "NextMarker", "Limit", "Grants");

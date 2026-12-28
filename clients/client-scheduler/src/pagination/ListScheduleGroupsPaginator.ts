@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListScheduleGroupsCommand,
@@ -17,8 +17,9 @@ export const paginateListScheduleGroups: (
   config: SchedulerPaginationConfiguration,
   input: ListScheduleGroupsCommandInput,
   ...rest: any[]
-) => Paginator<ListScheduleGroupsCommandOutput> = createPaginator<
+) => ItemsPaginator<ListScheduleGroupsCommandOutput, NonNullable<ListScheduleGroupsCommandOutput["ScheduleGroups"]>[number]> = createPaginator<
   SchedulerPaginationConfiguration,
   ListScheduleGroupsCommandInput,
-  ListScheduleGroupsCommandOutput
->(SchedulerClient, ListScheduleGroupsCommand, "NextToken", "NextToken", "MaxResults");
+  ListScheduleGroupsCommandOutput,
+  NonNullable<ListScheduleGroupsCommandOutput["ScheduleGroups"]>[number]
+>(SchedulerClient, ListScheduleGroupsCommand, "NextToken", "NextToken", "MaxResults", "ScheduleGroups");

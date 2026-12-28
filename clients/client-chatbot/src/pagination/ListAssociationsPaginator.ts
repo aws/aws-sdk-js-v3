@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import { ChatbotClient } from "../ChatbotClient";
 import {
@@ -17,8 +17,9 @@ export const paginateListAssociations: (
   config: ChatbotPaginationConfiguration,
   input: ListAssociationsCommandInput,
   ...rest: any[]
-) => Paginator<ListAssociationsCommandOutput> = createPaginator<
+) => ItemsPaginator<ListAssociationsCommandOutput, NonNullable<ListAssociationsCommandOutput["Associations"]>[number]> = createPaginator<
   ChatbotPaginationConfiguration,
   ListAssociationsCommandInput,
-  ListAssociationsCommandOutput
->(ChatbotClient, ListAssociationsCommand, "NextToken", "NextToken", "MaxResults");
+  ListAssociationsCommandOutput,
+  NonNullable<ListAssociationsCommandOutput["Associations"]>[number]
+>(ChatbotClient, ListAssociationsCommand, "NextToken", "NextToken", "MaxResults", "Associations");

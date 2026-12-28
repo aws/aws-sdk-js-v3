@@ -2,9 +2,9 @@
 import { createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
-  Paginator,
 } from "@smithy/types";
 
 import {
@@ -153,7 +153,7 @@ export interface FreeTier {
   paginateGetFreeTierUsage(
     args?: GetFreeTierUsageCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<GetFreeTierUsageCommandOutput>;
+  ): ItemsPaginator<GetFreeTierUsageCommandOutput, NonNullable<GetFreeTierUsageCommandOutput["freeTierUsages"]>[number]>;
 
   /**
    * @see {@link ListAccountActivitiesCommand}
@@ -164,7 +164,7 @@ export interface FreeTier {
   paginateListAccountActivities(
     args?: ListAccountActivitiesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListAccountActivitiesCommandOutput>;
+  ): ItemsPaginator<ListAccountActivitiesCommandOutput, NonNullable<ListAccountActivitiesCommandOutput["activities"]>[number]>;
 }
 
 /**

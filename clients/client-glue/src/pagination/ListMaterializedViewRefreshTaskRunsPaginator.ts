@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListMaterializedViewRefreshTaskRunsCommand,
@@ -17,8 +17,9 @@ export const paginateListMaterializedViewRefreshTaskRuns: (
   config: GluePaginationConfiguration,
   input: ListMaterializedViewRefreshTaskRunsCommandInput,
   ...rest: any[]
-) => Paginator<ListMaterializedViewRefreshTaskRunsCommandOutput> = createPaginator<
+) => ItemsPaginator<ListMaterializedViewRefreshTaskRunsCommandOutput, NonNullable<ListMaterializedViewRefreshTaskRunsCommandOutput["MaterializedViewRefreshTaskRuns"]>[number]> = createPaginator<
   GluePaginationConfiguration,
   ListMaterializedViewRefreshTaskRunsCommandInput,
-  ListMaterializedViewRefreshTaskRunsCommandOutput
->(GlueClient, ListMaterializedViewRefreshTaskRunsCommand, "NextToken", "NextToken", "MaxResults");
+  ListMaterializedViewRefreshTaskRunsCommandOutput,
+  NonNullable<ListMaterializedViewRefreshTaskRunsCommandOutput["MaterializedViewRefreshTaskRuns"]>[number]
+>(GlueClient, ListMaterializedViewRefreshTaskRunsCommand, "NextToken", "NextToken", "MaxResults", "MaterializedViewRefreshTaskRuns");

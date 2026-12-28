@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   GetResourceExplorerSetupCommand,
@@ -17,8 +17,9 @@ export const paginateGetResourceExplorerSetup: (
   config: ResourceExplorer2PaginationConfiguration,
   input: GetResourceExplorerSetupCommandInput,
   ...rest: any[]
-) => Paginator<GetResourceExplorerSetupCommandOutput> = createPaginator<
+) => ItemsPaginator<GetResourceExplorerSetupCommandOutput, NonNullable<GetResourceExplorerSetupCommandOutput["Regions"]>[number]> = createPaginator<
   ResourceExplorer2PaginationConfiguration,
   GetResourceExplorerSetupCommandInput,
-  GetResourceExplorerSetupCommandOutput
->(ResourceExplorer2Client, GetResourceExplorerSetupCommand, "NextToken", "NextToken", "MaxResults");
+  GetResourceExplorerSetupCommandOutput,
+  NonNullable<GetResourceExplorerSetupCommandOutput["Regions"]>[number]
+>(ResourceExplorer2Client, GetResourceExplorerSetupCommand, "NextToken", "NextToken", "MaxResults", "Regions");

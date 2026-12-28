@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   GetGroupsForCapacityReservationCommand,
@@ -17,8 +17,9 @@ export const paginateGetGroupsForCapacityReservation: (
   config: EC2PaginationConfiguration,
   input: GetGroupsForCapacityReservationCommandInput,
   ...rest: any[]
-) => Paginator<GetGroupsForCapacityReservationCommandOutput> = createPaginator<
+) => ItemsPaginator<GetGroupsForCapacityReservationCommandOutput, NonNullable<GetGroupsForCapacityReservationCommandOutput["CapacityReservationGroups"]>[number]> = createPaginator<
   EC2PaginationConfiguration,
   GetGroupsForCapacityReservationCommandInput,
-  GetGroupsForCapacityReservationCommandOutput
->(EC2Client, GetGroupsForCapacityReservationCommand, "NextToken", "NextToken", "MaxResults");
+  GetGroupsForCapacityReservationCommandOutput,
+  NonNullable<GetGroupsForCapacityReservationCommandOutput["CapacityReservationGroups"]>[number]
+>(EC2Client, GetGroupsForCapacityReservationCommand, "NextToken", "NextToken", "MaxResults", "CapacityReservationGroups");

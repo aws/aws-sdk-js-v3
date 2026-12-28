@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListChannelHandshakesCommand,
@@ -17,8 +17,9 @@ export const paginateListChannelHandshakes: (
   config: PartnerCentralChannelPaginationConfiguration,
   input: ListChannelHandshakesCommandInput,
   ...rest: any[]
-) => Paginator<ListChannelHandshakesCommandOutput> = createPaginator<
+) => ItemsPaginator<ListChannelHandshakesCommandOutput, NonNullable<ListChannelHandshakesCommandOutput["items"]>[number]> = createPaginator<
   PartnerCentralChannelPaginationConfiguration,
   ListChannelHandshakesCommandInput,
-  ListChannelHandshakesCommandOutput
->(PartnerCentralChannelClient, ListChannelHandshakesCommand, "nextToken", "nextToken", "maxResults");
+  ListChannelHandshakesCommandOutput,
+  NonNullable<ListChannelHandshakesCommandOutput["items"]>[number]
+>(PartnerCentralChannelClient, ListChannelHandshakesCommand, "nextToken", "nextToken", "maxResults", "items");

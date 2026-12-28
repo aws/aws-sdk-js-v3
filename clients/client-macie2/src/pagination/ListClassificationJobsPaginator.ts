@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListClassificationJobsCommand,
@@ -17,8 +17,9 @@ export const paginateListClassificationJobs: (
   config: Macie2PaginationConfiguration,
   input: ListClassificationJobsCommandInput,
   ...rest: any[]
-) => Paginator<ListClassificationJobsCommandOutput> = createPaginator<
+) => ItemsPaginator<ListClassificationJobsCommandOutput, NonNullable<ListClassificationJobsCommandOutput["items"]>[number]> = createPaginator<
   Macie2PaginationConfiguration,
   ListClassificationJobsCommandInput,
-  ListClassificationJobsCommandOutput
->(Macie2Client, ListClassificationJobsCommand, "nextToken", "nextToken", "maxResults");
+  ListClassificationJobsCommandOutput,
+  NonNullable<ListClassificationJobsCommandOutput["items"]>[number]
+>(Macie2Client, ListClassificationJobsCommand, "nextToken", "nextToken", "maxResults", "items");

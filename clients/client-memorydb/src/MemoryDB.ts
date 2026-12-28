@@ -2,9 +2,9 @@
 import { createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
-  Paginator,
 } from "@smithy/types";
 
 import {
@@ -1089,7 +1089,7 @@ export interface MemoryDB {
   paginateDescribeACLs(
     args?: DescribeACLsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeACLsCommandOutput>;
+  ): ItemsPaginator<DescribeACLsCommandOutput, NonNullable<DescribeACLsCommandOutput["ACLs"]>[number]>;
 
   /**
    * @see {@link DescribeClustersCommand}
@@ -1100,7 +1100,7 @@ export interface MemoryDB {
   paginateDescribeClusters(
     args?: DescribeClustersCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeClustersCommandOutput>;
+  ): ItemsPaginator<DescribeClustersCommandOutput, NonNullable<DescribeClustersCommandOutput["Clusters"]>[number]>;
 
   /**
    * @see {@link DescribeEngineVersionsCommand}
@@ -1111,7 +1111,7 @@ export interface MemoryDB {
   paginateDescribeEngineVersions(
     args?: DescribeEngineVersionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeEngineVersionsCommandOutput>;
+  ): ItemsPaginator<DescribeEngineVersionsCommandOutput, NonNullable<DescribeEngineVersionsCommandOutput["EngineVersions"]>[number]>;
 
   /**
    * @see {@link DescribeEventsCommand}
@@ -1122,7 +1122,7 @@ export interface MemoryDB {
   paginateDescribeEvents(
     args?: DescribeEventsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeEventsCommandOutput>;
+  ): ItemsPaginator<DescribeEventsCommandOutput, NonNullable<DescribeEventsCommandOutput["Events"]>[number]>;
 
   /**
    * @see {@link DescribeMultiRegionClustersCommand}
@@ -1133,7 +1133,7 @@ export interface MemoryDB {
   paginateDescribeMultiRegionClusters(
     args?: DescribeMultiRegionClustersCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeMultiRegionClustersCommandOutput>;
+  ): ItemsPaginator<DescribeMultiRegionClustersCommandOutput, NonNullable<DescribeMultiRegionClustersCommandOutput["MultiRegionClusters"]>[number]>;
 
   /**
    * @see {@link DescribeParameterGroupsCommand}
@@ -1144,7 +1144,7 @@ export interface MemoryDB {
   paginateDescribeParameterGroups(
     args?: DescribeParameterGroupsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeParameterGroupsCommandOutput>;
+  ): ItemsPaginator<DescribeParameterGroupsCommandOutput, NonNullable<DescribeParameterGroupsCommandOutput["ParameterGroups"]>[number]>;
 
   /**
    * @see {@link DescribeParametersCommand}
@@ -1155,7 +1155,7 @@ export interface MemoryDB {
   paginateDescribeParameters(
     args: DescribeParametersCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeParametersCommandOutput>;
+  ): ItemsPaginator<DescribeParametersCommandOutput, NonNullable<DescribeParametersCommandOutput["Parameters"]>[number]>;
 
   /**
    * @see {@link DescribeReservedNodesCommand}
@@ -1166,7 +1166,7 @@ export interface MemoryDB {
   paginateDescribeReservedNodes(
     args?: DescribeReservedNodesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeReservedNodesCommandOutput>;
+  ): ItemsPaginator<DescribeReservedNodesCommandOutput, NonNullable<DescribeReservedNodesCommandOutput["ReservedNodes"]>[number]>;
 
   /**
    * @see {@link DescribeReservedNodesOfferingsCommand}
@@ -1177,7 +1177,7 @@ export interface MemoryDB {
   paginateDescribeReservedNodesOfferings(
     args?: DescribeReservedNodesOfferingsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeReservedNodesOfferingsCommandOutput>;
+  ): ItemsPaginator<DescribeReservedNodesOfferingsCommandOutput, NonNullable<DescribeReservedNodesOfferingsCommandOutput["ReservedNodesOfferings"]>[number]>;
 
   /**
    * @see {@link DescribeServiceUpdatesCommand}
@@ -1188,7 +1188,7 @@ export interface MemoryDB {
   paginateDescribeServiceUpdates(
     args?: DescribeServiceUpdatesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeServiceUpdatesCommandOutput>;
+  ): ItemsPaginator<DescribeServiceUpdatesCommandOutput, NonNullable<DescribeServiceUpdatesCommandOutput["ServiceUpdates"]>[number]>;
 
   /**
    * @see {@link DescribeSnapshotsCommand}
@@ -1199,7 +1199,7 @@ export interface MemoryDB {
   paginateDescribeSnapshots(
     args?: DescribeSnapshotsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeSnapshotsCommandOutput>;
+  ): ItemsPaginator<DescribeSnapshotsCommandOutput, NonNullable<DescribeSnapshotsCommandOutput["Snapshots"]>[number]>;
 
   /**
    * @see {@link DescribeSubnetGroupsCommand}
@@ -1210,7 +1210,7 @@ export interface MemoryDB {
   paginateDescribeSubnetGroups(
     args?: DescribeSubnetGroupsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeSubnetGroupsCommandOutput>;
+  ): ItemsPaginator<DescribeSubnetGroupsCommandOutput, NonNullable<DescribeSubnetGroupsCommandOutput["SubnetGroups"]>[number]>;
 
   /**
    * @see {@link DescribeUsersCommand}
@@ -1221,7 +1221,7 @@ export interface MemoryDB {
   paginateDescribeUsers(
     args?: DescribeUsersCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeUsersCommandOutput>;
+  ): ItemsPaginator<DescribeUsersCommandOutput, NonNullable<DescribeUsersCommandOutput["Users"]>[number]>;
 }
 
 /**

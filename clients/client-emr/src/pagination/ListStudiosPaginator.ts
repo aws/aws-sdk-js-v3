@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import { ListStudiosCommand, ListStudiosCommandInput, ListStudiosCommandOutput } from "../commands/ListStudiosCommand";
 import { EMRClient } from "../EMRClient";
@@ -13,8 +13,9 @@ export const paginateListStudios: (
   config: EMRPaginationConfiguration,
   input: ListStudiosCommandInput,
   ...rest: any[]
-) => Paginator<ListStudiosCommandOutput> = createPaginator<
+) => ItemsPaginator<ListStudiosCommandOutput, NonNullable<ListStudiosCommandOutput["Studios"]>[number]> = createPaginator<
   EMRPaginationConfiguration,
   ListStudiosCommandInput,
-  ListStudiosCommandOutput
->(EMRClient, ListStudiosCommand, "Marker", "Marker", "");
+  ListStudiosCommandOutput,
+  NonNullable<ListStudiosCommandOutput["Studios"]>[number]
+>(EMRClient, ListStudiosCommand, "Marker", "Marker", "", "Studios");

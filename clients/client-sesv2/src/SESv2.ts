@@ -2,6 +2,7 @@
 import { createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
   Paginator,
@@ -2989,7 +2990,7 @@ export interface SESv2 {
   paginateListEmailIdentityCertificates(
     args: ListEmailIdentityCertificatesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListEmailIdentityCertificatesCommandOutput>;
+  ): ItemsPaginator<ListEmailIdentityCertificatesCommandOutput, NonNullable<ListEmailIdentityCertificatesCommandOutput["Certificates"]>[number]>;
 
   /**
    * @see {@link ListEmailTemplatesCommand}
@@ -3033,7 +3034,7 @@ export interface SESv2 {
   paginateListMultiRegionEndpoints(
     args?: ListMultiRegionEndpointsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListMultiRegionEndpointsCommandOutput>;
+  ): ItemsPaginator<ListMultiRegionEndpointsCommandOutput, NonNullable<ListMultiRegionEndpointsCommandOutput["MultiRegionEndpoints"]>[number]>;
 
   /**
    * @see {@link ListRecommendationEventsCommand}
@@ -3044,7 +3045,7 @@ export interface SESv2 {
   paginateListRecommendationEvents(
     args: ListRecommendationEventsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListRecommendationEventsCommandOutput>;
+  ): ItemsPaginator<ListRecommendationEventsCommandOutput, NonNullable<ListRecommendationEventsCommandOutput["Events"]>[number]>;
 
   /**
    * @see {@link ListRecommendationsCommand}
@@ -3066,7 +3067,7 @@ export interface SESv2 {
   paginateListReputationEntities(
     args?: ListReputationEntitiesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListReputationEntitiesCommandOutput>;
+  ): ItemsPaginator<ListReputationEntitiesCommandOutput, NonNullable<ListReputationEntitiesCommandOutput["ReputationEntities"]>[number]>;
 
   /**
    * @see {@link ListResourceTenantsCommand}
@@ -3077,7 +3078,7 @@ export interface SESv2 {
   paginateListResourceTenants(
     args: ListResourceTenantsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListResourceTenantsCommandOutput>;
+  ): ItemsPaginator<ListResourceTenantsCommandOutput, NonNullable<ListResourceTenantsCommandOutput["ResourceTenants"]>[number]>;
 
   /**
    * @see {@link ListSuppressedDestinationsCommand}
@@ -3099,7 +3100,7 @@ export interface SESv2 {
   paginateListTenantResources(
     args: ListTenantResourcesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListTenantResourcesCommandOutput>;
+  ): ItemsPaginator<ListTenantResourcesCommandOutput, NonNullable<ListTenantResourcesCommandOutput["TenantResources"]>[number]>;
 
   /**
    * @see {@link ListTenantsCommand}
@@ -3110,7 +3111,7 @@ export interface SESv2 {
   paginateListTenants(
     args?: ListTenantsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListTenantsCommandOutput>;
+  ): ItemsPaginator<ListTenantsCommandOutput, NonNullable<ListTenantsCommandOutput["Tenants"]>[number]>;
 }
 
 /**

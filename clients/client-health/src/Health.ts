@@ -2,9 +2,9 @@
 import { createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
-  Paginator,
 } from "@smithy/types";
 
 import {
@@ -695,7 +695,7 @@ export interface Health {
   paginateDescribeAffectedAccountsForOrganization(
     args: DescribeAffectedAccountsForOrganizationCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeAffectedAccountsForOrganizationCommandOutput>;
+  ): ItemsPaginator<DescribeAffectedAccountsForOrganizationCommandOutput, NonNullable<DescribeAffectedAccountsForOrganizationCommandOutput["affectedAccounts"]>[number]>;
 
   /**
    * @see {@link DescribeAffectedEntitiesCommand}
@@ -706,7 +706,7 @@ export interface Health {
   paginateDescribeAffectedEntities(
     args: DescribeAffectedEntitiesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeAffectedEntitiesCommandOutput>;
+  ): ItemsPaginator<DescribeAffectedEntitiesCommandOutput, NonNullable<DescribeAffectedEntitiesCommandOutput["entities"]>[number]>;
 
   /**
    * @see {@link DescribeAffectedEntitiesForOrganizationCommand}
@@ -717,7 +717,7 @@ export interface Health {
   paginateDescribeAffectedEntitiesForOrganization(
     args?: DescribeAffectedEntitiesForOrganizationCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeAffectedEntitiesForOrganizationCommandOutput>;
+  ): ItemsPaginator<DescribeAffectedEntitiesForOrganizationCommandOutput, NonNullable<DescribeAffectedEntitiesForOrganizationCommandOutput["entities"]>[number]>;
 
   /**
    * @see {@link DescribeEventAggregatesCommand}
@@ -728,7 +728,7 @@ export interface Health {
   paginateDescribeEventAggregates(
     args: DescribeEventAggregatesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeEventAggregatesCommandOutput>;
+  ): ItemsPaginator<DescribeEventAggregatesCommandOutput, NonNullable<DescribeEventAggregatesCommandOutput["eventAggregates"]>[number]>;
 
   /**
    * @see {@link DescribeEventsCommand}
@@ -739,7 +739,7 @@ export interface Health {
   paginateDescribeEvents(
     args?: DescribeEventsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeEventsCommandOutput>;
+  ): ItemsPaginator<DescribeEventsCommandOutput, NonNullable<DescribeEventsCommandOutput["events"]>[number]>;
 
   /**
    * @see {@link DescribeEventsForOrganizationCommand}
@@ -750,7 +750,7 @@ export interface Health {
   paginateDescribeEventsForOrganization(
     args?: DescribeEventsForOrganizationCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeEventsForOrganizationCommandOutput>;
+  ): ItemsPaginator<DescribeEventsForOrganizationCommandOutput, NonNullable<DescribeEventsForOrganizationCommandOutput["events"]>[number]>;
 
   /**
    * @see {@link DescribeEventTypesCommand}
@@ -761,7 +761,7 @@ export interface Health {
   paginateDescribeEventTypes(
     args?: DescribeEventTypesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeEventTypesCommandOutput>;
+  ): ItemsPaginator<DescribeEventTypesCommandOutput, NonNullable<DescribeEventTypesCommandOutput["eventTypes"]>[number]>;
 
   /**
    * @see {@link DescribeServiceLifecycleCommand}
@@ -772,7 +772,7 @@ export interface Health {
   paginateDescribeServiceLifecycle(
     args?: DescribeServiceLifecycleCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeServiceLifecycleCommandOutput>;
+  ): ItemsPaginator<DescribeServiceLifecycleCommandOutput, NonNullable<DescribeServiceLifecycleCommandOutput["serviceLifecycles"]>[number]>;
 
   /**
    * @see {@link DescribeTagsCommand}
@@ -783,7 +783,7 @@ export interface Health {
   paginateDescribeTags(
     args?: DescribeTagsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeTagsCommandOutput>;
+  ): ItemsPaginator<DescribeTagsCommandOutput, NonNullable<DescribeTagsCommandOutput["tags"]>[number]>;
 
   /**
    * @see {@link DescribeTagsForOrganizationCommand}
@@ -794,7 +794,7 @@ export interface Health {
   paginateDescribeTagsForOrganization(
     args?: DescribeTagsForOrganizationCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeTagsForOrganizationCommandOutput>;
+  ): ItemsPaginator<DescribeTagsForOrganizationCommandOutput, NonNullable<DescribeTagsForOrganizationCommandOutput["tags"]>[number]>;
 }
 
 /**

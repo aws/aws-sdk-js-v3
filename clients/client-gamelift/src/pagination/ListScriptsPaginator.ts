@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import { ListScriptsCommand, ListScriptsCommandInput, ListScriptsCommandOutput } from "../commands/ListScriptsCommand";
 import { GameLiftClient } from "../GameLiftClient";
@@ -13,8 +13,9 @@ export const paginateListScripts: (
   config: GameLiftPaginationConfiguration,
   input: ListScriptsCommandInput,
   ...rest: any[]
-) => Paginator<ListScriptsCommandOutput> = createPaginator<
+) => ItemsPaginator<ListScriptsCommandOutput, NonNullable<ListScriptsCommandOutput["Scripts"]>[number]> = createPaginator<
   GameLiftPaginationConfiguration,
   ListScriptsCommandInput,
-  ListScriptsCommandOutput
->(GameLiftClient, ListScriptsCommand, "NextToken", "NextToken", "Limit");
+  ListScriptsCommandOutput,
+  NonNullable<ListScriptsCommandOutput["Scripts"]>[number]
+>(GameLiftClient, ListScriptsCommand, "NextToken", "NextToken", "Limit", "Scripts");

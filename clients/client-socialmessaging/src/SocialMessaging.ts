@@ -2,9 +2,9 @@
 import { createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
-  Paginator,
 } from "@smithy/types";
 
 import {
@@ -986,7 +986,7 @@ export interface SocialMessaging {
   paginateListLinkedWhatsAppBusinessAccounts(
     args?: ListLinkedWhatsAppBusinessAccountsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListLinkedWhatsAppBusinessAccountsCommandOutput>;
+  ): ItemsPaginator<ListLinkedWhatsAppBusinessAccountsCommandOutput, NonNullable<ListLinkedWhatsAppBusinessAccountsCommandOutput["linkedAccounts"]>[number]>;
 
   /**
    * @see {@link ListWhatsAppFlowAssetsCommand}
@@ -997,7 +997,7 @@ export interface SocialMessaging {
   paginateListWhatsAppFlowAssets(
     args: ListWhatsAppFlowAssetsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListWhatsAppFlowAssetsCommandOutput>;
+  ): ItemsPaginator<ListWhatsAppFlowAssetsCommandOutput, NonNullable<ListWhatsAppFlowAssetsCommandOutput["flowAssets"]>[number]>;
 
   /**
    * @see {@link ListWhatsAppFlowsCommand}
@@ -1008,7 +1008,7 @@ export interface SocialMessaging {
   paginateListWhatsAppFlows(
     args: ListWhatsAppFlowsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListWhatsAppFlowsCommandOutput>;
+  ): ItemsPaginator<ListWhatsAppFlowsCommandOutput, NonNullable<ListWhatsAppFlowsCommandOutput["flows"]>[number]>;
 
   /**
    * @see {@link ListWhatsAppMessageTemplatesCommand}
@@ -1019,7 +1019,7 @@ export interface SocialMessaging {
   paginateListWhatsAppMessageTemplates(
     args: ListWhatsAppMessageTemplatesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListWhatsAppMessageTemplatesCommandOutput>;
+  ): ItemsPaginator<ListWhatsAppMessageTemplatesCommandOutput, NonNullable<ListWhatsAppMessageTemplatesCommandOutput["templates"]>[number]>;
 
   /**
    * @see {@link ListWhatsAppTemplateLibraryCommand}
@@ -1030,7 +1030,7 @@ export interface SocialMessaging {
   paginateListWhatsAppTemplateLibrary(
     args: ListWhatsAppTemplateLibraryCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListWhatsAppTemplateLibraryCommandOutput>;
+  ): ItemsPaginator<ListWhatsAppTemplateLibraryCommandOutput, NonNullable<ListWhatsAppTemplateLibraryCommandOutput["metaLibraryTemplates"]>[number]>;
 }
 
 /**

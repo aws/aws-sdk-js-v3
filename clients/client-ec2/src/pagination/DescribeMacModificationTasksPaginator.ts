@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   DescribeMacModificationTasksCommand,
@@ -17,8 +17,9 @@ export const paginateDescribeMacModificationTasks: (
   config: EC2PaginationConfiguration,
   input: DescribeMacModificationTasksCommandInput,
   ...rest: any[]
-) => Paginator<DescribeMacModificationTasksCommandOutput> = createPaginator<
+) => ItemsPaginator<DescribeMacModificationTasksCommandOutput, NonNullable<DescribeMacModificationTasksCommandOutput["MacModificationTasks"]>[number]> = createPaginator<
   EC2PaginationConfiguration,
   DescribeMacModificationTasksCommandInput,
-  DescribeMacModificationTasksCommandOutput
->(EC2Client, DescribeMacModificationTasksCommand, "NextToken", "NextToken", "MaxResults");
+  DescribeMacModificationTasksCommandOutput,
+  NonNullable<DescribeMacModificationTasksCommandOutput["MacModificationTasks"]>[number]
+>(EC2Client, DescribeMacModificationTasksCommand, "NextToken", "NextToken", "MaxResults", "MacModificationTasks");

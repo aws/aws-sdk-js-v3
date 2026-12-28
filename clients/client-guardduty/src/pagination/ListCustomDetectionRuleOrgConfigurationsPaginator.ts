@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListCustomDetectionRuleOrgConfigurationsCommand,
@@ -17,8 +17,9 @@ export const paginateListCustomDetectionRuleOrgConfigurations: (
   config: GuardDutyPaginationConfiguration,
   input: ListCustomDetectionRuleOrgConfigurationsCommandInput,
   ...rest: any[]
-) => Paginator<ListCustomDetectionRuleOrgConfigurationsCommandOutput> = createPaginator<
+) => ItemsPaginator<ListCustomDetectionRuleOrgConfigurationsCommandOutput, NonNullable<ListCustomDetectionRuleOrgConfigurationsCommandOutput["Configurations"]>[number]> = createPaginator<
   GuardDutyPaginationConfiguration,
   ListCustomDetectionRuleOrgConfigurationsCommandInput,
-  ListCustomDetectionRuleOrgConfigurationsCommandOutput
->(GuardDutyClient, ListCustomDetectionRuleOrgConfigurationsCommand, "NextToken", "NextToken", "MaxResults");
+  ListCustomDetectionRuleOrgConfigurationsCommandOutput,
+  NonNullable<ListCustomDetectionRuleOrgConfigurationsCommandOutput["Configurations"]>[number]
+>(GuardDutyClient, ListCustomDetectionRuleOrgConfigurationsCommand, "NextToken", "NextToken", "MaxResults", "Configurations");

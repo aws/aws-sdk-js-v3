@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListQueueFleetAssociationsCommand,
@@ -17,8 +17,9 @@ export const paginateListQueueFleetAssociations: (
   config: DeadlinePaginationConfiguration,
   input: ListQueueFleetAssociationsCommandInput,
   ...rest: any[]
-) => Paginator<ListQueueFleetAssociationsCommandOutput> = createPaginator<
+) => ItemsPaginator<ListQueueFleetAssociationsCommandOutput, NonNullable<ListQueueFleetAssociationsCommandOutput["queueFleetAssociations"]>[number]> = createPaginator<
   DeadlinePaginationConfiguration,
   ListQueueFleetAssociationsCommandInput,
-  ListQueueFleetAssociationsCommandOutput
->(DeadlineClient, ListQueueFleetAssociationsCommand, "nextToken", "nextToken", "maxResults");
+  ListQueueFleetAssociationsCommandOutput,
+  NonNullable<ListQueueFleetAssociationsCommandOutput["queueFleetAssociations"]>[number]
+>(DeadlineClient, ListQueueFleetAssociationsCommand, "nextToken", "nextToken", "maxResults", "queueFleetAssociations");

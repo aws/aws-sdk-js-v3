@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListAIGuardrailVersionsCommand,
@@ -17,8 +17,9 @@ export const paginateListAIGuardrailVersions: (
   config: QConnectPaginationConfiguration,
   input: ListAIGuardrailVersionsCommandInput,
   ...rest: any[]
-) => Paginator<ListAIGuardrailVersionsCommandOutput> = createPaginator<
+) => ItemsPaginator<ListAIGuardrailVersionsCommandOutput, NonNullable<ListAIGuardrailVersionsCommandOutput["aiGuardrailVersionSummaries"]>[number]> = createPaginator<
   QConnectPaginationConfiguration,
   ListAIGuardrailVersionsCommandInput,
-  ListAIGuardrailVersionsCommandOutput
->(QConnectClient, ListAIGuardrailVersionsCommand, "nextToken", "nextToken", "maxResults");
+  ListAIGuardrailVersionsCommandOutput,
+  NonNullable<ListAIGuardrailVersionsCommandOutput["aiGuardrailVersionSummaries"]>[number]
+>(QConnectClient, ListAIGuardrailVersionsCommand, "nextToken", "nextToken", "maxResults", "aiGuardrailVersionSummaries");

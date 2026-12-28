@@ -2,9 +2,9 @@
 import { createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
-  Paginator,
 } from "@smithy/types";
 
 import {
@@ -988,7 +988,7 @@ export interface KinesisAnalyticsV2 {
   paginateListApplicationOperations(
     args: ListApplicationOperationsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListApplicationOperationsCommandOutput>;
+  ): ItemsPaginator<ListApplicationOperationsCommandOutput, NonNullable<ListApplicationOperationsCommandOutput["ApplicationOperationInfoList"]>[number]>;
 
   /**
    * @see {@link ListApplicationsCommand}
@@ -999,7 +999,7 @@ export interface KinesisAnalyticsV2 {
   paginateListApplications(
     args?: ListApplicationsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListApplicationsCommandOutput>;
+  ): ItemsPaginator<ListApplicationsCommandOutput, NonNullable<ListApplicationsCommandOutput["ApplicationSummaries"]>[number]>;
 
   /**
    * @see {@link ListApplicationSnapshotsCommand}
@@ -1010,7 +1010,7 @@ export interface KinesisAnalyticsV2 {
   paginateListApplicationSnapshots(
     args: ListApplicationSnapshotsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListApplicationSnapshotsCommandOutput>;
+  ): ItemsPaginator<ListApplicationSnapshotsCommandOutput, NonNullable<ListApplicationSnapshotsCommandOutput["SnapshotSummaries"]>[number]>;
 
   /**
    * @see {@link ListApplicationVersionsCommand}
@@ -1021,7 +1021,7 @@ export interface KinesisAnalyticsV2 {
   paginateListApplicationVersions(
     args: ListApplicationVersionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListApplicationVersionsCommandOutput>;
+  ): ItemsPaginator<ListApplicationVersionsCommandOutput, NonNullable<ListApplicationVersionsCommandOutput["ApplicationVersionSummaries"]>[number]>;
 
   /**
    * @see {@link ListSnapshotOperationsCommand}
@@ -1032,7 +1032,7 @@ export interface KinesisAnalyticsV2 {
   paginateListSnapshotOperations(
     args: ListSnapshotOperationsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListSnapshotOperationsCommandOutput>;
+  ): ItemsPaginator<ListSnapshotOperationsCommandOutput, NonNullable<ListSnapshotOperationsCommandOutput["SnapshotOperationInfoList"]>[number]>;
 
   /**
    * @see {@link ListSnapshotsCommand}
@@ -1043,7 +1043,7 @@ export interface KinesisAnalyticsV2 {
   paginateListSnapshots(
     args?: ListSnapshotsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListSnapshotsCommandOutput>;
+  ): ItemsPaginator<ListSnapshotsCommandOutput, NonNullable<ListSnapshotsCommandOutput["SnapshotInfoList"]>[number]>;
 }
 
 /**

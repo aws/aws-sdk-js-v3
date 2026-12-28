@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   DescribeTransitGatewayVpcAttachmentsCommand,
@@ -17,8 +17,9 @@ export const paginateDescribeTransitGatewayVpcAttachments: (
   config: EC2PaginationConfiguration,
   input: DescribeTransitGatewayVpcAttachmentsCommandInput,
   ...rest: any[]
-) => Paginator<DescribeTransitGatewayVpcAttachmentsCommandOutput> = createPaginator<
+) => ItemsPaginator<DescribeTransitGatewayVpcAttachmentsCommandOutput, NonNullable<DescribeTransitGatewayVpcAttachmentsCommandOutput["TransitGatewayVpcAttachments"]>[number]> = createPaginator<
   EC2PaginationConfiguration,
   DescribeTransitGatewayVpcAttachmentsCommandInput,
-  DescribeTransitGatewayVpcAttachmentsCommandOutput
->(EC2Client, DescribeTransitGatewayVpcAttachmentsCommand, "NextToken", "NextToken", "MaxResults");
+  DescribeTransitGatewayVpcAttachmentsCommandOutput,
+  NonNullable<DescribeTransitGatewayVpcAttachmentsCommandOutput["TransitGatewayVpcAttachments"]>[number]
+>(EC2Client, DescribeTransitGatewayVpcAttachmentsCommand, "NextToken", "NextToken", "MaxResults", "TransitGatewayVpcAttachments");

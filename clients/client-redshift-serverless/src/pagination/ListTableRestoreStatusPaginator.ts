@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListTableRestoreStatusCommand,
@@ -17,8 +17,9 @@ export const paginateListTableRestoreStatus: (
   config: RedshiftServerlessPaginationConfiguration,
   input: ListTableRestoreStatusCommandInput,
   ...rest: any[]
-) => Paginator<ListTableRestoreStatusCommandOutput> = createPaginator<
+) => ItemsPaginator<ListTableRestoreStatusCommandOutput, NonNullable<ListTableRestoreStatusCommandOutput["tableRestoreStatuses"]>[number]> = createPaginator<
   RedshiftServerlessPaginationConfiguration,
   ListTableRestoreStatusCommandInput,
-  ListTableRestoreStatusCommandOutput
->(RedshiftServerlessClient, ListTableRestoreStatusCommand, "nextToken", "nextToken", "maxResults");
+  ListTableRestoreStatusCommandOutput,
+  NonNullable<ListTableRestoreStatusCommandOutput["tableRestoreStatuses"]>[number]
+>(RedshiftServerlessClient, ListTableRestoreStatusCommand, "nextToken", "nextToken", "maxResults", "tableRestoreStatuses");

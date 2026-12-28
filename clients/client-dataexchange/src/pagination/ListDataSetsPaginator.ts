@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListDataSetsCommand,
@@ -17,8 +17,9 @@ export const paginateListDataSets: (
   config: DataExchangePaginationConfiguration,
   input: ListDataSetsCommandInput,
   ...rest: any[]
-) => Paginator<ListDataSetsCommandOutput> = createPaginator<
+) => ItemsPaginator<ListDataSetsCommandOutput, NonNullable<ListDataSetsCommandOutput["DataSets"]>[number]> = createPaginator<
   DataExchangePaginationConfiguration,
   ListDataSetsCommandInput,
-  ListDataSetsCommandOutput
->(DataExchangeClient, ListDataSetsCommand, "NextToken", "NextToken", "MaxResults");
+  ListDataSetsCommandOutput,
+  NonNullable<ListDataSetsCommandOutput["DataSets"]>[number]
+>(DataExchangeClient, ListDataSetsCommand, "NextToken", "NextToken", "MaxResults", "DataSets");

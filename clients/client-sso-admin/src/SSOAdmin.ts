@@ -2,9 +2,9 @@
 import { createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
-  Paginator,
 } from "@smithy/types";
 
 import { type AddRegionCommandInput, type AddRegionCommandOutput, AddRegionCommand } from "./commands/AddRegionCommand";
@@ -1899,7 +1899,7 @@ export interface SSOAdmin {
   paginateListAccountAssignmentCreationStatus(
     args: ListAccountAssignmentCreationStatusCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListAccountAssignmentCreationStatusCommandOutput>;
+  ): ItemsPaginator<ListAccountAssignmentCreationStatusCommandOutput, NonNullable<ListAccountAssignmentCreationStatusCommandOutput["AccountAssignmentsCreationStatus"]>[number]>;
 
   /**
    * @see {@link ListAccountAssignmentDeletionStatusCommand}
@@ -1910,7 +1910,7 @@ export interface SSOAdmin {
   paginateListAccountAssignmentDeletionStatus(
     args: ListAccountAssignmentDeletionStatusCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListAccountAssignmentDeletionStatusCommandOutput>;
+  ): ItemsPaginator<ListAccountAssignmentDeletionStatusCommandOutput, NonNullable<ListAccountAssignmentDeletionStatusCommandOutput["AccountAssignmentsDeletionStatus"]>[number]>;
 
   /**
    * @see {@link ListAccountAssignmentsCommand}
@@ -1921,7 +1921,7 @@ export interface SSOAdmin {
   paginateListAccountAssignments(
     args: ListAccountAssignmentsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListAccountAssignmentsCommandOutput>;
+  ): ItemsPaginator<ListAccountAssignmentsCommandOutput, NonNullable<ListAccountAssignmentsCommandOutput["AccountAssignments"]>[number]>;
 
   /**
    * @see {@link ListAccountAssignmentsForPrincipalCommand}
@@ -1932,7 +1932,7 @@ export interface SSOAdmin {
   paginateListAccountAssignmentsForPrincipal(
     args: ListAccountAssignmentsForPrincipalCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListAccountAssignmentsForPrincipalCommandOutput>;
+  ): ItemsPaginator<ListAccountAssignmentsForPrincipalCommandOutput, NonNullable<ListAccountAssignmentsForPrincipalCommandOutput["AccountAssignments"]>[number]>;
 
   /**
    * @see {@link ListAccountsForProvisionedPermissionSetCommand}
@@ -1943,7 +1943,7 @@ export interface SSOAdmin {
   paginateListAccountsForProvisionedPermissionSet(
     args: ListAccountsForProvisionedPermissionSetCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListAccountsForProvisionedPermissionSetCommandOutput>;
+  ): ItemsPaginator<ListAccountsForProvisionedPermissionSetCommandOutput, NonNullable<ListAccountsForProvisionedPermissionSetCommandOutput["AccountIds"]>[number]>;
 
   /**
    * @see {@link ListApplicationAccessScopesCommand}
@@ -1954,7 +1954,7 @@ export interface SSOAdmin {
   paginateListApplicationAccessScopes(
     args: ListApplicationAccessScopesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListApplicationAccessScopesCommandOutput>;
+  ): ItemsPaginator<ListApplicationAccessScopesCommandOutput, NonNullable<ListApplicationAccessScopesCommandOutput["Scopes"]>[number]>;
 
   /**
    * @see {@link ListApplicationAssignmentsCommand}
@@ -1965,7 +1965,7 @@ export interface SSOAdmin {
   paginateListApplicationAssignments(
     args: ListApplicationAssignmentsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListApplicationAssignmentsCommandOutput>;
+  ): ItemsPaginator<ListApplicationAssignmentsCommandOutput, NonNullable<ListApplicationAssignmentsCommandOutput["ApplicationAssignments"]>[number]>;
 
   /**
    * @see {@link ListApplicationAssignmentsForPrincipalCommand}
@@ -1976,7 +1976,7 @@ export interface SSOAdmin {
   paginateListApplicationAssignmentsForPrincipal(
     args: ListApplicationAssignmentsForPrincipalCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListApplicationAssignmentsForPrincipalCommandOutput>;
+  ): ItemsPaginator<ListApplicationAssignmentsForPrincipalCommandOutput, NonNullable<ListApplicationAssignmentsForPrincipalCommandOutput["ApplicationAssignments"]>[number]>;
 
   /**
    * @see {@link ListApplicationAuthenticationMethodsCommand}
@@ -1987,7 +1987,7 @@ export interface SSOAdmin {
   paginateListApplicationAuthenticationMethods(
     args: ListApplicationAuthenticationMethodsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListApplicationAuthenticationMethodsCommandOutput>;
+  ): ItemsPaginator<ListApplicationAuthenticationMethodsCommandOutput, NonNullable<ListApplicationAuthenticationMethodsCommandOutput["AuthenticationMethods"]>[number]>;
 
   /**
    * @see {@link ListApplicationGrantsCommand}
@@ -1998,7 +1998,7 @@ export interface SSOAdmin {
   paginateListApplicationGrants(
     args: ListApplicationGrantsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListApplicationGrantsCommandOutput>;
+  ): ItemsPaginator<ListApplicationGrantsCommandOutput, NonNullable<ListApplicationGrantsCommandOutput["Grants"]>[number]>;
 
   /**
    * @see {@link ListApplicationProvidersCommand}
@@ -2009,7 +2009,7 @@ export interface SSOAdmin {
   paginateListApplicationProviders(
     args?: ListApplicationProvidersCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListApplicationProvidersCommandOutput>;
+  ): ItemsPaginator<ListApplicationProvidersCommandOutput, NonNullable<ListApplicationProvidersCommandOutput["ApplicationProviders"]>[number]>;
 
   /**
    * @see {@link ListApplicationsCommand}
@@ -2020,7 +2020,7 @@ export interface SSOAdmin {
   paginateListApplications(
     args: ListApplicationsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListApplicationsCommandOutput>;
+  ): ItemsPaginator<ListApplicationsCommandOutput, NonNullable<ListApplicationsCommandOutput["Applications"]>[number]>;
 
   /**
    * @see {@link ListCustomerManagedPolicyReferencesInPermissionSetCommand}
@@ -2031,7 +2031,7 @@ export interface SSOAdmin {
   paginateListCustomerManagedPolicyReferencesInPermissionSet(
     args: ListCustomerManagedPolicyReferencesInPermissionSetCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListCustomerManagedPolicyReferencesInPermissionSetCommandOutput>;
+  ): ItemsPaginator<ListCustomerManagedPolicyReferencesInPermissionSetCommandOutput, NonNullable<ListCustomerManagedPolicyReferencesInPermissionSetCommandOutput["CustomerManagedPolicyReferences"]>[number]>;
 
   /**
    * @see {@link ListInstancesCommand}
@@ -2042,7 +2042,7 @@ export interface SSOAdmin {
   paginateListInstances(
     args?: ListInstancesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListInstancesCommandOutput>;
+  ): ItemsPaginator<ListInstancesCommandOutput, NonNullable<ListInstancesCommandOutput["Instances"]>[number]>;
 
   /**
    * @see {@link ListManagedPoliciesInPermissionSetCommand}
@@ -2053,7 +2053,7 @@ export interface SSOAdmin {
   paginateListManagedPoliciesInPermissionSet(
     args: ListManagedPoliciesInPermissionSetCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListManagedPoliciesInPermissionSetCommandOutput>;
+  ): ItemsPaginator<ListManagedPoliciesInPermissionSetCommandOutput, NonNullable<ListManagedPoliciesInPermissionSetCommandOutput["AttachedManagedPolicies"]>[number]>;
 
   /**
    * @see {@link ListPermissionSetProvisioningStatusCommand}
@@ -2064,7 +2064,7 @@ export interface SSOAdmin {
   paginateListPermissionSetProvisioningStatus(
     args: ListPermissionSetProvisioningStatusCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListPermissionSetProvisioningStatusCommandOutput>;
+  ): ItemsPaginator<ListPermissionSetProvisioningStatusCommandOutput, NonNullable<ListPermissionSetProvisioningStatusCommandOutput["PermissionSetsProvisioningStatus"]>[number]>;
 
   /**
    * @see {@link ListPermissionSetsCommand}
@@ -2075,7 +2075,7 @@ export interface SSOAdmin {
   paginateListPermissionSets(
     args: ListPermissionSetsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListPermissionSetsCommandOutput>;
+  ): ItemsPaginator<ListPermissionSetsCommandOutput, NonNullable<ListPermissionSetsCommandOutput["PermissionSets"]>[number]>;
 
   /**
    * @see {@link ListPermissionSetsProvisionedToAccountCommand}
@@ -2086,7 +2086,7 @@ export interface SSOAdmin {
   paginateListPermissionSetsProvisionedToAccount(
     args: ListPermissionSetsProvisionedToAccountCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListPermissionSetsProvisionedToAccountCommandOutput>;
+  ): ItemsPaginator<ListPermissionSetsProvisionedToAccountCommandOutput, NonNullable<ListPermissionSetsProvisionedToAccountCommandOutput["PermissionSets"]>[number]>;
 
   /**
    * @see {@link ListRegionsCommand}
@@ -2097,7 +2097,7 @@ export interface SSOAdmin {
   paginateListRegions(
     args: ListRegionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListRegionsCommandOutput>;
+  ): ItemsPaginator<ListRegionsCommandOutput, NonNullable<ListRegionsCommandOutput["Regions"]>[number]>;
 
   /**
    * @see {@link ListTagsForResourceCommand}
@@ -2108,7 +2108,7 @@ export interface SSOAdmin {
   paginateListTagsForResource(
     args: ListTagsForResourceCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListTagsForResourceCommandOutput>;
+  ): ItemsPaginator<ListTagsForResourceCommandOutput, NonNullable<ListTagsForResourceCommandOutput["Tags"]>[number]>;
 
   /**
    * @see {@link ListTrustedTokenIssuersCommand}
@@ -2119,7 +2119,7 @@ export interface SSOAdmin {
   paginateListTrustedTokenIssuers(
     args: ListTrustedTokenIssuersCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListTrustedTokenIssuersCommandOutput>;
+  ): ItemsPaginator<ListTrustedTokenIssuersCommandOutput, NonNullable<ListTrustedTokenIssuersCommandOutput["TrustedTokenIssuers"]>[number]>;
 }
 
 /**

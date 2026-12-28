@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import { SearchRulesCommand, SearchRulesCommandInput, SearchRulesCommandOutput } from "../commands/SearchRulesCommand";
 import { ConnectClient } from "../ConnectClient";
@@ -13,8 +13,9 @@ export const paginateSearchRules: (
   config: ConnectPaginationConfiguration,
   input: SearchRulesCommandInput,
   ...rest: any[]
-) => Paginator<SearchRulesCommandOutput> = createPaginator<
+) => ItemsPaginator<SearchRulesCommandOutput, NonNullable<SearchRulesCommandOutput["Rules"]>[number]> = createPaginator<
   ConnectPaginationConfiguration,
   SearchRulesCommandInput,
-  SearchRulesCommandOutput
->(ConnectClient, SearchRulesCommand, "NextToken", "NextToken", "MaxResults");
+  SearchRulesCommandOutput,
+  NonNullable<SearchRulesCommandOutput["Rules"]>[number]
+>(ConnectClient, SearchRulesCommand, "NextToken", "NextToken", "MaxResults", "Rules");

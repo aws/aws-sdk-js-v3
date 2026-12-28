@@ -2,6 +2,7 @@
 import { createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
   Paginator,
@@ -2092,7 +2093,7 @@ export interface Comprehend {
   paginateListEndpoints(
     args?: ListEndpointsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListEndpointsCommandOutput>;
+  ): ItemsPaginator<ListEndpointsCommandOutput, NonNullable<ListEndpointsCommandOutput["EndpointPropertiesList"]>[number]>;
 
   /**
    * @see {@link ListEntitiesDetectionJobsCommand}
@@ -2180,7 +2181,7 @@ export interface Comprehend {
   paginateListPiiEntitiesDetectionJobs(
     args?: ListPiiEntitiesDetectionJobsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListPiiEntitiesDetectionJobsCommandOutput>;
+  ): ItemsPaginator<ListPiiEntitiesDetectionJobsCommandOutput, NonNullable<ListPiiEntitiesDetectionJobsCommandOutput["PiiEntitiesDetectionJobPropertiesList"]>[number]>;
 
   /**
    * @see {@link ListSentimentDetectionJobsCommand}

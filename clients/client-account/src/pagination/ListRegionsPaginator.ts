@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import { AccountClient } from "../AccountClient";
 import { ListRegionsCommand, ListRegionsCommandInput, ListRegionsCommandOutput } from "../commands/ListRegionsCommand";
@@ -13,8 +13,9 @@ export const paginateListRegions: (
   config: AccountPaginationConfiguration,
   input: ListRegionsCommandInput,
   ...rest: any[]
-) => Paginator<ListRegionsCommandOutput> = createPaginator<
+) => ItemsPaginator<ListRegionsCommandOutput, NonNullable<ListRegionsCommandOutput["Regions"]>[number]> = createPaginator<
   AccountPaginationConfiguration,
   ListRegionsCommandInput,
-  ListRegionsCommandOutput
->(AccountClient, ListRegionsCommand, "NextToken", "NextToken", "MaxResults");
+  ListRegionsCommandOutput,
+  NonNullable<ListRegionsCommandOutput["Regions"]>[number]
+>(AccountClient, ListRegionsCommand, "NextToken", "NextToken", "MaxResults", "Regions");

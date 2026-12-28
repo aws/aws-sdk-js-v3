@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListLayerVersionsCommand,
@@ -17,8 +17,9 @@ export const paginateListLayerVersions: (
   config: LambdaPaginationConfiguration,
   input: ListLayerVersionsCommandInput,
   ...rest: any[]
-) => Paginator<ListLayerVersionsCommandOutput> = createPaginator<
+) => ItemsPaginator<ListLayerVersionsCommandOutput, NonNullable<ListLayerVersionsCommandOutput["LayerVersions"]>[number]> = createPaginator<
   LambdaPaginationConfiguration,
   ListLayerVersionsCommandInput,
-  ListLayerVersionsCommandOutput
->(LambdaClient, ListLayerVersionsCommand, "Marker", "NextMarker", "MaxItems");
+  ListLayerVersionsCommandOutput,
+  NonNullable<ListLayerVersionsCommandOutput["LayerVersions"]>[number]
+>(LambdaClient, ListLayerVersionsCommand, "Marker", "NextMarker", "MaxItems", "LayerVersions");

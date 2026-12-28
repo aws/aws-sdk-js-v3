@@ -2,9 +2,9 @@
 import { type WaiterResult, createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
-  Paginator,
   WaiterConfiguration,
 } from "@smithy/types";
 
@@ -4170,7 +4170,7 @@ export interface BedrockAgentCoreControl {
   paginateListAgentInsightStores(
     args?: ListAgentInsightStoresCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListAgentInsightStoresCommandOutput>;
+  ): ItemsPaginator<ListAgentInsightStoresCommandOutput, NonNullable<ListAgentInsightStoresCommandOutput["agentInsightStores"]>[number]>;
 
   /**
    * @see {@link ListAgentRuntimeEndpointsCommand}
@@ -4181,7 +4181,7 @@ export interface BedrockAgentCoreControl {
   paginateListAgentRuntimeEndpoints(
     args: ListAgentRuntimeEndpointsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListAgentRuntimeEndpointsCommandOutput>;
+  ): ItemsPaginator<ListAgentRuntimeEndpointsCommandOutput, NonNullable<ListAgentRuntimeEndpointsCommandOutput["runtimeEndpoints"]>[number]>;
 
   /**
    * @see {@link ListAgentRuntimesCommand}
@@ -4192,7 +4192,7 @@ export interface BedrockAgentCoreControl {
   paginateListAgentRuntimes(
     args?: ListAgentRuntimesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListAgentRuntimesCommandOutput>;
+  ): ItemsPaginator<ListAgentRuntimesCommandOutput, NonNullable<ListAgentRuntimesCommandOutput["agentRuntimes"]>[number]>;
 
   /**
    * @see {@link ListAgentRuntimeVersionsCommand}
@@ -4203,7 +4203,7 @@ export interface BedrockAgentCoreControl {
   paginateListAgentRuntimeVersions(
     args: ListAgentRuntimeVersionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListAgentRuntimeVersionsCommandOutput>;
+  ): ItemsPaginator<ListAgentRuntimeVersionsCommandOutput, NonNullable<ListAgentRuntimeVersionsCommandOutput["agentRuntimes"]>[number]>;
 
   /**
    * @see {@link ListAgentRuntimeVersionsByCapacityProviderCommand}
@@ -4214,7 +4214,7 @@ export interface BedrockAgentCoreControl {
   paginateListAgentRuntimeVersionsByCapacityProvider(
     args: ListAgentRuntimeVersionsByCapacityProviderCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListAgentRuntimeVersionsByCapacityProviderCommandOutput>;
+  ): ItemsPaginator<ListAgentRuntimeVersionsByCapacityProviderCommandOutput, NonNullable<ListAgentRuntimeVersionsByCapacityProviderCommandOutput["agentRuntimes"]>[number]>;
 
   /**
    * @see {@link ListApiKeyCredentialProvidersCommand}
@@ -4225,7 +4225,7 @@ export interface BedrockAgentCoreControl {
   paginateListApiKeyCredentialProviders(
     args?: ListApiKeyCredentialProvidersCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListApiKeyCredentialProvidersCommandOutput>;
+  ): ItemsPaginator<ListApiKeyCredentialProvidersCommandOutput, NonNullable<ListApiKeyCredentialProvidersCommandOutput["credentialProviders"]>[number]>;
 
   /**
    * @see {@link ListBrowserProfilesCommand}
@@ -4236,7 +4236,7 @@ export interface BedrockAgentCoreControl {
   paginateListBrowserProfiles(
     args?: ListBrowserProfilesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListBrowserProfilesCommandOutput>;
+  ): ItemsPaginator<ListBrowserProfilesCommandOutput, NonNullable<ListBrowserProfilesCommandOutput["profileSummaries"]>[number]>;
 
   /**
    * @see {@link ListBrowsersCommand}
@@ -4247,7 +4247,7 @@ export interface BedrockAgentCoreControl {
   paginateListBrowsers(
     args?: ListBrowsersCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListBrowsersCommandOutput>;
+  ): ItemsPaginator<ListBrowsersCommandOutput, NonNullable<ListBrowsersCommandOutput["browserSummaries"]>[number]>;
 
   /**
    * @see {@link ListCapacityProvidersCommand}
@@ -4258,7 +4258,7 @@ export interface BedrockAgentCoreControl {
   paginateListCapacityProviders(
     args?: ListCapacityProvidersCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListCapacityProvidersCommandOutput>;
+  ): ItemsPaginator<ListCapacityProvidersCommandOutput, NonNullable<ListCapacityProvidersCommandOutput["capacityProviders"]>[number]>;
 
   /**
    * @see {@link ListCodeInterpretersCommand}
@@ -4269,7 +4269,7 @@ export interface BedrockAgentCoreControl {
   paginateListCodeInterpreters(
     args?: ListCodeInterpretersCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListCodeInterpretersCommandOutput>;
+  ): ItemsPaginator<ListCodeInterpretersCommandOutput, NonNullable<ListCodeInterpretersCommandOutput["codeInterpreterSummaries"]>[number]>;
 
   /**
    * @see {@link ListConfigurationBundlesCommand}
@@ -4280,7 +4280,7 @@ export interface BedrockAgentCoreControl {
   paginateListConfigurationBundles(
     args?: ListConfigurationBundlesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListConfigurationBundlesCommandOutput>;
+  ): ItemsPaginator<ListConfigurationBundlesCommandOutput, NonNullable<ListConfigurationBundlesCommandOutput["bundles"]>[number]>;
 
   /**
    * @see {@link ListConfigurationBundleVersionsCommand}
@@ -4291,7 +4291,7 @@ export interface BedrockAgentCoreControl {
   paginateListConfigurationBundleVersions(
     args: ListConfigurationBundleVersionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListConfigurationBundleVersionsCommandOutput>;
+  ): ItemsPaginator<ListConfigurationBundleVersionsCommandOutput, NonNullable<ListConfigurationBundleVersionsCommandOutput["versions"]>[number]>;
 
   /**
    * @see {@link ListConsentPortalsCommand}
@@ -4302,7 +4302,7 @@ export interface BedrockAgentCoreControl {
   paginateListConsentPortals(
     args?: ListConsentPortalsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListConsentPortalsCommandOutput>;
+  ): ItemsPaginator<ListConsentPortalsCommandOutput, NonNullable<ListConsentPortalsCommandOutput["consentPortals"]>[number]>;
 
   /**
    * @see {@link ListDatasetExamplesCommand}
@@ -4313,7 +4313,7 @@ export interface BedrockAgentCoreControl {
   paginateListDatasetExamples(
     args: ListDatasetExamplesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListDatasetExamplesCommandOutput>;
+  ): ItemsPaginator<ListDatasetExamplesCommandOutput, NonNullable<ListDatasetExamplesCommandOutput["examples"]>[number]>;
 
   /**
    * @see {@link ListDatasetsCommand}
@@ -4324,7 +4324,7 @@ export interface BedrockAgentCoreControl {
   paginateListDatasets(
     args?: ListDatasetsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListDatasetsCommandOutput>;
+  ): ItemsPaginator<ListDatasetsCommandOutput, NonNullable<ListDatasetsCommandOutput["datasets"]>[number]>;
 
   /**
    * @see {@link ListDatasetVersionsCommand}
@@ -4335,7 +4335,7 @@ export interface BedrockAgentCoreControl {
   paginateListDatasetVersions(
     args: ListDatasetVersionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListDatasetVersionsCommandOutput>;
+  ): ItemsPaginator<ListDatasetVersionsCommandOutput, NonNullable<ListDatasetVersionsCommandOutput["versions"]>[number]>;
 
   /**
    * @see {@link ListEvaluatorsCommand}
@@ -4346,7 +4346,7 @@ export interface BedrockAgentCoreControl {
   paginateListEvaluators(
     args?: ListEvaluatorsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListEvaluatorsCommandOutput>;
+  ): ItemsPaginator<ListEvaluatorsCommandOutput, NonNullable<ListEvaluatorsCommandOutput["evaluators"]>[number]>;
 
   /**
    * @see {@link ListGatewayRateLimitsCommand}
@@ -4357,7 +4357,7 @@ export interface BedrockAgentCoreControl {
   paginateListGatewayRateLimits(
     args: ListGatewayRateLimitsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListGatewayRateLimitsCommandOutput>;
+  ): ItemsPaginator<ListGatewayRateLimitsCommandOutput, NonNullable<ListGatewayRateLimitsCommandOutput["rateLimits"]>[number]>;
 
   /**
    * @see {@link ListGatewayRulesCommand}
@@ -4368,7 +4368,7 @@ export interface BedrockAgentCoreControl {
   paginateListGatewayRules(
     args: ListGatewayRulesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListGatewayRulesCommandOutput>;
+  ): ItemsPaginator<ListGatewayRulesCommandOutput, NonNullable<ListGatewayRulesCommandOutput["gatewayRules"]>[number]>;
 
   /**
    * @see {@link ListGatewaysCommand}
@@ -4379,7 +4379,7 @@ export interface BedrockAgentCoreControl {
   paginateListGateways(
     args?: ListGatewaysCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListGatewaysCommandOutput>;
+  ): ItemsPaginator<ListGatewaysCommandOutput, NonNullable<ListGatewaysCommandOutput["items"]>[number]>;
 
   /**
    * @see {@link ListGatewayTargetsCommand}
@@ -4390,7 +4390,7 @@ export interface BedrockAgentCoreControl {
   paginateListGatewayTargets(
     args: ListGatewayTargetsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListGatewayTargetsCommandOutput>;
+  ): ItemsPaginator<ListGatewayTargetsCommandOutput, NonNullable<ListGatewayTargetsCommandOutput["items"]>[number]>;
 
   /**
    * @see {@link ListHarnessEndpointsCommand}
@@ -4401,7 +4401,7 @@ export interface BedrockAgentCoreControl {
   paginateListHarnessEndpoints(
     args: ListHarnessEndpointsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListHarnessEndpointsCommandOutput>;
+  ): ItemsPaginator<ListHarnessEndpointsCommandOutput, NonNullable<ListHarnessEndpointsCommandOutput["endpoints"]>[number]>;
 
   /**
    * @see {@link ListHarnessesCommand}
@@ -4412,7 +4412,7 @@ export interface BedrockAgentCoreControl {
   paginateListHarnesses(
     args?: ListHarnessesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListHarnessesCommandOutput>;
+  ): ItemsPaginator<ListHarnessesCommandOutput, NonNullable<ListHarnessesCommandOutput["harnesses"]>[number]>;
 
   /**
    * @see {@link ListHarnessVersionsCommand}
@@ -4423,7 +4423,7 @@ export interface BedrockAgentCoreControl {
   paginateListHarnessVersions(
     args: ListHarnessVersionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListHarnessVersionsCommandOutput>;
+  ): ItemsPaginator<ListHarnessVersionsCommandOutput, NonNullable<ListHarnessVersionsCommandOutput["harnessVersions"]>[number]>;
 
   /**
    * @see {@link ListMemoriesCommand}
@@ -4434,7 +4434,7 @@ export interface BedrockAgentCoreControl {
   paginateListMemories(
     args?: ListMemoriesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListMemoriesCommandOutput>;
+  ): ItemsPaginator<ListMemoriesCommandOutput, NonNullable<ListMemoriesCommandOutput["memories"]>[number]>;
 
   /**
    * @see {@link ListOauth2CredentialProvidersCommand}
@@ -4445,7 +4445,7 @@ export interface BedrockAgentCoreControl {
   paginateListOauth2CredentialProviders(
     args?: ListOauth2CredentialProvidersCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListOauth2CredentialProvidersCommandOutput>;
+  ): ItemsPaginator<ListOauth2CredentialProvidersCommandOutput, NonNullable<ListOauth2CredentialProvidersCommandOutput["credentialProviders"]>[number]>;
 
   /**
    * @see {@link ListOnlineEvaluationConfigsCommand}
@@ -4456,7 +4456,7 @@ export interface BedrockAgentCoreControl {
   paginateListOnlineEvaluationConfigs(
     args?: ListOnlineEvaluationConfigsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListOnlineEvaluationConfigsCommandOutput>;
+  ): ItemsPaginator<ListOnlineEvaluationConfigsCommandOutput, NonNullable<ListOnlineEvaluationConfigsCommandOutput["onlineEvaluationConfigs"]>[number]>;
 
   /**
    * @see {@link ListPaymentConnectorsCommand}
@@ -4467,7 +4467,7 @@ export interface BedrockAgentCoreControl {
   paginateListPaymentConnectors(
     args: ListPaymentConnectorsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListPaymentConnectorsCommandOutput>;
+  ): ItemsPaginator<ListPaymentConnectorsCommandOutput, NonNullable<ListPaymentConnectorsCommandOutput["paymentConnectors"]>[number]>;
 
   /**
    * @see {@link ListPaymentCredentialProvidersCommand}
@@ -4478,7 +4478,7 @@ export interface BedrockAgentCoreControl {
   paginateListPaymentCredentialProviders(
     args?: ListPaymentCredentialProvidersCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListPaymentCredentialProvidersCommandOutput>;
+  ): ItemsPaginator<ListPaymentCredentialProvidersCommandOutput, NonNullable<ListPaymentCredentialProvidersCommandOutput["credentialProviders"]>[number]>;
 
   /**
    * @see {@link ListPaymentManagersCommand}
@@ -4489,7 +4489,7 @@ export interface BedrockAgentCoreControl {
   paginateListPaymentManagers(
     args?: ListPaymentManagersCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListPaymentManagersCommandOutput>;
+  ): ItemsPaginator<ListPaymentManagersCommandOutput, NonNullable<ListPaymentManagersCommandOutput["paymentManagers"]>[number]>;
 
   /**
    * @see {@link ListPoliciesCommand}
@@ -4500,7 +4500,7 @@ export interface BedrockAgentCoreControl {
   paginateListPolicies(
     args: ListPoliciesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListPoliciesCommandOutput>;
+  ): ItemsPaginator<ListPoliciesCommandOutput, NonNullable<ListPoliciesCommandOutput["policies"]>[number]>;
 
   /**
    * @see {@link ListPolicyEnginesCommand}
@@ -4511,7 +4511,7 @@ export interface BedrockAgentCoreControl {
   paginateListPolicyEngines(
     args?: ListPolicyEnginesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListPolicyEnginesCommandOutput>;
+  ): ItemsPaginator<ListPolicyEnginesCommandOutput, NonNullable<ListPolicyEnginesCommandOutput["policyEngines"]>[number]>;
 
   /**
    * @see {@link ListPolicyEngineSummariesCommand}
@@ -4522,7 +4522,7 @@ export interface BedrockAgentCoreControl {
   paginateListPolicyEngineSummaries(
     args?: ListPolicyEngineSummariesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListPolicyEngineSummariesCommandOutput>;
+  ): ItemsPaginator<ListPolicyEngineSummariesCommandOutput, NonNullable<ListPolicyEngineSummariesCommandOutput["policyEngines"]>[number]>;
 
   /**
    * @see {@link ListPolicyGenerationAssetsCommand}
@@ -4533,7 +4533,7 @@ export interface BedrockAgentCoreControl {
   paginateListPolicyGenerationAssets(
     args: ListPolicyGenerationAssetsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListPolicyGenerationAssetsCommandOutput>;
+  ): ItemsPaginator<ListPolicyGenerationAssetsCommandOutput, NonNullable<ListPolicyGenerationAssetsCommandOutput["policyGenerationAssets"]>[number]>;
 
   /**
    * @see {@link ListPolicyGenerationsCommand}
@@ -4544,7 +4544,7 @@ export interface BedrockAgentCoreControl {
   paginateListPolicyGenerations(
     args: ListPolicyGenerationsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListPolicyGenerationsCommandOutput>;
+  ): ItemsPaginator<ListPolicyGenerationsCommandOutput, NonNullable<ListPolicyGenerationsCommandOutput["policyGenerations"]>[number]>;
 
   /**
    * @see {@link ListPolicyGenerationSummariesCommand}
@@ -4555,7 +4555,7 @@ export interface BedrockAgentCoreControl {
   paginateListPolicyGenerationSummaries(
     args: ListPolicyGenerationSummariesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListPolicyGenerationSummariesCommandOutput>;
+  ): ItemsPaginator<ListPolicyGenerationSummariesCommandOutput, NonNullable<ListPolicyGenerationSummariesCommandOutput["policyGenerations"]>[number]>;
 
   /**
    * @see {@link ListPolicySummariesCommand}
@@ -4566,7 +4566,7 @@ export interface BedrockAgentCoreControl {
   paginateListPolicySummaries(
     args: ListPolicySummariesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListPolicySummariesCommandOutput>;
+  ): ItemsPaginator<ListPolicySummariesCommandOutput, NonNullable<ListPolicySummariesCommandOutput["policies"]>[number]>;
 
   /**
    * @see {@link ListRegistriesCommand}
@@ -4577,7 +4577,7 @@ export interface BedrockAgentCoreControl {
   paginateListRegistries(
     args?: ListRegistriesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListRegistriesCommandOutput>;
+  ): ItemsPaginator<ListRegistriesCommandOutput, NonNullable<ListRegistriesCommandOutput["registries"]>[number]>;
 
   /**
    * @see {@link ListRegistryRecordsCommand}
@@ -4588,7 +4588,7 @@ export interface BedrockAgentCoreControl {
   paginateListRegistryRecords(
     args: ListRegistryRecordsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListRegistryRecordsCommandOutput>;
+  ): ItemsPaginator<ListRegistryRecordsCommandOutput, NonNullable<ListRegistryRecordsCommandOutput["registryRecords"]>[number]>;
 
   /**
    * @see {@link ListWorkloadIdentitiesCommand}
@@ -4599,7 +4599,7 @@ export interface BedrockAgentCoreControl {
   paginateListWorkloadIdentities(
     args?: ListWorkloadIdentitiesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListWorkloadIdentitiesCommandOutput>;
+  ): ItemsPaginator<ListWorkloadIdentitiesCommandOutput, NonNullable<ListWorkloadIdentitiesCommandOutput["workloadIdentities"]>[number]>;
 
   /**
    * @see {@link GetMemoryCommand}

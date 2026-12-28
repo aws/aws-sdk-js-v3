@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   GetAwsNetworkPerformanceDataCommand,
@@ -17,8 +17,9 @@ export const paginateGetAwsNetworkPerformanceData: (
   config: EC2PaginationConfiguration,
   input: GetAwsNetworkPerformanceDataCommandInput,
   ...rest: any[]
-) => Paginator<GetAwsNetworkPerformanceDataCommandOutput> = createPaginator<
+) => ItemsPaginator<GetAwsNetworkPerformanceDataCommandOutput, NonNullable<GetAwsNetworkPerformanceDataCommandOutput["DataResponses"]>[number]> = createPaginator<
   EC2PaginationConfiguration,
   GetAwsNetworkPerformanceDataCommandInput,
-  GetAwsNetworkPerformanceDataCommandOutput
->(EC2Client, GetAwsNetworkPerformanceDataCommand, "NextToken", "NextToken", "MaxResults");
+  GetAwsNetworkPerformanceDataCommandOutput,
+  NonNullable<GetAwsNetworkPerformanceDataCommandOutput["DataResponses"]>[number]
+>(EC2Client, GetAwsNetworkPerformanceDataCommand, "NextToken", "NextToken", "MaxResults", "DataResponses");

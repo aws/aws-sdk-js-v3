@@ -50,9 +50,9 @@
   "dependencies": {
     "@aws-sdk/core": "workspace:^3.982.2",
     "@aws-sdk/credential-provider-node": "workspace:^3.973.2",
-    "@smithy/core": "^3.43.2",
-    "@smithy/signature-v4": "^5.7.6",
-    "@smithy/types": "^4.21.0",
+    "@smithy/core": "^3.44.0",
+    "@smithy/signature-v4": "^5.8.0",
+    "@smithy/types": "^4.22.0",
     "tslib": "^2.6.2"
   },
   "devDependencies": {

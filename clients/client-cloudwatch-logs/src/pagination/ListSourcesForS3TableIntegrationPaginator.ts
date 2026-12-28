@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import { CloudWatchLogsClient } from "../CloudWatchLogsClient";
 import {
@@ -17,8 +17,9 @@ export const paginateListSourcesForS3TableIntegration: (
   config: CloudWatchLogsPaginationConfiguration,
   input: ListSourcesForS3TableIntegrationCommandInput,
   ...rest: any[]
-) => Paginator<ListSourcesForS3TableIntegrationCommandOutput> = createPaginator<
+) => ItemsPaginator<ListSourcesForS3TableIntegrationCommandOutput, NonNullable<ListSourcesForS3TableIntegrationCommandOutput["sources"]>[number]> = createPaginator<
   CloudWatchLogsPaginationConfiguration,
   ListSourcesForS3TableIntegrationCommandInput,
-  ListSourcesForS3TableIntegrationCommandOutput
->(CloudWatchLogsClient, ListSourcesForS3TableIntegrationCommand, "nextToken", "nextToken", "maxResults");
+  ListSourcesForS3TableIntegrationCommandOutput,
+  NonNullable<ListSourcesForS3TableIntegrationCommandOutput["sources"]>[number]
+>(CloudWatchLogsClient, ListSourcesForS3TableIntegrationCommand, "nextToken", "nextToken", "maxResults", "sources");

@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListQuickConnectsCommand,
@@ -17,8 +17,9 @@ export const paginateListQuickConnects: (
   config: ConnectPaginationConfiguration,
   input: ListQuickConnectsCommandInput,
   ...rest: any[]
-) => Paginator<ListQuickConnectsCommandOutput> = createPaginator<
+) => ItemsPaginator<ListQuickConnectsCommandOutput, NonNullable<ListQuickConnectsCommandOutput["QuickConnectSummaryList"]>[number]> = createPaginator<
   ConnectPaginationConfiguration,
   ListQuickConnectsCommandInput,
-  ListQuickConnectsCommandOutput
->(ConnectClient, ListQuickConnectsCommand, "NextToken", "NextToken", "MaxResults");
+  ListQuickConnectsCommandOutput,
+  NonNullable<ListQuickConnectsCommandOutput["QuickConnectSummaryList"]>[number]
+>(ConnectClient, ListQuickConnectsCommand, "NextToken", "NextToken", "MaxResults", "QuickConnectSummaryList");

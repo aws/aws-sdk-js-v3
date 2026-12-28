@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import { ARCRegionSwitchClient } from "../ARCRegionSwitchClient";
 import {
@@ -17,8 +17,9 @@ export const paginateListServiceQuotaWarnings: (
   config: ARCRegionSwitchPaginationConfiguration,
   input: ListServiceQuotaWarningsCommandInput,
   ...rest: any[]
-) => Paginator<ListServiceQuotaWarningsCommandOutput> = createPaginator<
+) => ItemsPaginator<ListServiceQuotaWarningsCommandOutput, NonNullable<ListServiceQuotaWarningsCommandOutput["serviceQuotaWarningSummaries"]>[number]> = createPaginator<
   ARCRegionSwitchPaginationConfiguration,
   ListServiceQuotaWarningsCommandInput,
-  ListServiceQuotaWarningsCommandOutput
->(ARCRegionSwitchClient, ListServiceQuotaWarningsCommand, "nextToken", "nextToken", "maxResults");
+  ListServiceQuotaWarningsCommandOutput,
+  NonNullable<ListServiceQuotaWarningsCommandOutput["serviceQuotaWarningSummaries"]>[number]
+>(ARCRegionSwitchClient, ListServiceQuotaWarningsCommand, "nextToken", "nextToken", "maxResults", "serviceQuotaWarningSummaries");

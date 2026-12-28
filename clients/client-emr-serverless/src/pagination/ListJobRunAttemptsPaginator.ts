@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListJobRunAttemptsCommand,
@@ -17,8 +17,9 @@ export const paginateListJobRunAttempts: (
   config: EMRServerlessPaginationConfiguration,
   input: ListJobRunAttemptsCommandInput,
   ...rest: any[]
-) => Paginator<ListJobRunAttemptsCommandOutput> = createPaginator<
+) => ItemsPaginator<ListJobRunAttemptsCommandOutput, NonNullable<ListJobRunAttemptsCommandOutput["jobRunAttempts"]>[number]> = createPaginator<
   EMRServerlessPaginationConfiguration,
   ListJobRunAttemptsCommandInput,
-  ListJobRunAttemptsCommandOutput
->(EMRServerlessClient, ListJobRunAttemptsCommand, "nextToken", "nextToken", "maxResults");
+  ListJobRunAttemptsCommandOutput,
+  NonNullable<ListJobRunAttemptsCommandOutput["jobRunAttempts"]>[number]
+>(EMRServerlessClient, ListJobRunAttemptsCommand, "nextToken", "nextToken", "maxResults", "jobRunAttempts");

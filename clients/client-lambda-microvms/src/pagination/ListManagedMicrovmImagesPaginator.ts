@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListManagedMicrovmImagesCommand,
@@ -17,8 +17,9 @@ export const paginateListManagedMicrovmImages: (
   config: LambdaMicrovmsPaginationConfiguration,
   input: ListManagedMicrovmImagesCommandInput,
   ...rest: any[]
-) => Paginator<ListManagedMicrovmImagesCommandOutput> = createPaginator<
+) => ItemsPaginator<ListManagedMicrovmImagesCommandOutput, NonNullable<ListManagedMicrovmImagesCommandOutput["items"]>[number]> = createPaginator<
   LambdaMicrovmsPaginationConfiguration,
   ListManagedMicrovmImagesCommandInput,
-  ListManagedMicrovmImagesCommandOutput
->(LambdaMicrovmsClient, ListManagedMicrovmImagesCommand, "nextToken", "nextToken", "maxResults");
+  ListManagedMicrovmImagesCommandOutput,
+  NonNullable<ListManagedMicrovmImagesCommandOutput["items"]>[number]
+>(LambdaMicrovmsClient, ListManagedMicrovmImagesCommand, "nextToken", "nextToken", "maxResults", "items");

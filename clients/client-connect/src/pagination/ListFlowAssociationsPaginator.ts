@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListFlowAssociationsCommand,
@@ -17,8 +17,9 @@ export const paginateListFlowAssociations: (
   config: ConnectPaginationConfiguration,
   input: ListFlowAssociationsCommandInput,
   ...rest: any[]
-) => Paginator<ListFlowAssociationsCommandOutput> = createPaginator<
+) => ItemsPaginator<ListFlowAssociationsCommandOutput, NonNullable<ListFlowAssociationsCommandOutput["FlowAssociationSummaryList"]>[number]> = createPaginator<
   ConnectPaginationConfiguration,
   ListFlowAssociationsCommandInput,
-  ListFlowAssociationsCommandOutput
->(ConnectClient, ListFlowAssociationsCommand, "NextToken", "NextToken", "MaxResults");
+  ListFlowAssociationsCommandOutput,
+  NonNullable<ListFlowAssociationsCommandOutput["FlowAssociationSummaryList"]>[number]
+>(ConnectClient, ListFlowAssociationsCommand, "NextToken", "NextToken", "MaxResults", "FlowAssociationSummaryList");

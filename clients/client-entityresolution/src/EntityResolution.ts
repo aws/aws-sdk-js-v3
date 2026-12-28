@@ -2,9 +2,9 @@
 import { createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
-  Paginator,
 } from "@smithy/types";
 
 import {
@@ -916,7 +916,7 @@ export interface EntityResolution {
   paginateListIdMappingJobs(
     args: ListIdMappingJobsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListIdMappingJobsCommandOutput>;
+  ): ItemsPaginator<ListIdMappingJobsCommandOutput, NonNullable<ListIdMappingJobsCommandOutput["jobs"]>[number]>;
 
   /**
    * @see {@link ListIdMappingWorkflowsCommand}
@@ -927,7 +927,7 @@ export interface EntityResolution {
   paginateListIdMappingWorkflows(
     args?: ListIdMappingWorkflowsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListIdMappingWorkflowsCommandOutput>;
+  ): ItemsPaginator<ListIdMappingWorkflowsCommandOutput, NonNullable<ListIdMappingWorkflowsCommandOutput["workflowSummaries"]>[number]>;
 
   /**
    * @see {@link ListIdNamespacesCommand}
@@ -938,7 +938,7 @@ export interface EntityResolution {
   paginateListIdNamespaces(
     args?: ListIdNamespacesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListIdNamespacesCommandOutput>;
+  ): ItemsPaginator<ListIdNamespacesCommandOutput, NonNullable<ListIdNamespacesCommandOutput["idNamespaceSummaries"]>[number]>;
 
   /**
    * @see {@link ListMatchingJobsCommand}
@@ -949,7 +949,7 @@ export interface EntityResolution {
   paginateListMatchingJobs(
     args: ListMatchingJobsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListMatchingJobsCommandOutput>;
+  ): ItemsPaginator<ListMatchingJobsCommandOutput, NonNullable<ListMatchingJobsCommandOutput["jobs"]>[number]>;
 
   /**
    * @see {@link ListMatchingWorkflowsCommand}
@@ -960,7 +960,7 @@ export interface EntityResolution {
   paginateListMatchingWorkflows(
     args?: ListMatchingWorkflowsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListMatchingWorkflowsCommandOutput>;
+  ): ItemsPaginator<ListMatchingWorkflowsCommandOutput, NonNullable<ListMatchingWorkflowsCommandOutput["workflowSummaries"]>[number]>;
 
   /**
    * @see {@link ListProviderServicesCommand}
@@ -971,7 +971,7 @@ export interface EntityResolution {
   paginateListProviderServices(
     args?: ListProviderServicesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListProviderServicesCommandOutput>;
+  ): ItemsPaginator<ListProviderServicesCommandOutput, NonNullable<ListProviderServicesCommandOutput["providerServiceSummaries"]>[number]>;
 
   /**
    * @see {@link ListSchemaMappingsCommand}
@@ -982,7 +982,7 @@ export interface EntityResolution {
   paginateListSchemaMappings(
     args?: ListSchemaMappingsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListSchemaMappingsCommandOutput>;
+  ): ItemsPaginator<ListSchemaMappingsCommandOutput, NonNullable<ListSchemaMappingsCommandOutput["schemaList"]>[number]>;
 }
 
 /**

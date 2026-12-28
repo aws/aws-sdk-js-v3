@@ -2,9 +2,9 @@
 import { createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
-  Paginator,
 } from "@smithy/types";
 
 import { BCMPricingCalculatorClient } from "./BCMPricingCalculatorClient";
@@ -913,7 +913,7 @@ export interface BCMPricingCalculator {
   paginateListBillEstimateCommitments(
     args: ListBillEstimateCommitmentsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListBillEstimateCommitmentsCommandOutput>;
+  ): ItemsPaginator<ListBillEstimateCommitmentsCommandOutput, NonNullable<ListBillEstimateCommitmentsCommandOutput["items"]>[number]>;
 
   /**
    * @see {@link ListBillEstimateInputCommitmentModificationsCommand}
@@ -924,7 +924,7 @@ export interface BCMPricingCalculator {
   paginateListBillEstimateInputCommitmentModifications(
     args: ListBillEstimateInputCommitmentModificationsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListBillEstimateInputCommitmentModificationsCommandOutput>;
+  ): ItemsPaginator<ListBillEstimateInputCommitmentModificationsCommandOutput, NonNullable<ListBillEstimateInputCommitmentModificationsCommandOutput["items"]>[number]>;
 
   /**
    * @see {@link ListBillEstimateInputUsageModificationsCommand}
@@ -935,7 +935,7 @@ export interface BCMPricingCalculator {
   paginateListBillEstimateInputUsageModifications(
     args: ListBillEstimateInputUsageModificationsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListBillEstimateInputUsageModificationsCommandOutput>;
+  ): ItemsPaginator<ListBillEstimateInputUsageModificationsCommandOutput, NonNullable<ListBillEstimateInputUsageModificationsCommandOutput["items"]>[number]>;
 
   /**
    * @see {@link ListBillEstimateLineItemsCommand}
@@ -946,7 +946,7 @@ export interface BCMPricingCalculator {
   paginateListBillEstimateLineItems(
     args: ListBillEstimateLineItemsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListBillEstimateLineItemsCommandOutput>;
+  ): ItemsPaginator<ListBillEstimateLineItemsCommandOutput, NonNullable<ListBillEstimateLineItemsCommandOutput["items"]>[number]>;
 
   /**
    * @see {@link ListBillEstimatesCommand}
@@ -957,7 +957,7 @@ export interface BCMPricingCalculator {
   paginateListBillEstimates(
     args?: ListBillEstimatesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListBillEstimatesCommandOutput>;
+  ): ItemsPaginator<ListBillEstimatesCommandOutput, NonNullable<ListBillEstimatesCommandOutput["items"]>[number]>;
 
   /**
    * @see {@link ListBillScenarioCommitmentModificationsCommand}
@@ -968,7 +968,7 @@ export interface BCMPricingCalculator {
   paginateListBillScenarioCommitmentModifications(
     args: ListBillScenarioCommitmentModificationsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListBillScenarioCommitmentModificationsCommandOutput>;
+  ): ItemsPaginator<ListBillScenarioCommitmentModificationsCommandOutput, NonNullable<ListBillScenarioCommitmentModificationsCommandOutput["items"]>[number]>;
 
   /**
    * @see {@link ListBillScenariosCommand}
@@ -979,7 +979,7 @@ export interface BCMPricingCalculator {
   paginateListBillScenarios(
     args?: ListBillScenariosCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListBillScenariosCommandOutput>;
+  ): ItemsPaginator<ListBillScenariosCommandOutput, NonNullable<ListBillScenariosCommandOutput["items"]>[number]>;
 
   /**
    * @see {@link ListBillScenarioUsageModificationsCommand}
@@ -990,7 +990,7 @@ export interface BCMPricingCalculator {
   paginateListBillScenarioUsageModifications(
     args: ListBillScenarioUsageModificationsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListBillScenarioUsageModificationsCommandOutput>;
+  ): ItemsPaginator<ListBillScenarioUsageModificationsCommandOutput, NonNullable<ListBillScenarioUsageModificationsCommandOutput["items"]>[number]>;
 
   /**
    * @see {@link ListWorkloadEstimatesCommand}
@@ -1001,7 +1001,7 @@ export interface BCMPricingCalculator {
   paginateListWorkloadEstimates(
     args?: ListWorkloadEstimatesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListWorkloadEstimatesCommandOutput>;
+  ): ItemsPaginator<ListWorkloadEstimatesCommandOutput, NonNullable<ListWorkloadEstimatesCommandOutput["items"]>[number]>;
 
   /**
    * @see {@link ListWorkloadEstimateUsageCommand}
@@ -1012,7 +1012,7 @@ export interface BCMPricingCalculator {
   paginateListWorkloadEstimateUsage(
     args: ListWorkloadEstimateUsageCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListWorkloadEstimateUsageCommandOutput>;
+  ): ItemsPaginator<ListWorkloadEstimateUsageCommandOutput, NonNullable<ListWorkloadEstimateUsageCommandOutput["items"]>[number]>;
 }
 
 /**

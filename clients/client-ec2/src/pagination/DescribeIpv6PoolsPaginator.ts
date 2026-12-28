@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   DescribeIpv6PoolsCommand,
@@ -17,8 +17,9 @@ export const paginateDescribeIpv6Pools: (
   config: EC2PaginationConfiguration,
   input: DescribeIpv6PoolsCommandInput,
   ...rest: any[]
-) => Paginator<DescribeIpv6PoolsCommandOutput> = createPaginator<
+) => ItemsPaginator<DescribeIpv6PoolsCommandOutput, NonNullable<DescribeIpv6PoolsCommandOutput["Ipv6Pools"]>[number]> = createPaginator<
   EC2PaginationConfiguration,
   DescribeIpv6PoolsCommandInput,
-  DescribeIpv6PoolsCommandOutput
->(EC2Client, DescribeIpv6PoolsCommand, "NextToken", "NextToken", "MaxResults");
+  DescribeIpv6PoolsCommandOutput,
+  NonNullable<DescribeIpv6PoolsCommandOutput["Ipv6Pools"]>[number]
+>(EC2Client, DescribeIpv6PoolsCommand, "NextToken", "NextToken", "MaxResults", "Ipv6Pools");

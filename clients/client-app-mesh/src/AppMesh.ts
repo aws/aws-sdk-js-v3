@@ -2,9 +2,9 @@
 import { createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
-  Paginator,
 } from "@smithy/types";
 
 import { AppMeshClient } from "./AppMeshClient";
@@ -922,7 +922,7 @@ export interface AppMesh {
   paginateListGatewayRoutes(
     args: ListGatewayRoutesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListGatewayRoutesCommandOutput>;
+  ): ItemsPaginator<ListGatewayRoutesCommandOutput, NonNullable<ListGatewayRoutesCommandOutput["gatewayRoutes"]>[number]>;
 
   /**
    * @see {@link ListMeshesCommand}
@@ -933,7 +933,7 @@ export interface AppMesh {
   paginateListMeshes(
     args?: ListMeshesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListMeshesCommandOutput>;
+  ): ItemsPaginator<ListMeshesCommandOutput, NonNullable<ListMeshesCommandOutput["meshes"]>[number]>;
 
   /**
    * @see {@link ListRoutesCommand}
@@ -944,7 +944,7 @@ export interface AppMesh {
   paginateListRoutes(
     args: ListRoutesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListRoutesCommandOutput>;
+  ): ItemsPaginator<ListRoutesCommandOutput, NonNullable<ListRoutesCommandOutput["routes"]>[number]>;
 
   /**
    * @see {@link ListTagsForResourceCommand}
@@ -955,7 +955,7 @@ export interface AppMesh {
   paginateListTagsForResource(
     args: ListTagsForResourceCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListTagsForResourceCommandOutput>;
+  ): ItemsPaginator<ListTagsForResourceCommandOutput, NonNullable<ListTagsForResourceCommandOutput["tags"]>[number]>;
 
   /**
    * @see {@link ListVirtualGatewaysCommand}
@@ -966,7 +966,7 @@ export interface AppMesh {
   paginateListVirtualGateways(
     args: ListVirtualGatewaysCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListVirtualGatewaysCommandOutput>;
+  ): ItemsPaginator<ListVirtualGatewaysCommandOutput, NonNullable<ListVirtualGatewaysCommandOutput["virtualGateways"]>[number]>;
 
   /**
    * @see {@link ListVirtualNodesCommand}
@@ -977,7 +977,7 @@ export interface AppMesh {
   paginateListVirtualNodes(
     args: ListVirtualNodesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListVirtualNodesCommandOutput>;
+  ): ItemsPaginator<ListVirtualNodesCommandOutput, NonNullable<ListVirtualNodesCommandOutput["virtualNodes"]>[number]>;
 
   /**
    * @see {@link ListVirtualRoutersCommand}
@@ -988,7 +988,7 @@ export interface AppMesh {
   paginateListVirtualRouters(
     args: ListVirtualRoutersCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListVirtualRoutersCommandOutput>;
+  ): ItemsPaginator<ListVirtualRoutersCommandOutput, NonNullable<ListVirtualRoutersCommandOutput["virtualRouters"]>[number]>;
 
   /**
    * @see {@link ListVirtualServicesCommand}
@@ -999,7 +999,7 @@ export interface AppMesh {
   paginateListVirtualServices(
     args: ListVirtualServicesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListVirtualServicesCommandOutput>;
+  ): ItemsPaginator<ListVirtualServicesCommandOutput, NonNullable<ListVirtualServicesCommandOutput["virtualServices"]>[number]>;
 }
 
 /**

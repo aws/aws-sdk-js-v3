@@ -2,9 +2,9 @@
 import { createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
-  Paginator,
 } from "@smithy/types";
 
 import { AmplifyClient } from "./AmplifyClient";
@@ -847,7 +847,7 @@ export interface Amplify {
   paginateListApps(
     args?: ListAppsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListAppsCommandOutput>;
+  ): ItemsPaginator<ListAppsCommandOutput, NonNullable<ListAppsCommandOutput["apps"]>[number]>;
 
   /**
    * @see {@link ListBranchesCommand}
@@ -858,7 +858,7 @@ export interface Amplify {
   paginateListBranches(
     args: ListBranchesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListBranchesCommandOutput>;
+  ): ItemsPaginator<ListBranchesCommandOutput, NonNullable<ListBranchesCommandOutput["branches"]>[number]>;
 
   /**
    * @see {@link ListDomainAssociationsCommand}
@@ -869,7 +869,7 @@ export interface Amplify {
   paginateListDomainAssociations(
     args: ListDomainAssociationsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListDomainAssociationsCommandOutput>;
+  ): ItemsPaginator<ListDomainAssociationsCommandOutput, NonNullable<ListDomainAssociationsCommandOutput["domainAssociations"]>[number]>;
 
   /**
    * @see {@link ListJobsCommand}
@@ -880,7 +880,7 @@ export interface Amplify {
   paginateListJobs(
     args: ListJobsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListJobsCommandOutput>;
+  ): ItemsPaginator<ListJobsCommandOutput, NonNullable<ListJobsCommandOutput["jobSummaries"]>[number]>;
 }
 
 /**

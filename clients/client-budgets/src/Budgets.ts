@@ -2,6 +2,7 @@
 import { createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
   Paginator,
@@ -697,7 +698,7 @@ export interface Budgets {
   paginateDescribeBudgetActionHistories(
     args: DescribeBudgetActionHistoriesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeBudgetActionHistoriesCommandOutput>;
+  ): ItemsPaginator<DescribeBudgetActionHistoriesCommandOutput, NonNullable<DescribeBudgetActionHistoriesCommandOutput["ActionHistories"]>[number]>;
 
   /**
    * @see {@link DescribeBudgetActionsForAccountCommand}
@@ -708,7 +709,7 @@ export interface Budgets {
   paginateDescribeBudgetActionsForAccount(
     args: DescribeBudgetActionsForAccountCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeBudgetActionsForAccountCommandOutput>;
+  ): ItemsPaginator<DescribeBudgetActionsForAccountCommandOutput, NonNullable<DescribeBudgetActionsForAccountCommandOutput["Actions"]>[number]>;
 
   /**
    * @see {@link DescribeBudgetActionsForBudgetCommand}
@@ -719,7 +720,7 @@ export interface Budgets {
   paginateDescribeBudgetActionsForBudget(
     args: DescribeBudgetActionsForBudgetCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeBudgetActionsForBudgetCommandOutput>;
+  ): ItemsPaginator<DescribeBudgetActionsForBudgetCommandOutput, NonNullable<DescribeBudgetActionsForBudgetCommandOutput["Actions"]>[number]>;
 
   /**
    * @see {@link DescribeBudgetNotificationsForAccountCommand}
@@ -730,7 +731,7 @@ export interface Budgets {
   paginateDescribeBudgetNotificationsForAccount(
     args: DescribeBudgetNotificationsForAccountCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeBudgetNotificationsForAccountCommandOutput>;
+  ): ItemsPaginator<DescribeBudgetNotificationsForAccountCommandOutput, NonNullable<DescribeBudgetNotificationsForAccountCommandOutput["BudgetNotificationsForAccount"]>[number]>;
 
   /**
    * @see {@link DescribeBudgetPerformanceHistoryCommand}
@@ -752,7 +753,7 @@ export interface Budgets {
   paginateDescribeBudgets(
     args: DescribeBudgetsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeBudgetsCommandOutput>;
+  ): ItemsPaginator<DescribeBudgetsCommandOutput, NonNullable<DescribeBudgetsCommandOutput["Budgets"]>[number]>;
 
   /**
    * @see {@link DescribeBudgetSpendCommand}
@@ -763,7 +764,7 @@ export interface Budgets {
   paginateDescribeBudgetSpend(
     args: DescribeBudgetSpendCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeBudgetSpendCommandOutput>;
+  ): ItemsPaginator<DescribeBudgetSpendCommandOutput, NonNullable<DescribeBudgetSpendCommandOutput["SpendByGroup"]>[number]>;
 
   /**
    * @see {@link DescribeBudgetSpendForPrincipalCommand}
@@ -774,7 +775,7 @@ export interface Budgets {
   paginateDescribeBudgetSpendForPrincipal(
     args: DescribeBudgetSpendForPrincipalCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeBudgetSpendForPrincipalCommandOutput>;
+  ): ItemsPaginator<DescribeBudgetSpendForPrincipalCommandOutput, NonNullable<DescribeBudgetSpendForPrincipalCommandOutput["SpendByBudget"]>[number]>;
 
   /**
    * @see {@link DescribeNotificationsForBudgetCommand}
@@ -785,7 +786,7 @@ export interface Budgets {
   paginateDescribeNotificationsForBudget(
     args: DescribeNotificationsForBudgetCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeNotificationsForBudgetCommandOutput>;
+  ): ItemsPaginator<DescribeNotificationsForBudgetCommandOutput, NonNullable<DescribeNotificationsForBudgetCommandOutput["Notifications"]>[number]>;
 
   /**
    * @see {@link DescribeSubscribersForNotificationCommand}
@@ -796,7 +797,7 @@ export interface Budgets {
   paginateDescribeSubscribersForNotification(
     args: DescribeSubscribersForNotificationCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeSubscribersForNotificationCommandOutput>;
+  ): ItemsPaginator<DescribeSubscribersForNotificationCommandOutput, NonNullable<DescribeSubscribersForNotificationCommandOutput["Subscribers"]>[number]>;
 }
 
 /**

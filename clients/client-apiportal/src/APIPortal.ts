@@ -2,9 +2,9 @@
 import { createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
-  Paginator,
 } from "@smithy/types";
 
 import { APIPortalClient } from "./APIPortalClient";
@@ -1112,7 +1112,7 @@ export interface APIPortal {
   paginateListApiInventoryItems(
     args?: ListApiInventoryItemsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListApiInventoryItemsCommandOutput>;
+  ): ItemsPaginator<ListApiInventoryItemsCommandOutput, NonNullable<ListApiInventoryItemsCommandOutput["items"]>[number]>;
 
   /**
    * @see {@link ListDiscoveryStatusesCommand}
@@ -1123,7 +1123,7 @@ export interface APIPortal {
   paginateListDiscoveryStatuses(
     args?: ListDiscoveryStatusesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListDiscoveryStatusesCommandOutput>;
+  ): ItemsPaginator<ListDiscoveryStatusesCommandOutput, NonNullable<ListDiscoveryStatusesCommandOutput["items"]>[number]>;
 
   /**
    * @see {@link ListManagedApiEventsCommand}
@@ -1134,7 +1134,7 @@ export interface APIPortal {
   paginateListManagedApiEvents(
     args: ListManagedApiEventsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListManagedApiEventsCommandOutput>;
+  ): ItemsPaginator<ListManagedApiEventsCommandOutput, NonNullable<ListManagedApiEventsCommandOutput["items"]>[number]>;
 
   /**
    * @see {@link ListManagedApisCommand}
@@ -1145,7 +1145,7 @@ export interface APIPortal {
   paginateListManagedApis(
     args?: ListManagedApisCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListManagedApisCommandOutput>;
+  ): ItemsPaginator<ListManagedApisCommandOutput, NonNullable<ListManagedApisCommandOutput["items"]>[number]>;
 
   /**
    * @see {@link ListPortalsCommand}
@@ -1156,7 +1156,7 @@ export interface APIPortal {
   paginateListPortals(
     args?: ListPortalsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListPortalsCommandOutput>;
+  ): ItemsPaginator<ListPortalsCommandOutput, NonNullable<ListPortalsCommandOutput["items"]>[number]>;
 
   /**
    * @see {@link ListProductApiPagesCommand}
@@ -1167,7 +1167,7 @@ export interface APIPortal {
   paginateListProductApiPages(
     args: ListProductApiPagesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListProductApiPagesCommandOutput>;
+  ): ItemsPaginator<ListProductApiPagesCommandOutput, NonNullable<ListProductApiPagesCommandOutput["items"]>[number]>;
 
   /**
    * @see {@link ListProductPagesCommand}
@@ -1178,7 +1178,7 @@ export interface APIPortal {
   paginateListProductPages(
     args: ListProductPagesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListProductPagesCommandOutput>;
+  ): ItemsPaginator<ListProductPagesCommandOutput, NonNullable<ListProductPagesCommandOutput["items"]>[number]>;
 
   /**
    * @see {@link ListProductsCommand}
@@ -1189,7 +1189,7 @@ export interface APIPortal {
   paginateListProducts(
     args?: ListProductsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListProductsCommandOutput>;
+  ): ItemsPaginator<ListProductsCommandOutput, NonNullable<ListProductsCommandOutput["items"]>[number]>;
 }
 
 /**

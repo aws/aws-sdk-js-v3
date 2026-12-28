@@ -2,6 +2,7 @@
 import { createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
   Paginator,
@@ -850,7 +851,7 @@ export interface DevOpsGuru {
   paginateListEvents(
     args: ListEventsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListEventsCommandOutput>;
+  ): ItemsPaginator<ListEventsCommandOutput, NonNullable<ListEventsCommandOutput["Events"]>[number]>;
 
   /**
    * @see {@link ListInsightsCommand}
@@ -883,7 +884,7 @@ export interface DevOpsGuru {
   paginateListNotificationChannels(
     args?: ListNotificationChannelsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListNotificationChannelsCommandOutput>;
+  ): ItemsPaginator<ListNotificationChannelsCommandOutput, NonNullable<ListNotificationChannelsCommandOutput["Channels"]>[number]>;
 
   /**
    * @see {@link ListOrganizationInsightsCommand}
@@ -905,7 +906,7 @@ export interface DevOpsGuru {
   paginateListRecommendations(
     args: ListRecommendationsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListRecommendationsCommandOutput>;
+  ): ItemsPaginator<ListRecommendationsCommandOutput, NonNullable<ListRecommendationsCommandOutput["Recommendations"]>[number]>;
 
   /**
    * @see {@link SearchInsightsCommand}

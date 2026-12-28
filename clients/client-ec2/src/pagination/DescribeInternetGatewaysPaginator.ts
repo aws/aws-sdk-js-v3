@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   DescribeInternetGatewaysCommand,
@@ -17,8 +17,9 @@ export const paginateDescribeInternetGateways: (
   config: EC2PaginationConfiguration,
   input: DescribeInternetGatewaysCommandInput,
   ...rest: any[]
-) => Paginator<DescribeInternetGatewaysCommandOutput> = createPaginator<
+) => ItemsPaginator<DescribeInternetGatewaysCommandOutput, NonNullable<DescribeInternetGatewaysCommandOutput["InternetGateways"]>[number]> = createPaginator<
   EC2PaginationConfiguration,
   DescribeInternetGatewaysCommandInput,
-  DescribeInternetGatewaysCommandOutput
->(EC2Client, DescribeInternetGatewaysCommand, "NextToken", "NextToken", "MaxResults");
+  DescribeInternetGatewaysCommandOutput,
+  NonNullable<DescribeInternetGatewaysCommandOutput["InternetGateways"]>[number]
+>(EC2Client, DescribeInternetGatewaysCommand, "NextToken", "NextToken", "MaxResults", "InternetGateways");

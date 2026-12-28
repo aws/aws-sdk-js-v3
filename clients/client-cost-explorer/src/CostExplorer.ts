@@ -2,6 +2,7 @@
 import { createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
   Paginator,
@@ -1155,7 +1156,7 @@ export interface CostExplorer {
   paginateGetAnomalies(
     args: GetAnomaliesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<GetAnomaliesCommandOutput>;
+  ): ItemsPaginator<GetAnomaliesCommandOutput, NonNullable<GetAnomaliesCommandOutput["Anomalies"]>[number]>;
 
   /**
    * @see {@link GetAnomalyMonitorsCommand}
@@ -1166,7 +1167,7 @@ export interface CostExplorer {
   paginateGetAnomalyMonitors(
     args?: GetAnomalyMonitorsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<GetAnomalyMonitorsCommandOutput>;
+  ): ItemsPaginator<GetAnomalyMonitorsCommandOutput, NonNullable<GetAnomalyMonitorsCommandOutput["AnomalyMonitors"]>[number]>;
 
   /**
    * @see {@link GetAnomalySubscriptionsCommand}
@@ -1177,7 +1178,7 @@ export interface CostExplorer {
   paginateGetAnomalySubscriptions(
     args?: GetAnomalySubscriptionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<GetAnomalySubscriptionsCommandOutput>;
+  ): ItemsPaginator<GetAnomalySubscriptionsCommandOutput, NonNullable<GetAnomalySubscriptionsCommandOutput["AnomalySubscriptions"]>[number]>;
 
   /**
    * @see {@link GetCostAndUsageComparisonsCommand}
@@ -1188,7 +1189,7 @@ export interface CostExplorer {
   paginateGetCostAndUsageComparisons(
     args: GetCostAndUsageComparisonsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<GetCostAndUsageComparisonsCommandOutput>;
+  ): ItemsPaginator<GetCostAndUsageComparisonsCommandOutput, NonNullable<GetCostAndUsageComparisonsCommandOutput["CostAndUsageComparisons"]>[number]>;
 
   /**
    * @see {@link GetCostComparisonDriversCommand}
@@ -1199,7 +1200,7 @@ export interface CostExplorer {
   paginateGetCostComparisonDrivers(
     args: GetCostComparisonDriversCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<GetCostComparisonDriversCommandOutput>;
+  ): ItemsPaginator<GetCostComparisonDriversCommandOutput, NonNullable<GetCostComparisonDriversCommandOutput["CostComparisonDrivers"]>[number]>;
 
   /**
    * @see {@link GetReservationPurchaseRecommendationCommand}
@@ -1210,7 +1211,7 @@ export interface CostExplorer {
   paginateGetReservationPurchaseRecommendation(
     args: GetReservationPurchaseRecommendationCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<GetReservationPurchaseRecommendationCommandOutput>;
+  ): ItemsPaginator<GetReservationPurchaseRecommendationCommandOutput, NonNullable<GetReservationPurchaseRecommendationCommandOutput["Recommendations"]>[number]>;
 
   /**
    * @see {@link GetRightsizingRecommendationCommand}
@@ -1221,7 +1222,7 @@ export interface CostExplorer {
   paginateGetRightsizingRecommendation(
     args: GetRightsizingRecommendationCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<GetRightsizingRecommendationCommandOutput>;
+  ): ItemsPaginator<GetRightsizingRecommendationCommandOutput, NonNullable<GetRightsizingRecommendationCommandOutput["RightsizingRecommendations"]>[number]>;
 
   /**
    * @see {@link GetSavingsPlansCoverageCommand}
@@ -1254,7 +1255,7 @@ export interface CostExplorer {
   paginateListCommitmentPurchaseAnalyses(
     args?: ListCommitmentPurchaseAnalysesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListCommitmentPurchaseAnalysesCommandOutput>;
+  ): ItemsPaginator<ListCommitmentPurchaseAnalysesCommandOutput, NonNullable<ListCommitmentPurchaseAnalysesCommandOutput["AnalysisSummaryList"]>[number]>;
 
   /**
    * @see {@link ListCostAllocationTagBackfillHistoryCommand}
@@ -1265,7 +1266,7 @@ export interface CostExplorer {
   paginateListCostAllocationTagBackfillHistory(
     args?: ListCostAllocationTagBackfillHistoryCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListCostAllocationTagBackfillHistoryCommandOutput>;
+  ): ItemsPaginator<ListCostAllocationTagBackfillHistoryCommandOutput, NonNullable<ListCostAllocationTagBackfillHistoryCommandOutput["BackfillRequests"]>[number]>;
 
   /**
    * @see {@link ListCostAllocationTagsCommand}
@@ -1276,7 +1277,7 @@ export interface CostExplorer {
   paginateListCostAllocationTags(
     args?: ListCostAllocationTagsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListCostAllocationTagsCommandOutput>;
+  ): ItemsPaginator<ListCostAllocationTagsCommandOutput, NonNullable<ListCostAllocationTagsCommandOutput["CostAllocationTags"]>[number]>;
 
   /**
    * @see {@link ListCostCategoryDefinitionsCommand}
@@ -1287,7 +1288,7 @@ export interface CostExplorer {
   paginateListCostCategoryDefinitions(
     args?: ListCostCategoryDefinitionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListCostCategoryDefinitionsCommandOutput>;
+  ): ItemsPaginator<ListCostCategoryDefinitionsCommandOutput, NonNullable<ListCostCategoryDefinitionsCommandOutput["CostCategoryReferences"]>[number]>;
 
   /**
    * @see {@link ListCostCategoryResourceAssociationsCommand}
@@ -1298,7 +1299,7 @@ export interface CostExplorer {
   paginateListCostCategoryResourceAssociations(
     args?: ListCostCategoryResourceAssociationsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListCostCategoryResourceAssociationsCommandOutput>;
+  ): ItemsPaginator<ListCostCategoryResourceAssociationsCommandOutput, NonNullable<ListCostCategoryResourceAssociationsCommandOutput["CostCategoryResourceAssociations"]>[number]>;
 
   /**
    * @see {@link ListSavingsPlansPurchaseRecommendationGenerationCommand}
@@ -1309,7 +1310,7 @@ export interface CostExplorer {
   paginateListSavingsPlansPurchaseRecommendationGeneration(
     args?: ListSavingsPlansPurchaseRecommendationGenerationCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListSavingsPlansPurchaseRecommendationGenerationCommandOutput>;
+  ): ItemsPaginator<ListSavingsPlansPurchaseRecommendationGenerationCommandOutput, NonNullable<ListSavingsPlansPurchaseRecommendationGenerationCommandOutput["GenerationSummaryList"]>[number]>;
 }
 
 /**

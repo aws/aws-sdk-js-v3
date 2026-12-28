@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   DescribeSnapshotPoliciesCommand,
@@ -17,8 +17,9 @@ export const paginateDescribeSnapshotPolicies: (
   config: FSxPaginationConfiguration,
   input: DescribeSnapshotPoliciesCommandInput,
   ...rest: any[]
-) => Paginator<DescribeSnapshotPoliciesCommandOutput> = createPaginator<
+) => ItemsPaginator<DescribeSnapshotPoliciesCommandOutput, NonNullable<DescribeSnapshotPoliciesCommandOutput["SnapshotPolicies"]>[number]> = createPaginator<
   FSxPaginationConfiguration,
   DescribeSnapshotPoliciesCommandInput,
-  DescribeSnapshotPoliciesCommandOutput
->(FSxClient, DescribeSnapshotPoliciesCommand, "NextToken", "NextToken", "MaxResults");
+  DescribeSnapshotPoliciesCommandOutput,
+  NonNullable<DescribeSnapshotPoliciesCommandOutput["SnapshotPolicies"]>[number]
+>(FSxClient, DescribeSnapshotPoliciesCommand, "NextToken", "NextToken", "MaxResults", "SnapshotPolicies");

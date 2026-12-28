@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   DescribeEventAggregatesCommand,
@@ -17,8 +17,9 @@ export const paginateDescribeEventAggregates: (
   config: HealthPaginationConfiguration,
   input: DescribeEventAggregatesCommandInput,
   ...rest: any[]
-) => Paginator<DescribeEventAggregatesCommandOutput> = createPaginator<
+) => ItemsPaginator<DescribeEventAggregatesCommandOutput, NonNullable<DescribeEventAggregatesCommandOutput["eventAggregates"]>[number]> = createPaginator<
   HealthPaginationConfiguration,
   DescribeEventAggregatesCommandInput,
-  DescribeEventAggregatesCommandOutput
->(HealthClient, DescribeEventAggregatesCommand, "nextToken", "nextToken", "maxResults");
+  DescribeEventAggregatesCommandOutput,
+  NonNullable<DescribeEventAggregatesCommandOutput["eventAggregates"]>[number]
+>(HealthClient, DescribeEventAggregatesCommand, "nextToken", "nextToken", "maxResults", "eventAggregates");

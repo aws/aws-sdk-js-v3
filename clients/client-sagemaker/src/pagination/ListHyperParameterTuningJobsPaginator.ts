@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListHyperParameterTuningJobsCommand,
@@ -17,8 +17,9 @@ export const paginateListHyperParameterTuningJobs: (
   config: SageMakerPaginationConfiguration,
   input: ListHyperParameterTuningJobsCommandInput,
   ...rest: any[]
-) => Paginator<ListHyperParameterTuningJobsCommandOutput> = createPaginator<
+) => ItemsPaginator<ListHyperParameterTuningJobsCommandOutput, NonNullable<ListHyperParameterTuningJobsCommandOutput["HyperParameterTuningJobSummaries"]>[number]> = createPaginator<
   SageMakerPaginationConfiguration,
   ListHyperParameterTuningJobsCommandInput,
-  ListHyperParameterTuningJobsCommandOutput
->(SageMakerClient, ListHyperParameterTuningJobsCommand, "NextToken", "NextToken", "MaxResults");
+  ListHyperParameterTuningJobsCommandOutput,
+  NonNullable<ListHyperParameterTuningJobsCommandOutput["HyperParameterTuningJobSummaries"]>[number]
+>(SageMakerClient, ListHyperParameterTuningJobsCommand, "NextToken", "NextToken", "MaxResults", "HyperParameterTuningJobSummaries");

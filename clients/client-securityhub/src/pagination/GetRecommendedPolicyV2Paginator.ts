@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   GetRecommendedPolicyV2Command,
@@ -17,8 +17,9 @@ export const paginateGetRecommendedPolicyV2: (
   config: SecurityHubPaginationConfiguration,
   input: GetRecommendedPolicyV2CommandInput,
   ...rest: any[]
-) => Paginator<GetRecommendedPolicyV2CommandOutput> = createPaginator<
+) => ItemsPaginator<GetRecommendedPolicyV2CommandOutput, NonNullable<GetRecommendedPolicyV2CommandOutput["RecommendationSteps"]>[number]> = createPaginator<
   SecurityHubPaginationConfiguration,
   GetRecommendedPolicyV2CommandInput,
-  GetRecommendedPolicyV2CommandOutput
->(SecurityHubClient, GetRecommendedPolicyV2Command, "NextToken", "NextToken", "MaxResults");
+  GetRecommendedPolicyV2CommandOutput,
+  NonNullable<GetRecommendedPolicyV2CommandOutput["RecommendationSteps"]>[number]
+>(SecurityHubClient, GetRecommendedPolicyV2Command, "NextToken", "NextToken", "MaxResults", "RecommendationSteps");

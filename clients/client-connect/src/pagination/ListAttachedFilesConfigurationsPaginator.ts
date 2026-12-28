@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListAttachedFilesConfigurationsCommand,
@@ -17,8 +17,9 @@ export const paginateListAttachedFilesConfigurations: (
   config: ConnectPaginationConfiguration,
   input: ListAttachedFilesConfigurationsCommandInput,
   ...rest: any[]
-) => Paginator<ListAttachedFilesConfigurationsCommandOutput> = createPaginator<
+) => ItemsPaginator<ListAttachedFilesConfigurationsCommandOutput, NonNullable<ListAttachedFilesConfigurationsCommandOutput["AttachedFilesConfigurations"]>[number]> = createPaginator<
   ConnectPaginationConfiguration,
   ListAttachedFilesConfigurationsCommandInput,
-  ListAttachedFilesConfigurationsCommandOutput
->(ConnectClient, ListAttachedFilesConfigurationsCommand, "NextToken", "NextToken", "MaxResults");
+  ListAttachedFilesConfigurationsCommandOutput,
+  NonNullable<ListAttachedFilesConfigurationsCommandOutput["AttachedFilesConfigurations"]>[number]
+>(ConnectClient, ListAttachedFilesConfigurationsCommand, "NextToken", "NextToken", "MaxResults", "AttachedFilesConfigurations");

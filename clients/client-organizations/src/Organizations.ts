@@ -2,6 +2,7 @@
 import { createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
   Paginator,
@@ -1573,7 +1574,7 @@ export interface Organizations {
   paginateListAccountsWithInvalidEffectivePolicy(
     args: ListAccountsWithInvalidEffectivePolicyCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListAccountsWithInvalidEffectivePolicyCommandOutput>;
+  ): ItemsPaginator<ListAccountsWithInvalidEffectivePolicyCommandOutput, NonNullable<ListAccountsWithInvalidEffectivePolicyCommandOutput["Accounts"]>[number]>;
 
   /**
    * @see {@link ListAWSServiceAccessForOrganizationCommand}
@@ -1617,7 +1618,7 @@ export interface Organizations {
   paginateListDelegatedAdministrators(
     args?: ListDelegatedAdministratorsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListDelegatedAdministratorsCommandOutput>;
+  ): ItemsPaginator<ListDelegatedAdministratorsCommandOutput, NonNullable<ListDelegatedAdministratorsCommandOutput["DelegatedAdministrators"]>[number]>;
 
   /**
    * @see {@link ListDelegatedServicesForAccountCommand}
@@ -1628,7 +1629,7 @@ export interface Organizations {
   paginateListDelegatedServicesForAccount(
     args: ListDelegatedServicesForAccountCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListDelegatedServicesForAccountCommandOutput>;
+  ): ItemsPaginator<ListDelegatedServicesForAccountCommandOutput, NonNullable<ListDelegatedServicesForAccountCommandOutput["DelegatedServices"]>[number]>;
 
   /**
    * @see {@link ListEffectivePolicyValidationErrorsCommand}
@@ -1639,7 +1640,7 @@ export interface Organizations {
   paginateListEffectivePolicyValidationErrors(
     args: ListEffectivePolicyValidationErrorsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListEffectivePolicyValidationErrorsCommandOutput>;
+  ): ItemsPaginator<ListEffectivePolicyValidationErrorsCommandOutput, NonNullable<ListEffectivePolicyValidationErrorsCommandOutput["EffectivePolicyValidationErrors"]>[number]>;
 
   /**
    * @see {@link ListHandshakesForAccountCommand}
@@ -1727,7 +1728,7 @@ export interface Organizations {
   paginateListTagsForResource(
     args: ListTagsForResourceCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListTagsForResourceCommandOutput>;
+  ): ItemsPaginator<ListTagsForResourceCommandOutput, NonNullable<ListTagsForResourceCommandOutput["Tags"]>[number]>;
 
   /**
    * @see {@link ListTargetsForPolicyCommand}

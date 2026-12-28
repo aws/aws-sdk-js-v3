@@ -2,9 +2,9 @@
 import { type WaiterResult, createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
-  Paginator,
   WaiterConfiguration,
 } from "@smithy/types";
 
@@ -557,7 +557,7 @@ export interface LambdaCore {
   paginateListNetworkConnectors(
     args?: ListNetworkConnectorsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListNetworkConnectorsCommandOutput>;
+  ): ItemsPaginator<ListNetworkConnectorsCommandOutput, NonNullable<ListNetworkConnectorsCommandOutput["NetworkConnectors"]>[number]>;
 
   /**
    * @see {@link ListNetworkConnectorVersionsCommand}
@@ -568,7 +568,7 @@ export interface LambdaCore {
   paginateListNetworkConnectorVersions(
     args: ListNetworkConnectorVersionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListNetworkConnectorVersionsCommandOutput>;
+  ): ItemsPaginator<ListNetworkConnectorVersionsCommandOutput, NonNullable<ListNetworkConnectorVersionsCommandOutput["NetworkConnectorVersions"]>[number]>;
 
   /**
    * @see {@link ListRuntimeAliasesCommand}
@@ -579,7 +579,7 @@ export interface LambdaCore {
   paginateListRuntimeAliases(
     args: ListRuntimeAliasesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListRuntimeAliasesCommandOutput>;
+  ): ItemsPaginator<ListRuntimeAliasesCommandOutput, NonNullable<ListRuntimeAliasesCommandOutput["Items"]>[number]>;
 
   /**
    * @see {@link ListRuntimesCommand}
@@ -590,7 +590,7 @@ export interface LambdaCore {
   paginateListRuntimes(
     args?: ListRuntimesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListRuntimesCommandOutput>;
+  ): ItemsPaginator<ListRuntimesCommandOutput, NonNullable<ListRuntimesCommandOutput["Items"]>[number]>;
 
   /**
    * @see {@link ListRuntimeVersionsCommand}
@@ -601,7 +601,7 @@ export interface LambdaCore {
   paginateListRuntimeVersions(
     args: ListRuntimeVersionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListRuntimeVersionsCommandOutput>;
+  ): ItemsPaginator<ListRuntimeVersionsCommandOutput, NonNullable<ListRuntimeVersionsCommandOutput["Items"]>[number]>;
 
   /**
    * @see {@link GetRuntimeAliasCommand}

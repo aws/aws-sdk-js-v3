@@ -2,9 +2,9 @@
 import { createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
-  Paginator,
 } from "@smithy/types";
 
 import {
@@ -550,7 +550,7 @@ export interface Invoicing {
   paginateListInvoiceSummaries(
     args: ListInvoiceSummariesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListInvoiceSummariesCommandOutput>;
+  ): ItemsPaginator<ListInvoiceSummariesCommandOutput, NonNullable<ListInvoiceSummariesCommandOutput["InvoiceSummaries"]>[number]>;
 
   /**
    * @see {@link ListInvoiceUnitsCommand}
@@ -561,7 +561,7 @@ export interface Invoicing {
   paginateListInvoiceUnits(
     args?: ListInvoiceUnitsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListInvoiceUnitsCommandOutput>;
+  ): ItemsPaginator<ListInvoiceUnitsCommandOutput, NonNullable<ListInvoiceUnitsCommandOutput["InvoiceUnits"]>[number]>;
 
   /**
    * @see {@link ListProcurementPortalPreferencesCommand}
@@ -572,7 +572,7 @@ export interface Invoicing {
   paginateListProcurementPortalPreferences(
     args?: ListProcurementPortalPreferencesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListProcurementPortalPreferencesCommandOutput>;
+  ): ItemsPaginator<ListProcurementPortalPreferencesCommandOutput, NonNullable<ListProcurementPortalPreferencesCommandOutput["ProcurementPortalPreferences"]>[number]>;
 
   /**
    * @see {@link ListProcurementPortalsCommand}
@@ -583,7 +583,7 @@ export interface Invoicing {
   paginateListProcurementPortals(
     args?: ListProcurementPortalsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListProcurementPortalsCommandOutput>;
+  ): ItemsPaginator<ListProcurementPortalsCommandOutput, NonNullable<ListProcurementPortalsCommandOutput["ProcurementPortals"]>[number]>;
 
   /**
    * @see {@link ListProcurementPortalSuppliersCommand}
@@ -594,7 +594,7 @@ export interface Invoicing {
   paginateListProcurementPortalSuppliers(
     args: ListProcurementPortalSuppliersCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListProcurementPortalSuppliersCommandOutput>;
+  ): ItemsPaginator<ListProcurementPortalSuppliersCommandOutput, NonNullable<ListProcurementPortalSuppliersCommandOutput["ProcurementPortalSuppliers"]>[number]>;
 }
 
 /**

@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import { ACMClient } from "../ACMClient";
 import {
@@ -17,8 +17,9 @@ export const paginateSearchInventory: (
   config: ACMPaginationConfiguration,
   input: SearchInventoryCommandInput,
   ...rest: any[]
-) => Paginator<SearchInventoryCommandOutput> = createPaginator<
+) => ItemsPaginator<SearchInventoryCommandOutput, NonNullable<SearchInventoryCommandOutput["Certificates"]>[number]> = createPaginator<
   ACMPaginationConfiguration,
   SearchInventoryCommandInput,
-  SearchInventoryCommandOutput
->(ACMClient, SearchInventoryCommand, "NextToken", "NextToken", "MaxResults");
+  SearchInventoryCommandOutput,
+  NonNullable<SearchInventoryCommandOutput["Certificates"]>[number]
+>(ACMClient, SearchInventoryCommand, "NextToken", "NextToken", "MaxResults", "Certificates");

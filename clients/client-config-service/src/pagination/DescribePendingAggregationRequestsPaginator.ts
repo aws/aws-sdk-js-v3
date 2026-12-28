@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   DescribePendingAggregationRequestsCommand,
@@ -17,8 +17,9 @@ export const paginateDescribePendingAggregationRequests: (
   config: ConfigServicePaginationConfiguration,
   input: DescribePendingAggregationRequestsCommandInput,
   ...rest: any[]
-) => Paginator<DescribePendingAggregationRequestsCommandOutput> = createPaginator<
+) => ItemsPaginator<DescribePendingAggregationRequestsCommandOutput, NonNullable<DescribePendingAggregationRequestsCommandOutput["PendingAggregationRequests"]>[number]> = createPaginator<
   ConfigServicePaginationConfiguration,
   DescribePendingAggregationRequestsCommandInput,
-  DescribePendingAggregationRequestsCommandOutput
->(ConfigServiceClient, DescribePendingAggregationRequestsCommand, "NextToken", "NextToken", "Limit");
+  DescribePendingAggregationRequestsCommandOutput,
+  NonNullable<DescribePendingAggregationRequestsCommandOutput["PendingAggregationRequests"]>[number]
+>(ConfigServiceClient, DescribePendingAggregationRequestsCommand, "NextToken", "NextToken", "Limit", "PendingAggregationRequests");

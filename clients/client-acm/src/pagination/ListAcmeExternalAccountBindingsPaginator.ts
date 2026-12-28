@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import { ACMClient } from "../ACMClient";
 import {
@@ -17,8 +17,9 @@ export const paginateListAcmeExternalAccountBindings: (
   config: ACMPaginationConfiguration,
   input: ListAcmeExternalAccountBindingsCommandInput,
   ...rest: any[]
-) => Paginator<ListAcmeExternalAccountBindingsCommandOutput> = createPaginator<
+) => ItemsPaginator<ListAcmeExternalAccountBindingsCommandOutput, NonNullable<ListAcmeExternalAccountBindingsCommandOutput["ExternalAccountBindings"]>[number]> = createPaginator<
   ACMPaginationConfiguration,
   ListAcmeExternalAccountBindingsCommandInput,
-  ListAcmeExternalAccountBindingsCommandOutput
->(ACMClient, ListAcmeExternalAccountBindingsCommand, "NextToken", "NextToken", "MaxResults");
+  ListAcmeExternalAccountBindingsCommandOutput,
+  NonNullable<ListAcmeExternalAccountBindingsCommandOutput["ExternalAccountBindings"]>[number]
+>(ACMClient, ListAcmeExternalAccountBindingsCommand, "NextToken", "NextToken", "MaxResults", "ExternalAccountBindings");

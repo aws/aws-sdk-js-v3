@@ -2,9 +2,9 @@
 import { createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
-  Paginator,
 } from "@smithy/types";
 
 import { AssuranceClient } from "./AssuranceClient";
@@ -2166,7 +2166,7 @@ export interface Assurance {
   paginateGetChatMessages(
     args: GetChatMessagesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<GetChatMessagesCommandOutput>;
+  ): ItemsPaginator<GetChatMessagesCommandOutput, NonNullable<GetChatMessagesCommandOutput["messages"]>[number]>;
 
   /**
    * @see {@link GetResourceActivitiesQueryResultsCommand}
@@ -2177,7 +2177,7 @@ export interface Assurance {
   paginateGetResourceActivitiesQueryResults(
     args: GetResourceActivitiesQueryResultsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<GetResourceActivitiesQueryResultsCommandOutput>;
+  ): ItemsPaginator<GetResourceActivitiesQueryResultsCommandOutput, NonNullable<GetResourceActivitiesQueryResultsCommandOutput["entries"]>[number]>;
 
   /**
    * @see {@link ListAssessmentAnnotationsCommand}
@@ -2188,7 +2188,7 @@ export interface Assurance {
   paginateListAssessmentAnnotations(
     args: ListAssessmentAnnotationsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListAssessmentAnnotationsCommandOutput>;
+  ): ItemsPaginator<ListAssessmentAnnotationsCommandOutput, NonNullable<ListAssessmentAnnotationsCommandOutput["annotations"]>[number]>;
 
   /**
    * @see {@link ListAssessmentJournalRecordsCommand}
@@ -2199,7 +2199,7 @@ export interface Assurance {
   paginateListAssessmentJournalRecords(
     args: ListAssessmentJournalRecordsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListAssessmentJournalRecordsCommandOutput>;
+  ): ItemsPaginator<ListAssessmentJournalRecordsCommandOutput, NonNullable<ListAssessmentJournalRecordsCommandOutput["records"]>[number]>;
 
   /**
    * @see {@link ListAssessmentOutcomesCommand}
@@ -2210,7 +2210,7 @@ export interface Assurance {
   paginateListAssessmentOutcomes(
     args: ListAssessmentOutcomesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListAssessmentOutcomesCommandOutput>;
+  ): ItemsPaginator<ListAssessmentOutcomesCommandOutput, NonNullable<ListAssessmentOutcomesCommandOutput["assessmentOutcomes"]>[number]>;
 
   /**
    * @see {@link ListAssessmentsCommand}
@@ -2221,7 +2221,7 @@ export interface Assurance {
   paginateListAssessments(
     args: ListAssessmentsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListAssessmentsCommandOutput>;
+  ): ItemsPaginator<ListAssessmentsCommandOutput, NonNullable<ListAssessmentsCommandOutput["assessments"]>[number]>;
 
   /**
    * @see {@link ListChatSessionsCommand}
@@ -2232,7 +2232,7 @@ export interface Assurance {
   paginateListChatSessions(
     args: ListChatSessionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListChatSessionsCommandOutput>;
+  ): ItemsPaginator<ListChatSessionsCommandOutput, NonNullable<ListChatSessionsCommandOutput["sessions"]>[number]>;
 
   /**
    * @see {@link ListCommentsCommand}
@@ -2243,7 +2243,7 @@ export interface Assurance {
   paginateListComments(
     args: ListCommentsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListCommentsCommandOutput>;
+  ): ItemsPaginator<ListCommentsCommandOutput, NonNullable<ListCommentsCommandOutput["comments"]>[number]>;
 
   /**
    * @see {@link ListConnectionItemsCommand}
@@ -2254,7 +2254,7 @@ export interface Assurance {
   paginateListConnectionItems(
     args: ListConnectionItemsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListConnectionItemsCommandOutput>;
+  ): ItemsPaginator<ListConnectionItemsCommandOutput, NonNullable<ListConnectionItemsCommandOutput["items"]>[number]>;
 
   /**
    * @see {@link ListControlGroupsCommand}
@@ -2265,7 +2265,7 @@ export interface Assurance {
   paginateListControlGroups(
     args: ListControlGroupsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListControlGroupsCommandOutput>;
+  ): ItemsPaginator<ListControlGroupsCommandOutput, NonNullable<ListControlGroupsCommandOutput["controlGroups"]>[number]>;
 
   /**
    * @see {@link ListControlResourcesCommand}
@@ -2276,7 +2276,7 @@ export interface Assurance {
   paginateListControlResources(
     args: ListControlResourcesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListControlResourcesCommandOutput>;
+  ): ItemsPaginator<ListControlResourcesCommandOutput, NonNullable<ListControlResourcesCommandOutput["resources"]>[number]>;
 
   /**
    * @see {@link ListControlsCommand}
@@ -2287,7 +2287,7 @@ export interface Assurance {
   paginateListControls(
     args: ListControlsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListControlsCommandOutput>;
+  ): ItemsPaginator<ListControlsCommandOutput, NonNullable<ListControlsCommandOutput["controls"]>[number]>;
 
   /**
    * @see {@link ListDiscoveredResourcesCommand}
@@ -2298,7 +2298,7 @@ export interface Assurance {
   paginateListDiscoveredResources(
     args: ListDiscoveredResourcesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListDiscoveredResourcesCommandOutput>;
+  ): ItemsPaginator<ListDiscoveredResourcesCommandOutput, NonNullable<ListDiscoveredResourcesCommandOutput["resourceIdentifiers"]>[number]>;
 
   /**
    * @see {@link ListEnabledFrameworksCommand}
@@ -2309,7 +2309,7 @@ export interface Assurance {
   paginateListEnabledFrameworks(
     args: ListEnabledFrameworksCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListEnabledFrameworksCommandOutput>;
+  ): ItemsPaginator<ListEnabledFrameworksCommandOutput, NonNullable<ListEnabledFrameworksCommandOutput["enabledFrameworks"]>[number]>;
 
   /**
    * @see {@link ListEnvironmentConnectionsCommand}
@@ -2320,7 +2320,7 @@ export interface Assurance {
   paginateListEnvironmentConnections(
     args: ListEnvironmentConnectionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListEnvironmentConnectionsCommandOutput>;
+  ): ItemsPaginator<ListEnvironmentConnectionsCommandOutput, NonNullable<ListEnvironmentConnectionsCommandOutput["items"]>[number]>;
 
   /**
    * @see {@link ListEnvironmentsCommand}
@@ -2331,7 +2331,7 @@ export interface Assurance {
   paginateListEnvironments(
     args?: ListEnvironmentsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListEnvironmentsCommandOutput>;
+  ): ItemsPaginator<ListEnvironmentsCommandOutput, NonNullable<ListEnvironmentsCommandOutput["environments"]>[number]>;
 
   /**
    * @see {@link ListEvidenceCommand}
@@ -2342,7 +2342,7 @@ export interface Assurance {
   paginateListEvidence(
     args: ListEvidenceCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListEvidenceCommandOutput>;
+  ): ItemsPaginator<ListEvidenceCommandOutput, NonNullable<ListEvidenceCommandOutput["evidence"]>[number]>;
 
   /**
    * @see {@link ListEvidenceAnnotationsCommand}
@@ -2353,7 +2353,7 @@ export interface Assurance {
   paginateListEvidenceAnnotations(
     args: ListEvidenceAnnotationsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListEvidenceAnnotationsCommandOutput>;
+  ): ItemsPaginator<ListEvidenceAnnotationsCommandOutput, NonNullable<ListEvidenceAnnotationsCommandOutput["annotations"]>[number]>;
 
   /**
    * @see {@link ListFrameworksCommand}
@@ -2364,7 +2364,7 @@ export interface Assurance {
   paginateListFrameworks(
     args: ListFrameworksCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListFrameworksCommandOutput>;
+  ): ItemsPaginator<ListFrameworksCommandOutput, NonNullable<ListFrameworksCommandOutput["frameworks"]>[number]>;
 
   /**
    * @see {@link ListInboundInvitationsCommand}
@@ -2375,7 +2375,7 @@ export interface Assurance {
   paginateListInboundInvitations(
     args?: ListInboundInvitationsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListInboundInvitationsCommandOutput>;
+  ): ItemsPaginator<ListInboundInvitationsCommandOutput, NonNullable<ListInboundInvitationsCommandOutput["invitationSummaries"]>[number]>;
 
   /**
    * @see {@link ListOutboundInvitationsCommand}
@@ -2386,7 +2386,7 @@ export interface Assurance {
   paginateListOutboundInvitations(
     args: ListOutboundInvitationsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListOutboundInvitationsCommandOutput>;
+  ): ItemsPaginator<ListOutboundInvitationsCommandOutput, NonNullable<ListOutboundInvitationsCommandOutput["invitationSummaries"]>[number]>;
 
   /**
    * @see {@link ListPermissionSetAssignmentsCommand}
@@ -2397,7 +2397,7 @@ export interface Assurance {
   paginateListPermissionSetAssignments(
     args: ListPermissionSetAssignmentsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListPermissionSetAssignmentsCommandOutput>;
+  ): ItemsPaginator<ListPermissionSetAssignmentsCommandOutput, NonNullable<ListPermissionSetAssignmentsCommandOutput["assignments"]>[number]>;
 
   /**
    * @see {@link ListPermissionSetsCommand}
@@ -2408,7 +2408,7 @@ export interface Assurance {
   paginateListPermissionSets(
     args: ListPermissionSetsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListPermissionSetsCommandOutput>;
+  ): ItemsPaginator<ListPermissionSetsCommandOutput, NonNullable<ListPermissionSetsCommandOutput["permissionSets"]>[number]>;
 
   /**
    * @see {@link ListProjectsCommand}
@@ -2419,7 +2419,7 @@ export interface Assurance {
   paginateListProjects(
     args: ListProjectsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListProjectsCommandOutput>;
+  ): ItemsPaginator<ListProjectsCommandOutput, NonNullable<ListProjectsCommandOutput["projects"]>[number]>;
 
   /**
    * @see {@link ListTaskHistoryCommand}
@@ -2430,7 +2430,7 @@ export interface Assurance {
   paginateListTaskHistory(
     args: ListTaskHistoryCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListTaskHistoryCommandOutput>;
+  ): ItemsPaginator<ListTaskHistoryCommandOutput, NonNullable<ListTaskHistoryCommandOutput["history"]>[number]>;
 
   /**
    * @see {@link ListTasksCommand}
@@ -2441,7 +2441,7 @@ export interface Assurance {
   paginateListTasks(
     args: ListTasksCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListTasksCommandOutput>;
+  ): ItemsPaginator<ListTasksCommandOutput, NonNullable<ListTasksCommandOutput["tasks"]>[number]>;
 }
 
 /**

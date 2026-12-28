@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListInputDeviceTransfersCommand,
@@ -17,8 +17,9 @@ export const paginateListInputDeviceTransfers: (
   config: MediaLivePaginationConfiguration,
   input: ListInputDeviceTransfersCommandInput,
   ...rest: any[]
-) => Paginator<ListInputDeviceTransfersCommandOutput> = createPaginator<
+) => ItemsPaginator<ListInputDeviceTransfersCommandOutput, NonNullable<ListInputDeviceTransfersCommandOutput["InputDeviceTransfers"]>[number]> = createPaginator<
   MediaLivePaginationConfiguration,
   ListInputDeviceTransfersCommandInput,
-  ListInputDeviceTransfersCommandOutput
->(MediaLiveClient, ListInputDeviceTransfersCommand, "NextToken", "NextToken", "MaxResults");
+  ListInputDeviceTransfersCommandOutput,
+  NonNullable<ListInputDeviceTransfersCommandOutput["InputDeviceTransfers"]>[number]
+>(MediaLiveClient, ListInputDeviceTransfersCommand, "NextToken", "NextToken", "MaxResults", "InputDeviceTransfers");

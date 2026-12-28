@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListMatchingWorkflowsCommand,
@@ -17,8 +17,9 @@ export const paginateListMatchingWorkflows: (
   config: EntityResolutionPaginationConfiguration,
   input: ListMatchingWorkflowsCommandInput,
   ...rest: any[]
-) => Paginator<ListMatchingWorkflowsCommandOutput> = createPaginator<
+) => ItemsPaginator<ListMatchingWorkflowsCommandOutput, NonNullable<ListMatchingWorkflowsCommandOutput["workflowSummaries"]>[number]> = createPaginator<
   EntityResolutionPaginationConfiguration,
   ListMatchingWorkflowsCommandInput,
-  ListMatchingWorkflowsCommandOutput
->(EntityResolutionClient, ListMatchingWorkflowsCommand, "nextToken", "nextToken", "maxResults");
+  ListMatchingWorkflowsCommandOutput,
+  NonNullable<ListMatchingWorkflowsCommandOutput["workflowSummaries"]>[number]
+>(EntityResolutionClient, ListMatchingWorkflowsCommand, "nextToken", "nextToken", "maxResults", "workflowSummaries");

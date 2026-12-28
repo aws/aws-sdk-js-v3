@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListThemeVersionsCommand,
@@ -17,8 +17,9 @@ export const paginateListThemeVersions: (
   config: QuickSightPaginationConfiguration,
   input: ListThemeVersionsCommandInput,
   ...rest: any[]
-) => Paginator<ListThemeVersionsCommandOutput> = createPaginator<
+) => ItemsPaginator<ListThemeVersionsCommandOutput, NonNullable<ListThemeVersionsCommandOutput["ThemeVersionSummaryList"]>[number]> = createPaginator<
   QuickSightPaginationConfiguration,
   ListThemeVersionsCommandInput,
-  ListThemeVersionsCommandOutput
->(QuickSightClient, ListThemeVersionsCommand, "NextToken", "NextToken", "MaxResults");
+  ListThemeVersionsCommandOutput,
+  NonNullable<ListThemeVersionsCommandOutput["ThemeVersionSummaryList"]>[number]
+>(QuickSightClient, ListThemeVersionsCommand, "NextToken", "NextToken", "MaxResults", "ThemeVersionSummaryList");

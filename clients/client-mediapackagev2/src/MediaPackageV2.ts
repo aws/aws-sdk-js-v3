@@ -2,9 +2,9 @@
 import { type WaiterResult, createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
-  Paginator,
   WaiterConfiguration,
 } from "@smithy/types";
 
@@ -736,7 +736,7 @@ export interface MediaPackageV2 {
   paginateListChannelGroups(
     args?: ListChannelGroupsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListChannelGroupsCommandOutput>;
+  ): ItemsPaginator<ListChannelGroupsCommandOutput, NonNullable<ListChannelGroupsCommandOutput["Items"]>[number]>;
 
   /**
    * @see {@link ListChannelsCommand}
@@ -747,7 +747,7 @@ export interface MediaPackageV2 {
   paginateListChannels(
     args: ListChannelsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListChannelsCommandOutput>;
+  ): ItemsPaginator<ListChannelsCommandOutput, NonNullable<ListChannelsCommandOutput["Items"]>[number]>;
 
   /**
    * @see {@link ListHarvestJobsCommand}
@@ -758,7 +758,7 @@ export interface MediaPackageV2 {
   paginateListHarvestJobs(
     args: ListHarvestJobsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListHarvestJobsCommandOutput>;
+  ): ItemsPaginator<ListHarvestJobsCommandOutput, NonNullable<ListHarvestJobsCommandOutput["Items"]>[number]>;
 
   /**
    * @see {@link ListOriginEndpointsCommand}
@@ -769,7 +769,7 @@ export interface MediaPackageV2 {
   paginateListOriginEndpoints(
     args: ListOriginEndpointsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListOriginEndpointsCommandOutput>;
+  ): ItemsPaginator<ListOriginEndpointsCommandOutput, NonNullable<ListOriginEndpointsCommandOutput["Items"]>[number]>;
 
   /**
    * @see {@link GetHarvestJobCommand}

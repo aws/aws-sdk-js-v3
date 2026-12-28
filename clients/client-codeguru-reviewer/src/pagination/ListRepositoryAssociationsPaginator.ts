@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import { CodeGuruReviewerClient } from "../CodeGuruReviewerClient";
 import {
@@ -17,8 +17,9 @@ export const paginateListRepositoryAssociations: (
   config: CodeGuruReviewerPaginationConfiguration,
   input: ListRepositoryAssociationsCommandInput,
   ...rest: any[]
-) => Paginator<ListRepositoryAssociationsCommandOutput> = createPaginator<
+) => ItemsPaginator<ListRepositoryAssociationsCommandOutput, NonNullable<ListRepositoryAssociationsCommandOutput["RepositoryAssociationSummaries"]>[number]> = createPaginator<
   CodeGuruReviewerPaginationConfiguration,
   ListRepositoryAssociationsCommandInput,
-  ListRepositoryAssociationsCommandOutput
->(CodeGuruReviewerClient, ListRepositoryAssociationsCommand, "NextToken", "NextToken", "MaxResults");
+  ListRepositoryAssociationsCommandOutput,
+  NonNullable<ListRepositoryAssociationsCommandOutput["RepositoryAssociationSummaries"]>[number]
+>(CodeGuruReviewerClient, ListRepositoryAssociationsCommand, "NextToken", "NextToken", "MaxResults", "RepositoryAssociationSummaries");

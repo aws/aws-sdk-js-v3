@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import { ListEventsCommand, ListEventsCommandInput, ListEventsCommandOutput } from "../commands/ListEventsCommand";
 import { DevOpsGuruClient } from "../DevOpsGuruClient";
@@ -13,8 +13,9 @@ export const paginateListEvents: (
   config: DevOpsGuruPaginationConfiguration,
   input: ListEventsCommandInput,
   ...rest: any[]
-) => Paginator<ListEventsCommandOutput> = createPaginator<
+) => ItemsPaginator<ListEventsCommandOutput, NonNullable<ListEventsCommandOutput["Events"]>[number]> = createPaginator<
   DevOpsGuruPaginationConfiguration,
   ListEventsCommandInput,
-  ListEventsCommandOutput
->(DevOpsGuruClient, ListEventsCommand, "NextToken", "NextToken", "MaxResults");
+  ListEventsCommandOutput,
+  NonNullable<ListEventsCommandOutput["Events"]>[number]
+>(DevOpsGuruClient, ListEventsCommand, "NextToken", "NextToken", "MaxResults", "Events");

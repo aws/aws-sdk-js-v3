@@ -2,9 +2,9 @@
 import { type WaiterResult, createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
-  Paginator,
   WaiterConfiguration,
 } from "@smithy/types";
 
@@ -799,7 +799,7 @@ export interface Glacier {
   paginateListJobs(
     args: ListJobsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListJobsCommandOutput>;
+  ): ItemsPaginator<ListJobsCommandOutput, NonNullable<ListJobsCommandOutput["JobList"]>[number]>;
 
   /**
    * @see {@link ListMultipartUploadsCommand}
@@ -810,7 +810,7 @@ export interface Glacier {
   paginateListMultipartUploads(
     args: ListMultipartUploadsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListMultipartUploadsCommandOutput>;
+  ): ItemsPaginator<ListMultipartUploadsCommandOutput, NonNullable<ListMultipartUploadsCommandOutput["UploadsList"]>[number]>;
 
   /**
    * @see {@link ListPartsCommand}
@@ -821,7 +821,7 @@ export interface Glacier {
   paginateListParts(
     args: ListPartsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListPartsCommandOutput>;
+  ): ItemsPaginator<ListPartsCommandOutput, NonNullable<ListPartsCommandOutput["Parts"]>[number]>;
 
   /**
    * @see {@link ListVaultsCommand}
@@ -832,7 +832,7 @@ export interface Glacier {
   paginateListVaults(
     args: ListVaultsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListVaultsCommandOutput>;
+  ): ItemsPaginator<ListVaultsCommandOutput, NonNullable<ListVaultsCommandOutput["VaultList"]>[number]>;
 
   /**
    * @see {@link DescribeVaultCommand}

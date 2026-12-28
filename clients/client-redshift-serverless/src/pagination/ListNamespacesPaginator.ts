@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListNamespacesCommand,
@@ -17,8 +17,9 @@ export const paginateListNamespaces: (
   config: RedshiftServerlessPaginationConfiguration,
   input: ListNamespacesCommandInput,
   ...rest: any[]
-) => Paginator<ListNamespacesCommandOutput> = createPaginator<
+) => ItemsPaginator<ListNamespacesCommandOutput, NonNullable<ListNamespacesCommandOutput["namespaces"]>[number]> = createPaginator<
   RedshiftServerlessPaginationConfiguration,
   ListNamespacesCommandInput,
-  ListNamespacesCommandOutput
->(RedshiftServerlessClient, ListNamespacesCommand, "nextToken", "nextToken", "maxResults");
+  ListNamespacesCommandOutput,
+  NonNullable<ListNamespacesCommandOutput["namespaces"]>[number]
+>(RedshiftServerlessClient, ListNamespacesCommand, "nextToken", "nextToken", "maxResults", "namespaces");

@@ -2,6 +2,7 @@
 import { createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
   Paginator,
@@ -933,7 +934,7 @@ export interface XRay {
   paginateBatchGetTraces(
     args: BatchGetTracesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<BatchGetTracesCommandOutput>;
+  ): ItemsPaginator<BatchGetTracesCommandOutput, NonNullable<BatchGetTracesCommandOutput["Traces"]>[number]>;
 
   /**
    * @see {@link GetGroupsCommand}
@@ -944,7 +945,7 @@ export interface XRay {
   paginateGetGroups(
     args?: GetGroupsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<GetGroupsCommandOutput>;
+  ): ItemsPaginator<GetGroupsCommandOutput, NonNullable<GetGroupsCommandOutput["Groups"]>[number]>;
 
   /**
    * @see {@link GetInsightEventsCommand}
@@ -977,7 +978,7 @@ export interface XRay {
   paginateGetSamplingRules(
     args?: GetSamplingRulesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<GetSamplingRulesCommandOutput>;
+  ): ItemsPaginator<GetSamplingRulesCommandOutput, NonNullable<GetSamplingRulesCommandOutput["SamplingRuleRecords"]>[number]>;
 
   /**
    * @see {@link GetSamplingStatisticSummariesCommand}
@@ -988,7 +989,7 @@ export interface XRay {
   paginateGetSamplingStatisticSummaries(
     args?: GetSamplingStatisticSummariesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<GetSamplingStatisticSummariesCommandOutput>;
+  ): ItemsPaginator<GetSamplingStatisticSummariesCommandOutput, NonNullable<GetSamplingStatisticSummariesCommandOutput["SamplingStatisticSummaries"]>[number]>;
 
   /**
    * @see {@link GetServiceGraphCommand}
@@ -999,7 +1000,7 @@ export interface XRay {
   paginateGetServiceGraph(
     args: GetServiceGraphCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<GetServiceGraphCommandOutput>;
+  ): ItemsPaginator<GetServiceGraphCommandOutput, NonNullable<GetServiceGraphCommandOutput["Services"]>[number]>;
 
   /**
    * @see {@link GetTimeSeriesServiceStatisticsCommand}
@@ -1010,7 +1011,7 @@ export interface XRay {
   paginateGetTimeSeriesServiceStatistics(
     args: GetTimeSeriesServiceStatisticsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<GetTimeSeriesServiceStatisticsCommandOutput>;
+  ): ItemsPaginator<GetTimeSeriesServiceStatisticsCommandOutput, NonNullable<GetTimeSeriesServiceStatisticsCommandOutput["TimeSeriesServiceStatistics"]>[number]>;
 
   /**
    * @see {@link GetTraceGraphCommand}
@@ -1021,7 +1022,7 @@ export interface XRay {
   paginateGetTraceGraph(
     args: GetTraceGraphCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<GetTraceGraphCommandOutput>;
+  ): ItemsPaginator<GetTraceGraphCommandOutput, NonNullable<GetTraceGraphCommandOutput["Services"]>[number]>;
 
   /**
    * @see {@link GetTraceSummariesCommand}
@@ -1032,7 +1033,7 @@ export interface XRay {
   paginateGetTraceSummaries(
     args: GetTraceSummariesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<GetTraceSummariesCommandOutput>;
+  ): ItemsPaginator<GetTraceSummariesCommandOutput, NonNullable<GetTraceSummariesCommandOutput["TraceSummaries"]>[number]>;
 
   /**
    * @see {@link ListResourcePoliciesCommand}
@@ -1043,7 +1044,7 @@ export interface XRay {
   paginateListResourcePolicies(
     args?: ListResourcePoliciesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListResourcePoliciesCommandOutput>;
+  ): ItemsPaginator<ListResourcePoliciesCommandOutput, NonNullable<ListResourcePoliciesCommandOutput["ResourcePolicies"]>[number]>;
 
   /**
    * @see {@link ListTagsForResourceCommand}
@@ -1054,7 +1055,7 @@ export interface XRay {
   paginateListTagsForResource(
     args: ListTagsForResourceCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListTagsForResourceCommandOutput>;
+  ): ItemsPaginator<ListTagsForResourceCommandOutput, NonNullable<ListTagsForResourceCommandOutput["Tags"]>[number]>;
 }
 
 /**

@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   GetTagValuesCommand,
@@ -17,8 +17,9 @@ export const paginateGetTagValues: (
   config: ResourceGroupsTaggingAPIPaginationConfiguration,
   input: GetTagValuesCommandInput,
   ...rest: any[]
-) => Paginator<GetTagValuesCommandOutput> = createPaginator<
+) => ItemsPaginator<GetTagValuesCommandOutput, NonNullable<GetTagValuesCommandOutput["TagValues"]>[number]> = createPaginator<
   ResourceGroupsTaggingAPIPaginationConfiguration,
   GetTagValuesCommandInput,
-  GetTagValuesCommandOutput
->(ResourceGroupsTaggingAPIClient, GetTagValuesCommand, "PaginationToken", "PaginationToken", "");
+  GetTagValuesCommandOutput,
+  NonNullable<GetTagValuesCommandOutput["TagValues"]>[number]
+>(ResourceGroupsTaggingAPIClient, GetTagValuesCommand, "PaginationToken", "PaginationToken", "", "TagValues");

@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   DescribeNetworkingFlexCostAllocationPoliciesCommand,
@@ -17,8 +17,9 @@ export const paginateDescribeNetworkingFlexCostAllocationPolicies: (
   config: EC2PaginationConfiguration,
   input: DescribeNetworkingFlexCostAllocationPoliciesCommandInput,
   ...rest: any[]
-) => Paginator<DescribeNetworkingFlexCostAllocationPoliciesCommandOutput> = createPaginator<
+) => ItemsPaginator<DescribeNetworkingFlexCostAllocationPoliciesCommandOutput, NonNullable<DescribeNetworkingFlexCostAllocationPoliciesCommandOutput["FlexCostAllocationPolicies"]>[number]> = createPaginator<
   EC2PaginationConfiguration,
   DescribeNetworkingFlexCostAllocationPoliciesCommandInput,
-  DescribeNetworkingFlexCostAllocationPoliciesCommandOutput
->(EC2Client, DescribeNetworkingFlexCostAllocationPoliciesCommand, "NextToken", "NextToken", "MaxResults");
+  DescribeNetworkingFlexCostAllocationPoliciesCommandOutput,
+  NonNullable<DescribeNetworkingFlexCostAllocationPoliciesCommandOutput["FlexCostAllocationPolicies"]>[number]
+>(EC2Client, DescribeNetworkingFlexCostAllocationPoliciesCommand, "NextToken", "NextToken", "MaxResults", "FlexCostAllocationPolicies");

@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   DescribeACLsCommand,
@@ -17,8 +17,9 @@ export const paginateDescribeACLs: (
   config: MemoryDBPaginationConfiguration,
   input: DescribeACLsCommandInput,
   ...rest: any[]
-) => Paginator<DescribeACLsCommandOutput> = createPaginator<
+) => ItemsPaginator<DescribeACLsCommandOutput, NonNullable<DescribeACLsCommandOutput["ACLs"]>[number]> = createPaginator<
   MemoryDBPaginationConfiguration,
   DescribeACLsCommandInput,
-  DescribeACLsCommandOutput
->(MemoryDBClient, DescribeACLsCommand, "NextToken", "NextToken", "MaxResults");
+  DescribeACLsCommandOutput,
+  NonNullable<DescribeACLsCommandOutput["ACLs"]>[number]
+>(MemoryDBClient, DescribeACLsCommand, "NextToken", "NextToken", "MaxResults", "ACLs");

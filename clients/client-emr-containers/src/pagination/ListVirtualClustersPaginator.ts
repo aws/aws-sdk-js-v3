@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListVirtualClustersCommand,
@@ -17,8 +17,9 @@ export const paginateListVirtualClusters: (
   config: EMRContainersPaginationConfiguration,
   input: ListVirtualClustersCommandInput,
   ...rest: any[]
-) => Paginator<ListVirtualClustersCommandOutput> = createPaginator<
+) => ItemsPaginator<ListVirtualClustersCommandOutput, NonNullable<ListVirtualClustersCommandOutput["virtualClusters"]>[number]> = createPaginator<
   EMRContainersPaginationConfiguration,
   ListVirtualClustersCommandInput,
-  ListVirtualClustersCommandOutput
->(EMRContainersClient, ListVirtualClustersCommand, "nextToken", "nextToken", "maxResults");
+  ListVirtualClustersCommandOutput,
+  NonNullable<ListVirtualClustersCommandOutput["virtualClusters"]>[number]
+>(EMRContainersClient, ListVirtualClustersCommand, "nextToken", "nextToken", "maxResults", "virtualClusters");

@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListPermissionsCommand,
@@ -17,8 +17,9 @@ export const paginateListPermissions: (
   config: GrafanaPaginationConfiguration,
   input: ListPermissionsCommandInput,
   ...rest: any[]
-) => Paginator<ListPermissionsCommandOutput> = createPaginator<
+) => ItemsPaginator<ListPermissionsCommandOutput, NonNullable<ListPermissionsCommandOutput["permissions"]>[number]> = createPaginator<
   GrafanaPaginationConfiguration,
   ListPermissionsCommandInput,
-  ListPermissionsCommandOutput
->(GrafanaClient, ListPermissionsCommand, "nextToken", "nextToken", "maxResults");
+  ListPermissionsCommandOutput,
+  NonNullable<ListPermissionsCommandOutput["permissions"]>[number]
+>(GrafanaClient, ListPermissionsCommand, "nextToken", "nextToken", "maxResults", "permissions");

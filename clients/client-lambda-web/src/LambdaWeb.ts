@@ -2,9 +2,9 @@
 import { type WaiterResult, createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
-  Paginator,
   WaiterConfiguration,
 } from "@smithy/types";
 
@@ -512,7 +512,7 @@ export interface LambdaWeb {
   paginateListWebFunctionEndpoints(
     args: ListWebFunctionEndpointsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListWebFunctionEndpointsCommandOutput>;
+  ): ItemsPaginator<ListWebFunctionEndpointsCommandOutput, NonNullable<ListWebFunctionEndpointsCommandOutput["endpoints"]>[number]>;
 
   /**
    * @see {@link ListWebFunctionRevisionsCommand}
@@ -523,7 +523,7 @@ export interface LambdaWeb {
   paginateListWebFunctionRevisions(
     args: ListWebFunctionRevisionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListWebFunctionRevisionsCommandOutput>;
+  ): ItemsPaginator<ListWebFunctionRevisionsCommandOutput, NonNullable<ListWebFunctionRevisionsCommandOutput["revisions"]>[number]>;
 
   /**
    * @see {@link ListWebFunctionsCommand}
@@ -534,7 +534,7 @@ export interface LambdaWeb {
   paginateListWebFunctions(
     args?: ListWebFunctionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListWebFunctionsCommandOutput>;
+  ): ItemsPaginator<ListWebFunctionsCommandOutput, NonNullable<ListWebFunctionsCommandOutput["functions"]>[number]>;
 
   /**
    * @see {@link GetWebFunctionCommand}

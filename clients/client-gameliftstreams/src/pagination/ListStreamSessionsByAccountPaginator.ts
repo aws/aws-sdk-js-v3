@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListStreamSessionsByAccountCommand,
@@ -17,8 +17,9 @@ export const paginateListStreamSessionsByAccount: (
   config: GameLiftStreamsPaginationConfiguration,
   input: ListStreamSessionsByAccountCommandInput,
   ...rest: any[]
-) => Paginator<ListStreamSessionsByAccountCommandOutput> = createPaginator<
+) => ItemsPaginator<ListStreamSessionsByAccountCommandOutput, NonNullable<ListStreamSessionsByAccountCommandOutput["Items"]>[number]> = createPaginator<
   GameLiftStreamsPaginationConfiguration,
   ListStreamSessionsByAccountCommandInput,
-  ListStreamSessionsByAccountCommandOutput
->(GameLiftStreamsClient, ListStreamSessionsByAccountCommand, "NextToken", "NextToken", "MaxResults");
+  ListStreamSessionsByAccountCommandOutput,
+  NonNullable<ListStreamSessionsByAccountCommandOutput["Items"]>[number]
+>(GameLiftStreamsClient, ListStreamSessionsByAccountCommand, "NextToken", "NextToken", "MaxResults", "Items");

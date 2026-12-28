@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import { ListBridgesCommand, ListBridgesCommandInput, ListBridgesCommandOutput } from "../commands/ListBridgesCommand";
 import { MediaConnectClient } from "../MediaConnectClient";
@@ -13,8 +13,9 @@ export const paginateListBridges: (
   config: MediaConnectPaginationConfiguration,
   input: ListBridgesCommandInput,
   ...rest: any[]
-) => Paginator<ListBridgesCommandOutput> = createPaginator<
+) => ItemsPaginator<ListBridgesCommandOutput, NonNullable<ListBridgesCommandOutput["Bridges"]>[number]> = createPaginator<
   MediaConnectPaginationConfiguration,
   ListBridgesCommandInput,
-  ListBridgesCommandOutput
->(MediaConnectClient, ListBridgesCommand, "NextToken", "NextToken", "MaxResults");
+  ListBridgesCommandOutput,
+  NonNullable<ListBridgesCommandOutput["Bridges"]>[number]
+>(MediaConnectClient, ListBridgesCommand, "NextToken", "NextToken", "MaxResults", "Bridges");

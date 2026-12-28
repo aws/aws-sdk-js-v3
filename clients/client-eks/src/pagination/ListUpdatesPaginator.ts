@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import { ListUpdatesCommand, ListUpdatesCommandInput, ListUpdatesCommandOutput } from "../commands/ListUpdatesCommand";
 import { EKSClient } from "../EKSClient";
@@ -13,8 +13,9 @@ export const paginateListUpdates: (
   config: EKSPaginationConfiguration,
   input: ListUpdatesCommandInput,
   ...rest: any[]
-) => Paginator<ListUpdatesCommandOutput> = createPaginator<
+) => ItemsPaginator<ListUpdatesCommandOutput, NonNullable<ListUpdatesCommandOutput["updateIds"]>[number]> = createPaginator<
   EKSPaginationConfiguration,
   ListUpdatesCommandInput,
-  ListUpdatesCommandOutput
->(EKSClient, ListUpdatesCommand, "nextToken", "nextToken", "maxResults");
+  ListUpdatesCommandOutput,
+  NonNullable<ListUpdatesCommandOutput["updateIds"]>[number]
+>(EKSClient, ListUpdatesCommand, "nextToken", "nextToken", "maxResults", "updateIds");

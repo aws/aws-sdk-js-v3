@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   DescribeVpcEndpointServicePermissionsCommand,
@@ -17,8 +17,9 @@ export const paginateDescribeVpcEndpointServicePermissions: (
   config: EC2PaginationConfiguration,
   input: DescribeVpcEndpointServicePermissionsCommandInput,
   ...rest: any[]
-) => Paginator<DescribeVpcEndpointServicePermissionsCommandOutput> = createPaginator<
+) => ItemsPaginator<DescribeVpcEndpointServicePermissionsCommandOutput, NonNullable<DescribeVpcEndpointServicePermissionsCommandOutput["AllowedPrincipals"]>[number]> = createPaginator<
   EC2PaginationConfiguration,
   DescribeVpcEndpointServicePermissionsCommandInput,
-  DescribeVpcEndpointServicePermissionsCommandOutput
->(EC2Client, DescribeVpcEndpointServicePermissionsCommand, "NextToken", "NextToken", "MaxResults");
+  DescribeVpcEndpointServicePermissionsCommandOutput,
+  NonNullable<DescribeVpcEndpointServicePermissionsCommandOutput["AllowedPrincipals"]>[number]
+>(EC2Client, DescribeVpcEndpointServicePermissionsCommand, "NextToken", "NextToken", "MaxResults", "AllowedPrincipals");

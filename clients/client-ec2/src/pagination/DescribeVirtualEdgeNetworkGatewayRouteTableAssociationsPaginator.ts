@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsCommand,
@@ -17,8 +17,9 @@ export const paginateDescribeVirtualEdgeNetworkGatewayRouteTableAssociations: (
   config: EC2PaginationConfiguration,
   input: DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsCommandInput,
   ...rest: any[]
-) => Paginator<DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsCommandOutput> = createPaginator<
+) => ItemsPaginator<DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsCommandOutput, NonNullable<DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsCommandOutput["VirtualEdgeNetworkGatewayRouteTableAssociations"]>[number]> = createPaginator<
   EC2PaginationConfiguration,
   DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsCommandInput,
-  DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsCommandOutput
->(EC2Client, DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsCommand, "NextToken", "NextToken", "MaxResults");
+  DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsCommandOutput,
+  NonNullable<DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsCommandOutput["VirtualEdgeNetworkGatewayRouteTableAssociations"]>[number]
+>(EC2Client, DescribeVirtualEdgeNetworkGatewayRouteTableAssociationsCommand, "NextToken", "NextToken", "MaxResults", "VirtualEdgeNetworkGatewayRouteTableAssociations");

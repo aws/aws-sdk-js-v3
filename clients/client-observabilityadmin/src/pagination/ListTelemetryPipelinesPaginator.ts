@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListTelemetryPipelinesCommand,
@@ -17,8 +17,9 @@ export const paginateListTelemetryPipelines: (
   config: ObservabilityAdminPaginationConfiguration,
   input: ListTelemetryPipelinesCommandInput,
   ...rest: any[]
-) => Paginator<ListTelemetryPipelinesCommandOutput> = createPaginator<
+) => ItemsPaginator<ListTelemetryPipelinesCommandOutput, NonNullable<ListTelemetryPipelinesCommandOutput["PipelineSummaries"]>[number]> = createPaginator<
   ObservabilityAdminPaginationConfiguration,
   ListTelemetryPipelinesCommandInput,
-  ListTelemetryPipelinesCommandOutput
->(ObservabilityAdminClient, ListTelemetryPipelinesCommand, "NextToken", "NextToken", "MaxResults");
+  ListTelemetryPipelinesCommandOutput,
+  NonNullable<ListTelemetryPipelinesCommandOutput["PipelineSummaries"]>[number]
+>(ObservabilityAdminClient, ListTelemetryPipelinesCommand, "NextToken", "NextToken", "MaxResults", "PipelineSummaries");

@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import { BackupClient } from "../BackupClient";
 import {
@@ -17,8 +17,9 @@ export const paginateListBackupSelections: (
   config: BackupPaginationConfiguration,
   input: ListBackupSelectionsCommandInput,
   ...rest: any[]
-) => Paginator<ListBackupSelectionsCommandOutput> = createPaginator<
+) => ItemsPaginator<ListBackupSelectionsCommandOutput, NonNullable<ListBackupSelectionsCommandOutput["BackupSelectionsList"]>[number]> = createPaginator<
   BackupPaginationConfiguration,
   ListBackupSelectionsCommandInput,
-  ListBackupSelectionsCommandOutput
->(BackupClient, ListBackupSelectionsCommand, "NextToken", "NextToken", "MaxResults");
+  ListBackupSelectionsCommandOutput,
+  NonNullable<ListBackupSelectionsCommandOutput["BackupSelectionsList"]>[number]
+>(BackupClient, ListBackupSelectionsCommand, "NextToken", "NextToken", "MaxResults", "BackupSelectionsList");

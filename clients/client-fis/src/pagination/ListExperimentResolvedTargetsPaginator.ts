@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListExperimentResolvedTargetsCommand,
@@ -17,8 +17,9 @@ export const paginateListExperimentResolvedTargets: (
   config: FisPaginationConfiguration,
   input: ListExperimentResolvedTargetsCommandInput,
   ...rest: any[]
-) => Paginator<ListExperimentResolvedTargetsCommandOutput> = createPaginator<
+) => ItemsPaginator<ListExperimentResolvedTargetsCommandOutput, NonNullable<ListExperimentResolvedTargetsCommandOutput["resolvedTargets"]>[number]> = createPaginator<
   FisPaginationConfiguration,
   ListExperimentResolvedTargetsCommandInput,
-  ListExperimentResolvedTargetsCommandOutput
->(FisClient, ListExperimentResolvedTargetsCommand, "nextToken", "nextToken", "maxResults");
+  ListExperimentResolvedTargetsCommandOutput,
+  NonNullable<ListExperimentResolvedTargetsCommandOutput["resolvedTargets"]>[number]
+>(FisClient, ListExperimentResolvedTargetsCommand, "nextToken", "nextToken", "maxResults", "resolvedTargets");

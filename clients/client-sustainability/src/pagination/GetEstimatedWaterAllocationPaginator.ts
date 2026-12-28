@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   GetEstimatedWaterAllocationCommand,
@@ -17,8 +17,9 @@ export const paginateGetEstimatedWaterAllocation: (
   config: SustainabilityPaginationConfiguration,
   input: GetEstimatedWaterAllocationCommandInput,
   ...rest: any[]
-) => Paginator<GetEstimatedWaterAllocationCommandOutput> = createPaginator<
+) => ItemsPaginator<GetEstimatedWaterAllocationCommandOutput, NonNullable<GetEstimatedWaterAllocationCommandOutput["Results"]>[number]> = createPaginator<
   SustainabilityPaginationConfiguration,
   GetEstimatedWaterAllocationCommandInput,
-  GetEstimatedWaterAllocationCommandOutput
->(SustainabilityClient, GetEstimatedWaterAllocationCommand, "NextToken", "NextToken", "MaxResults");
+  GetEstimatedWaterAllocationCommandOutput,
+  NonNullable<GetEstimatedWaterAllocationCommandOutput["Results"]>[number]
+>(SustainabilityClient, GetEstimatedWaterAllocationCommand, "NextToken", "NextToken", "MaxResults", "Results");

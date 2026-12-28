@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   GetLambdaFunctionRecommendationsCommand,
@@ -17,8 +17,9 @@ export const paginateGetLambdaFunctionRecommendations: (
   config: ComputeOptimizerPaginationConfiguration,
   input: GetLambdaFunctionRecommendationsCommandInput,
   ...rest: any[]
-) => Paginator<GetLambdaFunctionRecommendationsCommandOutput> = createPaginator<
+) => ItemsPaginator<GetLambdaFunctionRecommendationsCommandOutput, NonNullable<GetLambdaFunctionRecommendationsCommandOutput["lambdaFunctionRecommendations"]>[number]> = createPaginator<
   ComputeOptimizerPaginationConfiguration,
   GetLambdaFunctionRecommendationsCommandInput,
-  GetLambdaFunctionRecommendationsCommandOutput
->(ComputeOptimizerClient, GetLambdaFunctionRecommendationsCommand, "nextToken", "nextToken", "maxResults");
+  GetLambdaFunctionRecommendationsCommandOutput,
+  NonNullable<GetLambdaFunctionRecommendationsCommandOutput["lambdaFunctionRecommendations"]>[number]
+>(ComputeOptimizerClient, GetLambdaFunctionRecommendationsCommand, "nextToken", "nextToken", "maxResults", "lambdaFunctionRecommendations");

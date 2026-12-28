@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import { BedrockClient } from "../BedrockClient";
 import {
@@ -17,8 +17,9 @@ export const paginateListTrustedAccessPrograms: (
   config: BedrockPaginationConfiguration,
   input: ListTrustedAccessProgramsCommandInput,
   ...rest: any[]
-) => Paginator<ListTrustedAccessProgramsCommandOutput> = createPaginator<
+) => ItemsPaginator<ListTrustedAccessProgramsCommandOutput, NonNullable<ListTrustedAccessProgramsCommandOutput["programSummaries"]>[number]> = createPaginator<
   BedrockPaginationConfiguration,
   ListTrustedAccessProgramsCommandInput,
-  ListTrustedAccessProgramsCommandOutput
->(BedrockClient, ListTrustedAccessProgramsCommand, "nextToken", "nextToken", "maxResults");
+  ListTrustedAccessProgramsCommandOutput,
+  NonNullable<ListTrustedAccessProgramsCommandOutput["programSummaries"]>[number]
+>(BedrockClient, ListTrustedAccessProgramsCommand, "nextToken", "nextToken", "maxResults", "programSummaries");

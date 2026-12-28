@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListTableOptimizerRunsCommand,
@@ -17,8 +17,9 @@ export const paginateListTableOptimizerRuns: (
   config: GluePaginationConfiguration,
   input: ListTableOptimizerRunsCommandInput,
   ...rest: any[]
-) => Paginator<ListTableOptimizerRunsCommandOutput> = createPaginator<
+) => ItemsPaginator<ListTableOptimizerRunsCommandOutput, NonNullable<ListTableOptimizerRunsCommandOutput["TableOptimizerRuns"]>[number]> = createPaginator<
   GluePaginationConfiguration,
   ListTableOptimizerRunsCommandInput,
-  ListTableOptimizerRunsCommandOutput
->(GlueClient, ListTableOptimizerRunsCommand, "NextToken", "NextToken", "MaxResults");
+  ListTableOptimizerRunsCommandOutput,
+  NonNullable<ListTableOptimizerRunsCommandOutput["TableOptimizerRuns"]>[number]
+>(GlueClient, ListTableOptimizerRunsCommand, "NextToken", "NextToken", "MaxResults", "TableOptimizerRuns");

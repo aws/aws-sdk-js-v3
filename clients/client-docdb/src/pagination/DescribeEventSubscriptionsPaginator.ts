@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   DescribeEventSubscriptionsCommand,
@@ -17,8 +17,9 @@ export const paginateDescribeEventSubscriptions: (
   config: DocDBPaginationConfiguration,
   input: DescribeEventSubscriptionsCommandInput,
   ...rest: any[]
-) => Paginator<DescribeEventSubscriptionsCommandOutput> = createPaginator<
+) => ItemsPaginator<DescribeEventSubscriptionsCommandOutput, NonNullable<DescribeEventSubscriptionsCommandOutput["EventSubscriptionsList"]>[number]> = createPaginator<
   DocDBPaginationConfiguration,
   DescribeEventSubscriptionsCommandInput,
-  DescribeEventSubscriptionsCommandOutput
->(DocDBClient, DescribeEventSubscriptionsCommand, "Marker", "Marker", "MaxRecords");
+  DescribeEventSubscriptionsCommandOutput,
+  NonNullable<DescribeEventSubscriptionsCommandOutput["EventSubscriptionsList"]>[number]
+>(DocDBClient, DescribeEventSubscriptionsCommand, "Marker", "Marker", "MaxRecords", "EventSubscriptionsList");

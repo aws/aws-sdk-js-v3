@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListResourceGroupingRecommendationsCommand,
@@ -17,8 +17,9 @@ export const paginateListResourceGroupingRecommendations: (
   config: ResiliencehubPaginationConfiguration,
   input: ListResourceGroupingRecommendationsCommandInput,
   ...rest: any[]
-) => Paginator<ListResourceGroupingRecommendationsCommandOutput> = createPaginator<
+) => ItemsPaginator<ListResourceGroupingRecommendationsCommandOutput, NonNullable<ListResourceGroupingRecommendationsCommandOutput["groupingRecommendations"]>[number]> = createPaginator<
   ResiliencehubPaginationConfiguration,
   ListResourceGroupingRecommendationsCommandInput,
-  ListResourceGroupingRecommendationsCommandOutput
->(ResiliencehubClient, ListResourceGroupingRecommendationsCommand, "nextToken", "nextToken", "maxResults");
+  ListResourceGroupingRecommendationsCommandOutput,
+  NonNullable<ListResourceGroupingRecommendationsCommandOutput["groupingRecommendations"]>[number]
+>(ResiliencehubClient, ListResourceGroupingRecommendationsCommand, "nextToken", "nextToken", "maxResults", "groupingRecommendations");

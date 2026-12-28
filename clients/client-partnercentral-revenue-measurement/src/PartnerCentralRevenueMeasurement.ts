@@ -2,9 +2,9 @@
 import { createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
-  Paginator,
 } from "@smithy/types";
 
 import {
@@ -478,7 +478,7 @@ export interface PartnerCentralRevenueMeasurement {
   paginateListMarketplaceRevenueShareAllocations(
     args: ListMarketplaceRevenueShareAllocationsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListMarketplaceRevenueShareAllocationsCommandOutput>;
+  ): ItemsPaginator<ListMarketplaceRevenueShareAllocationsCommandOutput, NonNullable<ListMarketplaceRevenueShareAllocationsCommandOutput["MarketplaceRevenueShareAllocationSummaries"]>[number]>;
 
   /**
    * @see {@link ListMarketplaceRevenueSharesCommand}
@@ -489,7 +489,7 @@ export interface PartnerCentralRevenueMeasurement {
   paginateListMarketplaceRevenueShares(
     args: ListMarketplaceRevenueSharesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListMarketplaceRevenueSharesCommandOutput>;
+  ): ItemsPaginator<ListMarketplaceRevenueSharesCommandOutput, NonNullable<ListMarketplaceRevenueSharesCommandOutput["MarketplaceRevenueShareSummaries"]>[number]>;
 
   /**
    * @see {@link ListRevenueAttributionAllocationsCommand}
@@ -500,7 +500,7 @@ export interface PartnerCentralRevenueMeasurement {
   paginateListRevenueAttributionAllocations(
     args: ListRevenueAttributionAllocationsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListRevenueAttributionAllocationsCommandOutput>;
+  ): ItemsPaginator<ListRevenueAttributionAllocationsCommandOutput, NonNullable<ListRevenueAttributionAllocationsCommandOutput["RevenueAttributionAllocationSummaries"]>[number]>;
 
   /**
    * @see {@link ListRevenueAttributionsCommand}
@@ -511,7 +511,7 @@ export interface PartnerCentralRevenueMeasurement {
   paginateListRevenueAttributions(
     args: ListRevenueAttributionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListRevenueAttributionsCommandOutput>;
+  ): ItemsPaginator<ListRevenueAttributionsCommandOutput, NonNullable<ListRevenueAttributionsCommandOutput["RevenueAttributionSummaries"]>[number]>;
 }
 
 /**

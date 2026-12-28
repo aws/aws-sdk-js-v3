@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListCrossAccountResourcesCommand,
@@ -17,8 +17,9 @@ export const paginateListCrossAccountResources: (
   config: GlobalAcceleratorPaginationConfiguration,
   input: ListCrossAccountResourcesCommandInput,
   ...rest: any[]
-) => Paginator<ListCrossAccountResourcesCommandOutput> = createPaginator<
+) => ItemsPaginator<ListCrossAccountResourcesCommandOutput, NonNullable<ListCrossAccountResourcesCommandOutput["CrossAccountResources"]>[number]> = createPaginator<
   GlobalAcceleratorPaginationConfiguration,
   ListCrossAccountResourcesCommandInput,
-  ListCrossAccountResourcesCommandOutput
->(GlobalAcceleratorClient, ListCrossAccountResourcesCommand, "NextToken", "NextToken", "MaxResults");
+  ListCrossAccountResourcesCommandOutput,
+  NonNullable<ListCrossAccountResourcesCommandOutput["CrossAccountResources"]>[number]
+>(GlobalAcceleratorClient, ListCrossAccountResourcesCommand, "NextToken", "NextToken", "MaxResults", "CrossAccountResources");

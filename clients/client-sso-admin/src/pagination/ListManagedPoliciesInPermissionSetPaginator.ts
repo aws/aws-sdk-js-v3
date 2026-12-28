@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListManagedPoliciesInPermissionSetCommand,
@@ -17,8 +17,9 @@ export const paginateListManagedPoliciesInPermissionSet: (
   config: SSOAdminPaginationConfiguration,
   input: ListManagedPoliciesInPermissionSetCommandInput,
   ...rest: any[]
-) => Paginator<ListManagedPoliciesInPermissionSetCommandOutput> = createPaginator<
+) => ItemsPaginator<ListManagedPoliciesInPermissionSetCommandOutput, NonNullable<ListManagedPoliciesInPermissionSetCommandOutput["AttachedManagedPolicies"]>[number]> = createPaginator<
   SSOAdminPaginationConfiguration,
   ListManagedPoliciesInPermissionSetCommandInput,
-  ListManagedPoliciesInPermissionSetCommandOutput
->(SSOAdminClient, ListManagedPoliciesInPermissionSetCommand, "NextToken", "NextToken", "MaxResults");
+  ListManagedPoliciesInPermissionSetCommandOutput,
+  NonNullable<ListManagedPoliciesInPermissionSetCommandOutput["AttachedManagedPolicies"]>[number]
+>(SSOAdminClient, ListManagedPoliciesInPermissionSetCommand, "NextToken", "NextToken", "MaxResults", "AttachedManagedPolicies");

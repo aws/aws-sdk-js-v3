@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import { ListPresetsCommand, ListPresetsCommandInput, ListPresetsCommandOutput } from "../commands/ListPresetsCommand";
 import { MediaConvertClient } from "../MediaConvertClient";
@@ -13,8 +13,9 @@ export const paginateListPresets: (
   config: MediaConvertPaginationConfiguration,
   input: ListPresetsCommandInput,
   ...rest: any[]
-) => Paginator<ListPresetsCommandOutput> = createPaginator<
+) => ItemsPaginator<ListPresetsCommandOutput, NonNullable<ListPresetsCommandOutput["Presets"]>[number]> = createPaginator<
   MediaConvertPaginationConfiguration,
   ListPresetsCommandInput,
-  ListPresetsCommandOutput
->(MediaConvertClient, ListPresetsCommand, "NextToken", "NextToken", "MaxResults");
+  ListPresetsCommandOutput,
+  NonNullable<ListPresetsCommandOutput["Presets"]>[number]
+>(MediaConvertClient, ListPresetsCommand, "NextToken", "NextToken", "MaxResults", "Presets");

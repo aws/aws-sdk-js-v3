@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListExecutionsCommand,
@@ -17,8 +17,9 @@ export const paginateListExecutions: (
   config: IoTSiteWisePaginationConfiguration,
   input: ListExecutionsCommandInput,
   ...rest: any[]
-) => Paginator<ListExecutionsCommandOutput> = createPaginator<
+) => ItemsPaginator<ListExecutionsCommandOutput, NonNullable<ListExecutionsCommandOutput["executionSummaries"]>[number]> = createPaginator<
   IoTSiteWisePaginationConfiguration,
   ListExecutionsCommandInput,
-  ListExecutionsCommandOutput
->(IoTSiteWiseClient, ListExecutionsCommand, "nextToken", "nextToken", "maxResults");
+  ListExecutionsCommandOutput,
+  NonNullable<ListExecutionsCommandOutput["executionSummaries"]>[number]
+>(IoTSiteWiseClient, ListExecutionsCommand, "nextToken", "nextToken", "maxResults", "executionSummaries");

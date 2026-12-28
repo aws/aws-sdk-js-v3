@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   GetClustersForImageCommand,
@@ -17,8 +17,9 @@ export const paginateGetClustersForImage: (
   config: Inspector2PaginationConfiguration,
   input: GetClustersForImageCommandInput,
   ...rest: any[]
-) => Paginator<GetClustersForImageCommandOutput> = createPaginator<
+) => ItemsPaginator<GetClustersForImageCommandOutput, NonNullable<GetClustersForImageCommandOutput["cluster"]>[number]> = createPaginator<
   Inspector2PaginationConfiguration,
   GetClustersForImageCommandInput,
-  GetClustersForImageCommandOutput
->(Inspector2Client, GetClustersForImageCommand, "nextToken", "nextToken", "maxResults");
+  GetClustersForImageCommandOutput,
+  NonNullable<GetClustersForImageCommandOutput["cluster"]>[number]
+>(Inspector2Client, GetClustersForImageCommand, "nextToken", "nextToken", "maxResults", "cluster");

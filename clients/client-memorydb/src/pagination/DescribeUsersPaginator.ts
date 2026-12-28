@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   DescribeUsersCommand,
@@ -17,8 +17,9 @@ export const paginateDescribeUsers: (
   config: MemoryDBPaginationConfiguration,
   input: DescribeUsersCommandInput,
   ...rest: any[]
-) => Paginator<DescribeUsersCommandOutput> = createPaginator<
+) => ItemsPaginator<DescribeUsersCommandOutput, NonNullable<DescribeUsersCommandOutput["Users"]>[number]> = createPaginator<
   MemoryDBPaginationConfiguration,
   DescribeUsersCommandInput,
-  DescribeUsersCommandOutput
->(MemoryDBClient, DescribeUsersCommand, "NextToken", "NextToken", "MaxResults");
+  DescribeUsersCommandOutput,
+  NonNullable<DescribeUsersCommandOutput["Users"]>[number]
+>(MemoryDBClient, DescribeUsersCommand, "NextToken", "NextToken", "MaxResults", "Users");

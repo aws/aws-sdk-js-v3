@@ -2,9 +2,9 @@
 import { type WaiterResult, createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
-  Paginator,
   WaiterConfiguration,
 } from "@smithy/types";
 
@@ -1861,7 +1861,7 @@ export interface Imagebuilder {
   paginateListComponentBuildVersions(
     args?: ListComponentBuildVersionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListComponentBuildVersionsCommandOutput>;
+  ): ItemsPaginator<ListComponentBuildVersionsCommandOutput, NonNullable<ListComponentBuildVersionsCommandOutput["componentSummaryList"]>[number]>;
 
   /**
    * @see {@link ListComponentsCommand}
@@ -1872,7 +1872,7 @@ export interface Imagebuilder {
   paginateListComponents(
     args?: ListComponentsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListComponentsCommandOutput>;
+  ): ItemsPaginator<ListComponentsCommandOutput, NonNullable<ListComponentsCommandOutput["componentVersionList"]>[number]>;
 
   /**
    * @see {@link ListContainerRecipesCommand}
@@ -1883,7 +1883,7 @@ export interface Imagebuilder {
   paginateListContainerRecipes(
     args?: ListContainerRecipesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListContainerRecipesCommandOutput>;
+  ): ItemsPaginator<ListContainerRecipesCommandOutput, NonNullable<ListContainerRecipesCommandOutput["containerRecipeSummaryList"]>[number]>;
 
   /**
    * @see {@link ListDistributionConfigurationsCommand}
@@ -1894,7 +1894,7 @@ export interface Imagebuilder {
   paginateListDistributionConfigurations(
     args?: ListDistributionConfigurationsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListDistributionConfigurationsCommandOutput>;
+  ): ItemsPaginator<ListDistributionConfigurationsCommandOutput, NonNullable<ListDistributionConfigurationsCommandOutput["distributionConfigurationSummaryList"]>[number]>;
 
   /**
    * @see {@link ListImageBuildVersionsCommand}
@@ -1905,7 +1905,7 @@ export interface Imagebuilder {
   paginateListImageBuildVersions(
     args?: ListImageBuildVersionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListImageBuildVersionsCommandOutput>;
+  ): ItemsPaginator<ListImageBuildVersionsCommandOutput, NonNullable<ListImageBuildVersionsCommandOutput["imageSummaryList"]>[number]>;
 
   /**
    * @see {@link ListImagePackagesCommand}
@@ -1916,7 +1916,7 @@ export interface Imagebuilder {
   paginateListImagePackages(
     args: ListImagePackagesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListImagePackagesCommandOutput>;
+  ): ItemsPaginator<ListImagePackagesCommandOutput, NonNullable<ListImagePackagesCommandOutput["imagePackageList"]>[number]>;
 
   /**
    * @see {@link ListImagePipelineImagesCommand}
@@ -1927,7 +1927,7 @@ export interface Imagebuilder {
   paginateListImagePipelineImages(
     args: ListImagePipelineImagesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListImagePipelineImagesCommandOutput>;
+  ): ItemsPaginator<ListImagePipelineImagesCommandOutput, NonNullable<ListImagePipelineImagesCommandOutput["imageSummaryList"]>[number]>;
 
   /**
    * @see {@link ListImagePipelinesCommand}
@@ -1938,7 +1938,7 @@ export interface Imagebuilder {
   paginateListImagePipelines(
     args?: ListImagePipelinesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListImagePipelinesCommandOutput>;
+  ): ItemsPaginator<ListImagePipelinesCommandOutput, NonNullable<ListImagePipelinesCommandOutput["imagePipelineList"]>[number]>;
 
   /**
    * @see {@link ListImageRecipesCommand}
@@ -1949,7 +1949,7 @@ export interface Imagebuilder {
   paginateListImageRecipes(
     args?: ListImageRecipesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListImageRecipesCommandOutput>;
+  ): ItemsPaginator<ListImageRecipesCommandOutput, NonNullable<ListImageRecipesCommandOutput["imageRecipeSummaryList"]>[number]>;
 
   /**
    * @see {@link ListImagesCommand}
@@ -1960,7 +1960,7 @@ export interface Imagebuilder {
   paginateListImages(
     args?: ListImagesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListImagesCommandOutput>;
+  ): ItemsPaginator<ListImagesCommandOutput, NonNullable<ListImagesCommandOutput["imageVersionList"]>[number]>;
 
   /**
    * @see {@link ListImageScanFindingAggregationsCommand}
@@ -1971,7 +1971,7 @@ export interface Imagebuilder {
   paginateListImageScanFindingAggregations(
     args?: ListImageScanFindingAggregationsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListImageScanFindingAggregationsCommandOutput>;
+  ): ItemsPaginator<ListImageScanFindingAggregationsCommandOutput, NonNullable<ListImageScanFindingAggregationsCommandOutput["responses"]>[number]>;
 
   /**
    * @see {@link ListImageScanFindingsCommand}
@@ -1982,7 +1982,7 @@ export interface Imagebuilder {
   paginateListImageScanFindings(
     args?: ListImageScanFindingsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListImageScanFindingsCommandOutput>;
+  ): ItemsPaginator<ListImageScanFindingsCommandOutput, NonNullable<ListImageScanFindingsCommandOutput["findings"]>[number]>;
 
   /**
    * @see {@link ListInfrastructureConfigurationsCommand}
@@ -1993,7 +1993,7 @@ export interface Imagebuilder {
   paginateListInfrastructureConfigurations(
     args?: ListInfrastructureConfigurationsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListInfrastructureConfigurationsCommandOutput>;
+  ): ItemsPaginator<ListInfrastructureConfigurationsCommandOutput, NonNullable<ListInfrastructureConfigurationsCommandOutput["infrastructureConfigurationSummaryList"]>[number]>;
 
   /**
    * @see {@link ListLifecycleExecutionResourcesCommand}
@@ -2004,7 +2004,7 @@ export interface Imagebuilder {
   paginateListLifecycleExecutionResources(
     args: ListLifecycleExecutionResourcesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListLifecycleExecutionResourcesCommandOutput>;
+  ): ItemsPaginator<ListLifecycleExecutionResourcesCommandOutput, NonNullable<ListLifecycleExecutionResourcesCommandOutput["resources"]>[number]>;
 
   /**
    * @see {@link ListLifecycleExecutionsCommand}
@@ -2015,7 +2015,7 @@ export interface Imagebuilder {
   paginateListLifecycleExecutions(
     args: ListLifecycleExecutionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListLifecycleExecutionsCommandOutput>;
+  ): ItemsPaginator<ListLifecycleExecutionsCommandOutput, NonNullable<ListLifecycleExecutionsCommandOutput["lifecycleExecutions"]>[number]>;
 
   /**
    * @see {@link ListLifecyclePoliciesCommand}
@@ -2026,7 +2026,7 @@ export interface Imagebuilder {
   paginateListLifecyclePolicies(
     args?: ListLifecyclePoliciesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListLifecyclePoliciesCommandOutput>;
+  ): ItemsPaginator<ListLifecyclePoliciesCommandOutput, NonNullable<ListLifecyclePoliciesCommandOutput["lifecyclePolicySummaryList"]>[number]>;
 
   /**
    * @see {@link ListWaitingWorkflowStepsCommand}
@@ -2037,7 +2037,7 @@ export interface Imagebuilder {
   paginateListWaitingWorkflowSteps(
     args?: ListWaitingWorkflowStepsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListWaitingWorkflowStepsCommandOutput>;
+  ): ItemsPaginator<ListWaitingWorkflowStepsCommandOutput, NonNullable<ListWaitingWorkflowStepsCommandOutput["steps"]>[number]>;
 
   /**
    * @see {@link ListWorkflowBuildVersionsCommand}
@@ -2048,7 +2048,7 @@ export interface Imagebuilder {
   paginateListWorkflowBuildVersions(
     args?: ListWorkflowBuildVersionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListWorkflowBuildVersionsCommandOutput>;
+  ): ItemsPaginator<ListWorkflowBuildVersionsCommandOutput, NonNullable<ListWorkflowBuildVersionsCommandOutput["workflowSummaryList"]>[number]>;
 
   /**
    * @see {@link ListWorkflowExecutionsCommand}
@@ -2059,7 +2059,7 @@ export interface Imagebuilder {
   paginateListWorkflowExecutions(
     args: ListWorkflowExecutionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListWorkflowExecutionsCommandOutput>;
+  ): ItemsPaginator<ListWorkflowExecutionsCommandOutput, NonNullable<ListWorkflowExecutionsCommandOutput["workflowExecutions"]>[number]>;
 
   /**
    * @see {@link ListWorkflowsCommand}
@@ -2070,7 +2070,7 @@ export interface Imagebuilder {
   paginateListWorkflows(
     args?: ListWorkflowsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListWorkflowsCommandOutput>;
+  ): ItemsPaginator<ListWorkflowsCommandOutput, NonNullable<ListWorkflowsCommandOutput["workflowVersionList"]>[number]>;
 
   /**
    * @see {@link ListWorkflowStepExecutionsCommand}
@@ -2081,7 +2081,7 @@ export interface Imagebuilder {
   paginateListWorkflowStepExecutions(
     args: ListWorkflowStepExecutionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListWorkflowStepExecutionsCommandOutput>;
+  ): ItemsPaginator<ListWorkflowStepExecutionsCommandOutput, NonNullable<ListWorkflowStepExecutionsCommandOutput["steps"]>[number]>;
 
   /**
    * @see {@link GetImageCommand}

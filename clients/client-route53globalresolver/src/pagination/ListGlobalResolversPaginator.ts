@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListGlobalResolversCommand,
@@ -17,8 +17,9 @@ export const paginateListGlobalResolvers: (
   config: Route53GlobalResolverPaginationConfiguration,
   input: ListGlobalResolversCommandInput,
   ...rest: any[]
-) => Paginator<ListGlobalResolversCommandOutput> = createPaginator<
+) => ItemsPaginator<ListGlobalResolversCommandOutput, NonNullable<ListGlobalResolversCommandOutput["globalResolvers"]>[number]> = createPaginator<
   Route53GlobalResolverPaginationConfiguration,
   ListGlobalResolversCommandInput,
-  ListGlobalResolversCommandOutput
->(Route53GlobalResolverClient, ListGlobalResolversCommand, "nextToken", "nextToken", "maxResults");
+  ListGlobalResolversCommandOutput,
+  NonNullable<ListGlobalResolversCommandOutput["globalResolvers"]>[number]
+>(Route53GlobalResolverClient, ListGlobalResolversCommand, "nextToken", "nextToken", "maxResults", "globalResolvers");

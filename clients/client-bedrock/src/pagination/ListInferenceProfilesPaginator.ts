@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import { BedrockClient } from "../BedrockClient";
 import {
@@ -17,8 +17,9 @@ export const paginateListInferenceProfiles: (
   config: BedrockPaginationConfiguration,
   input: ListInferenceProfilesCommandInput,
   ...rest: any[]
-) => Paginator<ListInferenceProfilesCommandOutput> = createPaginator<
+) => ItemsPaginator<ListInferenceProfilesCommandOutput, NonNullable<ListInferenceProfilesCommandOutput["inferenceProfileSummaries"]>[number]> = createPaginator<
   BedrockPaginationConfiguration,
   ListInferenceProfilesCommandInput,
-  ListInferenceProfilesCommandOutput
->(BedrockClient, ListInferenceProfilesCommand, "nextToken", "nextToken", "maxResults");
+  ListInferenceProfilesCommandOutput,
+  NonNullable<ListInferenceProfilesCommandOutput["inferenceProfileSummaries"]>[number]
+>(BedrockClient, ListInferenceProfilesCommand, "nextToken", "nextToken", "maxResults", "inferenceProfileSummaries");

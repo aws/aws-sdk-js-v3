@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   DescribeSecurityGroupRulesCommand,
@@ -17,8 +17,9 @@ export const paginateDescribeSecurityGroupRules: (
   config: EC2PaginationConfiguration,
   input: DescribeSecurityGroupRulesCommandInput,
   ...rest: any[]
-) => Paginator<DescribeSecurityGroupRulesCommandOutput> = createPaginator<
+) => ItemsPaginator<DescribeSecurityGroupRulesCommandOutput, NonNullable<DescribeSecurityGroupRulesCommandOutput["SecurityGroupRules"]>[number]> = createPaginator<
   EC2PaginationConfiguration,
   DescribeSecurityGroupRulesCommandInput,
-  DescribeSecurityGroupRulesCommandOutput
->(EC2Client, DescribeSecurityGroupRulesCommand, "NextToken", "NextToken", "MaxResults");
+  DescribeSecurityGroupRulesCommandOutput,
+  NonNullable<DescribeSecurityGroupRulesCommandOutput["SecurityGroupRules"]>[number]
+>(EC2Client, DescribeSecurityGroupRulesCommand, "NextToken", "NextToken", "MaxResults", "SecurityGroupRules");

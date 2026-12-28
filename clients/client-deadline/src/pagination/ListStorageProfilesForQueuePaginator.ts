@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListStorageProfilesForQueueCommand,
@@ -17,8 +17,9 @@ export const paginateListStorageProfilesForQueue: (
   config: DeadlinePaginationConfiguration,
   input: ListStorageProfilesForQueueCommandInput,
   ...rest: any[]
-) => Paginator<ListStorageProfilesForQueueCommandOutput> = createPaginator<
+) => ItemsPaginator<ListStorageProfilesForQueueCommandOutput, NonNullable<ListStorageProfilesForQueueCommandOutput["storageProfiles"]>[number]> = createPaginator<
   DeadlinePaginationConfiguration,
   ListStorageProfilesForQueueCommandInput,
-  ListStorageProfilesForQueueCommandOutput
->(DeadlineClient, ListStorageProfilesForQueueCommand, "nextToken", "nextToken", "maxResults");
+  ListStorageProfilesForQueueCommandOutput,
+  NonNullable<ListStorageProfilesForQueueCommandOutput["storageProfiles"]>[number]
+>(DeadlineClient, ListStorageProfilesForQueueCommand, "nextToken", "nextToken", "maxResults", "storageProfiles");

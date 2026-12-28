@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   DescribePlayerSessionsCommand,
@@ -17,8 +17,9 @@ export const paginateDescribePlayerSessions: (
   config: GameLiftPaginationConfiguration,
   input: DescribePlayerSessionsCommandInput,
   ...rest: any[]
-) => Paginator<DescribePlayerSessionsCommandOutput> = createPaginator<
+) => ItemsPaginator<DescribePlayerSessionsCommandOutput, NonNullable<DescribePlayerSessionsCommandOutput["PlayerSessions"]>[number]> = createPaginator<
   GameLiftPaginationConfiguration,
   DescribePlayerSessionsCommandInput,
-  DescribePlayerSessionsCommandOutput
->(GameLiftClient, DescribePlayerSessionsCommand, "NextToken", "NextToken", "Limit");
+  DescribePlayerSessionsCommandOutput,
+  NonNullable<DescribePlayerSessionsCommandOutput["PlayerSessions"]>[number]
+>(GameLiftClient, DescribePlayerSessionsCommand, "NextToken", "NextToken", "Limit", "PlayerSessions");

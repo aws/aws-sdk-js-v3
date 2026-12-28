@@ -2,9 +2,9 @@
 import { createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
-  Paginator,
 } from "@smithy/types";
 
 import {
@@ -2279,7 +2279,7 @@ export interface QConnect {
   paginateListAIAgents(
     args: ListAIAgentsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListAIAgentsCommandOutput>;
+  ): ItemsPaginator<ListAIAgentsCommandOutput, NonNullable<ListAIAgentsCommandOutput["aiAgentSummaries"]>[number]>;
 
   /**
    * @see {@link ListAIAgentVersionsCommand}
@@ -2290,7 +2290,7 @@ export interface QConnect {
   paginateListAIAgentVersions(
     args: ListAIAgentVersionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListAIAgentVersionsCommandOutput>;
+  ): ItemsPaginator<ListAIAgentVersionsCommandOutput, NonNullable<ListAIAgentVersionsCommandOutput["aiAgentVersionSummaries"]>[number]>;
 
   /**
    * @see {@link ListAIGuardrailsCommand}
@@ -2301,7 +2301,7 @@ export interface QConnect {
   paginateListAIGuardrails(
     args: ListAIGuardrailsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListAIGuardrailsCommandOutput>;
+  ): ItemsPaginator<ListAIGuardrailsCommandOutput, NonNullable<ListAIGuardrailsCommandOutput["aiGuardrailSummaries"]>[number]>;
 
   /**
    * @see {@link ListAIGuardrailVersionsCommand}
@@ -2312,7 +2312,7 @@ export interface QConnect {
   paginateListAIGuardrailVersions(
     args: ListAIGuardrailVersionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListAIGuardrailVersionsCommandOutput>;
+  ): ItemsPaginator<ListAIGuardrailVersionsCommandOutput, NonNullable<ListAIGuardrailVersionsCommandOutput["aiGuardrailVersionSummaries"]>[number]>;
 
   /**
    * @see {@link ListAIPromptsCommand}
@@ -2323,7 +2323,7 @@ export interface QConnect {
   paginateListAIPrompts(
     args: ListAIPromptsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListAIPromptsCommandOutput>;
+  ): ItemsPaginator<ListAIPromptsCommandOutput, NonNullable<ListAIPromptsCommandOutput["aiPromptSummaries"]>[number]>;
 
   /**
    * @see {@link ListAIPromptVersionsCommand}
@@ -2334,7 +2334,7 @@ export interface QConnect {
   paginateListAIPromptVersions(
     args: ListAIPromptVersionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListAIPromptVersionsCommandOutput>;
+  ): ItemsPaginator<ListAIPromptVersionsCommandOutput, NonNullable<ListAIPromptVersionsCommandOutput["aiPromptVersionSummaries"]>[number]>;
 
   /**
    * @see {@link ListAssistantAssociationsCommand}
@@ -2345,7 +2345,7 @@ export interface QConnect {
   paginateListAssistantAssociations(
     args: ListAssistantAssociationsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListAssistantAssociationsCommandOutput>;
+  ): ItemsPaginator<ListAssistantAssociationsCommandOutput, NonNullable<ListAssistantAssociationsCommandOutput["assistantAssociationSummaries"]>[number]>;
 
   /**
    * @see {@link ListAssistantsCommand}
@@ -2356,7 +2356,7 @@ export interface QConnect {
   paginateListAssistants(
     args?: ListAssistantsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListAssistantsCommandOutput>;
+  ): ItemsPaginator<ListAssistantsCommandOutput, NonNullable<ListAssistantsCommandOutput["assistantSummaries"]>[number]>;
 
   /**
    * @see {@link ListContentAssociationsCommand}
@@ -2367,7 +2367,7 @@ export interface QConnect {
   paginateListContentAssociations(
     args: ListContentAssociationsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListContentAssociationsCommandOutput>;
+  ): ItemsPaginator<ListContentAssociationsCommandOutput, NonNullable<ListContentAssociationsCommandOutput["contentAssociationSummaries"]>[number]>;
 
   /**
    * @see {@link ListContentsCommand}
@@ -2378,7 +2378,7 @@ export interface QConnect {
   paginateListContents(
     args: ListContentsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListContentsCommandOutput>;
+  ): ItemsPaginator<ListContentsCommandOutput, NonNullable<ListContentsCommandOutput["contentSummaries"]>[number]>;
 
   /**
    * @see {@link ListImportJobsCommand}
@@ -2389,7 +2389,7 @@ export interface QConnect {
   paginateListImportJobs(
     args: ListImportJobsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListImportJobsCommandOutput>;
+  ): ItemsPaginator<ListImportJobsCommandOutput, NonNullable<ListImportJobsCommandOutput["importJobSummaries"]>[number]>;
 
   /**
    * @see {@link ListKnowledgeBasesCommand}
@@ -2400,7 +2400,7 @@ export interface QConnect {
   paginateListKnowledgeBases(
     args?: ListKnowledgeBasesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListKnowledgeBasesCommandOutput>;
+  ): ItemsPaginator<ListKnowledgeBasesCommandOutput, NonNullable<ListKnowledgeBasesCommandOutput["knowledgeBaseSummaries"]>[number]>;
 
   /**
    * @see {@link ListMessagesCommand}
@@ -2411,7 +2411,7 @@ export interface QConnect {
   paginateListMessages(
     args: ListMessagesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListMessagesCommandOutput>;
+  ): ItemsPaginator<ListMessagesCommandOutput, NonNullable<ListMessagesCommandOutput["messages"]>[number]>;
 
   /**
    * @see {@link ListMessageTemplatesCommand}
@@ -2422,7 +2422,7 @@ export interface QConnect {
   paginateListMessageTemplates(
     args: ListMessageTemplatesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListMessageTemplatesCommandOutput>;
+  ): ItemsPaginator<ListMessageTemplatesCommandOutput, NonNullable<ListMessageTemplatesCommandOutput["messageTemplateSummaries"]>[number]>;
 
   /**
    * @see {@link ListMessageTemplateVersionsCommand}
@@ -2433,7 +2433,7 @@ export interface QConnect {
   paginateListMessageTemplateVersions(
     args: ListMessageTemplateVersionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListMessageTemplateVersionsCommandOutput>;
+  ): ItemsPaginator<ListMessageTemplateVersionsCommandOutput, NonNullable<ListMessageTemplateVersionsCommandOutput["messageTemplateVersionSummaries"]>[number]>;
 
   /**
    * @see {@link ListModelsCommand}
@@ -2444,7 +2444,7 @@ export interface QConnect {
   paginateListModels(
     args: ListModelsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListModelsCommandOutput>;
+  ): ItemsPaginator<ListModelsCommandOutput, NonNullable<ListModelsCommandOutput["modelSummaries"]>[number]>;
 
   /**
    * @see {@link ListQuickResponsesCommand}
@@ -2455,7 +2455,7 @@ export interface QConnect {
   paginateListQuickResponses(
     args: ListQuickResponsesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListQuickResponsesCommandOutput>;
+  ): ItemsPaginator<ListQuickResponsesCommandOutput, NonNullable<ListQuickResponsesCommandOutput["quickResponseSummaries"]>[number]>;
 
   /**
    * @see {@link ListSpansCommand}
@@ -2466,7 +2466,7 @@ export interface QConnect {
   paginateListSpans(
     args: ListSpansCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListSpansCommandOutput>;
+  ): ItemsPaginator<ListSpansCommandOutput, NonNullable<ListSpansCommandOutput["spans"]>[number]>;
 
   /**
    * @see {@link QueryAssistantCommand}
@@ -2477,7 +2477,7 @@ export interface QConnect {
   paginateQueryAssistant(
     args: QueryAssistantCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<QueryAssistantCommandOutput>;
+  ): ItemsPaginator<QueryAssistantCommandOutput, NonNullable<QueryAssistantCommandOutput["results"]>[number]>;
 
   /**
    * @see {@link SearchContentCommand}
@@ -2488,7 +2488,7 @@ export interface QConnect {
   paginateSearchContent(
     args: SearchContentCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<SearchContentCommandOutput>;
+  ): ItemsPaginator<SearchContentCommandOutput, NonNullable<SearchContentCommandOutput["contentSummaries"]>[number]>;
 
   /**
    * @see {@link SearchMessageTemplatesCommand}
@@ -2499,7 +2499,7 @@ export interface QConnect {
   paginateSearchMessageTemplates(
     args: SearchMessageTemplatesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<SearchMessageTemplatesCommandOutput>;
+  ): ItemsPaginator<SearchMessageTemplatesCommandOutput, NonNullable<SearchMessageTemplatesCommandOutput["results"]>[number]>;
 
   /**
    * @see {@link SearchQuickResponsesCommand}
@@ -2510,7 +2510,7 @@ export interface QConnect {
   paginateSearchQuickResponses(
     args: SearchQuickResponsesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<SearchQuickResponsesCommandOutput>;
+  ): ItemsPaginator<SearchQuickResponsesCommandOutput, NonNullable<SearchQuickResponsesCommandOutput["results"]>[number]>;
 
   /**
    * @see {@link SearchSessionsCommand}
@@ -2521,7 +2521,7 @@ export interface QConnect {
   paginateSearchSessions(
     args: SearchSessionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<SearchSessionsCommandOutput>;
+  ): ItemsPaginator<SearchSessionsCommandOutput, NonNullable<SearchSessionsCommandOutput["sessionSummaries"]>[number]>;
 }
 
 /**

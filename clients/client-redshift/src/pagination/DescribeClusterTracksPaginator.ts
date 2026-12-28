@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   DescribeClusterTracksCommand,
@@ -17,8 +17,9 @@ export const paginateDescribeClusterTracks: (
   config: RedshiftPaginationConfiguration,
   input: DescribeClusterTracksCommandInput,
   ...rest: any[]
-) => Paginator<DescribeClusterTracksCommandOutput> = createPaginator<
+) => ItemsPaginator<DescribeClusterTracksCommandOutput, NonNullable<DescribeClusterTracksCommandOutput["MaintenanceTracks"]>[number]> = createPaginator<
   RedshiftPaginationConfiguration,
   DescribeClusterTracksCommandInput,
-  DescribeClusterTracksCommandOutput
->(RedshiftClient, DescribeClusterTracksCommand, "Marker", "Marker", "MaxRecords");
+  DescribeClusterTracksCommandOutput,
+  NonNullable<DescribeClusterTracksCommandOutput["MaintenanceTracks"]>[number]
+>(RedshiftClient, DescribeClusterTracksCommand, "Marker", "Marker", "MaxRecords", "MaintenanceTracks");

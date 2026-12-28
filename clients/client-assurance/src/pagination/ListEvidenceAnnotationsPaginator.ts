@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import { AssuranceClient } from "../AssuranceClient";
 import {
@@ -17,8 +17,9 @@ export const paginateListEvidenceAnnotations: (
   config: AssurancePaginationConfiguration,
   input: ListEvidenceAnnotationsCommandInput,
   ...rest: any[]
-) => Paginator<ListEvidenceAnnotationsCommandOutput> = createPaginator<
+) => ItemsPaginator<ListEvidenceAnnotationsCommandOutput, NonNullable<ListEvidenceAnnotationsCommandOutput["annotations"]>[number]> = createPaginator<
   AssurancePaginationConfiguration,
   ListEvidenceAnnotationsCommandInput,
-  ListEvidenceAnnotationsCommandOutput
->(AssuranceClient, ListEvidenceAnnotationsCommand, "nextToken", "nextToken", "maxResults");
+  ListEvidenceAnnotationsCommandOutput,
+  NonNullable<ListEvidenceAnnotationsCommandOutput["annotations"]>[number]
+>(AssuranceClient, ListEvidenceAnnotationsCommand, "nextToken", "nextToken", "maxResults", "annotations");

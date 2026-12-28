@@ -2,9 +2,9 @@
 import { createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
-  Paginator,
 } from "@smithy/types";
 
 import {
@@ -1682,7 +1682,7 @@ export interface Drs {
   paginateDescribeJobLogItems(
     args: DescribeJobLogItemsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeJobLogItemsCommandOutput>;
+  ): ItemsPaginator<DescribeJobLogItemsCommandOutput, NonNullable<DescribeJobLogItemsCommandOutput["items"]>[number]>;
 
   /**
    * @see {@link DescribeJobsCommand}
@@ -1693,7 +1693,7 @@ export interface Drs {
   paginateDescribeJobs(
     args?: DescribeJobsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeJobsCommandOutput>;
+  ): ItemsPaginator<DescribeJobsCommandOutput, NonNullable<DescribeJobsCommandOutput["items"]>[number]>;
 
   /**
    * @see {@link DescribeLaunchConfigurationTemplatesCommand}
@@ -1704,7 +1704,7 @@ export interface Drs {
   paginateDescribeLaunchConfigurationTemplates(
     args?: DescribeLaunchConfigurationTemplatesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeLaunchConfigurationTemplatesCommandOutput>;
+  ): ItemsPaginator<DescribeLaunchConfigurationTemplatesCommandOutput, NonNullable<DescribeLaunchConfigurationTemplatesCommandOutput["items"]>[number]>;
 
   /**
    * @see {@link DescribeRecoveryInstancesCommand}
@@ -1715,7 +1715,7 @@ export interface Drs {
   paginateDescribeRecoveryInstances(
     args?: DescribeRecoveryInstancesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeRecoveryInstancesCommandOutput>;
+  ): ItemsPaginator<DescribeRecoveryInstancesCommandOutput, NonNullable<DescribeRecoveryInstancesCommandOutput["items"]>[number]>;
 
   /**
    * @see {@link DescribeRecoverySnapshotsCommand}
@@ -1726,7 +1726,7 @@ export interface Drs {
   paginateDescribeRecoverySnapshots(
     args: DescribeRecoverySnapshotsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeRecoverySnapshotsCommandOutput>;
+  ): ItemsPaginator<DescribeRecoverySnapshotsCommandOutput, NonNullable<DescribeRecoverySnapshotsCommandOutput["items"]>[number]>;
 
   /**
    * @see {@link DescribeReplicationConfigurationTemplatesCommand}
@@ -1737,7 +1737,7 @@ export interface Drs {
   paginateDescribeReplicationConfigurationTemplates(
     args?: DescribeReplicationConfigurationTemplatesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeReplicationConfigurationTemplatesCommandOutput>;
+  ): ItemsPaginator<DescribeReplicationConfigurationTemplatesCommandOutput, NonNullable<DescribeReplicationConfigurationTemplatesCommandOutput["items"]>[number]>;
 
   /**
    * @see {@link DescribeSourceNetworksCommand}
@@ -1748,7 +1748,7 @@ export interface Drs {
   paginateDescribeSourceNetworks(
     args?: DescribeSourceNetworksCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeSourceNetworksCommandOutput>;
+  ): ItemsPaginator<DescribeSourceNetworksCommandOutput, NonNullable<DescribeSourceNetworksCommandOutput["items"]>[number]>;
 
   /**
    * @see {@link DescribeSourceServersCommand}
@@ -1759,7 +1759,7 @@ export interface Drs {
   paginateDescribeSourceServers(
     args?: DescribeSourceServersCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeSourceServersCommandOutput>;
+  ): ItemsPaginator<DescribeSourceServersCommandOutput, NonNullable<DescribeSourceServersCommandOutput["items"]>[number]>;
 
   /**
    * @see {@link ListExtensibleSourceServersCommand}
@@ -1770,7 +1770,7 @@ export interface Drs {
   paginateListExtensibleSourceServers(
     args: ListExtensibleSourceServersCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListExtensibleSourceServersCommandOutput>;
+  ): ItemsPaginator<ListExtensibleSourceServersCommandOutput, NonNullable<ListExtensibleSourceServersCommandOutput["items"]>[number]>;
 
   /**
    * @see {@link ListLaunchActionsCommand}
@@ -1781,7 +1781,7 @@ export interface Drs {
   paginateListLaunchActions(
     args: ListLaunchActionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListLaunchActionsCommandOutput>;
+  ): ItemsPaginator<ListLaunchActionsCommandOutput, NonNullable<ListLaunchActionsCommandOutput["items"]>[number]>;
 
   /**
    * @see {@link ListRecoveryPlanExecutionsCommand}
@@ -1792,7 +1792,7 @@ export interface Drs {
   paginateListRecoveryPlanExecutions(
     args?: ListRecoveryPlanExecutionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListRecoveryPlanExecutionsCommandOutput>;
+  ): ItemsPaginator<ListRecoveryPlanExecutionsCommandOutput, NonNullable<ListRecoveryPlanExecutionsCommandOutput["recoveryPlanExecutions"]>[number]>;
 
   /**
    * @see {@link ListRecoveryPlanExecutionStepsCommand}
@@ -1803,7 +1803,7 @@ export interface Drs {
   paginateListRecoveryPlanExecutionSteps(
     args: ListRecoveryPlanExecutionStepsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListRecoveryPlanExecutionStepsCommandOutput>;
+  ): ItemsPaginator<ListRecoveryPlanExecutionStepsCommandOutput, NonNullable<ListRecoveryPlanExecutionStepsCommandOutput["recoveryPlanExecutionSteps"]>[number]>;
 
   /**
    * @see {@link ListRecoveryPlansCommand}
@@ -1814,7 +1814,7 @@ export interface Drs {
   paginateListRecoveryPlans(
     args?: ListRecoveryPlansCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListRecoveryPlansCommandOutput>;
+  ): ItemsPaginator<ListRecoveryPlansCommandOutput, NonNullable<ListRecoveryPlansCommandOutput["recoveryPlans"]>[number]>;
 
   /**
    * @see {@link ListRecoveryPlanStepsCommand}
@@ -1825,7 +1825,7 @@ export interface Drs {
   paginateListRecoveryPlanSteps(
     args: ListRecoveryPlanStepsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListRecoveryPlanStepsCommandOutput>;
+  ): ItemsPaginator<ListRecoveryPlanStepsCommandOutput, NonNullable<ListRecoveryPlanStepsCommandOutput["recoveryPlanSteps"]>[number]>;
 
   /**
    * @see {@link ListStagingAccountsCommand}
@@ -1836,7 +1836,7 @@ export interface Drs {
   paginateListStagingAccounts(
     args?: ListStagingAccountsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListStagingAccountsCommandOutput>;
+  ): ItemsPaginator<ListStagingAccountsCommandOutput, NonNullable<ListStagingAccountsCommandOutput["accounts"]>[number]>;
 }
 
 /**

@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListReputationEntitiesCommand,
@@ -17,8 +17,9 @@ export const paginateListReputationEntities: (
   config: SESv2PaginationConfiguration,
   input: ListReputationEntitiesCommandInput,
   ...rest: any[]
-) => Paginator<ListReputationEntitiesCommandOutput> = createPaginator<
+) => ItemsPaginator<ListReputationEntitiesCommandOutput, NonNullable<ListReputationEntitiesCommandOutput["ReputationEntities"]>[number]> = createPaginator<
   SESv2PaginationConfiguration,
   ListReputationEntitiesCommandInput,
-  ListReputationEntitiesCommandOutput
->(SESv2Client, ListReputationEntitiesCommand, "NextToken", "NextToken", "PageSize");
+  ListReputationEntitiesCommandOutput,
+  NonNullable<ListReputationEntitiesCommandOutput["ReputationEntities"]>[number]
+>(SESv2Client, ListReputationEntitiesCommand, "NextToken", "NextToken", "PageSize", "ReputationEntities");

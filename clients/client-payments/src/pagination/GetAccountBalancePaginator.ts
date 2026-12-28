@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   GetAccountBalanceCommand,
@@ -17,8 +17,9 @@ export const paginateGetAccountBalance: (
   config: PaymentsPaginationConfiguration,
   input: GetAccountBalanceCommandInput,
   ...rest: any[]
-) => Paginator<GetAccountBalanceCommandOutput> = createPaginator<
+) => ItemsPaginator<GetAccountBalanceCommandOutput, NonNullable<GetAccountBalanceCommandOutput["accountBalances"]>[number]> = createPaginator<
   PaymentsPaginationConfiguration,
   GetAccountBalanceCommandInput,
-  GetAccountBalanceCommandOutput
->(PaymentsClient, GetAccountBalanceCommand, "nextToken", "nextToken", "maxResults");
+  GetAccountBalanceCommandOutput,
+  NonNullable<GetAccountBalanceCommandOutput["accountBalances"]>[number]
+>(PaymentsClient, GetAccountBalanceCommand, "nextToken", "nextToken", "maxResults", "accountBalances");

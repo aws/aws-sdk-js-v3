@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListTrustedEntitySetsCommand,
@@ -17,8 +17,9 @@ export const paginateListTrustedEntitySets: (
   config: GuardDutyPaginationConfiguration,
   input: ListTrustedEntitySetsCommandInput,
   ...rest: any[]
-) => Paginator<ListTrustedEntitySetsCommandOutput> = createPaginator<
+) => ItemsPaginator<ListTrustedEntitySetsCommandOutput, NonNullable<ListTrustedEntitySetsCommandOutput["TrustedEntitySetIds"]>[number]> = createPaginator<
   GuardDutyPaginationConfiguration,
   ListTrustedEntitySetsCommandInput,
-  ListTrustedEntitySetsCommandOutput
->(GuardDutyClient, ListTrustedEntitySetsCommand, "NextToken", "NextToken", "MaxResults");
+  ListTrustedEntitySetsCommandOutput,
+  NonNullable<ListTrustedEntitySetsCommandOutput["TrustedEntitySetIds"]>[number]
+>(GuardDutyClient, ListTrustedEntitySetsCommand, "NextToken", "NextToken", "MaxResults", "TrustedEntitySetIds");

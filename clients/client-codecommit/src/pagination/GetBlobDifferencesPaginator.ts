@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import { CodeCommitClient } from "../CodeCommitClient";
 import {
@@ -17,8 +17,9 @@ export const paginateGetBlobDifferences: (
   config: CodeCommitPaginationConfiguration,
   input: GetBlobDifferencesCommandInput,
   ...rest: any[]
-) => Paginator<GetBlobDifferencesCommandOutput> = createPaginator<
+) => ItemsPaginator<GetBlobDifferencesCommandOutput, NonNullable<GetBlobDifferencesCommandOutput["hunks"]>[number]> = createPaginator<
   CodeCommitPaginationConfiguration,
   GetBlobDifferencesCommandInput,
-  GetBlobDifferencesCommandOutput
->(CodeCommitClient, GetBlobDifferencesCommand, "NextToken", "NextToken", "MaxResults");
+  GetBlobDifferencesCommandOutput,
+  NonNullable<GetBlobDifferencesCommandOutput["hunks"]>[number]
+>(CodeCommitClient, GetBlobDifferencesCommand, "NextToken", "NextToken", "MaxResults", "hunks");

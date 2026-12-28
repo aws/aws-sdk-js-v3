@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   DescribeDBProxyTargetsCommand,
@@ -17,8 +17,9 @@ export const paginateDescribeDBProxyTargets: (
   config: RDSPaginationConfiguration,
   input: DescribeDBProxyTargetsCommandInput,
   ...rest: any[]
-) => Paginator<DescribeDBProxyTargetsCommandOutput> = createPaginator<
+) => ItemsPaginator<DescribeDBProxyTargetsCommandOutput, NonNullable<DescribeDBProxyTargetsCommandOutput["Targets"]>[number]> = createPaginator<
   RDSPaginationConfiguration,
   DescribeDBProxyTargetsCommandInput,
-  DescribeDBProxyTargetsCommandOutput
->(RDSClient, DescribeDBProxyTargetsCommand, "Marker", "Marker", "MaxRecords");
+  DescribeDBProxyTargetsCommandOutput,
+  NonNullable<DescribeDBProxyTargetsCommandOutput["Targets"]>[number]
+>(RDSClient, DescribeDBProxyTargetsCommand, "Marker", "Marker", "MaxRecords", "Targets");

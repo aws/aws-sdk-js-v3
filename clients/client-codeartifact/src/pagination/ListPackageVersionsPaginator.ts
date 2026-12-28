@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import { CodeartifactClient } from "../CodeartifactClient";
 import {
@@ -17,8 +17,9 @@ export const paginateListPackageVersions: (
   config: CodeartifactPaginationConfiguration,
   input: ListPackageVersionsCommandInput,
   ...rest: any[]
-) => Paginator<ListPackageVersionsCommandOutput> = createPaginator<
+) => ItemsPaginator<ListPackageVersionsCommandOutput, NonNullable<ListPackageVersionsCommandOutput["versions"]>[number]> = createPaginator<
   CodeartifactPaginationConfiguration,
   ListPackageVersionsCommandInput,
-  ListPackageVersionsCommandOutput
->(CodeartifactClient, ListPackageVersionsCommand, "nextToken", "nextToken", "maxResults");
+  ListPackageVersionsCommandOutput,
+  NonNullable<ListPackageVersionsCommandOutput["versions"]>[number]
+>(CodeartifactClient, ListPackageVersionsCommand, "nextToken", "nextToken", "maxResults", "versions");

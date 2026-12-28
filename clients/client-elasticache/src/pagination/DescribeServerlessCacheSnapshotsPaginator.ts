@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   DescribeServerlessCacheSnapshotsCommand,
@@ -17,8 +17,9 @@ export const paginateDescribeServerlessCacheSnapshots: (
   config: ElastiCachePaginationConfiguration,
   input: DescribeServerlessCacheSnapshotsCommandInput,
   ...rest: any[]
-) => Paginator<DescribeServerlessCacheSnapshotsCommandOutput> = createPaginator<
+) => ItemsPaginator<DescribeServerlessCacheSnapshotsCommandOutput, NonNullable<DescribeServerlessCacheSnapshotsCommandOutput["ServerlessCacheSnapshots"]>[number]> = createPaginator<
   ElastiCachePaginationConfiguration,
   DescribeServerlessCacheSnapshotsCommandInput,
-  DescribeServerlessCacheSnapshotsCommandOutput
->(ElastiCacheClient, DescribeServerlessCacheSnapshotsCommand, "NextToken", "NextToken", "MaxResults");
+  DescribeServerlessCacheSnapshotsCommandOutput,
+  NonNullable<DescribeServerlessCacheSnapshotsCommandOutput["ServerlessCacheSnapshots"]>[number]
+>(ElastiCacheClient, DescribeServerlessCacheSnapshotsCommand, "NextToken", "NextToken", "MaxResults", "ServerlessCacheSnapshots");

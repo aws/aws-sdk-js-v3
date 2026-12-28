@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListExportErrorsCommand,
@@ -17,8 +17,9 @@ export const paginateListExportErrors: (
   config: MgnPaginationConfiguration,
   input: ListExportErrorsCommandInput,
   ...rest: any[]
-) => Paginator<ListExportErrorsCommandOutput> = createPaginator<
+) => ItemsPaginator<ListExportErrorsCommandOutput, NonNullable<ListExportErrorsCommandOutput["items"]>[number]> = createPaginator<
   MgnPaginationConfiguration,
   ListExportErrorsCommandInput,
-  ListExportErrorsCommandOutput
->(MgnClient, ListExportErrorsCommand, "nextToken", "nextToken", "maxResults");
+  ListExportErrorsCommandOutput,
+  NonNullable<ListExportErrorsCommandOutput["items"]>[number]
+>(MgnClient, ListExportErrorsCommand, "nextToken", "nextToken", "maxResults", "items");

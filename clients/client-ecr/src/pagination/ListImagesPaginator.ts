@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import { ListImagesCommand, ListImagesCommandInput, ListImagesCommandOutput } from "../commands/ListImagesCommand";
 import { ECRClient } from "../ECRClient";
@@ -13,8 +13,9 @@ export const paginateListImages: (
   config: ECRPaginationConfiguration,
   input: ListImagesCommandInput,
   ...rest: any[]
-) => Paginator<ListImagesCommandOutput> = createPaginator<
+) => ItemsPaginator<ListImagesCommandOutput, NonNullable<ListImagesCommandOutput["imageIds"]>[number]> = createPaginator<
   ECRPaginationConfiguration,
   ListImagesCommandInput,
-  ListImagesCommandOutput
->(ECRClient, ListImagesCommand, "nextToken", "nextToken", "maxResults");
+  ListImagesCommandOutput,
+  NonNullable<ListImagesCommandOutput["imageIds"]>[number]
+>(ECRClient, ListImagesCommand, "nextToken", "nextToken", "maxResults", "imageIds");

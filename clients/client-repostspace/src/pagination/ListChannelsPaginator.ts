@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListChannelsCommand,
@@ -17,8 +17,9 @@ export const paginateListChannels: (
   config: RepostspacePaginationConfiguration,
   input: ListChannelsCommandInput,
   ...rest: any[]
-) => Paginator<ListChannelsCommandOutput> = createPaginator<
+) => ItemsPaginator<ListChannelsCommandOutput, NonNullable<ListChannelsCommandOutput["channels"]>[number]> = createPaginator<
   RepostspacePaginationConfiguration,
   ListChannelsCommandInput,
-  ListChannelsCommandOutput
->(RepostspaceClient, ListChannelsCommand, "nextToken", "nextToken", "maxResults");
+  ListChannelsCommandOutput,
+  NonNullable<ListChannelsCommandOutput["channels"]>[number]
+>(RepostspaceClient, ListChannelsCommand, "nextToken", "nextToken", "maxResults", "channels");

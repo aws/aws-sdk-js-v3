@@ -2,6 +2,7 @@
 import { createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
   Paginator,
@@ -1754,7 +1755,7 @@ export interface LakeFormation {
   paginateGetWorkUnits(
     args: GetWorkUnitsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<GetWorkUnitsCommandOutput>;
+  ): ItemsPaginator<GetWorkUnitsCommandOutput, NonNullable<GetWorkUnitsCommandOutput["WorkUnitRanges"]>[number]>;
 
   /**
    * @see {@link ListDataCellsFilterCommand}
@@ -1765,7 +1766,7 @@ export interface LakeFormation {
   paginateListDataCellsFilter(
     args?: ListDataCellsFilterCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListDataCellsFilterCommandOutput>;
+  ): ItemsPaginator<ListDataCellsFilterCommandOutput, NonNullable<ListDataCellsFilterCommandOutput["DataCellsFilters"]>[number]>;
 
   /**
    * @see {@link ListLakeFormationOptInsCommand}
@@ -1787,7 +1788,7 @@ export interface LakeFormation {
   paginateListLFTagExpressions(
     args?: ListLFTagExpressionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListLFTagExpressionsCommandOutput>;
+  ): ItemsPaginator<ListLFTagExpressionsCommandOutput, NonNullable<ListLFTagExpressionsCommandOutput["LFTagExpressions"]>[number]>;
 
   /**
    * @see {@link ListLFTagsCommand}
@@ -1798,7 +1799,7 @@ export interface LakeFormation {
   paginateListLFTags(
     args?: ListLFTagsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListLFTagsCommandOutput>;
+  ): ItemsPaginator<ListLFTagsCommandOutput, NonNullable<ListLFTagsCommandOutput["LFTags"]>[number]>;
 
   /**
    * @see {@link ListPermissionsCommand}
@@ -1831,7 +1832,7 @@ export interface LakeFormation {
   paginateListRLSPolicies(
     args?: ListRLSPoliciesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListRLSPoliciesCommandOutput>;
+  ): ItemsPaginator<ListRLSPoliciesCommandOutput, NonNullable<ListRLSPoliciesCommandOutput["RLSPolicies"]>[number]>;
 
   /**
    * @see {@link ListRLSPolicyAttachmentsCommand}
@@ -1842,7 +1843,7 @@ export interface LakeFormation {
   paginateListRLSPolicyAttachments(
     args?: ListRLSPolicyAttachmentsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListRLSPolicyAttachmentsCommandOutput>;
+  ): ItemsPaginator<ListRLSPolicyAttachmentsCommandOutput, NonNullable<ListRLSPolicyAttachmentsCommandOutput["RLSPolicyAttachments"]>[number]>;
 
   /**
    * @see {@link ListTableStorageOptimizersCommand}
@@ -1875,7 +1876,7 @@ export interface LakeFormation {
   paginateSearchDatabasesByLFTags(
     args: SearchDatabasesByLFTagsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<SearchDatabasesByLFTagsCommandOutput>;
+  ): ItemsPaginator<SearchDatabasesByLFTagsCommandOutput, NonNullable<SearchDatabasesByLFTagsCommandOutput["DatabaseList"]>[number]>;
 
   /**
    * @see {@link SearchTablesByLFTagsCommand}
@@ -1886,7 +1887,7 @@ export interface LakeFormation {
   paginateSearchTablesByLFTags(
     args: SearchTablesByLFTagsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<SearchTablesByLFTagsCommandOutput>;
+  ): ItemsPaginator<SearchTablesByLFTagsCommandOutput, NonNullable<SearchTablesByLFTagsCommandOutput["TableList"]>[number]>;
 }
 
 /**

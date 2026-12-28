@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   DescribeDBSnapshotTenantDatabasesCommand,
@@ -17,8 +17,9 @@ export const paginateDescribeDBSnapshotTenantDatabases: (
   config: RDSPaginationConfiguration,
   input: DescribeDBSnapshotTenantDatabasesCommandInput,
   ...rest: any[]
-) => Paginator<DescribeDBSnapshotTenantDatabasesCommandOutput> = createPaginator<
+) => ItemsPaginator<DescribeDBSnapshotTenantDatabasesCommandOutput, NonNullable<DescribeDBSnapshotTenantDatabasesCommandOutput["DBSnapshotTenantDatabases"]>[number]> = createPaginator<
   RDSPaginationConfiguration,
   DescribeDBSnapshotTenantDatabasesCommandInput,
-  DescribeDBSnapshotTenantDatabasesCommandOutput
->(RDSClient, DescribeDBSnapshotTenantDatabasesCommand, "Marker", "Marker", "MaxRecords");
+  DescribeDBSnapshotTenantDatabasesCommandOutput,
+  NonNullable<DescribeDBSnapshotTenantDatabasesCommandOutput["DBSnapshotTenantDatabases"]>[number]
+>(RDSClient, DescribeDBSnapshotTenantDatabasesCommand, "Marker", "Marker", "MaxRecords", "DBSnapshotTenantDatabases");

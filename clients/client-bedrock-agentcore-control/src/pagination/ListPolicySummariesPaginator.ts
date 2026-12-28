@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import { BedrockAgentCoreControlClient } from "../BedrockAgentCoreControlClient";
 import {
@@ -17,8 +17,9 @@ export const paginateListPolicySummaries: (
   config: BedrockAgentCoreControlPaginationConfiguration,
   input: ListPolicySummariesCommandInput,
   ...rest: any[]
-) => Paginator<ListPolicySummariesCommandOutput> = createPaginator<
+) => ItemsPaginator<ListPolicySummariesCommandOutput, NonNullable<ListPolicySummariesCommandOutput["policies"]>[number]> = createPaginator<
   BedrockAgentCoreControlPaginationConfiguration,
   ListPolicySummariesCommandInput,
-  ListPolicySummariesCommandOutput
->(BedrockAgentCoreControlClient, ListPolicySummariesCommand, "nextToken", "nextToken", "maxResults");
+  ListPolicySummariesCommandOutput,
+  NonNullable<ListPolicySummariesCommandOutput["policies"]>[number]
+>(BedrockAgentCoreControlClient, ListPolicySummariesCommand, "nextToken", "nextToken", "maxResults", "policies");

@@ -2,9 +2,9 @@
 import { createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
-  Paginator,
 } from "@smithy/types";
 
 import {
@@ -857,7 +857,7 @@ export interface NetworkFlowMonitor {
   paginateGetMonitorScopeSuggestions(
     args: GetMonitorScopeSuggestionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<GetMonitorScopeSuggestionsCommandOutput>;
+  ): ItemsPaginator<GetMonitorScopeSuggestionsCommandOutput, NonNullable<GetMonitorScopeSuggestionsCommandOutput["accountsToAdd"]>[number]>;
 
   /**
    * @see {@link GetQueryResultsMonitorTopContributorsCommand}
@@ -868,7 +868,7 @@ export interface NetworkFlowMonitor {
   paginateGetQueryResultsMonitorTopContributors(
     args: GetQueryResultsMonitorTopContributorsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<GetQueryResultsMonitorTopContributorsCommandOutput>;
+  ): ItemsPaginator<GetQueryResultsMonitorTopContributorsCommandOutput, NonNullable<GetQueryResultsMonitorTopContributorsCommandOutput["topContributors"]>[number]>;
 
   /**
    * @see {@link GetQueryResultsPerformanceMonitorCommand}
@@ -879,7 +879,7 @@ export interface NetworkFlowMonitor {
   paginateGetQueryResultsPerformanceMonitor(
     args: GetQueryResultsPerformanceMonitorCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<GetQueryResultsPerformanceMonitorCommandOutput>;
+  ): ItemsPaginator<GetQueryResultsPerformanceMonitorCommandOutput, NonNullable<GetQueryResultsPerformanceMonitorCommandOutput["data"]>[number]>;
 
   /**
    * @see {@link GetQueryResultsWorkloadInsightsTopContributorsCommand}
@@ -890,7 +890,7 @@ export interface NetworkFlowMonitor {
   paginateGetQueryResultsWorkloadInsightsTopContributors(
     args: GetQueryResultsWorkloadInsightsTopContributorsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<GetQueryResultsWorkloadInsightsTopContributorsCommandOutput>;
+  ): ItemsPaginator<GetQueryResultsWorkloadInsightsTopContributorsCommandOutput, NonNullable<GetQueryResultsWorkloadInsightsTopContributorsCommandOutput["topContributors"]>[number]>;
 
   /**
    * @see {@link GetQueryResultsWorkloadInsightsTopContributorsDataCommand}
@@ -901,7 +901,7 @@ export interface NetworkFlowMonitor {
   paginateGetQueryResultsWorkloadInsightsTopContributorsData(
     args: GetQueryResultsWorkloadInsightsTopContributorsDataCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<GetQueryResultsWorkloadInsightsTopContributorsDataCommandOutput>;
+  ): ItemsPaginator<GetQueryResultsWorkloadInsightsTopContributorsDataCommandOutput, NonNullable<GetQueryResultsWorkloadInsightsTopContributorsDataCommandOutput["datapoints"]>[number]>;
 
   /**
    * @see {@link ListMonitorsCommand}
@@ -912,7 +912,7 @@ export interface NetworkFlowMonitor {
   paginateListMonitors(
     args?: ListMonitorsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListMonitorsCommandOutput>;
+  ): ItemsPaginator<ListMonitorsCommandOutput, NonNullable<ListMonitorsCommandOutput["monitors"]>[number]>;
 
   /**
    * @see {@link ListPerformanceMonitorsCommand}
@@ -923,7 +923,7 @@ export interface NetworkFlowMonitor {
   paginateListPerformanceMonitors(
     args?: ListPerformanceMonitorsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListPerformanceMonitorsCommandOutput>;
+  ): ItemsPaginator<ListPerformanceMonitorsCommandOutput, NonNullable<ListPerformanceMonitorsCommandOutput["monitors"]>[number]>;
 
   /**
    * @see {@link ListScopesCommand}
@@ -934,7 +934,7 @@ export interface NetworkFlowMonitor {
   paginateListScopes(
     args?: ListScopesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListScopesCommandOutput>;
+  ): ItemsPaginator<ListScopesCommandOutput, NonNullable<ListScopesCommandOutput["scopes"]>[number]>;
 }
 
 /**

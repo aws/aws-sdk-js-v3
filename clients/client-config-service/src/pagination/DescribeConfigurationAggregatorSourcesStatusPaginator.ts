@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   DescribeConfigurationAggregatorSourcesStatusCommand,
@@ -17,8 +17,9 @@ export const paginateDescribeConfigurationAggregatorSourcesStatus: (
   config: ConfigServicePaginationConfiguration,
   input: DescribeConfigurationAggregatorSourcesStatusCommandInput,
   ...rest: any[]
-) => Paginator<DescribeConfigurationAggregatorSourcesStatusCommandOutput> = createPaginator<
+) => ItemsPaginator<DescribeConfigurationAggregatorSourcesStatusCommandOutput, NonNullable<DescribeConfigurationAggregatorSourcesStatusCommandOutput["AggregatedSourceStatusList"]>[number]> = createPaginator<
   ConfigServicePaginationConfiguration,
   DescribeConfigurationAggregatorSourcesStatusCommandInput,
-  DescribeConfigurationAggregatorSourcesStatusCommandOutput
->(ConfigServiceClient, DescribeConfigurationAggregatorSourcesStatusCommand, "NextToken", "NextToken", "Limit");
+  DescribeConfigurationAggregatorSourcesStatusCommandOutput,
+  NonNullable<DescribeConfigurationAggregatorSourcesStatusCommandOutput["AggregatedSourceStatusList"]>[number]
+>(ConfigServiceClient, DescribeConfigurationAggregatorSourcesStatusCommand, "NextToken", "NextToken", "Limit", "AggregatedSourceStatusList");

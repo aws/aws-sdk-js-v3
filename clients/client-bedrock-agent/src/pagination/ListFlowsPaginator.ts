@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import { BedrockAgentClient } from "../BedrockAgentClient";
 import { ListFlowsCommand, ListFlowsCommandInput, ListFlowsCommandOutput } from "../commands/ListFlowsCommand";
@@ -13,8 +13,9 @@ export const paginateListFlows: (
   config: BedrockAgentPaginationConfiguration,
   input: ListFlowsCommandInput,
   ...rest: any[]
-) => Paginator<ListFlowsCommandOutput> = createPaginator<
+) => ItemsPaginator<ListFlowsCommandOutput, NonNullable<ListFlowsCommandOutput["flowSummaries"]>[number]> = createPaginator<
   BedrockAgentPaginationConfiguration,
   ListFlowsCommandInput,
-  ListFlowsCommandOutput
->(BedrockAgentClient, ListFlowsCommand, "nextToken", "nextToken", "maxResults");
+  ListFlowsCommandOutput,
+  NonNullable<ListFlowsCommandOutput["flowSummaries"]>[number]
+>(BedrockAgentClient, ListFlowsCommand, "nextToken", "nextToken", "maxResults", "flowSummaries");

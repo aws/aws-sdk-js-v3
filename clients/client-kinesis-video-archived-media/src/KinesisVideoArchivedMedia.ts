@@ -2,9 +2,9 @@
 import { createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
-  Paginator,
 } from "@smithy/types";
 
 import { type GetClipCommandInput, type GetClipCommandOutput, GetClipCommand } from "./commands/GetClipCommand";
@@ -168,7 +168,7 @@ export interface KinesisVideoArchivedMedia {
   paginateGetImages(
     args: GetImagesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<GetImagesCommandOutput>;
+  ): ItemsPaginator<GetImagesCommandOutput, NonNullable<GetImagesCommandOutput["Images"]>[number]>;
 
   /**
    * @see {@link ListFragmentsCommand}
@@ -179,7 +179,7 @@ export interface KinesisVideoArchivedMedia {
   paginateListFragments(
     args?: ListFragmentsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListFragmentsCommandOutput>;
+  ): ItemsPaginator<ListFragmentsCommandOutput, NonNullable<ListFragmentsCommandOutput["Fragments"]>[number]>;
 }
 
 /**

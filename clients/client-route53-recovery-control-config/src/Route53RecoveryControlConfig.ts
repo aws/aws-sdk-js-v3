@@ -2,9 +2,9 @@
 import { type WaiterResult, createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
-  Paginator,
   WaiterConfiguration,
 } from "@smithy/types";
 
@@ -639,7 +639,7 @@ export interface Route53RecoveryControlConfig {
   paginateListAssociatedRoute53HealthChecks(
     args: ListAssociatedRoute53HealthChecksCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListAssociatedRoute53HealthChecksCommandOutput>;
+  ): ItemsPaginator<ListAssociatedRoute53HealthChecksCommandOutput, NonNullable<ListAssociatedRoute53HealthChecksCommandOutput["HealthCheckIds"]>[number]>;
 
   /**
    * @see {@link ListClustersCommand}
@@ -650,7 +650,7 @@ export interface Route53RecoveryControlConfig {
   paginateListClusters(
     args?: ListClustersCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListClustersCommandOutput>;
+  ): ItemsPaginator<ListClustersCommandOutput, NonNullable<ListClustersCommandOutput["Clusters"]>[number]>;
 
   /**
    * @see {@link ListControlPanelsCommand}
@@ -661,7 +661,7 @@ export interface Route53RecoveryControlConfig {
   paginateListControlPanels(
     args?: ListControlPanelsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListControlPanelsCommandOutput>;
+  ): ItemsPaginator<ListControlPanelsCommandOutput, NonNullable<ListControlPanelsCommandOutput["ControlPanels"]>[number]>;
 
   /**
    * @see {@link ListRoutingControlsCommand}
@@ -672,7 +672,7 @@ export interface Route53RecoveryControlConfig {
   paginateListRoutingControls(
     args: ListRoutingControlsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListRoutingControlsCommandOutput>;
+  ): ItemsPaginator<ListRoutingControlsCommandOutput, NonNullable<ListRoutingControlsCommandOutput["RoutingControls"]>[number]>;
 
   /**
    * @see {@link ListSafetyRulesCommand}
@@ -683,7 +683,7 @@ export interface Route53RecoveryControlConfig {
   paginateListSafetyRules(
     args: ListSafetyRulesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListSafetyRulesCommandOutput>;
+  ): ItemsPaginator<ListSafetyRulesCommandOutput, NonNullable<ListSafetyRulesCommandOutput["SafetyRules"]>[number]>;
 
   /**
    * @see {@link DescribeClusterCommand}

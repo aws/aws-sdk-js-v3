@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import { ListDevicesCommand, ListDevicesCommandInput, ListDevicesCommandOutput } from "../commands/ListDevicesCommand";
 import { SnowDeviceManagementClient } from "../SnowDeviceManagementClient";
@@ -13,8 +13,9 @@ export const paginateListDevices: (
   config: SnowDeviceManagementPaginationConfiguration,
   input: ListDevicesCommandInput,
   ...rest: any[]
-) => Paginator<ListDevicesCommandOutput> = createPaginator<
+) => ItemsPaginator<ListDevicesCommandOutput, NonNullable<ListDevicesCommandOutput["devices"]>[number]> = createPaginator<
   SnowDeviceManagementPaginationConfiguration,
   ListDevicesCommandInput,
-  ListDevicesCommandOutput
->(SnowDeviceManagementClient, ListDevicesCommand, "nextToken", "nextToken", "maxResults");
+  ListDevicesCommandOutput,
+  NonNullable<ListDevicesCommandOutput["devices"]>[number]
+>(SnowDeviceManagementClient, ListDevicesCommand, "nextToken", "nextToken", "maxResults", "devices");

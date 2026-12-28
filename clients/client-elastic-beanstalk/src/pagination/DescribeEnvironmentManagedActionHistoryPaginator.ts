@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   DescribeEnvironmentManagedActionHistoryCommand,
@@ -17,8 +17,9 @@ export const paginateDescribeEnvironmentManagedActionHistory: (
   config: ElasticBeanstalkPaginationConfiguration,
   input: DescribeEnvironmentManagedActionHistoryCommandInput,
   ...rest: any[]
-) => Paginator<DescribeEnvironmentManagedActionHistoryCommandOutput> = createPaginator<
+) => ItemsPaginator<DescribeEnvironmentManagedActionHistoryCommandOutput, NonNullable<DescribeEnvironmentManagedActionHistoryCommandOutput["ManagedActionHistoryItems"]>[number]> = createPaginator<
   ElasticBeanstalkPaginationConfiguration,
   DescribeEnvironmentManagedActionHistoryCommandInput,
-  DescribeEnvironmentManagedActionHistoryCommandOutput
->(ElasticBeanstalkClient, DescribeEnvironmentManagedActionHistoryCommand, "NextToken", "NextToken", "MaxItems");
+  DescribeEnvironmentManagedActionHistoryCommandOutput,
+  NonNullable<DescribeEnvironmentManagedActionHistoryCommandOutput["ManagedActionHistoryItems"]>[number]
+>(ElasticBeanstalkClient, DescribeEnvironmentManagedActionHistoryCommand, "NextToken", "NextToken", "MaxItems", "ManagedActionHistoryItems");

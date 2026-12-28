@@ -2,9 +2,9 @@
 import { type WaiterResult, createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
-  Paginator,
   WaiterConfiguration,
 } from "@smithy/types";
 
@@ -1372,7 +1372,7 @@ export interface DocDB {
   paginateDescribeCertificates(
     args?: DescribeCertificatesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeCertificatesCommandOutput>;
+  ): ItemsPaginator<DescribeCertificatesCommandOutput, NonNullable<DescribeCertificatesCommandOutput["Certificates"]>[number]>;
 
   /**
    * @see {@link DescribeDBClusterParameterGroupsCommand}
@@ -1383,7 +1383,7 @@ export interface DocDB {
   paginateDescribeDBClusterParameterGroups(
     args?: DescribeDBClusterParameterGroupsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeDBClusterParameterGroupsCommandOutput>;
+  ): ItemsPaginator<DescribeDBClusterParameterGroupsCommandOutput, NonNullable<DescribeDBClusterParameterGroupsCommandOutput["DBClusterParameterGroups"]>[number]>;
 
   /**
    * @see {@link DescribeDBClusterParametersCommand}
@@ -1394,7 +1394,7 @@ export interface DocDB {
   paginateDescribeDBClusterParameters(
     args: DescribeDBClusterParametersCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeDBClusterParametersCommandOutput>;
+  ): ItemsPaginator<DescribeDBClusterParametersCommandOutput, NonNullable<DescribeDBClusterParametersCommandOutput["Parameters"]>[number]>;
 
   /**
    * @see {@link DescribeDBClustersCommand}
@@ -1405,7 +1405,7 @@ export interface DocDB {
   paginateDescribeDBClusters(
     args?: DescribeDBClustersCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeDBClustersCommandOutput>;
+  ): ItemsPaginator<DescribeDBClustersCommandOutput, NonNullable<DescribeDBClustersCommandOutput["DBClusters"]>[number]>;
 
   /**
    * @see {@link DescribeDBClusterSnapshotsCommand}
@@ -1416,7 +1416,7 @@ export interface DocDB {
   paginateDescribeDBClusterSnapshots(
     args?: DescribeDBClusterSnapshotsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeDBClusterSnapshotsCommandOutput>;
+  ): ItemsPaginator<DescribeDBClusterSnapshotsCommandOutput, NonNullable<DescribeDBClusterSnapshotsCommandOutput["DBClusterSnapshots"]>[number]>;
 
   /**
    * @see {@link DescribeDBEngineVersionsCommand}
@@ -1427,7 +1427,7 @@ export interface DocDB {
   paginateDescribeDBEngineVersions(
     args?: DescribeDBEngineVersionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeDBEngineVersionsCommandOutput>;
+  ): ItemsPaginator<DescribeDBEngineVersionsCommandOutput, NonNullable<DescribeDBEngineVersionsCommandOutput["DBEngineVersions"]>[number]>;
 
   /**
    * @see {@link DescribeDBInstancesCommand}
@@ -1438,7 +1438,7 @@ export interface DocDB {
   paginateDescribeDBInstances(
     args?: DescribeDBInstancesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeDBInstancesCommandOutput>;
+  ): ItemsPaginator<DescribeDBInstancesCommandOutput, NonNullable<DescribeDBInstancesCommandOutput["DBInstances"]>[number]>;
 
   /**
    * @see {@link DescribeDBSubnetGroupsCommand}
@@ -1449,7 +1449,7 @@ export interface DocDB {
   paginateDescribeDBSubnetGroups(
     args?: DescribeDBSubnetGroupsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeDBSubnetGroupsCommandOutput>;
+  ): ItemsPaginator<DescribeDBSubnetGroupsCommandOutput, NonNullable<DescribeDBSubnetGroupsCommandOutput["DBSubnetGroups"]>[number]>;
 
   /**
    * @see {@link DescribeEventsCommand}
@@ -1460,7 +1460,7 @@ export interface DocDB {
   paginateDescribeEvents(
     args?: DescribeEventsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeEventsCommandOutput>;
+  ): ItemsPaginator<DescribeEventsCommandOutput, NonNullable<DescribeEventsCommandOutput["Events"]>[number]>;
 
   /**
    * @see {@link DescribeEventSubscriptionsCommand}
@@ -1471,7 +1471,7 @@ export interface DocDB {
   paginateDescribeEventSubscriptions(
     args?: DescribeEventSubscriptionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeEventSubscriptionsCommandOutput>;
+  ): ItemsPaginator<DescribeEventSubscriptionsCommandOutput, NonNullable<DescribeEventSubscriptionsCommandOutput["EventSubscriptionsList"]>[number]>;
 
   /**
    * @see {@link DescribeGlobalClustersCommand}
@@ -1482,7 +1482,7 @@ export interface DocDB {
   paginateDescribeGlobalClusters(
     args?: DescribeGlobalClustersCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeGlobalClustersCommandOutput>;
+  ): ItemsPaginator<DescribeGlobalClustersCommandOutput, NonNullable<DescribeGlobalClustersCommandOutput["GlobalClusters"]>[number]>;
 
   /**
    * @see {@link DescribeOrderableDBInstanceOptionsCommand}
@@ -1493,7 +1493,7 @@ export interface DocDB {
   paginateDescribeOrderableDBInstanceOptions(
     args: DescribeOrderableDBInstanceOptionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeOrderableDBInstanceOptionsCommandOutput>;
+  ): ItemsPaginator<DescribeOrderableDBInstanceOptionsCommandOutput, NonNullable<DescribeOrderableDBInstanceOptionsCommandOutput["OrderableDBInstanceOptions"]>[number]>;
 
   /**
    * @see {@link DescribePendingMaintenanceActionsCommand}
@@ -1504,7 +1504,7 @@ export interface DocDB {
   paginateDescribePendingMaintenanceActions(
     args?: DescribePendingMaintenanceActionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribePendingMaintenanceActionsCommandOutput>;
+  ): ItemsPaginator<DescribePendingMaintenanceActionsCommandOutput, NonNullable<DescribePendingMaintenanceActionsCommandOutput["PendingMaintenanceActions"]>[number]>;
 
   /**
    * @see {@link DescribeServerlessV2PlatformVersionsCommand}
@@ -1515,7 +1515,7 @@ export interface DocDB {
   paginateDescribeServerlessV2PlatformVersions(
     args?: DescribeServerlessV2PlatformVersionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeServerlessV2PlatformVersionsCommandOutput>;
+  ): ItemsPaginator<DescribeServerlessV2PlatformVersionsCommandOutput, NonNullable<DescribeServerlessV2PlatformVersionsCommandOutput["ServerlessV2PlatformVersions"]>[number]>;
 
   /**
    * @see {@link DescribeDBInstancesCommand}

@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListEnvironmentsCommand,
@@ -17,8 +17,9 @@ export const paginateListEnvironments: (
   config: MWAAPaginationConfiguration,
   input: ListEnvironmentsCommandInput,
   ...rest: any[]
-) => Paginator<ListEnvironmentsCommandOutput> = createPaginator<
+) => ItemsPaginator<ListEnvironmentsCommandOutput, NonNullable<ListEnvironmentsCommandOutput["Environments"]>[number]> = createPaginator<
   MWAAPaginationConfiguration,
   ListEnvironmentsCommandInput,
-  ListEnvironmentsCommandOutput
->(MWAAClient, ListEnvironmentsCommand, "NextToken", "NextToken", "MaxResults");
+  ListEnvironmentsCommandOutput,
+  NonNullable<ListEnvironmentsCommandOutput["Environments"]>[number]
+>(MWAAClient, ListEnvironmentsCommand, "NextToken", "NextToken", "MaxResults", "Environments");

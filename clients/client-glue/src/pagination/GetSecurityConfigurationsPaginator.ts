@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   GetSecurityConfigurationsCommand,
@@ -17,8 +17,9 @@ export const paginateGetSecurityConfigurations: (
   config: GluePaginationConfiguration,
   input: GetSecurityConfigurationsCommandInput,
   ...rest: any[]
-) => Paginator<GetSecurityConfigurationsCommandOutput> = createPaginator<
+) => ItemsPaginator<GetSecurityConfigurationsCommandOutput, NonNullable<GetSecurityConfigurationsCommandOutput["SecurityConfigurations"]>[number]> = createPaginator<
   GluePaginationConfiguration,
   GetSecurityConfigurationsCommandInput,
-  GetSecurityConfigurationsCommandOutput
->(GlueClient, GetSecurityConfigurationsCommand, "NextToken", "NextToken", "MaxResults");
+  GetSecurityConfigurationsCommandOutput,
+  NonNullable<GetSecurityConfigurationsCommandOutput["SecurityConfigurations"]>[number]
+>(GlueClient, GetSecurityConfigurationsCommand, "NextToken", "NextToken", "MaxResults", "SecurityConfigurations");

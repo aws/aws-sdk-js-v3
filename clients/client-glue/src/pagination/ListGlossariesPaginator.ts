@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListGlossariesCommand,
@@ -17,8 +17,9 @@ export const paginateListGlossaries: (
   config: GluePaginationConfiguration,
   input: ListGlossariesCommandInput,
   ...rest: any[]
-) => Paginator<ListGlossariesCommandOutput> = createPaginator<
+) => ItemsPaginator<ListGlossariesCommandOutput, NonNullable<ListGlossariesCommandOutput["Items"]>[number]> = createPaginator<
   GluePaginationConfiguration,
   ListGlossariesCommandInput,
-  ListGlossariesCommandOutput
->(GlueClient, ListGlossariesCommand, "NextToken", "NextToken", "MaxResults");
+  ListGlossariesCommandOutput,
+  NonNullable<ListGlossariesCommandOutput["Items"]>[number]
+>(GlueClient, ListGlossariesCommand, "NextToken", "NextToken", "MaxResults", "Items");

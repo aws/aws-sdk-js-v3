@@ -2,9 +2,9 @@
 import { createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
-  Paginator,
 } from "@smithy/types";
 
 import {
@@ -735,7 +735,7 @@ export interface SupplyChain {
   paginateListDataIntegrationEvents(
     args: ListDataIntegrationEventsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListDataIntegrationEventsCommandOutput>;
+  ): ItemsPaginator<ListDataIntegrationEventsCommandOutput, NonNullable<ListDataIntegrationEventsCommandOutput["events"]>[number]>;
 
   /**
    * @see {@link ListDataIntegrationFlowExecutionsCommand}
@@ -746,7 +746,7 @@ export interface SupplyChain {
   paginateListDataIntegrationFlowExecutions(
     args: ListDataIntegrationFlowExecutionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListDataIntegrationFlowExecutionsCommandOutput>;
+  ): ItemsPaginator<ListDataIntegrationFlowExecutionsCommandOutput, NonNullable<ListDataIntegrationFlowExecutionsCommandOutput["flowExecutions"]>[number]>;
 
   /**
    * @see {@link ListDataIntegrationFlowsCommand}
@@ -757,7 +757,7 @@ export interface SupplyChain {
   paginateListDataIntegrationFlows(
     args: ListDataIntegrationFlowsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListDataIntegrationFlowsCommandOutput>;
+  ): ItemsPaginator<ListDataIntegrationFlowsCommandOutput, NonNullable<ListDataIntegrationFlowsCommandOutput["flows"]>[number]>;
 
   /**
    * @see {@link ListDataLakeDatasetsCommand}
@@ -768,7 +768,7 @@ export interface SupplyChain {
   paginateListDataLakeDatasets(
     args: ListDataLakeDatasetsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListDataLakeDatasetsCommandOutput>;
+  ): ItemsPaginator<ListDataLakeDatasetsCommandOutput, NonNullable<ListDataLakeDatasetsCommandOutput["datasets"]>[number]>;
 
   /**
    * @see {@link ListDataLakeNamespacesCommand}
@@ -779,7 +779,7 @@ export interface SupplyChain {
   paginateListDataLakeNamespaces(
     args: ListDataLakeNamespacesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListDataLakeNamespacesCommandOutput>;
+  ): ItemsPaginator<ListDataLakeNamespacesCommandOutput, NonNullable<ListDataLakeNamespacesCommandOutput["namespaces"]>[number]>;
 
   /**
    * @see {@link ListInstancesCommand}
@@ -790,7 +790,7 @@ export interface SupplyChain {
   paginateListInstances(
     args?: ListInstancesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListInstancesCommandOutput>;
+  ): ItemsPaginator<ListInstancesCommandOutput, NonNullable<ListInstancesCommandOutput["instances"]>[number]>;
 }
 
 /**

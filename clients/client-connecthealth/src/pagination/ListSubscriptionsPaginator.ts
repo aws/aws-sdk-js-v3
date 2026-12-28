@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListSubscriptionsCommand,
@@ -17,8 +17,9 @@ export const paginateListSubscriptions: (
   config: ConnectHealthPaginationConfiguration,
   input: ListSubscriptionsCommandInput,
   ...rest: any[]
-) => Paginator<ListSubscriptionsCommandOutput> = createPaginator<
+) => ItemsPaginator<ListSubscriptionsCommandOutput, NonNullable<ListSubscriptionsCommandOutput["subscriptions"]>[number]> = createPaginator<
   ConnectHealthPaginationConfiguration,
   ListSubscriptionsCommandInput,
-  ListSubscriptionsCommandOutput
->(ConnectHealthClient, ListSubscriptionsCommand, "nextToken", "nextToken", "maxResults");
+  ListSubscriptionsCommandOutput,
+  NonNullable<ListSubscriptionsCommandOutput["subscriptions"]>[number]
+>(ConnectHealthClient, ListSubscriptionsCommand, "nextToken", "nextToken", "maxResults", "subscriptions");

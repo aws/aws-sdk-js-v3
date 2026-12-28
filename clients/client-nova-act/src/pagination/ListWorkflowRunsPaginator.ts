@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListWorkflowRunsCommand,
@@ -17,8 +17,9 @@ export const paginateListWorkflowRuns: (
   config: NovaActPaginationConfiguration,
   input: ListWorkflowRunsCommandInput,
   ...rest: any[]
-) => Paginator<ListWorkflowRunsCommandOutput> = createPaginator<
+) => ItemsPaginator<ListWorkflowRunsCommandOutput, NonNullable<ListWorkflowRunsCommandOutput["workflowRunSummaries"]>[number]> = createPaginator<
   NovaActPaginationConfiguration,
   ListWorkflowRunsCommandInput,
-  ListWorkflowRunsCommandOutput
->(NovaActClient, ListWorkflowRunsCommand, "nextToken", "nextToken", "maxResults");
+  ListWorkflowRunsCommandOutput,
+  NonNullable<ListWorkflowRunsCommandOutput["workflowRunSummaries"]>[number]
+>(NovaActClient, ListWorkflowRunsCommand, "nextToken", "nextToken", "maxResults", "workflowRunSummaries");

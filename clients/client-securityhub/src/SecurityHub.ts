@@ -2,9 +2,9 @@
 import { createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
-  Paginator,
 } from "@smithy/types";
 
 import {
@@ -3334,7 +3334,7 @@ export interface SecurityHub {
   paginateDescribeActionTargets(
     args?: DescribeActionTargetsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeActionTargetsCommandOutput>;
+  ): ItemsPaginator<DescribeActionTargetsCommandOutput, NonNullable<DescribeActionTargetsCommandOutput["ActionTargets"]>[number]>;
 
   /**
    * @see {@link DescribeProductsCommand}
@@ -3345,7 +3345,7 @@ export interface SecurityHub {
   paginateDescribeProducts(
     args?: DescribeProductsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeProductsCommandOutput>;
+  ): ItemsPaginator<DescribeProductsCommandOutput, NonNullable<DescribeProductsCommandOutput["Products"]>[number]>;
 
   /**
    * @see {@link DescribeProductsV2Command}
@@ -3356,7 +3356,7 @@ export interface SecurityHub {
   paginateDescribeProductsV2(
     args?: DescribeProductsV2CommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeProductsV2CommandOutput>;
+  ): ItemsPaginator<DescribeProductsV2CommandOutput, NonNullable<DescribeProductsV2CommandOutput["ProductsV2"]>[number]>;
 
   /**
    * @see {@link DescribeStandardsCommand}
@@ -3367,7 +3367,7 @@ export interface SecurityHub {
   paginateDescribeStandards(
     args?: DescribeStandardsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeStandardsCommandOutput>;
+  ): ItemsPaginator<DescribeStandardsCommandOutput, NonNullable<DescribeStandardsCommandOutput["Standards"]>[number]>;
 
   /**
    * @see {@link DescribeStandardsControlsCommand}
@@ -3378,7 +3378,7 @@ export interface SecurityHub {
   paginateDescribeStandardsControls(
     args: DescribeStandardsControlsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeStandardsControlsCommandOutput>;
+  ): ItemsPaginator<DescribeStandardsControlsCommandOutput, NonNullable<DescribeStandardsControlsCommandOutput["Controls"]>[number]>;
 
   /**
    * @see {@link GetEnabledStandardsCommand}
@@ -3389,7 +3389,7 @@ export interface SecurityHub {
   paginateGetEnabledStandards(
     args?: GetEnabledStandardsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<GetEnabledStandardsCommandOutput>;
+  ): ItemsPaginator<GetEnabledStandardsCommandOutput, NonNullable<GetEnabledStandardsCommandOutput["StandardsSubscriptions"]>[number]>;
 
   /**
    * @see {@link GetFindingHistoryCommand}
@@ -3400,7 +3400,7 @@ export interface SecurityHub {
   paginateGetFindingHistory(
     args: GetFindingHistoryCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<GetFindingHistoryCommandOutput>;
+  ): ItemsPaginator<GetFindingHistoryCommandOutput, NonNullable<GetFindingHistoryCommandOutput["Records"]>[number]>;
 
   /**
    * @see {@link GetFindingsCommand}
@@ -3411,7 +3411,7 @@ export interface SecurityHub {
   paginateGetFindings(
     args?: GetFindingsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<GetFindingsCommandOutput>;
+  ): ItemsPaginator<GetFindingsCommandOutput, NonNullable<GetFindingsCommandOutput["Findings"]>[number]>;
 
   /**
    * @see {@link GetFindingsTrendsV2Command}
@@ -3422,7 +3422,7 @@ export interface SecurityHub {
   paginateGetFindingsTrendsV2(
     args: GetFindingsTrendsV2CommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<GetFindingsTrendsV2CommandOutput>;
+  ): ItemsPaginator<GetFindingsTrendsV2CommandOutput, NonNullable<GetFindingsTrendsV2CommandOutput["TrendsMetrics"]>[number]>;
 
   /**
    * @see {@link GetFindingsV2Command}
@@ -3433,7 +3433,7 @@ export interface SecurityHub {
   paginateGetFindingsV2(
     args?: GetFindingsV2CommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<GetFindingsV2CommandOutput>;
+  ): ItemsPaginator<GetFindingsV2CommandOutput, NonNullable<GetFindingsV2CommandOutput["Findings"]>[number]>;
 
   /**
    * @see {@link GetInsightsCommand}
@@ -3444,7 +3444,7 @@ export interface SecurityHub {
   paginateGetInsights(
     args?: GetInsightsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<GetInsightsCommandOutput>;
+  ): ItemsPaginator<GetInsightsCommandOutput, NonNullable<GetInsightsCommandOutput["Insights"]>[number]>;
 
   /**
    * @see {@link GetRecommendedPolicyV2Command}
@@ -3455,7 +3455,7 @@ export interface SecurityHub {
   paginateGetRecommendedPolicyV2(
     args: GetRecommendedPolicyV2CommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<GetRecommendedPolicyV2CommandOutput>;
+  ): ItemsPaginator<GetRecommendedPolicyV2CommandOutput, NonNullable<GetRecommendedPolicyV2CommandOutput["RecommendationSteps"]>[number]>;
 
   /**
    * @see {@link GetRemediationsV2Command}
@@ -3466,7 +3466,7 @@ export interface SecurityHub {
   paginateGetRemediationsV2(
     args?: GetRemediationsV2CommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<GetRemediationsV2CommandOutput>;
+  ): ItemsPaginator<GetRemediationsV2CommandOutput, NonNullable<GetRemediationsV2CommandOutput["Items"]>[number]>;
 
   /**
    * @see {@link GetResourcesTrendsV2Command}
@@ -3477,7 +3477,7 @@ export interface SecurityHub {
   paginateGetResourcesTrendsV2(
     args: GetResourcesTrendsV2CommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<GetResourcesTrendsV2CommandOutput>;
+  ): ItemsPaginator<GetResourcesTrendsV2CommandOutput, NonNullable<GetResourcesTrendsV2CommandOutput["TrendsMetrics"]>[number]>;
 
   /**
    * @see {@link GetResourcesV2Command}
@@ -3488,7 +3488,7 @@ export interface SecurityHub {
   paginateGetResourcesV2(
     args?: GetResourcesV2CommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<GetResourcesV2CommandOutput>;
+  ): ItemsPaginator<GetResourcesV2CommandOutput, NonNullable<GetResourcesV2CommandOutput["Resources"]>[number]>;
 
   /**
    * @see {@link GetSoftwareResourcesV2Command}
@@ -3499,7 +3499,7 @@ export interface SecurityHub {
   paginateGetSoftwareResourcesV2(
     args: GetSoftwareResourcesV2CommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<GetSoftwareResourcesV2CommandOutput>;
+  ): ItemsPaginator<GetSoftwareResourcesV2CommandOutput, NonNullable<GetSoftwareResourcesV2CommandOutput["SoftwareResources"]>[number]>;
 
   /**
    * @see {@link GetSoftwareV2Command}
@@ -3510,7 +3510,7 @@ export interface SecurityHub {
   paginateGetSoftwareV2(
     args?: GetSoftwareV2CommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<GetSoftwareV2CommandOutput>;
+  ): ItemsPaginator<GetSoftwareV2CommandOutput, NonNullable<GetSoftwareV2CommandOutput["Software"]>[number]>;
 
   /**
    * @see {@link ListAggregatorsV2Command}
@@ -3521,7 +3521,7 @@ export interface SecurityHub {
   paginateListAggregatorsV2(
     args?: ListAggregatorsV2CommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListAggregatorsV2CommandOutput>;
+  ): ItemsPaginator<ListAggregatorsV2CommandOutput, NonNullable<ListAggregatorsV2CommandOutput["AggregatorsV2"]>[number]>;
 
   /**
    * @see {@link ListConfigurationPoliciesCommand}
@@ -3532,7 +3532,7 @@ export interface SecurityHub {
   paginateListConfigurationPolicies(
     args?: ListConfigurationPoliciesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListConfigurationPoliciesCommandOutput>;
+  ): ItemsPaginator<ListConfigurationPoliciesCommandOutput, NonNullable<ListConfigurationPoliciesCommandOutput["ConfigurationPolicySummaries"]>[number]>;
 
   /**
    * @see {@link ListConfigurationPolicyAssociationsCommand}
@@ -3543,7 +3543,7 @@ export interface SecurityHub {
   paginateListConfigurationPolicyAssociations(
     args?: ListConfigurationPolicyAssociationsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListConfigurationPolicyAssociationsCommandOutput>;
+  ): ItemsPaginator<ListConfigurationPolicyAssociationsCommandOutput, NonNullable<ListConfigurationPolicyAssociationsCommandOutput["ConfigurationPolicyAssociationSummaries"]>[number]>;
 
   /**
    * @see {@link ListEnabledProductsForImportCommand}
@@ -3554,7 +3554,7 @@ export interface SecurityHub {
   paginateListEnabledProductsForImport(
     args?: ListEnabledProductsForImportCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListEnabledProductsForImportCommandOutput>;
+  ): ItemsPaginator<ListEnabledProductsForImportCommandOutput, NonNullable<ListEnabledProductsForImportCommandOutput["ProductSubscriptions"]>[number]>;
 
   /**
    * @see {@link ListExportJobsV2Command}
@@ -3565,7 +3565,7 @@ export interface SecurityHub {
   paginateListExportJobsV2(
     args?: ListExportJobsV2CommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListExportJobsV2CommandOutput>;
+  ): ItemsPaginator<ListExportJobsV2CommandOutput, NonNullable<ListExportJobsV2CommandOutput["Items"]>[number]>;
 
   /**
    * @see {@link ListExposuresByRemediationV2Command}
@@ -3576,7 +3576,7 @@ export interface SecurityHub {
   paginateListExposuresByRemediationV2(
     args: ListExposuresByRemediationV2CommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListExposuresByRemediationV2CommandOutput>;
+  ): ItemsPaginator<ListExposuresByRemediationV2CommandOutput, NonNullable<ListExposuresByRemediationV2CommandOutput["Items"]>[number]>;
 
   /**
    * @see {@link ListFindingAggregatorsCommand}
@@ -3587,7 +3587,7 @@ export interface SecurityHub {
   paginateListFindingAggregators(
     args?: ListFindingAggregatorsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListFindingAggregatorsCommandOutput>;
+  ): ItemsPaginator<ListFindingAggregatorsCommandOutput, NonNullable<ListFindingAggregatorsCommandOutput["FindingAggregators"]>[number]>;
 
   /**
    * @see {@link ListFreeTrialStatusesV2Command}
@@ -3598,7 +3598,7 @@ export interface SecurityHub {
   paginateListFreeTrialStatusesV2(
     args?: ListFreeTrialStatusesV2CommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListFreeTrialStatusesV2CommandOutput>;
+  ): ItemsPaginator<ListFreeTrialStatusesV2CommandOutput, NonNullable<ListFreeTrialStatusesV2CommandOutput["AccountFreeTrialStatuses"]>[number]>;
 
   /**
    * @see {@link ListInvitationsCommand}
@@ -3609,7 +3609,7 @@ export interface SecurityHub {
   paginateListInvitations(
     args?: ListInvitationsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListInvitationsCommandOutput>;
+  ): ItemsPaginator<ListInvitationsCommandOutput, NonNullable<ListInvitationsCommandOutput["Invitations"]>[number]>;
 
   /**
    * @see {@link ListMembersCommand}
@@ -3620,7 +3620,7 @@ export interface SecurityHub {
   paginateListMembers(
     args?: ListMembersCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListMembersCommandOutput>;
+  ): ItemsPaginator<ListMembersCommandOutput, NonNullable<ListMembersCommandOutput["Members"]>[number]>;
 
   /**
    * @see {@link ListOrganizationAdminAccountsCommand}
@@ -3631,7 +3631,7 @@ export interface SecurityHub {
   paginateListOrganizationAdminAccounts(
     args?: ListOrganizationAdminAccountsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListOrganizationAdminAccountsCommandOutput>;
+  ): ItemsPaginator<ListOrganizationAdminAccountsCommandOutput, NonNullable<ListOrganizationAdminAccountsCommandOutput["AdminAccounts"]>[number]>;
 
   /**
    * @see {@link ListProviderDeploymentsCommand}
@@ -3642,7 +3642,7 @@ export interface SecurityHub {
   paginateListProviderDeployments(
     args?: ListProviderDeploymentsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListProviderDeploymentsCommandOutput>;
+  ): ItemsPaginator<ListProviderDeploymentsCommandOutput, NonNullable<ListProviderDeploymentsCommandOutput["ProviderDeployments"]>[number]>;
 
   /**
    * @see {@link ListProviderTenantsCommand}
@@ -3653,7 +3653,7 @@ export interface SecurityHub {
   paginateListProviderTenants(
     args?: ListProviderTenantsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListProviderTenantsCommandOutput>;
+  ): ItemsPaginator<ListProviderTenantsCommandOutput, NonNullable<ListProviderTenantsCommandOutput["ProviderTenants"]>[number]>;
 
   /**
    * @see {@link ListSecurityControlDefinitionsCommand}
@@ -3664,7 +3664,7 @@ export interface SecurityHub {
   paginateListSecurityControlDefinitions(
     args?: ListSecurityControlDefinitionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListSecurityControlDefinitionsCommandOutput>;
+  ): ItemsPaginator<ListSecurityControlDefinitionsCommandOutput, NonNullable<ListSecurityControlDefinitionsCommandOutput["SecurityControlDefinitions"]>[number]>;
 
   /**
    * @see {@link ListStandardsControlAssociationsCommand}
@@ -3675,7 +3675,7 @@ export interface SecurityHub {
   paginateListStandardsControlAssociations(
     args: ListStandardsControlAssociationsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListStandardsControlAssociationsCommandOutput>;
+  ): ItemsPaginator<ListStandardsControlAssociationsCommandOutput, NonNullable<ListStandardsControlAssociationsCommandOutput["StandardsControlAssociationSummaries"]>[number]>;
 }
 
 /**

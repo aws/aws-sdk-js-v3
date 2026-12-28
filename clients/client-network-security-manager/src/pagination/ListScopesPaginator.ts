@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import { ListScopesCommand, ListScopesCommandInput, ListScopesCommandOutput } from "../commands/ListScopesCommand";
 import { NetworkSecurityManagerClient } from "../NetworkSecurityManagerClient";
@@ -13,8 +13,9 @@ export const paginateListScopes: (
   config: NetworkSecurityManagerPaginationConfiguration,
   input: ListScopesCommandInput,
   ...rest: any[]
-) => Paginator<ListScopesCommandOutput> = createPaginator<
+) => ItemsPaginator<ListScopesCommandOutput, NonNullable<ListScopesCommandOutput["scopes"]>[number]> = createPaginator<
   NetworkSecurityManagerPaginationConfiguration,
   ListScopesCommandInput,
-  ListScopesCommandOutput
->(NetworkSecurityManagerClient, ListScopesCommand, "nextToken", "nextToken", "maxResults");
+  ListScopesCommandOutput,
+  NonNullable<ListScopesCommandOutput["scopes"]>[number]
+>(NetworkSecurityManagerClient, ListScopesCommand, "nextToken", "nextToken", "maxResults", "scopes");

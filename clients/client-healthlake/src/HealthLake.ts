@@ -2,6 +2,7 @@
 import { type WaiterResult, createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
   Paginator,
@@ -659,7 +660,7 @@ export interface HealthLake {
   paginateListDataTransformationJobs(
     args?: ListDataTransformationJobsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListDataTransformationJobsCommandOutput>;
+  ): ItemsPaginator<ListDataTransformationJobsCommandOutput, NonNullable<ListDataTransformationJobsCommandOutput["Items"]>[number]>;
 
   /**
    * @see {@link ListDataTransformationProfilesCommand}
@@ -670,7 +671,7 @@ export interface HealthLake {
   paginateListDataTransformationProfiles(
     args: ListDataTransformationProfilesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListDataTransformationProfilesCommandOutput>;
+  ): ItemsPaginator<ListDataTransformationProfilesCommandOutput, NonNullable<ListDataTransformationProfilesCommandOutput["Items"]>[number]>;
 
   /**
    * @see {@link ListDataTransformationProfileVersionsCommand}
@@ -681,7 +682,7 @@ export interface HealthLake {
   paginateListDataTransformationProfileVersions(
     args: ListDataTransformationProfileVersionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListDataTransformationProfileVersionsCommandOutput>;
+  ): ItemsPaginator<ListDataTransformationProfileVersionsCommandOutput, NonNullable<ListDataTransformationProfileVersionsCommandOutput["Items"]>[number]>;
 
   /**
    * @see {@link ListFHIRDatastoresCommand}

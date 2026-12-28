@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListOpsItemEventsCommand,
@@ -17,8 +17,9 @@ export const paginateListOpsItemEvents: (
   config: SSMPaginationConfiguration,
   input: ListOpsItemEventsCommandInput,
   ...rest: any[]
-) => Paginator<ListOpsItemEventsCommandOutput> = createPaginator<
+) => ItemsPaginator<ListOpsItemEventsCommandOutput, NonNullable<ListOpsItemEventsCommandOutput["Summaries"]>[number]> = createPaginator<
   SSMPaginationConfiguration,
   ListOpsItemEventsCommandInput,
-  ListOpsItemEventsCommandOutput
->(SSMClient, ListOpsItemEventsCommand, "NextToken", "NextToken", "MaxResults");
+  ListOpsItemEventsCommandOutput,
+  NonNullable<ListOpsItemEventsCommandOutput["Summaries"]>[number]
+>(SSMClient, ListOpsItemEventsCommand, "NextToken", "NextToken", "MaxResults", "Summaries");

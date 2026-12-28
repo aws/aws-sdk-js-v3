@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListDatabasesCommand,
@@ -17,8 +17,9 @@ export const paginateListDatabases: (
   config: SsmSapPaginationConfiguration,
   input: ListDatabasesCommandInput,
   ...rest: any[]
-) => Paginator<ListDatabasesCommandOutput> = createPaginator<
+) => ItemsPaginator<ListDatabasesCommandOutput, NonNullable<ListDatabasesCommandOutput["Databases"]>[number]> = createPaginator<
   SsmSapPaginationConfiguration,
   ListDatabasesCommandInput,
-  ListDatabasesCommandOutput
->(SsmSapClient, ListDatabasesCommand, "NextToken", "NextToken", "MaxResults");
+  ListDatabasesCommandOutput,
+  NonNullable<ListDatabasesCommandOutput["Databases"]>[number]
+>(SsmSapClient, ListDatabasesCommand, "NextToken", "NextToken", "MaxResults", "Databases");

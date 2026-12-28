@@ -2,6 +2,7 @@
 import { type WaiterResult, createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
   Paginator,
@@ -1437,7 +1438,7 @@ export interface CloudWatch {
   paginateDescribeAlarmHistory(
     args?: DescribeAlarmHistoryCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeAlarmHistoryCommandOutput>;
+  ): ItemsPaginator<DescribeAlarmHistoryCommandOutput, NonNullable<DescribeAlarmHistoryCommandOutput["AlarmHistoryItems"]>[number]>;
 
   /**
    * @see {@link DescribeAlarmsCommand}
@@ -1459,7 +1460,7 @@ export interface CloudWatch {
   paginateDescribeAnomalyDetectors(
     args?: DescribeAnomalyDetectorsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeAnomalyDetectorsCommandOutput>;
+  ): ItemsPaginator<DescribeAnomalyDetectorsCommandOutput, NonNullable<DescribeAnomalyDetectorsCommandOutput["AnomalyDetectors"]>[number]>;
 
   /**
    * @see {@link DescribeInsightRulesCommand}
@@ -1492,7 +1493,7 @@ export interface CloudWatch {
   paginateListAlarmMuteRules(
     args?: ListAlarmMuteRulesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListAlarmMuteRulesCommandOutput>;
+  ): ItemsPaginator<ListAlarmMuteRulesCommandOutput, NonNullable<ListAlarmMuteRulesCommandOutput["AlarmMuteRuleSummaries"]>[number]>;
 
   /**
    * @see {@link ListDashboardsCommand}
@@ -1503,7 +1504,7 @@ export interface CloudWatch {
   paginateListDashboards(
     args?: ListDashboardsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListDashboardsCommandOutput>;
+  ): ItemsPaginator<ListDashboardsCommandOutput, NonNullable<ListDashboardsCommandOutput["DashboardEntries"]>[number]>;
 
   /**
    * @see {@link ListManagedInsightRulesCommand}
@@ -1525,7 +1526,7 @@ export interface CloudWatch {
   paginateListMetricDataQueryDefinitions(
     args?: ListMetricDataQueryDefinitionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListMetricDataQueryDefinitionsCommandOutput>;
+  ): ItemsPaginator<ListMetricDataQueryDefinitionsCommandOutput, NonNullable<ListMetricDataQueryDefinitionsCommandOutput["Items"]>[number]>;
 
   /**
    * @see {@link ListMetricsCommand}

@@ -2,6 +2,7 @@
 import { type WaiterResult, createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
   Paginator,
@@ -1647,7 +1648,7 @@ export interface AutoScaling {
   paginateDescribeAutoScalingGroups(
     args?: DescribeAutoScalingGroupsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeAutoScalingGroupsCommandOutput>;
+  ): ItemsPaginator<DescribeAutoScalingGroupsCommandOutput, NonNullable<DescribeAutoScalingGroupsCommandOutput["AutoScalingGroups"]>[number]>;
 
   /**
    * @see {@link DescribeAutoScalingInstancesCommand}
@@ -1658,7 +1659,7 @@ export interface AutoScaling {
   paginateDescribeAutoScalingInstances(
     args?: DescribeAutoScalingInstancesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeAutoScalingInstancesCommandOutput>;
+  ): ItemsPaginator<DescribeAutoScalingInstancesCommandOutput, NonNullable<DescribeAutoScalingInstancesCommandOutput["AutoScalingInstances"]>[number]>;
 
   /**
    * @see {@link DescribeInstanceRefreshesCommand}
@@ -1680,7 +1681,7 @@ export interface AutoScaling {
   paginateDescribeLaunchConfigurations(
     args?: DescribeLaunchConfigurationsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeLaunchConfigurationsCommandOutput>;
+  ): ItemsPaginator<DescribeLaunchConfigurationsCommandOutput, NonNullable<DescribeLaunchConfigurationsCommandOutput["LaunchConfigurations"]>[number]>;
 
   /**
    * @see {@link DescribeLoadBalancersCommand}
@@ -1713,7 +1714,7 @@ export interface AutoScaling {
   paginateDescribeNotificationConfigurations(
     args?: DescribeNotificationConfigurationsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeNotificationConfigurationsCommandOutput>;
+  ): ItemsPaginator<DescribeNotificationConfigurationsCommandOutput, NonNullable<DescribeNotificationConfigurationsCommandOutput["NotificationConfigurations"]>[number]>;
 
   /**
    * @see {@link DescribePoliciesCommand}
@@ -1724,7 +1725,7 @@ export interface AutoScaling {
   paginateDescribePolicies(
     args?: DescribePoliciesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribePoliciesCommandOutput>;
+  ): ItemsPaginator<DescribePoliciesCommandOutput, NonNullable<DescribePoliciesCommandOutput["ScalingPolicies"]>[number]>;
 
   /**
    * @see {@link DescribeScalingActivitiesCommand}
@@ -1735,7 +1736,7 @@ export interface AutoScaling {
   paginateDescribeScalingActivities(
     args?: DescribeScalingActivitiesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeScalingActivitiesCommandOutput>;
+  ): ItemsPaginator<DescribeScalingActivitiesCommandOutput, NonNullable<DescribeScalingActivitiesCommandOutput["Activities"]>[number]>;
 
   /**
    * @see {@link DescribeScheduledActionsCommand}
@@ -1746,7 +1747,7 @@ export interface AutoScaling {
   paginateDescribeScheduledActions(
     args?: DescribeScheduledActionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeScheduledActionsCommandOutput>;
+  ): ItemsPaginator<DescribeScheduledActionsCommandOutput, NonNullable<DescribeScheduledActionsCommandOutput["ScheduledUpdateGroupActions"]>[number]>;
 
   /**
    * @see {@link DescribeTagsCommand}
@@ -1757,7 +1758,7 @@ export interface AutoScaling {
   paginateDescribeTags(
     args?: DescribeTagsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeTagsCommandOutput>;
+  ): ItemsPaginator<DescribeTagsCommandOutput, NonNullable<DescribeTagsCommandOutput["Tags"]>[number]>;
 
   /**
    * @see {@link DescribeTrafficSourcesCommand}
@@ -1779,7 +1780,7 @@ export interface AutoScaling {
   paginateDescribeWarmPool(
     args: DescribeWarmPoolCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeWarmPoolCommandOutput>;
+  ): ItemsPaginator<DescribeWarmPoolCommandOutput, NonNullable<DescribeWarmPoolCommandOutput["Instances"]>[number]>;
 
   /**
    * @see {@link DescribeAutoScalingGroupsCommand}

@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import { CloudWatchOmniClient } from "../CloudWatchOmniClient";
 import {
@@ -17,8 +17,9 @@ export const paginateListTelemetryFields: (
   config: CloudWatchOmniPaginationConfiguration,
   input: ListTelemetryFieldsCommandInput,
   ...rest: any[]
-) => Paginator<ListTelemetryFieldsCommandOutput> = createPaginator<
+) => ItemsPaginator<ListTelemetryFieldsCommandOutput, NonNullable<ListTelemetryFieldsCommandOutput["fields"]>[number]> = createPaginator<
   CloudWatchOmniPaginationConfiguration,
   ListTelemetryFieldsCommandInput,
-  ListTelemetryFieldsCommandOutput
->(CloudWatchOmniClient, ListTelemetryFieldsCommand, "nextToken", "nextToken", "");
+  ListTelemetryFieldsCommandOutput,
+  NonNullable<ListTelemetryFieldsCommandOutput["fields"]>[number]
+>(CloudWatchOmniClient, ListTelemetryFieldsCommand, "nextToken", "nextToken", "", "fields");

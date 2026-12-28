@@ -2,9 +2,9 @@
 import { createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
-  Paginator,
 } from "@smithy/types";
 
 import {
@@ -522,7 +522,7 @@ export interface PartnerCentralChannel {
   paginateListChannelContracts(
     args: ListChannelContractsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListChannelContractsCommandOutput>;
+  ): ItemsPaginator<ListChannelContractsCommandOutput, NonNullable<ListChannelContractsCommandOutput["items"]>[number]>;
 
   /**
    * @see {@link ListChannelHandshakesCommand}
@@ -533,7 +533,7 @@ export interface PartnerCentralChannel {
   paginateListChannelHandshakes(
     args: ListChannelHandshakesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListChannelHandshakesCommandOutput>;
+  ): ItemsPaginator<ListChannelHandshakesCommandOutput, NonNullable<ListChannelHandshakesCommandOutput["items"]>[number]>;
 
   /**
    * @see {@link ListProgramManagementAccountsCommand}
@@ -544,7 +544,7 @@ export interface PartnerCentralChannel {
   paginateListProgramManagementAccounts(
     args: ListProgramManagementAccountsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListProgramManagementAccountsCommandOutput>;
+  ): ItemsPaginator<ListProgramManagementAccountsCommandOutput, NonNullable<ListProgramManagementAccountsCommandOutput["items"]>[number]>;
 
   /**
    * @see {@link ListRelationshipsCommand}
@@ -555,7 +555,7 @@ export interface PartnerCentralChannel {
   paginateListRelationships(
     args: ListRelationshipsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListRelationshipsCommandOutput>;
+  ): ItemsPaginator<ListRelationshipsCommandOutput, NonNullable<ListRelationshipsCommandOutput["items"]>[number]>;
 }
 
 /**

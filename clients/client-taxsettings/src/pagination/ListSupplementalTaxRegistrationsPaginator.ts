@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListSupplementalTaxRegistrationsCommand,
@@ -17,8 +17,9 @@ export const paginateListSupplementalTaxRegistrations: (
   config: TaxSettingsPaginationConfiguration,
   input: ListSupplementalTaxRegistrationsCommandInput,
   ...rest: any[]
-) => Paginator<ListSupplementalTaxRegistrationsCommandOutput> = createPaginator<
+) => ItemsPaginator<ListSupplementalTaxRegistrationsCommandOutput, NonNullable<ListSupplementalTaxRegistrationsCommandOutput["taxRegistrations"]>[number]> = createPaginator<
   TaxSettingsPaginationConfiguration,
   ListSupplementalTaxRegistrationsCommandInput,
-  ListSupplementalTaxRegistrationsCommandOutput
->(TaxSettingsClient, ListSupplementalTaxRegistrationsCommand, "nextToken", "nextToken", "maxResults");
+  ListSupplementalTaxRegistrationsCommandOutput,
+  NonNullable<ListSupplementalTaxRegistrationsCommandOutput["taxRegistrations"]>[number]
+>(TaxSettingsClient, ListSupplementalTaxRegistrationsCommand, "nextToken", "nextToken", "maxResults", "taxRegistrations");

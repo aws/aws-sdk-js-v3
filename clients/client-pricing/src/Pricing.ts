@@ -2,9 +2,9 @@
 import { createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
-  Paginator,
 } from "@smithy/types";
 
 import {
@@ -155,7 +155,7 @@ export interface Pricing {
   paginateDescribeServices(
     args?: DescribeServicesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeServicesCommandOutput>;
+  ): ItemsPaginator<DescribeServicesCommandOutput, NonNullable<DescribeServicesCommandOutput["Services"]>[number]>;
 
   /**
    * @see {@link GetAttributeValuesCommand}
@@ -166,7 +166,7 @@ export interface Pricing {
   paginateGetAttributeValues(
     args: GetAttributeValuesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<GetAttributeValuesCommandOutput>;
+  ): ItemsPaginator<GetAttributeValuesCommandOutput, NonNullable<GetAttributeValuesCommandOutput["AttributeValues"]>[number]>;
 
   /**
    * @see {@link GetProductsCommand}
@@ -177,7 +177,7 @@ export interface Pricing {
   paginateGetProducts(
     args: GetProductsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<GetProductsCommandOutput>;
+  ): ItemsPaginator<GetProductsCommandOutput, NonNullable<GetProductsCommandOutput["PriceList"]>[number]>;
 
   /**
    * @see {@link ListPriceListsCommand}
@@ -188,7 +188,7 @@ export interface Pricing {
   paginateListPriceLists(
     args: ListPriceListsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListPriceListsCommandOutput>;
+  ): ItemsPaginator<ListPriceListsCommandOutput, NonNullable<ListPriceListsCommandOutput["PriceLists"]>[number]>;
 }
 
 /**

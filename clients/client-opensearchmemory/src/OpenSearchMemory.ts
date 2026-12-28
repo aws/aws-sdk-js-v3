@@ -2,9 +2,9 @@
 import { type WaiterResult, createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
-  Paginator,
   WaiterConfiguration,
 } from "@smithy/types";
 
@@ -499,7 +499,7 @@ export interface OpenSearchMemory {
   paginateListEvents(
     args: ListEventsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListEventsCommandOutput>;
+  ): ItemsPaginator<ListEventsCommandOutput, NonNullable<ListEventsCommandOutput["events"]>[number]>;
 
   /**
    * @see {@link ListMemoriesCommand}
@@ -510,7 +510,7 @@ export interface OpenSearchMemory {
   paginateListMemories(
     args: ListMemoriesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListMemoriesCommandOutput>;
+  ): ItemsPaginator<ListMemoriesCommandOutput, NonNullable<ListMemoriesCommandOutput["memories"]>[number]>;
 
   /**
    * @see {@link ListSpacesCommand}
@@ -521,7 +521,7 @@ export interface OpenSearchMemory {
   paginateListSpaces(
     args?: ListSpacesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListSpacesCommandOutput>;
+  ): ItemsPaginator<ListSpacesCommandOutput, NonNullable<ListSpacesCommandOutput["spaces"]>[number]>;
 
   /**
    * @see {@link SearchEventsCommand}
@@ -532,7 +532,7 @@ export interface OpenSearchMemory {
   paginateSearchEvents(
     args: SearchEventsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<SearchEventsCommandOutput>;
+  ): ItemsPaginator<SearchEventsCommandOutput, NonNullable<SearchEventsCommandOutput["events"]>[number]>;
 
   /**
    * @see {@link SearchMemoriesCommand}
@@ -543,7 +543,7 @@ export interface OpenSearchMemory {
   paginateSearchMemories(
     args: SearchMemoriesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<SearchMemoriesCommandOutput>;
+  ): ItemsPaginator<SearchMemoriesCommandOutput, NonNullable<SearchMemoriesCommandOutput["memories"]>[number]>;
 
   /**
    * @see {@link GetSpaceCommand}

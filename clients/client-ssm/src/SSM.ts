@@ -2,6 +2,7 @@
 import { type WaiterResult, createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
   Paginator,
@@ -3721,7 +3722,7 @@ export interface SSM {
   paginateDescribeActivations(
     args?: DescribeActivationsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeActivationsCommandOutput>;
+  ): ItemsPaginator<DescribeActivationsCommandOutput, NonNullable<DescribeActivationsCommandOutput["ActivationList"]>[number]>;
 
   /**
    * @see {@link DescribeAssociationExecutionsCommand}
@@ -3732,7 +3733,7 @@ export interface SSM {
   paginateDescribeAssociationExecutions(
     args: DescribeAssociationExecutionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeAssociationExecutionsCommandOutput>;
+  ): ItemsPaginator<DescribeAssociationExecutionsCommandOutput, NonNullable<DescribeAssociationExecutionsCommandOutput["AssociationExecutions"]>[number]>;
 
   /**
    * @see {@link DescribeAssociationExecutionTargetsCommand}
@@ -3743,7 +3744,7 @@ export interface SSM {
   paginateDescribeAssociationExecutionTargets(
     args: DescribeAssociationExecutionTargetsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeAssociationExecutionTargetsCommandOutput>;
+  ): ItemsPaginator<DescribeAssociationExecutionTargetsCommandOutput, NonNullable<DescribeAssociationExecutionTargetsCommandOutput["AssociationExecutionTargets"]>[number]>;
 
   /**
    * @see {@link DescribeAutomationExecutionsCommand}
@@ -3754,7 +3755,7 @@ export interface SSM {
   paginateDescribeAutomationExecutions(
     args?: DescribeAutomationExecutionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeAutomationExecutionsCommandOutput>;
+  ): ItemsPaginator<DescribeAutomationExecutionsCommandOutput, NonNullable<DescribeAutomationExecutionsCommandOutput["AutomationExecutionMetadataList"]>[number]>;
 
   /**
    * @see {@link DescribeAutomationStepExecutionsCommand}
@@ -3765,7 +3766,7 @@ export interface SSM {
   paginateDescribeAutomationStepExecutions(
     args: DescribeAutomationStepExecutionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeAutomationStepExecutionsCommandOutput>;
+  ): ItemsPaginator<DescribeAutomationStepExecutionsCommandOutput, NonNullable<DescribeAutomationStepExecutionsCommandOutput["StepExecutions"]>[number]>;
 
   /**
    * @see {@link DescribeAvailablePatchesCommand}
@@ -3776,7 +3777,7 @@ export interface SSM {
   paginateDescribeAvailablePatches(
     args?: DescribeAvailablePatchesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeAvailablePatchesCommandOutput>;
+  ): ItemsPaginator<DescribeAvailablePatchesCommandOutput, NonNullable<DescribeAvailablePatchesCommandOutput["Patches"]>[number]>;
 
   /**
    * @see {@link DescribeEffectiveInstanceAssociationsCommand}
@@ -3787,7 +3788,7 @@ export interface SSM {
   paginateDescribeEffectiveInstanceAssociations(
     args: DescribeEffectiveInstanceAssociationsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeEffectiveInstanceAssociationsCommandOutput>;
+  ): ItemsPaginator<DescribeEffectiveInstanceAssociationsCommandOutput, NonNullable<DescribeEffectiveInstanceAssociationsCommandOutput["Associations"]>[number]>;
 
   /**
    * @see {@link DescribeEffectivePatchesForPatchBaselineCommand}
@@ -3798,7 +3799,7 @@ export interface SSM {
   paginateDescribeEffectivePatchesForPatchBaseline(
     args: DescribeEffectivePatchesForPatchBaselineCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeEffectivePatchesForPatchBaselineCommandOutput>;
+  ): ItemsPaginator<DescribeEffectivePatchesForPatchBaselineCommandOutput, NonNullable<DescribeEffectivePatchesForPatchBaselineCommandOutput["EffectivePatches"]>[number]>;
 
   /**
    * @see {@link DescribeInstanceAssociationsStatusCommand}
@@ -3809,7 +3810,7 @@ export interface SSM {
   paginateDescribeInstanceAssociationsStatus(
     args: DescribeInstanceAssociationsStatusCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeInstanceAssociationsStatusCommandOutput>;
+  ): ItemsPaginator<DescribeInstanceAssociationsStatusCommandOutput, NonNullable<DescribeInstanceAssociationsStatusCommandOutput["InstanceAssociationStatusInfos"]>[number]>;
 
   /**
    * @see {@link DescribeInstanceInformationCommand}
@@ -3820,7 +3821,7 @@ export interface SSM {
   paginateDescribeInstanceInformation(
     args?: DescribeInstanceInformationCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeInstanceInformationCommandOutput>;
+  ): ItemsPaginator<DescribeInstanceInformationCommandOutput, NonNullable<DescribeInstanceInformationCommandOutput["InstanceInformationList"]>[number]>;
 
   /**
    * @see {@link DescribeInstancePatchesCommand}
@@ -3831,7 +3832,7 @@ export interface SSM {
   paginateDescribeInstancePatches(
     args: DescribeInstancePatchesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeInstancePatchesCommandOutput>;
+  ): ItemsPaginator<DescribeInstancePatchesCommandOutput, NonNullable<DescribeInstancePatchesCommandOutput["Patches"]>[number]>;
 
   /**
    * @see {@link DescribeInstancePatchStatesCommand}
@@ -3842,7 +3843,7 @@ export interface SSM {
   paginateDescribeInstancePatchStates(
     args: DescribeInstancePatchStatesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeInstancePatchStatesCommandOutput>;
+  ): ItemsPaginator<DescribeInstancePatchStatesCommandOutput, NonNullable<DescribeInstancePatchStatesCommandOutput["InstancePatchStates"]>[number]>;
 
   /**
    * @see {@link DescribeInstancePatchStatesForPatchGroupCommand}
@@ -3853,7 +3854,7 @@ export interface SSM {
   paginateDescribeInstancePatchStatesForPatchGroup(
     args: DescribeInstancePatchStatesForPatchGroupCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeInstancePatchStatesForPatchGroupCommandOutput>;
+  ): ItemsPaginator<DescribeInstancePatchStatesForPatchGroupCommandOutput, NonNullable<DescribeInstancePatchStatesForPatchGroupCommandOutput["InstancePatchStates"]>[number]>;
 
   /**
    * @see {@link DescribeInstancePropertiesCommand}
@@ -3864,7 +3865,7 @@ export interface SSM {
   paginateDescribeInstanceProperties(
     args?: DescribeInstancePropertiesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeInstancePropertiesCommandOutput>;
+  ): ItemsPaginator<DescribeInstancePropertiesCommandOutput, NonNullable<DescribeInstancePropertiesCommandOutput["InstanceProperties"]>[number]>;
 
   /**
    * @see {@link DescribeInventoryDeletionsCommand}
@@ -3875,7 +3876,7 @@ export interface SSM {
   paginateDescribeInventoryDeletions(
     args?: DescribeInventoryDeletionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeInventoryDeletionsCommandOutput>;
+  ): ItemsPaginator<DescribeInventoryDeletionsCommandOutput, NonNullable<DescribeInventoryDeletionsCommandOutput["InventoryDeletions"]>[number]>;
 
   /**
    * @see {@link DescribeMaintenanceWindowExecutionsCommand}
@@ -3886,7 +3887,7 @@ export interface SSM {
   paginateDescribeMaintenanceWindowExecutions(
     args: DescribeMaintenanceWindowExecutionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeMaintenanceWindowExecutionsCommandOutput>;
+  ): ItemsPaginator<DescribeMaintenanceWindowExecutionsCommandOutput, NonNullable<DescribeMaintenanceWindowExecutionsCommandOutput["WindowExecutions"]>[number]>;
 
   /**
    * @see {@link DescribeMaintenanceWindowExecutionTaskInvocationsCommand}
@@ -3897,7 +3898,7 @@ export interface SSM {
   paginateDescribeMaintenanceWindowExecutionTaskInvocations(
     args: DescribeMaintenanceWindowExecutionTaskInvocationsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeMaintenanceWindowExecutionTaskInvocationsCommandOutput>;
+  ): ItemsPaginator<DescribeMaintenanceWindowExecutionTaskInvocationsCommandOutput, NonNullable<DescribeMaintenanceWindowExecutionTaskInvocationsCommandOutput["WindowExecutionTaskInvocationIdentities"]>[number]>;
 
   /**
    * @see {@link DescribeMaintenanceWindowExecutionTasksCommand}
@@ -3908,7 +3909,7 @@ export interface SSM {
   paginateDescribeMaintenanceWindowExecutionTasks(
     args: DescribeMaintenanceWindowExecutionTasksCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeMaintenanceWindowExecutionTasksCommandOutput>;
+  ): ItemsPaginator<DescribeMaintenanceWindowExecutionTasksCommandOutput, NonNullable<DescribeMaintenanceWindowExecutionTasksCommandOutput["WindowExecutionTaskIdentities"]>[number]>;
 
   /**
    * @see {@link DescribeMaintenanceWindowsCommand}
@@ -3919,7 +3920,7 @@ export interface SSM {
   paginateDescribeMaintenanceWindows(
     args?: DescribeMaintenanceWindowsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeMaintenanceWindowsCommandOutput>;
+  ): ItemsPaginator<DescribeMaintenanceWindowsCommandOutput, NonNullable<DescribeMaintenanceWindowsCommandOutput["WindowIdentities"]>[number]>;
 
   /**
    * @see {@link DescribeMaintenanceWindowScheduleCommand}
@@ -3930,7 +3931,7 @@ export interface SSM {
   paginateDescribeMaintenanceWindowSchedule(
     args?: DescribeMaintenanceWindowScheduleCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeMaintenanceWindowScheduleCommandOutput>;
+  ): ItemsPaginator<DescribeMaintenanceWindowScheduleCommandOutput, NonNullable<DescribeMaintenanceWindowScheduleCommandOutput["ScheduledWindowExecutions"]>[number]>;
 
   /**
    * @see {@link DescribeMaintenanceWindowsForTargetCommand}
@@ -3941,7 +3942,7 @@ export interface SSM {
   paginateDescribeMaintenanceWindowsForTarget(
     args: DescribeMaintenanceWindowsForTargetCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeMaintenanceWindowsForTargetCommandOutput>;
+  ): ItemsPaginator<DescribeMaintenanceWindowsForTargetCommandOutput, NonNullable<DescribeMaintenanceWindowsForTargetCommandOutput["WindowIdentities"]>[number]>;
 
   /**
    * @see {@link DescribeMaintenanceWindowTargetsCommand}
@@ -3952,7 +3953,7 @@ export interface SSM {
   paginateDescribeMaintenanceWindowTargets(
     args: DescribeMaintenanceWindowTargetsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeMaintenanceWindowTargetsCommandOutput>;
+  ): ItemsPaginator<DescribeMaintenanceWindowTargetsCommandOutput, NonNullable<DescribeMaintenanceWindowTargetsCommandOutput["Targets"]>[number]>;
 
   /**
    * @see {@link DescribeMaintenanceWindowTasksCommand}
@@ -3963,7 +3964,7 @@ export interface SSM {
   paginateDescribeMaintenanceWindowTasks(
     args: DescribeMaintenanceWindowTasksCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeMaintenanceWindowTasksCommandOutput>;
+  ): ItemsPaginator<DescribeMaintenanceWindowTasksCommandOutput, NonNullable<DescribeMaintenanceWindowTasksCommandOutput["Tasks"]>[number]>;
 
   /**
    * @see {@link DescribeOpsItemsCommand}
@@ -3974,7 +3975,7 @@ export interface SSM {
   paginateDescribeOpsItems(
     args?: DescribeOpsItemsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeOpsItemsCommandOutput>;
+  ): ItemsPaginator<DescribeOpsItemsCommandOutput, NonNullable<DescribeOpsItemsCommandOutput["OpsItemSummaries"]>[number]>;
 
   /**
    * @see {@link DescribeParametersCommand}
@@ -3996,7 +3997,7 @@ export interface SSM {
   paginateDescribePatchBaselines(
     args?: DescribePatchBaselinesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribePatchBaselinesCommandOutput>;
+  ): ItemsPaginator<DescribePatchBaselinesCommandOutput, NonNullable<DescribePatchBaselinesCommandOutput["BaselineIdentities"]>[number]>;
 
   /**
    * @see {@link DescribePatchGroupsCommand}
@@ -4007,7 +4008,7 @@ export interface SSM {
   paginateDescribePatchGroups(
     args?: DescribePatchGroupsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribePatchGroupsCommandOutput>;
+  ): ItemsPaginator<DescribePatchGroupsCommandOutput, NonNullable<DescribePatchGroupsCommandOutput["Mappings"]>[number]>;
 
   /**
    * @see {@link DescribePatchPropertiesCommand}
@@ -4018,7 +4019,7 @@ export interface SSM {
   paginateDescribePatchProperties(
     args: DescribePatchPropertiesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribePatchPropertiesCommandOutput>;
+  ): ItemsPaginator<DescribePatchPropertiesCommandOutput, NonNullable<DescribePatchPropertiesCommandOutput["Properties"]>[number]>;
 
   /**
    * @see {@link DescribeSessionsCommand}
@@ -4029,7 +4030,7 @@ export interface SSM {
   paginateDescribeSessions(
     args: DescribeSessionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeSessionsCommandOutput>;
+  ): ItemsPaginator<DescribeSessionsCommandOutput, NonNullable<DescribeSessionsCommandOutput["Sessions"]>[number]>;
 
   /**
    * @see {@link GetInventoryCommand}
@@ -4040,7 +4041,7 @@ export interface SSM {
   paginateGetInventory(
     args?: GetInventoryCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<GetInventoryCommandOutput>;
+  ): ItemsPaginator<GetInventoryCommandOutput, NonNullable<GetInventoryCommandOutput["Entities"]>[number]>;
 
   /**
    * @see {@link GetInventorySchemaCommand}
@@ -4051,7 +4052,7 @@ export interface SSM {
   paginateGetInventorySchema(
     args?: GetInventorySchemaCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<GetInventorySchemaCommandOutput>;
+  ): ItemsPaginator<GetInventorySchemaCommandOutput, NonNullable<GetInventorySchemaCommandOutput["Schemas"]>[number]>;
 
   /**
    * @see {@link GetOpsSummaryCommand}
@@ -4062,7 +4063,7 @@ export interface SSM {
   paginateGetOpsSummary(
     args?: GetOpsSummaryCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<GetOpsSummaryCommandOutput>;
+  ): ItemsPaginator<GetOpsSummaryCommandOutput, NonNullable<GetOpsSummaryCommandOutput["Entities"]>[number]>;
 
   /**
    * @see {@link GetParameterHistoryCommand}
@@ -4095,7 +4096,7 @@ export interface SSM {
   paginateGetResourcePolicies(
     args: GetResourcePoliciesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<GetResourcePoliciesCommandOutput>;
+  ): ItemsPaginator<GetResourcePoliciesCommandOutput, NonNullable<GetResourcePoliciesCommandOutput["Policies"]>[number]>;
 
   /**
    * @see {@link ListAssociationsCommand}
@@ -4106,7 +4107,7 @@ export interface SSM {
   paginateListAssociations(
     args?: ListAssociationsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListAssociationsCommandOutput>;
+  ): ItemsPaginator<ListAssociationsCommandOutput, NonNullable<ListAssociationsCommandOutput["Associations"]>[number]>;
 
   /**
    * @see {@link ListAssociationVersionsCommand}
@@ -4117,7 +4118,7 @@ export interface SSM {
   paginateListAssociationVersions(
     args: ListAssociationVersionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListAssociationVersionsCommandOutput>;
+  ): ItemsPaginator<ListAssociationVersionsCommandOutput, NonNullable<ListAssociationVersionsCommandOutput["AssociationVersions"]>[number]>;
 
   /**
    * @see {@link ListCloudConnectorsCommand}
@@ -4128,7 +4129,7 @@ export interface SSM {
   paginateListCloudConnectors(
     args?: ListCloudConnectorsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListCloudConnectorsCommandOutput>;
+  ): ItemsPaginator<ListCloudConnectorsCommandOutput, NonNullable<ListCloudConnectorsCommandOutput["CloudConnectors"]>[number]>;
 
   /**
    * @see {@link ListCommandInvocationsCommand}
@@ -4139,7 +4140,7 @@ export interface SSM {
   paginateListCommandInvocations(
     args?: ListCommandInvocationsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListCommandInvocationsCommandOutput>;
+  ): ItemsPaginator<ListCommandInvocationsCommandOutput, NonNullable<ListCommandInvocationsCommandOutput["CommandInvocations"]>[number]>;
 
   /**
    * @see {@link ListCommandsCommand}
@@ -4150,7 +4151,7 @@ export interface SSM {
   paginateListCommands(
     args?: ListCommandsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListCommandsCommandOutput>;
+  ): ItemsPaginator<ListCommandsCommandOutput, NonNullable<ListCommandsCommandOutput["Commands"]>[number]>;
 
   /**
    * @see {@link ListComplianceItemsCommand}
@@ -4161,7 +4162,7 @@ export interface SSM {
   paginateListComplianceItems(
     args?: ListComplianceItemsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListComplianceItemsCommandOutput>;
+  ): ItemsPaginator<ListComplianceItemsCommandOutput, NonNullable<ListComplianceItemsCommandOutput["ComplianceItems"]>[number]>;
 
   /**
    * @see {@link ListComplianceSummariesCommand}
@@ -4172,7 +4173,7 @@ export interface SSM {
   paginateListComplianceSummaries(
     args?: ListComplianceSummariesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListComplianceSummariesCommandOutput>;
+  ): ItemsPaginator<ListComplianceSummariesCommandOutput, NonNullable<ListComplianceSummariesCommandOutput["ComplianceSummaryItems"]>[number]>;
 
   /**
    * @see {@link ListDocumentsCommand}
@@ -4183,7 +4184,7 @@ export interface SSM {
   paginateListDocuments(
     args?: ListDocumentsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListDocumentsCommandOutput>;
+  ): ItemsPaginator<ListDocumentsCommandOutput, NonNullable<ListDocumentsCommandOutput["DocumentIdentifiers"]>[number]>;
 
   /**
    * @see {@link ListDocumentVersionsCommand}
@@ -4194,7 +4195,7 @@ export interface SSM {
   paginateListDocumentVersions(
     args: ListDocumentVersionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListDocumentVersionsCommandOutput>;
+  ): ItemsPaginator<ListDocumentVersionsCommandOutput, NonNullable<ListDocumentVersionsCommandOutput["DocumentVersions"]>[number]>;
 
   /**
    * @see {@link ListNodesCommand}
@@ -4205,7 +4206,7 @@ export interface SSM {
   paginateListNodes(
     args?: ListNodesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListNodesCommandOutput>;
+  ): ItemsPaginator<ListNodesCommandOutput, NonNullable<ListNodesCommandOutput["Nodes"]>[number]>;
 
   /**
    * @see {@link ListNodesSummaryCommand}
@@ -4216,7 +4217,7 @@ export interface SSM {
   paginateListNodesSummary(
     args: ListNodesSummaryCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListNodesSummaryCommandOutput>;
+  ): ItemsPaginator<ListNodesSummaryCommandOutput, NonNullable<ListNodesSummaryCommandOutput["Summary"]>[number]>;
 
   /**
    * @see {@link ListOpsItemEventsCommand}
@@ -4227,7 +4228,7 @@ export interface SSM {
   paginateListOpsItemEvents(
     args?: ListOpsItemEventsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListOpsItemEventsCommandOutput>;
+  ): ItemsPaginator<ListOpsItemEventsCommandOutput, NonNullable<ListOpsItemEventsCommandOutput["Summaries"]>[number]>;
 
   /**
    * @see {@link ListOpsItemRelatedItemsCommand}
@@ -4238,7 +4239,7 @@ export interface SSM {
   paginateListOpsItemRelatedItems(
     args?: ListOpsItemRelatedItemsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListOpsItemRelatedItemsCommandOutput>;
+  ): ItemsPaginator<ListOpsItemRelatedItemsCommandOutput, NonNullable<ListOpsItemRelatedItemsCommandOutput["Summaries"]>[number]>;
 
   /**
    * @see {@link ListOpsMetadataCommand}
@@ -4249,7 +4250,7 @@ export interface SSM {
   paginateListOpsMetadata(
     args?: ListOpsMetadataCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListOpsMetadataCommandOutput>;
+  ): ItemsPaginator<ListOpsMetadataCommandOutput, NonNullable<ListOpsMetadataCommandOutput["OpsMetadataList"]>[number]>;
 
   /**
    * @see {@link ListResourceComplianceSummariesCommand}
@@ -4260,7 +4261,7 @@ export interface SSM {
   paginateListResourceComplianceSummaries(
     args?: ListResourceComplianceSummariesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListResourceComplianceSummariesCommandOutput>;
+  ): ItemsPaginator<ListResourceComplianceSummariesCommandOutput, NonNullable<ListResourceComplianceSummariesCommandOutput["ResourceComplianceSummaryItems"]>[number]>;
 
   /**
    * @see {@link ListResourceDataSyncCommand}
@@ -4271,7 +4272,7 @@ export interface SSM {
   paginateListResourceDataSync(
     args?: ListResourceDataSyncCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListResourceDataSyncCommandOutput>;
+  ): ItemsPaginator<ListResourceDataSyncCommandOutput, NonNullable<ListResourceDataSyncCommandOutput["ResourceDataSyncItems"]>[number]>;
 
   /**
    * @see {@link ValidateCloudConnectorCommand}
@@ -4282,7 +4283,7 @@ export interface SSM {
   paginateValidateCloudConnector(
     args: ValidateCloudConnectorCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ValidateCloudConnectorCommandOutput>;
+  ): ItemsPaginator<ValidateCloudConnectorCommandOutput, NonNullable<ValidateCloudConnectorCommandOutput["ValidationFindings"]>[number]>;
 
   /**
    * @see {@link GetCommandInvocationCommand}

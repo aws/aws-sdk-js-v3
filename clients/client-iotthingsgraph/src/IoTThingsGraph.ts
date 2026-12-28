@@ -2,9 +2,9 @@
 import { createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
-  Paginator,
 } from "@smithy/types";
 
 import {
@@ -866,7 +866,7 @@ export interface IoTThingsGraph {
   paginateGetFlowTemplateRevisions(
     args: GetFlowTemplateRevisionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<GetFlowTemplateRevisionsCommandOutput>;
+  ): ItemsPaginator<GetFlowTemplateRevisionsCommandOutput, NonNullable<GetFlowTemplateRevisionsCommandOutput["summaries"]>[number]>;
 
   /**
    * @see {@link GetSystemTemplateRevisionsCommand}
@@ -877,7 +877,7 @@ export interface IoTThingsGraph {
   paginateGetSystemTemplateRevisions(
     args: GetSystemTemplateRevisionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<GetSystemTemplateRevisionsCommandOutput>;
+  ): ItemsPaginator<GetSystemTemplateRevisionsCommandOutput, NonNullable<GetSystemTemplateRevisionsCommandOutput["summaries"]>[number]>;
 
   /**
    * @see {@link ListFlowExecutionMessagesCommand}
@@ -888,7 +888,7 @@ export interface IoTThingsGraph {
   paginateListFlowExecutionMessages(
     args: ListFlowExecutionMessagesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListFlowExecutionMessagesCommandOutput>;
+  ): ItemsPaginator<ListFlowExecutionMessagesCommandOutput, NonNullable<ListFlowExecutionMessagesCommandOutput["messages"]>[number]>;
 
   /**
    * @see {@link ListTagsForResourceCommand}
@@ -899,7 +899,7 @@ export interface IoTThingsGraph {
   paginateListTagsForResource(
     args: ListTagsForResourceCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListTagsForResourceCommandOutput>;
+  ): ItemsPaginator<ListTagsForResourceCommandOutput, NonNullable<ListTagsForResourceCommandOutput["tags"]>[number]>;
 
   /**
    * @see {@link SearchEntitiesCommand}
@@ -910,7 +910,7 @@ export interface IoTThingsGraph {
   paginateSearchEntities(
     args: SearchEntitiesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<SearchEntitiesCommandOutput>;
+  ): ItemsPaginator<SearchEntitiesCommandOutput, NonNullable<SearchEntitiesCommandOutput["descriptions"]>[number]>;
 
   /**
    * @see {@link SearchFlowExecutionsCommand}
@@ -921,7 +921,7 @@ export interface IoTThingsGraph {
   paginateSearchFlowExecutions(
     args: SearchFlowExecutionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<SearchFlowExecutionsCommandOutput>;
+  ): ItemsPaginator<SearchFlowExecutionsCommandOutput, NonNullable<SearchFlowExecutionsCommandOutput["summaries"]>[number]>;
 
   /**
    * @see {@link SearchFlowTemplatesCommand}
@@ -932,7 +932,7 @@ export interface IoTThingsGraph {
   paginateSearchFlowTemplates(
     args?: SearchFlowTemplatesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<SearchFlowTemplatesCommandOutput>;
+  ): ItemsPaginator<SearchFlowTemplatesCommandOutput, NonNullable<SearchFlowTemplatesCommandOutput["summaries"]>[number]>;
 
   /**
    * @see {@link SearchSystemInstancesCommand}
@@ -943,7 +943,7 @@ export interface IoTThingsGraph {
   paginateSearchSystemInstances(
     args?: SearchSystemInstancesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<SearchSystemInstancesCommandOutput>;
+  ): ItemsPaginator<SearchSystemInstancesCommandOutput, NonNullable<SearchSystemInstancesCommandOutput["summaries"]>[number]>;
 
   /**
    * @see {@link SearchSystemTemplatesCommand}
@@ -954,7 +954,7 @@ export interface IoTThingsGraph {
   paginateSearchSystemTemplates(
     args?: SearchSystemTemplatesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<SearchSystemTemplatesCommandOutput>;
+  ): ItemsPaginator<SearchSystemTemplatesCommandOutput, NonNullable<SearchSystemTemplatesCommandOutput["summaries"]>[number]>;
 
   /**
    * @see {@link SearchThingsCommand}
@@ -965,7 +965,7 @@ export interface IoTThingsGraph {
   paginateSearchThings(
     args: SearchThingsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<SearchThingsCommandOutput>;
+  ): ItemsPaginator<SearchThingsCommandOutput, NonNullable<SearchThingsCommandOutput["things"]>[number]>;
 }
 
 /**

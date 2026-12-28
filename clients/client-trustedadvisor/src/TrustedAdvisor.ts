@@ -2,9 +2,9 @@
 import { createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
-  Paginator,
 } from "@smithy/types";
 
 import {
@@ -328,7 +328,7 @@ export interface TrustedAdvisor {
   paginateListChecks(
     args?: ListChecksCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListChecksCommandOutput>;
+  ): ItemsPaginator<ListChecksCommandOutput, NonNullable<ListChecksCommandOutput["checkSummaries"]>[number]>;
 
   /**
    * @see {@link ListOrganizationRecommendationAccountsCommand}
@@ -339,7 +339,7 @@ export interface TrustedAdvisor {
   paginateListOrganizationRecommendationAccounts(
     args: ListOrganizationRecommendationAccountsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListOrganizationRecommendationAccountsCommandOutput>;
+  ): ItemsPaginator<ListOrganizationRecommendationAccountsCommandOutput, NonNullable<ListOrganizationRecommendationAccountsCommandOutput["accountRecommendationLifecycleSummaries"]>[number]>;
 
   /**
    * @see {@link ListOrganizationRecommendationResourcesCommand}
@@ -350,7 +350,7 @@ export interface TrustedAdvisor {
   paginateListOrganizationRecommendationResources(
     args: ListOrganizationRecommendationResourcesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListOrganizationRecommendationResourcesCommandOutput>;
+  ): ItemsPaginator<ListOrganizationRecommendationResourcesCommandOutput, NonNullable<ListOrganizationRecommendationResourcesCommandOutput["organizationRecommendationResourceSummaries"]>[number]>;
 
   /**
    * @see {@link ListOrganizationRecommendationsCommand}
@@ -361,7 +361,7 @@ export interface TrustedAdvisor {
   paginateListOrganizationRecommendations(
     args?: ListOrganizationRecommendationsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListOrganizationRecommendationsCommandOutput>;
+  ): ItemsPaginator<ListOrganizationRecommendationsCommandOutput, NonNullable<ListOrganizationRecommendationsCommandOutput["organizationRecommendationSummaries"]>[number]>;
 
   /**
    * @see {@link ListRecommendationResourcesCommand}
@@ -372,7 +372,7 @@ export interface TrustedAdvisor {
   paginateListRecommendationResources(
     args: ListRecommendationResourcesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListRecommendationResourcesCommandOutput>;
+  ): ItemsPaginator<ListRecommendationResourcesCommandOutput, NonNullable<ListRecommendationResourcesCommandOutput["recommendationResourceSummaries"]>[number]>;
 
   /**
    * @see {@link ListRecommendationsCommand}
@@ -383,7 +383,7 @@ export interface TrustedAdvisor {
   paginateListRecommendations(
     args?: ListRecommendationsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListRecommendationsCommandOutput>;
+  ): ItemsPaginator<ListRecommendationsCommandOutput, NonNullable<ListRecommendationsCommandOutput["recommendationSummaries"]>[number]>;
 
   /**
    * @see {@link ListRecommendationsForResourceCommand}
@@ -394,7 +394,7 @@ export interface TrustedAdvisor {
   paginateListRecommendationsForResource(
     args: ListRecommendationsForResourceCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListRecommendationsForResourceCommandOutput>;
+  ): ItemsPaginator<ListRecommendationsForResourceCommandOutput, NonNullable<ListRecommendationsForResourceCommandOutput["recommendationForResourceSummaries"]>[number]>;
 }
 
 /**

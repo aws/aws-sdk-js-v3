@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   DescribeGlobalClustersCommand,
@@ -17,8 +17,9 @@ export const paginateDescribeGlobalClusters: (
   config: NeptunePaginationConfiguration,
   input: DescribeGlobalClustersCommandInput,
   ...rest: any[]
-) => Paginator<DescribeGlobalClustersCommandOutput> = createPaginator<
+) => ItemsPaginator<DescribeGlobalClustersCommandOutput, NonNullable<DescribeGlobalClustersCommandOutput["GlobalClusters"]>[number]> = createPaginator<
   NeptunePaginationConfiguration,
   DescribeGlobalClustersCommandInput,
-  DescribeGlobalClustersCommandOutput
->(NeptuneClient, DescribeGlobalClustersCommand, "Marker", "Marker", "MaxRecords");
+  DescribeGlobalClustersCommandOutput,
+  NonNullable<DescribeGlobalClustersCommandOutput["GlobalClusters"]>[number]
+>(NeptuneClient, DescribeGlobalClustersCommand, "Marker", "Marker", "MaxRecords", "GlobalClusters");

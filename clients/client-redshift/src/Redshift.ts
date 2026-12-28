@@ -2,9 +2,9 @@
 import { type WaiterResult, createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
-  Paginator,
   WaiterConfiguration,
 } from "@smithy/types";
 
@@ -3521,7 +3521,7 @@ export interface Redshift {
   paginateDescribeClusterDbRevisions(
     args?: DescribeClusterDbRevisionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeClusterDbRevisionsCommandOutput>;
+  ): ItemsPaginator<DescribeClusterDbRevisionsCommandOutput, NonNullable<DescribeClusterDbRevisionsCommandOutput["ClusterDbRevisions"]>[number]>;
 
   /**
    * @see {@link DescribeClusterParameterGroupsCommand}
@@ -3532,7 +3532,7 @@ export interface Redshift {
   paginateDescribeClusterParameterGroups(
     args?: DescribeClusterParameterGroupsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeClusterParameterGroupsCommandOutput>;
+  ): ItemsPaginator<DescribeClusterParameterGroupsCommandOutput, NonNullable<DescribeClusterParameterGroupsCommandOutput["ParameterGroups"]>[number]>;
 
   /**
    * @see {@link DescribeClusterParametersCommand}
@@ -3543,7 +3543,7 @@ export interface Redshift {
   paginateDescribeClusterParameters(
     args: DescribeClusterParametersCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeClusterParametersCommandOutput>;
+  ): ItemsPaginator<DescribeClusterParametersCommandOutput, NonNullable<DescribeClusterParametersCommandOutput["Parameters"]>[number]>;
 
   /**
    * @see {@link DescribeClustersCommand}
@@ -3554,7 +3554,7 @@ export interface Redshift {
   paginateDescribeClusters(
     args?: DescribeClustersCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeClustersCommandOutput>;
+  ): ItemsPaginator<DescribeClustersCommandOutput, NonNullable<DescribeClustersCommandOutput["Clusters"]>[number]>;
 
   /**
    * @see {@link DescribeClusterSecurityGroupsCommand}
@@ -3565,7 +3565,7 @@ export interface Redshift {
   paginateDescribeClusterSecurityGroups(
     args?: DescribeClusterSecurityGroupsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeClusterSecurityGroupsCommandOutput>;
+  ): ItemsPaginator<DescribeClusterSecurityGroupsCommandOutput, NonNullable<DescribeClusterSecurityGroupsCommandOutput["ClusterSecurityGroups"]>[number]>;
 
   /**
    * @see {@link DescribeClusterSnapshotsCommand}
@@ -3576,7 +3576,7 @@ export interface Redshift {
   paginateDescribeClusterSnapshots(
     args?: DescribeClusterSnapshotsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeClusterSnapshotsCommandOutput>;
+  ): ItemsPaginator<DescribeClusterSnapshotsCommandOutput, NonNullable<DescribeClusterSnapshotsCommandOutput["Snapshots"]>[number]>;
 
   /**
    * @see {@link DescribeClusterSubnetGroupsCommand}
@@ -3587,7 +3587,7 @@ export interface Redshift {
   paginateDescribeClusterSubnetGroups(
     args?: DescribeClusterSubnetGroupsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeClusterSubnetGroupsCommandOutput>;
+  ): ItemsPaginator<DescribeClusterSubnetGroupsCommandOutput, NonNullable<DescribeClusterSubnetGroupsCommandOutput["ClusterSubnetGroups"]>[number]>;
 
   /**
    * @see {@link DescribeClusterTracksCommand}
@@ -3598,7 +3598,7 @@ export interface Redshift {
   paginateDescribeClusterTracks(
     args?: DescribeClusterTracksCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeClusterTracksCommandOutput>;
+  ): ItemsPaginator<DescribeClusterTracksCommandOutput, NonNullable<DescribeClusterTracksCommandOutput["MaintenanceTracks"]>[number]>;
 
   /**
    * @see {@link DescribeClusterVersionsCommand}
@@ -3609,7 +3609,7 @@ export interface Redshift {
   paginateDescribeClusterVersions(
     args?: DescribeClusterVersionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeClusterVersionsCommandOutput>;
+  ): ItemsPaginator<DescribeClusterVersionsCommandOutput, NonNullable<DescribeClusterVersionsCommandOutput["ClusterVersions"]>[number]>;
 
   /**
    * @see {@link DescribeCustomDomainAssociationsCommand}
@@ -3620,7 +3620,7 @@ export interface Redshift {
   paginateDescribeCustomDomainAssociations(
     args?: DescribeCustomDomainAssociationsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeCustomDomainAssociationsCommandOutput>;
+  ): ItemsPaginator<DescribeCustomDomainAssociationsCommandOutput, NonNullable<DescribeCustomDomainAssociationsCommandOutput["Associations"]>[number]>;
 
   /**
    * @see {@link DescribeDataSharesCommand}
@@ -3631,7 +3631,7 @@ export interface Redshift {
   paginateDescribeDataShares(
     args?: DescribeDataSharesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeDataSharesCommandOutput>;
+  ): ItemsPaginator<DescribeDataSharesCommandOutput, NonNullable<DescribeDataSharesCommandOutput["DataShares"]>[number]>;
 
   /**
    * @see {@link DescribeDataSharesForConsumerCommand}
@@ -3642,7 +3642,7 @@ export interface Redshift {
   paginateDescribeDataSharesForConsumer(
     args?: DescribeDataSharesForConsumerCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeDataSharesForConsumerCommandOutput>;
+  ): ItemsPaginator<DescribeDataSharesForConsumerCommandOutput, NonNullable<DescribeDataSharesForConsumerCommandOutput["DataShares"]>[number]>;
 
   /**
    * @see {@link DescribeDataSharesForProducerCommand}
@@ -3653,7 +3653,7 @@ export interface Redshift {
   paginateDescribeDataSharesForProducer(
     args?: DescribeDataSharesForProducerCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeDataSharesForProducerCommandOutput>;
+  ): ItemsPaginator<DescribeDataSharesForProducerCommandOutput, NonNullable<DescribeDataSharesForProducerCommandOutput["DataShares"]>[number]>;
 
   /**
    * @see {@link DescribeDefaultClusterParametersCommand}
@@ -3664,7 +3664,7 @@ export interface Redshift {
   paginateDescribeDefaultClusterParameters(
     args: DescribeDefaultClusterParametersCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeDefaultClusterParametersCommandOutput>;
+  ): ItemsPaginator<DescribeDefaultClusterParametersCommandOutput, NonNullable<NonNullable<DescribeDefaultClusterParametersCommandOutput["DefaultClusterParameters"]>["Parameters"]>[number]>;
 
   /**
    * @see {@link DescribeEndpointAccessCommand}
@@ -3675,7 +3675,7 @@ export interface Redshift {
   paginateDescribeEndpointAccess(
     args?: DescribeEndpointAccessCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeEndpointAccessCommandOutput>;
+  ): ItemsPaginator<DescribeEndpointAccessCommandOutput, NonNullable<DescribeEndpointAccessCommandOutput["EndpointAccessList"]>[number]>;
 
   /**
    * @see {@link DescribeEndpointAuthorizationCommand}
@@ -3686,7 +3686,7 @@ export interface Redshift {
   paginateDescribeEndpointAuthorization(
     args?: DescribeEndpointAuthorizationCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeEndpointAuthorizationCommandOutput>;
+  ): ItemsPaginator<DescribeEndpointAuthorizationCommandOutput, NonNullable<DescribeEndpointAuthorizationCommandOutput["EndpointAuthorizationList"]>[number]>;
 
   /**
    * @see {@link DescribeEventsCommand}
@@ -3697,7 +3697,7 @@ export interface Redshift {
   paginateDescribeEvents(
     args?: DescribeEventsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeEventsCommandOutput>;
+  ): ItemsPaginator<DescribeEventsCommandOutput, NonNullable<DescribeEventsCommandOutput["Events"]>[number]>;
 
   /**
    * @see {@link DescribeEventSubscriptionsCommand}
@@ -3708,7 +3708,7 @@ export interface Redshift {
   paginateDescribeEventSubscriptions(
     args?: DescribeEventSubscriptionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeEventSubscriptionsCommandOutput>;
+  ): ItemsPaginator<DescribeEventSubscriptionsCommandOutput, NonNullable<DescribeEventSubscriptionsCommandOutput["EventSubscriptionsList"]>[number]>;
 
   /**
    * @see {@link DescribeHsmClientCertificatesCommand}
@@ -3719,7 +3719,7 @@ export interface Redshift {
   paginateDescribeHsmClientCertificates(
     args?: DescribeHsmClientCertificatesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeHsmClientCertificatesCommandOutput>;
+  ): ItemsPaginator<DescribeHsmClientCertificatesCommandOutput, NonNullable<DescribeHsmClientCertificatesCommandOutput["HsmClientCertificates"]>[number]>;
 
   /**
    * @see {@link DescribeHsmConfigurationsCommand}
@@ -3730,7 +3730,7 @@ export interface Redshift {
   paginateDescribeHsmConfigurations(
     args?: DescribeHsmConfigurationsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeHsmConfigurationsCommandOutput>;
+  ): ItemsPaginator<DescribeHsmConfigurationsCommandOutput, NonNullable<DescribeHsmConfigurationsCommandOutput["HsmConfigurations"]>[number]>;
 
   /**
    * @see {@link DescribeInboundIntegrationsCommand}
@@ -3741,7 +3741,7 @@ export interface Redshift {
   paginateDescribeInboundIntegrations(
     args?: DescribeInboundIntegrationsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeInboundIntegrationsCommandOutput>;
+  ): ItemsPaginator<DescribeInboundIntegrationsCommandOutput, NonNullable<DescribeInboundIntegrationsCommandOutput["InboundIntegrations"]>[number]>;
 
   /**
    * @see {@link DescribeIntegrationsCommand}
@@ -3752,7 +3752,7 @@ export interface Redshift {
   paginateDescribeIntegrations(
     args?: DescribeIntegrationsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeIntegrationsCommandOutput>;
+  ): ItemsPaginator<DescribeIntegrationsCommandOutput, NonNullable<DescribeIntegrationsCommandOutput["Integrations"]>[number]>;
 
   /**
    * @see {@link DescribeNodeConfigurationOptionsCommand}
@@ -3763,7 +3763,7 @@ export interface Redshift {
   paginateDescribeNodeConfigurationOptions(
     args: DescribeNodeConfigurationOptionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeNodeConfigurationOptionsCommandOutput>;
+  ): ItemsPaginator<DescribeNodeConfigurationOptionsCommandOutput, NonNullable<DescribeNodeConfigurationOptionsCommandOutput["NodeConfigurationOptionList"]>[number]>;
 
   /**
    * @see {@link DescribeOrderableClusterOptionsCommand}
@@ -3774,7 +3774,7 @@ export interface Redshift {
   paginateDescribeOrderableClusterOptions(
     args?: DescribeOrderableClusterOptionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeOrderableClusterOptionsCommandOutput>;
+  ): ItemsPaginator<DescribeOrderableClusterOptionsCommandOutput, NonNullable<DescribeOrderableClusterOptionsCommandOutput["OrderableClusterOptions"]>[number]>;
 
   /**
    * @see {@link DescribeQev2IdcApplicationsCommand}
@@ -3785,7 +3785,7 @@ export interface Redshift {
   paginateDescribeQev2IdcApplications(
     args?: DescribeQev2IdcApplicationsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeQev2IdcApplicationsCommandOutput>;
+  ): ItemsPaginator<DescribeQev2IdcApplicationsCommandOutput, NonNullable<DescribeQev2IdcApplicationsCommandOutput["Qev2IdcApplications"]>[number]>;
 
   /**
    * @see {@link DescribeRedshiftIdcApplicationsCommand}
@@ -3796,7 +3796,7 @@ export interface Redshift {
   paginateDescribeRedshiftIdcApplications(
     args?: DescribeRedshiftIdcApplicationsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeRedshiftIdcApplicationsCommandOutput>;
+  ): ItemsPaginator<DescribeRedshiftIdcApplicationsCommandOutput, NonNullable<DescribeRedshiftIdcApplicationsCommandOutput["RedshiftIdcApplications"]>[number]>;
 
   /**
    * @see {@link DescribeReservedNodeExchangeStatusCommand}
@@ -3807,7 +3807,7 @@ export interface Redshift {
   paginateDescribeReservedNodeExchangeStatus(
     args?: DescribeReservedNodeExchangeStatusCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeReservedNodeExchangeStatusCommandOutput>;
+  ): ItemsPaginator<DescribeReservedNodeExchangeStatusCommandOutput, NonNullable<DescribeReservedNodeExchangeStatusCommandOutput["ReservedNodeExchangeStatusDetails"]>[number]>;
 
   /**
    * @see {@link DescribeReservedNodeOfferingsCommand}
@@ -3818,7 +3818,7 @@ export interface Redshift {
   paginateDescribeReservedNodeOfferings(
     args?: DescribeReservedNodeOfferingsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeReservedNodeOfferingsCommandOutput>;
+  ): ItemsPaginator<DescribeReservedNodeOfferingsCommandOutput, NonNullable<DescribeReservedNodeOfferingsCommandOutput["ReservedNodeOfferings"]>[number]>;
 
   /**
    * @see {@link DescribeReservedNodesCommand}
@@ -3829,7 +3829,7 @@ export interface Redshift {
   paginateDescribeReservedNodes(
     args?: DescribeReservedNodesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeReservedNodesCommandOutput>;
+  ): ItemsPaginator<DescribeReservedNodesCommandOutput, NonNullable<DescribeReservedNodesCommandOutput["ReservedNodes"]>[number]>;
 
   /**
    * @see {@link DescribeScheduledActionsCommand}
@@ -3840,7 +3840,7 @@ export interface Redshift {
   paginateDescribeScheduledActions(
     args?: DescribeScheduledActionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeScheduledActionsCommandOutput>;
+  ): ItemsPaginator<DescribeScheduledActionsCommandOutput, NonNullable<DescribeScheduledActionsCommandOutput["ScheduledActions"]>[number]>;
 
   /**
    * @see {@link DescribeSnapshotCopyGrantsCommand}
@@ -3851,7 +3851,7 @@ export interface Redshift {
   paginateDescribeSnapshotCopyGrants(
     args?: DescribeSnapshotCopyGrantsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeSnapshotCopyGrantsCommandOutput>;
+  ): ItemsPaginator<DescribeSnapshotCopyGrantsCommandOutput, NonNullable<DescribeSnapshotCopyGrantsCommandOutput["SnapshotCopyGrants"]>[number]>;
 
   /**
    * @see {@link DescribeSnapshotSchedulesCommand}
@@ -3862,7 +3862,7 @@ export interface Redshift {
   paginateDescribeSnapshotSchedules(
     args?: DescribeSnapshotSchedulesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeSnapshotSchedulesCommandOutput>;
+  ): ItemsPaginator<DescribeSnapshotSchedulesCommandOutput, NonNullable<DescribeSnapshotSchedulesCommandOutput["SnapshotSchedules"]>[number]>;
 
   /**
    * @see {@link DescribeTableRestoreStatusCommand}
@@ -3873,7 +3873,7 @@ export interface Redshift {
   paginateDescribeTableRestoreStatus(
     args?: DescribeTableRestoreStatusCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeTableRestoreStatusCommandOutput>;
+  ): ItemsPaginator<DescribeTableRestoreStatusCommandOutput, NonNullable<DescribeTableRestoreStatusCommandOutput["TableRestoreStatusDetails"]>[number]>;
 
   /**
    * @see {@link DescribeTagsCommand}
@@ -3884,7 +3884,7 @@ export interface Redshift {
   paginateDescribeTags(
     args?: DescribeTagsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeTagsCommandOutput>;
+  ): ItemsPaginator<DescribeTagsCommandOutput, NonNullable<DescribeTagsCommandOutput["TaggedResources"]>[number]>;
 
   /**
    * @see {@link DescribeUsageLimitsCommand}
@@ -3895,7 +3895,7 @@ export interface Redshift {
   paginateDescribeUsageLimits(
     args?: DescribeUsageLimitsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeUsageLimitsCommandOutput>;
+  ): ItemsPaginator<DescribeUsageLimitsCommandOutput, NonNullable<DescribeUsageLimitsCommandOutput["UsageLimits"]>[number]>;
 
   /**
    * @see {@link GetReservedNodeExchangeConfigurationOptionsCommand}
@@ -3906,7 +3906,7 @@ export interface Redshift {
   paginateGetReservedNodeExchangeConfigurationOptions(
     args: GetReservedNodeExchangeConfigurationOptionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<GetReservedNodeExchangeConfigurationOptionsCommandOutput>;
+  ): ItemsPaginator<GetReservedNodeExchangeConfigurationOptionsCommandOutput, NonNullable<GetReservedNodeExchangeConfigurationOptionsCommandOutput["ReservedNodeConfigurationOptionList"]>[number]>;
 
   /**
    * @see {@link GetReservedNodeExchangeOfferingsCommand}
@@ -3917,7 +3917,7 @@ export interface Redshift {
   paginateGetReservedNodeExchangeOfferings(
     args: GetReservedNodeExchangeOfferingsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<GetReservedNodeExchangeOfferingsCommandOutput>;
+  ): ItemsPaginator<GetReservedNodeExchangeOfferingsCommandOutput, NonNullable<GetReservedNodeExchangeOfferingsCommandOutput["ReservedNodeOfferings"]>[number]>;
 
   /**
    * @see {@link ListRecommendationsCommand}
@@ -3928,7 +3928,7 @@ export interface Redshift {
   paginateListRecommendations(
     args?: ListRecommendationsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListRecommendationsCommandOutput>;
+  ): ItemsPaginator<ListRecommendationsCommandOutput, NonNullable<ListRecommendationsCommandOutput["Recommendations"]>[number]>;
 
   /**
    * @see {@link DescribeClustersCommand}

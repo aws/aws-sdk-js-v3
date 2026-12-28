@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import { ListRoutesCommand, ListRoutesCommandInput, ListRoutesCommandOutput } from "../commands/ListRoutesCommand";
 import { MigrationHubRefactorSpacesClient } from "../MigrationHubRefactorSpacesClient";
@@ -13,8 +13,9 @@ export const paginateListRoutes: (
   config: MigrationHubRefactorSpacesPaginationConfiguration,
   input: ListRoutesCommandInput,
   ...rest: any[]
-) => Paginator<ListRoutesCommandOutput> = createPaginator<
+) => ItemsPaginator<ListRoutesCommandOutput, NonNullable<ListRoutesCommandOutput["RouteSummaryList"]>[number]> = createPaginator<
   MigrationHubRefactorSpacesPaginationConfiguration,
   ListRoutesCommandInput,
-  ListRoutesCommandOutput
->(MigrationHubRefactorSpacesClient, ListRoutesCommand, "NextToken", "NextToken", "MaxResults");
+  ListRoutesCommandOutput,
+  NonNullable<ListRoutesCommandOutput["RouteSummaryList"]>[number]
+>(MigrationHubRefactorSpacesClient, ListRoutesCommand, "NextToken", "NextToken", "MaxResults", "RouteSummaryList");

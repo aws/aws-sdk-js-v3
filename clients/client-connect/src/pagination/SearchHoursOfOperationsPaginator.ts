@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   SearchHoursOfOperationsCommand,
@@ -17,8 +17,9 @@ export const paginateSearchHoursOfOperations: (
   config: ConnectPaginationConfiguration,
   input: SearchHoursOfOperationsCommandInput,
   ...rest: any[]
-) => Paginator<SearchHoursOfOperationsCommandOutput> = createPaginator<
+) => ItemsPaginator<SearchHoursOfOperationsCommandOutput, NonNullable<SearchHoursOfOperationsCommandOutput["HoursOfOperations"]>[number]> = createPaginator<
   ConnectPaginationConfiguration,
   SearchHoursOfOperationsCommandInput,
-  SearchHoursOfOperationsCommandOutput
->(ConnectClient, SearchHoursOfOperationsCommand, "NextToken", "NextToken", "MaxResults");
+  SearchHoursOfOperationsCommandOutput,
+  NonNullable<SearchHoursOfOperationsCommandOutput["HoursOfOperations"]>[number]
+>(ConnectClient, SearchHoursOfOperationsCommand, "NextToken", "NextToken", "MaxResults", "HoursOfOperations");

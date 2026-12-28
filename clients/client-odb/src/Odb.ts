@@ -2,9 +2,9 @@
 import { createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
-  Paginator,
 } from "@smithy/types";
 
 import {
@@ -2114,7 +2114,7 @@ export interface Odb {
   paginateListAutonomousDatabaseBackups(
     args: ListAutonomousDatabaseBackupsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListAutonomousDatabaseBackupsCommandOutput>;
+  ): ItemsPaginator<ListAutonomousDatabaseBackupsCommandOutput, NonNullable<ListAutonomousDatabaseBackupsCommandOutput["autonomousDatabaseBackups"]>[number]>;
 
   /**
    * @see {@link ListAutonomousDatabaseCharacterSetsCommand}
@@ -2125,7 +2125,7 @@ export interface Odb {
   paginateListAutonomousDatabaseCharacterSets(
     args?: ListAutonomousDatabaseCharacterSetsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListAutonomousDatabaseCharacterSetsCommandOutput>;
+  ): ItemsPaginator<ListAutonomousDatabaseCharacterSetsCommandOutput, NonNullable<ListAutonomousDatabaseCharacterSetsCommandOutput["autonomousDatabaseCharacterSets"]>[number]>;
 
   /**
    * @see {@link ListAutonomousDatabaseClonesCommand}
@@ -2136,7 +2136,7 @@ export interface Odb {
   paginateListAutonomousDatabaseClones(
     args: ListAutonomousDatabaseClonesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListAutonomousDatabaseClonesCommandOutput>;
+  ): ItemsPaginator<ListAutonomousDatabaseClonesCommandOutput, NonNullable<ListAutonomousDatabaseClonesCommandOutput["autonomousDatabaseClones"]>[number]>;
 
   /**
    * @see {@link ListAutonomousDatabasePeersCommand}
@@ -2147,7 +2147,7 @@ export interface Odb {
   paginateListAutonomousDatabasePeers(
     args: ListAutonomousDatabasePeersCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListAutonomousDatabasePeersCommandOutput>;
+  ): ItemsPaginator<ListAutonomousDatabasePeersCommandOutput, NonNullable<ListAutonomousDatabasePeersCommandOutput["autonomousDatabasePeers"]>[number]>;
 
   /**
    * @see {@link ListAutonomousDatabaseRefreshableClonesCommand}
@@ -2158,7 +2158,7 @@ export interface Odb {
   paginateListAutonomousDatabaseRefreshableClones(
     args: ListAutonomousDatabaseRefreshableClonesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListAutonomousDatabaseRefreshableClonesCommandOutput>;
+  ): ItemsPaginator<ListAutonomousDatabaseRefreshableClonesCommandOutput, NonNullable<ListAutonomousDatabaseRefreshableClonesCommandOutput["autonomousDatabaseRefreshableClones"]>[number]>;
 
   /**
    * @see {@link ListAutonomousDatabasesCommand}
@@ -2169,7 +2169,7 @@ export interface Odb {
   paginateListAutonomousDatabases(
     args?: ListAutonomousDatabasesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListAutonomousDatabasesCommandOutput>;
+  ): ItemsPaginator<ListAutonomousDatabasesCommandOutput, NonNullable<ListAutonomousDatabasesCommandOutput["autonomousDatabases"]>[number]>;
 
   /**
    * @see {@link ListAutonomousDatabaseVersionsCommand}
@@ -2180,7 +2180,7 @@ export interface Odb {
   paginateListAutonomousDatabaseVersions(
     args?: ListAutonomousDatabaseVersionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListAutonomousDatabaseVersionsCommandOutput>;
+  ): ItemsPaginator<ListAutonomousDatabaseVersionsCommandOutput, NonNullable<ListAutonomousDatabaseVersionsCommandOutput["autonomousDatabaseVersions"]>[number]>;
 
   /**
    * @see {@link ListAutonomousVirtualMachinesCommand}
@@ -2191,7 +2191,7 @@ export interface Odb {
   paginateListAutonomousVirtualMachines(
     args: ListAutonomousVirtualMachinesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListAutonomousVirtualMachinesCommandOutput>;
+  ): ItemsPaginator<ListAutonomousVirtualMachinesCommandOutput, NonNullable<ListAutonomousVirtualMachinesCommandOutput["autonomousVirtualMachines"]>[number]>;
 
   /**
    * @see {@link ListCloudAutonomousVmClustersCommand}
@@ -2202,7 +2202,7 @@ export interface Odb {
   paginateListCloudAutonomousVmClusters(
     args?: ListCloudAutonomousVmClustersCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListCloudAutonomousVmClustersCommandOutput>;
+  ): ItemsPaginator<ListCloudAutonomousVmClustersCommandOutput, NonNullable<ListCloudAutonomousVmClustersCommandOutput["cloudAutonomousVmClusters"]>[number]>;
 
   /**
    * @see {@link ListCloudExadataInfrastructuresCommand}
@@ -2213,7 +2213,7 @@ export interface Odb {
   paginateListCloudExadataInfrastructures(
     args?: ListCloudExadataInfrastructuresCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListCloudExadataInfrastructuresCommandOutput>;
+  ): ItemsPaginator<ListCloudExadataInfrastructuresCommandOutput, NonNullable<ListCloudExadataInfrastructuresCommandOutput["cloudExadataInfrastructures"]>[number]>;
 
   /**
    * @see {@link ListCloudVmClustersCommand}
@@ -2224,7 +2224,7 @@ export interface Odb {
   paginateListCloudVmClusters(
     args?: ListCloudVmClustersCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListCloudVmClustersCommandOutput>;
+  ): ItemsPaginator<ListCloudVmClustersCommandOutput, NonNullable<ListCloudVmClustersCommandOutput["cloudVmClusters"]>[number]>;
 
   /**
    * @see {@link ListDbNodesCommand}
@@ -2235,7 +2235,7 @@ export interface Odb {
   paginateListDbNodes(
     args?: ListDbNodesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListDbNodesCommandOutput>;
+  ): ItemsPaginator<ListDbNodesCommandOutput, NonNullable<ListDbNodesCommandOutput["dbNodes"]>[number]>;
 
   /**
    * @see {@link ListDbServersCommand}
@@ -2246,7 +2246,7 @@ export interface Odb {
   paginateListDbServers(
     args: ListDbServersCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListDbServersCommandOutput>;
+  ): ItemsPaginator<ListDbServersCommandOutput, NonNullable<ListDbServersCommandOutput["dbServers"]>[number]>;
 
   /**
    * @see {@link ListDbSystemShapesCommand}
@@ -2257,7 +2257,7 @@ export interface Odb {
   paginateListDbSystemShapes(
     args?: ListDbSystemShapesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListDbSystemShapesCommandOutput>;
+  ): ItemsPaginator<ListDbSystemShapesCommandOutput, NonNullable<ListDbSystemShapesCommandOutput["dbSystemShapes"]>[number]>;
 
   /**
    * @see {@link ListExadbVmClustersCommand}
@@ -2268,7 +2268,7 @@ export interface Odb {
   paginateListExadbVmClusters(
     args?: ListExadbVmClustersCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListExadbVmClustersCommandOutput>;
+  ): ItemsPaginator<ListExadbVmClustersCommandOutput, NonNullable<ListExadbVmClustersCommandOutput["exadbVmClusters"]>[number]>;
 
   /**
    * @see {@link ListExascaleDbStorageVaultsCommand}
@@ -2279,7 +2279,7 @@ export interface Odb {
   paginateListExascaleDbStorageVaults(
     args?: ListExascaleDbStorageVaultsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListExascaleDbStorageVaultsCommandOutput>;
+  ): ItemsPaginator<ListExascaleDbStorageVaultsCommandOutput, NonNullable<ListExascaleDbStorageVaultsCommandOutput["exascaleDbStorageVaults"]>[number]>;
 
   /**
    * @see {@link ListFlexComponentsCommand}
@@ -2290,7 +2290,7 @@ export interface Odb {
   paginateListFlexComponents(
     args?: ListFlexComponentsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListFlexComponentsCommandOutput>;
+  ): ItemsPaginator<ListFlexComponentsCommandOutput, NonNullable<ListFlexComponentsCommandOutput["flexComponents"]>[number]>;
 
   /**
    * @see {@link ListGiMinorVersionsCommand}
@@ -2301,7 +2301,7 @@ export interface Odb {
   paginateListGiMinorVersions(
     args: ListGiMinorVersionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListGiMinorVersionsCommandOutput>;
+  ): ItemsPaginator<ListGiMinorVersionsCommandOutput, NonNullable<ListGiMinorVersionsCommandOutput["giMinorVersions"]>[number]>;
 
   /**
    * @see {@link ListGiVersionsCommand}
@@ -2312,7 +2312,7 @@ export interface Odb {
   paginateListGiVersions(
     args?: ListGiVersionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListGiVersionsCommandOutput>;
+  ): ItemsPaginator<ListGiVersionsCommandOutput, NonNullable<ListGiVersionsCommandOutput["giVersions"]>[number]>;
 
   /**
    * @see {@link ListOdbNetworksCommand}
@@ -2323,7 +2323,7 @@ export interface Odb {
   paginateListOdbNetworks(
     args?: ListOdbNetworksCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListOdbNetworksCommandOutput>;
+  ): ItemsPaginator<ListOdbNetworksCommandOutput, NonNullable<ListOdbNetworksCommandOutput["odbNetworks"]>[number]>;
 
   /**
    * @see {@link ListOdbPeeringConnectionsCommand}
@@ -2334,7 +2334,7 @@ export interface Odb {
   paginateListOdbPeeringConnections(
     args?: ListOdbPeeringConnectionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListOdbPeeringConnectionsCommandOutput>;
+  ): ItemsPaginator<ListOdbPeeringConnectionsCommandOutput, NonNullable<ListOdbPeeringConnectionsCommandOutput["odbPeeringConnections"]>[number]>;
 
   /**
    * @see {@link ListSystemVersionsCommand}
@@ -2345,7 +2345,7 @@ export interface Odb {
   paginateListSystemVersions(
     args: ListSystemVersionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListSystemVersionsCommandOutput>;
+  ): ItemsPaginator<ListSystemVersionsCommandOutput, NonNullable<ListSystemVersionsCommandOutput["systemVersions"]>[number]>;
 }
 
 /**

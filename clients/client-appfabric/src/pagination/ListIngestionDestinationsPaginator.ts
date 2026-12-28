@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import { AppFabricClient } from "../AppFabricClient";
 import {
@@ -17,8 +17,9 @@ export const paginateListIngestionDestinations: (
   config: AppFabricPaginationConfiguration,
   input: ListIngestionDestinationsCommandInput,
   ...rest: any[]
-) => Paginator<ListIngestionDestinationsCommandOutput> = createPaginator<
+) => ItemsPaginator<ListIngestionDestinationsCommandOutput, NonNullable<ListIngestionDestinationsCommandOutput["ingestionDestinations"]>[number]> = createPaginator<
   AppFabricPaginationConfiguration,
   ListIngestionDestinationsCommandInput,
-  ListIngestionDestinationsCommandOutput
->(AppFabricClient, ListIngestionDestinationsCommand, "nextToken", "nextToken", "maxResults");
+  ListIngestionDestinationsCommandOutput,
+  NonNullable<ListIngestionDestinationsCommandOutput["ingestionDestinations"]>[number]
+>(AppFabricClient, ListIngestionDestinationsCommand, "nextToken", "nextToken", "maxResults", "ingestionDestinations");

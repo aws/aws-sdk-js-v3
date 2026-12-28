@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListVectorEnrichmentJobsCommand,
@@ -17,8 +17,9 @@ export const paginateListVectorEnrichmentJobs: (
   config: SageMakerGeospatialPaginationConfiguration,
   input: ListVectorEnrichmentJobsCommandInput,
   ...rest: any[]
-) => Paginator<ListVectorEnrichmentJobsCommandOutput> = createPaginator<
+) => ItemsPaginator<ListVectorEnrichmentJobsCommandOutput, NonNullable<ListVectorEnrichmentJobsCommandOutput["VectorEnrichmentJobSummaries"]>[number]> = createPaginator<
   SageMakerGeospatialPaginationConfiguration,
   ListVectorEnrichmentJobsCommandInput,
-  ListVectorEnrichmentJobsCommandOutput
->(SageMakerGeospatialClient, ListVectorEnrichmentJobsCommand, "NextToken", "NextToken", "");
+  ListVectorEnrichmentJobsCommandOutput,
+  NonNullable<ListVectorEnrichmentJobsCommandOutput["VectorEnrichmentJobSummaries"]>[number]
+>(SageMakerGeospatialClient, ListVectorEnrichmentJobsCommand, "NextToken", "NextToken", "", "VectorEnrichmentJobSummaries");

@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListTransactionsCommand,
@@ -17,8 +17,9 @@ export const paginateListTransactions: (
   config: ManagedBlockchainQueryPaginationConfiguration,
   input: ListTransactionsCommandInput,
   ...rest: any[]
-) => Paginator<ListTransactionsCommandOutput> = createPaginator<
+) => ItemsPaginator<ListTransactionsCommandOutput, NonNullable<ListTransactionsCommandOutput["transactions"]>[number]> = createPaginator<
   ManagedBlockchainQueryPaginationConfiguration,
   ListTransactionsCommandInput,
-  ListTransactionsCommandOutput
->(ManagedBlockchainQueryClient, ListTransactionsCommand, "nextToken", "nextToken", "maxResults");
+  ListTransactionsCommandOutput,
+  NonNullable<ListTransactionsCommandOutput["transactions"]>[number]
+>(ManagedBlockchainQueryClient, ListTransactionsCommand, "nextToken", "nextToken", "maxResults", "transactions");

@@ -2,9 +2,9 @@
 import { createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
-  Paginator,
 } from "@smithy/types";
 
 import {
@@ -1307,7 +1307,7 @@ export interface KMS {
   paginateDescribeCustomKeyStores(
     args?: DescribeCustomKeyStoresCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeCustomKeyStoresCommandOutput>;
+  ): ItemsPaginator<DescribeCustomKeyStoresCommandOutput, NonNullable<DescribeCustomKeyStoresCommandOutput["CustomKeyStores"]>[number]>;
 
   /**
    * @see {@link ListAliasesCommand}
@@ -1318,7 +1318,7 @@ export interface KMS {
   paginateListAliases(
     args?: ListAliasesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListAliasesCommandOutput>;
+  ): ItemsPaginator<ListAliasesCommandOutput, NonNullable<ListAliasesCommandOutput["Aliases"]>[number]>;
 
   /**
    * @see {@link ListGrantsCommand}
@@ -1329,7 +1329,7 @@ export interface KMS {
   paginateListGrants(
     args: ListGrantsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListGrantsCommandOutput>;
+  ): ItemsPaginator<ListGrantsCommandOutput, NonNullable<ListGrantsCommandOutput["Grants"]>[number]>;
 
   /**
    * @see {@link ListKeyPoliciesCommand}
@@ -1340,7 +1340,7 @@ export interface KMS {
   paginateListKeyPolicies(
     args: ListKeyPoliciesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListKeyPoliciesCommandOutput>;
+  ): ItemsPaginator<ListKeyPoliciesCommandOutput, NonNullable<ListKeyPoliciesCommandOutput["PolicyNames"]>[number]>;
 
   /**
    * @see {@link ListKeyRotationsCommand}
@@ -1351,7 +1351,7 @@ export interface KMS {
   paginateListKeyRotations(
     args: ListKeyRotationsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListKeyRotationsCommandOutput>;
+  ): ItemsPaginator<ListKeyRotationsCommandOutput, NonNullable<ListKeyRotationsCommandOutput["Rotations"]>[number]>;
 
   /**
    * @see {@link ListKeysCommand}
@@ -1362,7 +1362,7 @@ export interface KMS {
   paginateListKeys(
     args?: ListKeysCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListKeysCommandOutput>;
+  ): ItemsPaginator<ListKeysCommandOutput, NonNullable<ListKeysCommandOutput["Keys"]>[number]>;
 
   /**
    * @see {@link ListResourceTagsCommand}
@@ -1373,7 +1373,7 @@ export interface KMS {
   paginateListResourceTags(
     args: ListResourceTagsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListResourceTagsCommandOutput>;
+  ): ItemsPaginator<ListResourceTagsCommandOutput, NonNullable<ListResourceTagsCommandOutput["Tags"]>[number]>;
 
   /**
    * @see {@link ListRetirableGrantsCommand}
@@ -1384,7 +1384,7 @@ export interface KMS {
   paginateListRetirableGrants(
     args?: ListRetirableGrantsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListRetirableGrantsCommandOutput>;
+  ): ItemsPaginator<ListRetirableGrantsCommandOutput, NonNullable<ListRetirableGrantsCommandOutput["Grants"]>[number]>;
 }
 
 /**

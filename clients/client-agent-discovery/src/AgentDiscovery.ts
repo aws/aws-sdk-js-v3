@@ -2,9 +2,9 @@
 import { createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
-  Paginator,
 } from "@smithy/types";
 
 import { AgentDiscoveryClient } from "./AgentDiscoveryClient";
@@ -57,7 +57,7 @@ export interface AgentDiscovery {
   paginateSearchPublicRecords(
     args?: SearchPublicRecordsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<SearchPublicRecordsCommandOutput>;
+  ): ItemsPaginator<SearchPublicRecordsCommandOutput, NonNullable<SearchPublicRecordsCommandOutput["records"]>[number]>;
 }
 
 /**

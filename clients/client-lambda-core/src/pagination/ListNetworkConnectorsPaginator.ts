@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListNetworkConnectorsCommand,
@@ -17,8 +17,9 @@ export const paginateListNetworkConnectors: (
   config: LambdaCorePaginationConfiguration,
   input: ListNetworkConnectorsCommandInput,
   ...rest: any[]
-) => Paginator<ListNetworkConnectorsCommandOutput> = createPaginator<
+) => ItemsPaginator<ListNetworkConnectorsCommandOutput, NonNullable<ListNetworkConnectorsCommandOutput["NetworkConnectors"]>[number]> = createPaginator<
   LambdaCorePaginationConfiguration,
   ListNetworkConnectorsCommandInput,
-  ListNetworkConnectorsCommandOutput
->(LambdaCoreClient, ListNetworkConnectorsCommand, "Marker", "NextMarker", "MaxItems");
+  ListNetworkConnectorsCommandOutput,
+  NonNullable<ListNetworkConnectorsCommandOutput["NetworkConnectors"]>[number]
+>(LambdaCoreClient, ListNetworkConnectorsCommand, "Marker", "NextMarker", "MaxItems", "NetworkConnectors");

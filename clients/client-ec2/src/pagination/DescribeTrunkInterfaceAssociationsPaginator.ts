@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   DescribeTrunkInterfaceAssociationsCommand,
@@ -17,8 +17,9 @@ export const paginateDescribeTrunkInterfaceAssociations: (
   config: EC2PaginationConfiguration,
   input: DescribeTrunkInterfaceAssociationsCommandInput,
   ...rest: any[]
-) => Paginator<DescribeTrunkInterfaceAssociationsCommandOutput> = createPaginator<
+) => ItemsPaginator<DescribeTrunkInterfaceAssociationsCommandOutput, NonNullable<DescribeTrunkInterfaceAssociationsCommandOutput["InterfaceAssociations"]>[number]> = createPaginator<
   EC2PaginationConfiguration,
   DescribeTrunkInterfaceAssociationsCommandInput,
-  DescribeTrunkInterfaceAssociationsCommandOutput
->(EC2Client, DescribeTrunkInterfaceAssociationsCommand, "NextToken", "NextToken", "MaxResults");
+  DescribeTrunkInterfaceAssociationsCommandOutput,
+  NonNullable<DescribeTrunkInterfaceAssociationsCommandOutput["InterfaceAssociations"]>[number]
+>(EC2Client, DescribeTrunkInterfaceAssociationsCommand, "NextToken", "NextToken", "MaxResults", "InterfaceAssociations");

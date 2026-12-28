@@ -2,9 +2,9 @@
 import { createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
-  Paginator,
 } from "@smithy/types";
 
 import {
@@ -942,7 +942,7 @@ export interface SWF {
   paginateGetWorkflowExecutionHistory(
     args: GetWorkflowExecutionHistoryCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<GetWorkflowExecutionHistoryCommandOutput>;
+  ): ItemsPaginator<GetWorkflowExecutionHistoryCommandOutput, NonNullable<GetWorkflowExecutionHistoryCommandOutput["events"]>[number]>;
 
   /**
    * @see {@link ListActivityTypesCommand}
@@ -953,7 +953,7 @@ export interface SWF {
   paginateListActivityTypes(
     args: ListActivityTypesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListActivityTypesCommandOutput>;
+  ): ItemsPaginator<ListActivityTypesCommandOutput, NonNullable<ListActivityTypesCommandOutput["typeInfos"]>[number]>;
 
   /**
    * @see {@link ListClosedWorkflowExecutionsCommand}
@@ -964,7 +964,7 @@ export interface SWF {
   paginateListClosedWorkflowExecutions(
     args: ListClosedWorkflowExecutionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListClosedWorkflowExecutionsCommandOutput>;
+  ): ItemsPaginator<ListClosedWorkflowExecutionsCommandOutput, NonNullable<ListClosedWorkflowExecutionsCommandOutput["executionInfos"]>[number]>;
 
   /**
    * @see {@link ListDomainsCommand}
@@ -975,7 +975,7 @@ export interface SWF {
   paginateListDomains(
     args: ListDomainsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListDomainsCommandOutput>;
+  ): ItemsPaginator<ListDomainsCommandOutput, NonNullable<ListDomainsCommandOutput["domainInfos"]>[number]>;
 
   /**
    * @see {@link ListOpenWorkflowExecutionsCommand}
@@ -986,7 +986,7 @@ export interface SWF {
   paginateListOpenWorkflowExecutions(
     args: ListOpenWorkflowExecutionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListOpenWorkflowExecutionsCommandOutput>;
+  ): ItemsPaginator<ListOpenWorkflowExecutionsCommandOutput, NonNullable<ListOpenWorkflowExecutionsCommandOutput["executionInfos"]>[number]>;
 
   /**
    * @see {@link ListWorkflowTypesCommand}
@@ -997,7 +997,7 @@ export interface SWF {
   paginateListWorkflowTypes(
     args: ListWorkflowTypesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListWorkflowTypesCommandOutput>;
+  ): ItemsPaginator<ListWorkflowTypesCommandOutput, NonNullable<ListWorkflowTypesCommandOutput["typeInfos"]>[number]>;
 
   /**
    * @see {@link PollForDecisionTaskCommand}
@@ -1008,7 +1008,7 @@ export interface SWF {
   paginatePollForDecisionTask(
     args: PollForDecisionTaskCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<PollForDecisionTaskCommandOutput>;
+  ): ItemsPaginator<PollForDecisionTaskCommandOutput, NonNullable<PollForDecisionTaskCommandOutput["events"]>[number]>;
 }
 
 /**

@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListWorkloadDeploymentPatternsCommand,
@@ -17,8 +17,9 @@ export const paginateListWorkloadDeploymentPatterns: (
   config: LaunchWizardPaginationConfiguration,
   input: ListWorkloadDeploymentPatternsCommandInput,
   ...rest: any[]
-) => Paginator<ListWorkloadDeploymentPatternsCommandOutput> = createPaginator<
+) => ItemsPaginator<ListWorkloadDeploymentPatternsCommandOutput, NonNullable<ListWorkloadDeploymentPatternsCommandOutput["workloadDeploymentPatterns"]>[number]> = createPaginator<
   LaunchWizardPaginationConfiguration,
   ListWorkloadDeploymentPatternsCommandInput,
-  ListWorkloadDeploymentPatternsCommandOutput
->(LaunchWizardClient, ListWorkloadDeploymentPatternsCommand, "nextToken", "nextToken", "maxResults");
+  ListWorkloadDeploymentPatternsCommandOutput,
+  NonNullable<ListWorkloadDeploymentPatternsCommandOutput["workloadDeploymentPatterns"]>[number]
+>(LaunchWizardClient, ListWorkloadDeploymentPatternsCommand, "nextToken", "nextToken", "maxResults", "workloadDeploymentPatterns");

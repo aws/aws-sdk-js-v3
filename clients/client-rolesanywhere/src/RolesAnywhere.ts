@@ -2,9 +2,9 @@
 import { createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
-  Paginator,
 } from "@smithy/types";
 
 import {
@@ -709,7 +709,7 @@ export interface RolesAnywhere {
   paginateListCrls(
     args?: ListCrlsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListCrlsCommandOutput>;
+  ): ItemsPaginator<ListCrlsCommandOutput, NonNullable<ListCrlsCommandOutput["crls"]>[number]>;
 
   /**
    * @see {@link ListProfilesCommand}
@@ -720,7 +720,7 @@ export interface RolesAnywhere {
   paginateListProfiles(
     args?: ListProfilesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListProfilesCommandOutput>;
+  ): ItemsPaginator<ListProfilesCommandOutput, NonNullable<ListProfilesCommandOutput["profiles"]>[number]>;
 
   /**
    * @see {@link ListSubjectsCommand}
@@ -731,7 +731,7 @@ export interface RolesAnywhere {
   paginateListSubjects(
     args?: ListSubjectsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListSubjectsCommandOutput>;
+  ): ItemsPaginator<ListSubjectsCommandOutput, NonNullable<ListSubjectsCommandOutput["subjects"]>[number]>;
 
   /**
    * @see {@link ListTrustAnchorsCommand}
@@ -742,7 +742,7 @@ export interface RolesAnywhere {
   paginateListTrustAnchors(
     args?: ListTrustAnchorsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListTrustAnchorsCommandOutput>;
+  ): ItemsPaginator<ListTrustAnchorsCommandOutput, NonNullable<ListTrustAnchorsCommandOutput["trustAnchors"]>[number]>;
 }
 
 /**

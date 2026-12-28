@@ -2,9 +2,9 @@
 import { createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
-  Paginator,
 } from "@smithy/types";
 
 import { BedrockClient } from "./BedrockClient";
@@ -3161,7 +3161,7 @@ export interface Bedrock {
   paginateListAdvancedPromptOptimizationJobs(
     args?: ListAdvancedPromptOptimizationJobsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListAdvancedPromptOptimizationJobsCommandOutput>;
+  ): ItemsPaginator<ListAdvancedPromptOptimizationJobsCommandOutput, NonNullable<ListAdvancedPromptOptimizationJobsCommandOutput["jobSummaries"]>[number]>;
 
   /**
    * @see {@link ListAutomatedReasoningPoliciesCommand}
@@ -3172,7 +3172,7 @@ export interface Bedrock {
   paginateListAutomatedReasoningPolicies(
     args?: ListAutomatedReasoningPoliciesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListAutomatedReasoningPoliciesCommandOutput>;
+  ): ItemsPaginator<ListAutomatedReasoningPoliciesCommandOutput, NonNullable<ListAutomatedReasoningPoliciesCommandOutput["automatedReasoningPolicySummaries"]>[number]>;
 
   /**
    * @see {@link ListAutomatedReasoningPolicyBuildWorkflowsCommand}
@@ -3183,7 +3183,7 @@ export interface Bedrock {
   paginateListAutomatedReasoningPolicyBuildWorkflows(
     args: ListAutomatedReasoningPolicyBuildWorkflowsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListAutomatedReasoningPolicyBuildWorkflowsCommandOutput>;
+  ): ItemsPaginator<ListAutomatedReasoningPolicyBuildWorkflowsCommandOutput, NonNullable<ListAutomatedReasoningPolicyBuildWorkflowsCommandOutput["automatedReasoningPolicyBuildWorkflowSummaries"]>[number]>;
 
   /**
    * @see {@link ListAutomatedReasoningPolicyTestCasesCommand}
@@ -3194,7 +3194,7 @@ export interface Bedrock {
   paginateListAutomatedReasoningPolicyTestCases(
     args: ListAutomatedReasoningPolicyTestCasesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListAutomatedReasoningPolicyTestCasesCommandOutput>;
+  ): ItemsPaginator<ListAutomatedReasoningPolicyTestCasesCommandOutput, NonNullable<ListAutomatedReasoningPolicyTestCasesCommandOutput["testCases"]>[number]>;
 
   /**
    * @see {@link ListAutomatedReasoningPolicyTestResultsCommand}
@@ -3205,7 +3205,7 @@ export interface Bedrock {
   paginateListAutomatedReasoningPolicyTestResults(
     args: ListAutomatedReasoningPolicyTestResultsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListAutomatedReasoningPolicyTestResultsCommandOutput>;
+  ): ItemsPaginator<ListAutomatedReasoningPolicyTestResultsCommandOutput, NonNullable<ListAutomatedReasoningPolicyTestResultsCommandOutput["testResults"]>[number]>;
 
   /**
    * @see {@link ListCustomModelDeploymentsCommand}
@@ -3216,7 +3216,7 @@ export interface Bedrock {
   paginateListCustomModelDeployments(
     args?: ListCustomModelDeploymentsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListCustomModelDeploymentsCommandOutput>;
+  ): ItemsPaginator<ListCustomModelDeploymentsCommandOutput, NonNullable<ListCustomModelDeploymentsCommandOutput["modelDeploymentSummaries"]>[number]>;
 
   /**
    * @see {@link ListCustomModelsCommand}
@@ -3227,7 +3227,7 @@ export interface Bedrock {
   paginateListCustomModels(
     args?: ListCustomModelsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListCustomModelsCommandOutput>;
+  ): ItemsPaginator<ListCustomModelsCommandOutput, NonNullable<ListCustomModelsCommandOutput["modelSummaries"]>[number]>;
 
   /**
    * @see {@link ListEnforcedGuardrailsConfigurationCommand}
@@ -3238,7 +3238,7 @@ export interface Bedrock {
   paginateListEnforcedGuardrailsConfiguration(
     args?: ListEnforcedGuardrailsConfigurationCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListEnforcedGuardrailsConfigurationCommandOutput>;
+  ): ItemsPaginator<ListEnforcedGuardrailsConfigurationCommandOutput, NonNullable<ListEnforcedGuardrailsConfigurationCommandOutput["guardrailsConfig"]>[number]>;
 
   /**
    * @see {@link ListEvaluationJobsCommand}
@@ -3249,7 +3249,7 @@ export interface Bedrock {
   paginateListEvaluationJobs(
     args?: ListEvaluationJobsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListEvaluationJobsCommandOutput>;
+  ): ItemsPaginator<ListEvaluationJobsCommandOutput, NonNullable<ListEvaluationJobsCommandOutput["jobSummaries"]>[number]>;
 
   /**
    * @see {@link ListGuardrailsCommand}
@@ -3260,7 +3260,7 @@ export interface Bedrock {
   paginateListGuardrails(
     args?: ListGuardrailsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListGuardrailsCommandOutput>;
+  ): ItemsPaginator<ListGuardrailsCommandOutput, NonNullable<ListGuardrailsCommandOutput["guardrails"]>[number]>;
 
   /**
    * @see {@link ListImportedModelsCommand}
@@ -3271,7 +3271,7 @@ export interface Bedrock {
   paginateListImportedModels(
     args?: ListImportedModelsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListImportedModelsCommandOutput>;
+  ): ItemsPaginator<ListImportedModelsCommandOutput, NonNullable<ListImportedModelsCommandOutput["modelSummaries"]>[number]>;
 
   /**
    * @see {@link ListInferenceProfilesCommand}
@@ -3282,7 +3282,7 @@ export interface Bedrock {
   paginateListInferenceProfiles(
     args?: ListInferenceProfilesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListInferenceProfilesCommandOutput>;
+  ): ItemsPaginator<ListInferenceProfilesCommandOutput, NonNullable<ListInferenceProfilesCommandOutput["inferenceProfileSummaries"]>[number]>;
 
   /**
    * @see {@link ListMarketplaceModelEndpointsCommand}
@@ -3293,7 +3293,7 @@ export interface Bedrock {
   paginateListMarketplaceModelEndpoints(
     args?: ListMarketplaceModelEndpointsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListMarketplaceModelEndpointsCommandOutput>;
+  ): ItemsPaginator<ListMarketplaceModelEndpointsCommandOutput, NonNullable<ListMarketplaceModelEndpointsCommandOutput["marketplaceModelEndpoints"]>[number]>;
 
   /**
    * @see {@link ListModelCopyJobsCommand}
@@ -3304,7 +3304,7 @@ export interface Bedrock {
   paginateListModelCopyJobs(
     args?: ListModelCopyJobsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListModelCopyJobsCommandOutput>;
+  ): ItemsPaginator<ListModelCopyJobsCommandOutput, NonNullable<ListModelCopyJobsCommandOutput["modelCopyJobSummaries"]>[number]>;
 
   /**
    * @see {@link ListModelCustomizationJobsCommand}
@@ -3315,7 +3315,7 @@ export interface Bedrock {
   paginateListModelCustomizationJobs(
     args?: ListModelCustomizationJobsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListModelCustomizationJobsCommandOutput>;
+  ): ItemsPaginator<ListModelCustomizationJobsCommandOutput, NonNullable<ListModelCustomizationJobsCommandOutput["modelCustomizationJobSummaries"]>[number]>;
 
   /**
    * @see {@link ListModelImportJobsCommand}
@@ -3326,7 +3326,7 @@ export interface Bedrock {
   paginateListModelImportJobs(
     args?: ListModelImportJobsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListModelImportJobsCommandOutput>;
+  ): ItemsPaginator<ListModelImportJobsCommandOutput, NonNullable<ListModelImportJobsCommandOutput["modelImportJobSummaries"]>[number]>;
 
   /**
    * @see {@link ListModelInvocationJobsCommand}
@@ -3337,7 +3337,7 @@ export interface Bedrock {
   paginateListModelInvocationJobs(
     args?: ListModelInvocationJobsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListModelInvocationJobsCommandOutput>;
+  ): ItemsPaginator<ListModelInvocationJobsCommandOutput, NonNullable<ListModelInvocationJobsCommandOutput["invocationJobSummaries"]>[number]>;
 
   /**
    * @see {@link ListProjectsCommand}
@@ -3348,7 +3348,7 @@ export interface Bedrock {
   paginateListProjects(
     args?: ListProjectsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListProjectsCommandOutput>;
+  ): ItemsPaginator<ListProjectsCommandOutput, NonNullable<ListProjectsCommandOutput["projectSummaries"]>[number]>;
 
   /**
    * @see {@link ListPromptRoutersCommand}
@@ -3359,7 +3359,7 @@ export interface Bedrock {
   paginateListPromptRouters(
     args?: ListPromptRoutersCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListPromptRoutersCommandOutput>;
+  ): ItemsPaginator<ListPromptRoutersCommandOutput, NonNullable<ListPromptRoutersCommandOutput["promptRouterSummaries"]>[number]>;
 
   /**
    * @see {@link ListProvisionedModelThroughputsCommand}
@@ -3370,7 +3370,7 @@ export interface Bedrock {
   paginateListProvisionedModelThroughputs(
     args?: ListProvisionedModelThroughputsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListProvisionedModelThroughputsCommandOutput>;
+  ): ItemsPaginator<ListProvisionedModelThroughputsCommandOutput, NonNullable<ListProvisionedModelThroughputsCommandOutput["provisionedModelSummaries"]>[number]>;
 
   /**
    * @see {@link ListTrustedAccessProgramsCommand}
@@ -3381,7 +3381,7 @@ export interface Bedrock {
   paginateListTrustedAccessPrograms(
     args?: ListTrustedAccessProgramsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListTrustedAccessProgramsCommandOutput>;
+  ): ItemsPaginator<ListTrustedAccessProgramsCommandOutput, NonNullable<ListTrustedAccessProgramsCommandOutput["programSummaries"]>[number]>;
 }
 
 /**

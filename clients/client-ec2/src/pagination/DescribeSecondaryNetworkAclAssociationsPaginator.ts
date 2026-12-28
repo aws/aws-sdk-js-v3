@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   DescribeSecondaryNetworkAclAssociationsCommand,
@@ -17,8 +17,9 @@ export const paginateDescribeSecondaryNetworkAclAssociations: (
   config: EC2PaginationConfiguration,
   input: DescribeSecondaryNetworkAclAssociationsCommandInput,
   ...rest: any[]
-) => Paginator<DescribeSecondaryNetworkAclAssociationsCommandOutput> = createPaginator<
+) => ItemsPaginator<DescribeSecondaryNetworkAclAssociationsCommandOutput, NonNullable<DescribeSecondaryNetworkAclAssociationsCommandOutput["SecondaryNetworkAclAssociations"]>[number]> = createPaginator<
   EC2PaginationConfiguration,
   DescribeSecondaryNetworkAclAssociationsCommandInput,
-  DescribeSecondaryNetworkAclAssociationsCommandOutput
->(EC2Client, DescribeSecondaryNetworkAclAssociationsCommand, "NextToken", "NextToken", "MaxResults");
+  DescribeSecondaryNetworkAclAssociationsCommandOutput,
+  NonNullable<DescribeSecondaryNetworkAclAssociationsCommandOutput["SecondaryNetworkAclAssociations"]>[number]
+>(EC2Client, DescribeSecondaryNetworkAclAssociationsCommand, "NextToken", "NextToken", "MaxResults", "SecondaryNetworkAclAssociations");

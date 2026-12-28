@@ -2,9 +2,9 @@
 import { createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
-  Paginator,
 } from "@smithy/types";
 
 import {
@@ -1013,7 +1013,7 @@ export interface SNS {
   paginateListEndpointsByPlatformApplication(
     args: ListEndpointsByPlatformApplicationCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListEndpointsByPlatformApplicationCommandOutput>;
+  ): ItemsPaginator<ListEndpointsByPlatformApplicationCommandOutput, NonNullable<ListEndpointsByPlatformApplicationCommandOutput["Endpoints"]>[number]>;
 
   /**
    * @see {@link ListOriginationNumbersCommand}
@@ -1024,7 +1024,7 @@ export interface SNS {
   paginateListOriginationNumbers(
     args?: ListOriginationNumbersCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListOriginationNumbersCommandOutput>;
+  ): ItemsPaginator<ListOriginationNumbersCommandOutput, NonNullable<ListOriginationNumbersCommandOutput["PhoneNumbers"]>[number]>;
 
   /**
    * @see {@link ListPhoneNumbersOptedOutCommand}
@@ -1035,7 +1035,7 @@ export interface SNS {
   paginateListPhoneNumbersOptedOut(
     args?: ListPhoneNumbersOptedOutCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListPhoneNumbersOptedOutCommandOutput>;
+  ): ItemsPaginator<ListPhoneNumbersOptedOutCommandOutput, NonNullable<ListPhoneNumbersOptedOutCommandOutput["phoneNumbers"]>[number]>;
 
   /**
    * @see {@link ListPlatformApplicationsCommand}
@@ -1046,7 +1046,7 @@ export interface SNS {
   paginateListPlatformApplications(
     args?: ListPlatformApplicationsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListPlatformApplicationsCommandOutput>;
+  ): ItemsPaginator<ListPlatformApplicationsCommandOutput, NonNullable<ListPlatformApplicationsCommandOutput["PlatformApplications"]>[number]>;
 
   /**
    * @see {@link ListSMSSandboxPhoneNumbersCommand}
@@ -1057,7 +1057,7 @@ export interface SNS {
   paginateListSMSSandboxPhoneNumbers(
     args?: ListSMSSandboxPhoneNumbersCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListSMSSandboxPhoneNumbersCommandOutput>;
+  ): ItemsPaginator<ListSMSSandboxPhoneNumbersCommandOutput, NonNullable<ListSMSSandboxPhoneNumbersCommandOutput["PhoneNumbers"]>[number]>;
 
   /**
    * @see {@link ListSubscriptionsCommand}
@@ -1068,7 +1068,7 @@ export interface SNS {
   paginateListSubscriptions(
     args?: ListSubscriptionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListSubscriptionsCommandOutput>;
+  ): ItemsPaginator<ListSubscriptionsCommandOutput, NonNullable<ListSubscriptionsCommandOutput["Subscriptions"]>[number]>;
 
   /**
    * @see {@link ListSubscriptionsByTopicCommand}
@@ -1079,7 +1079,7 @@ export interface SNS {
   paginateListSubscriptionsByTopic(
     args: ListSubscriptionsByTopicCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListSubscriptionsByTopicCommandOutput>;
+  ): ItemsPaginator<ListSubscriptionsByTopicCommandOutput, NonNullable<ListSubscriptionsByTopicCommandOutput["Subscriptions"]>[number]>;
 
   /**
    * @see {@link ListTopicsCommand}
@@ -1090,7 +1090,7 @@ export interface SNS {
   paginateListTopics(
     args?: ListTopicsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListTopicsCommandOutput>;
+  ): ItemsPaginator<ListTopicsCommandOutput, NonNullable<ListTopicsCommandOutput["Topics"]>[number]>;
 }
 
 /**

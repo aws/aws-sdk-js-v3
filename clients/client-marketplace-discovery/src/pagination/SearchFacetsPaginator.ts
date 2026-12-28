@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   SearchFacetsCommand,
@@ -8,6 +8,7 @@ import {
   SearchFacetsCommandOutput,
 } from "../commands/SearchFacetsCommand";
 import { MarketplaceDiscoveryClient } from "../MarketplaceDiscoveryClient";
+import type { SearchFacetType } from "../models/enums";
 import type { MarketplaceDiscoveryPaginationConfiguration } from "./Interfaces";
 
 /**
@@ -17,8 +18,9 @@ export const paginateSearchFacets: (
   config: MarketplaceDiscoveryPaginationConfiguration,
   input: SearchFacetsCommandInput,
   ...rest: any[]
-) => Paginator<SearchFacetsCommandOutput> = createPaginator<
+) => ItemsPaginator<SearchFacetsCommandOutput, [SearchFacetType, Exclude<NonNullable<SearchFacetsCommandOutput["listingFacets"]>[SearchFacetType], undefined>]> = createPaginator<
   MarketplaceDiscoveryPaginationConfiguration,
   SearchFacetsCommandInput,
-  SearchFacetsCommandOutput
->(MarketplaceDiscoveryClient, SearchFacetsCommand, "nextToken", "nextToken", "");
+  SearchFacetsCommandOutput,
+  [SearchFacetType, Exclude<NonNullable<SearchFacetsCommandOutput["listingFacets"]>[SearchFacetType], undefined>]
+>(MarketplaceDiscoveryClient, SearchFacetsCommand, "nextToken", "nextToken", "", "listingFacets");

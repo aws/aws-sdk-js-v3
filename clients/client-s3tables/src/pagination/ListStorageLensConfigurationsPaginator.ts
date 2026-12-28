@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListStorageLensConfigurationsCommand,
@@ -17,8 +17,9 @@ export const paginateListStorageLensConfigurations: (
   config: S3TablesPaginationConfiguration,
   input: ListStorageLensConfigurationsCommandInput,
   ...rest: any[]
-) => Paginator<ListStorageLensConfigurationsCommandOutput> = createPaginator<
+) => ItemsPaginator<ListStorageLensConfigurationsCommandOutput, NonNullable<ListStorageLensConfigurationsCommandOutput["storageLensConfigurations"]>[number]> = createPaginator<
   S3TablesPaginationConfiguration,
   ListStorageLensConfigurationsCommandInput,
-  ListStorageLensConfigurationsCommandOutput
->(S3TablesClient, ListStorageLensConfigurationsCommand, "nextToken", "nextToken", "");
+  ListStorageLensConfigurationsCommandOutput,
+  NonNullable<ListStorageLensConfigurationsCommandOutput["storageLensConfigurations"]>[number]
+>(S3TablesClient, ListStorageLensConfigurationsCommand, "nextToken", "nextToken", "", "storageLensConfigurations");

@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import { CODAClient } from "../CODAClient";
 import {
@@ -17,8 +17,9 @@ export const paginateListDelegations: (
   config: CODAPaginationConfiguration,
   input: ListDelegationsCommandInput,
   ...rest: any[]
-) => Paginator<ListDelegationsCommandOutput> = createPaginator<
+) => ItemsPaginator<ListDelegationsCommandOutput, NonNullable<ListDelegationsCommandOutput["Delegations"]>[number]> = createPaginator<
   CODAPaginationConfiguration,
   ListDelegationsCommandInput,
-  ListDelegationsCommandOutput
->(CODAClient, ListDelegationsCommand, "NextToken", "NextToken", "MaxResults");
+  ListDelegationsCommandOutput,
+  NonNullable<ListDelegationsCommandOutput["Delegations"]>[number]
+>(CODAClient, ListDelegationsCommand, "NextToken", "NextToken", "MaxResults", "Delegations");

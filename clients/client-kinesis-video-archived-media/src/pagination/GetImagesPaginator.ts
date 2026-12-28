@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import { GetImagesCommand, GetImagesCommandInput, GetImagesCommandOutput } from "../commands/GetImagesCommand";
 import { KinesisVideoArchivedMediaClient } from "../KinesisVideoArchivedMediaClient";
@@ -13,8 +13,9 @@ export const paginateGetImages: (
   config: KinesisVideoArchivedMediaPaginationConfiguration,
   input: GetImagesCommandInput,
   ...rest: any[]
-) => Paginator<GetImagesCommandOutput> = createPaginator<
+) => ItemsPaginator<GetImagesCommandOutput, NonNullable<GetImagesCommandOutput["Images"]>[number]> = createPaginator<
   KinesisVideoArchivedMediaPaginationConfiguration,
   GetImagesCommandInput,
-  GetImagesCommandOutput
->(KinesisVideoArchivedMediaClient, GetImagesCommand, "NextToken", "NextToken", "MaxResults");
+  GetImagesCommandOutput,
+  NonNullable<GetImagesCommandOutput["Images"]>[number]
+>(KinesisVideoArchivedMediaClient, GetImagesCommand, "NextToken", "NextToken", "MaxResults", "Images");

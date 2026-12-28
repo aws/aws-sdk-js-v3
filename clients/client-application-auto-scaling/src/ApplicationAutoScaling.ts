@@ -2,9 +2,9 @@
 import { createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
-  Paginator,
 } from "@smithy/types";
 
 import { ApplicationAutoScalingClient } from "./ApplicationAutoScalingClient";
@@ -361,7 +361,7 @@ export interface ApplicationAutoScaling {
   paginateDescribeScalableTargets(
     args: DescribeScalableTargetsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeScalableTargetsCommandOutput>;
+  ): ItemsPaginator<DescribeScalableTargetsCommandOutput, NonNullable<DescribeScalableTargetsCommandOutput["ScalableTargets"]>[number]>;
 
   /**
    * @see {@link DescribeScalingActivitiesCommand}
@@ -372,7 +372,7 @@ export interface ApplicationAutoScaling {
   paginateDescribeScalingActivities(
     args: DescribeScalingActivitiesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeScalingActivitiesCommandOutput>;
+  ): ItemsPaginator<DescribeScalingActivitiesCommandOutput, NonNullable<DescribeScalingActivitiesCommandOutput["ScalingActivities"]>[number]>;
 
   /**
    * @see {@link DescribeScalingPoliciesCommand}
@@ -383,7 +383,7 @@ export interface ApplicationAutoScaling {
   paginateDescribeScalingPolicies(
     args: DescribeScalingPoliciesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeScalingPoliciesCommandOutput>;
+  ): ItemsPaginator<DescribeScalingPoliciesCommandOutput, NonNullable<DescribeScalingPoliciesCommandOutput["ScalingPolicies"]>[number]>;
 
   /**
    * @see {@link DescribeScheduledActionsCommand}
@@ -394,7 +394,7 @@ export interface ApplicationAutoScaling {
   paginateDescribeScheduledActions(
     args: DescribeScheduledActionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeScheduledActionsCommandOutput>;
+  ): ItemsPaginator<DescribeScheduledActionsCommandOutput, NonNullable<DescribeScheduledActionsCommandOutput["ScheduledActions"]>[number]>;
 }
 
 /**

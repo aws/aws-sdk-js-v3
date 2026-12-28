@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   TraverseAgentContextCommand,
@@ -17,8 +17,9 @@ export const paginateTraverseAgentContext: (
   config: ContextPaginationConfiguration,
   input: TraverseAgentContextCommandInput,
   ...rest: any[]
-) => Paginator<TraverseAgentContextCommandOutput> = createPaginator<
+) => ItemsPaginator<TraverseAgentContextCommandOutput, NonNullable<TraverseAgentContextCommandOutput["items"]>[number]> = createPaginator<
   ContextPaginationConfiguration,
   TraverseAgentContextCommandInput,
-  TraverseAgentContextCommandOutput
->(ContextClient, TraverseAgentContextCommand, "nextToken", "nextToken", "maxResults");
+  TraverseAgentContextCommandOutput,
+  NonNullable<TraverseAgentContextCommandOutput["items"]>[number]
+>(ContextClient, TraverseAgentContextCommand, "nextToken", "nextToken", "maxResults", "items");

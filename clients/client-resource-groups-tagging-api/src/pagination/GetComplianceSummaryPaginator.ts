@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   GetComplianceSummaryCommand,
@@ -17,8 +17,9 @@ export const paginateGetComplianceSummary: (
   config: ResourceGroupsTaggingAPIPaginationConfiguration,
   input: GetComplianceSummaryCommandInput,
   ...rest: any[]
-) => Paginator<GetComplianceSummaryCommandOutput> = createPaginator<
+) => ItemsPaginator<GetComplianceSummaryCommandOutput, NonNullable<GetComplianceSummaryCommandOutput["SummaryList"]>[number]> = createPaginator<
   ResourceGroupsTaggingAPIPaginationConfiguration,
   GetComplianceSummaryCommandInput,
-  GetComplianceSummaryCommandOutput
->(ResourceGroupsTaggingAPIClient, GetComplianceSummaryCommand, "PaginationToken", "PaginationToken", "MaxResults");
+  GetComplianceSummaryCommandOutput,
+  NonNullable<GetComplianceSummaryCommandOutput["SummaryList"]>[number]
+>(ResourceGroupsTaggingAPIClient, GetComplianceSummaryCommand, "PaginationToken", "PaginationToken", "MaxResults", "SummaryList");

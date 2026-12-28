@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListProviderServicesCommand,
@@ -17,8 +17,9 @@ export const paginateListProviderServices: (
   config: EntityResolutionPaginationConfiguration,
   input: ListProviderServicesCommandInput,
   ...rest: any[]
-) => Paginator<ListProviderServicesCommandOutput> = createPaginator<
+) => ItemsPaginator<ListProviderServicesCommandOutput, NonNullable<ListProviderServicesCommandOutput["providerServiceSummaries"]>[number]> = createPaginator<
   EntityResolutionPaginationConfiguration,
   ListProviderServicesCommandInput,
-  ListProviderServicesCommandOutput
->(EntityResolutionClient, ListProviderServicesCommand, "nextToken", "nextToken", "maxResults");
+  ListProviderServicesCommandOutput,
+  NonNullable<ListProviderServicesCommandOutput["providerServiceSummaries"]>[number]
+>(EntityResolutionClient, ListProviderServicesCommand, "nextToken", "nextToken", "maxResults", "providerServiceSummaries");

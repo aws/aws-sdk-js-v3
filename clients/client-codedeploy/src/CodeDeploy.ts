@@ -2,9 +2,9 @@
 import { type WaiterResult, createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
-  Paginator,
   WaiterConfiguration,
 } from "@smithy/types";
 
@@ -1141,7 +1141,7 @@ export interface CodeDeploy {
   paginateListApplicationRevisions(
     args: ListApplicationRevisionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListApplicationRevisionsCommandOutput>;
+  ): ItemsPaginator<ListApplicationRevisionsCommandOutput, NonNullable<ListApplicationRevisionsCommandOutput["revisions"]>[number]>;
 
   /**
    * @see {@link ListApplicationsCommand}
@@ -1152,7 +1152,7 @@ export interface CodeDeploy {
   paginateListApplications(
     args?: ListApplicationsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListApplicationsCommandOutput>;
+  ): ItemsPaginator<ListApplicationsCommandOutput, NonNullable<ListApplicationsCommandOutput["applications"]>[number]>;
 
   /**
    * @see {@link ListDeploymentConfigsCommand}
@@ -1163,7 +1163,7 @@ export interface CodeDeploy {
   paginateListDeploymentConfigs(
     args?: ListDeploymentConfigsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListDeploymentConfigsCommandOutput>;
+  ): ItemsPaginator<ListDeploymentConfigsCommandOutput, NonNullable<ListDeploymentConfigsCommandOutput["deploymentConfigsList"]>[number]>;
 
   /**
    * @see {@link ListDeploymentGroupsCommand}
@@ -1174,7 +1174,7 @@ export interface CodeDeploy {
   paginateListDeploymentGroups(
     args: ListDeploymentGroupsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListDeploymentGroupsCommandOutput>;
+  ): ItemsPaginator<ListDeploymentGroupsCommandOutput, NonNullable<ListDeploymentGroupsCommandOutput["deploymentGroups"]>[number]>;
 
   /**
    * @see {@link ListDeploymentInstancesCommand}
@@ -1185,7 +1185,7 @@ export interface CodeDeploy {
   paginateListDeploymentInstances(
     args: ListDeploymentInstancesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListDeploymentInstancesCommandOutput>;
+  ): ItemsPaginator<ListDeploymentInstancesCommandOutput, NonNullable<ListDeploymentInstancesCommandOutput["instancesList"]>[number]>;
 
   /**
    * @see {@link ListDeploymentsCommand}
@@ -1196,7 +1196,7 @@ export interface CodeDeploy {
   paginateListDeployments(
     args?: ListDeploymentsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListDeploymentsCommandOutput>;
+  ): ItemsPaginator<ListDeploymentsCommandOutput, NonNullable<ListDeploymentsCommandOutput["deployments"]>[number]>;
 
   /**
    * @see {@link GetDeploymentCommand}

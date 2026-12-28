@@ -2,6 +2,7 @@
 import { type WaiterResult, createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
   Paginator,
@@ -1369,7 +1370,7 @@ export interface Kinesis {
   paginateListChannels(
     args?: ListChannelsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListChannelsCommandOutput>;
+  ): ItemsPaginator<ListChannelsCommandOutput, NonNullable<ListChannelsCommandOutput["ChannelSummaries"]>[number]>;
 
   /**
    * @see {@link ListQueuesCommand}
@@ -1380,7 +1381,7 @@ export interface Kinesis {
   paginateListQueues(
     args?: ListQueuesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListQueuesCommandOutput>;
+  ): ItemsPaginator<ListQueuesCommandOutput, NonNullable<ListQueuesCommandOutput["QueueSummaries"]>[number]>;
 
   /**
    * @see {@link ListStreamConsumersCommand}

@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListRemoteSourceActionInvocationResultsCommand,
@@ -17,8 +17,9 @@ export const paginateListRemoteSourceActionInvocationResults: (
   config: MgnPaginationConfiguration,
   input: ListRemoteSourceActionInvocationResultsCommandInput,
   ...rest: any[]
-) => Paginator<ListRemoteSourceActionInvocationResultsCommandOutput> = createPaginator<
+) => ItemsPaginator<ListRemoteSourceActionInvocationResultsCommandOutput, NonNullable<ListRemoteSourceActionInvocationResultsCommandOutput["items"]>[number]> = createPaginator<
   MgnPaginationConfiguration,
   ListRemoteSourceActionInvocationResultsCommandInput,
-  ListRemoteSourceActionInvocationResultsCommandOutput
->(MgnClient, ListRemoteSourceActionInvocationResultsCommand, "nextToken", "nextToken", "maxResults");
+  ListRemoteSourceActionInvocationResultsCommandOutput,
+  NonNullable<ListRemoteSourceActionInvocationResultsCommandOutput["items"]>[number]
+>(MgnClient, ListRemoteSourceActionInvocationResultsCommand, "nextToken", "nextToken", "maxResults", "items");

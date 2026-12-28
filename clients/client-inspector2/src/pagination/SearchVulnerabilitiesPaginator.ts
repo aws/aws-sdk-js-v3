@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   SearchVulnerabilitiesCommand,
@@ -17,8 +17,9 @@ export const paginateSearchVulnerabilities: (
   config: Inspector2PaginationConfiguration,
   input: SearchVulnerabilitiesCommandInput,
   ...rest: any[]
-) => Paginator<SearchVulnerabilitiesCommandOutput> = createPaginator<
+) => ItemsPaginator<SearchVulnerabilitiesCommandOutput, NonNullable<SearchVulnerabilitiesCommandOutput["vulnerabilities"]>[number]> = createPaginator<
   Inspector2PaginationConfiguration,
   SearchVulnerabilitiesCommandInput,
-  SearchVulnerabilitiesCommandOutput
->(Inspector2Client, SearchVulnerabilitiesCommand, "nextToken", "nextToken", "");
+  SearchVulnerabilitiesCommandOutput,
+  NonNullable<SearchVulnerabilitiesCommandOutput["vulnerabilities"]>[number]
+>(Inspector2Client, SearchVulnerabilitiesCommand, "nextToken", "nextToken", "", "vulnerabilities");

@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   DescribeMaintenanceWindowsCommand,
@@ -17,8 +17,9 @@ export const paginateDescribeMaintenanceWindows: (
   config: SSMPaginationConfiguration,
   input: DescribeMaintenanceWindowsCommandInput,
   ...rest: any[]
-) => Paginator<DescribeMaintenanceWindowsCommandOutput> = createPaginator<
+) => ItemsPaginator<DescribeMaintenanceWindowsCommandOutput, NonNullable<DescribeMaintenanceWindowsCommandOutput["WindowIdentities"]>[number]> = createPaginator<
   SSMPaginationConfiguration,
   DescribeMaintenanceWindowsCommandInput,
-  DescribeMaintenanceWindowsCommandOutput
->(SSMClient, DescribeMaintenanceWindowsCommand, "NextToken", "NextToken", "MaxResults");
+  DescribeMaintenanceWindowsCommandOutput,
+  NonNullable<DescribeMaintenanceWindowsCommandOutput["WindowIdentities"]>[number]
+>(SSMClient, DescribeMaintenanceWindowsCommand, "NextToken", "NextToken", "MaxResults", "WindowIdentities");

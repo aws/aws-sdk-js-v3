@@ -2,9 +2,9 @@
 import { createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
-  Paginator,
 } from "@smithy/types";
 
 import {
@@ -531,7 +531,7 @@ export interface MigrationHub {
   paginateListApplicationStates(
     args?: ListApplicationStatesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListApplicationStatesCommandOutput>;
+  ): ItemsPaginator<ListApplicationStatesCommandOutput, NonNullable<ListApplicationStatesCommandOutput["ApplicationStateList"]>[number]>;
 
   /**
    * @see {@link ListCreatedArtifactsCommand}
@@ -542,7 +542,7 @@ export interface MigrationHub {
   paginateListCreatedArtifacts(
     args: ListCreatedArtifactsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListCreatedArtifactsCommandOutput>;
+  ): ItemsPaginator<ListCreatedArtifactsCommandOutput, NonNullable<ListCreatedArtifactsCommandOutput["CreatedArtifactList"]>[number]>;
 
   /**
    * @see {@link ListDiscoveredResourcesCommand}
@@ -553,7 +553,7 @@ export interface MigrationHub {
   paginateListDiscoveredResources(
     args: ListDiscoveredResourcesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListDiscoveredResourcesCommandOutput>;
+  ): ItemsPaginator<ListDiscoveredResourcesCommandOutput, NonNullable<ListDiscoveredResourcesCommandOutput["DiscoveredResourceList"]>[number]>;
 
   /**
    * @see {@link ListMigrationTasksCommand}
@@ -564,7 +564,7 @@ export interface MigrationHub {
   paginateListMigrationTasks(
     args?: ListMigrationTasksCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListMigrationTasksCommandOutput>;
+  ): ItemsPaginator<ListMigrationTasksCommandOutput, NonNullable<ListMigrationTasksCommandOutput["MigrationTaskSummaryList"]>[number]>;
 
   /**
    * @see {@link ListMigrationTaskUpdatesCommand}
@@ -575,7 +575,7 @@ export interface MigrationHub {
   paginateListMigrationTaskUpdates(
     args: ListMigrationTaskUpdatesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListMigrationTaskUpdatesCommandOutput>;
+  ): ItemsPaginator<ListMigrationTaskUpdatesCommandOutput, NonNullable<ListMigrationTaskUpdatesCommandOutput["MigrationTaskUpdateList"]>[number]>;
 
   /**
    * @see {@link ListProgressUpdateStreamsCommand}
@@ -586,7 +586,7 @@ export interface MigrationHub {
   paginateListProgressUpdateStreams(
     args?: ListProgressUpdateStreamsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListProgressUpdateStreamsCommandOutput>;
+  ): ItemsPaginator<ListProgressUpdateStreamsCommandOutput, NonNullable<ListProgressUpdateStreamsCommandOutput["ProgressUpdateStreamSummaryList"]>[number]>;
 
   /**
    * @see {@link ListSourceResourcesCommand}
@@ -597,7 +597,7 @@ export interface MigrationHub {
   paginateListSourceResources(
     args: ListSourceResourcesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListSourceResourcesCommandOutput>;
+  ): ItemsPaginator<ListSourceResourcesCommandOutput, NonNullable<ListSourceResourcesCommandOutput["SourceResourceList"]>[number]>;
 }
 
 /**

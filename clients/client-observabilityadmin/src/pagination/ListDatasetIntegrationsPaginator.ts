@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListDatasetIntegrationsCommand,
@@ -17,8 +17,9 @@ export const paginateListDatasetIntegrations: (
   config: ObservabilityAdminPaginationConfiguration,
   input: ListDatasetIntegrationsCommandInput,
   ...rest: any[]
-) => Paginator<ListDatasetIntegrationsCommandOutput> = createPaginator<
+) => ItemsPaginator<ListDatasetIntegrationsCommandOutput, NonNullable<ListDatasetIntegrationsCommandOutput["DatasetIntegrationSummaries"]>[number]> = createPaginator<
   ObservabilityAdminPaginationConfiguration,
   ListDatasetIntegrationsCommandInput,
-  ListDatasetIntegrationsCommandOutput
->(ObservabilityAdminClient, ListDatasetIntegrationsCommand, "NextToken", "NextToken", "MaxResults");
+  ListDatasetIntegrationsCommandOutput,
+  NonNullable<ListDatasetIntegrationsCommandOutput["DatasetIntegrationSummaries"]>[number]
+>(ObservabilityAdminClient, ListDatasetIntegrationsCommand, "NextToken", "NextToken", "MaxResults", "DatasetIntegrationSummaries");

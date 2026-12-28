@@ -2,9 +2,9 @@
 import { type WaiterResult, createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
-  Paginator,
   WaiterConfiguration,
 } from "@smithy/types";
 
@@ -2310,7 +2310,7 @@ export interface MediaConnect {
   paginateListBridges(
     args?: ListBridgesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListBridgesCommandOutput>;
+  ): ItemsPaginator<ListBridgesCommandOutput, NonNullable<ListBridgesCommandOutput["Bridges"]>[number]>;
 
   /**
    * @see {@link ListDestinationEndpointsCommand}
@@ -2321,7 +2321,7 @@ export interface MediaConnect {
   paginateListDestinationEndpoints(
     args?: ListDestinationEndpointsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListDestinationEndpointsCommandOutput>;
+  ): ItemsPaginator<ListDestinationEndpointsCommandOutput, NonNullable<ListDestinationEndpointsCommandOutput["DestinationEndpoints"]>[number]>;
 
   /**
    * @see {@link ListEntitlementsCommand}
@@ -2332,7 +2332,7 @@ export interface MediaConnect {
   paginateListEntitlements(
     args?: ListEntitlementsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListEntitlementsCommandOutput>;
+  ): ItemsPaginator<ListEntitlementsCommandOutput, NonNullable<ListEntitlementsCommandOutput["Entitlements"]>[number]>;
 
   /**
    * @see {@link ListFlowsCommand}
@@ -2343,7 +2343,7 @@ export interface MediaConnect {
   paginateListFlows(
     args?: ListFlowsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListFlowsCommandOutput>;
+  ): ItemsPaginator<ListFlowsCommandOutput, NonNullable<ListFlowsCommandOutput["Flows"]>[number]>;
 
   /**
    * @see {@link ListGatewayInstancesCommand}
@@ -2354,7 +2354,7 @@ export interface MediaConnect {
   paginateListGatewayInstances(
     args?: ListGatewayInstancesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListGatewayInstancesCommandOutput>;
+  ): ItemsPaginator<ListGatewayInstancesCommandOutput, NonNullable<ListGatewayInstancesCommandOutput["Instances"]>[number]>;
 
   /**
    * @see {@link ListGatewaysCommand}
@@ -2365,7 +2365,7 @@ export interface MediaConnect {
   paginateListGateways(
     args?: ListGatewaysCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListGatewaysCommandOutput>;
+  ): ItemsPaginator<ListGatewaysCommandOutput, NonNullable<ListGatewaysCommandOutput["Gateways"]>[number]>;
 
   /**
    * @see {@link ListOfferingsCommand}
@@ -2376,7 +2376,7 @@ export interface MediaConnect {
   paginateListOfferings(
     args?: ListOfferingsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListOfferingsCommandOutput>;
+  ): ItemsPaginator<ListOfferingsCommandOutput, NonNullable<ListOfferingsCommandOutput["Offerings"]>[number]>;
 
   /**
    * @see {@link ListReservationsCommand}
@@ -2387,7 +2387,7 @@ export interface MediaConnect {
   paginateListReservations(
     args?: ListReservationsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListReservationsCommandOutput>;
+  ): ItemsPaginator<ListReservationsCommandOutput, NonNullable<ListReservationsCommandOutput["Reservations"]>[number]>;
 
   /**
    * @see {@link ListRouterInputsCommand}
@@ -2398,7 +2398,7 @@ export interface MediaConnect {
   paginateListRouterInputs(
     args?: ListRouterInputsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListRouterInputsCommandOutput>;
+  ): ItemsPaginator<ListRouterInputsCommandOutput, NonNullable<ListRouterInputsCommandOutput["RouterInputs"]>[number]>;
 
   /**
    * @see {@link ListRouterNetworkInterfacesCommand}
@@ -2409,7 +2409,7 @@ export interface MediaConnect {
   paginateListRouterNetworkInterfaces(
     args?: ListRouterNetworkInterfacesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListRouterNetworkInterfacesCommandOutput>;
+  ): ItemsPaginator<ListRouterNetworkInterfacesCommandOutput, NonNullable<ListRouterNetworkInterfacesCommandOutput["RouterNetworkInterfaces"]>[number]>;
 
   /**
    * @see {@link ListRouterOutputsCommand}
@@ -2420,7 +2420,7 @@ export interface MediaConnect {
   paginateListRouterOutputs(
     args?: ListRouterOutputsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListRouterOutputsCommandOutput>;
+  ): ItemsPaginator<ListRouterOutputsCommandOutput, NonNullable<ListRouterOutputsCommandOutput["RouterOutputs"]>[number]>;
 
   /**
    * @see {@link ListSourceEndpointsCommand}
@@ -2431,7 +2431,7 @@ export interface MediaConnect {
   paginateListSourceEndpoints(
     args?: ListSourceEndpointsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListSourceEndpointsCommandOutput>;
+  ): ItemsPaginator<ListSourceEndpointsCommandOutput, NonNullable<ListSourceEndpointsCommandOutput["SourceEndpoints"]>[number]>;
 
   /**
    * @see {@link DescribeFlowCommand}

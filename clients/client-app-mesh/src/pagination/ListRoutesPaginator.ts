@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import { AppMeshClient } from "../AppMeshClient";
 import { ListRoutesCommand, ListRoutesCommandInput, ListRoutesCommandOutput } from "../commands/ListRoutesCommand";
@@ -13,8 +13,9 @@ export const paginateListRoutes: (
   config: AppMeshPaginationConfiguration,
   input: ListRoutesCommandInput,
   ...rest: any[]
-) => Paginator<ListRoutesCommandOutput> = createPaginator<
+) => ItemsPaginator<ListRoutesCommandOutput, NonNullable<ListRoutesCommandOutput["routes"]>[number]> = createPaginator<
   AppMeshPaginationConfiguration,
   ListRoutesCommandInput,
-  ListRoutesCommandOutput
->(AppMeshClient, ListRoutesCommand, "nextToken", "nextToken", "limit");
+  ListRoutesCommandOutput,
+  NonNullable<ListRoutesCommandOutput["routes"]>[number]
+>(AppMeshClient, ListRoutesCommand, "nextToken", "nextToken", "limit", "routes");

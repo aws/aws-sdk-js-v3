@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListAutonomousDatabaseBackupsCommand,
@@ -17,8 +17,9 @@ export const paginateListAutonomousDatabaseBackups: (
   config: OdbPaginationConfiguration,
   input: ListAutonomousDatabaseBackupsCommandInput,
   ...rest: any[]
-) => Paginator<ListAutonomousDatabaseBackupsCommandOutput> = createPaginator<
+) => ItemsPaginator<ListAutonomousDatabaseBackupsCommandOutput, NonNullable<ListAutonomousDatabaseBackupsCommandOutput["autonomousDatabaseBackups"]>[number]> = createPaginator<
   OdbPaginationConfiguration,
   ListAutonomousDatabaseBackupsCommandInput,
-  ListAutonomousDatabaseBackupsCommandOutput
->(OdbClient, ListAutonomousDatabaseBackupsCommand, "nextToken", "nextToken", "maxResults");
+  ListAutonomousDatabaseBackupsCommandOutput,
+  NonNullable<ListAutonomousDatabaseBackupsCommandOutput["autonomousDatabaseBackups"]>[number]
+>(OdbClient, ListAutonomousDatabaseBackupsCommand, "nextToken", "nextToken", "maxResults", "autonomousDatabaseBackups");

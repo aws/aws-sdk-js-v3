@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import { GetGroupsCommand, GetGroupsCommandInput, GetGroupsCommandOutput } from "../commands/GetGroupsCommand";
 import { XRayClient } from "../XRayClient";
@@ -13,8 +13,9 @@ export const paginateGetGroups: (
   config: XRayPaginationConfiguration,
   input: GetGroupsCommandInput,
   ...rest: any[]
-) => Paginator<GetGroupsCommandOutput> = createPaginator<
+) => ItemsPaginator<GetGroupsCommandOutput, NonNullable<GetGroupsCommandOutput["Groups"]>[number]> = createPaginator<
   XRayPaginationConfiguration,
   GetGroupsCommandInput,
-  GetGroupsCommandOutput
->(XRayClient, GetGroupsCommand, "NextToken", "NextToken", "");
+  GetGroupsCommandOutput,
+  NonNullable<GetGroupsCommandOutput["Groups"]>[number]
+>(XRayClient, GetGroupsCommand, "NextToken", "NextToken", "", "Groups");

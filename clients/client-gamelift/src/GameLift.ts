@@ -2,6 +2,7 @@
 import { createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
   Paginator,
@@ -2871,7 +2872,7 @@ export interface GameLift {
   paginateDescribeFleetAttributes(
     args?: DescribeFleetAttributesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeFleetAttributesCommandOutput>;
+  ): ItemsPaginator<DescribeFleetAttributesCommandOutput, NonNullable<DescribeFleetAttributesCommandOutput["FleetAttributes"]>[number]>;
 
   /**
    * @see {@link DescribeFleetCapacityCommand}
@@ -2882,7 +2883,7 @@ export interface GameLift {
   paginateDescribeFleetCapacity(
     args?: DescribeFleetCapacityCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeFleetCapacityCommandOutput>;
+  ): ItemsPaginator<DescribeFleetCapacityCommandOutput, NonNullable<DescribeFleetCapacityCommandOutput["FleetCapacity"]>[number]>;
 
   /**
    * @see {@link DescribeFleetEventsCommand}
@@ -2893,7 +2894,7 @@ export interface GameLift {
   paginateDescribeFleetEvents(
     args: DescribeFleetEventsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeFleetEventsCommandOutput>;
+  ): ItemsPaginator<DescribeFleetEventsCommandOutput, NonNullable<DescribeFleetEventsCommandOutput["Events"]>[number]>;
 
   /**
    * @see {@link DescribeFleetLocationAttributesCommand}
@@ -2915,7 +2916,7 @@ export interface GameLift {
   paginateDescribeFleetUtilization(
     args?: DescribeFleetUtilizationCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeFleetUtilizationCommandOutput>;
+  ): ItemsPaginator<DescribeFleetUtilizationCommandOutput, NonNullable<DescribeFleetUtilizationCommandOutput["FleetUtilization"]>[number]>;
 
   /**
    * @see {@link DescribeGameServerInstancesCommand}
@@ -2926,7 +2927,7 @@ export interface GameLift {
   paginateDescribeGameServerInstances(
     args: DescribeGameServerInstancesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeGameServerInstancesCommandOutput>;
+  ): ItemsPaginator<DescribeGameServerInstancesCommandOutput, NonNullable<DescribeGameServerInstancesCommandOutput["GameServerInstances"]>[number]>;
 
   /**
    * @see {@link DescribeGameSessionDetailsCommand}
@@ -2937,7 +2938,7 @@ export interface GameLift {
   paginateDescribeGameSessionDetails(
     args?: DescribeGameSessionDetailsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeGameSessionDetailsCommandOutput>;
+  ): ItemsPaginator<DescribeGameSessionDetailsCommandOutput, NonNullable<DescribeGameSessionDetailsCommandOutput["GameSessionDetails"]>[number]>;
 
   /**
    * @see {@link DescribeGameSessionQueuesCommand}
@@ -2948,7 +2949,7 @@ export interface GameLift {
   paginateDescribeGameSessionQueues(
     args?: DescribeGameSessionQueuesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeGameSessionQueuesCommandOutput>;
+  ): ItemsPaginator<DescribeGameSessionQueuesCommandOutput, NonNullable<DescribeGameSessionQueuesCommandOutput["GameSessionQueues"]>[number]>;
 
   /**
    * @see {@link DescribeGameSessionsCommand}
@@ -2959,7 +2960,7 @@ export interface GameLift {
   paginateDescribeGameSessions(
     args?: DescribeGameSessionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeGameSessionsCommandOutput>;
+  ): ItemsPaginator<DescribeGameSessionsCommandOutput, NonNullable<DescribeGameSessionsCommandOutput["GameSessions"]>[number]>;
 
   /**
    * @see {@link DescribeInstancesCommand}
@@ -2970,7 +2971,7 @@ export interface GameLift {
   paginateDescribeInstances(
     args: DescribeInstancesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeInstancesCommandOutput>;
+  ): ItemsPaginator<DescribeInstancesCommandOutput, NonNullable<DescribeInstancesCommandOutput["Instances"]>[number]>;
 
   /**
    * @see {@link DescribeMatchmakingConfigurationsCommand}
@@ -2981,7 +2982,7 @@ export interface GameLift {
   paginateDescribeMatchmakingConfigurations(
     args?: DescribeMatchmakingConfigurationsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeMatchmakingConfigurationsCommandOutput>;
+  ): ItemsPaginator<DescribeMatchmakingConfigurationsCommandOutput, NonNullable<DescribeMatchmakingConfigurationsCommandOutput["Configurations"]>[number]>;
 
   /**
    * @see {@link DescribeMatchmakingRuleSetsCommand}
@@ -2992,7 +2993,7 @@ export interface GameLift {
   paginateDescribeMatchmakingRuleSets(
     args?: DescribeMatchmakingRuleSetsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeMatchmakingRuleSetsCommandOutput>;
+  ): ItemsPaginator<DescribeMatchmakingRuleSetsCommandOutput, NonNullable<DescribeMatchmakingRuleSetsCommandOutput["RuleSets"]>[number]>;
 
   /**
    * @see {@link DescribePlayerSessionsCommand}
@@ -3003,7 +3004,7 @@ export interface GameLift {
   paginateDescribePlayerSessions(
     args?: DescribePlayerSessionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribePlayerSessionsCommandOutput>;
+  ): ItemsPaginator<DescribePlayerSessionsCommandOutput, NonNullable<DescribePlayerSessionsCommandOutput["PlayerSessions"]>[number]>;
 
   /**
    * @see {@link DescribeScalingPoliciesCommand}
@@ -3014,7 +3015,7 @@ export interface GameLift {
   paginateDescribeScalingPolicies(
     args: DescribeScalingPoliciesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeScalingPoliciesCommandOutput>;
+  ): ItemsPaginator<DescribeScalingPoliciesCommandOutput, NonNullable<DescribeScalingPoliciesCommandOutput["ScalingPolicies"]>[number]>;
 
   /**
    * @see {@link ListAliasesCommand}
@@ -3025,7 +3026,7 @@ export interface GameLift {
   paginateListAliases(
     args?: ListAliasesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListAliasesCommandOutput>;
+  ): ItemsPaginator<ListAliasesCommandOutput, NonNullable<ListAliasesCommandOutput["Aliases"]>[number]>;
 
   /**
    * @see {@link ListBuildsCommand}
@@ -3036,7 +3037,7 @@ export interface GameLift {
   paginateListBuilds(
     args?: ListBuildsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListBuildsCommandOutput>;
+  ): ItemsPaginator<ListBuildsCommandOutput, NonNullable<ListBuildsCommandOutput["Builds"]>[number]>;
 
   /**
    * @see {@link ListComputeCommand}
@@ -3047,7 +3048,7 @@ export interface GameLift {
   paginateListCompute(
     args: ListComputeCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListComputeCommandOutput>;
+  ): ItemsPaginator<ListComputeCommandOutput, NonNullable<ListComputeCommandOutput["ComputeList"]>[number]>;
 
   /**
    * @see {@link ListContainerFleetsCommand}
@@ -3058,7 +3059,7 @@ export interface GameLift {
   paginateListContainerFleets(
     args?: ListContainerFleetsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListContainerFleetsCommandOutput>;
+  ): ItemsPaginator<ListContainerFleetsCommandOutput, NonNullable<ListContainerFleetsCommandOutput["ContainerFleets"]>[number]>;
 
   /**
    * @see {@link ListContainerGroupDefinitionsCommand}
@@ -3069,7 +3070,7 @@ export interface GameLift {
   paginateListContainerGroupDefinitions(
     args?: ListContainerGroupDefinitionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListContainerGroupDefinitionsCommandOutput>;
+  ): ItemsPaginator<ListContainerGroupDefinitionsCommandOutput, NonNullable<ListContainerGroupDefinitionsCommandOutput["ContainerGroupDefinitions"]>[number]>;
 
   /**
    * @see {@link ListContainerGroupDefinitionVersionsCommand}
@@ -3080,7 +3081,7 @@ export interface GameLift {
   paginateListContainerGroupDefinitionVersions(
     args: ListContainerGroupDefinitionVersionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListContainerGroupDefinitionVersionsCommandOutput>;
+  ): ItemsPaginator<ListContainerGroupDefinitionVersionsCommandOutput, NonNullable<ListContainerGroupDefinitionVersionsCommandOutput["ContainerGroupDefinitions"]>[number]>;
 
   /**
    * @see {@link ListFleetDeploymentsCommand}
@@ -3091,7 +3092,7 @@ export interface GameLift {
   paginateListFleetDeployments(
     args?: ListFleetDeploymentsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListFleetDeploymentsCommandOutput>;
+  ): ItemsPaginator<ListFleetDeploymentsCommandOutput, NonNullable<ListFleetDeploymentsCommandOutput["FleetDeployments"]>[number]>;
 
   /**
    * @see {@link ListFleetsCommand}
@@ -3102,7 +3103,7 @@ export interface GameLift {
   paginateListFleets(
     args?: ListFleetsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListFleetsCommandOutput>;
+  ): ItemsPaginator<ListFleetsCommandOutput, NonNullable<ListFleetsCommandOutput["FleetIds"]>[number]>;
 
   /**
    * @see {@link ListGameServerGroupsCommand}
@@ -3113,7 +3114,7 @@ export interface GameLift {
   paginateListGameServerGroups(
     args?: ListGameServerGroupsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListGameServerGroupsCommandOutput>;
+  ): ItemsPaginator<ListGameServerGroupsCommandOutput, NonNullable<ListGameServerGroupsCommandOutput["GameServerGroups"]>[number]>;
 
   /**
    * @see {@link ListGameServersCommand}
@@ -3124,7 +3125,7 @@ export interface GameLift {
   paginateListGameServers(
     args: ListGameServersCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListGameServersCommandOutput>;
+  ): ItemsPaginator<ListGameServersCommandOutput, NonNullable<ListGameServersCommandOutput["GameServers"]>[number]>;
 
   /**
    * @see {@link ListLocationsCommand}
@@ -3135,7 +3136,7 @@ export interface GameLift {
   paginateListLocations(
     args?: ListLocationsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListLocationsCommandOutput>;
+  ): ItemsPaginator<ListLocationsCommandOutput, NonNullable<ListLocationsCommandOutput["Locations"]>[number]>;
 
   /**
    * @see {@link ListScriptsCommand}
@@ -3146,7 +3147,7 @@ export interface GameLift {
   paginateListScripts(
     args?: ListScriptsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListScriptsCommandOutput>;
+  ): ItemsPaginator<ListScriptsCommandOutput, NonNullable<ListScriptsCommandOutput["Scripts"]>[number]>;
 
   /**
    * @see {@link SearchGameSessionsCommand}
@@ -3157,7 +3158,7 @@ export interface GameLift {
   paginateSearchGameSessions(
     args?: SearchGameSessionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<SearchGameSessionsCommandOutput>;
+  ): ItemsPaginator<SearchGameSessionsCommandOutput, NonNullable<SearchGameSessionsCommandOutput["GameSessions"]>[number]>;
 }
 
 /**

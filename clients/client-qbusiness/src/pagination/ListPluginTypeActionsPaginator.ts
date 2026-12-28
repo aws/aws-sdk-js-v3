@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListPluginTypeActionsCommand,
@@ -17,8 +17,9 @@ export const paginateListPluginTypeActions: (
   config: QBusinessPaginationConfiguration,
   input: ListPluginTypeActionsCommandInput,
   ...rest: any[]
-) => Paginator<ListPluginTypeActionsCommandOutput> = createPaginator<
+) => ItemsPaginator<ListPluginTypeActionsCommandOutput, NonNullable<ListPluginTypeActionsCommandOutput["items"]>[number]> = createPaginator<
   QBusinessPaginationConfiguration,
   ListPluginTypeActionsCommandInput,
-  ListPluginTypeActionsCommandOutput
->(QBusinessClient, ListPluginTypeActionsCommand, "nextToken", "nextToken", "maxResults");
+  ListPluginTypeActionsCommandOutput,
+  NonNullable<ListPluginTypeActionsCommandOutput["items"]>[number]
+>(QBusinessClient, ListPluginTypeActionsCommand, "nextToken", "nextToken", "maxResults", "items");

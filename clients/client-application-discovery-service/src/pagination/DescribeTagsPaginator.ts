@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import { ApplicationDiscoveryServiceClient } from "../ApplicationDiscoveryServiceClient";
 import {
@@ -17,8 +17,9 @@ export const paginateDescribeTags: (
   config: ApplicationDiscoveryServicePaginationConfiguration,
   input: DescribeTagsCommandInput,
   ...rest: any[]
-) => Paginator<DescribeTagsCommandOutput> = createPaginator<
+) => ItemsPaginator<DescribeTagsCommandOutput, NonNullable<DescribeTagsCommandOutput["tags"]>[number]> = createPaginator<
   ApplicationDiscoveryServicePaginationConfiguration,
   DescribeTagsCommandInput,
-  DescribeTagsCommandOutput
->(ApplicationDiscoveryServiceClient, DescribeTagsCommand, "nextToken", "nextToken", "maxResults");
+  DescribeTagsCommandOutput,
+  NonNullable<DescribeTagsCommandOutput["tags"]>[number]
+>(ApplicationDiscoveryServiceClient, DescribeTagsCommand, "nextToken", "nextToken", "maxResults", "tags");

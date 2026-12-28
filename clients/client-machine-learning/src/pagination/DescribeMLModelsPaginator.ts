@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   DescribeMLModelsCommand,
@@ -17,8 +17,9 @@ export const paginateDescribeMLModels: (
   config: MachineLearningPaginationConfiguration,
   input: DescribeMLModelsCommandInput,
   ...rest: any[]
-) => Paginator<DescribeMLModelsCommandOutput> = createPaginator<
+) => ItemsPaginator<DescribeMLModelsCommandOutput, NonNullable<DescribeMLModelsCommandOutput["Results"]>[number]> = createPaginator<
   MachineLearningPaginationConfiguration,
   DescribeMLModelsCommandInput,
-  DescribeMLModelsCommandOutput
->(MachineLearningClient, DescribeMLModelsCommand, "NextToken", "NextToken", "Limit");
+  DescribeMLModelsCommandOutput,
+  NonNullable<DescribeMLModelsCommandOutput["Results"]>[number]
+>(MachineLearningClient, DescribeMLModelsCommand, "NextToken", "NextToken", "Limit", "Results");

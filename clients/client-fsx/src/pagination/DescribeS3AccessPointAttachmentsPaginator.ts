@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   DescribeS3AccessPointAttachmentsCommand,
@@ -17,8 +17,9 @@ export const paginateDescribeS3AccessPointAttachments: (
   config: FSxPaginationConfiguration,
   input: DescribeS3AccessPointAttachmentsCommandInput,
   ...rest: any[]
-) => Paginator<DescribeS3AccessPointAttachmentsCommandOutput> = createPaginator<
+) => ItemsPaginator<DescribeS3AccessPointAttachmentsCommandOutput, NonNullable<DescribeS3AccessPointAttachmentsCommandOutput["S3AccessPointAttachments"]>[number]> = createPaginator<
   FSxPaginationConfiguration,
   DescribeS3AccessPointAttachmentsCommandInput,
-  DescribeS3AccessPointAttachmentsCommandOutput
->(FSxClient, DescribeS3AccessPointAttachmentsCommand, "NextToken", "NextToken", "MaxResults");
+  DescribeS3AccessPointAttachmentsCommandOutput,
+  NonNullable<DescribeS3AccessPointAttachmentsCommandOutput["S3AccessPointAttachments"]>[number]
+>(FSxClient, DescribeS3AccessPointAttachmentsCommand, "NextToken", "NextToken", "MaxResults", "S3AccessPointAttachments");

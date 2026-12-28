@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListServiceEventsCommand,
@@ -17,8 +17,9 @@ export const paginateListServiceEvents: (
   config: Resiliencehubv2PaginationConfiguration,
   input: ListServiceEventsCommandInput,
   ...rest: any[]
-) => Paginator<ListServiceEventsCommandOutput> = createPaginator<
+) => ItemsPaginator<ListServiceEventsCommandOutput, NonNullable<ListServiceEventsCommandOutput["events"]>[number]> = createPaginator<
   Resiliencehubv2PaginationConfiguration,
   ListServiceEventsCommandInput,
-  ListServiceEventsCommandOutput
->(Resiliencehubv2Client, ListServiceEventsCommand, "nextToken", "nextToken", "maxResults");
+  ListServiceEventsCommandOutput,
+  NonNullable<ListServiceEventsCommandOutput["events"]>[number]
+>(Resiliencehubv2Client, ListServiceEventsCommand, "nextToken", "nextToken", "maxResults", "events");

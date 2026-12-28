@@ -2,9 +2,9 @@
 import { type WaiterResult, createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
-  Paginator,
   WaiterConfiguration,
 } from "@smithy/types";
 
@@ -1970,7 +1970,7 @@ export interface Resiliencehubv2 {
   paginateListAssertions(
     args: ListAssertionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListAssertionsCommandOutput>;
+  ): ItemsPaginator<ListAssertionsCommandOutput, NonNullable<ListAssertionsCommandOutput["assertions"]>[number]>;
 
   /**
    * @see {@link ListDependenciesCommand}
@@ -1981,7 +1981,7 @@ export interface Resiliencehubv2 {
   paginateListDependencies(
     args?: ListDependenciesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListDependenciesCommandOutput>;
+  ): ItemsPaginator<ListDependenciesCommandOutput, NonNullable<ListDependenciesCommandOutput["dependencySummaries"]>[number]>;
 
   /**
    * @see {@link ListFailureModeAssessmentsCommand}
@@ -1992,7 +1992,7 @@ export interface Resiliencehubv2 {
   paginateListFailureModeAssessments(
     args: ListFailureModeAssessmentsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListFailureModeAssessmentsCommandOutput>;
+  ): ItemsPaginator<ListFailureModeAssessmentsCommandOutput, NonNullable<ListFailureModeAssessmentsCommandOutput["assessmentSummaries"]>[number]>;
 
   /**
    * @see {@link ListFailureModeFindingsCommand}
@@ -2003,7 +2003,7 @@ export interface Resiliencehubv2 {
   paginateListFailureModeFindings(
     args: ListFailureModeFindingsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListFailureModeFindingsCommandOutput>;
+  ): ItemsPaginator<ListFailureModeFindingsCommandOutput, NonNullable<ListFailureModeFindingsCommandOutput["findingsSummary"]>[number]>;
 
   /**
    * @see {@link ListInputSourcesCommand}
@@ -2014,7 +2014,7 @@ export interface Resiliencehubv2 {
   paginateListInputSources(
     args: ListInputSourcesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListInputSourcesCommandOutput>;
+  ): ItemsPaginator<ListInputSourcesCommandOutput, NonNullable<ListInputSourcesCommandOutput["inputSourceSummaries"]>[number]>;
 
   /**
    * @see {@link ListPoliciesCommand}
@@ -2025,7 +2025,7 @@ export interface Resiliencehubv2 {
   paginateListPolicies(
     args?: ListPoliciesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListPoliciesCommandOutput>;
+  ): ItemsPaginator<ListPoliciesCommandOutput, NonNullable<ListPoliciesCommandOutput["policySummaries"]>[number]>;
 
   /**
    * @see {@link ListPolicyEventsCommand}
@@ -2036,7 +2036,7 @@ export interface Resiliencehubv2 {
   paginateListPolicyEvents(
     args: ListPolicyEventsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListPolicyEventsCommandOutput>;
+  ): ItemsPaginator<ListPolicyEventsCommandOutput, NonNullable<ListPolicyEventsCommandOutput["events"]>[number]>;
 
   /**
    * @see {@link ListReportsCommand}
@@ -2047,7 +2047,7 @@ export interface Resiliencehubv2 {
   paginateListReports(
     args?: ListReportsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListReportsCommandOutput>;
+  ): ItemsPaginator<ListReportsCommandOutput, NonNullable<ListReportsCommandOutput["reportGenerationResults"]>[number]>;
 
   /**
    * @see {@link ListResolvedTestRunTargetResourcesCommand}
@@ -2058,7 +2058,7 @@ export interface Resiliencehubv2 {
   paginateListResolvedTestRunTargetResources(
     args: ListResolvedTestRunTargetResourcesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListResolvedTestRunTargetResourcesCommandOutput>;
+  ): ItemsPaginator<ListResolvedTestRunTargetResourcesCommandOutput, NonNullable<ListResolvedTestRunTargetResourcesCommandOutput["resolvedTargetResources"]>[number]>;
 
   /**
    * @see {@link ListResourcesCommand}
@@ -2069,7 +2069,7 @@ export interface Resiliencehubv2 {
   paginateListResources(
     args: ListResourcesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListResourcesCommandOutput>;
+  ): ItemsPaginator<ListResourcesCommandOutput, NonNullable<ListResourcesCommandOutput["serviceResources"]>[number]>;
 
   /**
    * @see {@link ListServiceEventsCommand}
@@ -2080,7 +2080,7 @@ export interface Resiliencehubv2 {
   paginateListServiceEvents(
     args: ListServiceEventsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListServiceEventsCommandOutput>;
+  ): ItemsPaginator<ListServiceEventsCommandOutput, NonNullable<ListServiceEventsCommandOutput["events"]>[number]>;
 
   /**
    * @see {@link ListServiceFunctionsCommand}
@@ -2091,7 +2091,7 @@ export interface Resiliencehubv2 {
   paginateListServiceFunctions(
     args: ListServiceFunctionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListServiceFunctionsCommandOutput>;
+  ): ItemsPaginator<ListServiceFunctionsCommandOutput, NonNullable<ListServiceFunctionsCommandOutput["serviceFunctions"]>[number]>;
 
   /**
    * @see {@link ListServicesCommand}
@@ -2102,7 +2102,7 @@ export interface Resiliencehubv2 {
   paginateListServices(
     args?: ListServicesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListServicesCommandOutput>;
+  ): ItemsPaginator<ListServicesCommandOutput, NonNullable<ListServicesCommandOutput["serviceSummaries"]>[number]>;
 
   /**
    * @see {@link ListServiceScoreEventsCommand}
@@ -2113,7 +2113,7 @@ export interface Resiliencehubv2 {
   paginateListServiceScoreEvents(
     args: ListServiceScoreEventsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListServiceScoreEventsCommandOutput>;
+  ): ItemsPaginator<ListServiceScoreEventsCommandOutput, NonNullable<ListServiceScoreEventsCommandOutput["events"]>[number]>;
 
   /**
    * @see {@link ListServiceTopologyEdgesCommand}
@@ -2124,7 +2124,7 @@ export interface Resiliencehubv2 {
   paginateListServiceTopologyEdges(
     args: ListServiceTopologyEdgesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListServiceTopologyEdgesCommandOutput>;
+  ): ItemsPaginator<ListServiceTopologyEdgesCommandOutput, NonNullable<ListServiceTopologyEdgesCommandOutput["serviceTopologyEdgeSummaries"]>[number]>;
 
   /**
    * @see {@link ListSystemEventsCommand}
@@ -2135,7 +2135,7 @@ export interface Resiliencehubv2 {
   paginateListSystemEvents(
     args: ListSystemEventsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListSystemEventsCommandOutput>;
+  ): ItemsPaginator<ListSystemEventsCommandOutput, NonNullable<ListSystemEventsCommandOutput["events"]>[number]>;
 
   /**
    * @see {@link ListSystemsCommand}
@@ -2146,7 +2146,7 @@ export interface Resiliencehubv2 {
   paginateListSystems(
     args?: ListSystemsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListSystemsCommandOutput>;
+  ): ItemsPaginator<ListSystemsCommandOutput, NonNullable<ListSystemsCommandOutput["systemSummaries"]>[number]>;
 
   /**
    * @see {@link ListTestRunDependenciesCommand}
@@ -2157,7 +2157,7 @@ export interface Resiliencehubv2 {
   paginateListTestRunDependencies(
     args: ListTestRunDependenciesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListTestRunDependenciesCommandOutput>;
+  ): ItemsPaginator<ListTestRunDependenciesCommandOutput, NonNullable<ListTestRunDependenciesCommandOutput["dependencies"]>[number]>;
 
   /**
    * @see {@link ListTestRunEventsCommand}
@@ -2168,7 +2168,7 @@ export interface Resiliencehubv2 {
   paginateListTestRunEvents(
     args: ListTestRunEventsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListTestRunEventsCommandOutput>;
+  ): ItemsPaginator<ListTestRunEventsCommandOutput, NonNullable<ListTestRunEventsCommandOutput["events"]>[number]>;
 
   /**
    * @see {@link ListTestRunsCommand}
@@ -2179,7 +2179,7 @@ export interface Resiliencehubv2 {
   paginateListTestRuns(
     args: ListTestRunsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListTestRunsCommandOutput>;
+  ): ItemsPaginator<ListTestRunsCommandOutput, NonNullable<ListTestRunsCommandOutput["testRuns"]>[number]>;
 
   /**
    * @see {@link ListTestRunSourceEventsCommand}
@@ -2190,7 +2190,7 @@ export interface Resiliencehubv2 {
   paginateListTestRunSourceEvents(
     args: ListTestRunSourceEventsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListTestRunSourceEventsCommandOutput>;
+  ): ItemsPaginator<ListTestRunSourceEventsCommandOutput, NonNullable<ListTestRunSourceEventsCommandOutput["testRunSourceEvents"]>[number]>;
 
   /**
    * @see {@link ListTestRunSourcesCommand}
@@ -2201,7 +2201,7 @@ export interface Resiliencehubv2 {
   paginateListTestRunSources(
     args: ListTestRunSourcesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListTestRunSourcesCommandOutput>;
+  ): ItemsPaginator<ListTestRunSourcesCommandOutput, NonNullable<ListTestRunSourcesCommandOutput["testRunSources"]>[number]>;
 
   /**
    * @see {@link ListTestsCommand}
@@ -2212,7 +2212,7 @@ export interface Resiliencehubv2 {
   paginateListTests(
     args: ListTestsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListTestsCommandOutput>;
+  ): ItemsPaginator<ListTestsCommandOutput, NonNullable<ListTestsCommandOutput["tests"]>[number]>;
 
   /**
    * @see {@link ListTestSourcesCommand}
@@ -2223,7 +2223,7 @@ export interface Resiliencehubv2 {
   paginateListTestSources(
     args: ListTestSourcesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListTestSourcesCommandOutput>;
+  ): ItemsPaginator<ListTestSourcesCommandOutput, NonNullable<ListTestSourcesCommandOutput["testSources"]>[number]>;
 
   /**
    * @see {@link ListTestTemplatesCommand}
@@ -2234,7 +2234,7 @@ export interface Resiliencehubv2 {
   paginateListTestTemplates(
     args?: ListTestTemplatesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListTestTemplatesCommandOutput>;
+  ): ItemsPaginator<ListTestTemplatesCommandOutput, NonNullable<ListTestTemplatesCommandOutput["testTemplates"]>[number]>;
 
   /**
    * @see {@link ListTestTemplateVersionsCommand}
@@ -2245,7 +2245,7 @@ export interface Resiliencehubv2 {
   paginateListTestTemplateVersions(
     args: ListTestTemplateVersionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListTestTemplateVersionsCommandOutput>;
+  ): ItemsPaginator<ListTestTemplateVersionsCommandOutput, NonNullable<ListTestTemplateVersionsCommandOutput["testTemplateVersions"]>[number]>;
 
   /**
    * @see {@link ListUserJourneysCommand}
@@ -2256,7 +2256,7 @@ export interface Resiliencehubv2 {
   paginateListUserJourneys(
     args: ListUserJourneysCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListUserJourneysCommandOutput>;
+  ): ItemsPaginator<ListUserJourneysCommandOutput, NonNullable<ListUserJourneysCommandOutput["userJourneySummaries"]>[number]>;
 
   /**
    * @see {@link GetServiceCommand}

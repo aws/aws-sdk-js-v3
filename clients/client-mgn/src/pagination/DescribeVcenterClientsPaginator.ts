@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   DescribeVcenterClientsCommand,
@@ -17,8 +17,9 @@ export const paginateDescribeVcenterClients: (
   config: MgnPaginationConfiguration,
   input: DescribeVcenterClientsCommandInput,
   ...rest: any[]
-) => Paginator<DescribeVcenterClientsCommandOutput> = createPaginator<
+) => ItemsPaginator<DescribeVcenterClientsCommandOutput, NonNullable<DescribeVcenterClientsCommandOutput["items"]>[number]> = createPaginator<
   MgnPaginationConfiguration,
   DescribeVcenterClientsCommandInput,
-  DescribeVcenterClientsCommandOutput
->(MgnClient, DescribeVcenterClientsCommand, "nextToken", "nextToken", "maxResults");
+  DescribeVcenterClientsCommandOutput,
+  NonNullable<DescribeVcenterClientsCommandOutput["items"]>[number]
+>(MgnClient, DescribeVcenterClientsCommand, "nextToken", "nextToken", "maxResults", "items");

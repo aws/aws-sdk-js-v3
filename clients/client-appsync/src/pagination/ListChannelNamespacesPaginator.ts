@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import { AppSyncClient } from "../AppSyncClient";
 import {
@@ -17,8 +17,9 @@ export const paginateListChannelNamespaces: (
   config: AppSyncPaginationConfiguration,
   input: ListChannelNamespacesCommandInput,
   ...rest: any[]
-) => Paginator<ListChannelNamespacesCommandOutput> = createPaginator<
+) => ItemsPaginator<ListChannelNamespacesCommandOutput, NonNullable<ListChannelNamespacesCommandOutput["channelNamespaces"]>[number]> = createPaginator<
   AppSyncPaginationConfiguration,
   ListChannelNamespacesCommandInput,
-  ListChannelNamespacesCommandOutput
->(AppSyncClient, ListChannelNamespacesCommand, "nextToken", "nextToken", "maxResults");
+  ListChannelNamespacesCommandOutput,
+  NonNullable<ListChannelNamespacesCommandOutput["channelNamespaces"]>[number]
+>(AppSyncClient, ListChannelNamespacesCommand, "nextToken", "nextToken", "maxResults", "channelNamespaces");

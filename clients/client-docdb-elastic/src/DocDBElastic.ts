@@ -2,9 +2,9 @@
 import { createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
-  Paginator,
 } from "@smithy/types";
 
 import {
@@ -477,7 +477,7 @@ export interface DocDBElastic {
   paginateListClusters(
     args?: ListClustersCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListClustersCommandOutput>;
+  ): ItemsPaginator<ListClustersCommandOutput, NonNullable<ListClustersCommandOutput["clusters"]>[number]>;
 
   /**
    * @see {@link ListClusterSnapshotsCommand}
@@ -488,7 +488,7 @@ export interface DocDBElastic {
   paginateListClusterSnapshots(
     args?: ListClusterSnapshotsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListClusterSnapshotsCommandOutput>;
+  ): ItemsPaginator<ListClusterSnapshotsCommandOutput, NonNullable<ListClusterSnapshotsCommandOutput["snapshots"]>[number]>;
 
   /**
    * @see {@link ListPendingMaintenanceActionsCommand}
@@ -499,7 +499,7 @@ export interface DocDBElastic {
   paginateListPendingMaintenanceActions(
     args?: ListPendingMaintenanceActionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListPendingMaintenanceActionsCommandOutput>;
+  ): ItemsPaginator<ListPendingMaintenanceActionsCommandOutput, NonNullable<ListPendingMaintenanceActionsCommandOutput["resourcePendingMaintenanceActions"]>[number]>;
 }
 
 /**

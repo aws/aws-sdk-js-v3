@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   GetOutpostSupportedInstanceTypesCommand,
@@ -17,8 +17,9 @@ export const paginateGetOutpostSupportedInstanceTypes: (
   config: OutpostsPaginationConfiguration,
   input: GetOutpostSupportedInstanceTypesCommandInput,
   ...rest: any[]
-) => Paginator<GetOutpostSupportedInstanceTypesCommandOutput> = createPaginator<
+) => ItemsPaginator<GetOutpostSupportedInstanceTypesCommandOutput, NonNullable<GetOutpostSupportedInstanceTypesCommandOutput["InstanceTypes"]>[number]> = createPaginator<
   OutpostsPaginationConfiguration,
   GetOutpostSupportedInstanceTypesCommandInput,
-  GetOutpostSupportedInstanceTypesCommandOutput
->(OutpostsClient, GetOutpostSupportedInstanceTypesCommand, "NextToken", "NextToken", "MaxResults");
+  GetOutpostSupportedInstanceTypesCommandOutput,
+  NonNullable<GetOutpostSupportedInstanceTypesCommandOutput["InstanceTypes"]>[number]
+>(OutpostsClient, GetOutpostSupportedInstanceTypesCommand, "NextToken", "NextToken", "MaxResults", "InstanceTypes");

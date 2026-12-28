@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListAgreementsCommand,
@@ -17,8 +17,9 @@ export const paginateListAgreements: (
   config: EndUserMessagingPaginationConfiguration,
   input: ListAgreementsCommandInput,
   ...rest: any[]
-) => Paginator<ListAgreementsCommandOutput> = createPaginator<
+) => ItemsPaginator<ListAgreementsCommandOutput, NonNullable<ListAgreementsCommandOutput["agreements"]>[number]> = createPaginator<
   EndUserMessagingPaginationConfiguration,
   ListAgreementsCommandInput,
-  ListAgreementsCommandOutput
->(EndUserMessagingClient, ListAgreementsCommand, "nextToken", "nextToken", "maxResults");
+  ListAgreementsCommandOutput,
+  NonNullable<ListAgreementsCommandOutput["agreements"]>[number]
+>(EndUserMessagingClient, ListAgreementsCommand, "nextToken", "nextToken", "maxResults", "agreements");

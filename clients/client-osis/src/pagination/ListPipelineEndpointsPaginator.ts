@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListPipelineEndpointsCommand,
@@ -17,8 +17,9 @@ export const paginateListPipelineEndpoints: (
   config: OSISPaginationConfiguration,
   input: ListPipelineEndpointsCommandInput,
   ...rest: any[]
-) => Paginator<ListPipelineEndpointsCommandOutput> = createPaginator<
+) => ItemsPaginator<ListPipelineEndpointsCommandOutput, NonNullable<ListPipelineEndpointsCommandOutput["PipelineEndpoints"]>[number]> = createPaginator<
   OSISPaginationConfiguration,
   ListPipelineEndpointsCommandInput,
-  ListPipelineEndpointsCommandOutput
->(OSISClient, ListPipelineEndpointsCommand, "NextToken", "NextToken", "MaxResults");
+  ListPipelineEndpointsCommandOutput,
+  NonNullable<ListPipelineEndpointsCommandOutput["PipelineEndpoints"]>[number]
+>(OSISClient, ListPipelineEndpointsCommand, "NextToken", "NextToken", "MaxResults", "PipelineEndpoints");

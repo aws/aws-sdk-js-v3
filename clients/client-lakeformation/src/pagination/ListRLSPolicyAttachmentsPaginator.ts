@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListRLSPolicyAttachmentsCommand,
@@ -17,8 +17,9 @@ export const paginateListRLSPolicyAttachments: (
   config: LakeFormationPaginationConfiguration,
   input: ListRLSPolicyAttachmentsCommandInput,
   ...rest: any[]
-) => Paginator<ListRLSPolicyAttachmentsCommandOutput> = createPaginator<
+) => ItemsPaginator<ListRLSPolicyAttachmentsCommandOutput, NonNullable<ListRLSPolicyAttachmentsCommandOutput["RLSPolicyAttachments"]>[number]> = createPaginator<
   LakeFormationPaginationConfiguration,
   ListRLSPolicyAttachmentsCommandInput,
-  ListRLSPolicyAttachmentsCommandOutput
->(LakeFormationClient, ListRLSPolicyAttachmentsCommand, "NextToken", "NextToken", "MaxResults");
+  ListRLSPolicyAttachmentsCommandOutput,
+  NonNullable<ListRLSPolicyAttachmentsCommandOutput["RLSPolicyAttachments"]>[number]
+>(LakeFormationClient, ListRLSPolicyAttachmentsCommand, "NextToken", "NextToken", "MaxResults", "RLSPolicyAttachments");

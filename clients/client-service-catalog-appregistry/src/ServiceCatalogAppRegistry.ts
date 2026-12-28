@@ -2,9 +2,9 @@
 import { createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
-  Paginator,
 } from "@smithy/types";
 
 import {
@@ -596,7 +596,7 @@ export interface ServiceCatalogAppRegistry {
   paginateListApplications(
     args?: ListApplicationsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListApplicationsCommandOutput>;
+  ): ItemsPaginator<ListApplicationsCommandOutput, NonNullable<ListApplicationsCommandOutput["applications"]>[number]>;
 
   /**
    * @see {@link ListAssociatedAttributeGroupsCommand}
@@ -607,7 +607,7 @@ export interface ServiceCatalogAppRegistry {
   paginateListAssociatedAttributeGroups(
     args: ListAssociatedAttributeGroupsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListAssociatedAttributeGroupsCommandOutput>;
+  ): ItemsPaginator<ListAssociatedAttributeGroupsCommandOutput, NonNullable<ListAssociatedAttributeGroupsCommandOutput["attributeGroups"]>[number]>;
 
   /**
    * @see {@link ListAssociatedResourcesCommand}
@@ -618,7 +618,7 @@ export interface ServiceCatalogAppRegistry {
   paginateListAssociatedResources(
     args: ListAssociatedResourcesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListAssociatedResourcesCommandOutput>;
+  ): ItemsPaginator<ListAssociatedResourcesCommandOutput, NonNullable<ListAssociatedResourcesCommandOutput["resources"]>[number]>;
 
   /**
    * @see {@link ListAttributeGroupsCommand}
@@ -629,7 +629,7 @@ export interface ServiceCatalogAppRegistry {
   paginateListAttributeGroups(
     args?: ListAttributeGroupsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListAttributeGroupsCommandOutput>;
+  ): ItemsPaginator<ListAttributeGroupsCommandOutput, NonNullable<ListAttributeGroupsCommandOutput["attributeGroups"]>[number]>;
 
   /**
    * @see {@link ListAttributeGroupsForApplicationCommand}
@@ -640,7 +640,7 @@ export interface ServiceCatalogAppRegistry {
   paginateListAttributeGroupsForApplication(
     args: ListAttributeGroupsForApplicationCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListAttributeGroupsForApplicationCommandOutput>;
+  ): ItemsPaginator<ListAttributeGroupsForApplicationCommandOutput, NonNullable<ListAttributeGroupsForApplicationCommandOutput["attributeGroupsDetails"]>[number]>;
 }
 
 /**

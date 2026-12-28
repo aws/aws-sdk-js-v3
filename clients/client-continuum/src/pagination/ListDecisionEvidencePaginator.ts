@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListDecisionEvidenceCommand,
@@ -17,8 +17,9 @@ export const paginateListDecisionEvidence: (
   config: ContinuumPaginationConfiguration,
   input: ListDecisionEvidenceCommandInput,
   ...rest: any[]
-) => Paginator<ListDecisionEvidenceCommandOutput> = createPaginator<
+) => ItemsPaginator<ListDecisionEvidenceCommandOutput, NonNullable<ListDecisionEvidenceCommandOutput["evidence"]>[number]> = createPaginator<
   ContinuumPaginationConfiguration,
   ListDecisionEvidenceCommandInput,
-  ListDecisionEvidenceCommandOutput
->(ContinuumClient, ListDecisionEvidenceCommand, "nextToken", "nextToken", "maxResults");
+  ListDecisionEvidenceCommandOutput,
+  NonNullable<ListDecisionEvidenceCommandOutput["evidence"]>[number]
+>(ContinuumClient, ListDecisionEvidenceCommand, "nextToken", "nextToken", "maxResults", "evidence");

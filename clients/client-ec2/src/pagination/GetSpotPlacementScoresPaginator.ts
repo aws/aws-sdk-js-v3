@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   GetSpotPlacementScoresCommand,
@@ -17,8 +17,9 @@ export const paginateGetSpotPlacementScores: (
   config: EC2PaginationConfiguration,
   input: GetSpotPlacementScoresCommandInput,
   ...rest: any[]
-) => Paginator<GetSpotPlacementScoresCommandOutput> = createPaginator<
+) => ItemsPaginator<GetSpotPlacementScoresCommandOutput, NonNullable<GetSpotPlacementScoresCommandOutput["SpotPlacementScores"]>[number]> = createPaginator<
   EC2PaginationConfiguration,
   GetSpotPlacementScoresCommandInput,
-  GetSpotPlacementScoresCommandOutput
->(EC2Client, GetSpotPlacementScoresCommand, "NextToken", "NextToken", "MaxResults");
+  GetSpotPlacementScoresCommandOutput,
+  NonNullable<GetSpotPlacementScoresCommandOutput["SpotPlacementScores"]>[number]
+>(EC2Client, GetSpotPlacementScoresCommand, "NextToken", "NextToken", "MaxResults", "SpotPlacementScores");

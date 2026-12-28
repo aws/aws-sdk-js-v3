@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListTemplateStepsCommand,
@@ -17,8 +17,9 @@ export const paginateListTemplateSteps: (
   config: MigrationHubOrchestratorPaginationConfiguration,
   input: ListTemplateStepsCommandInput,
   ...rest: any[]
-) => Paginator<ListTemplateStepsCommandOutput> = createPaginator<
+) => ItemsPaginator<ListTemplateStepsCommandOutput, NonNullable<ListTemplateStepsCommandOutput["templateStepSummaryList"]>[number]> = createPaginator<
   MigrationHubOrchestratorPaginationConfiguration,
   ListTemplateStepsCommandInput,
-  ListTemplateStepsCommandOutput
->(MigrationHubOrchestratorClient, ListTemplateStepsCommand, "nextToken", "nextToken", "maxResults");
+  ListTemplateStepsCommandOutput,
+  NonNullable<ListTemplateStepsCommandOutput["templateStepSummaryList"]>[number]
+>(MigrationHubOrchestratorClient, ListTemplateStepsCommand, "nextToken", "nextToken", "maxResults", "templateStepSummaryList");

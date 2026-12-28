@@ -2,9 +2,9 @@
 import { type WaiterResult, createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
-  Paginator,
   WaiterConfiguration,
 } from "@smithy/types";
 
@@ -1873,7 +1873,7 @@ export interface ElastiCache {
   paginateDescribeCacheClusters(
     args?: DescribeCacheClustersCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeCacheClustersCommandOutput>;
+  ): ItemsPaginator<DescribeCacheClustersCommandOutput, NonNullable<DescribeCacheClustersCommandOutput["CacheClusters"]>[number]>;
 
   /**
    * @see {@link DescribeCacheEngineVersionsCommand}
@@ -1884,7 +1884,7 @@ export interface ElastiCache {
   paginateDescribeCacheEngineVersions(
     args?: DescribeCacheEngineVersionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeCacheEngineVersionsCommandOutput>;
+  ): ItemsPaginator<DescribeCacheEngineVersionsCommandOutput, NonNullable<DescribeCacheEngineVersionsCommandOutput["CacheEngineVersions"]>[number]>;
 
   /**
    * @see {@link DescribeCacheParameterGroupsCommand}
@@ -1895,7 +1895,7 @@ export interface ElastiCache {
   paginateDescribeCacheParameterGroups(
     args?: DescribeCacheParameterGroupsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeCacheParameterGroupsCommandOutput>;
+  ): ItemsPaginator<DescribeCacheParameterGroupsCommandOutput, NonNullable<DescribeCacheParameterGroupsCommandOutput["CacheParameterGroups"]>[number]>;
 
   /**
    * @see {@link DescribeCacheParametersCommand}
@@ -1906,7 +1906,7 @@ export interface ElastiCache {
   paginateDescribeCacheParameters(
     args: DescribeCacheParametersCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeCacheParametersCommandOutput>;
+  ): ItemsPaginator<DescribeCacheParametersCommandOutput, NonNullable<DescribeCacheParametersCommandOutput["Parameters"]>[number]>;
 
   /**
    * @see {@link DescribeCacheSecurityGroupsCommand}
@@ -1917,7 +1917,7 @@ export interface ElastiCache {
   paginateDescribeCacheSecurityGroups(
     args?: DescribeCacheSecurityGroupsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeCacheSecurityGroupsCommandOutput>;
+  ): ItemsPaginator<DescribeCacheSecurityGroupsCommandOutput, NonNullable<DescribeCacheSecurityGroupsCommandOutput["CacheSecurityGroups"]>[number]>;
 
   /**
    * @see {@link DescribeCacheSubnetGroupsCommand}
@@ -1928,7 +1928,7 @@ export interface ElastiCache {
   paginateDescribeCacheSubnetGroups(
     args?: DescribeCacheSubnetGroupsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeCacheSubnetGroupsCommandOutput>;
+  ): ItemsPaginator<DescribeCacheSubnetGroupsCommandOutput, NonNullable<DescribeCacheSubnetGroupsCommandOutput["CacheSubnetGroups"]>[number]>;
 
   /**
    * @see {@link DescribeEngineDefaultParametersCommand}
@@ -1939,7 +1939,7 @@ export interface ElastiCache {
   paginateDescribeEngineDefaultParameters(
     args: DescribeEngineDefaultParametersCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeEngineDefaultParametersCommandOutput>;
+  ): ItemsPaginator<DescribeEngineDefaultParametersCommandOutput, NonNullable<NonNullable<DescribeEngineDefaultParametersCommandOutput["EngineDefaults"]>["Parameters"]>[number]>;
 
   /**
    * @see {@link DescribeEventsCommand}
@@ -1950,7 +1950,7 @@ export interface ElastiCache {
   paginateDescribeEvents(
     args?: DescribeEventsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeEventsCommandOutput>;
+  ): ItemsPaginator<DescribeEventsCommandOutput, NonNullable<DescribeEventsCommandOutput["Events"]>[number]>;
 
   /**
    * @see {@link DescribeGlobalReplicationGroupsCommand}
@@ -1961,7 +1961,7 @@ export interface ElastiCache {
   paginateDescribeGlobalReplicationGroups(
     args?: DescribeGlobalReplicationGroupsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeGlobalReplicationGroupsCommandOutput>;
+  ): ItemsPaginator<DescribeGlobalReplicationGroupsCommandOutput, NonNullable<DescribeGlobalReplicationGroupsCommandOutput["GlobalReplicationGroups"]>[number]>;
 
   /**
    * @see {@link DescribeReplicationGroupsCommand}
@@ -1972,7 +1972,7 @@ export interface ElastiCache {
   paginateDescribeReplicationGroups(
     args?: DescribeReplicationGroupsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeReplicationGroupsCommandOutput>;
+  ): ItemsPaginator<DescribeReplicationGroupsCommandOutput, NonNullable<DescribeReplicationGroupsCommandOutput["ReplicationGroups"]>[number]>;
 
   /**
    * @see {@link DescribeReservedCacheNodesCommand}
@@ -1983,7 +1983,7 @@ export interface ElastiCache {
   paginateDescribeReservedCacheNodes(
     args?: DescribeReservedCacheNodesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeReservedCacheNodesCommandOutput>;
+  ): ItemsPaginator<DescribeReservedCacheNodesCommandOutput, NonNullable<DescribeReservedCacheNodesCommandOutput["ReservedCacheNodes"]>[number]>;
 
   /**
    * @see {@link DescribeReservedCacheNodesOfferingsCommand}
@@ -1994,7 +1994,7 @@ export interface ElastiCache {
   paginateDescribeReservedCacheNodesOfferings(
     args?: DescribeReservedCacheNodesOfferingsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeReservedCacheNodesOfferingsCommandOutput>;
+  ): ItemsPaginator<DescribeReservedCacheNodesOfferingsCommandOutput, NonNullable<DescribeReservedCacheNodesOfferingsCommandOutput["ReservedCacheNodesOfferings"]>[number]>;
 
   /**
    * @see {@link DescribeServerlessCachesCommand}
@@ -2005,7 +2005,7 @@ export interface ElastiCache {
   paginateDescribeServerlessCaches(
     args?: DescribeServerlessCachesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeServerlessCachesCommandOutput>;
+  ): ItemsPaginator<DescribeServerlessCachesCommandOutput, NonNullable<DescribeServerlessCachesCommandOutput["ServerlessCaches"]>[number]>;
 
   /**
    * @see {@link DescribeServerlessCacheSnapshotsCommand}
@@ -2016,7 +2016,7 @@ export interface ElastiCache {
   paginateDescribeServerlessCacheSnapshots(
     args?: DescribeServerlessCacheSnapshotsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeServerlessCacheSnapshotsCommandOutput>;
+  ): ItemsPaginator<DescribeServerlessCacheSnapshotsCommandOutput, NonNullable<DescribeServerlessCacheSnapshotsCommandOutput["ServerlessCacheSnapshots"]>[number]>;
 
   /**
    * @see {@link DescribeServiceUpdatesCommand}
@@ -2027,7 +2027,7 @@ export interface ElastiCache {
   paginateDescribeServiceUpdates(
     args?: DescribeServiceUpdatesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeServiceUpdatesCommandOutput>;
+  ): ItemsPaginator<DescribeServiceUpdatesCommandOutput, NonNullable<DescribeServiceUpdatesCommandOutput["ServiceUpdates"]>[number]>;
 
   /**
    * @see {@link DescribeSnapshotsCommand}
@@ -2038,7 +2038,7 @@ export interface ElastiCache {
   paginateDescribeSnapshots(
     args?: DescribeSnapshotsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeSnapshotsCommandOutput>;
+  ): ItemsPaginator<DescribeSnapshotsCommandOutput, NonNullable<DescribeSnapshotsCommandOutput["Snapshots"]>[number]>;
 
   /**
    * @see {@link DescribeUpdateActionsCommand}
@@ -2049,7 +2049,7 @@ export interface ElastiCache {
   paginateDescribeUpdateActions(
     args?: DescribeUpdateActionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeUpdateActionsCommandOutput>;
+  ): ItemsPaginator<DescribeUpdateActionsCommandOutput, NonNullable<DescribeUpdateActionsCommandOutput["UpdateActions"]>[number]>;
 
   /**
    * @see {@link DescribeUserGroupsCommand}
@@ -2060,7 +2060,7 @@ export interface ElastiCache {
   paginateDescribeUserGroups(
     args?: DescribeUserGroupsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeUserGroupsCommandOutput>;
+  ): ItemsPaginator<DescribeUserGroupsCommandOutput, NonNullable<DescribeUserGroupsCommandOutput["UserGroups"]>[number]>;
 
   /**
    * @see {@link DescribeUsersCommand}
@@ -2071,7 +2071,7 @@ export interface ElastiCache {
   paginateDescribeUsers(
     args?: DescribeUsersCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeUsersCommandOutput>;
+  ): ItemsPaginator<DescribeUsersCommandOutput, NonNullable<DescribeUsersCommandOutput["Users"]>[number]>;
 
   /**
    * @see {@link DescribeCacheClustersCommand}

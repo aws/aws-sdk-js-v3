@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListCoverageStatisticsCommand,
@@ -17,8 +17,9 @@ export const paginateListCoverageStatistics: (
   config: Inspector2PaginationConfiguration,
   input: ListCoverageStatisticsCommandInput,
   ...rest: any[]
-) => Paginator<ListCoverageStatisticsCommandOutput> = createPaginator<
+) => ItemsPaginator<ListCoverageStatisticsCommandOutput, NonNullable<ListCoverageStatisticsCommandOutput["countsByGroup"]>[number]> = createPaginator<
   Inspector2PaginationConfiguration,
   ListCoverageStatisticsCommandInput,
-  ListCoverageStatisticsCommandOutput
->(Inspector2Client, ListCoverageStatisticsCommand, "nextToken", "nextToken", "");
+  ListCoverageStatisticsCommandOutput,
+  NonNullable<ListCoverageStatisticsCommandOutput["countsByGroup"]>[number]
+>(Inspector2Client, ListCoverageStatisticsCommand, "nextToken", "nextToken", "", "countsByGroup");

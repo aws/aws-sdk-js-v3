@@ -2,9 +2,9 @@
 import { createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
-  Paginator,
 } from "@smithy/types";
 
 import {
@@ -467,7 +467,7 @@ export interface DataPipeline {
   paginateDescribeObjects(
     args: DescribeObjectsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeObjectsCommandOutput>;
+  ): ItemsPaginator<DescribeObjectsCommandOutput, NonNullable<DescribeObjectsCommandOutput["pipelineObjects"]>[number]>;
 
   /**
    * @see {@link ListPipelinesCommand}
@@ -478,7 +478,7 @@ export interface DataPipeline {
   paginateListPipelines(
     args?: ListPipelinesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListPipelinesCommandOutput>;
+  ): ItemsPaginator<ListPipelinesCommandOutput, NonNullable<ListPipelinesCommandOutput["pipelineIdList"]>[number]>;
 
   /**
    * @see {@link QueryObjectsCommand}
@@ -489,7 +489,7 @@ export interface DataPipeline {
   paginateQueryObjects(
     args: QueryObjectsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<QueryObjectsCommandOutput>;
+  ): ItemsPaginator<QueryObjectsCommandOutput, NonNullable<QueryObjectsCommandOutput["ids"]>[number]>;
 }
 
 /**

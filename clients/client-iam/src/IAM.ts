@@ -2,6 +2,7 @@
 import { type WaiterResult, createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
   Paginator,
@@ -4961,7 +4962,7 @@ export interface IAM {
   paginateGetGroup(
     args: GetGroupCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<GetGroupCommandOutput>;
+  ): ItemsPaginator<GetGroupCommandOutput, NonNullable<GetGroupCommandOutput["Users"]>[number]>;
 
   /**
    * @see {@link ListAccessKeysCommand}
@@ -4972,7 +4973,7 @@ export interface IAM {
   paginateListAccessKeys(
     args?: ListAccessKeysCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListAccessKeysCommandOutput>;
+  ): ItemsPaginator<ListAccessKeysCommandOutput, NonNullable<ListAccessKeysCommandOutput["AccessKeyMetadata"]>[number]>;
 
   /**
    * @see {@link ListAccountAliasesCommand}
@@ -4983,7 +4984,7 @@ export interface IAM {
   paginateListAccountAliases(
     args?: ListAccountAliasesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListAccountAliasesCommandOutput>;
+  ): ItemsPaginator<ListAccountAliasesCommandOutput, NonNullable<ListAccountAliasesCommandOutput["AccountAliases"]>[number]>;
 
   /**
    * @see {@link ListAttachedGroupPoliciesCommand}
@@ -4994,7 +4995,7 @@ export interface IAM {
   paginateListAttachedGroupPolicies(
     args: ListAttachedGroupPoliciesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListAttachedGroupPoliciesCommandOutput>;
+  ): ItemsPaginator<ListAttachedGroupPoliciesCommandOutput, NonNullable<ListAttachedGroupPoliciesCommandOutput["AttachedPolicies"]>[number]>;
 
   /**
    * @see {@link ListAttachedRolePoliciesCommand}
@@ -5005,7 +5006,7 @@ export interface IAM {
   paginateListAttachedRolePolicies(
     args: ListAttachedRolePoliciesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListAttachedRolePoliciesCommandOutput>;
+  ): ItemsPaginator<ListAttachedRolePoliciesCommandOutput, NonNullable<ListAttachedRolePoliciesCommandOutput["AttachedPolicies"]>[number]>;
 
   /**
    * @see {@link ListAttachedUserPoliciesCommand}
@@ -5016,7 +5017,7 @@ export interface IAM {
   paginateListAttachedUserPolicies(
     args: ListAttachedUserPoliciesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListAttachedUserPoliciesCommandOutput>;
+  ): ItemsPaginator<ListAttachedUserPoliciesCommandOutput, NonNullable<ListAttachedUserPoliciesCommandOutput["AttachedPolicies"]>[number]>;
 
   /**
    * @see {@link ListEntitiesForPolicyCommand}
@@ -5038,7 +5039,7 @@ export interface IAM {
   paginateListGroupPolicies(
     args: ListGroupPoliciesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListGroupPoliciesCommandOutput>;
+  ): ItemsPaginator<ListGroupPoliciesCommandOutput, NonNullable<ListGroupPoliciesCommandOutput["PolicyNames"]>[number]>;
 
   /**
    * @see {@link ListGroupsCommand}
@@ -5049,7 +5050,7 @@ export interface IAM {
   paginateListGroups(
     args?: ListGroupsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListGroupsCommandOutput>;
+  ): ItemsPaginator<ListGroupsCommandOutput, NonNullable<ListGroupsCommandOutput["Groups"]>[number]>;
 
   /**
    * @see {@link ListGroupsForUserCommand}
@@ -5060,7 +5061,7 @@ export interface IAM {
   paginateListGroupsForUser(
     args: ListGroupsForUserCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListGroupsForUserCommandOutput>;
+  ): ItemsPaginator<ListGroupsForUserCommandOutput, NonNullable<ListGroupsForUserCommandOutput["Groups"]>[number]>;
 
   /**
    * @see {@link ListInstanceProfilesCommand}
@@ -5071,7 +5072,7 @@ export interface IAM {
   paginateListInstanceProfiles(
     args?: ListInstanceProfilesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListInstanceProfilesCommandOutput>;
+  ): ItemsPaginator<ListInstanceProfilesCommandOutput, NonNullable<ListInstanceProfilesCommandOutput["InstanceProfiles"]>[number]>;
 
   /**
    * @see {@link ListInstanceProfilesForRoleCommand}
@@ -5082,7 +5083,7 @@ export interface IAM {
   paginateListInstanceProfilesForRole(
     args: ListInstanceProfilesForRoleCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListInstanceProfilesForRoleCommandOutput>;
+  ): ItemsPaginator<ListInstanceProfilesForRoleCommandOutput, NonNullable<ListInstanceProfilesForRoleCommandOutput["InstanceProfiles"]>[number]>;
 
   /**
    * @see {@link ListInstanceProfileTagsCommand}
@@ -5093,7 +5094,7 @@ export interface IAM {
   paginateListInstanceProfileTags(
     args: ListInstanceProfileTagsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListInstanceProfileTagsCommandOutput>;
+  ): ItemsPaginator<ListInstanceProfileTagsCommandOutput, NonNullable<ListInstanceProfileTagsCommandOutput["Tags"]>[number]>;
 
   /**
    * @see {@link ListMFADevicesCommand}
@@ -5104,7 +5105,7 @@ export interface IAM {
   paginateListMFADevices(
     args?: ListMFADevicesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListMFADevicesCommandOutput>;
+  ): ItemsPaginator<ListMFADevicesCommandOutput, NonNullable<ListMFADevicesCommandOutput["MFADevices"]>[number]>;
 
   /**
    * @see {@link ListMFADeviceTagsCommand}
@@ -5115,7 +5116,7 @@ export interface IAM {
   paginateListMFADeviceTags(
     args: ListMFADeviceTagsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListMFADeviceTagsCommandOutput>;
+  ): ItemsPaginator<ListMFADeviceTagsCommandOutput, NonNullable<ListMFADeviceTagsCommandOutput["Tags"]>[number]>;
 
   /**
    * @see {@link ListOpenIDConnectProviderTagsCommand}
@@ -5126,7 +5127,7 @@ export interface IAM {
   paginateListOpenIDConnectProviderTags(
     args: ListOpenIDConnectProviderTagsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListOpenIDConnectProviderTagsCommandOutput>;
+  ): ItemsPaginator<ListOpenIDConnectProviderTagsCommandOutput, NonNullable<ListOpenIDConnectProviderTagsCommandOutput["Tags"]>[number]>;
 
   /**
    * @see {@link ListPoliciesCommand}
@@ -5137,7 +5138,7 @@ export interface IAM {
   paginateListPolicies(
     args?: ListPoliciesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListPoliciesCommandOutput>;
+  ): ItemsPaginator<ListPoliciesCommandOutput, NonNullable<ListPoliciesCommandOutput["Policies"]>[number]>;
 
   /**
    * @see {@link ListPolicyTagsCommand}
@@ -5148,7 +5149,7 @@ export interface IAM {
   paginateListPolicyTags(
     args: ListPolicyTagsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListPolicyTagsCommandOutput>;
+  ): ItemsPaginator<ListPolicyTagsCommandOutput, NonNullable<ListPolicyTagsCommandOutput["Tags"]>[number]>;
 
   /**
    * @see {@link ListPolicyVersionsCommand}
@@ -5159,7 +5160,7 @@ export interface IAM {
   paginateListPolicyVersions(
     args: ListPolicyVersionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListPolicyVersionsCommandOutput>;
+  ): ItemsPaginator<ListPolicyVersionsCommandOutput, NonNullable<ListPolicyVersionsCommandOutput["Versions"]>[number]>;
 
   /**
    * @see {@link ListRolePoliciesCommand}
@@ -5170,7 +5171,7 @@ export interface IAM {
   paginateListRolePolicies(
     args: ListRolePoliciesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListRolePoliciesCommandOutput>;
+  ): ItemsPaginator<ListRolePoliciesCommandOutput, NonNullable<ListRolePoliciesCommandOutput["PolicyNames"]>[number]>;
 
   /**
    * @see {@link ListRolesCommand}
@@ -5181,7 +5182,7 @@ export interface IAM {
   paginateListRoles(
     args?: ListRolesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListRolesCommandOutput>;
+  ): ItemsPaginator<ListRolesCommandOutput, NonNullable<ListRolesCommandOutput["Roles"]>[number]>;
 
   /**
    * @see {@link ListRoleTagsCommand}
@@ -5192,7 +5193,7 @@ export interface IAM {
   paginateListRoleTags(
     args: ListRoleTagsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListRoleTagsCommandOutput>;
+  ): ItemsPaginator<ListRoleTagsCommandOutput, NonNullable<ListRoleTagsCommandOutput["Tags"]>[number]>;
 
   /**
    * @see {@link ListSAMLProviderTagsCommand}
@@ -5203,7 +5204,7 @@ export interface IAM {
   paginateListSAMLProviderTags(
     args: ListSAMLProviderTagsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListSAMLProviderTagsCommandOutput>;
+  ): ItemsPaginator<ListSAMLProviderTagsCommandOutput, NonNullable<ListSAMLProviderTagsCommandOutput["Tags"]>[number]>;
 
   /**
    * @see {@link ListServerCertificatesCommand}
@@ -5214,7 +5215,7 @@ export interface IAM {
   paginateListServerCertificates(
     args?: ListServerCertificatesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListServerCertificatesCommandOutput>;
+  ): ItemsPaginator<ListServerCertificatesCommandOutput, NonNullable<ListServerCertificatesCommandOutput["ServerCertificateMetadataList"]>[number]>;
 
   /**
    * @see {@link ListServerCertificateTagsCommand}
@@ -5225,7 +5226,7 @@ export interface IAM {
   paginateListServerCertificateTags(
     args: ListServerCertificateTagsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListServerCertificateTagsCommandOutput>;
+  ): ItemsPaginator<ListServerCertificateTagsCommandOutput, NonNullable<ListServerCertificateTagsCommandOutput["Tags"]>[number]>;
 
   /**
    * @see {@link ListSigningCertificatesCommand}
@@ -5236,7 +5237,7 @@ export interface IAM {
   paginateListSigningCertificates(
     args?: ListSigningCertificatesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListSigningCertificatesCommandOutput>;
+  ): ItemsPaginator<ListSigningCertificatesCommandOutput, NonNullable<ListSigningCertificatesCommandOutput["Certificates"]>[number]>;
 
   /**
    * @see {@link ListSSHPublicKeysCommand}
@@ -5247,7 +5248,7 @@ export interface IAM {
   paginateListSSHPublicKeys(
     args?: ListSSHPublicKeysCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListSSHPublicKeysCommandOutput>;
+  ): ItemsPaginator<ListSSHPublicKeysCommandOutput, NonNullable<ListSSHPublicKeysCommandOutput["SSHPublicKeys"]>[number]>;
 
   /**
    * @see {@link ListUserPoliciesCommand}
@@ -5258,7 +5259,7 @@ export interface IAM {
   paginateListUserPolicies(
     args: ListUserPoliciesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListUserPoliciesCommandOutput>;
+  ): ItemsPaginator<ListUserPoliciesCommandOutput, NonNullable<ListUserPoliciesCommandOutput["PolicyNames"]>[number]>;
 
   /**
    * @see {@link ListUsersCommand}
@@ -5269,7 +5270,7 @@ export interface IAM {
   paginateListUsers(
     args?: ListUsersCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListUsersCommandOutput>;
+  ): ItemsPaginator<ListUsersCommandOutput, NonNullable<ListUsersCommandOutput["Users"]>[number]>;
 
   /**
    * @see {@link ListUserTagsCommand}
@@ -5280,7 +5281,7 @@ export interface IAM {
   paginateListUserTags(
     args: ListUserTagsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListUserTagsCommandOutput>;
+  ): ItemsPaginator<ListUserTagsCommandOutput, NonNullable<ListUserTagsCommandOutput["Tags"]>[number]>;
 
   /**
    * @see {@link ListVirtualMFADevicesCommand}
@@ -5291,7 +5292,7 @@ export interface IAM {
   paginateListVirtualMFADevices(
     args?: ListVirtualMFADevicesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListVirtualMFADevicesCommandOutput>;
+  ): ItemsPaginator<ListVirtualMFADevicesCommandOutput, NonNullable<ListVirtualMFADevicesCommandOutput["VirtualMFADevices"]>[number]>;
 
   /**
    * @see {@link ListWorkloadIdentityProviderOutboundSignersCommand}
@@ -5302,7 +5303,7 @@ export interface IAM {
   paginateListWorkloadIdentityProviderOutboundSigners(
     args: ListWorkloadIdentityProviderOutboundSignersCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListWorkloadIdentityProviderOutboundSignersCommandOutput>;
+  ): ItemsPaginator<ListWorkloadIdentityProviderOutboundSignersCommandOutput, NonNullable<ListWorkloadIdentityProviderOutboundSignersCommandOutput["OutboundSigners"]>[number]>;
 
   /**
    * @see {@link ListWorkloadIdentityProvidersCommand}
@@ -5313,7 +5314,7 @@ export interface IAM {
   paginateListWorkloadIdentityProviders(
     args?: ListWorkloadIdentityProvidersCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListWorkloadIdentityProvidersCommandOutput>;
+  ): ItemsPaginator<ListWorkloadIdentityProvidersCommandOutput, NonNullable<ListWorkloadIdentityProvidersCommandOutput["WorkloadIdentityProviders"]>[number]>;
 
   /**
    * @see {@link ListWorkloadIdentityProviderTagsCommand}
@@ -5324,7 +5325,7 @@ export interface IAM {
   paginateListWorkloadIdentityProviderTags(
     args: ListWorkloadIdentityProviderTagsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListWorkloadIdentityProviderTagsCommandOutput>;
+  ): ItemsPaginator<ListWorkloadIdentityProviderTagsCommandOutput, NonNullable<ListWorkloadIdentityProviderTagsCommandOutput["Tags"]>[number]>;
 
   /**
    * @see {@link ListWorkloadIdentityTemplatesCommand}
@@ -5335,7 +5336,7 @@ export interface IAM {
   paginateListWorkloadIdentityTemplates(
     args: ListWorkloadIdentityTemplatesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListWorkloadIdentityTemplatesCommandOutput>;
+  ): ItemsPaginator<ListWorkloadIdentityTemplatesCommandOutput, NonNullable<ListWorkloadIdentityTemplatesCommandOutput["WorkloadIdentityTemplates"]>[number]>;
 
   /**
    * @see {@link ListWorkloadIdentityTemplateTagsCommand}
@@ -5346,7 +5347,7 @@ export interface IAM {
   paginateListWorkloadIdentityTemplateTags(
     args: ListWorkloadIdentityTemplateTagsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListWorkloadIdentityTemplateTagsCommandOutput>;
+  ): ItemsPaginator<ListWorkloadIdentityTemplateTagsCommandOutput, NonNullable<ListWorkloadIdentityTemplateTagsCommandOutput["Tags"]>[number]>;
 
   /**
    * @see {@link SimulateCustomPolicyCommand}
@@ -5357,7 +5358,7 @@ export interface IAM {
   paginateSimulateCustomPolicy(
     args: SimulateCustomPolicyCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<SimulateCustomPolicyCommandOutput>;
+  ): ItemsPaginator<SimulateCustomPolicyCommandOutput, NonNullable<SimulateCustomPolicyCommandOutput["EvaluationResults"]>[number]>;
 
   /**
    * @see {@link SimulatePrincipalPolicyCommand}
@@ -5368,7 +5369,7 @@ export interface IAM {
   paginateSimulatePrincipalPolicy(
     args: SimulatePrincipalPolicyCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<SimulatePrincipalPolicyCommandOutput>;
+  ): ItemsPaginator<SimulatePrincipalPolicyCommandOutput, NonNullable<SimulatePrincipalPolicyCommandOutput["EvaluationResults"]>[number]>;
 
   /**
    * @see {@link GetInstanceProfileCommand}

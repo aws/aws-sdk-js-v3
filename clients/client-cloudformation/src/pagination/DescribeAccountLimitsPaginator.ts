@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import { CloudFormationClient } from "../CloudFormationClient";
 import {
@@ -17,8 +17,9 @@ export const paginateDescribeAccountLimits: (
   config: CloudFormationPaginationConfiguration,
   input: DescribeAccountLimitsCommandInput,
   ...rest: any[]
-) => Paginator<DescribeAccountLimitsCommandOutput> = createPaginator<
+) => ItemsPaginator<DescribeAccountLimitsCommandOutput, NonNullable<DescribeAccountLimitsCommandOutput["AccountLimits"]>[number]> = createPaginator<
   CloudFormationPaginationConfiguration,
   DescribeAccountLimitsCommandInput,
-  DescribeAccountLimitsCommandOutput
->(CloudFormationClient, DescribeAccountLimitsCommand, "NextToken", "NextToken", "");
+  DescribeAccountLimitsCommandOutput,
+  NonNullable<DescribeAccountLimitsCommandOutput["AccountLimits"]>[number]
+>(CloudFormationClient, DescribeAccountLimitsCommand, "NextToken", "NextToken", "", "AccountLimits");

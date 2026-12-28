@@ -2,9 +2,9 @@
 import { type WaiterResult, createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
-  Paginator,
   WaiterConfiguration,
 } from "@smithy/types";
 
@@ -2350,7 +2350,7 @@ export interface Lambda {
   paginateGetDurableExecutionHistory(
     args: GetDurableExecutionHistoryCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<GetDurableExecutionHistoryCommandOutput>;
+  ): ItemsPaginator<GetDurableExecutionHistoryCommandOutput, NonNullable<GetDurableExecutionHistoryCommandOutput["Events"]>[number]>;
 
   /**
    * @see {@link GetDurableExecutionStateCommand}
@@ -2361,7 +2361,7 @@ export interface Lambda {
   paginateGetDurableExecutionState(
     args: GetDurableExecutionStateCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<GetDurableExecutionStateCommandOutput>;
+  ): ItemsPaginator<GetDurableExecutionStateCommandOutput, NonNullable<GetDurableExecutionStateCommandOutput["Operations"]>[number]>;
 
   /**
    * @see {@link ListAliasesCommand}
@@ -2372,7 +2372,7 @@ export interface Lambda {
   paginateListAliases(
     args: ListAliasesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListAliasesCommandOutput>;
+  ): ItemsPaginator<ListAliasesCommandOutput, NonNullable<ListAliasesCommandOutput["Aliases"]>[number]>;
 
   /**
    * @see {@link ListCapacityProvidersCommand}
@@ -2383,7 +2383,7 @@ export interface Lambda {
   paginateListCapacityProviders(
     args?: ListCapacityProvidersCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListCapacityProvidersCommandOutput>;
+  ): ItemsPaginator<ListCapacityProvidersCommandOutput, NonNullable<ListCapacityProvidersCommandOutput["CapacityProviders"]>[number]>;
 
   /**
    * @see {@link ListCodeSigningConfigsCommand}
@@ -2394,7 +2394,7 @@ export interface Lambda {
   paginateListCodeSigningConfigs(
     args?: ListCodeSigningConfigsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListCodeSigningConfigsCommandOutput>;
+  ): ItemsPaginator<ListCodeSigningConfigsCommandOutput, NonNullable<ListCodeSigningConfigsCommandOutput["CodeSigningConfigs"]>[number]>;
 
   /**
    * @see {@link ListDurableExecutionJobsCommand}
@@ -2405,7 +2405,7 @@ export interface Lambda {
   paginateListDurableExecutionJobs(
     args: ListDurableExecutionJobsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListDurableExecutionJobsCommandOutput>;
+  ): ItemsPaginator<ListDurableExecutionJobsCommandOutput, NonNullable<ListDurableExecutionJobsCommandOutput["Jobs"]>[number]>;
 
   /**
    * @see {@link ListDurableExecutionsByFunctionCommand}
@@ -2416,7 +2416,7 @@ export interface Lambda {
   paginateListDurableExecutionsByFunction(
     args: ListDurableExecutionsByFunctionCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListDurableExecutionsByFunctionCommandOutput>;
+  ): ItemsPaginator<ListDurableExecutionsByFunctionCommandOutput, NonNullable<ListDurableExecutionsByFunctionCommandOutput["DurableExecutions"]>[number]>;
 
   /**
    * @see {@link ListEventSourceMappingsCommand}
@@ -2427,7 +2427,7 @@ export interface Lambda {
   paginateListEventSourceMappings(
     args?: ListEventSourceMappingsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListEventSourceMappingsCommandOutput>;
+  ): ItemsPaginator<ListEventSourceMappingsCommandOutput, NonNullable<ListEventSourceMappingsCommandOutput["EventSourceMappings"]>[number]>;
 
   /**
    * @see {@link ListFunctionEventInvokeConfigsCommand}
@@ -2438,7 +2438,7 @@ export interface Lambda {
   paginateListFunctionEventInvokeConfigs(
     args: ListFunctionEventInvokeConfigsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListFunctionEventInvokeConfigsCommandOutput>;
+  ): ItemsPaginator<ListFunctionEventInvokeConfigsCommandOutput, NonNullable<ListFunctionEventInvokeConfigsCommandOutput["FunctionEventInvokeConfigs"]>[number]>;
 
   /**
    * @see {@link ListFunctionsCommand}
@@ -2449,7 +2449,7 @@ export interface Lambda {
   paginateListFunctions(
     args?: ListFunctionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListFunctionsCommandOutput>;
+  ): ItemsPaginator<ListFunctionsCommandOutput, NonNullable<ListFunctionsCommandOutput["Functions"]>[number]>;
 
   /**
    * @see {@link ListFunctionsByCodeSigningConfigCommand}
@@ -2460,7 +2460,7 @@ export interface Lambda {
   paginateListFunctionsByCodeSigningConfig(
     args: ListFunctionsByCodeSigningConfigCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListFunctionsByCodeSigningConfigCommandOutput>;
+  ): ItemsPaginator<ListFunctionsByCodeSigningConfigCommandOutput, NonNullable<ListFunctionsByCodeSigningConfigCommandOutput["FunctionArns"]>[number]>;
 
   /**
    * @see {@link ListFunctionUrlConfigsCommand}
@@ -2471,7 +2471,7 @@ export interface Lambda {
   paginateListFunctionUrlConfigs(
     args: ListFunctionUrlConfigsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListFunctionUrlConfigsCommandOutput>;
+  ): ItemsPaginator<ListFunctionUrlConfigsCommandOutput, NonNullable<ListFunctionUrlConfigsCommandOutput["FunctionUrlConfigs"]>[number]>;
 
   /**
    * @see {@link ListFunctionVersionsByCapacityProviderCommand}
@@ -2482,7 +2482,7 @@ export interface Lambda {
   paginateListFunctionVersionsByCapacityProvider(
     args: ListFunctionVersionsByCapacityProviderCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListFunctionVersionsByCapacityProviderCommandOutput>;
+  ): ItemsPaginator<ListFunctionVersionsByCapacityProviderCommandOutput, NonNullable<ListFunctionVersionsByCapacityProviderCommandOutput["FunctionVersions"]>[number]>;
 
   /**
    * @see {@link ListLayersCommand}
@@ -2493,7 +2493,7 @@ export interface Lambda {
   paginateListLayers(
     args?: ListLayersCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListLayersCommandOutput>;
+  ): ItemsPaginator<ListLayersCommandOutput, NonNullable<ListLayersCommandOutput["Layers"]>[number]>;
 
   /**
    * @see {@link ListLayerVersionsCommand}
@@ -2504,7 +2504,7 @@ export interface Lambda {
   paginateListLayerVersions(
     args: ListLayerVersionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListLayerVersionsCommandOutput>;
+  ): ItemsPaginator<ListLayerVersionsCommandOutput, NonNullable<ListLayerVersionsCommandOutput["LayerVersions"]>[number]>;
 
   /**
    * @see {@link ListProvisionedConcurrencyConfigsCommand}
@@ -2515,7 +2515,7 @@ export interface Lambda {
   paginateListProvisionedConcurrencyConfigs(
     args: ListProvisionedConcurrencyConfigsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListProvisionedConcurrencyConfigsCommandOutput>;
+  ): ItemsPaginator<ListProvisionedConcurrencyConfigsCommandOutput, NonNullable<ListProvisionedConcurrencyConfigsCommandOutput["ProvisionedConcurrencyConfigs"]>[number]>;
 
   /**
    * @see {@link ListVersionsByFunctionCommand}
@@ -2526,7 +2526,7 @@ export interface Lambda {
   paginateListVersionsByFunction(
     args: ListVersionsByFunctionCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListVersionsByFunctionCommandOutput>;
+  ): ItemsPaginator<ListVersionsByFunctionCommandOutput, NonNullable<ListVersionsByFunctionCommandOutput["Versions"]>[number]>;
 
   /**
    * @see {@link GetFunctionCommand}

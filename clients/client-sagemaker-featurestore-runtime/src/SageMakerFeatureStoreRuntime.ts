@@ -2,9 +2,9 @@
 import { createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
-  Paginator,
 } from "@smithy/types";
 
 import {
@@ -186,7 +186,7 @@ export interface SageMakerFeatureStoreRuntime {
   paginateListRecords(
     args: ListRecordsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListRecordsCommandOutput>;
+  ): ItemsPaginator<ListRecordsCommandOutput, NonNullable<ListRecordsCommandOutput["RecordIdentifiers"]>[number]>;
 }
 
 /**

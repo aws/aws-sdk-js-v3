@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   GetIpamPoolAllocationsCommand,
@@ -17,8 +17,9 @@ export const paginateGetIpamPoolAllocations: (
   config: EC2PaginationConfiguration,
   input: GetIpamPoolAllocationsCommandInput,
   ...rest: any[]
-) => Paginator<GetIpamPoolAllocationsCommandOutput> = createPaginator<
+) => ItemsPaginator<GetIpamPoolAllocationsCommandOutput, NonNullable<GetIpamPoolAllocationsCommandOutput["IpamPoolAllocations"]>[number]> = createPaginator<
   EC2PaginationConfiguration,
   GetIpamPoolAllocationsCommandInput,
-  GetIpamPoolAllocationsCommandOutput
->(EC2Client, GetIpamPoolAllocationsCommand, "NextToken", "NextToken", "MaxResults");
+  GetIpamPoolAllocationsCommandOutput,
+  NonNullable<GetIpamPoolAllocationsCommandOutput["IpamPoolAllocations"]>[number]
+>(EC2Client, GetIpamPoolAllocationsCommand, "NextToken", "NextToken", "MaxResults", "IpamPoolAllocations");

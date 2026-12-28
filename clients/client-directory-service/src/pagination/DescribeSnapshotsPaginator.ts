@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   DescribeSnapshotsCommand,
@@ -17,8 +17,9 @@ export const paginateDescribeSnapshots: (
   config: DirectoryServicePaginationConfiguration,
   input: DescribeSnapshotsCommandInput,
   ...rest: any[]
-) => Paginator<DescribeSnapshotsCommandOutput> = createPaginator<
+) => ItemsPaginator<DescribeSnapshotsCommandOutput, NonNullable<DescribeSnapshotsCommandOutput["Snapshots"]>[number]> = createPaginator<
   DirectoryServicePaginationConfiguration,
   DescribeSnapshotsCommandInput,
-  DescribeSnapshotsCommandOutput
->(DirectoryServiceClient, DescribeSnapshotsCommand, "NextToken", "NextToken", "Limit");
+  DescribeSnapshotsCommandOutput,
+  NonNullable<DescribeSnapshotsCommandOutput["Snapshots"]>[number]
+>(DirectoryServiceClient, DescribeSnapshotsCommand, "NextToken", "NextToken", "Limit", "Snapshots");

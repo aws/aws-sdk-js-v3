@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListPoliciesCommand,
@@ -17,8 +17,9 @@ export const paginateListPolicies: (
   config: IoTPaginationConfiguration,
   input: ListPoliciesCommandInput,
   ...rest: any[]
-) => Paginator<ListPoliciesCommandOutput> = createPaginator<
+) => ItemsPaginator<ListPoliciesCommandOutput, NonNullable<ListPoliciesCommandOutput["policies"]>[number]> = createPaginator<
   IoTPaginationConfiguration,
   ListPoliciesCommandInput,
-  ListPoliciesCommandOutput
->(IoTClient, ListPoliciesCommand, "marker", "nextMarker", "pageSize");
+  ListPoliciesCommandOutput,
+  NonNullable<ListPoliciesCommandOutput["policies"]>[number]
+>(IoTClient, ListPoliciesCommand, "marker", "nextMarker", "pageSize", "policies");

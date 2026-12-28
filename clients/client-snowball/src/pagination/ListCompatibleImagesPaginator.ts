@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListCompatibleImagesCommand,
@@ -17,8 +17,9 @@ export const paginateListCompatibleImages: (
   config: SnowballPaginationConfiguration,
   input: ListCompatibleImagesCommandInput,
   ...rest: any[]
-) => Paginator<ListCompatibleImagesCommandOutput> = createPaginator<
+) => ItemsPaginator<ListCompatibleImagesCommandOutput, NonNullable<ListCompatibleImagesCommandOutput["CompatibleImages"]>[number]> = createPaginator<
   SnowballPaginationConfiguration,
   ListCompatibleImagesCommandInput,
-  ListCompatibleImagesCommandOutput
->(SnowballClient, ListCompatibleImagesCommand, "NextToken", "NextToken", "MaxResults");
+  ListCompatibleImagesCommandOutput,
+  NonNullable<ListCompatibleImagesCommandOutput["CompatibleImages"]>[number]
+>(SnowballClient, ListCompatibleImagesCommand, "NextToken", "NextToken", "MaxResults", "CompatibleImages");

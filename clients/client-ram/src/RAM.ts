@@ -2,6 +2,7 @@
 import { createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
   Paginator,
@@ -1039,7 +1040,7 @@ export interface RAM {
   paginateListSourceAssociations(
     args?: ListSourceAssociationsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListSourceAssociationsCommandOutput>;
+  ): ItemsPaginator<ListSourceAssociationsCommandOutput, NonNullable<ListSourceAssociationsCommandOutput["sourceAssociations"]>[number]>;
 }
 
 /**

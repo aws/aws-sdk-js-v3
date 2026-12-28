@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   GetEnrollmentStatusesForOrganizationCommand,
@@ -17,8 +17,9 @@ export const paginateGetEnrollmentStatusesForOrganization: (
   config: ComputeOptimizerPaginationConfiguration,
   input: GetEnrollmentStatusesForOrganizationCommandInput,
   ...rest: any[]
-) => Paginator<GetEnrollmentStatusesForOrganizationCommandOutput> = createPaginator<
+) => ItemsPaginator<GetEnrollmentStatusesForOrganizationCommandOutput, NonNullable<GetEnrollmentStatusesForOrganizationCommandOutput["accountEnrollmentStatuses"]>[number]> = createPaginator<
   ComputeOptimizerPaginationConfiguration,
   GetEnrollmentStatusesForOrganizationCommandInput,
-  GetEnrollmentStatusesForOrganizationCommandOutput
->(ComputeOptimizerClient, GetEnrollmentStatusesForOrganizationCommand, "nextToken", "nextToken", "maxResults");
+  GetEnrollmentStatusesForOrganizationCommandOutput,
+  NonNullable<GetEnrollmentStatusesForOrganizationCommandOutput["accountEnrollmentStatuses"]>[number]
+>(ComputeOptimizerClient, GetEnrollmentStatusesForOrganizationCommand, "nextToken", "nextToken", "maxResults", "accountEnrollmentStatuses");

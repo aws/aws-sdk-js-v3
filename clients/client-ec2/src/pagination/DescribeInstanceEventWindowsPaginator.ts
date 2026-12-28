@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   DescribeInstanceEventWindowsCommand,
@@ -17,8 +17,9 @@ export const paginateDescribeInstanceEventWindows: (
   config: EC2PaginationConfiguration,
   input: DescribeInstanceEventWindowsCommandInput,
   ...rest: any[]
-) => Paginator<DescribeInstanceEventWindowsCommandOutput> = createPaginator<
+) => ItemsPaginator<DescribeInstanceEventWindowsCommandOutput, NonNullable<DescribeInstanceEventWindowsCommandOutput["InstanceEventWindows"]>[number]> = createPaginator<
   EC2PaginationConfiguration,
   DescribeInstanceEventWindowsCommandInput,
-  DescribeInstanceEventWindowsCommandOutput
->(EC2Client, DescribeInstanceEventWindowsCommand, "NextToken", "NextToken", "MaxResults");
+  DescribeInstanceEventWindowsCommandOutput,
+  NonNullable<DescribeInstanceEventWindowsCommandOutput["InstanceEventWindows"]>[number]
+>(EC2Client, DescribeInstanceEventWindowsCommand, "NextToken", "NextToken", "MaxResults", "InstanceEventWindows");

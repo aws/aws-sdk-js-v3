@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   GetAnomalySubscriptionsCommand,
@@ -17,8 +17,9 @@ export const paginateGetAnomalySubscriptions: (
   config: CostExplorerPaginationConfiguration,
   input: GetAnomalySubscriptionsCommandInput,
   ...rest: any[]
-) => Paginator<GetAnomalySubscriptionsCommandOutput> = createPaginator<
+) => ItemsPaginator<GetAnomalySubscriptionsCommandOutput, NonNullable<GetAnomalySubscriptionsCommandOutput["AnomalySubscriptions"]>[number]> = createPaginator<
   CostExplorerPaginationConfiguration,
   GetAnomalySubscriptionsCommandInput,
-  GetAnomalySubscriptionsCommandOutput
->(CostExplorerClient, GetAnomalySubscriptionsCommand, "NextPageToken", "NextPageToken", "MaxResults");
+  GetAnomalySubscriptionsCommandOutput,
+  NonNullable<GetAnomalySubscriptionsCommandOutput["AnomalySubscriptions"]>[number]
+>(CostExplorerClient, GetAnomalySubscriptionsCommand, "NextPageToken", "NextPageToken", "MaxResults", "AnomalySubscriptions");

@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListTrustedTokenIssuersCommand,
@@ -17,8 +17,9 @@ export const paginateListTrustedTokenIssuers: (
   config: SSOAdminPaginationConfiguration,
   input: ListTrustedTokenIssuersCommandInput,
   ...rest: any[]
-) => Paginator<ListTrustedTokenIssuersCommandOutput> = createPaginator<
+) => ItemsPaginator<ListTrustedTokenIssuersCommandOutput, NonNullable<ListTrustedTokenIssuersCommandOutput["TrustedTokenIssuers"]>[number]> = createPaginator<
   SSOAdminPaginationConfiguration,
   ListTrustedTokenIssuersCommandInput,
-  ListTrustedTokenIssuersCommandOutput
->(SSOAdminClient, ListTrustedTokenIssuersCommand, "NextToken", "NextToken", "MaxResults");
+  ListTrustedTokenIssuersCommandOutput,
+  NonNullable<ListTrustedTokenIssuersCommandOutput["TrustedTokenIssuers"]>[number]
+>(SSOAdminClient, ListTrustedTokenIssuersCommand, "NextToken", "NextToken", "MaxResults", "TrustedTokenIssuers");

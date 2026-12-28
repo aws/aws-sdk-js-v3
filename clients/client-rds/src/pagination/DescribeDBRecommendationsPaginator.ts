@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   DescribeDBRecommendationsCommand,
@@ -17,8 +17,9 @@ export const paginateDescribeDBRecommendations: (
   config: RDSPaginationConfiguration,
   input: DescribeDBRecommendationsCommandInput,
   ...rest: any[]
-) => Paginator<DescribeDBRecommendationsCommandOutput> = createPaginator<
+) => ItemsPaginator<DescribeDBRecommendationsCommandOutput, NonNullable<DescribeDBRecommendationsCommandOutput["DBRecommendations"]>[number]> = createPaginator<
   RDSPaginationConfiguration,
   DescribeDBRecommendationsCommandInput,
-  DescribeDBRecommendationsCommandOutput
->(RDSClient, DescribeDBRecommendationsCommand, "Marker", "Marker", "MaxRecords");
+  DescribeDBRecommendationsCommandOutput,
+  NonNullable<DescribeDBRecommendationsCommandOutput["DBRecommendations"]>[number]
+>(RDSClient, DescribeDBRecommendationsCommand, "Marker", "Marker", "MaxRecords", "DBRecommendations");

@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListResourceSynchronizationStatusesCommand,
@@ -17,8 +17,9 @@ export const paginateListResourceSynchronizationStatuses: (
   config: NetworkSecurityManagerPaginationConfiguration,
   input: ListResourceSynchronizationStatusesCommandInput,
   ...rest: any[]
-) => Paginator<ListResourceSynchronizationStatusesCommandOutput> = createPaginator<
+) => ItemsPaginator<ListResourceSynchronizationStatusesCommandOutput, NonNullable<ListResourceSynchronizationStatusesCommandOutput["resourceSynchronizationStatuses"]>[number]> = createPaginator<
   NetworkSecurityManagerPaginationConfiguration,
   ListResourceSynchronizationStatusesCommandInput,
-  ListResourceSynchronizationStatusesCommandOutput
->(NetworkSecurityManagerClient, ListResourceSynchronizationStatusesCommand, "nextToken", "nextToken", "maxResults");
+  ListResourceSynchronizationStatusesCommandOutput,
+  NonNullable<ListResourceSynchronizationStatusesCommandOutput["resourceSynchronizationStatuses"]>[number]
+>(NetworkSecurityManagerClient, ListResourceSynchronizationStatusesCommand, "nextToken", "nextToken", "maxResults", "resourceSynchronizationStatuses");

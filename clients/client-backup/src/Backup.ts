@@ -2,6 +2,7 @@
 import { createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
   Paginator,
@@ -2786,7 +2787,7 @@ export interface Backup {
   paginateListBackupAccessPoints(
     args?: ListBackupAccessPointsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListBackupAccessPointsCommandOutput>;
+  ): ItemsPaginator<ListBackupAccessPointsCommandOutput, NonNullable<ListBackupAccessPointsCommandOutput["BackupAccessPoints"]>[number]>;
 
   /**
    * @see {@link ListBackupAccessPointsByRecoveryPointCommand}
@@ -2797,7 +2798,7 @@ export interface Backup {
   paginateListBackupAccessPointsByRecoveryPoint(
     args: ListBackupAccessPointsByRecoveryPointCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListBackupAccessPointsByRecoveryPointCommandOutput>;
+  ): ItemsPaginator<ListBackupAccessPointsByRecoveryPointCommandOutput, NonNullable<ListBackupAccessPointsByRecoveryPointCommandOutput["BackupAccessPoints"]>[number]>;
 
   /**
    * @see {@link ListBackupAccessPointsByResourceCommand}
@@ -2808,7 +2809,7 @@ export interface Backup {
   paginateListBackupAccessPointsByResource(
     args: ListBackupAccessPointsByResourceCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListBackupAccessPointsByResourceCommandOutput>;
+  ): ItemsPaginator<ListBackupAccessPointsByResourceCommandOutput, NonNullable<ListBackupAccessPointsByResourceCommandOutput["BackupAccessPoints"]>[number]>;
 
   /**
    * @see {@link ListBackupJobsCommand}
@@ -2819,7 +2820,7 @@ export interface Backup {
   paginateListBackupJobs(
     args?: ListBackupJobsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListBackupJobsCommandOutput>;
+  ): ItemsPaginator<ListBackupJobsCommandOutput, NonNullable<ListBackupJobsCommandOutput["BackupJobs"]>[number]>;
 
   /**
    * @see {@link ListBackupJobSummariesCommand}
@@ -2841,7 +2842,7 @@ export interface Backup {
   paginateListBackupPlans(
     args?: ListBackupPlansCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListBackupPlansCommandOutput>;
+  ): ItemsPaginator<ListBackupPlansCommandOutput, NonNullable<ListBackupPlansCommandOutput["BackupPlansList"]>[number]>;
 
   /**
    * @see {@link ListBackupPlanTemplatesCommand}
@@ -2852,7 +2853,7 @@ export interface Backup {
   paginateListBackupPlanTemplates(
     args?: ListBackupPlanTemplatesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListBackupPlanTemplatesCommandOutput>;
+  ): ItemsPaginator<ListBackupPlanTemplatesCommandOutput, NonNullable<ListBackupPlanTemplatesCommandOutput["BackupPlanTemplatesList"]>[number]>;
 
   /**
    * @see {@link ListBackupPlanVersionsCommand}
@@ -2863,7 +2864,7 @@ export interface Backup {
   paginateListBackupPlanVersions(
     args: ListBackupPlanVersionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListBackupPlanVersionsCommandOutput>;
+  ): ItemsPaginator<ListBackupPlanVersionsCommandOutput, NonNullable<ListBackupPlanVersionsCommandOutput["BackupPlanVersionsList"]>[number]>;
 
   /**
    * @see {@link ListBackupSelectionsCommand}
@@ -2874,7 +2875,7 @@ export interface Backup {
   paginateListBackupSelections(
     args: ListBackupSelectionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListBackupSelectionsCommandOutput>;
+  ): ItemsPaginator<ListBackupSelectionsCommandOutput, NonNullable<ListBackupSelectionsCommandOutput["BackupSelectionsList"]>[number]>;
 
   /**
    * @see {@link ListBackupVaultsCommand}
@@ -2885,7 +2886,7 @@ export interface Backup {
   paginateListBackupVaults(
     args?: ListBackupVaultsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListBackupVaultsCommandOutput>;
+  ): ItemsPaginator<ListBackupVaultsCommandOutput, NonNullable<ListBackupVaultsCommandOutput["BackupVaultList"]>[number]>;
 
   /**
    * @see {@link ListCopyJobsCommand}
@@ -2896,7 +2897,7 @@ export interface Backup {
   paginateListCopyJobs(
     args?: ListCopyJobsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListCopyJobsCommandOutput>;
+  ): ItemsPaginator<ListCopyJobsCommandOutput, NonNullable<ListCopyJobsCommandOutput["CopyJobs"]>[number]>;
 
   /**
    * @see {@link ListCopyJobSummariesCommand}
@@ -2929,7 +2930,7 @@ export interface Backup {
   paginateListIndexedRecoveryPoints(
     args?: ListIndexedRecoveryPointsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListIndexedRecoveryPointsCommandOutput>;
+  ): ItemsPaginator<ListIndexedRecoveryPointsCommandOutput, NonNullable<ListIndexedRecoveryPointsCommandOutput["IndexedRecoveryPoints"]>[number]>;
 
   /**
    * @see {@link ListLegalHoldsCommand}
@@ -2940,7 +2941,7 @@ export interface Backup {
   paginateListLegalHolds(
     args?: ListLegalHoldsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListLegalHoldsCommandOutput>;
+  ): ItemsPaginator<ListLegalHoldsCommandOutput, NonNullable<ListLegalHoldsCommandOutput["LegalHolds"]>[number]>;
 
   /**
    * @see {@link ListProtectedResourcesCommand}
@@ -2951,7 +2952,7 @@ export interface Backup {
   paginateListProtectedResources(
     args?: ListProtectedResourcesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListProtectedResourcesCommandOutput>;
+  ): ItemsPaginator<ListProtectedResourcesCommandOutput, NonNullable<ListProtectedResourcesCommandOutput["Results"]>[number]>;
 
   /**
    * @see {@link ListProtectedResourcesByBackupVaultCommand}
@@ -2962,7 +2963,7 @@ export interface Backup {
   paginateListProtectedResourcesByBackupVault(
     args: ListProtectedResourcesByBackupVaultCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListProtectedResourcesByBackupVaultCommandOutput>;
+  ): ItemsPaginator<ListProtectedResourcesByBackupVaultCommandOutput, NonNullable<ListProtectedResourcesByBackupVaultCommandOutput["Results"]>[number]>;
 
   /**
    * @see {@link ListRecoveryPointsByBackupVaultCommand}
@@ -2973,7 +2974,7 @@ export interface Backup {
   paginateListRecoveryPointsByBackupVault(
     args: ListRecoveryPointsByBackupVaultCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListRecoveryPointsByBackupVaultCommandOutput>;
+  ): ItemsPaginator<ListRecoveryPointsByBackupVaultCommandOutput, NonNullable<ListRecoveryPointsByBackupVaultCommandOutput["RecoveryPoints"]>[number]>;
 
   /**
    * @see {@link ListRecoveryPointsByLegalHoldCommand}
@@ -2984,7 +2985,7 @@ export interface Backup {
   paginateListRecoveryPointsByLegalHold(
     args: ListRecoveryPointsByLegalHoldCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListRecoveryPointsByLegalHoldCommandOutput>;
+  ): ItemsPaginator<ListRecoveryPointsByLegalHoldCommandOutput, NonNullable<ListRecoveryPointsByLegalHoldCommandOutput["RecoveryPoints"]>[number]>;
 
   /**
    * @see {@link ListRecoveryPointsByResourceCommand}
@@ -2995,7 +2996,7 @@ export interface Backup {
   paginateListRecoveryPointsByResource(
     args: ListRecoveryPointsByResourceCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListRecoveryPointsByResourceCommandOutput>;
+  ): ItemsPaginator<ListRecoveryPointsByResourceCommandOutput, NonNullable<ListRecoveryPointsByResourceCommandOutput["RecoveryPoints"]>[number]>;
 
   /**
    * @see {@link ListReportJobsCommand}
@@ -3028,7 +3029,7 @@ export interface Backup {
   paginateListRestoreAccessBackupVaults(
     args: ListRestoreAccessBackupVaultsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListRestoreAccessBackupVaultsCommandOutput>;
+  ): ItemsPaginator<ListRestoreAccessBackupVaultsCommandOutput, NonNullable<ListRestoreAccessBackupVaultsCommandOutput["RestoreAccessBackupVaults"]>[number]>;
 
   /**
    * @see {@link ListRestoreJobsCommand}
@@ -3039,7 +3040,7 @@ export interface Backup {
   paginateListRestoreJobs(
     args?: ListRestoreJobsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListRestoreJobsCommandOutput>;
+  ): ItemsPaginator<ListRestoreJobsCommandOutput, NonNullable<ListRestoreJobsCommandOutput["RestoreJobs"]>[number]>;
 
   /**
    * @see {@link ListRestoreJobsByProtectedResourceCommand}
@@ -3050,7 +3051,7 @@ export interface Backup {
   paginateListRestoreJobsByProtectedResource(
     args: ListRestoreJobsByProtectedResourceCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListRestoreJobsByProtectedResourceCommandOutput>;
+  ): ItemsPaginator<ListRestoreJobsByProtectedResourceCommandOutput, NonNullable<ListRestoreJobsByProtectedResourceCommandOutput["RestoreJobs"]>[number]>;
 
   /**
    * @see {@link ListRestoreJobSummariesCommand}
@@ -3072,7 +3073,7 @@ export interface Backup {
   paginateListRestoreTestingPlans(
     args?: ListRestoreTestingPlansCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListRestoreTestingPlansCommandOutput>;
+  ): ItemsPaginator<ListRestoreTestingPlansCommandOutput, NonNullable<ListRestoreTestingPlansCommandOutput["RestoreTestingPlans"]>[number]>;
 
   /**
    * @see {@link ListRestoreTestingSelectionsCommand}
@@ -3083,7 +3084,7 @@ export interface Backup {
   paginateListRestoreTestingSelections(
     args: ListRestoreTestingSelectionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListRestoreTestingSelectionsCommandOutput>;
+  ): ItemsPaginator<ListRestoreTestingSelectionsCommandOutput, NonNullable<ListRestoreTestingSelectionsCommandOutput["RestoreTestingSelections"]>[number]>;
 
   /**
    * @see {@link ListScanJobsCommand}
@@ -3094,7 +3095,7 @@ export interface Backup {
   paginateListScanJobs(
     args?: ListScanJobsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListScanJobsCommandOutput>;
+  ): ItemsPaginator<ListScanJobsCommandOutput, NonNullable<ListScanJobsCommandOutput["ScanJobs"]>[number]>;
 
   /**
    * @see {@link ListScanJobSummariesCommand}
@@ -3105,7 +3106,7 @@ export interface Backup {
   paginateListScanJobSummaries(
     args?: ListScanJobSummariesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListScanJobSummariesCommandOutput>;
+  ): ItemsPaginator<ListScanJobSummariesCommandOutput, NonNullable<ListScanJobSummariesCommandOutput["ScanJobSummaries"]>[number]>;
 
   /**
    * @see {@link ListTagsCommand}
@@ -3127,7 +3128,7 @@ export interface Backup {
   paginateListTieringConfigurations(
     args?: ListTieringConfigurationsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListTieringConfigurationsCommandOutput>;
+  ): ItemsPaginator<ListTieringConfigurationsCommandOutput, NonNullable<ListTieringConfigurationsCommandOutput["TieringConfigurations"]>[number]>;
 }
 
 /**

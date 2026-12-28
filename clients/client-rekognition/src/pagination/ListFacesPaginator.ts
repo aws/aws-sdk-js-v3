@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import { ListFacesCommand, ListFacesCommandInput, ListFacesCommandOutput } from "../commands/ListFacesCommand";
 import { RekognitionClient } from "../RekognitionClient";
@@ -13,8 +13,9 @@ export const paginateListFaces: (
   config: RekognitionPaginationConfiguration,
   input: ListFacesCommandInput,
   ...rest: any[]
-) => Paginator<ListFacesCommandOutput> = createPaginator<
+) => ItemsPaginator<ListFacesCommandOutput, NonNullable<ListFacesCommandOutput["Faces"]>[number]> = createPaginator<
   RekognitionPaginationConfiguration,
   ListFacesCommandInput,
-  ListFacesCommandOutput
->(RekognitionClient, ListFacesCommand, "NextToken", "NextToken", "MaxResults");
+  ListFacesCommandOutput,
+  NonNullable<ListFacesCommandOutput["Faces"]>[number]
+>(RekognitionClient, ListFacesCommand, "NextToken", "NextToken", "MaxResults", "Faces");

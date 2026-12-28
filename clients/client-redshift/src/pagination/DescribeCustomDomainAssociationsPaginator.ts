@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   DescribeCustomDomainAssociationsCommand,
@@ -17,8 +17,9 @@ export const paginateDescribeCustomDomainAssociations: (
   config: RedshiftPaginationConfiguration,
   input: DescribeCustomDomainAssociationsCommandInput,
   ...rest: any[]
-) => Paginator<DescribeCustomDomainAssociationsCommandOutput> = createPaginator<
+) => ItemsPaginator<DescribeCustomDomainAssociationsCommandOutput, NonNullable<DescribeCustomDomainAssociationsCommandOutput["Associations"]>[number]> = createPaginator<
   RedshiftPaginationConfiguration,
   DescribeCustomDomainAssociationsCommandInput,
-  DescribeCustomDomainAssociationsCommandOutput
->(RedshiftClient, DescribeCustomDomainAssociationsCommand, "Marker", "Marker", "MaxRecords");
+  DescribeCustomDomainAssociationsCommandOutput,
+  NonNullable<DescribeCustomDomainAssociationsCommandOutput["Associations"]>[number]
+>(RedshiftClient, DescribeCustomDomainAssociationsCommand, "Marker", "Marker", "MaxRecords", "Associations");

@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListIAMPolicyAssignmentsForUserCommand,
@@ -17,8 +17,9 @@ export const paginateListIAMPolicyAssignmentsForUser: (
   config: QuickSightPaginationConfiguration,
   input: ListIAMPolicyAssignmentsForUserCommandInput,
   ...rest: any[]
-) => Paginator<ListIAMPolicyAssignmentsForUserCommandOutput> = createPaginator<
+) => ItemsPaginator<ListIAMPolicyAssignmentsForUserCommandOutput, NonNullable<ListIAMPolicyAssignmentsForUserCommandOutput["ActiveAssignments"]>[number]> = createPaginator<
   QuickSightPaginationConfiguration,
   ListIAMPolicyAssignmentsForUserCommandInput,
-  ListIAMPolicyAssignmentsForUserCommandOutput
->(QuickSightClient, ListIAMPolicyAssignmentsForUserCommand, "NextToken", "NextToken", "MaxResults");
+  ListIAMPolicyAssignmentsForUserCommandOutput,
+  NonNullable<ListIAMPolicyAssignmentsForUserCommandOutput["ActiveAssignments"]>[number]
+>(QuickSightClient, ListIAMPolicyAssignmentsForUserCommand, "NextToken", "NextToken", "MaxResults", "ActiveAssignments");

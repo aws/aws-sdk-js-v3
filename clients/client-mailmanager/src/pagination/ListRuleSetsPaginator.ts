@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListRuleSetsCommand,
@@ -17,8 +17,9 @@ export const paginateListRuleSets: (
   config: MailManagerPaginationConfiguration,
   input: ListRuleSetsCommandInput,
   ...rest: any[]
-) => Paginator<ListRuleSetsCommandOutput> = createPaginator<
+) => ItemsPaginator<ListRuleSetsCommandOutput, NonNullable<ListRuleSetsCommandOutput["RuleSets"]>[number]> = createPaginator<
   MailManagerPaginationConfiguration,
   ListRuleSetsCommandInput,
-  ListRuleSetsCommandOutput
->(MailManagerClient, ListRuleSetsCommand, "NextToken", "NextToken", "PageSize");
+  ListRuleSetsCommandOutput,
+  NonNullable<ListRuleSetsCommandOutput["RuleSets"]>[number]
+>(MailManagerClient, ListRuleSetsCommand, "NextToken", "NextToken", "PageSize", "RuleSets");

@@ -2,6 +2,7 @@
 import { createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
   Paginator,
@@ -547,7 +548,7 @@ export interface OSIS {
   paginateListPipelineEndpointConnections(
     args?: ListPipelineEndpointConnectionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListPipelineEndpointConnectionsCommandOutput>;
+  ): ItemsPaginator<ListPipelineEndpointConnectionsCommandOutput, NonNullable<ListPipelineEndpointConnectionsCommandOutput["PipelineEndpointConnections"]>[number]>;
 
   /**
    * @see {@link ListPipelineEndpointsCommand}
@@ -558,7 +559,7 @@ export interface OSIS {
   paginateListPipelineEndpoints(
     args?: ListPipelineEndpointsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListPipelineEndpointsCommandOutput>;
+  ): ItemsPaginator<ListPipelineEndpointsCommandOutput, NonNullable<ListPipelineEndpointsCommandOutput["PipelineEndpoints"]>[number]>;
 
   /**
    * @see {@link ListPipelinesCommand}

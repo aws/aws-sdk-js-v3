@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   GetReservedNodeExchangeConfigurationOptionsCommand,
@@ -17,8 +17,9 @@ export const paginateGetReservedNodeExchangeConfigurationOptions: (
   config: RedshiftPaginationConfiguration,
   input: GetReservedNodeExchangeConfigurationOptionsCommandInput,
   ...rest: any[]
-) => Paginator<GetReservedNodeExchangeConfigurationOptionsCommandOutput> = createPaginator<
+) => ItemsPaginator<GetReservedNodeExchangeConfigurationOptionsCommandOutput, NonNullable<GetReservedNodeExchangeConfigurationOptionsCommandOutput["ReservedNodeConfigurationOptionList"]>[number]> = createPaginator<
   RedshiftPaginationConfiguration,
   GetReservedNodeExchangeConfigurationOptionsCommandInput,
-  GetReservedNodeExchangeConfigurationOptionsCommandOutput
->(RedshiftClient, GetReservedNodeExchangeConfigurationOptionsCommand, "Marker", "Marker", "MaxRecords");
+  GetReservedNodeExchangeConfigurationOptionsCommandOutput,
+  NonNullable<GetReservedNodeExchangeConfigurationOptionsCommandOutput["ReservedNodeConfigurationOptionList"]>[number]
+>(RedshiftClient, GetReservedNodeExchangeConfigurationOptionsCommand, "Marker", "Marker", "MaxRecords", "ReservedNodeConfigurationOptionList");

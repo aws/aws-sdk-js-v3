@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   DescribeClusterPeersCommand,
@@ -17,8 +17,9 @@ export const paginateDescribeClusterPeers: (
   config: FSxPaginationConfiguration,
   input: DescribeClusterPeersCommandInput,
   ...rest: any[]
-) => Paginator<DescribeClusterPeersCommandOutput> = createPaginator<
+) => ItemsPaginator<DescribeClusterPeersCommandOutput, NonNullable<DescribeClusterPeersCommandOutput["ClusterPeers"]>[number]> = createPaginator<
   FSxPaginationConfiguration,
   DescribeClusterPeersCommandInput,
-  DescribeClusterPeersCommandOutput
->(FSxClient, DescribeClusterPeersCommand, "NextToken", "NextToken", "MaxResults");
+  DescribeClusterPeersCommandOutput,
+  NonNullable<DescribeClusterPeersCommandOutput["ClusterPeers"]>[number]
+>(FSxClient, DescribeClusterPeersCommand, "NextToken", "NextToken", "MaxResults", "ClusterPeers");

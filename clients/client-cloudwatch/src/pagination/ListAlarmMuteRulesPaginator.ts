@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import { CloudWatchClient } from "../CloudWatchClient";
 import {
@@ -17,8 +17,9 @@ export const paginateListAlarmMuteRules: (
   config: CloudWatchPaginationConfiguration,
   input: ListAlarmMuteRulesCommandInput,
   ...rest: any[]
-) => Paginator<ListAlarmMuteRulesCommandOutput> = createPaginator<
+) => ItemsPaginator<ListAlarmMuteRulesCommandOutput, NonNullable<ListAlarmMuteRulesCommandOutput["AlarmMuteRuleSummaries"]>[number]> = createPaginator<
   CloudWatchPaginationConfiguration,
   ListAlarmMuteRulesCommandInput,
-  ListAlarmMuteRulesCommandOutput
->(CloudWatchClient, ListAlarmMuteRulesCommand, "NextToken", "NextToken", "MaxRecords");
+  ListAlarmMuteRulesCommandOutput,
+  NonNullable<ListAlarmMuteRulesCommandOutput["AlarmMuteRuleSummaries"]>[number]
+>(CloudWatchClient, ListAlarmMuteRulesCommand, "NextToken", "NextToken", "MaxRecords", "AlarmMuteRuleSummaries");

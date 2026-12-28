@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   DescribeAddressesCommand,
@@ -17,8 +17,9 @@ export const paginateDescribeAddresses: (
   config: SnowballPaginationConfiguration,
   input: DescribeAddressesCommandInput,
   ...rest: any[]
-) => Paginator<DescribeAddressesCommandOutput> = createPaginator<
+) => ItemsPaginator<DescribeAddressesCommandOutput, NonNullable<DescribeAddressesCommandOutput["Addresses"]>[number]> = createPaginator<
   SnowballPaginationConfiguration,
   DescribeAddressesCommandInput,
-  DescribeAddressesCommandOutput
->(SnowballClient, DescribeAddressesCommand, "NextToken", "NextToken", "MaxResults");
+  DescribeAddressesCommandOutput,
+  NonNullable<DescribeAddressesCommandOutput["Addresses"]>[number]
+>(SnowballClient, DescribeAddressesCommand, "NextToken", "NextToken", "MaxResults", "Addresses");

@@ -2,6 +2,7 @@
 import { type WaiterResult, createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
   Paginator,
@@ -10749,7 +10750,7 @@ export interface SageMaker {
   paginateCreateHubContentPresignedUrls(
     args: CreateHubContentPresignedUrlsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<CreateHubContentPresignedUrlsCommandOutput>;
+  ): ItemsPaginator<CreateHubContentPresignedUrlsCommandOutput, NonNullable<CreateHubContentPresignedUrlsCommandOutput["AuthorizedUrlConfigs"]>[number]>;
 
   /**
    * @see {@link DescribeResourceAssociationsCommand}
@@ -10760,7 +10761,7 @@ export interface SageMaker {
   paginateDescribeResourceAssociations(
     args: DescribeResourceAssociationsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeResourceAssociationsCommandOutput>;
+  ): ItemsPaginator<DescribeResourceAssociationsCommandOutput, NonNullable<DescribeResourceAssociationsCommandOutput["ResourceAssociations"]>[number]>;
 
   /**
    * @see {@link DescribeTrainingPlanExtensionHistoryCommand}
@@ -10771,7 +10772,7 @@ export interface SageMaker {
   paginateDescribeTrainingPlanExtensionHistory(
     args: DescribeTrainingPlanExtensionHistoryCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeTrainingPlanExtensionHistoryCommandOutput>;
+  ): ItemsPaginator<DescribeTrainingPlanExtensionHistoryCommandOutput, NonNullable<DescribeTrainingPlanExtensionHistoryCommandOutput["TrainingPlanExtensions"]>[number]>;
 
   /**
    * @see {@link GetCapacityReservationUsageCommand}
@@ -10782,7 +10783,7 @@ export interface SageMaker {
   paginateGetCapacityReservationUsage(
     args: GetCapacityReservationUsageCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<GetCapacityReservationUsageCommandOutput>;
+  ): ItemsPaginator<GetCapacityReservationUsageCommandOutput, NonNullable<GetCapacityReservationUsageCommandOutput["InstanceUsageSet"]>[number]>;
 
   /**
    * @see {@link ListActionsCommand}
@@ -10793,7 +10794,7 @@ export interface SageMaker {
   paginateListActions(
     args?: ListActionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListActionsCommandOutput>;
+  ): ItemsPaginator<ListActionsCommandOutput, NonNullable<ListActionsCommandOutput["ActionSummaries"]>[number]>;
 
   /**
    * @see {@link ListAIBenchmarkJobsCommand}
@@ -10804,7 +10805,7 @@ export interface SageMaker {
   paginateListAIBenchmarkJobs(
     args?: ListAIBenchmarkJobsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListAIBenchmarkJobsCommandOutput>;
+  ): ItemsPaginator<ListAIBenchmarkJobsCommandOutput, NonNullable<ListAIBenchmarkJobsCommandOutput["AIBenchmarkJobs"]>[number]>;
 
   /**
    * @see {@link ListAIRecommendationJobsCommand}
@@ -10815,7 +10816,7 @@ export interface SageMaker {
   paginateListAIRecommendationJobs(
     args?: ListAIRecommendationJobsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListAIRecommendationJobsCommandOutput>;
+  ): ItemsPaginator<ListAIRecommendationJobsCommandOutput, NonNullable<ListAIRecommendationJobsCommandOutput["AIRecommendationJobs"]>[number]>;
 
   /**
    * @see {@link ListAIWorkloadConfigsCommand}
@@ -10826,7 +10827,7 @@ export interface SageMaker {
   paginateListAIWorkloadConfigs(
     args?: ListAIWorkloadConfigsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListAIWorkloadConfigsCommandOutput>;
+  ): ItemsPaginator<ListAIWorkloadConfigsCommandOutput, NonNullable<ListAIWorkloadConfigsCommandOutput["AIWorkloadConfigs"]>[number]>;
 
   /**
    * @see {@link ListAlgorithmsCommand}
@@ -10837,7 +10838,7 @@ export interface SageMaker {
   paginateListAlgorithms(
     args?: ListAlgorithmsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListAlgorithmsCommandOutput>;
+  ): ItemsPaginator<ListAlgorithmsCommandOutput, NonNullable<ListAlgorithmsCommandOutput["AlgorithmSummaryList"]>[number]>;
 
   /**
    * @see {@link ListAliasesCommand}
@@ -10848,7 +10849,7 @@ export interface SageMaker {
   paginateListAliases(
     args: ListAliasesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListAliasesCommandOutput>;
+  ): ItemsPaginator<ListAliasesCommandOutput, NonNullable<ListAliasesCommandOutput["SageMakerImageVersionAliases"]>[number]>;
 
   /**
    * @see {@link ListAppImageConfigsCommand}
@@ -10859,7 +10860,7 @@ export interface SageMaker {
   paginateListAppImageConfigs(
     args?: ListAppImageConfigsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListAppImageConfigsCommandOutput>;
+  ): ItemsPaginator<ListAppImageConfigsCommandOutput, NonNullable<ListAppImageConfigsCommandOutput["AppImageConfigs"]>[number]>;
 
   /**
    * @see {@link ListAppsCommand}
@@ -10870,7 +10871,7 @@ export interface SageMaker {
   paginateListApps(
     args?: ListAppsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListAppsCommandOutput>;
+  ): ItemsPaginator<ListAppsCommandOutput, NonNullable<ListAppsCommandOutput["Apps"]>[number]>;
 
   /**
    * @see {@link ListArtifactsCommand}
@@ -10881,7 +10882,7 @@ export interface SageMaker {
   paginateListArtifacts(
     args?: ListArtifactsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListArtifactsCommandOutput>;
+  ): ItemsPaginator<ListArtifactsCommandOutput, NonNullable<ListArtifactsCommandOutput["ArtifactSummaries"]>[number]>;
 
   /**
    * @see {@link ListAssociationsCommand}
@@ -10892,7 +10893,7 @@ export interface SageMaker {
   paginateListAssociations(
     args?: ListAssociationsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListAssociationsCommandOutput>;
+  ): ItemsPaginator<ListAssociationsCommandOutput, NonNullable<ListAssociationsCommandOutput["AssociationSummaries"]>[number]>;
 
   /**
    * @see {@link ListAutoMLJobsCommand}
@@ -10903,7 +10904,7 @@ export interface SageMaker {
   paginateListAutoMLJobs(
     args?: ListAutoMLJobsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListAutoMLJobsCommandOutput>;
+  ): ItemsPaginator<ListAutoMLJobsCommandOutput, NonNullable<ListAutoMLJobsCommandOutput["AutoMLJobSummaries"]>[number]>;
 
   /**
    * @see {@link ListCandidatesCommand}
@@ -10914,7 +10915,7 @@ export interface SageMaker {
   paginateListCandidates(
     args: ListCandidatesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListCandidatesCommandOutput>;
+  ): ItemsPaginator<ListCandidatesCommandOutput, NonNullable<ListCandidatesCommandOutput["Items"]>[number]>;
 
   /**
    * @see {@link ListCandidatesForAutoMLJobCommand}
@@ -10925,7 +10926,7 @@ export interface SageMaker {
   paginateListCandidatesForAutoMLJob(
     args: ListCandidatesForAutoMLJobCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListCandidatesForAutoMLJobCommandOutput>;
+  ): ItemsPaginator<ListCandidatesForAutoMLJobCommandOutput, NonNullable<ListCandidatesForAutoMLJobCommandOutput["Candidates"]>[number]>;
 
   /**
    * @see {@link ListCapacityReservationsCommand}
@@ -10936,7 +10937,7 @@ export interface SageMaker {
   paginateListCapacityReservations(
     args?: ListCapacityReservationsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListCapacityReservationsCommandOutput>;
+  ): ItemsPaginator<ListCapacityReservationsCommandOutput, NonNullable<ListCapacityReservationsCommandOutput["CapacityReservationSummaries"]>[number]>;
 
   /**
    * @see {@link ListClusterEventsCommand}
@@ -10947,7 +10948,7 @@ export interface SageMaker {
   paginateListClusterEvents(
     args: ListClusterEventsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListClusterEventsCommandOutput>;
+  ): ItemsPaginator<ListClusterEventsCommandOutput, NonNullable<ListClusterEventsCommandOutput["Events"]>[number]>;
 
   /**
    * @see {@link ListClusterExtensionsCommand}
@@ -10958,7 +10959,7 @@ export interface SageMaker {
   paginateListClusterExtensions(
     args: ListClusterExtensionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListClusterExtensionsCommandOutput>;
+  ): ItemsPaginator<ListClusterExtensionsCommandOutput, NonNullable<ListClusterExtensionsCommandOutput["Extensions"]>[number]>;
 
   /**
    * @see {@link ListClusterExtensionVersionsCommand}
@@ -10969,7 +10970,7 @@ export interface SageMaker {
   paginateListClusterExtensionVersions(
     args: ListClusterExtensionVersionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListClusterExtensionVersionsCommandOutput>;
+  ): ItemsPaginator<ListClusterExtensionVersionsCommandOutput, NonNullable<ListClusterExtensionVersionsCommandOutput["ExtensionVersions"]>[number]>;
 
   /**
    * @see {@link ListClusterNodesCommand}
@@ -10980,7 +10981,7 @@ export interface SageMaker {
   paginateListClusterNodes(
     args: ListClusterNodesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListClusterNodesCommandOutput>;
+  ): ItemsPaginator<ListClusterNodesCommandOutput, NonNullable<ListClusterNodesCommandOutput["ClusterNodeSummaries"]>[number]>;
 
   /**
    * @see {@link ListClusterOperationsCommand}
@@ -10991,7 +10992,7 @@ export interface SageMaker {
   paginateListClusterOperations(
     args: ListClusterOperationsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListClusterOperationsCommandOutput>;
+  ): ItemsPaginator<ListClusterOperationsCommandOutput, NonNullable<ListClusterOperationsCommandOutput["ClusterOperationSummaries"]>[number]>;
 
   /**
    * @see {@link ListClustersCommand}
@@ -11002,7 +11003,7 @@ export interface SageMaker {
   paginateListClusters(
     args?: ListClustersCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListClustersCommandOutput>;
+  ): ItemsPaginator<ListClustersCommandOutput, NonNullable<ListClustersCommandOutput["ClusterSummaries"]>[number]>;
 
   /**
    * @see {@link ListClusterSchedulerConfigsCommand}
@@ -11013,7 +11014,7 @@ export interface SageMaker {
   paginateListClusterSchedulerConfigs(
     args?: ListClusterSchedulerConfigsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListClusterSchedulerConfigsCommandOutput>;
+  ): ItemsPaginator<ListClusterSchedulerConfigsCommandOutput, NonNullable<ListClusterSchedulerConfigsCommandOutput["ClusterSchedulerConfigSummaries"]>[number]>;
 
   /**
    * @see {@link ListCodeRepositoriesCommand}
@@ -11024,7 +11025,7 @@ export interface SageMaker {
   paginateListCodeRepositories(
     args?: ListCodeRepositoriesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListCodeRepositoriesCommandOutput>;
+  ): ItemsPaginator<ListCodeRepositoriesCommandOutput, NonNullable<ListCodeRepositoriesCommandOutput["CodeRepositorySummaryList"]>[number]>;
 
   /**
    * @see {@link ListCompilationJobsCommand}
@@ -11035,7 +11036,7 @@ export interface SageMaker {
   paginateListCompilationJobs(
     args?: ListCompilationJobsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListCompilationJobsCommandOutput>;
+  ): ItemsPaginator<ListCompilationJobsCommandOutput, NonNullable<ListCompilationJobsCommandOutput["CompilationJobSummaries"]>[number]>;
 
   /**
    * @see {@link ListComputeQuotasCommand}
@@ -11046,7 +11047,7 @@ export interface SageMaker {
   paginateListComputeQuotas(
     args?: ListComputeQuotasCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListComputeQuotasCommandOutput>;
+  ): ItemsPaginator<ListComputeQuotasCommandOutput, NonNullable<ListComputeQuotasCommandOutput["ComputeQuotaSummaries"]>[number]>;
 
   /**
    * @see {@link ListContextsCommand}
@@ -11057,7 +11058,7 @@ export interface SageMaker {
   paginateListContexts(
     args?: ListContextsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListContextsCommandOutput>;
+  ): ItemsPaginator<ListContextsCommandOutput, NonNullable<ListContextsCommandOutput["ContextSummaries"]>[number]>;
 
   /**
    * @see {@link ListDataQualityJobDefinitionsCommand}
@@ -11068,7 +11069,7 @@ export interface SageMaker {
   paginateListDataQualityJobDefinitions(
     args?: ListDataQualityJobDefinitionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListDataQualityJobDefinitionsCommandOutput>;
+  ): ItemsPaginator<ListDataQualityJobDefinitionsCommandOutput, NonNullable<ListDataQualityJobDefinitionsCommandOutput["JobDefinitionSummaries"]>[number]>;
 
   /**
    * @see {@link ListDeviceFleetsCommand}
@@ -11079,7 +11080,7 @@ export interface SageMaker {
   paginateListDeviceFleets(
     args?: ListDeviceFleetsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListDeviceFleetsCommandOutput>;
+  ): ItemsPaginator<ListDeviceFleetsCommandOutput, NonNullable<ListDeviceFleetsCommandOutput["DeviceFleetSummaries"]>[number]>;
 
   /**
    * @see {@link ListDevicesCommand}
@@ -11090,7 +11091,7 @@ export interface SageMaker {
   paginateListDevices(
     args?: ListDevicesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListDevicesCommandOutput>;
+  ): ItemsPaginator<ListDevicesCommandOutput, NonNullable<ListDevicesCommandOutput["DeviceSummaries"]>[number]>;
 
   /**
    * @see {@link ListDomainsCommand}
@@ -11101,7 +11102,7 @@ export interface SageMaker {
   paginateListDomains(
     args?: ListDomainsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListDomainsCommandOutput>;
+  ): ItemsPaginator<ListDomainsCommandOutput, NonNullable<ListDomainsCommandOutput["Domains"]>[number]>;
 
   /**
    * @see {@link ListEdgeDeploymentPlansCommand}
@@ -11112,7 +11113,7 @@ export interface SageMaker {
   paginateListEdgeDeploymentPlans(
     args?: ListEdgeDeploymentPlansCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListEdgeDeploymentPlansCommandOutput>;
+  ): ItemsPaginator<ListEdgeDeploymentPlansCommandOutput, NonNullable<ListEdgeDeploymentPlansCommandOutput["EdgeDeploymentPlanSummaries"]>[number]>;
 
   /**
    * @see {@link ListEdgePackagingJobsCommand}
@@ -11123,7 +11124,7 @@ export interface SageMaker {
   paginateListEdgePackagingJobs(
     args?: ListEdgePackagingJobsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListEdgePackagingJobsCommandOutput>;
+  ): ItemsPaginator<ListEdgePackagingJobsCommandOutput, NonNullable<ListEdgePackagingJobsCommandOutput["EdgePackagingJobSummaries"]>[number]>;
 
   /**
    * @see {@link ListEndpointConfigsCommand}
@@ -11134,7 +11135,7 @@ export interface SageMaker {
   paginateListEndpointConfigs(
     args?: ListEndpointConfigsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListEndpointConfigsCommandOutput>;
+  ): ItemsPaginator<ListEndpointConfigsCommandOutput, NonNullable<ListEndpointConfigsCommandOutput["EndpointConfigs"]>[number]>;
 
   /**
    * @see {@link ListEndpointsCommand}
@@ -11145,7 +11146,7 @@ export interface SageMaker {
   paginateListEndpoints(
     args?: ListEndpointsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListEndpointsCommandOutput>;
+  ): ItemsPaginator<ListEndpointsCommandOutput, NonNullable<ListEndpointsCommandOutput["Endpoints"]>[number]>;
 
   /**
    * @see {@link ListExperimentsCommand}
@@ -11156,7 +11157,7 @@ export interface SageMaker {
   paginateListExperiments(
     args?: ListExperimentsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListExperimentsCommandOutput>;
+  ): ItemsPaginator<ListExperimentsCommandOutput, NonNullable<ListExperimentsCommandOutput["ExperimentSummaries"]>[number]>;
 
   /**
    * @see {@link ListFeatureGroupsCommand}
@@ -11167,7 +11168,7 @@ export interface SageMaker {
   paginateListFeatureGroups(
     args?: ListFeatureGroupsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListFeatureGroupsCommandOutput>;
+  ): ItemsPaginator<ListFeatureGroupsCommandOutput, NonNullable<ListFeatureGroupsCommandOutput["FeatureGroupSummaries"]>[number]>;
 
   /**
    * @see {@link ListFlowDefinitionsCommand}
@@ -11178,7 +11179,7 @@ export interface SageMaker {
   paginateListFlowDefinitions(
     args?: ListFlowDefinitionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListFlowDefinitionsCommandOutput>;
+  ): ItemsPaginator<ListFlowDefinitionsCommandOutput, NonNullable<ListFlowDefinitionsCommandOutput["FlowDefinitionSummaries"]>[number]>;
 
   /**
    * @see {@link ListGlobalInferenceGatewaysCommand}
@@ -11189,7 +11190,7 @@ export interface SageMaker {
   paginateListGlobalInferenceGateways(
     args?: ListGlobalInferenceGatewaysCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListGlobalInferenceGatewaysCommandOutput>;
+  ): ItemsPaginator<ListGlobalInferenceGatewaysCommandOutput, NonNullable<ListGlobalInferenceGatewaysCommandOutput["GlobalInferenceGatewaySummaries"]>[number]>;
 
   /**
    * @see {@link ListHumanTaskUisCommand}
@@ -11200,7 +11201,7 @@ export interface SageMaker {
   paginateListHumanTaskUis(
     args?: ListHumanTaskUisCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListHumanTaskUisCommandOutput>;
+  ): ItemsPaginator<ListHumanTaskUisCommandOutput, NonNullable<ListHumanTaskUisCommandOutput["HumanTaskUiSummaries"]>[number]>;
 
   /**
    * @see {@link ListHyperParameterTuningJobsCommand}
@@ -11211,7 +11212,7 @@ export interface SageMaker {
   paginateListHyperParameterTuningJobs(
     args?: ListHyperParameterTuningJobsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListHyperParameterTuningJobsCommandOutput>;
+  ): ItemsPaginator<ListHyperParameterTuningJobsCommandOutput, NonNullable<ListHyperParameterTuningJobsCommandOutput["HyperParameterTuningJobSummaries"]>[number]>;
 
   /**
    * @see {@link ListImagesCommand}
@@ -11222,7 +11223,7 @@ export interface SageMaker {
   paginateListImages(
     args?: ListImagesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListImagesCommandOutput>;
+  ): ItemsPaginator<ListImagesCommandOutput, NonNullable<ListImagesCommandOutput["Images"]>[number]>;
 
   /**
    * @see {@link ListImageVersionsCommand}
@@ -11233,7 +11234,7 @@ export interface SageMaker {
   paginateListImageVersions(
     args: ListImageVersionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListImageVersionsCommandOutput>;
+  ): ItemsPaginator<ListImageVersionsCommandOutput, NonNullable<ListImageVersionsCommandOutput["ImageVersions"]>[number]>;
 
   /**
    * @see {@link ListInferenceComponentsCommand}
@@ -11244,7 +11245,7 @@ export interface SageMaker {
   paginateListInferenceComponents(
     args?: ListInferenceComponentsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListInferenceComponentsCommandOutput>;
+  ): ItemsPaginator<ListInferenceComponentsCommandOutput, NonNullable<ListInferenceComponentsCommandOutput["InferenceComponents"]>[number]>;
 
   /**
    * @see {@link ListInferenceExperimentsCommand}
@@ -11255,7 +11256,7 @@ export interface SageMaker {
   paginateListInferenceExperiments(
     args?: ListInferenceExperimentsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListInferenceExperimentsCommandOutput>;
+  ): ItemsPaginator<ListInferenceExperimentsCommandOutput, NonNullable<ListInferenceExperimentsCommandOutput["InferenceExperiments"]>[number]>;
 
   /**
    * @see {@link ListInferenceGatewaysCommand}
@@ -11266,7 +11267,7 @@ export interface SageMaker {
   paginateListInferenceGateways(
     args: ListInferenceGatewaysCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListInferenceGatewaysCommandOutput>;
+  ): ItemsPaginator<ListInferenceGatewaysCommandOutput, NonNullable<ListInferenceGatewaysCommandOutput["InferenceGatewaySummaries"]>[number]>;
 
   /**
    * @see {@link ListInferenceRecommendationsJobsCommand}
@@ -11277,7 +11278,7 @@ export interface SageMaker {
   paginateListInferenceRecommendationsJobs(
     args?: ListInferenceRecommendationsJobsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListInferenceRecommendationsJobsCommandOutput>;
+  ): ItemsPaginator<ListInferenceRecommendationsJobsCommandOutput, NonNullable<ListInferenceRecommendationsJobsCommandOutput["InferenceRecommendationsJobs"]>[number]>;
 
   /**
    * @see {@link ListInferenceRecommendationsJobStepsCommand}
@@ -11288,7 +11289,7 @@ export interface SageMaker {
   paginateListInferenceRecommendationsJobSteps(
     args: ListInferenceRecommendationsJobStepsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListInferenceRecommendationsJobStepsCommandOutput>;
+  ): ItemsPaginator<ListInferenceRecommendationsJobStepsCommandOutput, NonNullable<ListInferenceRecommendationsJobStepsCommandOutput["Steps"]>[number]>;
 
   /**
    * @see {@link ListInferenceRoutersCommand}
@@ -11299,7 +11300,7 @@ export interface SageMaker {
   paginateListInferenceRouters(
     args?: ListInferenceRoutersCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListInferenceRoutersCommandOutput>;
+  ): ItemsPaginator<ListInferenceRoutersCommandOutput, NonNullable<ListInferenceRoutersCommandOutput["InferenceRouters"]>[number]>;
 
   /**
    * @see {@link ListJobsCommand}
@@ -11310,7 +11311,7 @@ export interface SageMaker {
   paginateListJobs(
     args: ListJobsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListJobsCommandOutput>;
+  ): ItemsPaginator<ListJobsCommandOutput, NonNullable<ListJobsCommandOutput["JobSummaries"]>[number]>;
 
   /**
    * @see {@link ListJobSchemaVersionsCommand}
@@ -11321,7 +11322,7 @@ export interface SageMaker {
   paginateListJobSchemaVersions(
     args: ListJobSchemaVersionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListJobSchemaVersionsCommandOutput>;
+  ): ItemsPaginator<ListJobSchemaVersionsCommandOutput, NonNullable<ListJobSchemaVersionsCommandOutput["JobConfigSchemas"]>[number]>;
 
   /**
    * @see {@link ListLabelingJobsCommand}
@@ -11332,7 +11333,7 @@ export interface SageMaker {
   paginateListLabelingJobs(
     args?: ListLabelingJobsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListLabelingJobsCommandOutput>;
+  ): ItemsPaginator<ListLabelingJobsCommandOutput, NonNullable<ListLabelingJobsCommandOutput["LabelingJobSummaryList"]>[number]>;
 
   /**
    * @see {@link ListLabelingJobsForWorkteamCommand}
@@ -11343,7 +11344,7 @@ export interface SageMaker {
   paginateListLabelingJobsForWorkteam(
     args: ListLabelingJobsForWorkteamCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListLabelingJobsForWorkteamCommandOutput>;
+  ): ItemsPaginator<ListLabelingJobsForWorkteamCommandOutput, NonNullable<ListLabelingJobsForWorkteamCommandOutput["LabelingJobSummaryList"]>[number]>;
 
   /**
    * @see {@link ListLeaderboardsCommand}
@@ -11354,7 +11355,7 @@ export interface SageMaker {
   paginateListLeaderboards(
     args?: ListLeaderboardsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListLeaderboardsCommandOutput>;
+  ): ItemsPaginator<ListLeaderboardsCommandOutput, NonNullable<ListLeaderboardsCommandOutput["Items"]>[number]>;
 
   /**
    * @see {@link ListLineageGroupsCommand}
@@ -11365,7 +11366,7 @@ export interface SageMaker {
   paginateListLineageGroups(
     args?: ListLineageGroupsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListLineageGroupsCommandOutput>;
+  ): ItemsPaginator<ListLineageGroupsCommandOutput, NonNullable<ListLineageGroupsCommandOutput["LineageGroupSummaries"]>[number]>;
 
   /**
    * @see {@link ListMlflowAppsCommand}
@@ -11376,7 +11377,7 @@ export interface SageMaker {
   paginateListMlflowApps(
     args?: ListMlflowAppsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListMlflowAppsCommandOutput>;
+  ): ItemsPaginator<ListMlflowAppsCommandOutput, NonNullable<ListMlflowAppsCommandOutput["Summaries"]>[number]>;
 
   /**
    * @see {@link ListMlflowTrackingServersCommand}
@@ -11387,7 +11388,7 @@ export interface SageMaker {
   paginateListMlflowTrackingServers(
     args?: ListMlflowTrackingServersCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListMlflowTrackingServersCommandOutput>;
+  ): ItemsPaginator<ListMlflowTrackingServersCommandOutput, NonNullable<ListMlflowTrackingServersCommandOutput["TrackingServerSummaries"]>[number]>;
 
   /**
    * @see {@link ListModelBiasJobDefinitionsCommand}
@@ -11398,7 +11399,7 @@ export interface SageMaker {
   paginateListModelBiasJobDefinitions(
     args?: ListModelBiasJobDefinitionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListModelBiasJobDefinitionsCommandOutput>;
+  ): ItemsPaginator<ListModelBiasJobDefinitionsCommandOutput, NonNullable<ListModelBiasJobDefinitionsCommandOutput["JobDefinitionSummaries"]>[number]>;
 
   /**
    * @see {@link ListModelCardExportJobsCommand}
@@ -11409,7 +11410,7 @@ export interface SageMaker {
   paginateListModelCardExportJobs(
     args: ListModelCardExportJobsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListModelCardExportJobsCommandOutput>;
+  ): ItemsPaginator<ListModelCardExportJobsCommandOutput, NonNullable<ListModelCardExportJobsCommandOutput["ModelCardExportJobSummaries"]>[number]>;
 
   /**
    * @see {@link ListModelCardsCommand}
@@ -11420,7 +11421,7 @@ export interface SageMaker {
   paginateListModelCards(
     args?: ListModelCardsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListModelCardsCommandOutput>;
+  ): ItemsPaginator<ListModelCardsCommandOutput, NonNullable<ListModelCardsCommandOutput["ModelCardSummaries"]>[number]>;
 
   /**
    * @see {@link ListModelCardVersionsCommand}
@@ -11431,7 +11432,7 @@ export interface SageMaker {
   paginateListModelCardVersions(
     args: ListModelCardVersionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListModelCardVersionsCommandOutput>;
+  ): ItemsPaginator<ListModelCardVersionsCommandOutput, NonNullable<ListModelCardVersionsCommandOutput["ModelCardVersionSummaryList"]>[number]>;
 
   /**
    * @see {@link ListModelExplainabilityJobDefinitionsCommand}
@@ -11442,7 +11443,7 @@ export interface SageMaker {
   paginateListModelExplainabilityJobDefinitions(
     args?: ListModelExplainabilityJobDefinitionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListModelExplainabilityJobDefinitionsCommandOutput>;
+  ): ItemsPaginator<ListModelExplainabilityJobDefinitionsCommandOutput, NonNullable<ListModelExplainabilityJobDefinitionsCommandOutput["JobDefinitionSummaries"]>[number]>;
 
   /**
    * @see {@link ListModelMetadataCommand}
@@ -11453,7 +11454,7 @@ export interface SageMaker {
   paginateListModelMetadata(
     args?: ListModelMetadataCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListModelMetadataCommandOutput>;
+  ): ItemsPaginator<ListModelMetadataCommandOutput, NonNullable<ListModelMetadataCommandOutput["ModelMetadataSummaries"]>[number]>;
 
   /**
    * @see {@link ListModelMonitorConfigsCommand}
@@ -11464,7 +11465,7 @@ export interface SageMaker {
   paginateListModelMonitorConfigs(
     args: ListModelMonitorConfigsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListModelMonitorConfigsCommandOutput>;
+  ): ItemsPaginator<ListModelMonitorConfigsCommandOutput, NonNullable<ListModelMonitorConfigsCommandOutput["ModelMonitorConfigSummaries"]>[number]>;
 
   /**
    * @see {@link ListModelMonitorExecutionsCommand}
@@ -11475,7 +11476,7 @@ export interface SageMaker {
   paginateListModelMonitorExecutions(
     args: ListModelMonitorExecutionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListModelMonitorExecutionsCommandOutput>;
+  ): ItemsPaginator<ListModelMonitorExecutionsCommandOutput, NonNullable<ListModelMonitorExecutionsCommandOutput["ModelMonitorExecutionSummaries"]>[number]>;
 
   /**
    * @see {@link ListModelPackageGroupsCommand}
@@ -11486,7 +11487,7 @@ export interface SageMaker {
   paginateListModelPackageGroups(
     args?: ListModelPackageGroupsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListModelPackageGroupsCommandOutput>;
+  ): ItemsPaginator<ListModelPackageGroupsCommandOutput, NonNullable<ListModelPackageGroupsCommandOutput["ModelPackageGroupSummaryList"]>[number]>;
 
   /**
    * @see {@link ListModelPackagesCommand}
@@ -11497,7 +11498,7 @@ export interface SageMaker {
   paginateListModelPackages(
     args?: ListModelPackagesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListModelPackagesCommandOutput>;
+  ): ItemsPaginator<ListModelPackagesCommandOutput, NonNullable<ListModelPackagesCommandOutput["ModelPackageSummaryList"]>[number]>;
 
   /**
    * @see {@link ListModelQualityJobDefinitionsCommand}
@@ -11508,7 +11509,7 @@ export interface SageMaker {
   paginateListModelQualityJobDefinitions(
     args?: ListModelQualityJobDefinitionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListModelQualityJobDefinitionsCommandOutput>;
+  ): ItemsPaginator<ListModelQualityJobDefinitionsCommandOutput, NonNullable<ListModelQualityJobDefinitionsCommandOutput["JobDefinitionSummaries"]>[number]>;
 
   /**
    * @see {@link ListModelsCommand}
@@ -11519,7 +11520,7 @@ export interface SageMaker {
   paginateListModels(
     args?: ListModelsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListModelsCommandOutput>;
+  ): ItemsPaginator<ListModelsCommandOutput, NonNullable<ListModelsCommandOutput["Models"]>[number]>;
 
   /**
    * @see {@link ListMonitoringAlertHistoryCommand}
@@ -11530,7 +11531,7 @@ export interface SageMaker {
   paginateListMonitoringAlertHistory(
     args?: ListMonitoringAlertHistoryCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListMonitoringAlertHistoryCommandOutput>;
+  ): ItemsPaginator<ListMonitoringAlertHistoryCommandOutput, NonNullable<ListMonitoringAlertHistoryCommandOutput["MonitoringAlertHistory"]>[number]>;
 
   /**
    * @see {@link ListMonitoringAlertsCommand}
@@ -11541,7 +11542,7 @@ export interface SageMaker {
   paginateListMonitoringAlerts(
     args: ListMonitoringAlertsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListMonitoringAlertsCommandOutput>;
+  ): ItemsPaginator<ListMonitoringAlertsCommandOutput, NonNullable<ListMonitoringAlertsCommandOutput["MonitoringAlertSummaries"]>[number]>;
 
   /**
    * @see {@link ListMonitoringExecutionsCommand}
@@ -11552,7 +11553,7 @@ export interface SageMaker {
   paginateListMonitoringExecutions(
     args?: ListMonitoringExecutionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListMonitoringExecutionsCommandOutput>;
+  ): ItemsPaginator<ListMonitoringExecutionsCommandOutput, NonNullable<ListMonitoringExecutionsCommandOutput["MonitoringExecutionSummaries"]>[number]>;
 
   /**
    * @see {@link ListMonitoringSchedulesCommand}
@@ -11563,7 +11564,7 @@ export interface SageMaker {
   paginateListMonitoringSchedules(
     args?: ListMonitoringSchedulesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListMonitoringSchedulesCommandOutput>;
+  ): ItemsPaginator<ListMonitoringSchedulesCommandOutput, NonNullable<ListMonitoringSchedulesCommandOutput["MonitoringScheduleSummaries"]>[number]>;
 
   /**
    * @see {@link ListNotebookInstanceLifecycleConfigsCommand}
@@ -11574,7 +11575,7 @@ export interface SageMaker {
   paginateListNotebookInstanceLifecycleConfigs(
     args?: ListNotebookInstanceLifecycleConfigsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListNotebookInstanceLifecycleConfigsCommandOutput>;
+  ): ItemsPaginator<ListNotebookInstanceLifecycleConfigsCommandOutput, NonNullable<ListNotebookInstanceLifecycleConfigsCommandOutput["NotebookInstanceLifecycleConfigs"]>[number]>;
 
   /**
    * @see {@link ListNotebookInstancesCommand}
@@ -11585,7 +11586,7 @@ export interface SageMaker {
   paginateListNotebookInstances(
     args?: ListNotebookInstancesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListNotebookInstancesCommandOutput>;
+  ): ItemsPaginator<ListNotebookInstancesCommandOutput, NonNullable<ListNotebookInstancesCommandOutput["NotebookInstances"]>[number]>;
 
   /**
    * @see {@link ListOptimizationJobsCommand}
@@ -11596,7 +11597,7 @@ export interface SageMaker {
   paginateListOptimizationJobs(
     args?: ListOptimizationJobsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListOptimizationJobsCommandOutput>;
+  ): ItemsPaginator<ListOptimizationJobsCommandOutput, NonNullable<ListOptimizationJobsCommandOutput["OptimizationJobSummaries"]>[number]>;
 
   /**
    * @see {@link ListPartnerAppsCommand}
@@ -11607,7 +11608,7 @@ export interface SageMaker {
   paginateListPartnerApps(
     args?: ListPartnerAppsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListPartnerAppsCommandOutput>;
+  ): ItemsPaginator<ListPartnerAppsCommandOutput, NonNullable<ListPartnerAppsCommandOutput["Summaries"]>[number]>;
 
   /**
    * @see {@link ListPipelineExecutionsCommand}
@@ -11618,7 +11619,7 @@ export interface SageMaker {
   paginateListPipelineExecutions(
     args: ListPipelineExecutionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListPipelineExecutionsCommandOutput>;
+  ): ItemsPaginator<ListPipelineExecutionsCommandOutput, NonNullable<ListPipelineExecutionsCommandOutput["PipelineExecutionSummaries"]>[number]>;
 
   /**
    * @see {@link ListPipelineExecutionStepsCommand}
@@ -11629,7 +11630,7 @@ export interface SageMaker {
   paginateListPipelineExecutionSteps(
     args?: ListPipelineExecutionStepsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListPipelineExecutionStepsCommandOutput>;
+  ): ItemsPaginator<ListPipelineExecutionStepsCommandOutput, NonNullable<ListPipelineExecutionStepsCommandOutput["PipelineExecutionSteps"]>[number]>;
 
   /**
    * @see {@link ListPipelineParametersForExecutionCommand}
@@ -11640,7 +11641,7 @@ export interface SageMaker {
   paginateListPipelineParametersForExecution(
     args: ListPipelineParametersForExecutionCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListPipelineParametersForExecutionCommandOutput>;
+  ): ItemsPaginator<ListPipelineParametersForExecutionCommandOutput, NonNullable<ListPipelineParametersForExecutionCommandOutput["PipelineParameters"]>[number]>;
 
   /**
    * @see {@link ListPipelinesCommand}
@@ -11651,7 +11652,7 @@ export interface SageMaker {
   paginateListPipelines(
     args?: ListPipelinesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListPipelinesCommandOutput>;
+  ): ItemsPaginator<ListPipelinesCommandOutput, NonNullable<ListPipelinesCommandOutput["PipelineSummaries"]>[number]>;
 
   /**
    * @see {@link ListPipelineVersionsCommand}
@@ -11662,7 +11663,7 @@ export interface SageMaker {
   paginateListPipelineVersions(
     args: ListPipelineVersionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListPipelineVersionsCommandOutput>;
+  ): ItemsPaginator<ListPipelineVersionsCommandOutput, NonNullable<ListPipelineVersionsCommandOutput["PipelineVersionSummaries"]>[number]>;
 
   /**
    * @see {@link ListProcessingJobsCommand}
@@ -11673,7 +11674,7 @@ export interface SageMaker {
   paginateListProcessingJobs(
     args?: ListProcessingJobsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListProcessingJobsCommandOutput>;
+  ): ItemsPaginator<ListProcessingJobsCommandOutput, NonNullable<ListProcessingJobsCommandOutput["ProcessingJobSummaries"]>[number]>;
 
   /**
    * @see {@link ListProjectsCommand}
@@ -11684,7 +11685,7 @@ export interface SageMaker {
   paginateListProjects(
     args?: ListProjectsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListProjectsCommandOutput>;
+  ): ItemsPaginator<ListProjectsCommandOutput, NonNullable<ListProjectsCommandOutput["ProjectSummaryList"]>[number]>;
 
   /**
    * @see {@link ListResourceCatalogsCommand}
@@ -11695,7 +11696,7 @@ export interface SageMaker {
   paginateListResourceCatalogs(
     args?: ListResourceCatalogsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListResourceCatalogsCommandOutput>;
+  ): ItemsPaginator<ListResourceCatalogsCommandOutput, NonNullable<ListResourceCatalogsCommandOutput["ResourceCatalogs"]>[number]>;
 
   /**
    * @see {@link ListSpacesCommand}
@@ -11706,7 +11707,7 @@ export interface SageMaker {
   paginateListSpaces(
     args?: ListSpacesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListSpacesCommandOutput>;
+  ): ItemsPaginator<ListSpacesCommandOutput, NonNullable<ListSpacesCommandOutput["Spaces"]>[number]>;
 
   /**
    * @see {@link ListStageDevicesCommand}
@@ -11717,7 +11718,7 @@ export interface SageMaker {
   paginateListStageDevices(
     args: ListStageDevicesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListStageDevicesCommandOutput>;
+  ): ItemsPaginator<ListStageDevicesCommandOutput, NonNullable<ListStageDevicesCommandOutput["DeviceDeploymentSummaries"]>[number]>;
 
   /**
    * @see {@link ListStudioLifecycleConfigsCommand}
@@ -11728,7 +11729,7 @@ export interface SageMaker {
   paginateListStudioLifecycleConfigs(
     args?: ListStudioLifecycleConfigsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListStudioLifecycleConfigsCommandOutput>;
+  ): ItemsPaginator<ListStudioLifecycleConfigsCommandOutput, NonNullable<ListStudioLifecycleConfigsCommandOutput["StudioLifecycleConfigs"]>[number]>;
 
   /**
    * @see {@link ListSubscribedWorkteamsCommand}
@@ -11739,7 +11740,7 @@ export interface SageMaker {
   paginateListSubscribedWorkteams(
     args?: ListSubscribedWorkteamsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListSubscribedWorkteamsCommandOutput>;
+  ): ItemsPaginator<ListSubscribedWorkteamsCommandOutput, NonNullable<ListSubscribedWorkteamsCommandOutput["SubscribedWorkteams"]>[number]>;
 
   /**
    * @see {@link ListTagsCommand}
@@ -11750,7 +11751,7 @@ export interface SageMaker {
   paginateListTags(
     args: ListTagsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListTagsCommandOutput>;
+  ): ItemsPaginator<ListTagsCommandOutput, NonNullable<ListTagsCommandOutput["Tags"]>[number]>;
 
   /**
    * @see {@link ListTrainingJobsCommand}
@@ -11761,7 +11762,7 @@ export interface SageMaker {
   paginateListTrainingJobs(
     args?: ListTrainingJobsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListTrainingJobsCommandOutput>;
+  ): ItemsPaginator<ListTrainingJobsCommandOutput, NonNullable<ListTrainingJobsCommandOutput["TrainingJobSummaries"]>[number]>;
 
   /**
    * @see {@link ListTrainingJobsForHyperParameterTuningJobCommand}
@@ -11772,7 +11773,7 @@ export interface SageMaker {
   paginateListTrainingJobsForHyperParameterTuningJob(
     args: ListTrainingJobsForHyperParameterTuningJobCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListTrainingJobsForHyperParameterTuningJobCommandOutput>;
+  ): ItemsPaginator<ListTrainingJobsForHyperParameterTuningJobCommandOutput, NonNullable<ListTrainingJobsForHyperParameterTuningJobCommandOutput["TrainingJobSummaries"]>[number]>;
 
   /**
    * @see {@link ListTrainingPlansCommand}
@@ -11783,7 +11784,7 @@ export interface SageMaker {
   paginateListTrainingPlans(
     args?: ListTrainingPlansCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListTrainingPlansCommandOutput>;
+  ): ItemsPaginator<ListTrainingPlansCommandOutput, NonNullable<ListTrainingPlansCommandOutput["TrainingPlanSummaries"]>[number]>;
 
   /**
    * @see {@link ListTrainingSessionsCommand}
@@ -11794,7 +11795,7 @@ export interface SageMaker {
   paginateListTrainingSessions(
     args?: ListTrainingSessionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListTrainingSessionsCommandOutput>;
+  ): ItemsPaginator<ListTrainingSessionsCommandOutput, NonNullable<ListTrainingSessionsCommandOutput["TrainingSessionSummaries"]>[number]>;
 
   /**
    * @see {@link ListTransformJobsCommand}
@@ -11805,7 +11806,7 @@ export interface SageMaker {
   paginateListTransformJobs(
     args?: ListTransformJobsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListTransformJobsCommandOutput>;
+  ): ItemsPaginator<ListTransformJobsCommandOutput, NonNullable<ListTransformJobsCommandOutput["TransformJobSummaries"]>[number]>;
 
   /**
    * @see {@link ListTrialComponentsCommand}
@@ -11816,7 +11817,7 @@ export interface SageMaker {
   paginateListTrialComponents(
     args?: ListTrialComponentsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListTrialComponentsCommandOutput>;
+  ): ItemsPaginator<ListTrialComponentsCommandOutput, NonNullable<ListTrialComponentsCommandOutput["TrialComponentSummaries"]>[number]>;
 
   /**
    * @see {@link ListTrialsCommand}
@@ -11827,7 +11828,7 @@ export interface SageMaker {
   paginateListTrials(
     args?: ListTrialsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListTrialsCommandOutput>;
+  ): ItemsPaginator<ListTrialsCommandOutput, NonNullable<ListTrialsCommandOutput["TrialSummaries"]>[number]>;
 
   /**
    * @see {@link ListUltraServersByReservedCapacityCommand}
@@ -11838,7 +11839,7 @@ export interface SageMaker {
   paginateListUltraServersByReservedCapacity(
     args: ListUltraServersByReservedCapacityCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListUltraServersByReservedCapacityCommandOutput>;
+  ): ItemsPaginator<ListUltraServersByReservedCapacityCommandOutput, NonNullable<ListUltraServersByReservedCapacityCommandOutput["UltraServers"]>[number]>;
 
   /**
    * @see {@link ListUserProfilesCommand}
@@ -11849,7 +11850,7 @@ export interface SageMaker {
   paginateListUserProfiles(
     args?: ListUserProfilesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListUserProfilesCommandOutput>;
+  ): ItemsPaginator<ListUserProfilesCommandOutput, NonNullable<ListUserProfilesCommandOutput["UserProfiles"]>[number]>;
 
   /**
    * @see {@link ListWorkforcesCommand}
@@ -11860,7 +11861,7 @@ export interface SageMaker {
   paginateListWorkforces(
     args?: ListWorkforcesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListWorkforcesCommandOutput>;
+  ): ItemsPaginator<ListWorkforcesCommandOutput, NonNullable<ListWorkforcesCommandOutput["Workforces"]>[number]>;
 
   /**
    * @see {@link ListWorkteamsCommand}
@@ -11871,7 +11872,7 @@ export interface SageMaker {
   paginateListWorkteams(
     args?: ListWorkteamsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListWorkteamsCommandOutput>;
+  ): ItemsPaginator<ListWorkteamsCommandOutput, NonNullable<ListWorkteamsCommandOutput["Workteams"]>[number]>;
 
   /**
    * @see {@link QueryLineageCommand}
@@ -11893,7 +11894,7 @@ export interface SageMaker {
   paginateSearch(
     args: SearchCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<SearchCommandOutput>;
+  ): ItemsPaginator<SearchCommandOutput, NonNullable<SearchCommandOutput["Results"]>[number]>;
 
   /**
    * @see {@link DescribeEndpointCommand}

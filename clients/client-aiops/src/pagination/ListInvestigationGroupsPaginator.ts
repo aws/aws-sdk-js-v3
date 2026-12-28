@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import { AIOpsClient } from "../AIOpsClient";
 import {
@@ -17,8 +17,9 @@ export const paginateListInvestigationGroups: (
   config: AIOpsPaginationConfiguration,
   input: ListInvestigationGroupsCommandInput,
   ...rest: any[]
-) => Paginator<ListInvestigationGroupsCommandOutput> = createPaginator<
+) => ItemsPaginator<ListInvestigationGroupsCommandOutput, NonNullable<ListInvestigationGroupsCommandOutput["investigationGroups"]>[number]> = createPaginator<
   AIOpsPaginationConfiguration,
   ListInvestigationGroupsCommandInput,
-  ListInvestigationGroupsCommandOutput
->(AIOpsClient, ListInvestigationGroupsCommand, "nextToken", "nextToken", "maxResults");
+  ListInvestigationGroupsCommandOutput,
+  NonNullable<ListInvestigationGroupsCommandOutput["investigationGroups"]>[number]
+>(AIOpsClient, ListInvestigationGroupsCommand, "nextToken", "nextToken", "maxResults", "investigationGroups");

@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import { GetProductsCommand, GetProductsCommandInput, GetProductsCommandOutput } from "../commands/GetProductsCommand";
 import { PricingClient } from "../PricingClient";
@@ -13,8 +13,9 @@ export const paginateGetProducts: (
   config: PricingPaginationConfiguration,
   input: GetProductsCommandInput,
   ...rest: any[]
-) => Paginator<GetProductsCommandOutput> = createPaginator<
+) => ItemsPaginator<GetProductsCommandOutput, NonNullable<GetProductsCommandOutput["PriceList"]>[number]> = createPaginator<
   PricingPaginationConfiguration,
   GetProductsCommandInput,
-  GetProductsCommandOutput
->(PricingClient, GetProductsCommand, "NextToken", "NextToken", "MaxResults");
+  GetProductsCommandOutput,
+  NonNullable<GetProductsCommandOutput["PriceList"]>[number]
+>(PricingClient, GetProductsCommand, "NextToken", "NextToken", "MaxResults", "PriceList");

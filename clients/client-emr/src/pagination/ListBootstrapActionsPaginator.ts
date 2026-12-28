@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListBootstrapActionsCommand,
@@ -17,8 +17,9 @@ export const paginateListBootstrapActions: (
   config: EMRPaginationConfiguration,
   input: ListBootstrapActionsCommandInput,
   ...rest: any[]
-) => Paginator<ListBootstrapActionsCommandOutput> = createPaginator<
+) => ItemsPaginator<ListBootstrapActionsCommandOutput, NonNullable<ListBootstrapActionsCommandOutput["BootstrapActions"]>[number]> = createPaginator<
   EMRPaginationConfiguration,
   ListBootstrapActionsCommandInput,
-  ListBootstrapActionsCommandOutput
->(EMRClient, ListBootstrapActionsCommand, "Marker", "Marker", "");
+  ListBootstrapActionsCommandOutput,
+  NonNullable<ListBootstrapActionsCommandOutput["BootstrapActions"]>[number]
+>(EMRClient, ListBootstrapActionsCommand, "Marker", "Marker", "", "BootstrapActions");

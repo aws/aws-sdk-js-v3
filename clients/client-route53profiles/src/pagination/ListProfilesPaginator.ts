@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListProfilesCommand,
@@ -17,8 +17,9 @@ export const paginateListProfiles: (
   config: Route53ProfilesPaginationConfiguration,
   input: ListProfilesCommandInput,
   ...rest: any[]
-) => Paginator<ListProfilesCommandOutput> = createPaginator<
+) => ItemsPaginator<ListProfilesCommandOutput, NonNullable<ListProfilesCommandOutput["ProfileSummaries"]>[number]> = createPaginator<
   Route53ProfilesPaginationConfiguration,
   ListProfilesCommandInput,
-  ListProfilesCommandOutput
->(Route53ProfilesClient, ListProfilesCommand, "NextToken", "NextToken", "MaxResults");
+  ListProfilesCommandOutput,
+  NonNullable<ListProfilesCommandOutput["ProfileSummaries"]>[number]
+>(Route53ProfilesClient, ListProfilesCommand, "NextToken", "NextToken", "MaxResults", "ProfileSummaries");

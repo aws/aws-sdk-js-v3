@@ -2,9 +2,9 @@
 import { createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
-  Paginator,
 } from "@smithy/types";
 
 import {
@@ -2915,7 +2915,7 @@ export interface CustomerProfiles {
   paginateGetSimilarProfiles(
     args: GetSimilarProfilesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<GetSimilarProfilesCommandOutput>;
+  ): ItemsPaginator<GetSimilarProfilesCommandOutput, NonNullable<GetSimilarProfilesCommandOutput["ProfileIds"]>[number]>;
 
   /**
    * @see {@link ListDomainLayoutsCommand}
@@ -2926,7 +2926,7 @@ export interface CustomerProfiles {
   paginateListDomainLayouts(
     args: ListDomainLayoutsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListDomainLayoutsCommandOutput>;
+  ): ItemsPaginator<ListDomainLayoutsCommandOutput, NonNullable<ListDomainLayoutsCommandOutput["Items"]>[number]>;
 
   /**
    * @see {@link ListDomainObjectTypesCommand}
@@ -2937,7 +2937,7 @@ export interface CustomerProfiles {
   paginateListDomainObjectTypes(
     args: ListDomainObjectTypesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListDomainObjectTypesCommandOutput>;
+  ): ItemsPaginator<ListDomainObjectTypesCommandOutput, NonNullable<ListDomainObjectTypesCommandOutput["Items"]>[number]>;
 
   /**
    * @see {@link ListDomainReplicaDefinitionsCommand}
@@ -2948,7 +2948,7 @@ export interface CustomerProfiles {
   paginateListDomainReplicaDefinitions(
     args: ListDomainReplicaDefinitionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListDomainReplicaDefinitionsCommandOutput>;
+  ): ItemsPaginator<ListDomainReplicaDefinitionsCommandOutput, NonNullable<ListDomainReplicaDefinitionsCommandOutput["DomainReplicaDefinitions"]>[number]>;
 
   /**
    * @see {@link ListEventStreamsCommand}
@@ -2959,7 +2959,7 @@ export interface CustomerProfiles {
   paginateListEventStreams(
     args: ListEventStreamsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListEventStreamsCommandOutput>;
+  ): ItemsPaginator<ListEventStreamsCommandOutput, NonNullable<ListEventStreamsCommandOutput["Items"]>[number]>;
 
   /**
    * @see {@link ListEventTriggersCommand}
@@ -2970,7 +2970,7 @@ export interface CustomerProfiles {
   paginateListEventTriggers(
     args: ListEventTriggersCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListEventTriggersCommandOutput>;
+  ): ItemsPaginator<ListEventTriggersCommandOutput, NonNullable<ListEventTriggersCommandOutput["Items"]>[number]>;
 
   /**
    * @see {@link ListIntentTypesCommand}
@@ -2981,7 +2981,7 @@ export interface CustomerProfiles {
   paginateListIntentTypes(
     args?: ListIntentTypesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListIntentTypesCommandOutput>;
+  ): ItemsPaginator<ListIntentTypesCommandOutput, NonNullable<ListIntentTypesCommandOutput["Items"]>[number]>;
 
   /**
    * @see {@link ListObjectTypeAttributesCommand}
@@ -2992,7 +2992,7 @@ export interface CustomerProfiles {
   paginateListObjectTypeAttributes(
     args: ListObjectTypeAttributesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListObjectTypeAttributesCommandOutput>;
+  ): ItemsPaginator<ListObjectTypeAttributesCommandOutput, NonNullable<ListObjectTypeAttributesCommandOutput["Items"]>[number]>;
 
   /**
    * @see {@link ListRecommenderFiltersCommand}
@@ -3003,7 +3003,7 @@ export interface CustomerProfiles {
   paginateListRecommenderFilters(
     args: ListRecommenderFiltersCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListRecommenderFiltersCommandOutput>;
+  ): ItemsPaginator<ListRecommenderFiltersCommandOutput, NonNullable<ListRecommenderFiltersCommandOutput["RecommenderFilters"]>[number]>;
 
   /**
    * @see {@link ListRecommenderRecipesCommand}
@@ -3014,7 +3014,7 @@ export interface CustomerProfiles {
   paginateListRecommenderRecipes(
     args?: ListRecommenderRecipesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListRecommenderRecipesCommandOutput>;
+  ): ItemsPaginator<ListRecommenderRecipesCommandOutput, NonNullable<ListRecommenderRecipesCommandOutput["RecommenderRecipes"]>[number]>;
 
   /**
    * @see {@link ListRecommendersCommand}
@@ -3025,7 +3025,7 @@ export interface CustomerProfiles {
   paginateListRecommenders(
     args: ListRecommendersCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListRecommendersCommandOutput>;
+  ): ItemsPaginator<ListRecommendersCommandOutput, NonNullable<ListRecommendersCommandOutput["Recommenders"]>[number]>;
 
   /**
    * @see {@link ListRecommenderSchemasCommand}
@@ -3036,7 +3036,7 @@ export interface CustomerProfiles {
   paginateListRecommenderSchemas(
     args: ListRecommenderSchemasCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListRecommenderSchemasCommandOutput>;
+  ): ItemsPaginator<ListRecommenderSchemasCommandOutput, NonNullable<ListRecommenderSchemasCommandOutput["RecommenderSchemas"]>[number]>;
 
   /**
    * @see {@link ListRuleBasedMatchesCommand}
@@ -3047,7 +3047,7 @@ export interface CustomerProfiles {
   paginateListRuleBasedMatches(
     args: ListRuleBasedMatchesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListRuleBasedMatchesCommandOutput>;
+  ): ItemsPaginator<ListRuleBasedMatchesCommandOutput, NonNullable<ListRuleBasedMatchesCommandOutput["MatchIds"]>[number]>;
 
   /**
    * @see {@link ListSegmentDefinitionsCommand}
@@ -3058,7 +3058,7 @@ export interface CustomerProfiles {
   paginateListSegmentDefinitions(
     args: ListSegmentDefinitionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListSegmentDefinitionsCommandOutput>;
+  ): ItemsPaginator<ListSegmentDefinitionsCommandOutput, NonNullable<ListSegmentDefinitionsCommandOutput["Items"]>[number]>;
 
   /**
    * @see {@link ListSegmentSubscriptionEventsCommand}
@@ -3069,7 +3069,7 @@ export interface CustomerProfiles {
   paginateListSegmentSubscriptionEvents(
     args: ListSegmentSubscriptionEventsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListSegmentSubscriptionEventsCommandOutput>;
+  ): ItemsPaginator<ListSegmentSubscriptionEventsCommandOutput, NonNullable<ListSegmentSubscriptionEventsCommandOutput["Events"]>[number]>;
 
   /**
    * @see {@link ListUploadJobsCommand}
@@ -3080,7 +3080,7 @@ export interface CustomerProfiles {
   paginateListUploadJobs(
     args: ListUploadJobsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListUploadJobsCommandOutput>;
+  ): ItemsPaginator<ListUploadJobsCommandOutput, NonNullable<ListUploadJobsCommandOutput["Items"]>[number]>;
 }
 
 /**

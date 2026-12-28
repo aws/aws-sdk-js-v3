@@ -2,9 +2,9 @@
 import { createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
-  Paginator,
 } from "@smithy/types";
 
 import { BCMDashboardsClient } from "./BCMDashboardsClient";
@@ -382,7 +382,7 @@ export interface BCMDashboards {
   paginateListDashboards(
     args?: ListDashboardsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListDashboardsCommandOutput>;
+  ): ItemsPaginator<ListDashboardsCommandOutput, NonNullable<ListDashboardsCommandOutput["dashboards"]>[number]>;
 
   /**
    * @see {@link ListScheduledReportsCommand}
@@ -393,7 +393,7 @@ export interface BCMDashboards {
   paginateListScheduledReports(
     args?: ListScheduledReportsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListScheduledReportsCommandOutput>;
+  ): ItemsPaginator<ListScheduledReportsCommandOutput, NonNullable<ListScheduledReportsCommandOutput["scheduledReports"]>[number]>;
 }
 
 /**

@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import { AmpClient } from "../AmpClient";
 import {
@@ -17,8 +17,9 @@ export const paginateListScrapers: (
   config: AmpPaginationConfiguration,
   input: ListScrapersCommandInput,
   ...rest: any[]
-) => Paginator<ListScrapersCommandOutput> = createPaginator<
+) => ItemsPaginator<ListScrapersCommandOutput, NonNullable<ListScrapersCommandOutput["scrapers"]>[number]> = createPaginator<
   AmpPaginationConfiguration,
   ListScrapersCommandInput,
-  ListScrapersCommandOutput
->(AmpClient, ListScrapersCommand, "nextToken", "nextToken", "maxResults");
+  ListScrapersCommandOutput,
+  NonNullable<ListScrapersCommandOutput["scrapers"]>[number]
+>(AmpClient, ListScrapersCommand, "nextToken", "nextToken", "maxResults", "scrapers");

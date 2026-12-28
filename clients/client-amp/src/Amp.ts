@@ -2,9 +2,9 @@
 import { type WaiterResult, createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
-  Paginator,
   WaiterConfiguration,
 } from "@smithy/types";
 
@@ -1072,7 +1072,7 @@ export interface Amp {
   paginateListAnomalyDetectors(
     args: ListAnomalyDetectorsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListAnomalyDetectorsCommandOutput>;
+  ): ItemsPaginator<ListAnomalyDetectorsCommandOutput, NonNullable<ListAnomalyDetectorsCommandOutput["anomalyDetectors"]>[number]>;
 
   /**
    * @see {@link ListRuleGroupsNamespacesCommand}
@@ -1083,7 +1083,7 @@ export interface Amp {
   paginateListRuleGroupsNamespaces(
     args: ListRuleGroupsNamespacesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListRuleGroupsNamespacesCommandOutput>;
+  ): ItemsPaginator<ListRuleGroupsNamespacesCommandOutput, NonNullable<ListRuleGroupsNamespacesCommandOutput["ruleGroupsNamespaces"]>[number]>;
 
   /**
    * @see {@link ListScrapersCommand}
@@ -1094,7 +1094,7 @@ export interface Amp {
   paginateListScrapers(
     args?: ListScrapersCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListScrapersCommandOutput>;
+  ): ItemsPaginator<ListScrapersCommandOutput, NonNullable<ListScrapersCommandOutput["scrapers"]>[number]>;
 
   /**
    * @see {@link ListWorkspacesCommand}
@@ -1105,7 +1105,7 @@ export interface Amp {
   paginateListWorkspaces(
     args?: ListWorkspacesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListWorkspacesCommandOutput>;
+  ): ItemsPaginator<ListWorkspacesCommandOutput, NonNullable<ListWorkspacesCommandOutput["workspaces"]>[number]>;
 
   /**
    * @see {@link DescribeAnomalyDetectorCommand}

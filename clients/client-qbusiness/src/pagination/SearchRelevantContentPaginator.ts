@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   SearchRelevantContentCommand,
@@ -17,8 +17,9 @@ export const paginateSearchRelevantContent: (
   config: QBusinessPaginationConfiguration,
   input: SearchRelevantContentCommandInput,
   ...rest: any[]
-) => Paginator<SearchRelevantContentCommandOutput> = createPaginator<
+) => ItemsPaginator<SearchRelevantContentCommandOutput, NonNullable<SearchRelevantContentCommandOutput["relevantContent"]>[number]> = createPaginator<
   QBusinessPaginationConfiguration,
   SearchRelevantContentCommandInput,
-  SearchRelevantContentCommandOutput
->(QBusinessClient, SearchRelevantContentCommand, "nextToken", "nextToken", "maxResults");
+  SearchRelevantContentCommandOutput,
+  NonNullable<SearchRelevantContentCommandOutput["relevantContent"]>[number]
+>(QBusinessClient, SearchRelevantContentCommand, "nextToken", "nextToken", "maxResults", "relevantContent");

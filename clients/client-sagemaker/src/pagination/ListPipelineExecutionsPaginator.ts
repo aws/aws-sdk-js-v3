@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListPipelineExecutionsCommand,
@@ -17,8 +17,9 @@ export const paginateListPipelineExecutions: (
   config: SageMakerPaginationConfiguration,
   input: ListPipelineExecutionsCommandInput,
   ...rest: any[]
-) => Paginator<ListPipelineExecutionsCommandOutput> = createPaginator<
+) => ItemsPaginator<ListPipelineExecutionsCommandOutput, NonNullable<ListPipelineExecutionsCommandOutput["PipelineExecutionSummaries"]>[number]> = createPaginator<
   SageMakerPaginationConfiguration,
   ListPipelineExecutionsCommandInput,
-  ListPipelineExecutionsCommandOutput
->(SageMakerClient, ListPipelineExecutionsCommand, "NextToken", "NextToken", "MaxResults");
+  ListPipelineExecutionsCommandOutput,
+  NonNullable<ListPipelineExecutionsCommandOutput["PipelineExecutionSummaries"]>[number]
+>(SageMakerClient, ListPipelineExecutionsCommand, "NextToken", "NextToken", "MaxResults", "PipelineExecutionSummaries");

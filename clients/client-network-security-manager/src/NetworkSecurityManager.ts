@@ -2,9 +2,9 @@
 import { createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
-  Paginator,
 } from "@smithy/types";
 
 import {
@@ -1160,7 +1160,7 @@ export interface NetworkSecurityManager {
   paginateListAdminAccounts(
     args?: ListAdminAccountsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListAdminAccountsCommandOutput>;
+  ): ItemsPaginator<ListAdminAccountsCommandOutput, NonNullable<ListAdminAccountsCommandOutput["adminAccounts"]>[number]>;
 
   /**
    * @see {@link ListAggregateResourceSynchronizationStatusesCommand}
@@ -1171,7 +1171,7 @@ export interface NetworkSecurityManager {
   paginateListAggregateResourceSynchronizationStatuses(
     args?: ListAggregateResourceSynchronizationStatusesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListAggregateResourceSynchronizationStatusesCommandOutput>;
+  ): ItemsPaginator<ListAggregateResourceSynchronizationStatusesCommandOutput, NonNullable<ListAggregateResourceSynchronizationStatusesCommandOutput["resourceSynchronizationStatuses"]>[number]>;
 
   /**
    * @see {@link ListDeploymentsCommand}
@@ -1182,7 +1182,7 @@ export interface NetworkSecurityManager {
   paginateListDeployments(
     args?: ListDeploymentsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListDeploymentsCommandOutput>;
+  ): ItemsPaginator<ListDeploymentsCommandOutput, NonNullable<ListDeploymentsCommandOutput["deployments"]>[number]>;
 
   /**
    * @see {@link ListDeploymentSnapshotsCommand}
@@ -1193,7 +1193,7 @@ export interface NetworkSecurityManager {
   paginateListDeploymentSnapshots(
     args: ListDeploymentSnapshotsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListDeploymentSnapshotsCommandOutput>;
+  ): ItemsPaginator<ListDeploymentSnapshotsCommandOutput, NonNullable<ListDeploymentSnapshotsCommandOutput["snapshots"]>[number]>;
 
   /**
    * @see {@link ListEntityCoveragesCommand}
@@ -1204,7 +1204,7 @@ export interface NetworkSecurityManager {
   paginateListEntityCoverages(
     args: ListEntityCoveragesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListEntityCoveragesCommandOutput>;
+  ): ItemsPaginator<ListEntityCoveragesCommandOutput, NonNullable<ListEntityCoveragesCommandOutput["resourceCoverages"]>[number]>;
 
   /**
    * @see {@link ListPoliciesCommand}
@@ -1215,7 +1215,7 @@ export interface NetworkSecurityManager {
   paginateListPolicies(
     args?: ListPoliciesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListPoliciesCommandOutput>;
+  ): ItemsPaginator<ListPoliciesCommandOutput, NonNullable<ListPoliciesCommandOutput["policies"]>[number]>;
 
   /**
    * @see {@link ListPolicySnapshotsCommand}
@@ -1226,7 +1226,7 @@ export interface NetworkSecurityManager {
   paginateListPolicySnapshots(
     args: ListPolicySnapshotsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListPolicySnapshotsCommandOutput>;
+  ): ItemsPaginator<ListPolicySnapshotsCommandOutput, NonNullable<ListPolicySnapshotsCommandOutput["snapshots"]>[number]>;
 
   /**
    * @see {@link ListProtectedResourceCoveragesCommand}
@@ -1237,7 +1237,7 @@ export interface NetworkSecurityManager {
   paginateListProtectedResourceCoverages(
     args: ListProtectedResourceCoveragesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListProtectedResourceCoveragesCommandOutput>;
+  ): ItemsPaginator<ListProtectedResourceCoveragesCommandOutput, NonNullable<ListProtectedResourceCoveragesCommandOutput["resourceCoverages"]>[number]>;
 
   /**
    * @see {@link ListResourceAssociationsCommand}
@@ -1248,7 +1248,7 @@ export interface NetworkSecurityManager {
   paginateListResourceAssociations(
     args: ListResourceAssociationsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListResourceAssociationsCommandOutput>;
+  ): ItemsPaginator<ListResourceAssociationsCommandOutput, NonNullable<ListResourceAssociationsCommandOutput["resourceAssociations"]>[number]>;
 
   /**
    * @see {@link ListResourceSynchronizationStatusesCommand}
@@ -1259,7 +1259,7 @@ export interface NetworkSecurityManager {
   paginateListResourceSynchronizationStatuses(
     args: ListResourceSynchronizationStatusesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListResourceSynchronizationStatusesCommandOutput>;
+  ): ItemsPaginator<ListResourceSynchronizationStatusesCommandOutput, NonNullable<ListResourceSynchronizationStatusesCommandOutput["resourceSynchronizationStatuses"]>[number]>;
 
   /**
    * @see {@link ListRulesCommand}
@@ -1270,7 +1270,7 @@ export interface NetworkSecurityManager {
   paginateListRules(
     args?: ListRulesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListRulesCommandOutput>;
+  ): ItemsPaginator<ListRulesCommandOutput, NonNullable<ListRulesCommandOutput["rules"]>[number]>;
 
   /**
    * @see {@link ListRuleSnapshotsCommand}
@@ -1281,7 +1281,7 @@ export interface NetworkSecurityManager {
   paginateListRuleSnapshots(
     args: ListRuleSnapshotsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListRuleSnapshotsCommandOutput>;
+  ): ItemsPaginator<ListRuleSnapshotsCommandOutput, NonNullable<ListRuleSnapshotsCommandOutput["snapshots"]>[number]>;
 
   /**
    * @see {@link ListScopesCommand}
@@ -1292,7 +1292,7 @@ export interface NetworkSecurityManager {
   paginateListScopes(
     args?: ListScopesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListScopesCommandOutput>;
+  ): ItemsPaginator<ListScopesCommandOutput, NonNullable<ListScopesCommandOutput["scopes"]>[number]>;
 
   /**
    * @see {@link ListScopeSnapshotsCommand}
@@ -1303,7 +1303,7 @@ export interface NetworkSecurityManager {
   paginateListScopeSnapshots(
     args: ListScopeSnapshotsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListScopeSnapshotsCommandOutput>;
+  ): ItemsPaginator<ListScopeSnapshotsCommandOutput, NonNullable<ListScopeSnapshotsCommandOutput["snapshots"]>[number]>;
 
   /**
    * @see {@link ListTemplatesCommand}
@@ -1314,7 +1314,7 @@ export interface NetworkSecurityManager {
   paginateListTemplates(
     args?: ListTemplatesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListTemplatesCommandOutput>;
+  ): ItemsPaginator<ListTemplatesCommandOutput, NonNullable<ListTemplatesCommandOutput["templates"]>[number]>;
 
   /**
    * @see {@link ListTemplateSnapshotsCommand}
@@ -1325,7 +1325,7 @@ export interface NetworkSecurityManager {
   paginateListTemplateSnapshots(
     args: ListTemplateSnapshotsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListTemplateSnapshotsCommandOutput>;
+  ): ItemsPaginator<ListTemplateSnapshotsCommandOutput, NonNullable<ListTemplateSnapshotsCommandOutput["snapshots"]>[number]>;
 }
 
 /**

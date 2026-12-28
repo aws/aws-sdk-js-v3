@@ -2,9 +2,9 @@
 import { createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
-  Paginator,
 } from "@smithy/types";
 
 import { BackupExternalClient } from "./BackupExternalClient";
@@ -741,7 +741,7 @@ export interface BackupExternal {
   paginateListAppliances(
     args?: ListAppliancesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListAppliancesCommandOutput>;
+  ): ItemsPaginator<ListAppliancesCommandOutput, NonNullable<ListAppliancesCommandOutput["Appliances"]>[number]>;
 
   /**
    * @see {@link ListDisksCommand}
@@ -752,7 +752,7 @@ export interface BackupExternal {
   paginateListDisks(
     args: ListDisksCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListDisksCommandOutput>;
+  ): ItemsPaginator<ListDisksCommandOutput, NonNullable<ListDisksCommandOutput["Disks"]>[number]>;
 
   /**
    * @see {@link ListNodesCommand}
@@ -763,7 +763,7 @@ export interface BackupExternal {
   paginateListNodes(
     args: ListNodesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListNodesCommandOutput>;
+  ): ItemsPaginator<ListNodesCommandOutput, NonNullable<ListNodesCommandOutput["Nodes"]>[number]>;
 
   /**
    * @see {@link ListResourceProvidersCommand}
@@ -774,7 +774,7 @@ export interface BackupExternal {
   paginateListResourceProviders(
     args?: ListResourceProvidersCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListResourceProvidersCommandOutput>;
+  ): ItemsPaginator<ListResourceProvidersCommandOutput, NonNullable<ListResourceProvidersCommandOutput["Items"]>[number]>;
 
   /**
    * @see {@link ListResourceTargetsCommand}
@@ -785,7 +785,7 @@ export interface BackupExternal {
   paginateListResourceTargets(
     args?: ListResourceTargetsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListResourceTargetsCommandOutput>;
+  ): ItemsPaginator<ListResourceTargetsCommandOutput, NonNullable<ListResourceTargetsCommandOutput["Items"]>[number]>;
 }
 
 /**

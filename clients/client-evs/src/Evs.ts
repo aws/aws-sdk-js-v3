@@ -2,9 +2,9 @@
 import { createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
-  Paginator,
 } from "@smithy/types";
 
 import {
@@ -596,7 +596,7 @@ export interface Evs {
   paginateListEnvironmentConnectors(
     args: ListEnvironmentConnectorsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListEnvironmentConnectorsCommandOutput>;
+  ): ItemsPaginator<ListEnvironmentConnectorsCommandOutput, NonNullable<ListEnvironmentConnectorsCommandOutput["connectors"]>[number]>;
 
   /**
    * @see {@link ListEnvironmentHostsCommand}
@@ -607,7 +607,7 @@ export interface Evs {
   paginateListEnvironmentHosts(
     args: ListEnvironmentHostsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListEnvironmentHostsCommandOutput>;
+  ): ItemsPaginator<ListEnvironmentHostsCommandOutput, NonNullable<ListEnvironmentHostsCommandOutput["environmentHosts"]>[number]>;
 
   /**
    * @see {@link ListEnvironmentsCommand}
@@ -618,7 +618,7 @@ export interface Evs {
   paginateListEnvironments(
     args?: ListEnvironmentsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListEnvironmentsCommandOutput>;
+  ): ItemsPaginator<ListEnvironmentsCommandOutput, NonNullable<ListEnvironmentsCommandOutput["environmentSummaries"]>[number]>;
 
   /**
    * @see {@link ListEnvironmentVlansCommand}
@@ -629,7 +629,7 @@ export interface Evs {
   paginateListEnvironmentVlans(
     args: ListEnvironmentVlansCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListEnvironmentVlansCommandOutput>;
+  ): ItemsPaginator<ListEnvironmentVlansCommandOutput, NonNullable<ListEnvironmentVlansCommandOutput["environmentVlans"]>[number]>;
 
   /**
    * @see {@link ListVmEntitlementsCommand}
@@ -640,7 +640,7 @@ export interface Evs {
   paginateListVmEntitlements(
     args: ListVmEntitlementsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListVmEntitlementsCommandOutput>;
+  ): ItemsPaginator<ListVmEntitlementsCommandOutput, NonNullable<ListVmEntitlementsCommandOutput["entitlements"]>[number]>;
 }
 
 /**

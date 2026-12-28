@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListIpRoutesCommand,
@@ -17,8 +17,9 @@ export const paginateListIpRoutes: (
   config: DirectoryServicePaginationConfiguration,
   input: ListIpRoutesCommandInput,
   ...rest: any[]
-) => Paginator<ListIpRoutesCommandOutput> = createPaginator<
+) => ItemsPaginator<ListIpRoutesCommandOutput, NonNullable<ListIpRoutesCommandOutput["IpRoutesInfo"]>[number]> = createPaginator<
   DirectoryServicePaginationConfiguration,
   ListIpRoutesCommandInput,
-  ListIpRoutesCommandOutput
->(DirectoryServiceClient, ListIpRoutesCommand, "NextToken", "NextToken", "Limit");
+  ListIpRoutesCommandOutput,
+  NonNullable<ListIpRoutesCommandOutput["IpRoutesInfo"]>[number]
+>(DirectoryServiceClient, ListIpRoutesCommand, "NextToken", "NextToken", "Limit", "IpRoutesInfo");

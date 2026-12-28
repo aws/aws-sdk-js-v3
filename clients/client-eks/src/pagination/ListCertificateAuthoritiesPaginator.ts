@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListCertificateAuthoritiesCommand,
@@ -17,8 +17,9 @@ export const paginateListCertificateAuthorities: (
   config: EKSPaginationConfiguration,
   input: ListCertificateAuthoritiesCommandInput,
   ...rest: any[]
-) => Paginator<ListCertificateAuthoritiesCommandOutput> = createPaginator<
+) => ItemsPaginator<ListCertificateAuthoritiesCommandOutput, NonNullable<ListCertificateAuthoritiesCommandOutput["certificateAuthorities"]>[number]> = createPaginator<
   EKSPaginationConfiguration,
   ListCertificateAuthoritiesCommandInput,
-  ListCertificateAuthoritiesCommandOutput
->(EKSClient, ListCertificateAuthoritiesCommand, "nextToken", "nextToken", "maxResults");
+  ListCertificateAuthoritiesCommandOutput,
+  NonNullable<ListCertificateAuthoritiesCommandOutput["certificateAuthorities"]>[number]
+>(EKSClient, ListCertificateAuthoritiesCommand, "nextToken", "nextToken", "maxResults", "certificateAuthorities");

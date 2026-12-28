@@ -2,9 +2,9 @@
 import { createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
-  Paginator,
 } from "@smithy/types";
 
 import {
@@ -657,7 +657,7 @@ export interface ServiceQuotas {
   paginateListAWSDefaultServiceQuotas(
     args: ListAWSDefaultServiceQuotasCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListAWSDefaultServiceQuotasCommandOutput>;
+  ): ItemsPaginator<ListAWSDefaultServiceQuotasCommandOutput, NonNullable<ListAWSDefaultServiceQuotasCommandOutput["Quotas"]>[number]>;
 
   /**
    * @see {@link ListRequestedServiceQuotaChangeHistoryCommand}
@@ -668,7 +668,7 @@ export interface ServiceQuotas {
   paginateListRequestedServiceQuotaChangeHistory(
     args?: ListRequestedServiceQuotaChangeHistoryCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListRequestedServiceQuotaChangeHistoryCommandOutput>;
+  ): ItemsPaginator<ListRequestedServiceQuotaChangeHistoryCommandOutput, NonNullable<ListRequestedServiceQuotaChangeHistoryCommandOutput["RequestedQuotas"]>[number]>;
 
   /**
    * @see {@link ListRequestedServiceQuotaChangeHistoryByQuotaCommand}
@@ -679,7 +679,7 @@ export interface ServiceQuotas {
   paginateListRequestedServiceQuotaChangeHistoryByQuota(
     args: ListRequestedServiceQuotaChangeHistoryByQuotaCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListRequestedServiceQuotaChangeHistoryByQuotaCommandOutput>;
+  ): ItemsPaginator<ListRequestedServiceQuotaChangeHistoryByQuotaCommandOutput, NonNullable<ListRequestedServiceQuotaChangeHistoryByQuotaCommandOutput["RequestedQuotas"]>[number]>;
 
   /**
    * @see {@link ListServiceQuotaIncreaseRequestsInTemplateCommand}
@@ -690,7 +690,7 @@ export interface ServiceQuotas {
   paginateListServiceQuotaIncreaseRequestsInTemplate(
     args?: ListServiceQuotaIncreaseRequestsInTemplateCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListServiceQuotaIncreaseRequestsInTemplateCommandOutput>;
+  ): ItemsPaginator<ListServiceQuotaIncreaseRequestsInTemplateCommandOutput, NonNullable<ListServiceQuotaIncreaseRequestsInTemplateCommandOutput["ServiceQuotaIncreaseRequestInTemplateList"]>[number]>;
 
   /**
    * @see {@link ListServiceQuotasCommand}
@@ -701,7 +701,7 @@ export interface ServiceQuotas {
   paginateListServiceQuotas(
     args: ListServiceQuotasCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListServiceQuotasCommandOutput>;
+  ): ItemsPaginator<ListServiceQuotasCommandOutput, NonNullable<ListServiceQuotasCommandOutput["Quotas"]>[number]>;
 
   /**
    * @see {@link ListServicesCommand}
@@ -712,7 +712,7 @@ export interface ServiceQuotas {
   paginateListServices(
     args?: ListServicesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListServicesCommandOutput>;
+  ): ItemsPaginator<ListServicesCommandOutput, NonNullable<ListServicesCommandOutput["Services"]>[number]>;
 }
 
 /**

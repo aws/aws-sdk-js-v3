@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   SearchMemoriesCommand,
@@ -17,8 +17,9 @@ export const paginateSearchMemories: (
   config: OpenSearchMemoryPaginationConfiguration,
   input: SearchMemoriesCommandInput,
   ...rest: any[]
-) => Paginator<SearchMemoriesCommandOutput> = createPaginator<
+) => ItemsPaginator<SearchMemoriesCommandOutput, NonNullable<SearchMemoriesCommandOutput["memories"]>[number]> = createPaginator<
   OpenSearchMemoryPaginationConfiguration,
   SearchMemoriesCommandInput,
-  SearchMemoriesCommandOutput
->(OpenSearchMemoryClient, SearchMemoriesCommand, "nextToken", "nextToken", "maxResults");
+  SearchMemoriesCommandOutput,
+  NonNullable<SearchMemoriesCommandOutput["memories"]>[number]
+>(OpenSearchMemoryClient, SearchMemoriesCommand, "nextToken", "nextToken", "maxResults", "memories");

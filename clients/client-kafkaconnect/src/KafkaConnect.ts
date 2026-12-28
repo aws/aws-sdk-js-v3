@@ -2,9 +2,9 @@
 import { createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
-  Paginator,
 } from "@smithy/types";
 
 import {
@@ -525,7 +525,7 @@ export interface KafkaConnect {
   paginateListConnectorOperations(
     args: ListConnectorOperationsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListConnectorOperationsCommandOutput>;
+  ): ItemsPaginator<ListConnectorOperationsCommandOutput, NonNullable<ListConnectorOperationsCommandOutput["connectorOperations"]>[number]>;
 
   /**
    * @see {@link ListConnectorsCommand}
@@ -536,7 +536,7 @@ export interface KafkaConnect {
   paginateListConnectors(
     args?: ListConnectorsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListConnectorsCommandOutput>;
+  ): ItemsPaginator<ListConnectorsCommandOutput, NonNullable<ListConnectorsCommandOutput["connectors"]>[number]>;
 
   /**
    * @see {@link ListCustomPluginsCommand}
@@ -547,7 +547,7 @@ export interface KafkaConnect {
   paginateListCustomPlugins(
     args?: ListCustomPluginsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListCustomPluginsCommandOutput>;
+  ): ItemsPaginator<ListCustomPluginsCommandOutput, NonNullable<ListCustomPluginsCommandOutput["customPlugins"]>[number]>;
 
   /**
    * @see {@link ListWorkerConfigurationsCommand}
@@ -558,7 +558,7 @@ export interface KafkaConnect {
   paginateListWorkerConfigurations(
     args?: ListWorkerConfigurationsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListWorkerConfigurationsCommandOutput>;
+  ): ItemsPaginator<ListWorkerConfigurationsCommandOutput, NonNullable<ListWorkerConfigurationsCommandOutput["workerConfigurations"]>[number]>;
 }
 
 /**

@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   DescribeDataMigrationsCommand,
@@ -17,8 +17,9 @@ export const paginateDescribeDataMigrations: (
   config: DatabaseMigrationServicePaginationConfiguration,
   input: DescribeDataMigrationsCommandInput,
   ...rest: any[]
-) => Paginator<DescribeDataMigrationsCommandOutput> = createPaginator<
+) => ItemsPaginator<DescribeDataMigrationsCommandOutput, NonNullable<DescribeDataMigrationsCommandOutput["DataMigrations"]>[number]> = createPaginator<
   DatabaseMigrationServicePaginationConfiguration,
   DescribeDataMigrationsCommandInput,
-  DescribeDataMigrationsCommandOutput
->(DatabaseMigrationServiceClient, DescribeDataMigrationsCommand, "Marker", "Marker", "MaxRecords");
+  DescribeDataMigrationsCommandOutput,
+  NonNullable<DescribeDataMigrationsCommandOutput["DataMigrations"]>[number]
+>(DatabaseMigrationServiceClient, DescribeDataMigrationsCommand, "Marker", "Marker", "MaxRecords", "DataMigrations");

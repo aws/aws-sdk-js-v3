@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListAntennasCommand,
@@ -17,8 +17,9 @@ export const paginateListAntennas: (
   config: GroundStationPaginationConfiguration,
   input: ListAntennasCommandInput,
   ...rest: any[]
-) => Paginator<ListAntennasCommandOutput> = createPaginator<
+) => ItemsPaginator<ListAntennasCommandOutput, NonNullable<ListAntennasCommandOutput["antennaList"]>[number]> = createPaginator<
   GroundStationPaginationConfiguration,
   ListAntennasCommandInput,
-  ListAntennasCommandOutput
->(GroundStationClient, ListAntennasCommand, "nextToken", "nextToken", "maxResults");
+  ListAntennasCommandOutput,
+  NonNullable<ListAntennasCommandOutput["antennaList"]>[number]
+>(GroundStationClient, ListAntennasCommand, "nextToken", "nextToken", "maxResults", "antennaList");

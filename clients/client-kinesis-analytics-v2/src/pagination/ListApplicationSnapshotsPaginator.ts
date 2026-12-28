@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListApplicationSnapshotsCommand,
@@ -17,8 +17,9 @@ export const paginateListApplicationSnapshots: (
   config: KinesisAnalyticsV2PaginationConfiguration,
   input: ListApplicationSnapshotsCommandInput,
   ...rest: any[]
-) => Paginator<ListApplicationSnapshotsCommandOutput> = createPaginator<
+) => ItemsPaginator<ListApplicationSnapshotsCommandOutput, NonNullable<ListApplicationSnapshotsCommandOutput["SnapshotSummaries"]>[number]> = createPaginator<
   KinesisAnalyticsV2PaginationConfiguration,
   ListApplicationSnapshotsCommandInput,
-  ListApplicationSnapshotsCommandOutput
->(KinesisAnalyticsV2Client, ListApplicationSnapshotsCommand, "NextToken", "NextToken", "Limit");
+  ListApplicationSnapshotsCommandOutput,
+  NonNullable<ListApplicationSnapshotsCommandOutput["SnapshotSummaries"]>[number]
+>(KinesisAnalyticsV2Client, ListApplicationSnapshotsCommand, "NextToken", "NextToken", "Limit", "SnapshotSummaries");

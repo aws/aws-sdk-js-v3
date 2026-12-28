@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   DescribeDBInstanceAutomatedBackupsCommand,
@@ -17,8 +17,9 @@ export const paginateDescribeDBInstanceAutomatedBackups: (
   config: RDSPaginationConfiguration,
   input: DescribeDBInstanceAutomatedBackupsCommandInput,
   ...rest: any[]
-) => Paginator<DescribeDBInstanceAutomatedBackupsCommandOutput> = createPaginator<
+) => ItemsPaginator<DescribeDBInstanceAutomatedBackupsCommandOutput, NonNullable<DescribeDBInstanceAutomatedBackupsCommandOutput["DBInstanceAutomatedBackups"]>[number]> = createPaginator<
   RDSPaginationConfiguration,
   DescribeDBInstanceAutomatedBackupsCommandInput,
-  DescribeDBInstanceAutomatedBackupsCommandOutput
->(RDSClient, DescribeDBInstanceAutomatedBackupsCommand, "Marker", "Marker", "MaxRecords");
+  DescribeDBInstanceAutomatedBackupsCommandOutput,
+  NonNullable<DescribeDBInstanceAutomatedBackupsCommandOutput["DBInstanceAutomatedBackups"]>[number]
+>(RDSClient, DescribeDBInstanceAutomatedBackupsCommand, "Marker", "Marker", "MaxRecords", "DBInstanceAutomatedBackups");

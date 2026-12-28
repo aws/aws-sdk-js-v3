@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListSupportPermitRequestsCommand,
@@ -17,8 +17,9 @@ export const paginateListSupportPermitRequests: (
   config: SupportAuthZPaginationConfiguration,
   input: ListSupportPermitRequestsCommandInput,
   ...rest: any[]
-) => Paginator<ListSupportPermitRequestsCommandOutput> = createPaginator<
+) => ItemsPaginator<ListSupportPermitRequestsCommandOutput, NonNullable<ListSupportPermitRequestsCommandOutput["supportPermitRequests"]>[number]> = createPaginator<
   SupportAuthZPaginationConfiguration,
   ListSupportPermitRequestsCommandInput,
-  ListSupportPermitRequestsCommandOutput
->(SupportAuthZClient, ListSupportPermitRequestsCommand, "nextToken", "nextToken", "maxResults");
+  ListSupportPermitRequestsCommandOutput,
+  NonNullable<ListSupportPermitRequestsCommandOutput["supportPermitRequests"]>[number]
+>(SupportAuthZClient, ListSupportPermitRequestsCommand, "nextToken", "nextToken", "maxResults", "supportPermitRequests");

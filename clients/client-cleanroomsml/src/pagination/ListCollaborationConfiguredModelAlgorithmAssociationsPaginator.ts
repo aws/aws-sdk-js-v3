@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import { CleanRoomsMLClient } from "../CleanRoomsMLClient";
 import {
@@ -17,8 +17,9 @@ export const paginateListCollaborationConfiguredModelAlgorithmAssociations: (
   config: CleanRoomsMLPaginationConfiguration,
   input: ListCollaborationConfiguredModelAlgorithmAssociationsCommandInput,
   ...rest: any[]
-) => Paginator<ListCollaborationConfiguredModelAlgorithmAssociationsCommandOutput> = createPaginator<
+) => ItemsPaginator<ListCollaborationConfiguredModelAlgorithmAssociationsCommandOutput, NonNullable<ListCollaborationConfiguredModelAlgorithmAssociationsCommandOutput["collaborationConfiguredModelAlgorithmAssociations"]>[number]> = createPaginator<
   CleanRoomsMLPaginationConfiguration,
   ListCollaborationConfiguredModelAlgorithmAssociationsCommandInput,
-  ListCollaborationConfiguredModelAlgorithmAssociationsCommandOutput
->(CleanRoomsMLClient, ListCollaborationConfiguredModelAlgorithmAssociationsCommand, "nextToken", "nextToken", "maxResults");
+  ListCollaborationConfiguredModelAlgorithmAssociationsCommandOutput,
+  NonNullable<ListCollaborationConfiguredModelAlgorithmAssociationsCommandOutput["collaborationConfiguredModelAlgorithmAssociations"]>[number]
+>(CleanRoomsMLClient, ListCollaborationConfiguredModelAlgorithmAssociationsCommand, "nextToken", "nextToken", "maxResults", "collaborationConfiguredModelAlgorithmAssociations");

@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import { BedrockDataAutomationClient } from "../BedrockDataAutomationClient";
 import {
@@ -17,8 +17,9 @@ export const paginateListDataAutomationLibraryIngestionJobs: (
   config: BedrockDataAutomationPaginationConfiguration,
   input: ListDataAutomationLibraryIngestionJobsCommandInput,
   ...rest: any[]
-) => Paginator<ListDataAutomationLibraryIngestionJobsCommandOutput> = createPaginator<
+) => ItemsPaginator<ListDataAutomationLibraryIngestionJobsCommandOutput, NonNullable<ListDataAutomationLibraryIngestionJobsCommandOutput["jobs"]>[number]> = createPaginator<
   BedrockDataAutomationPaginationConfiguration,
   ListDataAutomationLibraryIngestionJobsCommandInput,
-  ListDataAutomationLibraryIngestionJobsCommandOutput
->(BedrockDataAutomationClient, ListDataAutomationLibraryIngestionJobsCommand, "nextToken", "nextToken", "maxResults");
+  ListDataAutomationLibraryIngestionJobsCommandOutput,
+  NonNullable<ListDataAutomationLibraryIngestionJobsCommandOutput["jobs"]>[number]
+>(BedrockDataAutomationClient, ListDataAutomationLibraryIngestionJobsCommand, "nextToken", "nextToken", "maxResults", "jobs");

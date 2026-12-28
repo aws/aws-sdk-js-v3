@@ -2,9 +2,9 @@
 import { createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
-  Paginator,
 } from "@smithy/types";
 
 import { type CreateActCommandInput, type CreateActCommandOutput, CreateActCommand } from "./commands/CreateActCommand";
@@ -396,7 +396,7 @@ export interface NovaAct {
   paginateListActs(
     args: ListActsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListActsCommandOutput>;
+  ): ItemsPaginator<ListActsCommandOutput, NonNullable<ListActsCommandOutput["actSummaries"]>[number]>;
 
   /**
    * @see {@link ListSessionsCommand}
@@ -407,7 +407,7 @@ export interface NovaAct {
   paginateListSessions(
     args: ListSessionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListSessionsCommandOutput>;
+  ): ItemsPaginator<ListSessionsCommandOutput, NonNullable<ListSessionsCommandOutput["sessionSummaries"]>[number]>;
 
   /**
    * @see {@link ListWorkflowDefinitionsCommand}
@@ -418,7 +418,7 @@ export interface NovaAct {
   paginateListWorkflowDefinitions(
     args?: ListWorkflowDefinitionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListWorkflowDefinitionsCommandOutput>;
+  ): ItemsPaginator<ListWorkflowDefinitionsCommandOutput, NonNullable<ListWorkflowDefinitionsCommandOutput["workflowDefinitionSummaries"]>[number]>;
 
   /**
    * @see {@link ListWorkflowRunsCommand}
@@ -429,7 +429,7 @@ export interface NovaAct {
   paginateListWorkflowRuns(
     args: ListWorkflowRunsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListWorkflowRunsCommandOutput>;
+  ): ItemsPaginator<ListWorkflowRunsCommandOutput, NonNullable<ListWorkflowRunsCommandOutput["workflowRunSummaries"]>[number]>;
 }
 
 /**

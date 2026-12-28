@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListAssetBundleExportJobsCommand,
@@ -17,8 +17,9 @@ export const paginateListAssetBundleExportJobs: (
   config: QuickSightPaginationConfiguration,
   input: ListAssetBundleExportJobsCommandInput,
   ...rest: any[]
-) => Paginator<ListAssetBundleExportJobsCommandOutput> = createPaginator<
+) => ItemsPaginator<ListAssetBundleExportJobsCommandOutput, NonNullable<ListAssetBundleExportJobsCommandOutput["AssetBundleExportJobSummaryList"]>[number]> = createPaginator<
   QuickSightPaginationConfiguration,
   ListAssetBundleExportJobsCommandInput,
-  ListAssetBundleExportJobsCommandOutput
->(QuickSightClient, ListAssetBundleExportJobsCommand, "NextToken", "NextToken", "MaxResults");
+  ListAssetBundleExportJobsCommandOutput,
+  NonNullable<ListAssetBundleExportJobsCommandOutput["AssetBundleExportJobSummaryList"]>[number]
+>(QuickSightClient, ListAssetBundleExportJobsCommand, "NextToken", "NextToken", "MaxResults", "AssetBundleExportJobSummaryList");

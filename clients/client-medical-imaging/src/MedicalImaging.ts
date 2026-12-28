@@ -2,9 +2,9 @@
 import { createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
-  Paginator,
 } from "@smithy/types";
 
 import {
@@ -454,7 +454,7 @@ export interface MedicalImaging {
   paginateListDatastores(
     args?: ListDatastoresCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListDatastoresCommandOutput>;
+  ): ItemsPaginator<ListDatastoresCommandOutput, NonNullable<ListDatastoresCommandOutput["datastoreSummaries"]>[number]>;
 
   /**
    * @see {@link ListDICOMImportJobsCommand}
@@ -465,7 +465,7 @@ export interface MedicalImaging {
   paginateListDICOMImportJobs(
     args: ListDICOMImportJobsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListDICOMImportJobsCommandOutput>;
+  ): ItemsPaginator<ListDICOMImportJobsCommandOutput, NonNullable<ListDICOMImportJobsCommandOutput["jobSummaries"]>[number]>;
 
   /**
    * @see {@link ListImageSetVersionsCommand}
@@ -476,7 +476,7 @@ export interface MedicalImaging {
   paginateListImageSetVersions(
     args: ListImageSetVersionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListImageSetVersionsCommandOutput>;
+  ): ItemsPaginator<ListImageSetVersionsCommandOutput, NonNullable<ListImageSetVersionsCommandOutput["imageSetPropertiesList"]>[number]>;
 
   /**
    * @see {@link SearchImageSetsCommand}
@@ -487,7 +487,7 @@ export interface MedicalImaging {
   paginateSearchImageSets(
     args: SearchImageSetsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<SearchImageSetsCommandOutput>;
+  ): ItemsPaginator<SearchImageSetsCommandOutput, NonNullable<SearchImageSetsCommandOutput["imageSetsMetadataSummaries"]>[number]>;
 }
 
 /**

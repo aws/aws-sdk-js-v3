@@ -2,9 +2,9 @@
 import { createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
-  Paginator,
 } from "@smithy/types";
 
 import { AmplifyUIBuilderClient } from "./AmplifyUIBuilderClient";
@@ -677,7 +677,7 @@ export interface AmplifyUIBuilder {
   paginateExportComponents(
     args: ExportComponentsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ExportComponentsCommandOutput>;
+  ): ItemsPaginator<ExportComponentsCommandOutput, NonNullable<ExportComponentsCommandOutput["entities"]>[number]>;
 
   /**
    * @see {@link ExportFormsCommand}
@@ -688,7 +688,7 @@ export interface AmplifyUIBuilder {
   paginateExportForms(
     args: ExportFormsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ExportFormsCommandOutput>;
+  ): ItemsPaginator<ExportFormsCommandOutput, NonNullable<ExportFormsCommandOutput["entities"]>[number]>;
 
   /**
    * @see {@link ExportThemesCommand}
@@ -699,7 +699,7 @@ export interface AmplifyUIBuilder {
   paginateExportThemes(
     args: ExportThemesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ExportThemesCommandOutput>;
+  ): ItemsPaginator<ExportThemesCommandOutput, NonNullable<ExportThemesCommandOutput["entities"]>[number]>;
 
   /**
    * @see {@link ListCodegenJobsCommand}
@@ -710,7 +710,7 @@ export interface AmplifyUIBuilder {
   paginateListCodegenJobs(
     args: ListCodegenJobsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListCodegenJobsCommandOutput>;
+  ): ItemsPaginator<ListCodegenJobsCommandOutput, NonNullable<ListCodegenJobsCommandOutput["entities"]>[number]>;
 
   /**
    * @see {@link ListComponentsCommand}
@@ -721,7 +721,7 @@ export interface AmplifyUIBuilder {
   paginateListComponents(
     args: ListComponentsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListComponentsCommandOutput>;
+  ): ItemsPaginator<ListComponentsCommandOutput, NonNullable<ListComponentsCommandOutput["entities"]>[number]>;
 
   /**
    * @see {@link ListFormsCommand}
@@ -732,7 +732,7 @@ export interface AmplifyUIBuilder {
   paginateListForms(
     args: ListFormsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListFormsCommandOutput>;
+  ): ItemsPaginator<ListFormsCommandOutput, NonNullable<ListFormsCommandOutput["entities"]>[number]>;
 
   /**
    * @see {@link ListThemesCommand}
@@ -743,7 +743,7 @@ export interface AmplifyUIBuilder {
   paginateListThemes(
     args: ListThemesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListThemesCommandOutput>;
+  ): ItemsPaginator<ListThemesCommandOutput, NonNullable<ListThemesCommandOutput["entities"]>[number]>;
 }
 
 /**

@@ -2,9 +2,9 @@
 import { createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
-  Paginator,
 } from "@smithy/types";
 
 import {
@@ -249,7 +249,7 @@ export interface ManagedBlockchainQuery {
   paginateListAssetContracts(
     args: ListAssetContractsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListAssetContractsCommandOutput>;
+  ): ItemsPaginator<ListAssetContractsCommandOutput, NonNullable<ListAssetContractsCommandOutput["contracts"]>[number]>;
 
   /**
    * @see {@link ListFilteredTransactionEventsCommand}
@@ -260,7 +260,7 @@ export interface ManagedBlockchainQuery {
   paginateListFilteredTransactionEvents(
     args: ListFilteredTransactionEventsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListFilteredTransactionEventsCommandOutput>;
+  ): ItemsPaginator<ListFilteredTransactionEventsCommandOutput, NonNullable<ListFilteredTransactionEventsCommandOutput["events"]>[number]>;
 
   /**
    * @see {@link ListTokenBalancesCommand}
@@ -271,7 +271,7 @@ export interface ManagedBlockchainQuery {
   paginateListTokenBalances(
     args: ListTokenBalancesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListTokenBalancesCommandOutput>;
+  ): ItemsPaginator<ListTokenBalancesCommandOutput, NonNullable<ListTokenBalancesCommandOutput["tokenBalances"]>[number]>;
 
   /**
    * @see {@link ListTransactionEventsCommand}
@@ -282,7 +282,7 @@ export interface ManagedBlockchainQuery {
   paginateListTransactionEvents(
     args: ListTransactionEventsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListTransactionEventsCommandOutput>;
+  ): ItemsPaginator<ListTransactionEventsCommandOutput, NonNullable<ListTransactionEventsCommandOutput["events"]>[number]>;
 
   /**
    * @see {@link ListTransactionsCommand}
@@ -293,7 +293,7 @@ export interface ManagedBlockchainQuery {
   paginateListTransactions(
     args: ListTransactionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListTransactionsCommandOutput>;
+  ): ItemsPaginator<ListTransactionsCommandOutput, NonNullable<ListTransactionsCommandOutput["transactions"]>[number]>;
 }
 
 /**

@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListAutomationEventStepsCommand,
@@ -17,8 +17,9 @@ export const paginateListAutomationEventSteps: (
   config: ComputeOptimizerAutomationPaginationConfiguration,
   input: ListAutomationEventStepsCommandInput,
   ...rest: any[]
-) => Paginator<ListAutomationEventStepsCommandOutput> = createPaginator<
+) => ItemsPaginator<ListAutomationEventStepsCommandOutput, NonNullable<ListAutomationEventStepsCommandOutput["automationEventSteps"]>[number]> = createPaginator<
   ComputeOptimizerAutomationPaginationConfiguration,
   ListAutomationEventStepsCommandInput,
-  ListAutomationEventStepsCommandOutput
->(ComputeOptimizerAutomationClient, ListAutomationEventStepsCommand, "nextToken", "nextToken", "maxResults");
+  ListAutomationEventStepsCommandOutput,
+  NonNullable<ListAutomationEventStepsCommandOutput["automationEventSteps"]>[number]
+>(ComputeOptimizerAutomationClient, ListAutomationEventStepsCommand, "nextToken", "nextToken", "maxResults", "automationEventSteps");

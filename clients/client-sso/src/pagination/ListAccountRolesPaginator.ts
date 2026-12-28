@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListAccountRolesCommand,
@@ -17,8 +17,9 @@ export const paginateListAccountRoles: (
   config: SSOPaginationConfiguration,
   input: ListAccountRolesCommandInput,
   ...rest: any[]
-) => Paginator<ListAccountRolesCommandOutput> = createPaginator<
+) => ItemsPaginator<ListAccountRolesCommandOutput, NonNullable<ListAccountRolesCommandOutput["roleList"]>[number]> = createPaginator<
   SSOPaginationConfiguration,
   ListAccountRolesCommandInput,
-  ListAccountRolesCommandOutput
->(SSOClient, ListAccountRolesCommand, "nextToken", "nextToken", "maxResults");
+  ListAccountRolesCommandOutput,
+  NonNullable<ListAccountRolesCommandOutput["roleList"]>[number]
+>(SSOClient, ListAccountRolesCommand, "nextToken", "nextToken", "maxResults", "roleList");

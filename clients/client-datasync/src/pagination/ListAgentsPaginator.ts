@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import { ListAgentsCommand, ListAgentsCommandInput, ListAgentsCommandOutput } from "../commands/ListAgentsCommand";
 import { DataSyncClient } from "../DataSyncClient";
@@ -13,8 +13,9 @@ export const paginateListAgents: (
   config: DataSyncPaginationConfiguration,
   input: ListAgentsCommandInput,
   ...rest: any[]
-) => Paginator<ListAgentsCommandOutput> = createPaginator<
+) => ItemsPaginator<ListAgentsCommandOutput, NonNullable<ListAgentsCommandOutput["Agents"]>[number]> = createPaginator<
   DataSyncPaginationConfiguration,
   ListAgentsCommandInput,
-  ListAgentsCommandOutput
->(DataSyncClient, ListAgentsCommand, "NextToken", "NextToken", "MaxResults");
+  ListAgentsCommandOutput,
+  NonNullable<ListAgentsCommandOutput["Agents"]>[number]
+>(DataSyncClient, ListAgentsCommand, "NextToken", "NextToken", "MaxResults", "Agents");

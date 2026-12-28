@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   GetDevicePositionHistoryCommand,
@@ -17,8 +17,9 @@ export const paginateGetDevicePositionHistory: (
   config: LocationPaginationConfiguration,
   input: GetDevicePositionHistoryCommandInput,
   ...rest: any[]
-) => Paginator<GetDevicePositionHistoryCommandOutput> = createPaginator<
+) => ItemsPaginator<GetDevicePositionHistoryCommandOutput, NonNullable<GetDevicePositionHistoryCommandOutput["DevicePositions"]>[number]> = createPaginator<
   LocationPaginationConfiguration,
   GetDevicePositionHistoryCommandInput,
-  GetDevicePositionHistoryCommandOutput
->(LocationClient, GetDevicePositionHistoryCommand, "NextToken", "NextToken", "MaxResults");
+  GetDevicePositionHistoryCommandOutput,
+  NonNullable<GetDevicePositionHistoryCommandOutput["DevicePositions"]>[number]
+>(LocationClient, GetDevicePositionHistoryCommand, "NextToken", "NextToken", "MaxResults", "DevicePositions");

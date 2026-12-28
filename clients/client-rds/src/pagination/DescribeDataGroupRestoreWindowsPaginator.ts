@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   DescribeDataGroupRestoreWindowsCommand,
@@ -17,8 +17,9 @@ export const paginateDescribeDataGroupRestoreWindows: (
   config: RDSPaginationConfiguration,
   input: DescribeDataGroupRestoreWindowsCommandInput,
   ...rest: any[]
-) => Paginator<DescribeDataGroupRestoreWindowsCommandOutput> = createPaginator<
+) => ItemsPaginator<DescribeDataGroupRestoreWindowsCommandOutput, NonNullable<DescribeDataGroupRestoreWindowsCommandOutput["DataGroupRestoreWindows"]>[number]> = createPaginator<
   RDSPaginationConfiguration,
   DescribeDataGroupRestoreWindowsCommandInput,
-  DescribeDataGroupRestoreWindowsCommandOutput
->(RDSClient, DescribeDataGroupRestoreWindowsCommand, "Marker", "Marker", "MaxRecords");
+  DescribeDataGroupRestoreWindowsCommandOutput,
+  NonNullable<DescribeDataGroupRestoreWindowsCommandOutput["DataGroupRestoreWindows"]>[number]
+>(RDSClient, DescribeDataGroupRestoreWindowsCommand, "Marker", "Marker", "MaxRecords", "DataGroupRestoreWindows");

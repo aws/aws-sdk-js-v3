@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListNotifyCountriesCommand,
@@ -17,8 +17,9 @@ export const paginateListNotifyCountries: (
   config: PinpointSMSVoiceV2PaginationConfiguration,
   input: ListNotifyCountriesCommandInput,
   ...rest: any[]
-) => Paginator<ListNotifyCountriesCommandOutput> = createPaginator<
+) => ItemsPaginator<ListNotifyCountriesCommandOutput, NonNullable<ListNotifyCountriesCommandOutput["NotifyCountries"]>[number]> = createPaginator<
   PinpointSMSVoiceV2PaginationConfiguration,
   ListNotifyCountriesCommandInput,
-  ListNotifyCountriesCommandOutput
->(PinpointSMSVoiceV2Client, ListNotifyCountriesCommand, "NextToken", "NextToken", "MaxResults");
+  ListNotifyCountriesCommandOutput,
+  NonNullable<ListNotifyCountriesCommandOutput["NotifyCountries"]>[number]
+>(PinpointSMSVoiceV2Client, ListNotifyCountriesCommand, "NextToken", "NextToken", "MaxResults", "NotifyCountries");

@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListReadSetImportJobsCommand,
@@ -17,8 +17,9 @@ export const paginateListReadSetImportJobs: (
   config: OmicsPaginationConfiguration,
   input: ListReadSetImportJobsCommandInput,
   ...rest: any[]
-) => Paginator<ListReadSetImportJobsCommandOutput> = createPaginator<
+) => ItemsPaginator<ListReadSetImportJobsCommandOutput, NonNullable<ListReadSetImportJobsCommandOutput["importJobs"]>[number]> = createPaginator<
   OmicsPaginationConfiguration,
   ListReadSetImportJobsCommandInput,
-  ListReadSetImportJobsCommandOutput
->(OmicsClient, ListReadSetImportJobsCommand, "nextToken", "nextToken", "maxResults");
+  ListReadSetImportJobsCommandOutput,
+  NonNullable<ListReadSetImportJobsCommandOutput["importJobs"]>[number]
+>(OmicsClient, ListReadSetImportJobsCommand, "nextToken", "nextToken", "maxResults", "importJobs");

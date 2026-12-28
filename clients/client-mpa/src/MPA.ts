@@ -2,9 +2,9 @@
 import { createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
-  Paginator,
 } from "@smithy/types";
 
 import {
@@ -552,7 +552,7 @@ export interface MPA {
   paginateListApprovalTeams(
     args?: ListApprovalTeamsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListApprovalTeamsCommandOutput>;
+  ): ItemsPaginator<ListApprovalTeamsCommandOutput, NonNullable<ListApprovalTeamsCommandOutput["ApprovalTeams"]>[number]>;
 
   /**
    * @see {@link ListIdentitySourcesCommand}
@@ -563,7 +563,7 @@ export interface MPA {
   paginateListIdentitySources(
     args?: ListIdentitySourcesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListIdentitySourcesCommandOutput>;
+  ): ItemsPaginator<ListIdentitySourcesCommandOutput, NonNullable<ListIdentitySourcesCommandOutput["IdentitySources"]>[number]>;
 
   /**
    * @see {@link ListPoliciesCommand}
@@ -574,7 +574,7 @@ export interface MPA {
   paginateListPolicies(
     args?: ListPoliciesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListPoliciesCommandOutput>;
+  ): ItemsPaginator<ListPoliciesCommandOutput, NonNullable<ListPoliciesCommandOutput["Policies"]>[number]>;
 
   /**
    * @see {@link ListPolicyVersionsCommand}
@@ -585,7 +585,7 @@ export interface MPA {
   paginateListPolicyVersions(
     args: ListPolicyVersionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListPolicyVersionsCommandOutput>;
+  ): ItemsPaginator<ListPolicyVersionsCommandOutput, NonNullable<ListPolicyVersionsCommandOutput["PolicyVersions"]>[number]>;
 
   /**
    * @see {@link ListResourcePoliciesCommand}
@@ -596,7 +596,7 @@ export interface MPA {
   paginateListResourcePolicies(
     args: ListResourcePoliciesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListResourcePoliciesCommandOutput>;
+  ): ItemsPaginator<ListResourcePoliciesCommandOutput, NonNullable<ListResourcePoliciesCommandOutput["ResourcePolicies"]>[number]>;
 
   /**
    * @see {@link ListSessionsCommand}
@@ -607,7 +607,7 @@ export interface MPA {
   paginateListSessions(
     args: ListSessionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListSessionsCommandOutput>;
+  ): ItemsPaginator<ListSessionsCommandOutput, NonNullable<ListSessionsCommandOutput["Sessions"]>[number]>;
 }
 
 /**

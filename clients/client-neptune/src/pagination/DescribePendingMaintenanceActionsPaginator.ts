@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   DescribePendingMaintenanceActionsCommand,
@@ -17,8 +17,9 @@ export const paginateDescribePendingMaintenanceActions: (
   config: NeptunePaginationConfiguration,
   input: DescribePendingMaintenanceActionsCommandInput,
   ...rest: any[]
-) => Paginator<DescribePendingMaintenanceActionsCommandOutput> = createPaginator<
+) => ItemsPaginator<DescribePendingMaintenanceActionsCommandOutput, NonNullable<DescribePendingMaintenanceActionsCommandOutput["PendingMaintenanceActions"]>[number]> = createPaginator<
   NeptunePaginationConfiguration,
   DescribePendingMaintenanceActionsCommandInput,
-  DescribePendingMaintenanceActionsCommandOutput
->(NeptuneClient, DescribePendingMaintenanceActionsCommand, "Marker", "Marker", "MaxRecords");
+  DescribePendingMaintenanceActionsCommandOutput,
+  NonNullable<DescribePendingMaintenanceActionsCommandOutput["PendingMaintenanceActions"]>[number]
+>(NeptuneClient, DescribePendingMaintenanceActionsCommand, "Marker", "Marker", "MaxRecords", "PendingMaintenanceActions");

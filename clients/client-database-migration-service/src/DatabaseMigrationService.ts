@@ -2,6 +2,7 @@
 import { type WaiterResult, createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
   Paginator,
@@ -2976,7 +2977,7 @@ export interface DatabaseMigrationService {
   paginateDescribeDataMigrations(
     args?: DescribeDataMigrationsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeDataMigrationsCommandOutput>;
+  ): ItemsPaginator<DescribeDataMigrationsCommandOutput, NonNullable<DescribeDataMigrationsCommandOutput["DataMigrations"]>[number]>;
 
   /**
    * @see {@link DescribeDataProvidersCommand}
@@ -3152,7 +3153,7 @@ export interface DatabaseMigrationService {
   paginateDescribeMetadataModelChildren(
     args: DescribeMetadataModelChildrenCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeMetadataModelChildrenCommandOutput>;
+  ): ItemsPaginator<DescribeMetadataModelChildrenCommandOutput, NonNullable<DescribeMetadataModelChildrenCommandOutput["MetadataModelChildren"]>[number]>;
 
   /**
    * @see {@link DescribeMetadataModelConversionsCommand}
@@ -3174,7 +3175,7 @@ export interface DatabaseMigrationService {
   paginateDescribeMetadataModelCreations(
     args: DescribeMetadataModelCreationsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeMetadataModelCreationsCommandOutput>;
+  ): ItemsPaginator<DescribeMetadataModelCreationsCommandOutput, NonNullable<DescribeMetadataModelCreationsCommandOutput["Requests"]>[number]>;
 
   /**
    * @see {@link DescribeMetadataModelExportsAsScriptCommand}

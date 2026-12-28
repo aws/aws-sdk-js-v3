@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import { BedrockAgentCoreControlClient } from "../BedrockAgentCoreControlClient";
 import {
@@ -17,8 +17,9 @@ export const paginateListHarnessVersions: (
   config: BedrockAgentCoreControlPaginationConfiguration,
   input: ListHarnessVersionsCommandInput,
   ...rest: any[]
-) => Paginator<ListHarnessVersionsCommandOutput> = createPaginator<
+) => ItemsPaginator<ListHarnessVersionsCommandOutput, NonNullable<ListHarnessVersionsCommandOutput["harnessVersions"]>[number]> = createPaginator<
   BedrockAgentCoreControlPaginationConfiguration,
   ListHarnessVersionsCommandInput,
-  ListHarnessVersionsCommandOutput
->(BedrockAgentCoreControlClient, ListHarnessVersionsCommand, "nextToken", "nextToken", "maxResults");
+  ListHarnessVersionsCommandOutput,
+  NonNullable<ListHarnessVersionsCommandOutput["harnessVersions"]>[number]
+>(BedrockAgentCoreControlClient, ListHarnessVersionsCommand, "nextToken", "nextToken", "maxResults", "harnessVersions");

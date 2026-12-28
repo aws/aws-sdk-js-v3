@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListResolverRuleAssociationsCommand,
@@ -17,8 +17,9 @@ export const paginateListResolverRuleAssociations: (
   config: Route53ResolverPaginationConfiguration,
   input: ListResolverRuleAssociationsCommandInput,
   ...rest: any[]
-) => Paginator<ListResolverRuleAssociationsCommandOutput> = createPaginator<
+) => ItemsPaginator<ListResolverRuleAssociationsCommandOutput, NonNullable<ListResolverRuleAssociationsCommandOutput["ResolverRuleAssociations"]>[number]> = createPaginator<
   Route53ResolverPaginationConfiguration,
   ListResolverRuleAssociationsCommandInput,
-  ListResolverRuleAssociationsCommandOutput
->(Route53ResolverClient, ListResolverRuleAssociationsCommand, "NextToken", "NextToken", "MaxResults");
+  ListResolverRuleAssociationsCommandOutput,
+  NonNullable<ListResolverRuleAssociationsCommandOutput["ResolverRuleAssociations"]>[number]
+>(Route53ResolverClient, ListResolverRuleAssociationsCommand, "NextToken", "NextToken", "MaxResults", "ResolverRuleAssociations");

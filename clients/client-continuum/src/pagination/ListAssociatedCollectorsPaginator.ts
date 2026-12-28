@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListAssociatedCollectorsCommand,
@@ -17,8 +17,9 @@ export const paginateListAssociatedCollectors: (
   config: ContinuumPaginationConfiguration,
   input: ListAssociatedCollectorsCommandInput,
   ...rest: any[]
-) => Paginator<ListAssociatedCollectorsCommandOutput> = createPaginator<
+) => ItemsPaginator<ListAssociatedCollectorsCommandOutput, NonNullable<ListAssociatedCollectorsCommandOutput["associatedCollectors"]>[number]> = createPaginator<
   ContinuumPaginationConfiguration,
   ListAssociatedCollectorsCommandInput,
-  ListAssociatedCollectorsCommandOutput
->(ContinuumClient, ListAssociatedCollectorsCommand, "nextToken", "nextToken", "maxResults");
+  ListAssociatedCollectorsCommandOutput,
+  NonNullable<ListAssociatedCollectorsCommandOutput["associatedCollectors"]>[number]
+>(ContinuumClient, ListAssociatedCollectorsCommand, "nextToken", "nextToken", "maxResults", "associatedCollectors");

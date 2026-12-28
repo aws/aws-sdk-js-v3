@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   DescribeEventsCommand,
@@ -17,8 +17,9 @@ export const paginateDescribeEvents: (
   config: NeptunePaginationConfiguration,
   input: DescribeEventsCommandInput,
   ...rest: any[]
-) => Paginator<DescribeEventsCommandOutput> = createPaginator<
+) => ItemsPaginator<DescribeEventsCommandOutput, NonNullable<DescribeEventsCommandOutput["Events"]>[number]> = createPaginator<
   NeptunePaginationConfiguration,
   DescribeEventsCommandInput,
-  DescribeEventsCommandOutput
->(NeptuneClient, DescribeEventsCommand, "Marker", "Marker", "MaxRecords");
+  DescribeEventsCommandOutput,
+  NonNullable<DescribeEventsCommandOutput["Events"]>[number]
+>(NeptuneClient, DescribeEventsCommand, "Marker", "Marker", "MaxRecords", "Events");

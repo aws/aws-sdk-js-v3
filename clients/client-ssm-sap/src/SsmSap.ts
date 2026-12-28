@@ -2,9 +2,9 @@
 import { createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
-  Paginator,
 } from "@smithy/types";
 
 import {
@@ -676,7 +676,7 @@ export interface SsmSap {
   paginateListApplications(
     args?: ListApplicationsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListApplicationsCommandOutput>;
+  ): ItemsPaginator<ListApplicationsCommandOutput, NonNullable<ListApplicationsCommandOutput["Applications"]>[number]>;
 
   /**
    * @see {@link ListComponentsCommand}
@@ -687,7 +687,7 @@ export interface SsmSap {
   paginateListComponents(
     args?: ListComponentsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListComponentsCommandOutput>;
+  ): ItemsPaginator<ListComponentsCommandOutput, NonNullable<ListComponentsCommandOutput["Components"]>[number]>;
 
   /**
    * @see {@link ListConfigurationCheckDefinitionsCommand}
@@ -698,7 +698,7 @@ export interface SsmSap {
   paginateListConfigurationCheckDefinitions(
     args?: ListConfigurationCheckDefinitionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListConfigurationCheckDefinitionsCommandOutput>;
+  ): ItemsPaginator<ListConfigurationCheckDefinitionsCommandOutput, NonNullable<ListConfigurationCheckDefinitionsCommandOutput["ConfigurationChecks"]>[number]>;
 
   /**
    * @see {@link ListConfigurationCheckOperationsCommand}
@@ -709,7 +709,7 @@ export interface SsmSap {
   paginateListConfigurationCheckOperations(
     args: ListConfigurationCheckOperationsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListConfigurationCheckOperationsCommandOutput>;
+  ): ItemsPaginator<ListConfigurationCheckOperationsCommandOutput, NonNullable<ListConfigurationCheckOperationsCommandOutput["ConfigurationCheckOperations"]>[number]>;
 
   /**
    * @see {@link ListDatabasesCommand}
@@ -720,7 +720,7 @@ export interface SsmSap {
   paginateListDatabases(
     args?: ListDatabasesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListDatabasesCommandOutput>;
+  ): ItemsPaginator<ListDatabasesCommandOutput, NonNullable<ListDatabasesCommandOutput["Databases"]>[number]>;
 
   /**
    * @see {@link ListOperationEventsCommand}
@@ -731,7 +731,7 @@ export interface SsmSap {
   paginateListOperationEvents(
     args: ListOperationEventsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListOperationEventsCommandOutput>;
+  ): ItemsPaginator<ListOperationEventsCommandOutput, NonNullable<ListOperationEventsCommandOutput["OperationEvents"]>[number]>;
 
   /**
    * @see {@link ListOperationsCommand}
@@ -742,7 +742,7 @@ export interface SsmSap {
   paginateListOperations(
     args: ListOperationsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListOperationsCommandOutput>;
+  ): ItemsPaginator<ListOperationsCommandOutput, NonNullable<ListOperationsCommandOutput["Operations"]>[number]>;
 
   /**
    * @see {@link ListSubCheckResultsCommand}
@@ -753,7 +753,7 @@ export interface SsmSap {
   paginateListSubCheckResults(
     args: ListSubCheckResultsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListSubCheckResultsCommandOutput>;
+  ): ItemsPaginator<ListSubCheckResultsCommandOutput, NonNullable<ListSubCheckResultsCommandOutput["SubCheckResults"]>[number]>;
 
   /**
    * @see {@link ListSubCheckRuleResultsCommand}
@@ -764,7 +764,7 @@ export interface SsmSap {
   paginateListSubCheckRuleResults(
     args: ListSubCheckRuleResultsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListSubCheckRuleResultsCommandOutput>;
+  ): ItemsPaginator<ListSubCheckRuleResultsCommandOutput, NonNullable<ListSubCheckRuleResultsCommandOutput["RuleResults"]>[number]>;
 }
 
 /**

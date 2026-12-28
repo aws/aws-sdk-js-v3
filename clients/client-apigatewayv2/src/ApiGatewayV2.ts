@@ -2,9 +2,9 @@
 import { createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
-  Paginator,
 } from "@smithy/types";
 
 import { ApiGatewayV2Client } from "./ApiGatewayV2Client";
@@ -2347,7 +2347,7 @@ export interface ApiGatewayV2 {
   paginateListRoutingRules(
     args: ListRoutingRulesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListRoutingRulesCommandOutput>;
+  ): ItemsPaginator<ListRoutingRulesCommandOutput, NonNullable<ListRoutingRulesCommandOutput["RoutingRules"]>[number]>;
 }
 
 /**

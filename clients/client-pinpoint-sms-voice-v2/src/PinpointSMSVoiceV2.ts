@@ -2,9 +2,9 @@
 import { createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
-  Paginator,
 } from "@smithy/types";
 
 import {
@@ -2649,7 +2649,7 @@ export interface PinpointSMSVoiceV2 {
   paginateDescribeAccountAttributes(
     args?: DescribeAccountAttributesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeAccountAttributesCommandOutput>;
+  ): ItemsPaginator<DescribeAccountAttributesCommandOutput, NonNullable<DescribeAccountAttributesCommandOutput["AccountAttributes"]>[number]>;
 
   /**
    * @see {@link DescribeAccountLimitsCommand}
@@ -2660,7 +2660,7 @@ export interface PinpointSMSVoiceV2 {
   paginateDescribeAccountLimits(
     args?: DescribeAccountLimitsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeAccountLimitsCommandOutput>;
+  ): ItemsPaginator<DescribeAccountLimitsCommandOutput, NonNullable<DescribeAccountLimitsCommandOutput["AccountLimits"]>[number]>;
 
   /**
    * @see {@link DescribeConfigurationSetsCommand}
@@ -2671,7 +2671,7 @@ export interface PinpointSMSVoiceV2 {
   paginateDescribeConfigurationSets(
     args?: DescribeConfigurationSetsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeConfigurationSetsCommandOutput>;
+  ): ItemsPaginator<DescribeConfigurationSetsCommandOutput, NonNullable<DescribeConfigurationSetsCommandOutput["ConfigurationSets"]>[number]>;
 
   /**
    * @see {@link DescribeKeywordsCommand}
@@ -2682,7 +2682,7 @@ export interface PinpointSMSVoiceV2 {
   paginateDescribeKeywords(
     args: DescribeKeywordsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeKeywordsCommandOutput>;
+  ): ItemsPaginator<DescribeKeywordsCommandOutput, NonNullable<DescribeKeywordsCommandOutput["Keywords"]>[number]>;
 
   /**
    * @see {@link DescribeNotifyConfigurationsCommand}
@@ -2693,7 +2693,7 @@ export interface PinpointSMSVoiceV2 {
   paginateDescribeNotifyConfigurations(
     args?: DescribeNotifyConfigurationsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeNotifyConfigurationsCommandOutput>;
+  ): ItemsPaginator<DescribeNotifyConfigurationsCommandOutput, NonNullable<DescribeNotifyConfigurationsCommandOutput["NotifyConfigurations"]>[number]>;
 
   /**
    * @see {@link DescribeNotifyTemplatesCommand}
@@ -2704,7 +2704,7 @@ export interface PinpointSMSVoiceV2 {
   paginateDescribeNotifyTemplates(
     args?: DescribeNotifyTemplatesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeNotifyTemplatesCommandOutput>;
+  ): ItemsPaginator<DescribeNotifyTemplatesCommandOutput, NonNullable<DescribeNotifyTemplatesCommandOutput["NotifyTemplates"]>[number]>;
 
   /**
    * @see {@link DescribeOptedOutNumbersCommand}
@@ -2715,7 +2715,7 @@ export interface PinpointSMSVoiceV2 {
   paginateDescribeOptedOutNumbers(
     args: DescribeOptedOutNumbersCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeOptedOutNumbersCommandOutput>;
+  ): ItemsPaginator<DescribeOptedOutNumbersCommandOutput, NonNullable<DescribeOptedOutNumbersCommandOutput["OptedOutNumbers"]>[number]>;
 
   /**
    * @see {@link DescribeOptOutListsCommand}
@@ -2726,7 +2726,7 @@ export interface PinpointSMSVoiceV2 {
   paginateDescribeOptOutLists(
     args?: DescribeOptOutListsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeOptOutListsCommandOutput>;
+  ): ItemsPaginator<DescribeOptOutListsCommandOutput, NonNullable<DescribeOptOutListsCommandOutput["OptOutLists"]>[number]>;
 
   /**
    * @see {@link DescribePhoneNumbersCommand}
@@ -2737,7 +2737,7 @@ export interface PinpointSMSVoiceV2 {
   paginateDescribePhoneNumbers(
     args?: DescribePhoneNumbersCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribePhoneNumbersCommandOutput>;
+  ): ItemsPaginator<DescribePhoneNumbersCommandOutput, NonNullable<DescribePhoneNumbersCommandOutput["PhoneNumbers"]>[number]>;
 
   /**
    * @see {@link DescribePoolsCommand}
@@ -2748,7 +2748,7 @@ export interface PinpointSMSVoiceV2 {
   paginateDescribePools(
     args?: DescribePoolsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribePoolsCommandOutput>;
+  ): ItemsPaginator<DescribePoolsCommandOutput, NonNullable<DescribePoolsCommandOutput["Pools"]>[number]>;
 
   /**
    * @see {@link DescribeProtectConfigurationsCommand}
@@ -2759,7 +2759,7 @@ export interface PinpointSMSVoiceV2 {
   paginateDescribeProtectConfigurations(
     args?: DescribeProtectConfigurationsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeProtectConfigurationsCommandOutput>;
+  ): ItemsPaginator<DescribeProtectConfigurationsCommandOutput, NonNullable<DescribeProtectConfigurationsCommandOutput["ProtectConfigurations"]>[number]>;
 
   /**
    * @see {@link DescribeRcsAgentCountryLaunchStatusCommand}
@@ -2770,7 +2770,7 @@ export interface PinpointSMSVoiceV2 {
   paginateDescribeRcsAgentCountryLaunchStatus(
     args: DescribeRcsAgentCountryLaunchStatusCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeRcsAgentCountryLaunchStatusCommandOutput>;
+  ): ItemsPaginator<DescribeRcsAgentCountryLaunchStatusCommandOutput, NonNullable<DescribeRcsAgentCountryLaunchStatusCommandOutput["CountryLaunchStatus"]>[number]>;
 
   /**
    * @see {@link DescribeRcsAgentsCommand}
@@ -2781,7 +2781,7 @@ export interface PinpointSMSVoiceV2 {
   paginateDescribeRcsAgents(
     args?: DescribeRcsAgentsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeRcsAgentsCommandOutput>;
+  ): ItemsPaginator<DescribeRcsAgentsCommandOutput, NonNullable<DescribeRcsAgentsCommandOutput["RcsAgents"]>[number]>;
 
   /**
    * @see {@link DescribeRegistrationAttachmentsCommand}
@@ -2792,7 +2792,7 @@ export interface PinpointSMSVoiceV2 {
   paginateDescribeRegistrationAttachments(
     args?: DescribeRegistrationAttachmentsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeRegistrationAttachmentsCommandOutput>;
+  ): ItemsPaginator<DescribeRegistrationAttachmentsCommandOutput, NonNullable<DescribeRegistrationAttachmentsCommandOutput["RegistrationAttachments"]>[number]>;
 
   /**
    * @see {@link DescribeRegistrationFieldDefinitionsCommand}
@@ -2803,7 +2803,7 @@ export interface PinpointSMSVoiceV2 {
   paginateDescribeRegistrationFieldDefinitions(
     args: DescribeRegistrationFieldDefinitionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeRegistrationFieldDefinitionsCommandOutput>;
+  ): ItemsPaginator<DescribeRegistrationFieldDefinitionsCommandOutput, NonNullable<DescribeRegistrationFieldDefinitionsCommandOutput["RegistrationFieldDefinitions"]>[number]>;
 
   /**
    * @see {@link DescribeRegistrationFieldValuesCommand}
@@ -2814,7 +2814,7 @@ export interface PinpointSMSVoiceV2 {
   paginateDescribeRegistrationFieldValues(
     args: DescribeRegistrationFieldValuesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeRegistrationFieldValuesCommandOutput>;
+  ): ItemsPaginator<DescribeRegistrationFieldValuesCommandOutput, NonNullable<DescribeRegistrationFieldValuesCommandOutput["RegistrationFieldValues"]>[number]>;
 
   /**
    * @see {@link DescribeRegistrationsCommand}
@@ -2825,7 +2825,7 @@ export interface PinpointSMSVoiceV2 {
   paginateDescribeRegistrations(
     args?: DescribeRegistrationsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeRegistrationsCommandOutput>;
+  ): ItemsPaginator<DescribeRegistrationsCommandOutput, NonNullable<DescribeRegistrationsCommandOutput["Registrations"]>[number]>;
 
   /**
    * @see {@link DescribeRegistrationSectionDefinitionsCommand}
@@ -2836,7 +2836,7 @@ export interface PinpointSMSVoiceV2 {
   paginateDescribeRegistrationSectionDefinitions(
     args: DescribeRegistrationSectionDefinitionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeRegistrationSectionDefinitionsCommandOutput>;
+  ): ItemsPaginator<DescribeRegistrationSectionDefinitionsCommandOutput, NonNullable<DescribeRegistrationSectionDefinitionsCommandOutput["RegistrationSectionDefinitions"]>[number]>;
 
   /**
    * @see {@link DescribeRegistrationTypeDefinitionsCommand}
@@ -2847,7 +2847,7 @@ export interface PinpointSMSVoiceV2 {
   paginateDescribeRegistrationTypeDefinitions(
     args?: DescribeRegistrationTypeDefinitionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeRegistrationTypeDefinitionsCommandOutput>;
+  ): ItemsPaginator<DescribeRegistrationTypeDefinitionsCommandOutput, NonNullable<DescribeRegistrationTypeDefinitionsCommandOutput["RegistrationTypeDefinitions"]>[number]>;
 
   /**
    * @see {@link DescribeRegistrationVersionsCommand}
@@ -2858,7 +2858,7 @@ export interface PinpointSMSVoiceV2 {
   paginateDescribeRegistrationVersions(
     args: DescribeRegistrationVersionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeRegistrationVersionsCommandOutput>;
+  ): ItemsPaginator<DescribeRegistrationVersionsCommandOutput, NonNullable<DescribeRegistrationVersionsCommandOutput["RegistrationVersions"]>[number]>;
 
   /**
    * @see {@link DescribeSenderIdsCommand}
@@ -2869,7 +2869,7 @@ export interface PinpointSMSVoiceV2 {
   paginateDescribeSenderIds(
     args?: DescribeSenderIdsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeSenderIdsCommandOutput>;
+  ): ItemsPaginator<DescribeSenderIdsCommandOutput, NonNullable<DescribeSenderIdsCommandOutput["SenderIds"]>[number]>;
 
   /**
    * @see {@link DescribeSpendLimitsCommand}
@@ -2880,7 +2880,7 @@ export interface PinpointSMSVoiceV2 {
   paginateDescribeSpendLimits(
     args?: DescribeSpendLimitsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeSpendLimitsCommandOutput>;
+  ): ItemsPaginator<DescribeSpendLimitsCommandOutput, NonNullable<DescribeSpendLimitsCommandOutput["SpendLimits"]>[number]>;
 
   /**
    * @see {@link DescribeVerifiedDestinationNumbersCommand}
@@ -2891,7 +2891,7 @@ export interface PinpointSMSVoiceV2 {
   paginateDescribeVerifiedDestinationNumbers(
     args?: DescribeVerifiedDestinationNumbersCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<DescribeVerifiedDestinationNumbersCommandOutput>;
+  ): ItemsPaginator<DescribeVerifiedDestinationNumbersCommandOutput, NonNullable<DescribeVerifiedDestinationNumbersCommandOutput["VerifiedDestinationNumbers"]>[number]>;
 
   /**
    * @see {@link ListAvailablePhoneNumbersCommand}
@@ -2902,7 +2902,7 @@ export interface PinpointSMSVoiceV2 {
   paginateListAvailablePhoneNumbers(
     args: ListAvailablePhoneNumbersCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListAvailablePhoneNumbersCommandOutput>;
+  ): ItemsPaginator<ListAvailablePhoneNumbersCommandOutput, NonNullable<ListAvailablePhoneNumbersCommandOutput["AvailablePhoneNumbers"]>[number]>;
 
   /**
    * @see {@link ListNotifyCountriesCommand}
@@ -2913,7 +2913,7 @@ export interface PinpointSMSVoiceV2 {
   paginateListNotifyCountries(
     args?: ListNotifyCountriesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListNotifyCountriesCommandOutput>;
+  ): ItemsPaginator<ListNotifyCountriesCommandOutput, NonNullable<ListNotifyCountriesCommandOutput["NotifyCountries"]>[number]>;
 
   /**
    * @see {@link ListPoolOriginationIdentitiesCommand}
@@ -2924,7 +2924,7 @@ export interface PinpointSMSVoiceV2 {
   paginateListPoolOriginationIdentities(
     args: ListPoolOriginationIdentitiesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListPoolOriginationIdentitiesCommandOutput>;
+  ): ItemsPaginator<ListPoolOriginationIdentitiesCommandOutput, NonNullable<ListPoolOriginationIdentitiesCommandOutput["OriginationIdentities"]>[number]>;
 
   /**
    * @see {@link ListProtectConfigurationRuleSetNumberOverridesCommand}
@@ -2935,7 +2935,7 @@ export interface PinpointSMSVoiceV2 {
   paginateListProtectConfigurationRuleSetNumberOverrides(
     args: ListProtectConfigurationRuleSetNumberOverridesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListProtectConfigurationRuleSetNumberOverridesCommandOutput>;
+  ): ItemsPaginator<ListProtectConfigurationRuleSetNumberOverridesCommandOutput, NonNullable<ListProtectConfigurationRuleSetNumberOverridesCommandOutput["RuleSetNumberOverrides"]>[number]>;
 
   /**
    * @see {@link ListRegistrationAssociationsCommand}
@@ -2946,7 +2946,7 @@ export interface PinpointSMSVoiceV2 {
   paginateListRegistrationAssociations(
     args: ListRegistrationAssociationsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListRegistrationAssociationsCommandOutput>;
+  ): ItemsPaginator<ListRegistrationAssociationsCommandOutput, NonNullable<ListRegistrationAssociationsCommandOutput["RegistrationAssociations"]>[number]>;
 }
 
 /**

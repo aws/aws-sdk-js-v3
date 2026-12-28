@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListFragmentsCommand,
@@ -17,8 +17,9 @@ export const paginateListFragments: (
   config: KinesisVideoArchivedMediaPaginationConfiguration,
   input: ListFragmentsCommandInput,
   ...rest: any[]
-) => Paginator<ListFragmentsCommandOutput> = createPaginator<
+) => ItemsPaginator<ListFragmentsCommandOutput, NonNullable<ListFragmentsCommandOutput["Fragments"]>[number]> = createPaginator<
   KinesisVideoArchivedMediaPaginationConfiguration,
   ListFragmentsCommandInput,
-  ListFragmentsCommandOutput
->(KinesisVideoArchivedMediaClient, ListFragmentsCommand, "NextToken", "NextToken", "MaxResults");
+  ListFragmentsCommandOutput,
+  NonNullable<ListFragmentsCommandOutput["Fragments"]>[number]
+>(KinesisVideoArchivedMediaClient, ListFragmentsCommand, "NextToken", "NextToken", "MaxResults", "Fragments");

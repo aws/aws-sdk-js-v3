@@ -2,6 +2,7 @@
 import { createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
   Paginator,
@@ -1863,7 +1864,7 @@ export interface Athena {
   paginateListDatabases(
     args: ListDatabasesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListDatabasesCommandOutput>;
+  ): ItemsPaginator<ListDatabasesCommandOutput, NonNullable<ListDatabasesCommandOutput["DatabaseList"]>[number]>;
 
   /**
    * @see {@link ListDataCatalogsCommand}
@@ -1874,7 +1875,7 @@ export interface Athena {
   paginateListDataCatalogs(
     args?: ListDataCatalogsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListDataCatalogsCommandOutput>;
+  ): ItemsPaginator<ListDataCatalogsCommandOutput, NonNullable<ListDataCatalogsCommandOutput["DataCatalogsSummary"]>[number]>;
 
   /**
    * @see {@link ListEngineVersionsCommand}
@@ -1951,7 +1952,7 @@ export interface Athena {
   paginateListSystemTableStatuses(
     args?: ListSystemTableStatusesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListSystemTableStatusesCommandOutput>;
+  ): ItemsPaginator<ListSystemTableStatusesCommandOutput, NonNullable<ListSystemTableStatusesCommandOutput["Items"]>[number]>;
 
   /**
    * @see {@link ListTableMetadataCommand}
@@ -1962,7 +1963,7 @@ export interface Athena {
   paginateListTableMetadata(
     args: ListTableMetadataCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListTableMetadataCommandOutput>;
+  ): ItemsPaginator<ListTableMetadataCommandOutput, NonNullable<ListTableMetadataCommandOutput["TableMetadataList"]>[number]>;
 
   /**
    * @see {@link ListTagsForResourceCommand}
@@ -1973,7 +1974,7 @@ export interface Athena {
   paginateListTagsForResource(
     args: ListTagsForResourceCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListTagsForResourceCommandOutput>;
+  ): ItemsPaginator<ListTagsForResourceCommandOutput, NonNullable<ListTagsForResourceCommandOutput["Tags"]>[number]>;
 
   /**
    * @see {@link ListWorkGroupsCommand}

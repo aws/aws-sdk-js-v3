@@ -2,9 +2,9 @@
 import { createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
-  Paginator,
 } from "@smithy/types";
 
 import { BCMDataExportsClient } from "./BCMDataExportsClient";
@@ -307,7 +307,7 @@ export interface BCMDataExports {
   paginateListExecutions(
     args: ListExecutionsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListExecutionsCommandOutput>;
+  ): ItemsPaginator<ListExecutionsCommandOutput, NonNullable<ListExecutionsCommandOutput["Executions"]>[number]>;
 
   /**
    * @see {@link ListExportsCommand}
@@ -318,7 +318,7 @@ export interface BCMDataExports {
   paginateListExports(
     args?: ListExportsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListExportsCommandOutput>;
+  ): ItemsPaginator<ListExportsCommandOutput, NonNullable<ListExportsCommandOutput["Exports"]>[number]>;
 
   /**
    * @see {@link ListTablesCommand}
@@ -329,7 +329,7 @@ export interface BCMDataExports {
   paginateListTables(
     args?: ListTablesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<ListTablesCommandOutput>;
+  ): ItemsPaginator<ListTablesCommandOutput, NonNullable<ListTablesCommandOutput["Tables"]>[number]>;
 }
 
 /**

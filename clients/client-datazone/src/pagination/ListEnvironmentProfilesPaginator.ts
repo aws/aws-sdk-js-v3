@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListEnvironmentProfilesCommand,
@@ -17,8 +17,9 @@ export const paginateListEnvironmentProfiles: (
   config: DataZonePaginationConfiguration,
   input: ListEnvironmentProfilesCommandInput,
   ...rest: any[]
-) => Paginator<ListEnvironmentProfilesCommandOutput> = createPaginator<
+) => ItemsPaginator<ListEnvironmentProfilesCommandOutput, NonNullable<ListEnvironmentProfilesCommandOutput["items"]>[number]> = createPaginator<
   DataZonePaginationConfiguration,
   ListEnvironmentProfilesCommandInput,
-  ListEnvironmentProfilesCommandOutput
->(DataZoneClient, ListEnvironmentProfilesCommand, "nextToken", "nextToken", "maxResults");
+  ListEnvironmentProfilesCommandOutput,
+  NonNullable<ListEnvironmentProfilesCommandOutput["items"]>[number]
+>(DataZoneClient, ListEnvironmentProfilesCommand, "nextToken", "nextToken", "maxResults", "items");

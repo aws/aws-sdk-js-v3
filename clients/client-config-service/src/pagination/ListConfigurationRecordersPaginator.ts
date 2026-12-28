@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListConfigurationRecordersCommand,
@@ -17,8 +17,9 @@ export const paginateListConfigurationRecorders: (
   config: ConfigServicePaginationConfiguration,
   input: ListConfigurationRecordersCommandInput,
   ...rest: any[]
-) => Paginator<ListConfigurationRecordersCommandOutput> = createPaginator<
+) => ItemsPaginator<ListConfigurationRecordersCommandOutput, NonNullable<ListConfigurationRecordersCommandOutput["ConfigurationRecorderSummaries"]>[number]> = createPaginator<
   ConfigServicePaginationConfiguration,
   ListConfigurationRecordersCommandInput,
-  ListConfigurationRecordersCommandOutput
->(ConfigServiceClient, ListConfigurationRecordersCommand, "NextToken", "NextToken", "MaxResults");
+  ListConfigurationRecordersCommandOutput,
+  NonNullable<ListConfigurationRecordersCommandOutput["ConfigurationRecorderSummaries"]>[number]
+>(ConfigServiceClient, ListConfigurationRecordersCommand, "NextToken", "NextToken", "MaxResults", "ConfigurationRecorderSummaries");

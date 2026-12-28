@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import { BackupClient } from "../BackupClient";
 import {
@@ -17,8 +17,9 @@ export const paginateListLegalHolds: (
   config: BackupPaginationConfiguration,
   input: ListLegalHoldsCommandInput,
   ...rest: any[]
-) => Paginator<ListLegalHoldsCommandOutput> = createPaginator<
+) => ItemsPaginator<ListLegalHoldsCommandOutput, NonNullable<ListLegalHoldsCommandOutput["LegalHolds"]>[number]> = createPaginator<
   BackupPaginationConfiguration,
   ListLegalHoldsCommandInput,
-  ListLegalHoldsCommandOutput
->(BackupClient, ListLegalHoldsCommand, "NextToken", "NextToken", "MaxResults");
+  ListLegalHoldsCommandOutput,
+  NonNullable<ListLegalHoldsCommandOutput["LegalHolds"]>[number]
+>(BackupClient, ListLegalHoldsCommand, "NextToken", "NextToken", "MaxResults", "LegalHolds");

@@ -2,9 +2,9 @@
 import { createAggregatedClient } from "@smithy/core/client";
 import type {
   HttpHandlerOptions as __HttpHandlerOptions,
+  ItemsPaginator,
   MetricsRecorder as __MetricsRecorder,
   PaginationConfiguration,
-  Paginator,
 } from "@smithy/types";
 
 import { APIGatewayClient } from "./APIGatewayClient";
@@ -2875,7 +2875,7 @@ export interface APIGateway {
   paginateGetApiKeys(
     args?: GetApiKeysCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<GetApiKeysCommandOutput>;
+  ): ItemsPaginator<GetApiKeysCommandOutput, NonNullable<GetApiKeysCommandOutput["items"]>[number]>;
 
   /**
    * @see {@link GetBasePathMappingsCommand}
@@ -2886,7 +2886,7 @@ export interface APIGateway {
   paginateGetBasePathMappings(
     args: GetBasePathMappingsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<GetBasePathMappingsCommandOutput>;
+  ): ItemsPaginator<GetBasePathMappingsCommandOutput, NonNullable<GetBasePathMappingsCommandOutput["items"]>[number]>;
 
   /**
    * @see {@link GetClientCertificatesCommand}
@@ -2897,7 +2897,7 @@ export interface APIGateway {
   paginateGetClientCertificates(
     args?: GetClientCertificatesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<GetClientCertificatesCommandOutput>;
+  ): ItemsPaginator<GetClientCertificatesCommandOutput, NonNullable<GetClientCertificatesCommandOutput["items"]>[number]>;
 
   /**
    * @see {@link GetDeploymentsCommand}
@@ -2908,7 +2908,7 @@ export interface APIGateway {
   paginateGetDeployments(
     args: GetDeploymentsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<GetDeploymentsCommandOutput>;
+  ): ItemsPaginator<GetDeploymentsCommandOutput, NonNullable<GetDeploymentsCommandOutput["items"]>[number]>;
 
   /**
    * @see {@link GetDomainNamesCommand}
@@ -2919,7 +2919,7 @@ export interface APIGateway {
   paginateGetDomainNames(
     args?: GetDomainNamesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<GetDomainNamesCommandOutput>;
+  ): ItemsPaginator<GetDomainNamesCommandOutput, NonNullable<GetDomainNamesCommandOutput["items"]>[number]>;
 
   /**
    * @see {@link GetModelsCommand}
@@ -2930,7 +2930,7 @@ export interface APIGateway {
   paginateGetModels(
     args: GetModelsCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<GetModelsCommandOutput>;
+  ): ItemsPaginator<GetModelsCommandOutput, NonNullable<GetModelsCommandOutput["items"]>[number]>;
 
   /**
    * @see {@link GetResourcesCommand}
@@ -2941,7 +2941,7 @@ export interface APIGateway {
   paginateGetResources(
     args: GetResourcesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<GetResourcesCommandOutput>;
+  ): ItemsPaginator<GetResourcesCommandOutput, NonNullable<GetResourcesCommandOutput["items"]>[number]>;
 
   /**
    * @see {@link GetRestApisCommand}
@@ -2952,7 +2952,7 @@ export interface APIGateway {
   paginateGetRestApis(
     args?: GetRestApisCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<GetRestApisCommandOutput>;
+  ): ItemsPaginator<GetRestApisCommandOutput, NonNullable<GetRestApisCommandOutput["items"]>[number]>;
 
   /**
    * @see {@link GetUsageCommand}
@@ -2963,7 +2963,7 @@ export interface APIGateway {
   paginateGetUsage(
     args: GetUsageCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<GetUsageCommandOutput>;
+  ): ItemsPaginator<GetUsageCommandOutput, [string, Exclude<NonNullable<GetUsageCommandOutput["items"]>[string], undefined>]>;
 
   /**
    * @see {@link GetUsagePlanKeysCommand}
@@ -2974,7 +2974,7 @@ export interface APIGateway {
   paginateGetUsagePlanKeys(
     args: GetUsagePlanKeysCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<GetUsagePlanKeysCommandOutput>;
+  ): ItemsPaginator<GetUsagePlanKeysCommandOutput, NonNullable<GetUsagePlanKeysCommandOutput["items"]>[number]>;
 
   /**
    * @see {@link GetUsagePlansCommand}
@@ -2985,7 +2985,7 @@ export interface APIGateway {
   paginateGetUsagePlans(
     args?: GetUsagePlansCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<GetUsagePlansCommandOutput>;
+  ): ItemsPaginator<GetUsagePlansCommandOutput, NonNullable<GetUsagePlansCommandOutput["items"]>[number]>;
 
   /**
    * @see {@link GetVpcLinksCommand}
@@ -2996,7 +2996,7 @@ export interface APIGateway {
   paginateGetVpcLinks(
     args?: GetVpcLinksCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
-  ): Paginator<GetVpcLinksCommandOutput>;
+  ): ItemsPaginator<GetVpcLinksCommandOutput, NonNullable<GetVpcLinksCommandOutput["items"]>[number]>;
 }
 
 /**

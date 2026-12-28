@@ -1,6 +1,6 @@
 // smithy-typescript generated code
 import { createPaginator } from "@smithy/core";
-import type { Paginator } from "@smithy/types";
+import type { ItemsPaginator } from "@smithy/types";
 
 import {
   ListCidrBlocksCommand,
@@ -17,8 +17,9 @@ export const paginateListCidrBlocks: (
   config: Route53PaginationConfiguration,
   input: ListCidrBlocksCommandInput,
   ...rest: any[]
-) => Paginator<ListCidrBlocksCommandOutput> = createPaginator<
+) => ItemsPaginator<ListCidrBlocksCommandOutput, NonNullable<ListCidrBlocksCommandOutput["CidrBlocks"]>[number]> = createPaginator<
   Route53PaginationConfiguration,
   ListCidrBlocksCommandInput,
-  ListCidrBlocksCommandOutput
->(Route53Client, ListCidrBlocksCommand, "NextToken", "NextToken", "MaxResults");
+  ListCidrBlocksCommandOutput,
+  NonNullable<ListCidrBlocksCommandOutput["CidrBlocks"]>[number]
+>(Route53Client, ListCidrBlocksCommand, "NextToken", "NextToken", "MaxResults", "CidrBlocks");
