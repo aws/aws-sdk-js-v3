@@ -2,7 +2,7 @@ import { TypeRegistry } from "@smithy/core/schema";
 import type { StaticErrorSchema } from "@smithy/types";
 import { describe, expect, test as it } from "vitest";
 
-import { AwsEc2QueryProtocol } from "./AwsEc2QueryProtocol";
+import { AwsEc2QueryProtocol } from "../index";
 
 describe("AwsEc2QueryProtocol", () => {
   it("should have a shapeId of aws.protocols.ec2Query", () => {

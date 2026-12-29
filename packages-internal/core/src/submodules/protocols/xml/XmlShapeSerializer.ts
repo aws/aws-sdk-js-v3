@@ -1,3 +1,4 @@
+// oxlint-disable-next-line no-restricted-imports -- legacy XML serde kept for existing consumers.
 import { XmlNode, XmlText } from "@aws-sdk/xml-builder";
 import { determineTimestampFormat } from "@smithy/core/protocols";
 import { NormalizedSchema } from "@smithy/core/schema";

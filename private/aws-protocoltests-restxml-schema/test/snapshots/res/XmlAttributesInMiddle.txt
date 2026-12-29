@@ -39,8 +39,8 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
 --- [output object] ---
 {
   payload: {
-    foo: "__foo__",
     attr: "__attr__",
+    foo: "__foo__",
     baz: "__baz__"
   },
   $metadata: {

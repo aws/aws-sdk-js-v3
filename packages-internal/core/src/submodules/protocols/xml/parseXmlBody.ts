@@ -1,3 +1,4 @@
+// oxlint-disable-next-line no-restricted-imports -- legacy XML serde kept for existing consumers.
 import { parseXML } from "@aws-sdk/xml-builder";
 import { getValueFromTextNode } from "@smithy/core/client";
 import type { HttpResponse, SerdeContext } from "@smithy/types";

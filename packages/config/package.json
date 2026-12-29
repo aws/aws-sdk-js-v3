@@ -24,6 +24,8 @@
     "./requestHandler.js",
     "./retryStrategy.d.ts",
     "./retryStrategy.js",
+    "./signer.d.ts",
+    "./signer.js",
     "./typecheck.d.ts",
     "./typecheck.js",
     "dist-*/**"
@@ -86,6 +88,13 @@
       "import": "./dist-es/submodules/retryStrategy/index.js",
       "require": "./dist-cjs/submodules/retryStrategy/index.js"
     },
+    "./signer": {
+      "types": "./dist-types/submodules/signer/index.d.ts",
+      "module": "./dist-es/submodules/signer/index.js",
+      "node": "./dist-cjs/submodules/signer/index.js",
+      "import": "./dist-es/submodules/signer/index.js",
+      "require": "./dist-cjs/submodules/signer/index.js"
+    },
     "./typecheck": {
       "types": "./dist-types/submodules/typecheck/index.d.ts",
       "module": "./dist-es/submodules/typecheck/index.js",
@@ -113,12 +122,14 @@
   "dependencies": {
     "@aws-sdk/core": "workspace:^3.982.3",
     "@aws-sdk/credential-providers": "workspace:^3.1198.0",
+    "@aws-sdk/signature-v4-multi-region": "workspace:^3.996.54",
     "@aws-sdk/types": "workspace:^3.975.3",
     "@smithy/core": "^3.44.0",
     "@smithy/fetch-http-handler": "^5.8.1",
     "@smithy/node-http-handler": "^4.14.2",
     "@smithy/typecheck": "^1.3.2",
     "@smithy/types": "^4.22.0",
+    "@smithy/undici-http-handler": "^3.2.6",
     "tslib": "^2.6.2"
   },
   "devDependencies": {

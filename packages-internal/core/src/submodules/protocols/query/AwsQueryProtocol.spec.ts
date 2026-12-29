@@ -6,7 +6,7 @@ import type { StaticErrorSchema } from "@smithy/types";
 import { describe, expect, test as it } from "vitest";
 
 import { context } from "../test-schema.spec";
-import { AwsQueryProtocol } from "./AwsQueryProtocol";
+import { AwsQueryProtocol } from "../index";
 
 describe(AwsQueryProtocol.name, () => {
   // synthetic base.

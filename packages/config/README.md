@@ -19,6 +19,7 @@ see [supplemental-docs/CLIENTS.md](https://github.com/aws/aws-sdk-js-v3/blob/mai
 - [`@aws-sdk/config/protocol`](#aws-sdkconfigprotocol)
 - [`@aws-sdk/config/requestHandler`](#aws-sdkconfigrequesthandler)
 - [`@aws-sdk/config/retryStrategy`](#aws-sdkconfigretrystrategy)
+- [`@aws-sdk/config/signer`](#aws-sdkconfigsigner)
 - [`@aws-sdk/config/typecheck`](#aws-sdkconfigtypecheck)
   - [Compile-time transforms](#compile-time-transforms)
   - [Runtime Typecheck](#runtime-typecheck)
@@ -107,8 +108,8 @@ See [CLIENTS.md#protocol](https://github.com/aws/aws-sdk-js-v3/blob/main/supplem
 
 ## `@aws-sdk/config/requestHandler`
 
-This module exports the two common HTTP request handler implementations
-for extension.
+This module exports the common HTTP request handler implementations
+for extension: `NodeHttpHandler`, `NodeHttp2Handler`, `FetchHttpHandler` and `UndiciHttpHandler`.
 
 ```js
 // example: requestHandler extension.
@@ -145,6 +146,19 @@ new S3Client({
     // backoff 1 additional second per attempt
     (attempt: number) => 500 + attempt * 1_000
   ),
+});
+```
+
+## `@aws-sdk/config/signer`
+
+This module exports SigV4 signers: `AwsSignatureV4` for any client, and `AwsSignatureV4S3` for S3 clients.
+
+```js
+import { S3Client } from "@aws-sdk/client-s3";
+import { AwsSignatureV4, AwsSignatureV4S3 } from "@aws-sdk/config/signer";
+
+new S3Client({
+  signerConstructor: AwsSignatureV4S3,
 });
 ```
 

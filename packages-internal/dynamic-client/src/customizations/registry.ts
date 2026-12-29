@@ -831,7 +831,8 @@ function s3OperationPlugins(model: ModelQueries, operation: OperationView): stri
   if (operation.name === "PutObject") {
     plugins.push("checkContentLengthHeader");
   }
-  if (operation.output && !hasIncompatibleThrow200Payload(model, operation)) {
+  // A HEAD response has no body to carry an error.
+  if (operation.output && !isHeadOperation(operation) && !hasIncompatibleThrow200Payload(model, operation)) {
     plugins.push("throw200Exceptions");
   }
   if (model.inputHasMember(operation, SSEC_INPUT_KEYS)) {
@@ -844,6 +845,13 @@ function s3OperationPlugins(model: ModelQueries, operation: OperationView): stri
     plugins.push("s3Expires");
   }
   return plugins.length > 0 && plugins;
+}
+
+/**
+ * @internal
+ */
+function isHeadOperation(operation: OperationView): boolean {
+  return (operation.traits["smithy.api#http"] as { method?: string } | undefined)?.method === "HEAD";
 }
 
 /**

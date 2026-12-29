@@ -1,3 +1,5 @@
+import { Readable } from "node:stream";
+
 import { requireRequestsFrom } from "@aws-sdk/aws-util-test/src";
 import { CloudWatchClient } from "@aws-sdk/client-cloudwatch";
 import { DynamoDB, GetItemInput$ } from "@aws-sdk/client-dynamodb";
@@ -5,8 +7,9 @@ import { S3 } from "@aws-sdk/client-s3";
 import { fromIni } from "@aws-sdk/config/credentials";
 import { type Logger, LogLevel } from "@aws-sdk/config/logger";
 import { AwsRestXmlProtocol, AwsSmithyRpcV2CborProtocol } from "@aws-sdk/config/protocol";
-import { FetchHttpHandler, NodeHttpHandler } from "@aws-sdk/config/requestHandler";
+import { FetchHttpHandler, NodeHttpHandler, UndiciHttpHandler } from "@aws-sdk/config/requestHandler";
 import { ConfiguredRetryStrategy } from "@aws-sdk/config/retryStrategy";
+import { AwsSignatureV4, AwsSignatureV4S3 } from "@aws-sdk/config/signer";
 import { getRuntimeTypecheckPlugin, validateSchema } from "@aws-sdk/config/typecheck";
 import { HttpResponse } from "@smithy/core/protocols";
 import { describe, expect, test as it, vi } from "vitest";
@@ -196,6 +199,44 @@ describe("@aws-sdk/config", () => {
       const { HttpRequest, HttpResponse } = await import("@aws-sdk/config/requestHandler");
       expect(HttpRequest).toBeInstanceOf(Function);
       expect(HttpResponse).toBeInstanceOf(Function);
+    });
+  });
+
+  describe("signer", () => {
+    it("should export the S3 multi-region signer constructor", () => {
+      expect(typeof AwsSignatureV4S3).toBe("function");
+      expect((AwsSignatureV4S3 as { initv?: number }).initv).toBe(2);
+    });
+
+    it("should be accepted by a client along with the undici handler", () => {
+      const client = new S3({
+        region: "us-west-2",
+        signerConstructor: AwsSignatureV4S3,
+        requestHandler: new UndiciHttpHandler(),
+      });
+      expect(client.config.requestHandler).toBeInstanceOf(UndiciHttpHandler);
+    });
+  });
+
+  describe("signer: AwsSignatureV4", () => {
+    it("should export the signer constructor", () => {
+      expect(typeof AwsSignatureV4).toBe("function");
+      expect((AwsSignatureV4 as { initv?: number }).initv).toBe(2);
+    });
+
+    it("should sign requests when set as the signerConstructor", async () => {
+      const client = new S3({
+        region: "us-west-2",
+        credentials: { accessKeyId: "AKID", secretAccessKey: "SECRET" },
+        signerConstructor: AwsSignatureV4,
+      });
+      requireRequestsFrom(client)
+        .toMatch({
+          hostname: /s3/,
+          headers: { authorization: /^AWS4-HMAC-SHA256 Credential=AKID\/\d{8}\/us-west-2\/s3\/aws4_request/ },
+        })
+        .respondWith(new HttpResponse({ statusCode: 200, headers: {}, body: Readable.from([]) }));
+      await client.headObject({ Bucket: "b", Key: "k" });
     });
   });
 

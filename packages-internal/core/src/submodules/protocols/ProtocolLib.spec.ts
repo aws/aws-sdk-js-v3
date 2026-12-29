@@ -1,7 +1,7 @@
 import { ServiceException } from "@smithy/core/client";
-import { TypeRegistry } from "@smithy/core/schema";
-import type { HttpResponse as IHttpResponse, StaticErrorSchema } from "@smithy/types";
-import { afterEach, describe, expect, test as it } from "vitest";
+import { NormalizedSchema, TypeRegistry } from "@smithy/core/schema";
+import type { HttpResponse as IHttpResponse, StaticErrorSchema, StaticStructureSchema } from "@smithy/types";
+import { afterEach, describe, expect, test as it, vi } from "vitest";
 
 import { ProtocolLib } from "./ProtocolLib";
 
@@ -376,6 +376,43 @@ describe("ProtocolLib", () => {
         expect(error.message).toBe("capital M message");
         composite.clear();
       });
+    });
+  });
+  describe("resolveRestContentType", () => {
+    const lib = new ProtocolLib();
+    const bodyInput: StaticStructureSchema = [3, "ns", "BodyInput", 0, ["body"], [0, 0]];
+    const labelInput: StaticStructureSchema = [3, "ns", "LabelInput", 0, ["label"], [[0, { httpLabel: 1 }], 0]];
+    const blobPayloadInput: StaticStructureSchema = [
+      3,
+      "ns",
+      "BlobPayloadInput",
+      0,
+      ["payload"],
+      [[21, { httpPayload: 1 }], 0],
+    ];
+
+    it("uses the default content type for an input with a body member", () => {
+      expect(lib.resolveRestContentType("application/xml", NormalizedSchema.of(bodyInput))).toBe("application/xml");
+    });
+
+    it("has no content type for an input with only bound members", () => {
+      expect(lib.resolveRestContentType("application/xml", NormalizedSchema.of(labelInput))).toBeUndefined();
+    });
+
+    it("uses the payload type for a blob payload", () => {
+      expect(lib.resolveRestContentType("application/xml", NormalizedSchema.of(blobPayloadInput))).toBe(
+        "application/octet-stream"
+      );
+    });
+
+    it("caches the result per schema and default content type", () => {
+      const ns = NormalizedSchema.of(bodyInput);
+      expect(lib.resolveRestContentType("application/xml", ns)).toBe("application/xml");
+      expect(lib.resolveRestContentType("application/json", ns)).toBe("application/json");
+      const spy = vi.spyOn(ns, "getMemberSchemas");
+      expect(lib.resolveRestContentType("application/xml", ns)).toBe("application/xml");
+      expect(lib.resolveRestContentType("application/json", ns)).toBe("application/json");
+      expect(spy).not.toHaveBeenCalled();
     });
   });
 });

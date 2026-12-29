@@ -90,10 +90,7 @@ export abstract class AwsJsonRpcProtocol extends RpcProtocol {
 
   protected abstract getJsonRpcVersion(): "1.1" | "1.0";
 
-  /**
-   * @override
-   */
-  protected async handleError(
+  protected override async handleError(
     operationSchema: OperationSchema,
     context: HandlerExecutionContext & SerdeFunctions,
     response: HttpResponse,

@@ -51,7 +51,8 @@ export const userAgentMiddleware =
     }
     const { headers } = request;
     const userAgent = context?.userAgent?.map(escapeUserAgent) || [];
-    const defaultUserAgent = (await options.defaultUserAgentProvider()).map(escapeUserAgent);
+    const defaultSections = getEscapedSections(await options.defaultUserAgentProvider());
+    const defaultUserAgent = [...defaultSections.escaped];
 
     await checkFeatures(context, options as any, args);
     const awsContext = context as AwsHandlerExecutionContext;
@@ -61,6 +62,7 @@ export const userAgentMiddleware =
       )}`
     );
 
+    // The caller owns this array and may modify it between requests, so it is not cached.
     const customUserAgent = options?.customUserAgent?.map(escapeUserAgent) || [];
     const appId = await options.userAgentAppId();
     if (appId) {
@@ -74,10 +76,7 @@ export const userAgentMiddleware =
       .join(SPACE);
 
     // Get value to be sent with non-AWS-specific user agent header.
-    const normalUAValue = [
-      ...defaultUserAgent.filter((section) => section.startsWith("aws-sdk-")),
-      ...customUserAgent,
-    ].join(SPACE);
+    const normalUAValue = [...defaultSections.sdk, ...customUserAgent].join(SPACE);
 
     if (options.runtime !== "browser") {
       if (normalUAValue) {
@@ -95,6 +94,20 @@ export const userAgentMiddleware =
       request,
     });
   };
+
+/**
+ * Modifying such an array after its first use does not change the user agent.
+ */
+const getEscapedSections = (pairs: UserAgentPair[]): EscapedSections => {
+  const cached = (pairs as UserAgentPair[] & { [escapedSections]?: EscapedSections })[escapedSections];
+  if (cached) {
+    return cached;
+  }
+  const escaped = pairs.map(escapeUserAgent);
+  const sections = { escaped, sdk: escaped.filter((section) => section.startsWith("aws-sdk-")) };
+  (pairs as UserAgentPair[] & { [escapedSections]?: EscapedSections })[escapedSections] = sections;
+  return sections;
+};
 
 /**
  * Escape the each pair according to https://tools.ietf.org/html/rfc5234 and join the pair with pattern `name/version`.
@@ -143,3 +156,16 @@ export const getUserAgentPlugin = (config: UserAgentResolvedConfig): Pluggable<a
     clientStack.add(userAgentMiddleware(config), getUserAgentMiddlewareOptions);
   },
 });
+
+/**
+ * @internal
+ */
+interface EscapedSections {
+  escaped: string[];
+  sdk: string[];
+}
+
+/**
+ * @internal
+ */
+const escapedSections = Symbol.for("@aws-sdk/core/user-agent-escaped");

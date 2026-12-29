@@ -68,6 +68,9 @@ const bundlerDirs = [
   { name: "webpack", dir: join(distDir, "webpack") },
 ];
 
+// string literals that exist only in the legacy XML codec, so they survive minification.
+const xmlCodec1Markers = ["cannot call _write() on List/Map schema", "Missing timestamp format, using http date"];
+
 let failed = false;
 
 for (const { name, dir } of bundlerDirs) {
@@ -88,6 +91,15 @@ for (const { name, dir } of bundlerDirs) {
       failed = true;
     } else {
       console.log(`  ✅ PASS: No node: protocol references`);
+    }
+
+    const xmlCodec1Refs = xmlCodec1Markers.filter((marker) => content.includes(marker));
+    if (xmlCodec1Refs.length > 0) {
+      console.error(`  ❌ FAIL: Found XML codec 1 markers:`);
+      for (const ref of xmlCodec1Refs) console.error(`    ${ref}`);
+      failed = true;
+    } else {
+      console.log(`  ✅ PASS: No XML codec 1`);
     }
 
     // Check for node-only code marker (informational)

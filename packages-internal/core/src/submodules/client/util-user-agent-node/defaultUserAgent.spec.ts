@@ -92,4 +92,28 @@ describe("createDefaultUserAgentProvider", () => {
     const expectedUserAgent: UserAgent = [...basicUserAgent, [`app/${appId}`]];
     validateUserAgent(userAgent, expectedUserAgent);
   });
+  describe("repeated calls", () => {
+    it("returns the same array while crt availability, execution env and app id do not change", async () => {
+      const userAgentProvider = createDefaultUserAgentProvider({ serviceId: "s3", clientVersion: "0.1.0" });
+      const first = await userAgentProvider(mockConfig);
+      expect(await userAgentProvider(mockConfig)).toBe(first);
+    });
+
+    it("returns a new array when the app id changes", async () => {
+      const userAgentProvider = createDefaultUserAgentProvider({ serviceId: "s3", clientVersion: "0.1.0" });
+      const first = await userAgentProvider(mockConfig);
+      const second = await userAgentProvider({ userAgentAppId: vi.fn().mockResolvedValue("appId12345") });
+      expect(second).not.toBe(first);
+      expect(second).toContainEqual(["app/appId12345"]);
+    });
+
+    it("returns a new array when AWS_EXECUTION_ENV changes", async () => {
+      const userAgentProvider = createDefaultUserAgentProvider({ serviceId: "s3", clientVersion: "0.1.0" });
+      const first = await userAgentProvider(mockConfig);
+      process.env.AWS_EXECUTION_ENV = "lambda";
+      const second = await userAgentProvider(mockConfig);
+      expect(second).not.toBe(first);
+      expect(second).toContainEqual(["exec-env/lambda"]);
+    });
+  });
 });

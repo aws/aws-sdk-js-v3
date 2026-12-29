@@ -5,7 +5,7 @@ import type { StaticErrorSchema, StaticOperationSchema, StaticStructureSchema } 
 import { describe, expect, test as it } from "vitest";
 
 import { context, deleteObjects } from "../test-schema.spec";
-import { AwsRestXmlProtocol } from "./AwsRestXmlProtocol";
+import { AwsRestXmlProtocol } from "../index";
 import { parseXmlBody } from "./parseXmlBody";
 
 describe(AwsRestXmlProtocol.name, () => {

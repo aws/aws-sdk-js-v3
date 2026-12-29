@@ -36,10 +36,7 @@ export class AwsSmithyRpcV2CborProtocol extends SmithyRpcV2CborProtocol {
     this.mixin = new ProtocolLib(this.awsQueryCompatible);
   }
 
-  /**
-   * @override
-   */
-  public async serializeRequest<Input extends object>(
+  public override async serializeRequest<Input extends object>(
     operationSchema: OperationSchema,
     input: Input,
     context: HandlerExecutionContext & SerdeFunctions & EndpointBearer
@@ -51,10 +48,7 @@ export class AwsSmithyRpcV2CborProtocol extends SmithyRpcV2CborProtocol {
     return request;
   }
 
-  /**
-   * @override
-   */
-  protected async handleError(
+  protected override async handleError(
     operationSchema: OperationSchema,
     context: HandlerExecutionContext & SerdeFunctions,
     response: HttpResponse,

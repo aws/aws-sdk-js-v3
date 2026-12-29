@@ -170,4 +170,138 @@ describe(resolveAwsSdkSigV4Config.name, () => {
     expect(typeof (config.credentials as { invalidate?: unknown }).invalidate).toBe("function");
     spy.mockRestore();
   });
+
+  describe("signer resolution", () => {
+    class LegacySigner {
+      public constructor(public readonly init: Record<string, any>) {}
+      public async sign<T>(request: T): Promise<T> {
+        return request;
+      }
+    }
+    class VersionedSigner extends LegacySigner {
+      private static readonly initv = 2;
+    }
+
+    const resolve = (signerConstructor: typeof LegacySigner) =>
+      resolveAwsSdkSigV4Config({
+        credentials: async () => ({ accessKeyId: "A", secretAccessKey: "B" }),
+        region: "us-west-2",
+        sha256: vi.fn(),
+        serviceId: "s3",
+        signerConstructor,
+        useDualstackEndpoint: async () => false,
+        useFipsEndpoint: async () => false,
+      });
+    const scheme = (signingName: string) => ({
+      name: "sigv4",
+      signingName,
+      signingRegion: "us-west-2",
+      properties: {},
+    });
+
+    it("returns one signer for auth schemes of different objects when the constructor has initv 2", async () => {
+      const config = resolve(VersionedSigner);
+      const first = await config.signer(scheme("s3"));
+      expect(await config.signer(scheme("s3express"))).toBe(first);
+      expect(await config.signer()).toBe(first);
+    });
+
+    it("builds a signer on each call when the constructor has no initv", async () => {
+      const config = resolve(LegacySigner);
+      expect(await config.signer(scheme("s3"))).not.toBe(await config.signer(scheme("s3")));
+    });
+
+    it("builds a new signer when the signing region or name in the config changes", async () => {
+      const config = resolve(VersionedSigner);
+      const first = await config.signer(scheme("s3"));
+      Object.assign(config, { signingRegion: "eu-west-1" });
+      const second = await config.signer(scheme("s3"));
+      expect(second).not.toBe(first);
+      Object.assign(config, { signingName: "other" });
+      expect(await config.signer(scheme("s3"))).not.toBe(second);
+    });
+
+    it("gives an initv 2 signer the live credentials and only the fixed init fields", async () => {
+      const config = resolve(VersionedSigner);
+      const signer = (await config.signer(scheme("s3"))) as VersionedSigner;
+      expect(Object.keys(signer.init).sort()).toEqual([
+        "credentials",
+        "region",
+        "runtime",
+        "service",
+        "sha256",
+        "uriEscapePath",
+      ]);
+      config.credentials = async () => ({ accessKeyId: "NEW", secretAccessKey: "NEW" });
+      expect(await signer.init.credentials()).toMatchObject({ accessKeyId: "NEW" });
+    });
+
+    it("takes the signing region and name from the auth scheme, then from the config defaults", async () => {
+      const fromScheme = resolve(VersionedSigner);
+      const signer = (await fromScheme.signer(scheme("s3express"))) as VersionedSigner;
+      expect(signer.init).toMatchObject({ region: "us-west-2", service: "s3express" });
+
+      const fromDefaults = resolveAwsSdkSigV4Config({
+        region: "eu-west-1",
+        sha256: vi.fn(),
+        serviceId: "svc",
+        defaultSigningName: "default-name",
+        signerConstructor: VersionedSigner,
+        useDualstackEndpoint: async () => false,
+        useFipsEndpoint: async () => false,
+      });
+      const defaulted = (await fromDefaults.signer()) as VersionedSigner;
+      expect(defaulted.init).toMatchObject({ region: "eu-west-1", service: "default-name" });
+    });
+
+    it("keeps a signing region and name set in the input config", async () => {
+      const config = resolveAwsSdkSigV4Config({
+        region: "us-west-2",
+        signingRegion: "ap-south-1",
+        signingName: "custom",
+        sha256: vi.fn(),
+        serviceId: "s3",
+        signerConstructor: VersionedSigner,
+        useDualstackEndpoint: async () => false,
+        useFipsEndpoint: async () => false,
+      });
+      const signer = (await config.signer(scheme("s3"))) as VersionedSigner;
+      expect(signer.init).toMatchObject({ region: "ap-south-1", service: "custom" });
+    });
+
+    it("builds a signer per call from the region info of an endpoints v1 client", async () => {
+      const config = resolveAwsSdkSigV4Config({
+        region: "us-west-2",
+        regionInfoProvider: async () => ({ signingRegion: "eu-west-1", signingService: "svc" }) as any,
+        sha256: vi.fn(),
+        serviceId: "s3",
+        signerConstructor: VersionedSigner,
+        useDualstackEndpoint: async () => false,
+        useFipsEndpoint: async () => false,
+      });
+      const first = (await config.signer()) as VersionedSigner;
+      expect(first.init).toMatchObject({ region: "eu-west-1", service: "svc", serviceId: "s3" });
+      expect(await config.signer()).not.toBe(first);
+    });
+
+    it("uses a signer supplied in the input config as is", async () => {
+      const supplied = new LegacySigner({});
+      const config = resolveAwsSdkSigV4Config({
+        region: "us-west-2",
+        signer: supplied,
+        sha256: vi.fn(),
+        serviceId: "s3",
+        useDualstackEndpoint: async () => false,
+        useFipsEndpoint: async () => false,
+      });
+      expect(await config.signer(scheme("s3"))).toBe(supplied);
+    });
+
+    it("gives a constructor without initv the client config", async () => {
+      const config = resolve(LegacySigner);
+      const signer = (await config.signer(scheme("s3"))) as LegacySigner;
+      expect(signer.init.serviceId).toBe("s3");
+      expect(signer.init.region).toBe("us-west-2");
+    });
+  });
 });

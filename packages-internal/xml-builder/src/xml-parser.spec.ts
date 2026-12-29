@@ -2,6 +2,8 @@ import { XMLParser } from "fast-xml-parser";
 import { describe, expect, test as it } from "vitest";
 
 import { parseXML } from "./xml-parser";
+import { parseXmlTree as parseXMLCodec2 } from "../../core/src/submodules/protocols/xml/XmlShapeDeserializer2";
+import { parseXmlTree as parseXMLCodec2Browser } from "../../core/src/submodules/protocols/xml/XmlShapeDeserializer2.browser";
 import { parseXML as parseXMLBrowser } from "./xml-parser.browser";
 
 const parser = new XMLParser({
@@ -33,6 +35,8 @@ describe("xml parsing", () => {
     { name: "fast-xml-parser", parse: fxp },
     { name: "@aws-sdk::AwsXmlParser", parse: parseXML },
     { name: "DOMParser", parse: parseXMLBrowser },
+    { name: "XmlCodec2", parse: parseXMLCodec2 },
+    { name: "XmlCodec2.browser", parse: parseXMLCodec2Browser },
   ]) {
     describe(name, () => {
       it("should parse a valid xml string without xml header", () => {
@@ -236,6 +240,8 @@ describe("xml parsing", () => {
     it(`should behave identically to fast-xml-parser as far as the SDK is concerned, case ${++i}`, () => {
       expect(parseXML(xml)).toEqual(fxp(xml));
       expect(parseXMLBrowser(xml)).toEqual(fxp(xml));
+      expect(parseXMLCodec2(xml)).toEqual(fxp(xml));
+      expect(parseXMLCodec2Browser(xml)).toEqual(fxp(xml));
     });
   }
 
@@ -303,6 +309,8 @@ describe("xml parsing", () => {
 
     expect(parseXML(xml)).toEqual(fxp(xml));
     expect(parseXMLBrowser(xml)).toEqual(fxp(xml));
+    expect(parseXMLCodec2(xml)).toEqual(fxp(xml));
+    expect(parseXMLCodec2Browser(xml)).toEqual(fxp(xml));
   });
 
   it("can parse special characters", () => {
@@ -335,6 +343,8 @@ describe("xml parsing", () => {
 
     expect(parseXML(xml)).toEqual(fxp(xml));
     expect(parseXMLBrowser(xml)).toEqual(fxp(xml));
+    expect(parseXMLCodec2(xml)).toEqual(fxp(xml));
+    expect(parseXMLCodec2Browser(xml)).toEqual(fxp(xml));
   });
 
   it("should resolve numeric character references for CR and LF", () => {
@@ -375,11 +385,17 @@ describe("xml parsing", () => {
     for (const xml of xmlSamples) {
       expect(() => parseXMLBrowser(xml)).toThrowError();
       expect(() => parseXML(xml)).toThrowError();
+      expect(() => parseXMLCodec2(xml)).toThrowError();
+      expect(() => parseXMLCodec2Browser(xml)).toThrowError();
       expect(() => fxp(xml)).toThrowError();
     }
   });
 
-  describe("XML with mal intent", () => {
+  describe.each([
+    ["@aws-sdk::AwsXmlParser", parseXML],
+    ["XmlCodec2", parseXMLCodec2],
+    ["XmlCodec2.browser", parseXMLCodec2Browser],
+  ])("XML with mal intent (%s)", (_name, parse) => {
     it("ignores entity expansion attacks", () => {
       const xml = `<?xml version="1.0"?>
 <!DOCTYPE lolz [
@@ -389,7 +405,7 @@ describe("xml parsing", () => {
 ]>
 <root><data>&lol3;</data></root>`;
 
-      const result = parseXML(xml);
+      const result = parse(xml);
       expect(result).toEqual({
         root: {
           data: "",
@@ -405,7 +421,7 @@ describe("xml parsing", () => {
 ]>
 <root>${"&big;".repeat(100)}</root>`;
 
-      const result = parseXML(xml);
+      const result = parse(xml);
       expect(result).toEqual({
         root: "",
       });
@@ -418,7 +434,7 @@ describe("xml parsing", () => {
 ]>
 <root><data>&xxe;</data></root>`;
 
-      const result = parseXML(xml);
+      const result = parse(xml);
       expect(result).toEqual({
         root: {
           data: "",
@@ -434,7 +450,7 @@ describe("xml parsing", () => {
 ]>
 <root><data>safe</data></root>`;
 
-      const result = parseXML(xml);
+      const result = parse(xml);
       expect(result).toEqual({
         root: {
           data: "safe",
@@ -447,7 +463,7 @@ describe("xml parsing", () => {
       const xml = `<root><data>${malicious.repeat(10000)}</data></root>`;
 
       const start = Date.now();
-      const result = parseXML(xml);
+      const result = parse(xml);
       const elapsed = Date.now() - start;
 
       expect(elapsed).toBeLessThan(5000);
@@ -463,7 +479,7 @@ describe("xml parsing", () => {
       const xml = `<root><data>${payload}</data></root>`;
 
       const start = Date.now();
-      const result = parseXML(xml);
+      const result = parse(xml);
       const elapsed = Date.now() - start;
 
       expect(elapsed).toBeLessThan(5000);
@@ -479,7 +495,7 @@ describe("xml parsing", () => {
       const xml = `<root><data>${"&amp".repeat(10000)}</data></root>`;
 
       const start = Date.now();
-      const result = parseXML(xml);
+      const result = parse(xml);
       const elapsed = Date.now() - start;
 
       expect(elapsed).toBeLessThan(5000);
