@@ -70,6 +70,52 @@ export interface CreateMetricCommandOutput extends CreateMetricResponse, __Metad
  *   },
  *   Unit: "INTEGER" || "DOUBLE" || "PERCENT" || "SECONDS", // required
  *   Status: "PUBLISHED" || "SAVED",
+ *   RelatedEventSources: [ // RelatedEventSourceList
+ *     { // RelatedEventSource
+ *       Alias: "STRING_VALUE", // required
+ *       ParentAlias: "STRING_VALUE",
+ *       Relationship: "STRING_VALUE", // required
+ *       RelationshipCardinality: "TO_ONE" || "TO_MANY",
+ *       Conditions: [ // RelatedEventSourceConditionList
+ *         { // RelatedEventSourceCondition
+ *           Attribute: "STRING_VALUE", // required
+ *           Condition: { // RelatedEventSourceAttributeCondition Union: only one key present
+ *             NumberCondition: {
+ *               Comparison: "LESSER" || "LESSER_OR_EQUAL" || "GREATER" || "GREATER_OR_EQUAL", // required
+ *               Values: [ // required
+ *                 Number("double"),
+ *               ],
+ *             },
+ *             StringCondition: {
+ *               Comparison: "MATCHES_ANY" || "MATCHES_NONE", // required
+ *               Values: [ // required
+ *                 "STRING_VALUE",
+ *               ],
+ *             },
+ *             BooleanCondition: {
+ *               Comparison: "IS_TRUE" || "IS_FALSE", // required
+ *             },
+ *           },
+ *         },
+ *       ],
+ *       RelationshipCardinalityReduction: { // RelationshipCardinalityReduction Union: only one key present
+ *         SingleEventSelection: { // SingleEventSelection
+ *           SelectedPosition: "FIRST" || "LAST", // required
+ *           PositionAttribute: "STRING_VALUE",
+ *         },
+ *         AggregateReduction: { // AggregateReduction
+ *           Aggregates: [ // EventAggregateList // required
+ *             { // EventAggregate
+ *               MetricName: "STRING_VALUE", // required
+ *               Alias: "STRING_VALUE", // required
+ *               Stat: "STRING_VALUE", // required
+ *             },
+ *           ],
+ *         },
+ *       },
+ *     },
+ *   ],
+ *   PrimaryEventSource: "STRING_VALUE",
  *   ClientToken: "STRING_VALUE",
  *   Description: "STRING_VALUE",
  *   PositiveTrendIndicator: "POSITIVE" || "NEGATIVE" || "NEUTRAL",

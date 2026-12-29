@@ -43,6 +43,7 @@ import type {
   LexVersion,
   ListFlowAssociationResourceType,
   MediaType,
+  MetricResultType,
   MetricStatus,
   MetricType,
   OperationalStatus,
@@ -72,6 +73,7 @@ import type {
   VocabularyState,
 } from "./enums";
 import type {
+  AfterContactWorkConfigPerChannel,
   AgentConfig,
   AgentContactReference,
   AgentStatusIdentifier,
@@ -99,21 +101,301 @@ import type {
 } from "./models_0";
 import type {
   Attribute,
+  AutoAcceptConfig,
   DataTableAttribute,
   EvaluationContactParticipant,
   EvaluationScore,
   ExtensionConfiguration,
-  HierarchyPath,
   HoursOfOperationOverride,
   HoursOfOperationsIdentifier,
   Notification,
+  PersistentConnectionConfig,
+  PhoneNumberConfig,
   TaskTemplateConstraints,
   TaskTemplateContactHooks,
   TaskTemplateDefaults,
   TaskTemplateField,
+  TrafficDistributionGroup,
+  UserIdentityInfo,
+  UserPhoneConfig,
   View,
+  VoiceEnhancementConfig,
   WorkspaceTheme,
 } from "./models_1";
+
+/**
+ * @public
+ */
+export interface DescribeTrafficDistributionGroupResponse {
+  /**
+   * Information about the traffic distribution group.
+   *
+   * @public
+   */
+  TrafficDistributionGroup?: TrafficDistributionGroup | undefined;
+}
+
+/**
+ * @public
+ */
+export interface DescribeUserRequest {
+  /**
+   * The identifier of the user account.
+   *
+   * @public
+   */
+  UserId: string | undefined;
+
+  /**
+   * The identifier of the Connect Customer instance. You can [find the instance
+   * ID](https://docs.aws.amazon.com/connect/latest/adminguide/find-instance-arn.html) in the Amazon Resource Name (ARN) of the instance.
+   *
+   * @public
+   */
+  InstanceId: string | undefined;
+}
+
+/**
+ * Contains information about a user account for a Connect Customer instance.
+ *
+ * @public
+ */
+export interface User {
+  /**
+   * The identifier of the user account.
+   *
+   * @public
+   */
+  Id?: string | undefined;
+
+  /**
+   * The Amazon Resource Name (ARN) of the user account.
+   *
+   * @public
+   */
+  Arn?: string | undefined;
+
+  /**
+   * The user name assigned to the user account.
+   *
+   * @public
+   */
+  Username?: string | undefined;
+
+  /**
+   * Information about the user identity.
+   *
+   * @public
+   */
+  IdentityInfo?: UserIdentityInfo | undefined;
+
+  /**
+   * Information about the phone configuration for the user.
+   *
+   * @public
+   */
+  PhoneConfig?: UserPhoneConfig | undefined;
+
+  /**
+   * The identifier of the user account in the directory used for identity management.
+   *
+   * @public
+   */
+  DirectoryUserId?: string | undefined;
+
+  /**
+   * The identifiers of the security profiles for the user.
+   *
+   * @public
+   */
+  SecurityProfileIds?: string[] | undefined;
+
+  /**
+   * The identifier of the routing profile for the user.
+   *
+   * @public
+   */
+  RoutingProfileId?: string | undefined;
+
+  /**
+   * The identifier of the hierarchy group for the user.
+   *
+   * @public
+   */
+  HierarchyGroupId?: string | undefined;
+
+  /**
+   * The tags.
+   *
+   * @public
+   */
+  Tags?: Record<string, string> | undefined;
+
+  /**
+   * The list of auto-accept configuration settings for each channel.
+   *
+   * @public
+   */
+  AutoAcceptConfigs?: AutoAcceptConfig[] | undefined;
+
+  /**
+   * The list of after contact work (ACW) timeout configuration settings for each channel.
+   *
+   * @public
+   */
+  AfterContactWorkConfigs?: AfterContactWorkConfigPerChannel[] | undefined;
+
+  /**
+   * The list of phone number configuration settings for each channel.
+   *
+   * @public
+   */
+  PhoneNumberConfigs?: PhoneNumberConfig[] | undefined;
+
+  /**
+   * The list of persistent connection configuration settings for each channel.
+   *
+   * @public
+   */
+  PersistentConnectionConfigs?: PersistentConnectionConfig[] | undefined;
+
+  /**
+   * The list of voice enhancement configuration settings for each channel.
+   *
+   * @public
+   */
+  VoiceEnhancementConfigs?: VoiceEnhancementConfig[] | undefined;
+
+  /**
+   * The timestamp when this resource was last modified.
+   *
+   * @public
+   */
+  LastModifiedTime?: Date | undefined;
+
+  /**
+   * The Amazon Web Services Region where this resource was last modified.
+   *
+   * @public
+   */
+  LastModifiedRegion?: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface DescribeUserResponse {
+  /**
+   * Information about the user account and configuration settings.
+   *
+   * @public
+   */
+  User?: User | undefined;
+}
+
+/**
+ * @public
+ */
+export interface DescribeUserHierarchyGroupRequest {
+  /**
+   * The identifier of the hierarchy group.
+   *
+   * @public
+   */
+  HierarchyGroupId: string | undefined;
+
+  /**
+   * The identifier of the Connect Customer instance. You can [find the instance
+   * ID](https://docs.aws.amazon.com/connect/latest/adminguide/find-instance-arn.html) in the Amazon Resource Name (ARN) of the instance.
+   *
+   * @public
+   */
+  InstanceId: string | undefined;
+}
+
+/**
+ * Contains summary information about a hierarchy group.
+ *
+ * @public
+ */
+export interface HierarchyGroupSummary {
+  /**
+   * The identifier of the hierarchy group.
+   *
+   * @public
+   */
+  Id?: string | undefined;
+
+  /**
+   * The Amazon Resource Name (ARN) of the hierarchy group.
+   *
+   * @public
+   */
+  Arn?: string | undefined;
+
+  /**
+   * The name of the hierarchy group.
+   *
+   * @public
+   */
+  Name?: string | undefined;
+
+  /**
+   * The timestamp when this resource was last modified.
+   *
+   * @public
+   */
+  LastModifiedTime?: Date | undefined;
+
+  /**
+   * The Amazon Web Services Region where this resource was last modified.
+   *
+   * @public
+   */
+  LastModifiedRegion?: string | undefined;
+}
+
+/**
+ * Contains information about the levels of a hierarchy group.
+ *
+ * @public
+ */
+export interface HierarchyPath {
+  /**
+   * Information about level one.
+   *
+   * @public
+   */
+  LevelOne?: HierarchyGroupSummary | undefined;
+
+  /**
+   * Information about level two.
+   *
+   * @public
+   */
+  LevelTwo?: HierarchyGroupSummary | undefined;
+
+  /**
+   * Information about level three.
+   *
+   * @public
+   */
+  LevelThree?: HierarchyGroupSummary | undefined;
+
+  /**
+   * Information about level four.
+   *
+   * @public
+   */
+  LevelFour?: HierarchyGroupSummary | undefined;
+
+  /**
+   * Information about level five.
+   *
+   * @public
+   */
+  LevelFive?: HierarchyGroupSummary | undefined;
+}
 
 /**
  * Contains information about a hierarchy group.
@@ -3708,22 +3990,36 @@ export interface GetMetricDataV2Request {
   /**
    * The timestamp, in UNIX Epoch time format, at which to start the reporting interval for the retrieval of historical metrics data. The
    * time must be before the end time timestamp. The start and end time depends on the `IntervalPeriod` selected. By default the time range
-   * between start and end time is 35 days. Historical metrics are available for 3 months.
+   * between start and end time is 35 days. Historical metrics are available for 3 months. Required unless you specify `SnapshotTimes`.
    *
    * @public
    */
-  StartTime: Date | undefined;
+  StartTime?: Date | undefined;
 
   /**
    * The timestamp, in UNIX Epoch time format, at which to end the reporting interval for the retrieval of historical metrics data. The time
-   * must be later than the start time timestamp. It cannot be later than the current timestamp.
+   * must be later than the start time timestamp. It cannot be later than the current timestamp. Required unless you specify
+   * `SnapshotTimes`.
    *
    * @public
    */
-  EndTime: Date | undefined;
+  EndTime?: Date | undefined;
 
   /**
-   * The interval period and timezone to apply to returned metrics.
+   * A list of timestamps, in UNIX Epoch time format, at which to return the value of each metric. Specify `SnapshotTimes` instead of
+   * `StartTime`, `EndTime`, and `Interval`. The list must contain 1 to 100 timestamps. A timestamp cannot be in the future, and the
+   * earliest timestamp must be within the last 30 days. Duplicate timestamps are removed. The response contains one result for each
+   * timestamp, and each result has a `MetricResultType` of `SNAPSHOT`.
+   *
+   * The following metrics support `SnapshotTimes`: `CONTACTS_IN_QUEUE_OBSERVED`, `CONTACTS_CONNECTED_TO_AGENT_OBSERVED`, and
+   * `CONTACTS_ON_PAUSE_OBSERVED`. A request that includes any other metric returns an error.
+   *
+   * @public
+   */
+  SnapshotTimes?: Date[] | undefined;
+
+  /**
+   * The interval period and timezone to apply to returned metrics. You cannot specify `Interval` with `SnapshotTimes`.
    *
    * - `IntervalPeriod`: An aggregated grouping applied to request metrics. Valid `IntervalPeriod` values are: `FIFTEEN_MIN` |
    *   `THIRTY_MIN` | `HOUR` | `DAY` | `WEEK` | `TOTAL`.
@@ -4058,6 +4354,15 @@ export interface GetMetricDataV2Request {
    *
    *   UI name: [Average case resolution
    *   time](https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#average-case-resolution-time)
+   *
+   * - **AVG_CONNECTED_TO_AGENT_TIME_OBSERVED**
+   *
+   *   Unit: Seconds
+   *
+   *   Valid groupings and filters: Queue, Channel, Routing Profile, Agent, contact/segmentAttributes/connect:Subtype
+   *
+   *   UI name: [Average connected to agent time
+   *   (observed)](https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#avg-connected-to-agent-time-observed)
    *
    * - **AVG_CONTACT_DURATION**
    *
@@ -4636,6 +4941,24 @@ export interface GetMetricDataV2Request {
    *   UI name: [Average non-talk
    *   time](https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#average-non-talk-time)
    *
+   * - **AVG_PAUSE_TIME_OBSERVED**
+   *
+   *   Unit: Seconds
+   *
+   *   Valid groupings and filters: Queue, Channel, Routing Profile, Agent, contact/segmentAttributes/connect:Subtype
+   *
+   *   UI name: [Average pause time
+   *   (observed)](https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#avg-pause-time-observed)
+   *
+   * - **AVG_QUEUE_TIME_OBSERVED**
+   *
+   *   Unit: Seconds
+   *
+   *   Valid groupings and filters: Queue, Channel, Routing Profile, Agent, contact/segmentAttributes/connect:Subtype
+   *
+   *   UI name: [Average queue time
+   *   (observed)](https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#avg-queue-time-observed)
+   *
    * - **AVG_QUEUE_ANSWER_TIME**
    *
    *   Unit: Seconds
@@ -4875,6 +5198,29 @@ export interface GetMetricDataV2Request {
    *
    *   > **Note:** Feature is a valid filter but not a valid grouping.
    *
+   * - **CONTACTS_CONNECTED_TO_AGENT_OBSERVED**
+   *
+   *   Unit: Count
+   *
+   *   Supports `SnapshotTimes`. A request with `SnapshotTimes` returns the number of contacts connected to an agent at each timestamp.
+   *
+   *   Valid groupings and filters: Queue, Channel, Routing Profile, Agent, contact/segmentAttributes/connect:Subtype
+   *
+   *   UI name: [Contacts connected to agent
+   *   (observed)](https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#contacts-connected-to-agent-observed)
+   *
+   * - **CONTACTS_DEFERRED_SERVICE_LEVEL_OBSERVED**
+   *
+   *   Unit: Percent
+   *
+   *   Threshold: For `ThresholdValue`, enter any whole number from 1 to 604800 (inclusive), in seconds. For `Comparison`, you can use `LT`
+   *   (for "Less than") or `LTE` (for "Less than equal").
+   *
+   *   Valid groupings and filters: Queue, Channel, Routing Profile, Agent, contact/segmentAttributes/connect:Subtype
+   *
+   *   UI name: [Contacts deferred service level
+   *   (observed)](https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#contacts-deferred-service-level-observed)
+   *
    * - **CONTACTS_HANDLED**
    *
    *   Unit: Count
@@ -4899,6 +5245,26 @@ export interface GetMetricDataV2Request {
    *   UI name: [Contacts handled (connected to agent
    *   timestamp)](https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#contacts-handled-by-connected-to-agent-timestamp)
    *
+   * - **CONTACTS_INITIATED_OBSERVED**
+   *
+   *   Unit: Count
+   *
+   *   Valid groupings and filters: Queue, Channel, Routing Profile, Agent, contact/segmentAttributes/connect:Subtype
+   *
+   *   UI name: [Contacts initiated
+   *   (observed)](https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#contacts-initiated-observed)
+   *
+   * - **CONTACTS_IN_QUEUE_OBSERVED**
+   *
+   *   Unit: Count
+   *
+   *   Supports `SnapshotTimes`. A request with `SnapshotTimes` returns the number of contacts in queue at each timestamp.
+   *
+   *   Valid groupings and filters: Queue, Channel, Routing Profile, Agent, contact/segmentAttributes/connect:Subtype
+   *
+   *   UI name: [Contacts in queue
+   *   (observed)](https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#contacts-in-queue-observed)
+   *
    * - **CONTACTS_HOLD_ABANDONS**
    *
    *   Unit: Count
@@ -4908,6 +5274,19 @@ export interface GetMetricDataV2Request {
    *
    *   UI name: [Contacts hold
    *   disconnect](https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#contacts-hold-disconnect)
+   *
+   * - **CONTACTS_ON_PAUSE_OBSERVED**
+   *
+   *   Unit: Count
+   *
+   *   Applies to tasks only.
+   *
+   *   Supports `SnapshotTimes`. A request with `SnapshotTimes` returns the number of contacts on pause at each timestamp.
+   *
+   *   Valid groupings and filters: Queue, Channel, Routing Profile, Agent, contact/segmentAttributes/connect:Subtype
+   *
+   *   UI name: [Contacts on pause
+   *   (observed)](https://docs.aws.amazon.com/connect/latest/adminguide/metrics-definitions.html#contacts-on-pause-observed)
    *
    * - **CONTACTS_ON_HOLD_AGENT_DISCONNECT**
    *
@@ -5798,6 +6177,16 @@ export interface MetricInterval {
  */
 export interface MetricResultV2 {
   /**
+   * The type of the result. `INTERVAL` means that the result covers the time range from `StartTime` to `EndTime`. `SNAPSHOT` means that the
+   * result is the value at one timestamp from `SnapshotTimes`.
+   *
+   * Valid values: `INTERVAL` | `SNAPSHOT`
+   *
+   * @public
+   */
+  MetricResultType?: MetricResultType | undefined;
+
+  /**
    * The dimension for the metrics.
    *
    * @public
@@ -5805,7 +6194,8 @@ export interface MetricResultV2 {
   Dimensions?: Record<string, string> | undefined;
 
   /**
-   * The interval period with the start and end time for the metrics.
+   * The interval period with the start and end time for the metrics. For a result with a `MetricResultType` of `SNAPSHOT`, `StartTime` and
+   * `EndTime` both equal the snapshot time.
    *
    * @public
    */
@@ -12525,264 +12915,4 @@ export interface ListRoutingProfileManualAssignmentQueuesRequest {
    * @public
    */
   MaxResults?: number | undefined;
-}
-
-/**
- * Contains summary information about a routing profile manual assignment queue.
- *
- * @public
- */
-export interface RoutingProfileManualAssignmentQueueConfigSummary {
-  /**
-   * The identifier for the queue.
-   *
-   * @public
-   */
-  QueueId: string | undefined;
-
-  /**
-   * The Amazon Resource Name (ARN) of the queue.
-   *
-   * @public
-   */
-  QueueArn: string | undefined;
-
-  /**
-   * The name of the queue.
-   *
-   * @public
-   */
-  QueueName: string | undefined;
-
-  /**
-   * The channels this queue supports. Valid Values: CHAT | TASK | EMAIL
-   *
-   * > **Important:** VOICE is not supported. The information shown below is incorrect. We're working to correct it.
-   *
-   * @public
-   */
-  Channel: Channel | undefined;
-}
-
-/**
- * @public
- */
-export interface ListRoutingProfileManualAssignmentQueuesResponse {
-  /**
-   * If there are additional results, this is the token for the next set of results.
-   *
-   * @public
-   */
-  NextToken?: string | undefined;
-
-  /**
-   * Information about the manual assignment queues associated with the routing profile.
-   *
-   * @public
-   */
-  RoutingProfileManualAssignmentQueueConfigSummaryList?: RoutingProfileManualAssignmentQueueConfigSummary[] | undefined;
-
-  /**
-   * The timestamp when this resource was last modified.
-   *
-   * @public
-   */
-  LastModifiedTime?: Date | undefined;
-
-  /**
-   * The Amazon Web Services Region where this resource was last modified.
-   *
-   * @public
-   */
-  LastModifiedRegion?: string | undefined;
-}
-
-/**
- * @public
- */
-export interface ListRoutingProfileQueuesRequest {
-  /**
-   * The identifier of the Connect Customer instance. You can [find the instance
-   * ID](https://docs.aws.amazon.com/connect/latest/adminguide/find-instance-arn.html) in the Amazon Resource Name (ARN) of the instance.
-   *
-   * @public
-   */
-  InstanceId: string | undefined;
-
-  /**
-   * The identifier of the routing profile.
-   *
-   * @public
-   */
-  RoutingProfileId: string | undefined;
-
-  /**
-   * The token for the next set of results. Use the value returned in the previous response in the next request to retrieve the next set of
-   * results.
-   *
-   * @public
-   */
-  NextToken?: string | undefined;
-
-  /**
-   * The maximum number of results to return per page. The default MaxResult size is 100.
-   *
-   * @public
-   */
-  MaxResults?: number | undefined;
-}
-
-/**
- * Contains summary information about a routing profile queue.
- *
- * @public
- */
-export interface RoutingProfileQueueConfigSummary {
-  /**
-   * The identifier for the queue.
-   *
-   * @public
-   */
-  QueueId: string | undefined;
-
-  /**
-   * The Amazon Resource Name (ARN) of the queue.
-   *
-   * @public
-   */
-  QueueArn: string | undefined;
-
-  /**
-   * The name of the queue.
-   *
-   * @public
-   */
-  QueueName: string | undefined;
-
-  /**
-   * The order in which contacts are to be handled for the queue. For more information, see [Queues: priority and
-   * delay](https://docs.aws.amazon.com/connect/latest/adminguide/concepts-routing-profiles-priority.html).
-   *
-   * @public
-   */
-  Priority: number | undefined;
-
-  /**
-   * The delay, in seconds, that a contact should be in the queue before they are routed to an available agent. For more information, see
-   * [Queues: priority and delay](https://docs.aws.amazon.com/connect/latest/adminguide/concepts-routing-profiles-priority.html) in
-   * the *Connect Customer Administrator Guide*.
-   *
-   * @public
-   */
-  Delay: number | undefined;
-
-  /**
-   * The channels this queue supports.
-   *
-   * @public
-   */
-  Channel: Channel | undefined;
-}
-
-/**
- * @public
- */
-export interface ListRoutingProfileQueuesResponse {
-  /**
-   * If there are additional results, this is the token for the next set of results.
-   *
-   * @public
-   */
-  NextToken?: string | undefined;
-
-  /**
-   * Information about the routing profiles.
-   *
-   * @public
-   */
-  RoutingProfileQueueConfigSummaryList?: RoutingProfileQueueConfigSummary[] | undefined;
-
-  /**
-   * The timestamp when this resource was last modified.
-   *
-   * @public
-   */
-  LastModifiedTime?: Date | undefined;
-
-  /**
-   * The Amazon Web Services Region where this resource was last modified.
-   *
-   * @public
-   */
-  LastModifiedRegion?: string | undefined;
-}
-
-/**
- * @public
- */
-export interface ListRoutingProfilesRequest {
-  /**
-   * The identifier of the Connect Customer instance. You can [find the instance
-   * ID](https://docs.aws.amazon.com/connect/latest/adminguide/find-instance-arn.html) in the Amazon Resource Name (ARN) of the instance.
-   *
-   * @public
-   */
-  InstanceId: string | undefined;
-
-  /**
-   * The token for the next set of results. Use the value returned in the previous response in the next request to retrieve the next set of
-   * results.
-   *
-   * @public
-   */
-  NextToken?: string | undefined;
-
-  /**
-   * The maximum number of results to return per page. The default MaxResult size is 100.
-   *
-   * @public
-   */
-  MaxResults?: number | undefined;
-}
-
-/**
- * Contains summary information about a routing profile.
- *
- * @public
- */
-export interface RoutingProfileSummary {
-  /**
-   * The identifier of the routing profile.
-   *
-   * @public
-   */
-  Id?: string | undefined;
-
-  /**
-   * The Amazon Resource Name (ARN) of the routing profile.
-   *
-   * @public
-   */
-  Arn?: string | undefined;
-
-  /**
-   * The name of the routing profile.
-   *
-   * @public
-   */
-  Name?: string | undefined;
-
-  /**
-   * The timestamp when this resource was last modified.
-   *
-   * @public
-   */
-  LastModifiedTime?: Date | undefined;
-
-  /**
-   * The Amazon Web Services Region where this resource was last modified.
-   *
-   * @public
-   */
-  LastModifiedRegion?: string | undefined;
 }

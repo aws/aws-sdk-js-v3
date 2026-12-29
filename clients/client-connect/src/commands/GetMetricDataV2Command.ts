@@ -62,8 +62,11 @@ export interface GetMetricDataV2CommandOutput extends GetMetricDataV2Response, _
  * const client = new ConnectClient(config);
  * const input = { // GetMetricDataV2Request
  *   ResourceArn: "STRING_VALUE", // required
- *   StartTime: new Date("TIMESTAMP"), // required
- *   EndTime: new Date("TIMESTAMP"), // required
+ *   StartTime: new Date("TIMESTAMP"),
+ *   EndTime: new Date("TIMESTAMP"),
+ *   SnapshotTimes: [ // SnapshotTimesList
+ *     new Date("TIMESTAMP"),
+ *   ],
  *   Interval: { // IntervalDetails
  *     TimeZone: "STRING_VALUE",
  *     IntervalPeriod: "FIFTEEN_MIN" || "THIRTY_MIN" || "HOUR" || "DAY" || "WEEK" || "TOTAL",
@@ -112,6 +115,7 @@ export interface GetMetricDataV2CommandOutput extends GetMetricDataV2Response, _
  * //   NextToken: "STRING_VALUE",
  * //   MetricResults: [ // MetricResultsV2
  * //     { // MetricResultV2
+ * //       MetricResultType: "INTERVAL" || "SNAPSHOT",
  * //       Dimensions: { // DimensionsV2Map
  * //         "<keys>": "STRING_VALUE",
  * //       },

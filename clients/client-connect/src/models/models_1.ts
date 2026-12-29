@@ -5,9 +5,12 @@ import type {
   AgentAvailabilityTimer,
   ApplicationType,
   AttachmentScope,
+  AutoEvaluationParticipantSelectionMode,
+  AutoEvaluationParticipantType,
   AutoEvaluationStatus,
   AvailableFilterType,
   Channel,
+  ConfigurableNotificationPriority,
   ContactField,
   ContactFlowModuleState,
   ContactFlowModuleStatus,
@@ -40,6 +43,8 @@ import type {
   MetricType,
   MetricUnit,
   NextContactType,
+  NotificationContentType,
+  NotificationDeliveryType,
   NotificationPriority,
   OverrideType,
   ParticipantType,
@@ -105,6 +110,7 @@ import type {
   ExtractInformationActionDefinition,
   ExtractionConfiguration,
   ExtractionDefinitionDisplay,
+  FieldValue,
   FlowModule,
   HoursOfOperationConfig,
   HoursOfOperationOverrideConfig,
@@ -117,13 +123,230 @@ import type {
   PredefinedAttributeValues,
   QuickConnectConfig,
   RecurrenceConfig,
-  SendInAppNotificationActionDefinition,
-  SendNotificationActionDefinition,
-  SubmitAutoEvaluationActionDefinition,
-  TaskActionDefinition,
-  UpdateCaseActionDefinition,
+  Reference,
+  RelatedEventSource,
   Validation,
 } from "./models_0";
+
+/**
+ * The type of notification recipient.
+ *
+ * @public
+ */
+export interface NotificationRecipientType {
+  /**
+   * The tags used to organize, track, or control access for this resource. For example, \{ "Tags": \{"key1":"value1", "key2":"value2"\} \}.
+   * Connect Customer users with the specified tags will be notified.
+   *
+   * @public
+   */
+  UserTags?: Record<string, string> | undefined;
+
+  /**
+   * A list of user IDs. Supports variable injection of `$.ContactLens.ContactEvaluation.Agent.AgentId` for `OnContactEvaluationSubmit`
+   * event source.
+   *
+   * @public
+   */
+  UserIds?: string[] | undefined;
+}
+
+/**
+ * Information about the send in-app notification action.
+ *
+ * @public
+ */
+export interface SendInAppNotificationActionDefinition {
+  /**
+   * Notification content. Supports variable injection. For more information, see [JSONPath
+   * reference](https://docs.aws.amazon.com/connect/latest/adminguide/contact-lens-variable-injection.html) in the *Connect Customer
+   * Administrators Guide*.
+   *
+   * @public
+   */
+  Content: Partial<Record<LocaleCode, string>> | undefined;
+
+  /**
+   * Notification recipient.
+   *
+   * @public
+   */
+  Recipient: NotificationRecipientType | undefined;
+
+  /**
+   * Recipients to exclude from notification.
+   *
+   * @public
+   */
+  Exclusion?: NotificationRecipientType | undefined;
+
+  /**
+   * Notification priority.
+   *
+   * @public
+   */
+  Priority?: ConfigurableNotificationPriority | undefined;
+}
+
+/**
+ * Information about the send notification action.
+ *
+ * @public
+ */
+export interface SendNotificationActionDefinition {
+  /**
+   * Notification delivery method.
+   *
+   * @public
+   */
+  DeliveryMethod: NotificationDeliveryType | undefined;
+
+  /**
+   * The subject of the email if the delivery method is `EMAIL`. Supports variable injection. For more information, see [JSONPath
+   * reference](https://docs.aws.amazon.com/connect/latest/adminguide/contact-lens-variable-injection.html) in the *Connect Customer
+   * Administrators Guide*.
+   *
+   * @public
+   */
+  Subject?: string | undefined;
+
+  /**
+   * Notification content. Supports variable injection. For more information, see [JSONPath
+   * reference](https://docs.aws.amazon.com/connect/latest/adminguide/contact-lens-variable-injection.html) in the *Connect Customer
+   * Administrators Guide*.
+   *
+   * @public
+   */
+  Content: string | undefined;
+
+  /**
+   * Content type format.
+   *
+   * @public
+   */
+  ContentType: NotificationContentType | undefined;
+
+  /**
+   * Notification recipient.
+   *
+   * @public
+   */
+  Recipient: NotificationRecipientType | undefined;
+
+  /**
+   * Recipients to exclude from notification.
+   *
+   * @public
+   */
+  Exclusion?: NotificationRecipientType | undefined;
+}
+
+/**
+ * Specifies which automated participants in a contact to evaluate with an automated evaluation.
+ *
+ * @public
+ */
+export interface AutoEvaluationParticipantSelection {
+  /**
+   * The type of automated participant to evaluate. If the evaluation form specifies an automated participant role, this value must match
+   * it.
+   *
+   * @public
+   */
+  ParticipantType: AutoEvaluationParticipantType | undefined;
+
+  /**
+   * Whether to evaluate all participants of the specified type in the contact (`ALL`) or only the participants listed in
+   * `ParticipantIdentifiers` (`SPECIFIC`).
+   *
+   * @public
+   */
+  SelectionMode: AutoEvaluationParticipantSelectionMode | undefined;
+
+  /**
+   * The identifiers of the participants to evaluate. Each entry can be a resource ID or an ARN of an AI agent or an Amazon Lex bot alias;
+   * version qualifiers are ignored. This field is required when `SelectionMode` is `SPECIFIC`, and is not supported when `SelectionMode` is
+   * `ALL`.
+   *
+   * @public
+   */
+  ParticipantIdentifiers?: string[] | undefined;
+}
+
+/**
+ * Information about the submit automated evaluation action.
+ *
+ * @public
+ */
+export interface SubmitAutoEvaluationActionDefinition {
+  /**
+   * The identifier of the auto-evaluation enabled form.
+   *
+   * @public
+   */
+  EvaluationFormId: string | undefined;
+
+  /**
+   * The automated participants in the contact to evaluate. Amazon Connect submits one evaluation for each selected participant. This field
+   * is required when `TriggerEventSource` is `OnAIAgentLogAvailable`, and is not supported for any other event source.
+   *
+   * @public
+   */
+  ParticipantSelection?: AutoEvaluationParticipantSelection | undefined;
+}
+
+/**
+ * Information about the task action.
+ *
+ * @public
+ */
+export interface TaskActionDefinition {
+  /**
+   * The name. Supports variable injection. For more information, see [JSONPath
+   * reference](https://docs.aws.amazon.com/connect/latest/adminguide/contact-lens-variable-injection.html) in the *Connect Customer
+   * Administrators Guide*.
+   *
+   * @public
+   */
+  Name: string | undefined;
+
+  /**
+   * The description. Supports variable injection. For more information, see [JSONPath
+   * reference](https://docs.aws.amazon.com/connect/latest/adminguide/contact-lens-variable-injection.html) in the *Connect Customer
+   * Administrators Guide*.
+   *
+   * @public
+   */
+  Description?: string | undefined;
+
+  /**
+   * The identifier of the flow.
+   *
+   * @public
+   */
+  ContactFlowId: string | undefined;
+
+  /**
+   * Information about the reference when the `referenceType` is `URL`. Otherwise, null. (Supports variable injection in the `Value` field.)
+   *
+   * @public
+   */
+  References?: Record<string, Reference> | undefined;
+}
+
+/**
+ * The `UpdateCase` action definition.
+ *
+ * @public
+ */
+export interface UpdateCaseActionDefinition {
+  /**
+   * An array of objects with `Field ID` and Value data.
+   *
+   * @public
+   */
+  Fields: FieldValue[] | undefined;
+}
 
 /**
  * Information about the action to be performed when a rule is triggered.
@@ -7519,8 +7742,8 @@ export interface DescribeMetricRequest {
   InstanceId: string | undefined;
 
   /**
-   * The identifier of the metric to describe. Adding the `$SAVED` qualifier will describe the saved version of the metric. Adding `$LATEST`
-   * or omitting a qualifier will describe the published version.
+   * The identifier of the metric to describe. Add the `$SAVED` qualifier to describe the saved version of the metric. Add the `$LATEST`
+   * qualifier or omit a qualifier to describe the published version.
    *
    * @public
    */
@@ -7676,7 +7899,7 @@ export interface MetricDefinition {
   DefaultStat?: string | undefined;
 
   /**
-   * Specifies whether the metric can be used inside aggregating statistical functions (SUM, AVG, etc.) in custom metric calculations.
+   * Specifies whether the metric can be used inside aggregating statistical functions, such as SUM and AVG, in custom metric calculations.
    *
    * @public
    */
@@ -7690,11 +7913,20 @@ export interface MetricDefinition {
   SupportsCustomCalculation: boolean | undefined;
 
   /**
-   * The primary event source for the metric data.
+   * The primary event source for the metric data. For a custom metric with non-empty `RelatedEventSources`, this is the value that you
+   * specified. For other custom metrics, Amazon Connect infers it from the first calculation component.
    *
    * @public
    */
   PrimaryEventSource?: string | undefined;
+
+  /**
+   * The related event sources that the metric joins onto its primary event source. Calculation components and metric filters can read a
+   * related event source's attributes, qualified by its `Alias`, alongside the primary event source's own attributes.
+   *
+   * @public
+   */
+  RelatedEventSources?: RelatedEventSource[] | undefined;
 
   /**
    * The timestamp type that determines where the metric appears on a time series.
@@ -9114,278 +9346,4 @@ export interface TrafficDistributionGroup {
    * @public
    */
   IsDefault?: boolean | undefined;
-}
-
-/**
- * @public
- */
-export interface DescribeTrafficDistributionGroupResponse {
-  /**
-   * Information about the traffic distribution group.
-   *
-   * @public
-   */
-  TrafficDistributionGroup?: TrafficDistributionGroup | undefined;
-}
-
-/**
- * @public
- */
-export interface DescribeUserRequest {
-  /**
-   * The identifier of the user account.
-   *
-   * @public
-   */
-  UserId: string | undefined;
-
-  /**
-   * The identifier of the Connect Customer instance. You can [find the instance
-   * ID](https://docs.aws.amazon.com/connect/latest/adminguide/find-instance-arn.html) in the Amazon Resource Name (ARN) of the instance.
-   *
-   * @public
-   */
-  InstanceId: string | undefined;
-}
-
-/**
- * Contains information about a user account for a Connect Customer instance.
- *
- * @public
- */
-export interface User {
-  /**
-   * The identifier of the user account.
-   *
-   * @public
-   */
-  Id?: string | undefined;
-
-  /**
-   * The Amazon Resource Name (ARN) of the user account.
-   *
-   * @public
-   */
-  Arn?: string | undefined;
-
-  /**
-   * The user name assigned to the user account.
-   *
-   * @public
-   */
-  Username?: string | undefined;
-
-  /**
-   * Information about the user identity.
-   *
-   * @public
-   */
-  IdentityInfo?: UserIdentityInfo | undefined;
-
-  /**
-   * Information about the phone configuration for the user.
-   *
-   * @public
-   */
-  PhoneConfig?: UserPhoneConfig | undefined;
-
-  /**
-   * The identifier of the user account in the directory used for identity management.
-   *
-   * @public
-   */
-  DirectoryUserId?: string | undefined;
-
-  /**
-   * The identifiers of the security profiles for the user.
-   *
-   * @public
-   */
-  SecurityProfileIds?: string[] | undefined;
-
-  /**
-   * The identifier of the routing profile for the user.
-   *
-   * @public
-   */
-  RoutingProfileId?: string | undefined;
-
-  /**
-   * The identifier of the hierarchy group for the user.
-   *
-   * @public
-   */
-  HierarchyGroupId?: string | undefined;
-
-  /**
-   * The tags.
-   *
-   * @public
-   */
-  Tags?: Record<string, string> | undefined;
-
-  /**
-   * The list of auto-accept configuration settings for each channel.
-   *
-   * @public
-   */
-  AutoAcceptConfigs?: AutoAcceptConfig[] | undefined;
-
-  /**
-   * The list of after contact work (ACW) timeout configuration settings for each channel.
-   *
-   * @public
-   */
-  AfterContactWorkConfigs?: AfterContactWorkConfigPerChannel[] | undefined;
-
-  /**
-   * The list of phone number configuration settings for each channel.
-   *
-   * @public
-   */
-  PhoneNumberConfigs?: PhoneNumberConfig[] | undefined;
-
-  /**
-   * The list of persistent connection configuration settings for each channel.
-   *
-   * @public
-   */
-  PersistentConnectionConfigs?: PersistentConnectionConfig[] | undefined;
-
-  /**
-   * The list of voice enhancement configuration settings for each channel.
-   *
-   * @public
-   */
-  VoiceEnhancementConfigs?: VoiceEnhancementConfig[] | undefined;
-
-  /**
-   * The timestamp when this resource was last modified.
-   *
-   * @public
-   */
-  LastModifiedTime?: Date | undefined;
-
-  /**
-   * The Amazon Web Services Region where this resource was last modified.
-   *
-   * @public
-   */
-  LastModifiedRegion?: string | undefined;
-}
-
-/**
- * @public
- */
-export interface DescribeUserResponse {
-  /**
-   * Information about the user account and configuration settings.
-   *
-   * @public
-   */
-  User?: User | undefined;
-}
-
-/**
- * @public
- */
-export interface DescribeUserHierarchyGroupRequest {
-  /**
-   * The identifier of the hierarchy group.
-   *
-   * @public
-   */
-  HierarchyGroupId: string | undefined;
-
-  /**
-   * The identifier of the Connect Customer instance. You can [find the instance
-   * ID](https://docs.aws.amazon.com/connect/latest/adminguide/find-instance-arn.html) in the Amazon Resource Name (ARN) of the instance.
-   *
-   * @public
-   */
-  InstanceId: string | undefined;
-}
-
-/**
- * Contains summary information about a hierarchy group.
- *
- * @public
- */
-export interface HierarchyGroupSummary {
-  /**
-   * The identifier of the hierarchy group.
-   *
-   * @public
-   */
-  Id?: string | undefined;
-
-  /**
-   * The Amazon Resource Name (ARN) of the hierarchy group.
-   *
-   * @public
-   */
-  Arn?: string | undefined;
-
-  /**
-   * The name of the hierarchy group.
-   *
-   * @public
-   */
-  Name?: string | undefined;
-
-  /**
-   * The timestamp when this resource was last modified.
-   *
-   * @public
-   */
-  LastModifiedTime?: Date | undefined;
-
-  /**
-   * The Amazon Web Services Region where this resource was last modified.
-   *
-   * @public
-   */
-  LastModifiedRegion?: string | undefined;
-}
-
-/**
- * Contains information about the levels of a hierarchy group.
- *
- * @public
- */
-export interface HierarchyPath {
-  /**
-   * Information about level one.
-   *
-   * @public
-   */
-  LevelOne?: HierarchyGroupSummary | undefined;
-
-  /**
-   * Information about level two.
-   *
-   * @public
-   */
-  LevelTwo?: HierarchyGroupSummary | undefined;
-
-  /**
-   * Information about level three.
-   *
-   * @public
-   */
-  LevelThree?: HierarchyGroupSummary | undefined;
-
-  /**
-   * Information about level four.
-   *
-   * @public
-   */
-  LevelFour?: HierarchyGroupSummary | undefined;
-
-  /**
-   * Information about level five.
-   *
-   * @public
-   */
-  LevelFive?: HierarchyGroupSummary | undefined;
 }

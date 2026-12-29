@@ -2,10 +2,8 @@
 import type { MetadataBearer as __MetadataBearer } from "@smithy/types";
 
 import { _ep0, _mw0, command } from "../commandBuilder";
-import type {
-  ListRoutingProfileManualAssignmentQueuesRequest,
-  ListRoutingProfileManualAssignmentQueuesResponse,
-} from "../models/models_2";
+import type { ListRoutingProfileManualAssignmentQueuesRequest } from "../models/models_2";
+import type { ListRoutingProfileManualAssignmentQueuesResponse } from "../models/models_3";
 import { ListRoutingProfileManualAssignmentQueues$ } from "../schemas/schemas_0";
 
 /**

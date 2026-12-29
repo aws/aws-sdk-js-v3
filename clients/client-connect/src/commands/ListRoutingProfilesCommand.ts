@@ -2,8 +2,7 @@
 import type { MetadataBearer as __MetadataBearer } from "@smithy/types";
 
 import { _ep0, _mw0, command } from "../commandBuilder";
-import type { ListRoutingProfilesRequest } from "../models/models_2";
-import type { ListRoutingProfilesResponse } from "../models/models_3";
+import type { ListRoutingProfilesRequest, ListRoutingProfilesResponse } from "../models/models_3";
 import { ListRoutingProfiles$ } from "../schemas/schemas_0";
 
 /**

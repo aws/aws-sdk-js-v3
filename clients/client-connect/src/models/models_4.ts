@@ -6,6 +6,7 @@ import type {
   AnalyticsWidgetStatus,
   AnalyticsWidgetType,
   AnsweringMachineDetectionStatus,
+  AttachmentScope,
   Channel,
   ConnectionType,
   ContactFlowModuleState,
@@ -99,6 +100,7 @@ import type {
   QuickConnectConfig,
   RecurrenceConfig,
   Reference,
+  RelatedEventSource,
   RoutingProfileQueueConfig,
   SingleSelectQuestionRuleCategoryAutomation,
   StringCondition,
@@ -122,6 +124,7 @@ import type {
   Evaluation,
   EvaluationNote,
   Expiry,
+  ExtensionConfiguration,
   GlobalResiliencyMetadata,
   GranularAccessControlConfiguration,
   NextContactEntry,
@@ -197,6 +200,184 @@ import type {
   WorkspaceAssociationSearchFilter,
   WorkspaceSearchFilter,
 } from "./models_3";
+
+/**
+ * @public
+ */
+export interface UpdateAnalyticsDashboardMetadataRequest {
+  /**
+   * The identifier of the Connect Customer instance. You can [find the instance
+   * ID](https://docs.aws.amazon.com/connect/latest/adminguide/find-instance-arn.html) in the Amazon Resource Name (ARN) of the instance.
+   *
+   * @public
+   */
+  InstanceId: string | undefined;
+
+  /**
+   * The identifier of the dashboard to update.
+   *
+   * @public
+   */
+  DashboardId: string | undefined;
+
+  /**
+   * The updated name of the dashboard.
+   *
+   * @public
+   */
+  Name?: string | undefined;
+
+  /**
+   * The updated description of the dashboard.
+   *
+   * @public
+   */
+  Description?: string | undefined;
+
+  /**
+   * The updated status of the dashboard. Valid values: `PUBLISHED` | `SAVED`.
+   *
+   * @public
+   */
+  Status?: AnalyticsDashboardStatus | undefined;
+
+  /**
+   * The updated identifier of the owner of the dashboard.
+   *
+   * @public
+   */
+  OwnerId?: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface UpdateAnalyticsDashboardMetadataResponse {}
+
+/**
+ * @public
+ */
+export interface UpdateAnalyticsWidgetContentResponse {}
+
+/**
+ * @public
+ */
+export interface UpdateAnalyticsWidgetMetadataRequest {
+  /**
+   * The identifier of the Connect Customer instance. You can [find the instance
+   * ID](https://docs.aws.amazon.com/connect/latest/adminguide/find-instance-arn.html) in the Amazon Resource Name (ARN) of the instance.
+   *
+   * @public
+   */
+  InstanceId: string | undefined;
+
+  /**
+   * The identifier of the widget to update.
+   *
+   * @public
+   */
+  WidgetId: string | undefined;
+
+  /**
+   * The updated name of the widget.
+   *
+   * @public
+   */
+  Name?: string | undefined;
+
+  /**
+   * The updated description of the widget.
+   *
+   * @public
+   */
+  Description?: string | undefined;
+
+  /**
+   * The updated status of the widget. Valid values: `PUBLISHED` | `SAVED`.
+   *
+   * @public
+   */
+  Status?: AnalyticsWidgetStatus | undefined;
+}
+
+/**
+ * @public
+ */
+export interface UpdateAnalyticsWidgetMetadataResponse {}
+
+/**
+ * @public
+ */
+export interface UpdateAttachedFilesConfigurationRequest {
+  /**
+   * The identifier of the Connect Customer instance. You can [find the instance
+   * ID](https://docs.aws.amazon.com/connect/latest/adminguide/find-instance-arn.html) in the Amazon Resource Name (ARN) of the instance.
+   *
+   * @public
+   */
+  InstanceId: string | undefined;
+
+  /**
+   * The scope of the attachment. Valid values are `EMAIL`, `CHAT`, `CASE`, and `TASK`.
+   *
+   * @public
+   */
+  AttachmentScope: AttachmentScope | undefined;
+
+  /**
+   * The maximum size limit for attached files in bytes. The minimum value is 1 and the maximum value is 104857600 (100 MB).
+   *
+   * @public
+   */
+  MaximumSizeLimitInBytes?: number | undefined;
+
+  /**
+   * The configuration for allowed file extensions.
+   *
+   * @public
+   */
+  ExtensionConfiguration?: ExtensionConfiguration | undefined;
+}
+
+/**
+ * @public
+ */
+export interface UpdateAttachedFilesConfigurationResponse {
+  /**
+   * The identifier of the Connect Customer instance.
+   *
+   * @public
+   */
+  InstanceId: string | undefined;
+
+  /**
+   * The scope of the attachment.
+   *
+   * @public
+   */
+  AttachmentScope: AttachmentScope | undefined;
+
+  /**
+   * The maximum size limit for attached files in bytes.
+   *
+   * @public
+   */
+  MaximumSizeLimitInBytes?: number | undefined;
+
+  /**
+   * The configuration for allowed file extensions.
+   *
+   * @public
+   */
+  ExtensionConfiguration?: ExtensionConfiguration | undefined;
+
+  /**
+   * The timestamp when the configuration was last modified.
+   *
+   * @public
+   */
+  LastModifiedTime?: Date | undefined;
+}
 
 /**
  * @public
@@ -1416,8 +1597,8 @@ export interface UpdateMetricContentRequest {
   InstanceId: string | undefined;
 
   /**
-   * The identifier of the metric to update. Adding the `$SAVED` qualifier will update the saved version of the metric. Adding `$LATEST` or
-   * omitting a qualifier will update the published version.
+   * The identifier of the metric to update. Add the `$SAVED` qualifier to update the saved version of the metric. Add the `$LATEST`
+   * qualifier or omit a qualifier to update the published version.
    *
    * @public
    */
@@ -1443,6 +1624,24 @@ export interface UpdateMetricContentRequest {
    * @public
    */
   PositiveTrendIndicator?: TrendIndicator | undefined;
+
+  /**
+   * The related event sources that the metric joins onto its primary event source. Each related event source contributes attributes to the
+   * metric, qualified by its `Alias`. If you omit this field, the existing related event sources remain unchanged. An empty list removes
+   * all related event sources.
+   *
+   * @public
+   */
+  RelatedEventSources?: RelatedEventSource[] | undefined;
+
+  /**
+   * The event source whose rows the metric computes values for, for example `contact_record`. You must provide it if `RelatedEventSources`
+   * in the request is non-empty, and you can't provide it otherwise. If you omit both this field and `RelatedEventSources`, the primary
+   * event source remains unchanged.
+   *
+   * @public
+   */
+  PrimaryEventSource?: string | undefined;
 }
 
 /**
@@ -1463,8 +1662,8 @@ export interface UpdateMetricMetadataRequest {
   InstanceId: string | undefined;
 
   /**
-   * The identifier of the metric to update. Adding the `$SAVED` qualifier will update the saved version of the metric. Adding `$LATEST` or
-   * omitting a qualifier will update the published version.
+   * The identifier of the metric to update. Add the `$SAVED` qualifier to update the saved version of the metric. Add the `$LATEST`
+   * qualifier or omit a qualifier to update the published version.
    *
    * @public
    */
@@ -4194,6 +4393,13 @@ export interface MetricSearchCriteria {
    * @public
    */
   BooleanCondition?: BooleanCondition | undefined;
+
+  /**
+   * A datetime search condition for Search APIs.
+   *
+   * @public
+   */
+  DateTimeCondition?: DateTimeCondition | undefined;
 }
 
 /**
@@ -7270,6 +7476,9 @@ export interface AnalyticsWidgetMetricConfiguration {
   /**
    * The default resource type of the widget.
    *
+   * Valid resource types: `AGENT` | `CONTACT_CATEGORY` | `EVALUATION_FORM` | `EVALUATOR_ID` | `FLOWS_RESOURCE_ID` |
+   * `FLOWS_MODULE_RESOURCE_ID` | `INITIATING_FLOW` | `QUEUE` | `ROUTING_PROFILE` | `TEST_CASE` |
+   *
    * @public
    */
   DefaultResourceType?: string | undefined;
@@ -8424,6 +8633,19 @@ export interface AnalyticsDashboardWidget {
   /**
    * The filters that users viewing an inline widget can change.
    *
+   * Valid filter options: `AGENT` | `AGENT_STATUS` | `AI_AGENT_NAME` | `AI_AGENT_TYPE` | `AI_PROMPT_TYPE` | `AI_TOOL_NAME` |
+   * `AI_USE_CASE` | `AGENT_HIERARCHY_LEVEL_ONE` | `AGENT_HIERARCHY_LEVEL_TWO` | `AGENT_HIERARCHY_LEVEL_THREE` |
+   * `AGENT_HIERARCHY_LEVEL_FOUR` | `AGENT_HIERARCHY_LEVEL_FIVE` | `ASSIGNED_USER` | `BOT_ID` | `BOT_LOCALE` | `BOT_VERSION` | `CAMPAIGN` |
+   * `CAMPAIGN_DELIVERY_EVENT_TYPE` | `CASE_STATUS` | `CASE_TEMPLATE_ARN` | `CHANNEL` | `CONTACT_CATEGORY` | `CONTACT_STATE` |
+   * `contact/segmentAttributes/connect:Subtype` | `contact/segmentAttributes/connect:ValidationTestType` |
+   * `contact/segmentAttributes/connect:WorkloadType` | `CURRENT_ACTIVE_SLOTS` | `CURRENT_AGENT_ADHERENCE_STATUS` |
+   * `CURRENT_AGENT_SCHEDULED_ACTIVITY` | `CURRENT_AGENT_ADHERENCE_STATUS_DURATION` | `CURRENT_AGENT_SCHEDULE_ADHERENCE` |
+   * `CURRENT_SLOTS_ACTIVE` | `DELIVERY_DISPOSITION` | `EMAIL_ADDRESS` | `EVALUATED_PARTICIPANT_ID` | `EVALUATED_PARTICIPANT_TYPE` |
+   * `EVALUATION_FORM` | `EVALUATION_QUESTION` | `EVALUATION_SECTION` | `EVALUATION_SOURCE` | `EVALUATOR_ID` | `FLOW_TYPE` |
+   * `FLOWS_MODULE_RESOURCE_ID` | `FLOWS_RESOURCE_ID` | `INITIATING_FLOW` | `LAST_UPDATED_USER` | `LIFETIME_VALUE` |
+   * `PERFORMED_BY_USER_ARN` | `PROFICIENCY` | `Q_CONNECT_ENABLED` | `QUEUE` | `REPEAT_CALLER` | `ROUTING_PROFILE` |
+   * `ROUTING_STEP_EXPRESSION` | `SLA_NAME` | `SLA_STATUS` | `TELEPHONE_NUMBER` | `TEST_CASE` | `TEST_CASE_EXECUTION_RESULT` |
+   *
    * @public
    */
   FilterOptions?: AnalyticsFilterOption[] | undefined;
@@ -9075,6 +9297,19 @@ export interface AnalyticsDashboardDefinition {
   /**
    * The filters that users viewing the dashboard can change.
    *
+   * Valid filter options: `AGENT` | `AGENT_STATUS` | `AI_AGENT_NAME` | `AI_AGENT_TYPE` | `AI_PROMPT_TYPE` | `AI_TOOL_NAME` |
+   * `AI_USE_CASE` | `AGENT_HIERARCHY_LEVEL_ONE` | `AGENT_HIERARCHY_LEVEL_TWO` | `AGENT_HIERARCHY_LEVEL_THREE` |
+   * `AGENT_HIERARCHY_LEVEL_FOUR` | `AGENT_HIERARCHY_LEVEL_FIVE` | `ASSIGNED_USER` | `BOT_ID` | `BOT_LOCALE` | `BOT_VERSION` | `CAMPAIGN` |
+   * `CAMPAIGN_DELIVERY_EVENT_TYPE` | `CASE_STATUS` | `CASE_TEMPLATE_ARN` | `CHANNEL` | `CONTACT_CATEGORY` | `CONTACT_STATE` |
+   * `contact/segmentAttributes/connect:Subtype` | `contact/segmentAttributes/connect:ValidationTestType` |
+   * `contact/segmentAttributes/connect:WorkloadType` | `CURRENT_ACTIVE_SLOTS` | `CURRENT_AGENT_ADHERENCE_STATUS` |
+   * `CURRENT_AGENT_SCHEDULED_ACTIVITY` | `CURRENT_AGENT_ADHERENCE_STATUS_DURATION` | `CURRENT_AGENT_SCHEDULE_ADHERENCE` |
+   * `CURRENT_SLOTS_ACTIVE` | `DELIVERY_DISPOSITION` | `EMAIL_ADDRESS` | `EVALUATED_PARTICIPANT_ID` | `EVALUATED_PARTICIPANT_TYPE` |
+   * `EVALUATION_FORM` | `EVALUATION_QUESTION` | `EVALUATION_SECTION` | `EVALUATION_SOURCE` | `EVALUATOR_ID` | `FLOW_TYPE` |
+   * `FLOWS_MODULE_RESOURCE_ID` | `FLOWS_RESOURCE_ID` | `INITIATING_FLOW` | `LAST_UPDATED_USER` | `LIFETIME_VALUE` |
+   * `PERFORMED_BY_USER_ARN` | `PROFICIENCY` | `Q_CONNECT_ENABLED` | `QUEUE` | `REPEAT_CALLER` | `ROUTING_PROFILE` |
+   * `ROUTING_STEP_EXPRESSION` | `SLA_NAME` | `SLA_STATUS` | `TELEPHONE_NUMBER` | `TEST_CASE` | `TEST_CASE_EXECUTION_RESULT` |
+   *
    * @public
    */
   FilterOptions?: AnalyticsFilterOption[] | undefined;
@@ -9195,6 +9430,19 @@ export interface CreateAnalyticsDashboardRequest {
   /**
    * The filters that users viewing the dashboard can change.
    *
+   * Valid filter options: `AGENT` | `AGENT_STATUS` | `AI_AGENT_NAME` | `AI_AGENT_TYPE` | `AI_PROMPT_TYPE` | `AI_TOOL_NAME` |
+   * `AI_USE_CASE` | `AGENT_HIERARCHY_LEVEL_ONE` | `AGENT_HIERARCHY_LEVEL_TWO` | `AGENT_HIERARCHY_LEVEL_THREE` |
+   * `AGENT_HIERARCHY_LEVEL_FOUR` | `AGENT_HIERARCHY_LEVEL_FIVE` | `ASSIGNED_USER` | `BOT_ID` | `BOT_LOCALE` | `BOT_VERSION` | `CAMPAIGN` |
+   * `CAMPAIGN_DELIVERY_EVENT_TYPE` | `CASE_STATUS` | `CASE_TEMPLATE_ARN` | `CHANNEL` | `CONTACT_CATEGORY` | `CONTACT_STATE` |
+   * `contact/segmentAttributes/connect:Subtype` | `contact/segmentAttributes/connect:ValidationTestType` |
+   * `contact/segmentAttributes/connect:WorkloadType` | `CURRENT_ACTIVE_SLOTS` | `CURRENT_AGENT_ADHERENCE_STATUS` |
+   * `CURRENT_AGENT_SCHEDULED_ACTIVITY` | `CURRENT_AGENT_ADHERENCE_STATUS_DURATION` | `CURRENT_AGENT_SCHEDULE_ADHERENCE` |
+   * `CURRENT_SLOTS_ACTIVE` | `DELIVERY_DISPOSITION` | `EMAIL_ADDRESS` | `EVALUATED_PARTICIPANT_ID` | `EVALUATED_PARTICIPANT_TYPE` |
+   * `EVALUATION_FORM` | `EVALUATION_QUESTION` | `EVALUATION_SECTION` | `EVALUATION_SOURCE` | `EVALUATOR_ID` | `FLOW_TYPE` |
+   * `FLOWS_MODULE_RESOURCE_ID` | `FLOWS_RESOURCE_ID` | `INITIATING_FLOW` | `LAST_UPDATED_USER` | `LIFETIME_VALUE` |
+   * `PERFORMED_BY_USER_ARN` | `PROFICIENCY` | `Q_CONNECT_ENABLED` | `QUEUE` | `REPEAT_CALLER` | `ROUTING_PROFILE` |
+   * `ROUTING_STEP_EXPRESSION` | `SLA_NAME` | `SLA_STATUS` | `TELEPHONE_NUMBER` | `TEST_CASE` | `TEST_CASE_EXECUTION_RESULT` |
+   *
    * @public
    */
   FilterOptions?: AnalyticsFilterOption[] | undefined;
@@ -9272,6 +9520,19 @@ export interface UpdateAnalyticsDashboardContentRequest {
 
   /**
    * The updated filters that users viewing the dashboard can change.
+   *
+   * Valid filter options: `AGENT` | `AGENT_STATUS` | `AI_AGENT_NAME` | `AI_AGENT_TYPE` | `AI_PROMPT_TYPE` | `AI_TOOL_NAME` |
+   * `AI_USE_CASE` | `AGENT_HIERARCHY_LEVEL_ONE` | `AGENT_HIERARCHY_LEVEL_TWO` | `AGENT_HIERARCHY_LEVEL_THREE` |
+   * `AGENT_HIERARCHY_LEVEL_FOUR` | `AGENT_HIERARCHY_LEVEL_FIVE` | `ASSIGNED_USER` | `BOT_ID` | `BOT_LOCALE` | `BOT_VERSION` | `CAMPAIGN` |
+   * `CAMPAIGN_DELIVERY_EVENT_TYPE` | `CASE_STATUS` | `CASE_TEMPLATE_ARN` | `CHANNEL` | `CONTACT_CATEGORY` | `CONTACT_STATE` |
+   * `contact/segmentAttributes/connect:Subtype` | `contact/segmentAttributes/connect:ValidationTestType` |
+   * `contact/segmentAttributes/connect:WorkloadType` | `CURRENT_ACTIVE_SLOTS` | `CURRENT_AGENT_ADHERENCE_STATUS` |
+   * `CURRENT_AGENT_SCHEDULED_ACTIVITY` | `CURRENT_AGENT_ADHERENCE_STATUS_DURATION` | `CURRENT_AGENT_SCHEDULE_ADHERENCE` |
+   * `CURRENT_SLOTS_ACTIVE` | `DELIVERY_DISPOSITION` | `EMAIL_ADDRESS` | `EVALUATED_PARTICIPANT_ID` | `EVALUATED_PARTICIPANT_TYPE` |
+   * `EVALUATION_FORM` | `EVALUATION_QUESTION` | `EVALUATION_SECTION` | `EVALUATION_SOURCE` | `EVALUATOR_ID` | `FLOW_TYPE` |
+   * `FLOWS_MODULE_RESOURCE_ID` | `FLOWS_RESOURCE_ID` | `INITIATING_FLOW` | `LAST_UPDATED_USER` | `LIFETIME_VALUE` |
+   * `PERFORMED_BY_USER_ARN` | `PROFICIENCY` | `Q_CONNECT_ENABLED` | `QUEUE` | `REPEAT_CALLER` | `ROUTING_PROFILE` |
+   * `ROUTING_STEP_EXPRESSION` | `SLA_NAME` | `SLA_STATUS` | `TELEPHONE_NUMBER` | `TEST_CASE` | `TEST_CASE_EXECUTION_RESULT` |
    *
    * @public
    */

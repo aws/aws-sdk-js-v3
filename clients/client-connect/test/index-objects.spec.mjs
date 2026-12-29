@@ -31,6 +31,7 @@ import {
   AgentStatusState,
   AgentStatusSummary$,
   AgentStatusType,
+  AggregateReduction$,
   AIAgent$,
   AiAgentInfo$,
   AiAgentInput$,
@@ -1086,7 +1087,9 @@ import {
   EvaluationTranscriptType,
   EvaluationType,
   EvaluatorUserUnion$,
+  EventAggregate$,
   EventBridgeActionDefinition$,
+  EventPosition,
   EventSourceName,
   ExecutionRecord$,
   ExecutionRecordStatus,
@@ -1604,6 +1607,7 @@ import {
   MetricFilterStringConditionComparison,
   MetricFilterV2$,
   MetricInterval$,
+  MetricResultType,
   MetricResultV2$,
   MetricSearchCriteria$,
   MetricSearchFilter$,
@@ -1894,6 +1898,11 @@ import {
   ReferenceSummary$,
   ReferenceType,
   RehydrationType,
+  RelatedEventSource$,
+  RelatedEventSourceAttributeCondition$,
+  RelatedEventSourceCondition$,
+  RelationshipCardinality,
+  RelationshipCardinalityReduction$,
   ReleasePhoneNumber$,
   ReleasePhoneNumberCommand,
   ReleasePhoneNumberRequest$,
@@ -2123,6 +2132,7 @@ import {
   SessionEntityType,
   SignInConfig$,
   SignInDistribution$,
+  SingleEventSelection$,
   SingleSelectQuestionAutomationRule$,
   SingleSelectQuestionRuleCategoryAutomation$,
   SingleSelectQuestionRuleCategoryAutomationCondition,
@@ -3516,6 +3526,7 @@ assert(typeof AgentStatusReference$ === "object");
 assert(typeof AgentStatusSearchCriteria$ === "object");
 assert(typeof AgentStatusSearchFilter$ === "object");
 assert(typeof AgentStatusSummary$ === "object");
+assert(typeof AggregateReduction$ === "object");
 assert(typeof AIAgent$ === "object");
 assert(typeof AiAgentInfo$ === "object");
 assert(typeof AiAgentInput$ === "object");
@@ -4103,6 +4114,7 @@ assert(typeof EvaluationSuggestedAnswerTranscriptMillisecondOffsets$ === "object
 assert(typeof EvaluationSummary$ === "object");
 assert(typeof EvaluationTranscriptPointOfInterest$ === "object");
 assert(typeof EvaluatorUserUnion$ === "object");
+assert(typeof EventAggregate$ === "object");
 assert(typeof EventBridgeActionDefinition$ === "object");
 assert(typeof ExecutionRecord$ === "object");
 assert(typeof Expiry$ === "object");
@@ -4501,6 +4513,10 @@ assert(typeof RecurrencePattern$ === "object");
 assert(typeof RedactionConfiguration$ === "object");
 assert(typeof Reference$ === "object");
 assert(typeof ReferenceSummary$ === "object");
+assert(typeof RelatedEventSource$ === "object");
+assert(typeof RelatedEventSourceAttributeCondition$ === "object");
+assert(typeof RelatedEventSourceCondition$ === "object");
+assert(typeof RelationshipCardinalityReduction$ === "object");
 assert(typeof ReleasePhoneNumberRequest$ === "object");
 assert(typeof ReplicateInstanceRequest$ === "object");
 assert(typeof ReplicateInstanceResponse$ === "object");
@@ -4634,6 +4650,7 @@ assert(typeof SentimentConfiguration$ === "object");
 assert(typeof ServiceQuotaExceededExceptionReason$ === "object");
 assert(typeof SignInConfig$ === "object");
 assert(typeof SignInDistribution$ === "object");
+assert(typeof SingleEventSelection$ === "object");
 assert(typeof SingleSelectQuestionAutomationRule$ === "object");
 assert(typeof SingleSelectQuestionRuleCategoryAutomation$ === "object");
 assert(typeof Sort$ === "object");
@@ -5015,6 +5032,7 @@ assert(typeof EvaluationStatus === "object");
 assert(typeof EvaluationSuggestedAnswerStatus === "object");
 assert(typeof EvaluationTranscriptType === "object");
 assert(typeof EvaluationType === "object");
+assert(typeof EventPosition === "object");
 assert(typeof EventSourceName === "object");
 assert(typeof ExecutionRecordStatus === "object");
 assert(typeof FailureReasonCode === "object");
@@ -5047,6 +5065,7 @@ assert(typeof MetricCreationMethod === "object");
 assert(typeof MetricFilterBooleanConditionComparison === "object");
 assert(typeof MetricFilterNumberConditionComparison === "object");
 assert(typeof MetricFilterStringConditionComparison === "object");
+assert(typeof MetricResultType === "object");
 assert(typeof MetricStatus === "object");
 assert(typeof MetricThresholdComparison === "object");
 assert(typeof MetricType === "object");
@@ -5105,6 +5124,7 @@ assert(typeof RecurrenceFrequency === "object");
 assert(typeof ReferenceStatus === "object");
 assert(typeof ReferenceType === "object");
 assert(typeof RehydrationType === "object");
+assert(typeof RelationshipCardinality === "object");
 assert(typeof ResourceType === "object");
 assert(typeof ResponseMode === "object");
 assert(typeof RoutingCriteriaStepStatus === "object");

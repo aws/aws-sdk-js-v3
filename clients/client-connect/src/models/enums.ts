@@ -1512,6 +1512,32 @@ export type TrendIndicator = (typeof TrendIndicator)[keyof typeof TrendIndicator
  * @public
  * @enum
  */
+export const RelationshipCardinality = {
+  TO_MANY: "TO_MANY",
+  TO_ONE: "TO_ONE",
+} as const;
+/**
+ * @public
+ */
+export type RelationshipCardinality = (typeof RelationshipCardinality)[keyof typeof RelationshipCardinality];
+
+/**
+ * @public
+ * @enum
+ */
+export const EventPosition = {
+  FIRST: "FIRST",
+  LAST: "LAST",
+} as const;
+/**
+ * @public
+ */
+export type EventPosition = (typeof EventPosition)[keyof typeof EventPosition];
+
+/**
+ * @public
+ * @enum
+ */
 export const MetricStatus = {
   PUBLISHED: "PUBLISHED",
   SAVED: "SAVED",
@@ -3154,6 +3180,19 @@ export const IntervalPeriod = {
  * @public
  */
 export type IntervalPeriod = (typeof IntervalPeriod)[keyof typeof IntervalPeriod];
+
+/**
+ * @public
+ * @enum
+ */
+export const MetricResultType = {
+  INTERVAL: "INTERVAL",
+  SNAPSHOT: "SNAPSHOT",
+} as const;
+/**
+ * @public
+ */
+export type MetricResultType = (typeof MetricResultType)[keyof typeof MetricResultType];
 
 /**
  * @public

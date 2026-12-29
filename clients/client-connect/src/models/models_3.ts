@@ -2,10 +2,7 @@
 import type {
   AgentStatusState,
   AiUseCase,
-  AnalyticsDashboardStatus,
   AnalyticsMode,
-  AnalyticsWidgetStatus,
-  AttachmentScope,
   AutoEvaluationStatus,
   Behavior,
   BooleanComparisonType,
@@ -105,8 +102,6 @@ import type {
   EvaluationAnswerData,
   EvaluationContactParticipant,
   EvaluationNote,
-  ExtensionConfiguration,
-  HierarchyGroupSummary,
   HoursOfOperation,
   HoursOfOperationOverride,
   MetricDefinition,
@@ -124,7 +119,267 @@ import type {
   View,
   VoiceEnhancementConfig,
 } from "./models_1";
-import type { HierarchyGroup, RoutingProfileSummary } from "./models_2";
+import type { HierarchyGroup, HierarchyGroupSummary } from "./models_2";
+
+/**
+ * Contains summary information about a routing profile manual assignment queue.
+ *
+ * @public
+ */
+export interface RoutingProfileManualAssignmentQueueConfigSummary {
+  /**
+   * The identifier for the queue.
+   *
+   * @public
+   */
+  QueueId: string | undefined;
+
+  /**
+   * The Amazon Resource Name (ARN) of the queue.
+   *
+   * @public
+   */
+  QueueArn: string | undefined;
+
+  /**
+   * The name of the queue.
+   *
+   * @public
+   */
+  QueueName: string | undefined;
+
+  /**
+   * The channels this queue supports. Valid Values: CHAT | TASK | EMAIL
+   *
+   * > **Important:** VOICE is not supported. The information shown below is incorrect. We're working to correct it.
+   *
+   * @public
+   */
+  Channel: Channel | undefined;
+}
+
+/**
+ * @public
+ */
+export interface ListRoutingProfileManualAssignmentQueuesResponse {
+  /**
+   * If there are additional results, this is the token for the next set of results.
+   *
+   * @public
+   */
+  NextToken?: string | undefined;
+
+  /**
+   * Information about the manual assignment queues associated with the routing profile.
+   *
+   * @public
+   */
+  RoutingProfileManualAssignmentQueueConfigSummaryList?: RoutingProfileManualAssignmentQueueConfigSummary[] | undefined;
+
+  /**
+   * The timestamp when this resource was last modified.
+   *
+   * @public
+   */
+  LastModifiedTime?: Date | undefined;
+
+  /**
+   * The Amazon Web Services Region where this resource was last modified.
+   *
+   * @public
+   */
+  LastModifiedRegion?: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface ListRoutingProfileQueuesRequest {
+  /**
+   * The identifier of the Connect Customer instance. You can [find the instance
+   * ID](https://docs.aws.amazon.com/connect/latest/adminguide/find-instance-arn.html) in the Amazon Resource Name (ARN) of the instance.
+   *
+   * @public
+   */
+  InstanceId: string | undefined;
+
+  /**
+   * The identifier of the routing profile.
+   *
+   * @public
+   */
+  RoutingProfileId: string | undefined;
+
+  /**
+   * The token for the next set of results. Use the value returned in the previous response in the next request to retrieve the next set of
+   * results.
+   *
+   * @public
+   */
+  NextToken?: string | undefined;
+
+  /**
+   * The maximum number of results to return per page. The default MaxResult size is 100.
+   *
+   * @public
+   */
+  MaxResults?: number | undefined;
+}
+
+/**
+ * Contains summary information about a routing profile queue.
+ *
+ * @public
+ */
+export interface RoutingProfileQueueConfigSummary {
+  /**
+   * The identifier for the queue.
+   *
+   * @public
+   */
+  QueueId: string | undefined;
+
+  /**
+   * The Amazon Resource Name (ARN) of the queue.
+   *
+   * @public
+   */
+  QueueArn: string | undefined;
+
+  /**
+   * The name of the queue.
+   *
+   * @public
+   */
+  QueueName: string | undefined;
+
+  /**
+   * The order in which contacts are to be handled for the queue. For more information, see [Queues: priority and
+   * delay](https://docs.aws.amazon.com/connect/latest/adminguide/concepts-routing-profiles-priority.html).
+   *
+   * @public
+   */
+  Priority: number | undefined;
+
+  /**
+   * The delay, in seconds, that a contact should be in the queue before they are routed to an available agent. For more information, see
+   * [Queues: priority and delay](https://docs.aws.amazon.com/connect/latest/adminguide/concepts-routing-profiles-priority.html) in
+   * the *Connect Customer Administrator Guide*.
+   *
+   * @public
+   */
+  Delay: number | undefined;
+
+  /**
+   * The channels this queue supports.
+   *
+   * @public
+   */
+  Channel: Channel | undefined;
+}
+
+/**
+ * @public
+ */
+export interface ListRoutingProfileQueuesResponse {
+  /**
+   * If there are additional results, this is the token for the next set of results.
+   *
+   * @public
+   */
+  NextToken?: string | undefined;
+
+  /**
+   * Information about the routing profiles.
+   *
+   * @public
+   */
+  RoutingProfileQueueConfigSummaryList?: RoutingProfileQueueConfigSummary[] | undefined;
+
+  /**
+   * The timestamp when this resource was last modified.
+   *
+   * @public
+   */
+  LastModifiedTime?: Date | undefined;
+
+  /**
+   * The Amazon Web Services Region where this resource was last modified.
+   *
+   * @public
+   */
+  LastModifiedRegion?: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface ListRoutingProfilesRequest {
+  /**
+   * The identifier of the Connect Customer instance. You can [find the instance
+   * ID](https://docs.aws.amazon.com/connect/latest/adminguide/find-instance-arn.html) in the Amazon Resource Name (ARN) of the instance.
+   *
+   * @public
+   */
+  InstanceId: string | undefined;
+
+  /**
+   * The token for the next set of results. Use the value returned in the previous response in the next request to retrieve the next set of
+   * results.
+   *
+   * @public
+   */
+  NextToken?: string | undefined;
+
+  /**
+   * The maximum number of results to return per page. The default MaxResult size is 100.
+   *
+   * @public
+   */
+  MaxResults?: number | undefined;
+}
+
+/**
+ * Contains summary information about a routing profile.
+ *
+ * @public
+ */
+export interface RoutingProfileSummary {
+  /**
+   * The identifier of the routing profile.
+   *
+   * @public
+   */
+  Id?: string | undefined;
+
+  /**
+   * The Amazon Resource Name (ARN) of the routing profile.
+   *
+   * @public
+   */
+  Arn?: string | undefined;
+
+  /**
+   * The name of the routing profile.
+   *
+   * @public
+   */
+  Name?: string | undefined;
+
+  /**
+   * The timestamp when this resource was last modified.
+   *
+   * @public
+   */
+  LastModifiedTime?: Date | undefined;
+
+  /**
+   * The Amazon Web Services Region where this resource was last modified.
+   *
+   * @public
+   */
+  LastModifiedRegion?: string | undefined;
+}
 
 /**
  * @public
@@ -8718,181 +8973,3 @@ export interface UpdateAgentStatusRequest {
  * @public
  */
 export interface UpdateAnalyticsDashboardContentResponse {}
-
-/**
- * @public
- */
-export interface UpdateAnalyticsDashboardMetadataRequest {
-  /**
-   * The identifier of the Connect Customer instance. You can [find the instance
-   * ID](https://docs.aws.amazon.com/connect/latest/adminguide/find-instance-arn.html) in the Amazon Resource Name (ARN) of the instance.
-   *
-   * @public
-   */
-  InstanceId: string | undefined;
-
-  /**
-   * The identifier of the dashboard to update.
-   *
-   * @public
-   */
-  DashboardId: string | undefined;
-
-  /**
-   * The updated name of the dashboard.
-   *
-   * @public
-   */
-  Name?: string | undefined;
-
-  /**
-   * The updated description of the dashboard.
-   *
-   * @public
-   */
-  Description?: string | undefined;
-
-  /**
-   * The updated status of the dashboard. Valid values: `PUBLISHED` | `SAVED`.
-   *
-   * @public
-   */
-  Status?: AnalyticsDashboardStatus | undefined;
-
-  /**
-   * The updated identifier of the owner of the dashboard.
-   *
-   * @public
-   */
-  OwnerId?: string | undefined;
-}
-
-/**
- * @public
- */
-export interface UpdateAnalyticsDashboardMetadataResponse {}
-
-/**
- * @public
- */
-export interface UpdateAnalyticsWidgetContentResponse {}
-
-/**
- * @public
- */
-export interface UpdateAnalyticsWidgetMetadataRequest {
-  /**
-   * The identifier of the Connect Customer instance. You can [find the instance
-   * ID](https://docs.aws.amazon.com/connect/latest/adminguide/find-instance-arn.html) in the Amazon Resource Name (ARN) of the instance.
-   *
-   * @public
-   */
-  InstanceId: string | undefined;
-
-  /**
-   * The identifier of the widget to update.
-   *
-   * @public
-   */
-  WidgetId: string | undefined;
-
-  /**
-   * The updated name of the widget.
-   *
-   * @public
-   */
-  Name?: string | undefined;
-
-  /**
-   * The updated description of the widget.
-   *
-   * @public
-   */
-  Description?: string | undefined;
-
-  /**
-   * The updated status of the widget. Valid values: `PUBLISHED` | `SAVED`.
-   *
-   * @public
-   */
-  Status?: AnalyticsWidgetStatus | undefined;
-}
-
-/**
- * @public
- */
-export interface UpdateAnalyticsWidgetMetadataResponse {}
-
-/**
- * @public
- */
-export interface UpdateAttachedFilesConfigurationRequest {
-  /**
-   * The identifier of the Connect Customer instance. You can [find the instance
-   * ID](https://docs.aws.amazon.com/connect/latest/adminguide/find-instance-arn.html) in the Amazon Resource Name (ARN) of the instance.
-   *
-   * @public
-   */
-  InstanceId: string | undefined;
-
-  /**
-   * The scope of the attachment. Valid values are `EMAIL`, `CHAT`, `CASE`, and `TASK`.
-   *
-   * @public
-   */
-  AttachmentScope: AttachmentScope | undefined;
-
-  /**
-   * The maximum size limit for attached files in bytes. The minimum value is 1 and the maximum value is 104857600 (100 MB).
-   *
-   * @public
-   */
-  MaximumSizeLimitInBytes?: number | undefined;
-
-  /**
-   * The configuration for allowed file extensions.
-   *
-   * @public
-   */
-  ExtensionConfiguration?: ExtensionConfiguration | undefined;
-}
-
-/**
- * @public
- */
-export interface UpdateAttachedFilesConfigurationResponse {
-  /**
-   * The identifier of the Connect Customer instance.
-   *
-   * @public
-   */
-  InstanceId: string | undefined;
-
-  /**
-   * The scope of the attachment.
-   *
-   * @public
-   */
-  AttachmentScope: AttachmentScope | undefined;
-
-  /**
-   * The maximum size limit for attached files in bytes.
-   *
-   * @public
-   */
-  MaximumSizeLimitInBytes?: number | undefined;
-
-  /**
-   * The configuration for allowed file extensions.
-   *
-   * @public
-   */
-  ExtensionConfiguration?: ExtensionConfiguration | undefined;
-
-  /**
-   * The timestamp when the configuration was last modified.
-   *
-   * @public
-   */
-  LastModifiedTime?: Date | undefined;
-}

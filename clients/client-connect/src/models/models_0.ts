@@ -18,8 +18,6 @@ import type {
   AttachedFileInvalidRequestExceptionReason,
   AttachedFileServiceQuotaExceededExceptionReason,
   AuthCodeEntityType,
-  AutoEvaluationParticipantSelectionMode,
-  AutoEvaluationParticipantType,
   BehaviorType,
   Channel,
   ChannelWorkloadBehaviorType,
@@ -51,6 +49,7 @@ import type {
   EvaluationFormScoringMode,
   EvaluationFormScoringStatus,
   EvaluationReviewNotificationRecipientType,
+  EventPosition,
   FailureReasonCode,
   FileStatusType,
   FileUseCaseType,
@@ -69,8 +68,6 @@ import type {
   MetricUnit,
   MultiSelectQuestionRuleCategoryAutomationCondition,
   NotFoundBehaviorType,
-  NotificationContentType,
-  NotificationDeliveryType,
   NumericQuestionPropertyAutomationLabel,
   OutboundStrategyType,
   OverrideDays,
@@ -83,6 +80,7 @@ import type {
   ReferenceStatus,
   ReferenceType,
   RehydrationType,
+  RelationshipCardinality,
   ScreenShareCapability,
   SingleSelectQuestionRuleCategoryAutomationCondition,
   SlaAssignmentType,
@@ -1112,6 +1110,51 @@ export interface AgentStatusSummary {
    * @public
    */
   LastModifiedRegion?: string | undefined;
+}
+
+/**
+ * A named aggregate computed over the rows of a related event source.
+ *
+ * @public
+ */
+export interface EventAggregate {
+  /**
+   * The name of the AWS-managed metric on the related event source to aggregate, specified without an `Alias` prefix. `Stat` must be one of
+   * the metric's `SupportedStats`.
+   *
+   * @public
+   */
+  MetricName: string | undefined;
+
+  /**
+   * The alias for the aggregated value, which must be unique within this related event source. The aggregated value is exposed as a named
+   * attribute qualified by the related event source's `Alias`, for example `<SourceAlias>.<Alias>`.
+   *
+   * @public
+   */
+  Alias: string | undefined;
+
+  /**
+   * The aggregate statistic to apply. Valid values: `SUM` | `AVG` | `MIN` | `MAX`.
+   *
+   * @public
+   */
+  Stat: string | undefined;
+}
+
+/**
+ * A cardinality reduction that reduces the related rows to a single row of named aggregate values.
+ *
+ * @public
+ */
+export interface AggregateReduction {
+  /**
+   * The aggregates computed over the related rows. Beyond `$EXISTS`, the metric can read only the aliases defined here from the related
+   * event source. Each `Alias` must be unique within the list.
+   *
+   * @public
+   */
+  Aggregates: EventAggregate[] | undefined;
 }
 
 /**
@@ -3979,7 +4022,7 @@ export interface CreateAgentStatusResponse {
  */
 export interface AnalyticsBooleanFilterCondition {
   /**
-   * The filter key.
+   * The filter key. Valid values: `Q_CONNECT_ENABLED`.
    *
    * @public
    */
@@ -4001,6 +4044,9 @@ export interface AnalyticsBooleanFilterCondition {
 export interface AnalyticsMetricFilterCondition {
   /**
    * The alias of the metric.
+   *
+   * Valid metrics for filtering include: `CURRENT_ACTIVE_SLOTS` | `CURRENT_AGENT_ADHERENCE_STATUS_DURATION` |
+   * `CURRENT_AGENT_SCHEDULE_ADHERENCE` | `CURRENT_SLOTS_ACTIVE`.
    *
    * @public
    */
@@ -4028,7 +4074,7 @@ export interface AnalyticsMetricFilterCondition {
  */
 export interface AnalyticsNumberFilterCondition {
   /**
-   * The filter key.
+   * The filter key. Valid values are a predefined attribute key, followed by a double colon and a value. An example is `Language::English`.
    *
    * @public
    */
@@ -4049,7 +4095,7 @@ export interface AnalyticsNumberFilterCondition {
   Values: number[] | undefined;
 
   /**
-   * The type of the filter key.
+   * The type of the filter key. Valid values: `PROFICIENCY`.
    *
    * @public
    */
@@ -4072,6 +4118,20 @@ export interface AnalyticsStringFilterCondition {
   /**
    * The filter key.
    *
+   * Valid filter keys: `AGENT` | `AGENT_STATUS` | `AI_AGENT_NAME` | `AI_AGENT_TYPE` | `AI_PROMPT_TYPE` | `AI_TOOL_NAME` | `AI_USE_CASE` |
+   * `AGENT_HIERARCHY_LEVEL_ONE` | `AGENT_HIERARCHY_LEVEL_TWO` | `AGENT_HIERARCHY_LEVEL_THREE` | `AGENT_HIERARCHY_LEVEL_FOUR` |
+   * `AGENT_HIERARCHY_LEVEL_FIVE` | `ASSIGNED_USER` | `BOT_ID` | `BOT_LOCALE` | `BOT_VERSION` | `CAMPAIGN` |
+   * `CAMPAIGN_DELIVERY_EVENT_TYPE` | `CASE_STATUS` | `CASE_TEMPLATE_ARN` | `CHANNEL` | `CONTACT_CATEGORY` | `CONTACT_STATE` |
+   * `contact/segmentAttributes/connect:Subtype` | `contact/segmentAttributes/connect:ValidationTestType` |
+   * `contact/segmentAttributes/connect:WorkloadType` | `CURRENT_AGENT_ADHERENCE_STATUS` | `CURRENT_AGENT_SCHEDULED_ACTIVITY` |
+   * `DELIVERY_DISPOSITION` | `EMAIL_ADDRESS` | `EVALUATED_PARTICIPANT_ID` | `EVALUATED_PARTICIPANT_TYPE` | `EVALUATION_FORM` |
+   * `EVALUATION_QUESTION` | `EVALUATION_SECTION` | `EVALUATION_SOURCE` | `EVALUATOR_ID` | `FLOW_TYPE` | `FLOWS_MODULE_RESOURCE_ID` |
+   * `FLOWS_RESOURCE_ID` | `INITIATING_FLOW` | `LAST_UPDATED_USER` | `LIFETIME_VALUE` | `PERFORMED_BY_USER_ARN` | `QUEUE` |
+   * `REPEAT_CALLER` | `ROUTING_PROFILE` | `ROUTING_STEP_EXPRESSION` | `SLA_NAME` | `SLA_STATUS` | `TELEPHONE_NUMBER` | `TEST_CASE` |
+   * `TEST_CASE_EXECUTION_RESULT` |
+   *
+   * Other valid values include user defined predefined attribute keys that have been enabled to be used for analytics.
+   *
    * @public
    */
   Key: string | undefined;
@@ -4091,7 +4151,7 @@ export interface AnalyticsStringFilterCondition {
   Values?: string[] | undefined;
 
   /**
-   * The type of the filter key.
+   * The type of the filter key. Valid values: `PROFICIENCY`.
    *
    * @public
    */
@@ -4127,6 +4187,9 @@ export interface AnalyticsTagFilterValue {
 export interface AnalyticsTagFilterCondition {
   /**
    * The resource type that the tags belong to.
+   *
+   * Valid resource types: `AGENT` | `CONTACT_CATEGORY` | `EVALUATION_FORM` | `EVALUATOR_ID` | `FLOWS_RESOURCE_ID` |
+   * `FLOWS_MODULE_RESOURCE_ID` | `INITIATING_FLOW` | `QUEUE` | `ROUTING_PROFILE` | `TEST_CASE` |
    *
    * @public
    */
@@ -7194,7 +7257,18 @@ export interface MetricFilterStringCondition {
  */
 export interface MetricFilter {
   /**
-   * The key identifying the field to filter on.
+   * The key identifying the field to filter on. Without `RelatedEventSources`, use a filter key that the component's metric supports. When
+   * the metric has `RelatedEventSources`, use one of these forms:
+   *
+   * - To filter on an attribute of the primary event source, use a filter key that the component's metric supports. These filters are
+   *   supported only when `PrimaryEventSource` is `contact_record`.
+   * - `<Alias>.<attribute>` filters on an attribute of a related event source that has a `TO_ONE` relationship or uses
+   *   `SingleEventSelection`.
+   * - `<Alias>.<aggregateAlias>` filters on an aggregate `Alias` of a related event source that uses `AggregateReduction`. Use a
+   *   `NumberCondition`.
+   * - `<Alias>.$COUNT` filters on the number of related rows. Use a `NumberCondition`. The related event source must have a `TO_MANY`
+   *   relationship and no `RelationshipCardinalityReduction`.
+   * - `<Alias>.$EXISTS` filters on whether any related row exists. Use a `BooleanCondition`.
    *
    * @public
    */
@@ -7244,7 +7318,16 @@ export interface CalculationComponent {
 
   /**
    * The name of an AWS-managed metric used in this calculation component (for example, `CONTACTS_HANDLED`). Mutually exclusive with
-   * `MetricId`.
+   * `MetricId`. When the metric has `RelatedEventSources`, every component must use `MetricName`, not `MetricId`, in one of these forms:
+   *
+   * - The name of an AWS-managed metric of the primary event source, such as `FLOW_DURATION_MS`, reads that metric.
+   * - `<Alias>.<metric>` reads an AWS-managed metric of a related event source that has a `TO_ONE` relationship or uses
+   *   `SingleEventSelection`, for example `CONTACT.CONTACTS_HANDLED`.
+   * - `<Alias>.<aggregateAlias>` reads an aggregate `Alias` of a related event source that uses `AggregateReduction`.
+   * - `<Alias>.$COUNT` returns the number of related rows of a related event source that has a `TO_MANY` relationship and no
+   *   `RelationshipCardinalityReduction`.
+   *
+   * A bare `$COUNT` isn't supported. `<Alias>.$EXISTS` is valid only as a metric filter key, not as a component.
    *
    * @public
    */
@@ -7281,9 +7364,250 @@ export interface MetricCalculation {
   /**
    * The formula expression that defines how the metric is calculated. Uses component aliases (for example, `100 * SUM(M1) / SUM(M2)`).
    *
+   * When the metric has `RelatedEventSources`, the formula must follow these rules:
+   *
+   * - Wrap every component in a statistic, for example `SUM(M1)`.
+   * - Use every declared component.
+   * - Comparisons aren't allowed inside a statistic.
+   * - `COUNT` and `DISTINCT_COUNT` take exactly one component.
+   * - A statistic applies to a component or an arithmetic expression of components. Don't wrap a single component in extra parentheses, for
+   *   example use `SUM(M1)`, not `SUM((M1))`.
+   *
    * @public
    */
   Calculation: string | undefined;
+}
+
+/**
+ * A condition applied to an attribute of a related event source.
+ *
+ * @public
+ */
+export type RelatedEventSourceAttributeCondition =
+  | RelatedEventSourceAttributeCondition.BooleanConditionMember
+  | RelatedEventSourceAttributeCondition.NumberConditionMember
+  | RelatedEventSourceAttributeCondition.StringConditionMember
+  | RelatedEventSourceAttributeCondition.$UnknownMember;
+
+/**
+ * @public
+ */
+export namespace RelatedEventSourceAttributeCondition {
+  /**
+   * A numeric comparison condition.
+   *
+   * @public
+   */
+  export interface NumberConditionMember {
+    NumberCondition: MetricFilterNumberCondition;
+    StringCondition?: never;
+    BooleanCondition?: never;
+    $unknown?: never;
+  }
+
+  /**
+   * A string comparison condition.
+   *
+   * @public
+   */
+  export interface StringConditionMember {
+    NumberCondition?: never;
+    StringCondition: MetricFilterStringCondition;
+    BooleanCondition?: never;
+    $unknown?: never;
+  }
+
+  /**
+   * A boolean comparison condition.
+   *
+   * @public
+   */
+  export interface BooleanConditionMember {
+    NumberCondition?: never;
+    StringCondition?: never;
+    BooleanCondition: MetricFilterBooleanCondition;
+    $unknown?: never;
+  }
+
+  /**
+   * @public
+   */
+  export interface $UnknownMember {
+    NumberCondition?: never;
+    StringCondition?: never;
+    BooleanCondition?: never;
+    $unknown: [string, any];
+  }
+
+  /**
+   * @deprecated unused in schema-serde mode.
+   *
+   */
+  export interface Visitor<T> {
+    NumberCondition: (value: MetricFilterNumberCondition) => T;
+    StringCondition: (value: MetricFilterStringCondition) => T;
+    BooleanCondition: (value: MetricFilterBooleanCondition) => T;
+    _: (name: string, value: any) => T;
+  }
+}
+
+/**
+ * A condition on an attribute of a related event source. Conditions determine which related rows belong to each row of the primary event
+ * source.
+ *
+ * @public
+ */
+export interface RelatedEventSourceCondition {
+  /**
+   * An attribute of the related event source, specified without an `Alias` prefix.
+   *
+   * @public
+   */
+  Attribute: string | undefined;
+
+  /**
+   * The condition that the attribute's value must meet.
+   *
+   * @public
+   */
+  Condition: RelatedEventSourceAttributeCondition | undefined;
+}
+
+/**
+ * A cardinality reduction that keeps a single related row, chosen by its position.
+ *
+ * @public
+ */
+export interface SingleEventSelection {
+  /**
+   * The position of the related row to keep, in ascending order of `PositionAttribute`. Valid values: `FIRST` | `LAST`.
+   *
+   * @public
+   */
+  SelectedPosition: EventPosition | undefined;
+
+  /**
+   * The attribute that orders the rows of the related event source. Omit this field, or specify the related event source's default
+   * timestamp attribute. If you omit it, the rows are ordered by that default timestamp.
+   *
+   * @public
+   */
+  PositionAttribute?: string | undefined;
+}
+
+/**
+ * How the metric reduces a `TO_MANY` related event source to a single value for each row of the primary event source.
+ *
+ * @public
+ */
+export type RelationshipCardinalityReduction =
+  | RelationshipCardinalityReduction.AggregateReductionMember
+  | RelationshipCardinalityReduction.SingleEventSelectionMember
+  | RelationshipCardinalityReduction.$UnknownMember;
+
+/**
+ * @public
+ */
+export namespace RelationshipCardinalityReduction {
+  /**
+   * Keep a single related row, chosen by its position.
+   *
+   * @public
+   */
+  export interface SingleEventSelectionMember {
+    SingleEventSelection: SingleEventSelection;
+    AggregateReduction?: never;
+    $unknown?: never;
+  }
+
+  /**
+   * Reduce the related rows to a single row of named aggregate values.
+   *
+   * @public
+   */
+  export interface AggregateReductionMember {
+    SingleEventSelection?: never;
+    AggregateReduction: AggregateReduction;
+    $unknown?: never;
+  }
+
+  /**
+   * @public
+   */
+  export interface $UnknownMember {
+    SingleEventSelection?: never;
+    AggregateReduction?: never;
+    $unknown: [string, any];
+  }
+
+  /**
+   * @deprecated unused in schema-serde mode.
+   *
+   */
+  export interface Visitor<T> {
+    SingleEventSelection: (value: SingleEventSelection) => T;
+    AggregateReduction: (value: AggregateReduction) => T;
+    _: (name: string, value: any) => T;
+  }
+}
+
+/**
+ * An event source that the metric joins onto its primary event source, or onto another related event source, to add attributes to the
+ * metric. Calculation components and metric filters read these attributes, qualified by the related event source's `Alias`.
+ *
+ * @public
+ */
+export interface RelatedEventSource {
+  /**
+   * The identifier for this related event source. This value qualifies the attributes contributed by the source, so it must be unique
+   * within the metric definition and distinct from the attribute names of the primary event source. Later related event sources can refer
+   * to this source by setting their `ParentAlias` to this value.
+   *
+   * @public
+   */
+  Alias: string | undefined;
+
+  /**
+   * The `Alias` of an earlier related event source to join from. If omitted, the source is joined onto the metric's primary event source.
+   *
+   * @public
+   */
+  ParentAlias?: string | undefined;
+
+  /**
+   * The relationship that joins this related event source. For example, `FLOW_EVENT.CONTACT` joins a flow event to its contact. Valid
+   * values: `CONTACT.EVALUATIONS`, `CONTACT.FLOW_EVENTS`, `EVALUATION.CONTACT`, and `FLOW_EVENT.CONTACT`. The relationship starts from the
+   * primary event source, or from the parent related event source if you provide `ParentAlias`. Several related event sources can use the
+   * same relationship, and each one is joined separately under its own `Alias`.
+   *
+   * @public
+   */
+  Relationship: string | undefined;
+
+  /**
+   * The cardinality of the relationship, derived from `Relationship`. Amazon Connect returns this value in responses and ignores it if you
+   * provide it in a request. Valid values: `TO_ONE` | `TO_MANY`.
+   *
+   * @public
+   */
+  RelationshipCardinality?: RelationshipCardinality | undefined;
+
+  /**
+   * The conditions on the related event source's attributes that determine which related rows belong to each row of the primary event
+   * source.
+   *
+   * @public
+   */
+  Conditions?: RelatedEventSourceCondition[] | undefined;
+
+  /**
+   * How the metric reduces the related rows to a single value for each row of the primary event source. You can't provide this field for a
+   * `TO_ONE` relationship. It is optional for a `TO_MANY` relationship. If you don't provide it, the metric can read only `<Alias>.$COUNT`
+   * and `<Alias>.$EXISTS` from the related event source.
+   *
+   * @public
+   */
+  RelationshipCardinalityReduction?: RelationshipCardinalityReduction | undefined;
 }
 
 /**
@@ -7326,6 +7650,26 @@ export interface CreateMetricRequest {
    * @public
    */
   Status?: MetricStatus | undefined;
+
+  /**
+   * The related event sources that the metric joins onto its primary event source. Each related event source adds data to the metric.
+   * Calculation components and metric filters refer to that data with the related event source's `Alias` as a prefix. A metric can use at
+   * most three related event sources, and each related event source can be at most two relationships away from the primary event source. If
+   * you omit this field, the metric uses only its primary event source. When you provide related event sources, each calculation component
+   * must name its metric with `MetricName`, not `MetricId`.
+   *
+   * @public
+   */
+  RelatedEventSources?: RelatedEventSource[] | undefined;
+
+  /**
+   * The event source whose rows the metric computes values for. Valid values: `contact_record`, `contact_evaluation_record`, and
+   * `contact_flow_events`. You must provide it if `RelatedEventSources` is non-empty, and you can't provide it otherwise. If you omit it,
+   * Amazon Connect infers the primary event source from the first calculation component.
+   *
+   * @public
+   */
+  PrimaryEventSource?: string | undefined;
 
   /**
    * A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If not provided, the Amazon Web Services
@@ -8655,224 +8999,4 @@ export interface ExtractInformationActionDefinition {
    * @public
    */
   RulesExtractionDefinitions: RulesExtractionDefinitionIdentifier[] | undefined;
-}
-
-/**
- * The type of notification recipient.
- *
- * @public
- */
-export interface NotificationRecipientType {
-  /**
-   * The tags used to organize, track, or control access for this resource. For example, \{ "Tags": \{"key1":"value1", "key2":"value2"\} \}.
-   * Connect Customer users with the specified tags will be notified.
-   *
-   * @public
-   */
-  UserTags?: Record<string, string> | undefined;
-
-  /**
-   * A list of user IDs. Supports variable injection of `$.ContactLens.ContactEvaluation.Agent.AgentId` for `OnContactEvaluationSubmit`
-   * event source.
-   *
-   * @public
-   */
-  UserIds?: string[] | undefined;
-}
-
-/**
- * Information about the send in-app notification action.
- *
- * @public
- */
-export interface SendInAppNotificationActionDefinition {
-  /**
-   * Notification content. Supports variable injection. For more information, see [JSONPath
-   * reference](https://docs.aws.amazon.com/connect/latest/adminguide/contact-lens-variable-injection.html) in the *Connect Customer
-   * Administrators Guide*.
-   *
-   * @public
-   */
-  Content: Partial<Record<LocaleCode, string>> | undefined;
-
-  /**
-   * Notification recipient.
-   *
-   * @public
-   */
-  Recipient: NotificationRecipientType | undefined;
-
-  /**
-   * Recipients to exclude from notification.
-   *
-   * @public
-   */
-  Exclusion?: NotificationRecipientType | undefined;
-
-  /**
-   * Notification priority.
-   *
-   * @public
-   */
-  Priority?: ConfigurableNotificationPriority | undefined;
-}
-
-/**
- * Information about the send notification action.
- *
- * @public
- */
-export interface SendNotificationActionDefinition {
-  /**
-   * Notification delivery method.
-   *
-   * @public
-   */
-  DeliveryMethod: NotificationDeliveryType | undefined;
-
-  /**
-   * The subject of the email if the delivery method is `EMAIL`. Supports variable injection. For more information, see [JSONPath
-   * reference](https://docs.aws.amazon.com/connect/latest/adminguide/contact-lens-variable-injection.html) in the *Connect Customer
-   * Administrators Guide*.
-   *
-   * @public
-   */
-  Subject?: string | undefined;
-
-  /**
-   * Notification content. Supports variable injection. For more information, see [JSONPath
-   * reference](https://docs.aws.amazon.com/connect/latest/adminguide/contact-lens-variable-injection.html) in the *Connect Customer
-   * Administrators Guide*.
-   *
-   * @public
-   */
-  Content: string | undefined;
-
-  /**
-   * Content type format.
-   *
-   * @public
-   */
-  ContentType: NotificationContentType | undefined;
-
-  /**
-   * Notification recipient.
-   *
-   * @public
-   */
-  Recipient: NotificationRecipientType | undefined;
-
-  /**
-   * Recipients to exclude from notification.
-   *
-   * @public
-   */
-  Exclusion?: NotificationRecipientType | undefined;
-}
-
-/**
- * Specifies which automated participants in a contact to evaluate with an automated evaluation.
- *
- * @public
- */
-export interface AutoEvaluationParticipantSelection {
-  /**
-   * The type of automated participant to evaluate. If the evaluation form specifies an automated participant role, this value must match
-   * it.
-   *
-   * @public
-   */
-  ParticipantType: AutoEvaluationParticipantType | undefined;
-
-  /**
-   * Whether to evaluate all participants of the specified type in the contact (`ALL`) or only the participants listed in
-   * `ParticipantIdentifiers` (`SPECIFIC`).
-   *
-   * @public
-   */
-  SelectionMode: AutoEvaluationParticipantSelectionMode | undefined;
-
-  /**
-   * The identifiers of the participants to evaluate. Each entry can be a resource ID or an ARN of an AI agent or an Amazon Lex bot alias;
-   * version qualifiers are ignored. This field is required when `SelectionMode` is `SPECIFIC`, and is not supported when `SelectionMode` is
-   * `ALL`.
-   *
-   * @public
-   */
-  ParticipantIdentifiers?: string[] | undefined;
-}
-
-/**
- * Information about the submit automated evaluation action.
- *
- * @public
- */
-export interface SubmitAutoEvaluationActionDefinition {
-  /**
-   * The identifier of the auto-evaluation enabled form.
-   *
-   * @public
-   */
-  EvaluationFormId: string | undefined;
-
-  /**
-   * The automated participants in the contact to evaluate. Amazon Connect submits one evaluation for each selected participant. This field
-   * is required when `TriggerEventSource` is `OnAIAgentLogAvailable`, and is not supported for any other event source.
-   *
-   * @public
-   */
-  ParticipantSelection?: AutoEvaluationParticipantSelection | undefined;
-}
-
-/**
- * Information about the task action.
- *
- * @public
- */
-export interface TaskActionDefinition {
-  /**
-   * The name. Supports variable injection. For more information, see [JSONPath
-   * reference](https://docs.aws.amazon.com/connect/latest/adminguide/contact-lens-variable-injection.html) in the *Connect Customer
-   * Administrators Guide*.
-   *
-   * @public
-   */
-  Name: string | undefined;
-
-  /**
-   * The description. Supports variable injection. For more information, see [JSONPath
-   * reference](https://docs.aws.amazon.com/connect/latest/adminguide/contact-lens-variable-injection.html) in the *Connect Customer
-   * Administrators Guide*.
-   *
-   * @public
-   */
-  Description?: string | undefined;
-
-  /**
-   * The identifier of the flow.
-   *
-   * @public
-   */
-  ContactFlowId: string | undefined;
-
-  /**
-   * Information about the reference when the `referenceType` is `URL`. Otherwise, null. (Supports variable injection in the `Value` field.)
-   *
-   * @public
-   */
-  References?: Record<string, Reference> | undefined;
-}
-
-/**
- * The `UpdateCase` action definition.
- *
- * @public
- */
-export interface UpdateCaseActionDefinition {
-  /**
-   * An array of objects with `Field ID` and Value data.
-   *
-   * @public
-   */
-  Fields: FieldValue[] | undefined;
 }
