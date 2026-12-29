@@ -90,6 +90,7 @@ export interface CreateGatewayTargetCommandOutput extends CreateGatewayTargetRes
  *             },
  *           ],
  *         },
+ *         propagatedHeadersEncoding: "JSON_NESTED" || "JSON_STRING",
  *       },
  *       mcpServer: { // McpServerTargetConfiguration
  *         endpoint: "STRING_VALUE", // required
@@ -360,6 +361,7 @@ export interface CreateGatewayTargetCommandOutput extends CreateGatewayTargetRes
  * //             },
  * //           ],
  * //         },
+ * //         propagatedHeadersEncoding: "JSON_NESTED" || "JSON_STRING",
  * //       },
  * //       mcpServer: { // McpServerTargetConfiguration
  * //         endpoint: "STRING_VALUE", // required

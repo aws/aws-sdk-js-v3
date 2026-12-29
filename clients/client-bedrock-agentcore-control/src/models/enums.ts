@@ -1078,6 +1078,28 @@ export type RestApiMethod = (typeof RestApiMethod)[keyof typeof RestApiMethod];
  * @public
  * @enum
  */
+export const PropagatedHeadersEncoding = {
+  /**
+   * The gateway adds each propagated header and query parameter field to the context object as a nested JSON object. This is the default.
+   * Dynamically typed runtimes, such as Python, can use this value or `JSON_STRING`.
+   */
+  JSON_NESTED: "JSON_NESTED",
+  /**
+   * The gateway adds each propagated header and query parameter field to the context object as a string that contains the serialized JSON
+   * object, so the gateway sends every value in the context object as a string. Use this value with strongly typed runtimes, such as the
+   * Java managed runtime.
+   */
+  JSON_STRING: "JSON_STRING",
+} as const;
+/**
+ * @public
+ */
+export type PropagatedHeadersEncoding = (typeof PropagatedHeadersEncoding)[keyof typeof PropagatedHeadersEncoding];
+
+/**
+ * @public
+ * @enum
+ */
 export const SchemaType = {
   ARRAY: "array",
   BOOLEAN: "boolean",

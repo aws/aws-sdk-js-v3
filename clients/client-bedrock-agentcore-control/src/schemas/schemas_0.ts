@@ -1698,6 +1698,7 @@ const _pGAI = "policyGenerationAssetId";
 const _pGAo = "policyGenerationAssets";
 const _pGI = "policyGenerationId";
 const _pGo = "policyGeneration";
+const _pHE = "propagatedHeadersEncoding";
 const _pI = "profileId";
 const _pIPC = "policyInformationProviderConfiguration";
 const _pIo = "policyId";
@@ -4542,8 +4543,8 @@ export var MCPGatewayConfiguration$: StaticStructureSchema = [3, n0, _MCPGC,
 ];
 export var McpLambdaTargetConfiguration$: StaticStructureSchema = [3, n0, _MLTC,
   0,
-  [_lA, _tSo],
-  [0, [() => ToolSchema$, 0]], 2
+  [_lA, _tSo, _pHE],
+  [0, [() => ToolSchema$, 0], 0], 2
 ];
 export var McpServerTargetConfiguration$: StaticStructureSchema = [3, n0, _MSTC,
   0,

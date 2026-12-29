@@ -629,6 +629,7 @@ export type {
   PolicyValidationMode,
   PrincipalMatchOperator,
   PrivilegeMode,
+  PropagatedHeadersEncoding,
   Provider,
   RecordExpiryAction,
   RegistryAuthorizerType,

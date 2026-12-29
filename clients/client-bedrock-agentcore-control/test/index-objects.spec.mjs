@@ -1040,6 +1040,7 @@ import {
   PrivateKeyJwtConfig$,
   PrivateKeySource$,
   PrivilegeMode,
+  PropagatedHeadersEncoding,
   ProtocolConfiguration$,
   Provider,
   ProviderPrefix$,
@@ -2655,6 +2656,7 @@ assert(typeof PolicyStatus === "object");
 assert(typeof PolicyValidationMode === "object");
 assert(typeof PrincipalMatchOperator === "object");
 assert(typeof PrivilegeMode === "object");
+assert(typeof PropagatedHeadersEncoding === "object");
 assert(typeof Provider === "object");
 assert(typeof RecordExpiryAction === "object");
 assert(typeof RegistryAuthorizerType === "object");

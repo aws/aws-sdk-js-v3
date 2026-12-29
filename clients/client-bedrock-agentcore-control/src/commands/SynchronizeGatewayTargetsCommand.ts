@@ -113,6 +113,7 @@ export interface SynchronizeGatewayTargetsCommandOutput extends SynchronizeGatew
  * //                 },
  * //               ],
  * //             },
+ * //             propagatedHeadersEncoding: "JSON_NESTED" || "JSON_STRING",
  * //           },
  * //           mcpServer: { // McpServerTargetConfiguration
  * //             endpoint: "STRING_VALUE", // required

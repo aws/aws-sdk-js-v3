@@ -103,6 +103,7 @@ export interface GetGatewayTargetCommandOutput extends GetGatewayTargetResponse,
  * //             },
  * //           ],
  * //         },
+ * //         propagatedHeadersEncoding: "JSON_NESTED" || "JSON_STRING",
  * //       },
  * //       mcpServer: { // McpServerTargetConfiguration
  * //         endpoint: "STRING_VALUE", // required
