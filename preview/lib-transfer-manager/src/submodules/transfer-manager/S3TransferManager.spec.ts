@@ -3388,10 +3388,24 @@ describe("S3TransferManager Unit Tests", () => {
         expect(logger.warn).toHaveBeenCalledWith("useODirect is ignored without worker threads.");
       });
 
+      it("warns for PART downloads", () => {
+        const logger = createLogger();
+
+        new S3TransferManager({ useODirect: true, workerThreadCount: 5, multipartDownloadType: "PART", logger });
+
+        expect(logger.warn).toHaveBeenCalledWith("useODirect only applies to RANGE downloads.");
+      });
+
       it("warns when targetPartSizeBytes isn't a multiple of 4096", () => {
         const logger = createLogger();
 
-        new S3TransferManager({ useODirect: true, workerThreadCount: 5, targetPartSizeBytes: 8 * MiB + 1, logger });
+        new S3TransferManager({
+          useODirect: true,
+          workerThreadCount: 5,
+          multipartDownloadType: "RANGE",
+          targetPartSizeBytes: 8 * MiB + 1,
+          logger,
+        });
 
         expect(logger.warn).toHaveBeenCalledWith("useODirect needs targetPartSizeBytes to be a multiple of 4096.");
       });
@@ -3400,7 +3414,7 @@ describe("S3TransferManager Unit Tests", () => {
         it(`doesn't warn with useODirect ${useODirect} and valid settings`, () => {
           const logger = createLogger();
 
-          new S3TransferManager({ useODirect, workerThreadCount: 5, logger });
+          new S3TransferManager({ useODirect, workerThreadCount: 5, multipartDownloadType: "RANGE", logger });
 
           expect(logger.warn).not.toHaveBeenCalled();
         });
@@ -3451,6 +3465,7 @@ describe("S3TransferManager Unit Tests", () => {
           s3: client,
           workerThreadCount: 5,
           targetPartSizeBytes: partSize,
+          logger: { trace() {}, debug() {}, info() {}, warn() {}, error() {} },
           ...config,
         }) as any;
         vi.spyOn(tm.workerHttpHandler, "getDownloadResult").mockImplementation(() => ({ bytesWritten: partSize }));
@@ -3474,23 +3489,12 @@ describe("S3TransferManager Unit Tests", () => {
         expect(await download({ multipartDownloadType: "RANGE" }, 24 * MiB, 8 * MiB)).toEqual([false, false]);
       });
 
-      it("asks for buffered writes on a PART download", async () => {
-        expect(await download({ multipartDownloadType: "PART" }, 24 * MiB, 8 * MiB)).toEqual([false, false]);
-      });
-
-      it("throws before sending any request when useODirect is true with PART downloads", async () => {
-        const client = createClient(24 * MiB, 8 * MiB);
-        const tm = new S3TransferManager({
-          s3: client,
-          workerThreadCount: 5,
-          multipartDownloadType: "PART",
-          useODirect: true,
-        });
-
-        await expect(
-          tm.downloadToFile({ Bucket: "bucket", Key: "key", destination: join(tmpDir, "object.bin") })
-        ).rejects.toThrow('useODirect requires multipartDownloadType "RANGE"');
-        expect(client.send).not.toHaveBeenCalled();
+      it("never asks for O_DIRECT on a PART download, even when useODirect is true", async () => {
+        expect(await download({ multipartDownloadType: "PART" }, 24 * MiB, 8 * MiB)).toEqual([undefined, undefined]);
+        expect(await download({ multipartDownloadType: "PART", useODirect: true }, 24 * MiB, 8 * MiB)).toEqual([
+          undefined,
+          undefined,
+        ]);
       });
     });
   });

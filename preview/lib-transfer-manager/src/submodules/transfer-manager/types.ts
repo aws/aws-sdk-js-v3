@@ -90,7 +90,7 @@ export interface S3TransferManagerConfig {
    * - the object is 1 GiB or larger
    * - `targetPartSizeBytes` is a multiple of 4096
    *
-   * `true` uses it for RANGE downloads of any size and throws for PART. If O_DIRECT can't be used,
+   * `true` uses it for RANGE downloads of any size. If O_DIRECT can't be used, including for PART,
    * parts are written buffered and a warning is logged. `false` turns it off.
    */
   useODirect?: boolean;

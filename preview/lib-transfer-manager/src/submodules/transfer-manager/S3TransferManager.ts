@@ -238,6 +238,8 @@ abstract class S3TransferManagerBase implements IS3TransferManager {
     if (config.useODirect === true) {
       if (this.workerThreadCount <= 1) {
         this.logger.warn?.("useODirect is ignored without worker threads.");
+      } else if (this.multipartDownloadType !== "RANGE") {
+        this.logger.warn?.("useODirect only applies to RANGE downloads.");
       } else if (this.targetPartSizeBytes % O_DIRECT_ALIGN !== 0) {
         this.logger.warn?.(`useODirect needs targetPartSizeBytes to be a multiple of ${O_DIRECT_ALIGN}.`);
       }
@@ -681,9 +683,6 @@ abstract class S3TransferManagerBase implements IS3TransferManager {
     if (!request.destination || request.destination === "") {
       throw new Error("destination must be a non-empty string");
     }
-    if (this.useODirect === true && this.multipartDownloadType !== "RANGE") {
-      throw new Error('useODirect requires multipartDownloadType "RANGE"');
-    }
 
     const resolvedDestination = resolve(request.destination);
 
@@ -830,7 +829,6 @@ abstract class S3TransferManagerBase implements IS3TransferManager {
 
       const remainingPartTasks: Promise<void>[] = [];
       const validatePart = this.createPartRangeValidator(partSize, totalSize, partsCount);
-      const useODirect = this.useODirectFor(totalSize);
 
       for (let part = 2; part <= partsCount; part++) {
         if (failed || abortController.signal.aborted) {
@@ -871,7 +869,6 @@ abstract class S3TransferManagerBase implements IS3TransferManager {
                 offset: partOffset,
                 expectedLength,
                 resultToken,
-                useODirect,
               };
 
               // Send through S3Client with downloadDataToFile options.
