@@ -26,6 +26,7 @@ import type {
   OutputTimestampMode,
   PresetSpeke20Audio,
   PresetSpeke20Video,
+  SampleAesAudioSetupInformationTag,
   ScteFilter,
   ScteInManifests,
   ScteInSegments,
@@ -1821,13 +1822,13 @@ export interface EncryptionContractConfiguration {
    *
    * Value description:
    *
-   * - PRESET-AUDIO-1 - Use one content key to encrypt all of the audio tracks in your stream.
-   * - PRESET-AUDIO-2 - Use one content key to encrypt all of the stereo audio tracks and one content key to encrypt all of the multichannel
+   * - PRESET_AUDIO_1 – Use one content key to encrypt all of the audio tracks in your stream.
+   * - PRESET_AUDIO_2 – Use one content key to encrypt all of the stereo audio tracks and one content key to encrypt all of the multichannel
    *   audio tracks.
-   * - PRESET-AUDIO-3 - Use one content key to encrypt all of the stereo audio tracks, one content key to encrypt all of the multichannel
+   * - PRESET_AUDIO_3 – Use one content key to encrypt all of the stereo audio tracks, one content key to encrypt all of the multichannel
    *   audio tracks with 3 to 6 channels, and one content key to encrypt all of the multichannel audio tracks with more than 6 channels.
-   * - SHARED - Use the same content key for all of the audio and video tracks in your stream.
-   * - UNENCRYPTED - Don't encrypt any of the audio tracks in your stream.
+   * - SHARED – Use the same content key for all of the audio and video tracks in your stream.
+   * - UNENCRYPTED – Don't encrypt any of the audio tracks in your stream.
    *
    * @public
    */
@@ -1838,23 +1839,23 @@ export interface EncryptionContractConfiguration {
    *
    * Value description:
    *
-   * - PRESET-VIDEO-1 - Use one content key to encrypt all of the video tracks in your stream.
-   * - PRESET-VIDEO-2 - Use one content key to encrypt all of the SD video tracks and one content key for all HD and higher resolutions
+   * - PRESET_VIDEO_1 – Use one content key to encrypt all of the video tracks in your stream.
+   * - PRESET_VIDEO_2 – Use one content key to encrypt all of the SD video tracks and one content key for all HD and higher resolutions
    *   video tracks.
-   * - PRESET-VIDEO-3 - Use one content key to encrypt all of the SD video tracks, one content key for HD video tracks and one content key
+   * - PRESET_VIDEO_3 – Use one content key to encrypt all of the SD video tracks, one content key for HD video tracks and one content key
    *   for all UHD video tracks.
-   * - PRESET-VIDEO-4 - Use one content key to encrypt all of the SD video tracks, one content key for HD video tracks, one content key for
+   * - PRESET_VIDEO_4 – Use one content key to encrypt all of the SD video tracks, one content key for HD video tracks, one content key for
    *   all UHD1 video tracks and one content key for all UHD2 video tracks.
-   * - PRESET-VIDEO-5 - Use one content key to encrypt all of the SD video tracks, one content key for HD1 video tracks, one content key for
+   * - PRESET_VIDEO_5 – Use one content key to encrypt all of the SD video tracks, one content key for HD1 video tracks, one content key for
    *   HD2 video tracks, one content key for all UHD1 video tracks and one content key for all UHD2 video tracks.
-   * - PRESET-VIDEO-6 - Use one content key to encrypt all of the SD video tracks, one content key for HD1 video tracks, one content key for
+   * - PRESET_VIDEO_6 – Use one content key to encrypt all of the SD video tracks, one content key for HD1 video tracks, one content key for
    *   HD2 video tracks and one content key for all UHD video tracks.
-   * - PRESET-VIDEO-7 - Use one content key to encrypt all of the SD+HD1 video tracks, one content key for HD2 video tracks and one content
+   * - PRESET_VIDEO_7 – Use one content key to encrypt all of the SD+HD1 video tracks, one content key for HD2 video tracks and one content
    *   key for all UHD video tracks.
-   * - PRESET-VIDEO-8 - Use one content key to encrypt all of the SD+HD1 video tracks, one content key for HD2 video tracks, one content key
+   * - PRESET_VIDEO_8 – Use one content key to encrypt all of the SD+HD1 video tracks, one content key for HD2 video tracks, one content key
    *   for all UHD1 video tracks and one content key for all UHD2 video tracks.
-   * - SHARED - Use the same content key for all of the video and audio tracks in your stream.
-   * - UNENCRYPTED - Don't encrypt any of the video tracks in your stream.
+   * - SHARED – Use the same content key for all of the video and audio tracks in your stream.
+   * - UNENCRYPTED – Don't encrypt any of the video tracks in your stream.
    *
    * @public
    */
@@ -2054,6 +2055,41 @@ export interface Scte {
 }
 
 /**
+ * These settings control the ID3 header of packed-audio segments, which contain only audio in transport stream (TS) format. They affect
+ * only packed-audio segments that MediaPackage encrypts with SAMPLE-AES. They have no effect on unencrypted or AES-128 output, or on
+ * audio that is muxed into TS segments with video.
+ *
+ * @public
+ */
+export interface TsId3Configuration {
+  /**
+   * Specifies which ID3 tag at the start of each SAMPLE-AES packed-audio segment carries the SAMPLE-AES audio setup information (the
+   * `com.apple.streaming.audioDescription` PRIV frame). The first ID3 tag always carries the transport stream timestamp (the
+   * `com.apple.streaming.transportStreamTimestamp` PRIV frame). MediaPackage doesn't change input ID3 tags that it passes through, or merge
+   * them into this tag.
+   *
+   * The allowed values are:
+   *
+   * - `SEPARATE` – MediaPackage writes the audio setup information in its own ID3 tag, after the tag that holds the transport stream
+   *   timestamp. This is the default.
+   * - `COMBINED_WITH_TIMESTAMP` – MediaPackage writes the audio setup information in the same ID3 tag as the transport stream timestamp,
+   *   after it. Use this value for players that read only the first ID3 tag of a segment.
+   *
+   * You can set `COMBINED_WITH_TIMESTAMP` only on origin endpoints with a `ContainerType` of `TS` on channels with an `InputType` of `HLS`.
+   * Otherwise, the request fails with a validation error. `SEPARATE` is accepted on any origin endpoint.
+   *
+   * When you update this setting, segments that MediaPackage creates after the update takes effect use the new layout.
+   *
+   * For more information, see [Segment
+   * settings](https://docs.aws.amazon.com/mediapackage/latest/userguide/endpoints-create.html#endpoints-segment) in the *Elemental
+   * MediaPackage v2 User Guide*.
+   *
+   * @public
+   */
+  SampleAesAudioSetupInformationTag?: SampleAesAudioSetupInformationTag | undefined;
+}
+
+/**
  * The segment configuration, including the segment name, duration, and other configuration values.
  *
  * @public
@@ -2127,6 +2163,14 @@ export interface Segment {
    * @public
    */
   OutputTimestampMode?: OutputTimestampMode | undefined;
+
+  /**
+   * This setting controls the ID3 header of packed-audio segments. It applies only to origin endpoints with a `ContainerType` of `TS` on
+   * channels with an `InputType` of `HLS`.
+   *
+   * @public
+   */
+  TsId3Configuration?: TsId3Configuration | undefined;
 }
 
 /**

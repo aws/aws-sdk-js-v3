@@ -186,6 +186,7 @@ import {
   ResourceNotFoundException$,
   ResourceTypeNotFound,
   S3DestinationConfig$,
+  SampleAesAudioSetupInformationTag,
   Scte$,
   ScteDash$,
   ScteFilter,
@@ -205,6 +206,7 @@ import {
   ThrottlingException,
   ThrottlingException$,
   TsEncryptionMethod,
+  TsId3Configuration$,
   UntagResource$,
   UntagResourceCommand,
   UntagResourceRequest$,
@@ -395,6 +397,7 @@ assert(typeof Segment$ === "object");
 assert(typeof SpekeKeyProvider$ === "object");
 assert(typeof StartTag$ === "object");
 assert(typeof TagResourceRequest$ === "object");
+assert(typeof TsId3Configuration$ === "object");
 assert(typeof UntagResourceRequest$ === "object");
 assert(typeof UpdateChannelGroupRequest$ === "object");
 assert(typeof UpdateChannelGroupResponse$ === "object");
@@ -431,6 +434,7 @@ assert(typeof OutputTimestampMode === "object");
 assert(typeof PresetSpeke20Audio === "object");
 assert(typeof PresetSpeke20Video === "object");
 assert(typeof ResourceTypeNotFound === "object");
+assert(typeof SampleAesAudioSetupInformationTag === "object");
 assert(typeof ScteFilter === "object");
 assert(typeof ScteInManifests === "object");
 assert(typeof ScteInSegments === "object");

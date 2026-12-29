@@ -84,6 +84,9 @@ export interface UpdateOriginEndpointCommandOutput extends UpdateOriginEndpointR
  *       },
  *     },
  *     OutputTimestampMode: "PASSTHROUGH" || "REBASED_TO_CHANNEL_START",
+ *     TsId3Configuration: { // TsId3Configuration
+ *       SampleAesAudioSetupInformationTag: "SEPARATE" || "COMBINED_WITH_TIMESTAMP",
+ *     },
  *   },
  *   Description: "STRING_VALUE",
  *   StartoverWindowSeconds: Number("int"),
@@ -311,6 +314,9 @@ export interface UpdateOriginEndpointCommandOutput extends UpdateOriginEndpointR
  * //       },
  * //     },
  * //     OutputTimestampMode: "PASSTHROUGH" || "REBASED_TO_CHANNEL_START",
+ * //     TsId3Configuration: { // TsId3Configuration
+ * //       SampleAesAudioSetupInformationTag: "SEPARATE" || "COMBINED_WITH_TIMESTAMP",
+ * //     },
  * //   },
  * //   CreatedAt: new Date("TIMESTAMP"), // required
  * //   ModifiedAt: new Date("TIMESTAMP"), // required

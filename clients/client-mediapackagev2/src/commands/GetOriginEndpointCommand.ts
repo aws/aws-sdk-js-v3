@@ -90,6 +90,9 @@ export interface GetOriginEndpointCommandOutput extends GetOriginEndpointRespons
  * //       },
  * //     },
  * //     OutputTimestampMode: "PASSTHROUGH" || "REBASED_TO_CHANNEL_START",
+ * //     TsId3Configuration: { // TsId3Configuration
+ * //       SampleAesAudioSetupInformationTag: "SEPARATE" || "COMBINED_WITH_TIMESTAMP",
+ * //     },
  * //   },
  * //   CreatedAt: new Date("TIMESTAMP"), // required
  * //   ModifiedAt: new Date("TIMESTAMP"), // required

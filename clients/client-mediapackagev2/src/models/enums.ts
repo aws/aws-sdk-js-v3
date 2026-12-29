@@ -188,6 +188,8 @@ export const ValidationExceptionType = {
   TOO_MANY_SECRETS: "TOO_MANY_SECRETS",
   TS_CONTAINER_TYPE_WITH_DASH_MANIFEST: "TS_CONTAINER_TYPE_WITH_DASH_MANIFEST",
   TS_CONTAINER_TYPE_WITH_MSS_MANIFEST: "TS_CONTAINER_TYPE_WITH_MSS_MANIFEST",
+  TS_ID3_CONFIGURATION_INCOMPATIBLE_CONTAINER_TYPE: "TS_ID3_CONFIGURATION_INCOMPATIBLE_CONTAINER_TYPE",
+  TS_ID3_CONFIGURATION_INCOMPATIBLE_INPUT_TYPE: "TS_ID3_CONFIGURATION_INCOMPATIBLE_INPUT_TYPE",
   UPDATE_PERIOD_SMALLER_THAN_SEGMENT_DURATION: "UPDATE_PERIOD_SMALLER_THAN_SEGMENT_DURATION",
   URL_INVALID: "URL_INVALID",
   URL_LINK_LOCAL_ADDRESS: "URL_LINK_LOCAL_ADDRESS",
@@ -626,6 +628,20 @@ export const ScteInSegments = {
  * @public
  */
 export type ScteInSegments = (typeof ScteInSegments)[keyof typeof ScteInSegments];
+
+/**
+ * @public
+ * @enum
+ */
+export const SampleAesAudioSetupInformationTag = {
+  COMBINED_WITH_TIMESTAMP: "COMBINED_WITH_TIMESTAMP",
+  SEPARATE: "SEPARATE",
+} as const;
+/**
+ * @public
+ */
+export type SampleAesAudioSetupInformationTag =
+  (typeof SampleAesAudioSetupInformationTag)[keyof typeof SampleAesAudioSetupInformationTag];
 
 /**
  * @public

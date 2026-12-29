@@ -83,6 +83,9 @@ export interface CreateOriginEndpointCommandOutput extends CreateOriginEndpointR
  *       },
  *     },
  *     OutputTimestampMode: "PASSTHROUGH" || "REBASED_TO_CHANNEL_START",
+ *     TsId3Configuration: { // TsId3Configuration
+ *       SampleAesAudioSetupInformationTag: "SEPARATE" || "COMBINED_WITH_TIMESTAMP",
+ *     },
  *   },
  *   ClientToken: "STRING_VALUE",
  *   Description: "STRING_VALUE",
@@ -313,6 +316,9 @@ export interface CreateOriginEndpointCommandOutput extends CreateOriginEndpointR
  * //       },
  * //     },
  * //     OutputTimestampMode: "PASSTHROUGH" || "REBASED_TO_CHANNEL_START",
+ * //     TsId3Configuration: { // TsId3Configuration
+ * //       SampleAesAudioSetupInformationTag: "SEPARATE" || "COMBINED_WITH_TIMESTAMP",
+ * //     },
  * //   },
  * //   CreatedAt: new Date("TIMESTAMP"), // required
  * //   ModifiedAt: new Date("TIMESTAMP"), // required

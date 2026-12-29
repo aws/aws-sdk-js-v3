@@ -237,6 +237,7 @@ const _ROESRe = "ResetOriginEndpointStateResponse";
 const _RTNF = "ResourceTypeNotFound";
 const _RU = "ReportingUrl";
 const _S = "Status";
+const _SAASIT = "SampleAesAudioSetupInformationTag";
 const _SC = "SubtitleConfiguration";
 const _SCc = "ScheduleConfiguration";
 const _SD = "ScteDash";
@@ -269,6 +270,7 @@ const _TC = "TtmlConfiguration";
 const _TDS = "TimeDelaySeconds";
 const _TE = "ThrottlingException";
 const _TEM = "TsEncryptionMethod";
+const _TIC = "TsId3Configuration";
 const _TIDS = "TsIncludeDvbSubtitles";
 const _TK = "TagKeys";
 const _TM = "TimingMode";
@@ -878,8 +880,8 @@ export var ScteHls$: StaticStructureSchema = [3, n0, _SH,
 ];
 export var Segment$: StaticStructureSchema = [3, n0, _Se,
   0,
-  [_SDS, _SN, _TUARG, _IIOS, _TIDS, _Sc, _E, _OTM],
-  [1, 0, 2, 2, 2, () => Scte$, () => Encryption$, 0]
+  [_SDS, _SN, _TUARG, _IIOS, _TIDS, _Sc, _E, _OTM, _TIC],
+  [1, 0, 2, 2, 2, () => Scte$, () => Encryption$, 0, () => TsId3Configuration$]
 ];
 export var SpekeKeyProvider$: StaticStructureSchema = [3, n0, _SKP,
   0,
@@ -895,6 +897,11 @@ export var TagResourceRequest$: StaticStructureSchema = [3, n0, _TRR,
   0,
   [_RAe, _T],
   [[0, 1], [128 | 0, { [_jN]: _t }]], 2
+];
+export var TsId3Configuration$: StaticStructureSchema = [3, n0, _TIC,
+  0,
+  [_SAASIT],
+  [0]
 ];
 export var UntagResourceRequest$: StaticStructureSchema = [3, n0, _URR,
   0,
