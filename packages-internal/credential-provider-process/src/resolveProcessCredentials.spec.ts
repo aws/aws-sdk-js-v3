@@ -69,7 +69,7 @@ describe(resolveProcessCredentials.name, () => {
     } catch (error) {
       expect(error).toEqual(expectedError);
     }
-    expect(mockExecPromise).toHaveBeenCalledWith(mockCredentialProcess);
+    expect(mockExecPromise).toHaveBeenCalledWith(mockCredentialProcess, { windowsHide: true });
     expect(getValidatedProcessCredentials).not.toHaveBeenCalled();
   });
 
@@ -85,7 +85,7 @@ describe(resolveProcessCredentials.name, () => {
     } catch (error) {
       expect(error).toEqual(expectedError);
     }
-    expect(mockExecPromise).toHaveBeenCalledWith(mockCredentialProcess);
+    expect(mockExecPromise).toHaveBeenCalledWith(mockCredentialProcess, { windowsHide: true });
     expect(getValidatedProcessCredentials).not.toHaveBeenCalled();
   });
 
@@ -99,7 +99,7 @@ describe(resolveProcessCredentials.name, () => {
     } catch (error) {
       expect(error).toEqual(expectedError);
     }
-    expect(mockExecPromise).toHaveBeenCalledWith(mockCredentialProcess);
+    expect(mockExecPromise).toHaveBeenCalledWith(mockCredentialProcess, { windowsHide: true });
     expect(getValidatedProcessCredentials).toHaveBeenCalledWith(
       mockProfileName,
       JSON.parse(mockExecPromiseOutput),
@@ -115,7 +115,7 @@ describe(resolveProcessCredentials.name, () => {
     vi.mocked(getValidatedProcessCredentials).mockResolvedValue(expectedCreds);
     const receivedCreds = await resolveProcessCredentials(mockProfileName, getMockProfiles());
     expect(receivedCreds).toStrictEqual(expectedCreds);
-    expect(mockExecPromise).toHaveBeenCalledWith(mockCredentialProcess);
+    expect(mockExecPromise).toHaveBeenCalledWith(mockCredentialProcess, { windowsHide: true });
     expect(getValidatedProcessCredentials).toHaveBeenCalledWith(
       mockProfileName,
       JSON.parse(mockExecPromiseOutput),
