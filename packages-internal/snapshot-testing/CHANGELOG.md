@@ -79,6 +79,13 @@
 
 
 
+
+# 3.0.80 (2026-12-29)
+### Chores
+* **snapshot-testing:** update dependencies.
+
+
+
 # 3.0.79 (2026-12-28)
 ### Chores
 * **codegen:** sync for paginator items, endpoint and schema performance, and date parsing fixes ([#8517](https://github.com/aws/aws-sdk-js-v3/issues/8517)) ([8d115d0](https://github.com/aws/aws-sdk-js-v3/commit/8d115d00e335f61c71d06e2a2ff57baf534489dd))

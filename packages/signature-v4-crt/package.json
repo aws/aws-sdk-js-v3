@@ -1,6 +1,6 @@
 {
   "name": "@aws-sdk/signature-v4-crt",
-  "version": "3.1198.0",
+  "version": "3.1199.0",
   "description": "A revision of AWS Signature V4 request signer based on AWS Common Runtime https://github.com/awslabs/aws-crt-nodejs",
   "homepage": "https://github.com/aws/aws-sdk-js-v3/tree/main/packages/signature-v4-crt",
   "license": "Apache-2.0",
@@ -33,8 +33,8 @@
     "test:watch": "vitest watch"
   },
   "dependencies": {
-    "@aws-sdk/crt-loader": "workspace:^3.972.96",
-    "@aws-sdk/signature-v4-multi-region": "workspace:^3.996.54",
+    "@aws-sdk/crt-loader": "workspace:^3.972.97",
+    "@aws-sdk/signature-v4-multi-region": "workspace:^3.996.55",
     "@aws-sdk/types": "workspace:^3.975.3",
     "@smithy/core": "^3.44.0",
     "@smithy/signature-v4": "^5.8.0",

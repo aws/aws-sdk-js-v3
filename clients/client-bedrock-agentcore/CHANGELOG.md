@@ -3,6 +3,17 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [3.1199.0](https://github.com/aws/aws-sdk-js-v3/compare/v3.1198.0...v3.1199.0) (2026-12-29)
+
+
+### Features
+
+* **client-bedrock-agentcore:** Adds a completionCode parameter to CompleteResourceTokenAuth. Pass back the single-use code that is appended to the authorization redirect, so that completing a session requires having received that redirect rather than only knowing the session URI. ([9bb8b41](https://github.com/aws/aws-sdk-js-v3/commit/9bb8b4177898bce0969a90a406f4e0644f7655bd))
+
+
+
+
+
 # [3.1198.0](https://github.com/aws/aws-sdk-js-v3/compare/v3.1197.0...v3.1198.0) (2026-12-28)
 
 **Note:** Version bump only for package @aws-sdk/client-bedrock-agentcore

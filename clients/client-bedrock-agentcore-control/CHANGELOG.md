@@ -3,6 +3,17 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [3.1199.0](https://github.com/aws/aws-sdk-js-v3/compare/v3.1198.0...v3.1199.0) (2026-12-29)
+
+
+### Features
+
+* **client-bedrock-agentcore-control:** Amazon Bedrock AgentCore Gateway Lambda targets now support an optional propagatedHeadersEncoding setting which now optionally passes propagated headers and query parameters as strings to strongly typed functions. ([26d92ad](https://github.com/aws/aws-sdk-js-v3/commit/26d92adeae69b831005f2051433cea86e776ae76))
+
+
+
+
+
 # [3.1198.0](https://github.com/aws/aws-sdk-js-v3/compare/v3.1197.0...v3.1198.0) (2026-12-28)
 
 **Note:** Version bump only for package @aws-sdk/client-bedrock-agentcore-control

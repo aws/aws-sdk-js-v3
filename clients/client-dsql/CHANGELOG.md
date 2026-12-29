@@ -3,6 +3,17 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [3.1199.0](https://github.com/aws/aws-sdk-js-v3/compare/v3.1198.0...v3.1199.0) (2026-12-29)
+
+
+### Features
+
+* **client-dsql:** Adds support for major version upgrades in Amazon Aurora DSQL with UpdateCluster ([bcc386b](https://github.com/aws/aws-sdk-js-v3/commit/bcc386bb1e60ea550210a923f6cc1fc185fdedc7))
+
+
+
+
+
 # [3.1198.0](https://github.com/aws/aws-sdk-js-v3/compare/v3.1197.0...v3.1198.0) (2026-12-28)
 
 **Note:** Version bump only for package @aws-sdk/client-dsql

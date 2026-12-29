@@ -3,6 +3,17 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [3.1199.0](https://github.com/aws/aws-sdk-js-v3/compare/v3.1198.0...v3.1199.0) (2026-12-29)
+
+
+### Features
+
+* **client-mediapackagev2:** This feature adds an option to MediaPackage v2 TS origin endpoints to write the SAMPLE-AES audio setup information and transport stream timestamp in a single ID3 tag in packed audio segments ([4c1140c](https://github.com/aws/aws-sdk-js-v3/commit/4c1140cfbb6510529712df5232194a41efc044b1))
+
+
+
+
+
 # [3.1198.0](https://github.com/aws/aws-sdk-js-v3/compare/v3.1197.0...v3.1198.0) (2026-12-28)
 
 **Note:** Version bump only for package @aws-sdk/client-mediapackagev2

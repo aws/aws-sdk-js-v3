@@ -1,6 +1,6 @@
 {
   "name": "@aws-sdk/core",
-  "version": "3.982.3",
+  "version": "3.982.4",
   "description": "Core functions & classes shared by multiple AWS SDK clients.",
   "homepage": "https://github.com/aws/aws-sdk-js-v3/tree/main/packages-internal/core",
   "license": "Apache-2.0",
@@ -145,7 +145,7 @@
   },
   "dependencies": {
     "@aws-sdk/types": "workspace:^3.975.3",
-    "@aws-sdk/xml-builder": "workspace:^3.972.46",
+    "@aws-sdk/xml-builder": "workspace:^3.972.47",
     "@aws/lambda-invoke-store": "^0.3.0",
     "@smithy/core": "^3.44.0",
     "@smithy/signature-v4": "^5.8.0",

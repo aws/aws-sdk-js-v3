@@ -3,6 +3,24 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [3.1199.0](https://github.com/aws/aws-sdk-js-v3/compare/v3.1198.0...v3.1199.0) (2026-12-29)
+
+
+### Features
+
+* **client-bedrock-agentcore-control:** Amazon Bedrock AgentCore Gateway Lambda targets now support an optional propagatedHeadersEncoding setting which now optionally passes propagated headers and query parameters as strings to strongly typed functions. ([26d92ad](https://github.com/aws/aws-sdk-js-v3/commit/26d92adeae69b831005f2051433cea86e776ae76))
+* **client-bedrock-agentcore:** Adds a completionCode parameter to CompleteResourceTokenAuth. Pass back the single-use code that is appended to the authorization redirect, so that completing a session requires having received that redirect rather than only knowing the session URI. ([9bb8b41](https://github.com/aws/aws-sdk-js-v3/commit/9bb8b4177898bce0969a90a406f4e0644f7655bd))
+* **client-connect:** Amazon Connect custom metrics can now read data from related event sources via RelatedEventSources and PrimaryEventSource in CreateMetric and UpdateMetricContent. DescribeMetric and SearchMetrics return them. GetMetricDataV2 adds SnapshotTimes to return select metrics at specific instants. ([61ea6a5](https://github.com/aws/aws-sdk-js-v3/commit/61ea6a58d29d714f8bfe84f764e0eb5168681921))
+* **client-dsql:** Adds support for major version upgrades in Amazon Aurora DSQL with UpdateCluster ([bcc386b](https://github.com/aws/aws-sdk-js-v3/commit/bcc386bb1e60ea550210a923f6cc1fc185fdedc7))
+* **client-mediapackagev2:** This feature adds an option to MediaPackage v2 TS origin endpoints to write the SAMPLE-AES audio setup information and transport stream timestamp in a single ID3 tag in packed audio segments ([4c1140c](https://github.com/aws/aws-sdk-js-v3/commit/4c1140cfbb6510529712df5232194a41efc044b1))
+* **client-mgn:** AWS Transform for migrations now returns the Availability Zone ID of each subnet in network migration mapper segment constructs, so you can see the zone that a subnet is placed in. ([b6dc1c0](https://github.com/aws/aws-sdk-js-v3/commit/b6dc1c0028a2e73fe7873e7a391bfa583adea31d))
+* **client-neptune-graph:** Adds support for updating replicaCount on provisioned graphs and updates validations for new fields introduced with Graph Sessions. ([d2d3edb](https://github.com/aws/aws-sdk-js-v3/commit/d2d3edb4f53bb315b0d1290528df070f24039857))
+* **clients:** update client endpoints as of 2026-12-29 ([1bcdc9c](https://github.com/aws/aws-sdk-js-v3/commit/1bcdc9c1034059f7cf1e0162c2999582113618bd))
+
+
+
+
+
 # [3.1198.0](https://github.com/aws/aws-sdk-js-v3/compare/v3.1197.0...v3.1198.0) (2026-12-28)
 
 

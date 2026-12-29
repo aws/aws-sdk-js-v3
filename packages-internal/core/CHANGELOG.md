@@ -98,6 +98,14 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 
 
 
+
+# 3.982.4 (2026-12-29)
+### Chores
+* **core/protocols:** sigv4 and xml codec performance improvements ([#8511](https://github.com/aws/aws-sdk-js-v3/issues/8511)) ([68f7e2e](https://github.com/aws/aws-sdk-js-v3/commit/68f7e2e5f707deb5567f48d0139735beba0cd491))
+* **core:** raise bowser minimum to 2.15.0 ([#8518](https://github.com/aws/aws-sdk-js-v3/issues/8518)) ([92228a0](https://github.com/aws/aws-sdk-js-v3/commit/92228a0fa7cc7fe181aa49fced4238b0a230a8d5))
+
+
+
 # 3.982.3 (2026-12-28)
 ### Bug Fixes
 * **core/protocols:** improve error handling in query serializer ([#8516](https://github.com/aws/aws-sdk-js-v3/issues/8516)) ([3f67069](https://github.com/aws/aws-sdk-js-v3/commit/3f670697f99eca3cf2760ef6a872b013f48b153b))

@@ -3,6 +3,17 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [3.1199.0](https://github.com/aws/aws-sdk-js-v3/compare/v3.1198.0...v3.1199.0) (2026-12-29)
+
+
+### Features
+
+* **client-neptune-graph:** Adds support for updating replicaCount on provisioned graphs and updates validations for new fields introduced with Graph Sessions. ([d2d3edb](https://github.com/aws/aws-sdk-js-v3/commit/d2d3edb4f53bb315b0d1290528df070f24039857))
+
+
+
+
+
 # [3.1198.0](https://github.com/aws/aws-sdk-js-v3/compare/v3.1197.0...v3.1198.0) (2026-12-28)
 
 **Note:** Version bump only for package @aws-sdk/client-neptune-graph
