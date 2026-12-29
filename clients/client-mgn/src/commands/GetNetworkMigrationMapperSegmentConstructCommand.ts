@@ -78,6 +78,11 @@ export interface GetNetworkMigrationMapperSegmentConstructCommandOutput extends 
  * //         enableReferencing: true || false,
  * //       },
  * //     },
+ * //     resourceConfiguration: { // ResourceConfiguration
+ * //       subnet: { // SubnetConfiguration
+ * //         availabilityZoneID: "STRING_VALUE",
+ * //       },
+ * //     },
  * //   },
  * // };
  *

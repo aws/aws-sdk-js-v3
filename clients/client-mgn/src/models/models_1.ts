@@ -1,5 +1,67 @@
 // smithy-typescript generated code
-import type { WaveHealthStatus, WaveProgressStatus } from "./enums";
+import type { IpAssignmentStrategy, WaveHealthStatus, WaveProgressStatus } from "./enums";
+import type { EnrichmentTargetS3Configuration } from "./models_0";
+
+/**
+ * S3 configuration for the source import file to be enriched.
+ *
+ * @public
+ */
+export interface EnrichmentSourceS3Configuration {
+  /**
+   * The name of the S3 bucket containing the source import file.
+   *
+   * @public
+   */
+  s3Bucket: string | undefined;
+
+  /**
+   * The AWS account ID of the S3 bucket owner.
+   *
+   * @public
+   */
+  s3BucketOwner: string | undefined;
+
+  /**
+   * The S3 key (path) for the source import file.
+   *
+   * @public
+   */
+  s3Key: string | undefined;
+}
+
+/**
+ * @public
+ */
+export interface StartImportFileEnrichmentRequest {
+  /**
+   * A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.
+   *
+   * @public
+   */
+  clientToken?: string | undefined;
+
+  /**
+   * The S3 configuration specifying the source location of the import file to be enriched.
+   *
+   * @public
+   */
+  s3BucketSource: EnrichmentSourceS3Configuration | undefined;
+
+  /**
+   * The S3 configuration specifying the target location where the enriched import file will be stored.
+   *
+   * @public
+   */
+  s3BucketTarget: EnrichmentTargetS3Configuration | undefined;
+
+  /**
+   * The IP assignment strategy to use when enriching the import file. Can be STATIC or DYNAMIC.
+   *
+   * @public
+   */
+  ipAssignmentStrategy?: IpAssignmentStrategy | undefined;
+}
 
 /**
  * @public

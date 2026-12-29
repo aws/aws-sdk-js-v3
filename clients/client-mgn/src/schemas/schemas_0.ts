@@ -343,6 +343,7 @@ const _RCRD = "ReplicationConfigurationReplicatedDisk";
 const _RCRDe = "ReplicationConfigurationReplicatedDisks";
 const _RCT = "ReplicationConfigurationTemplate";
 const _RCTe = "ReplicationConfigurationTemplates";
+const _RCe = "ResourceConfiguration";
 const _RDR = "RetryDataReplication";
 const _RDRR = "RetryDataReplicationRequest";
 const _RNFE = "ResourceNotFoundException";
@@ -373,6 +374,7 @@ const _SCp = "SplitConstruct";
 const _SCpl = "SplitConstructs";
 const _SCt = "StorageConfiguration";
 const _SCta = "StartCutover";
+const _SCu = "SubnetConfiguration";
 const _SD = "SsmDocument";
 const _SDEP = "SsmDocumentExternalParameters";
 const _SDO = "SegmentDeleteOperation";
@@ -517,6 +519,7 @@ const _aST = "artifactSubType";
 const _aT = "analyzerType";
 const _aTSDT = "addedToServiceDateTime";
 const _aTr = "artifactType";
+const _aZID = "availabilityZoneID";
 const _ac = "activity";
 const _act = "active";
 const _ap = "applications";
@@ -729,6 +732,7 @@ const _r = "reason";
 const _rA = "resourceArn";
 const _rAS = "retryAfterSeconds";
 const _rB = "ramBytes";
+const _rC = "resourceConfiguration";
 const _rCTID = "replicationConfigurationTemplateID";
 const _rCTIDe = "replicationConfigurationTemplateIDs";
 const _rD = "replicatedDisks";
@@ -822,6 +826,7 @@ const _stag = "stage";
 const _stat = "statuses";
 const _ste = "steps";
 const _su = "summary";
+const _sub = "subnet";
 const _t = "tags";
 const _tA = "targetAccount";
 const _tAo = "totalApplications";
@@ -2027,8 +2032,8 @@ export var NetworkMigrationMapperSegment$: StaticStructureSchema = [3, n0, _NMMS
 ];
 export var NetworkMigrationMapperSegmentConstruct$: StaticStructureSchema = [3, n0, _NMMSC,
   0,
-  [_cIDo, _cTon, _n, _d, _lID, _ex, _cA, _uA, _p, _eP, _con],
-  [0, 0, 0, 0, 0, 2, 4, 4, 128 | 0, 128 | 15, () => OperationConfigurationUnion$]
+  [_cIDo, _cTon, _n, _d, _lID, _ex, _cA, _uA, _p, _eP, _con, _rC],
+  [0, 0, 0, 0, 0, 2, 4, 4, 128 | 0, 128 | 15, () => OperationConfigurationUnion$, () => ResourceConfiguration$]
 ];
 export var NetworkMigrationMappingJobDetails$: StaticStructureSchema = [3, n0, _NMMJD,
   0,
@@ -2129,6 +2134,11 @@ export var ReplicationConfigurationTemplate$: StaticStructureSchema = [3, n0, _R
   0,
   [_rCTID, _a, _sASI, _aDSG, _rSSGID, _rSIT, _uDRS, _dLSDT, _eE, _eEKA, _bT, _dPR, _cPIP, _sAT, _uFE, _t, _iP, _sSOLZ, _oSL, _sCt],
   [0, 0, 0, 2, 64 | 0, 0, 2, 0, 0, 0, 1, 0, 2, [() => TagsMap, 0], 2, [() => TagsMap, 0], 0, 2, 0, () => StorageConfiguration$], 1
+];
+export var ResourceConfiguration$: StaticStructureSchema = [3, n0, _RCe,
+  0,
+  [_sub],
+  [() => SubnetConfiguration$]
 ];
 export var ResumeReplicationRequest$: StaticStructureSchema = [3, n0, _RRR,
   0,
@@ -2374,6 +2384,11 @@ export var StorageConfiguration$: StaticStructureSchema = [3, n0, _SCt,
   0,
   [_sTt, _fOC],
   [0, () => FsxOntapConfiguration$], 1
+];
+export var SubnetConfiguration$: StaticStructureSchema = [3, n0, _SCu,
+  0,
+  [_aZID],
+  [0]
 ];
 export var TagResourceRequest$: StaticStructureSchema = [3, n0, _TRR,
   0,

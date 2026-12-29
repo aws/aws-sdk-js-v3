@@ -90,6 +90,11 @@ export interface ListNetworkMigrationMapperSegmentConstructsCommandOutput extend
  * //           enableReferencing: true || false,
  * //         },
  * //       },
+ * //       resourceConfiguration: { // ResourceConfiguration
+ * //         subnet: { // SubnetConfiguration
+ * //           availabilityZoneID: "STRING_VALUE",
+ * //         },
+ * //       },
  * //     },
  * //   ],
  * //   nextToken: "STRING_VALUE",

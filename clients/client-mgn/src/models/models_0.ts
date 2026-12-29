@@ -31,7 +31,6 @@ import type {
   InsightProducerType,
   InsightType,
   InternetProtocol,
-  IpAssignmentStrategy,
   JobLogEvent,
   JobStatus,
   JobType,
@@ -3568,6 +3567,34 @@ export namespace OperationConfigurationUnion {
 }
 
 /**
+ * Details of a subnet construct.
+ *
+ * @public
+ */
+export interface SubnetConfiguration {
+  /**
+   * The ID of the subnet's Availability Zone.
+   *
+   * @public
+   */
+  availabilityZoneID?: string | undefined;
+}
+
+/**
+ * Details of the AWS resource that a mapper segment construct represents.
+ *
+ * @public
+ */
+export interface ResourceConfiguration {
+  /**
+   * Details of the subnet, if the construct is a subnet.
+   *
+   * @public
+   */
+  subnet?: SubnetConfiguration | undefined;
+}
+
+/**
  * Represents a construct within a mapper segment. A construct is an individual infrastructure component such as a VPC, subnet, security
  * group, route table, or other network resource that is part of the network migration.
  *
@@ -3650,6 +3677,13 @@ export interface NetworkMigrationMapperSegmentConstruct {
    * @public
    */
   configuration?: OperationConfigurationUnion | undefined;
+
+  /**
+   * Details of the AWS resource that the construct represents.
+   *
+   * @public
+   */
+  resourceConfiguration?: ResourceConfiguration | undefined;
 }
 
 /**
@@ -10203,65 +10237,4 @@ export interface UpdateSourceServerReplicationTypeRequest {
    * @public
    */
   accountID?: string | undefined;
-}
-
-/**
- * S3 configuration for the source import file to be enriched.
- *
- * @public
- */
-export interface EnrichmentSourceS3Configuration {
-  /**
-   * The name of the S3 bucket containing the source import file.
-   *
-   * @public
-   */
-  s3Bucket: string | undefined;
-
-  /**
-   * The AWS account ID of the S3 bucket owner.
-   *
-   * @public
-   */
-  s3BucketOwner: string | undefined;
-
-  /**
-   * The S3 key (path) for the source import file.
-   *
-   * @public
-   */
-  s3Key: string | undefined;
-}
-
-/**
- * @public
- */
-export interface StartImportFileEnrichmentRequest {
-  /**
-   * A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.
-   *
-   * @public
-   */
-  clientToken?: string | undefined;
-
-  /**
-   * The S3 configuration specifying the source location of the import file to be enriched.
-   *
-   * @public
-   */
-  s3BucketSource: EnrichmentSourceS3Configuration | undefined;
-
-  /**
-   * The S3 configuration specifying the target location where the enriched import file will be stored.
-   *
-   * @public
-   */
-  s3BucketTarget: EnrichmentTargetS3Configuration | undefined;
-
-  /**
-   * The IP assignment strategy to use when enriching the import file. Can be STATIC or DYNAMIC.
-   *
-   * @public
-   */
-  ipAssignmentStrategy?: IpAssignmentStrategy | undefined;
 }

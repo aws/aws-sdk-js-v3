@@ -482,6 +482,7 @@ import {
   ReplicationConfigurationReplicatedDiskStagingDiskType,
   ReplicationConfigurationTemplate$,
   ReplicationType,
+  ResourceConfiguration$,
   ResourceNotFoundException,
   ResourceNotFoundException$,
   ResumeReplication$,
@@ -572,6 +573,7 @@ import {
   StopReplicationRequest$,
   StorageConfiguration$,
   StorageType,
+  SubnetConfiguration$,
   TagResource$,
   TagResourceCommand,
   TagResourceRequest$,
@@ -1112,6 +1114,7 @@ assert(typeof RemoveTemplateActionResponse$ === "object");
 assert(typeof ReplicationConfiguration$ === "object");
 assert(typeof ReplicationConfigurationReplicatedDisk$ === "object");
 assert(typeof ReplicationConfigurationTemplate$ === "object");
+assert(typeof ResourceConfiguration$ === "object");
 assert(typeof ResumeReplicationRequest$ === "object");
 assert(typeof RetryDataReplicationRequest$ === "object");
 assert(typeof S3BucketSource$ === "object");
@@ -1163,6 +1166,7 @@ assert(typeof StartTestRequest$ === "object");
 assert(typeof StartTestResponse$ === "object");
 assert(typeof StopReplicationRequest$ === "object");
 assert(typeof StorageConfiguration$ === "object");
+assert(typeof SubnetConfiguration$ === "object");
 assert(typeof TagResourceRequest$ === "object");
 assert(typeof TargetNetwork$ === "object");
 assert(typeof TargetNetworkUpdate$ === "object");
