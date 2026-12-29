@@ -68,6 +68,21 @@ describe(getValidatedProcessCredentials.name, () => {
     }).toThrow(`Profile ${mockProfileName} credential_process returned expired credentials.`);
   });
 
+  it("throws error when expiration is not a valid date", () => {
+    expect(() => {
+      getValidatedProcessCredentials(
+        mockProfileName,
+        {
+          ...getMockProcessCreds(),
+          // credential_process emits Expiration as an ISO string at runtime,
+          // despite the number type.
+          Expiration: "not-a-date" as unknown as number,
+        },
+        mockProfiles
+      );
+    }).toThrow(`Profile ${mockProfileName} credential_process returned credentials with an invalid expiration.`);
+  });
+
   describe("returns validated Process credentials", () => {
     const getValidatedCredentials = (data: ProcessCredentials): AttributedAwsCredentialIdentity => ({
       accessKeyId: data.AccessKeyId,

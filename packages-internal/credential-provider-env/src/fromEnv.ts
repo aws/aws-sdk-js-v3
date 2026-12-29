@@ -49,6 +49,14 @@ export const fromEnv =
     const accountId: string | undefined = process.env[ENV_ACCOUNT_ID];
 
     if (accessKeyId && secretAccessKey) {
+      // An unparseable expiration would make the credentials look valid
+      // forever, so they'd never be refreshed.
+      if (expiry && Number.isNaN(new Date(expiry).getTime())) {
+        throw new CredentialsProviderError(
+          `Invalid AWS_CREDENTIAL_EXPIRATION environment variable: "${expiry}" is not a valid date.`,
+          { logger: init?.logger }
+        );
+      }
       const credentials = {
         accessKeyId,
         secretAccessKey,

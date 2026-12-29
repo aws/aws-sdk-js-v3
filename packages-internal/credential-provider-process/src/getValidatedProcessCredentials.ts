@@ -22,6 +22,11 @@ export const getValidatedProcessCredentials = (
   if (data.Expiration) {
     const currentTime = new Date();
     const expireTime = new Date(data.Expiration);
+    // An unparseable expiration would make the credentials look valid
+    // forever, so they'd never be refreshed.
+    if (Number.isNaN(expireTime.getTime())) {
+      throw Error(`Profile ${profileName} credential_process returned credentials with an invalid expiration.`);
+    }
     if (expireTime < currentTime) {
       throw Error(`Profile ${profileName} credential_process returned expired credentials.`);
     }
