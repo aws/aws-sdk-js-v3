@@ -22,7 +22,7 @@ import type {
   TransactWriteCommandOutput,
   UpdateCommandOutput,
 } from "@aws-sdk/lib-dynamodb";
-import { DynamoDBDocument, NumberValue, paginateQuery, paginateScan } from "@aws-sdk/lib-dynamodb";
+import { DynamoDBDocument, NumberValue } from "@aws-sdk/lib-dynamodb";
 import { HttpRequest } from "@smithy/core/protocols";
 import { toUtf8 } from "@smithy/core/serde";
 import { afterAll, beforeAll, describe, expect, test as it } from "vitest";
@@ -543,10 +543,9 @@ describe(
 
       try {
         const items = [];
-        for await (const item of paginateQuery(
-          { client: doc },
-          { TableName, KeyConditionExpression: `id = :id`, ExpressionAttributeValues: { ":id": "map" } }
-        ).items()) {
+        for await (const item of doc
+          .paginateQuery({ TableName, KeyConditionExpression: `id = :id`, ExpressionAttributeValues: { ":id": "map" } })
+          .items()) {
           items.push(item);
         }
         log.queryItems = items;
@@ -556,7 +555,7 @@ describe(
 
       try {
         const items = [];
-        for await (const item of paginateScan({ client: doc, pageSize: 10 }, { TableName }).items()) {
+        for await (const item of doc.paginateScan({ TableName }, { pageSize: 10 }).items()) {
           items.push(item);
         }
         log.scanItems = items;

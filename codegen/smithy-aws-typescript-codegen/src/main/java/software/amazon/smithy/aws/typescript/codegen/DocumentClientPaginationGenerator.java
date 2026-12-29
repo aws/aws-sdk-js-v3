@@ -181,6 +181,15 @@ final class DocumentClientPaginationGenerator implements Runnable {
     }
 
     private Optional<String> getItemType() {
+        return getItemType(model, service, operation, outputTypeName);
+    }
+
+    private static Optional<String> getItemType(
+        Model model,
+        ServiceShape service,
+        OperationShape operation,
+        String outputTypeName
+    ) {
         List<MemberShape> itemsPath = PaginatedIndex.of(model)
             .getPaginationInfo(service, operation)
             .map(PaginationInfo::getItemsMemberPath)
@@ -199,6 +208,54 @@ final class DocumentClientPaginationGenerator implements Runnable {
         }
         throw new CodegenException(
             "Document client paginated items member " + last.getId() + " must target a list, found " + target.getType()
+        );
+    }
+
+    /**
+     * Writes a paginate method on the aggregated document client that calls the standalone paginator.
+     */
+    static void generateAggregatedClientMethod(
+        TypeScriptWriter writer,
+        Model model,
+        ServiceShape service,
+        OperationShape operation,
+        String inputTypeName,
+        String outputTypeName
+    ) {
+        String operationName = DocumentClientUtils.getModifiedName(operation.getId().getName());
+        String paginatorName = "paginate" + operationName;
+        String paginationType = DocumentClientUtils.CLIENT_FULL_NAME + "PaginationConfiguration";
+        Optional<String> itemType = getItemType(model, service, operation, outputTypeName);
+        String returnType = itemType
+            .map(item -> "ItemsPaginator<" + outputTypeName + ", " + item + ">")
+            .orElse("Paginator<" + outputTypeName + ">");
+
+        writer.addRelativeImport(
+            paginatorName,
+            paginatorName,
+            Paths.get(".", PAGINATION_FOLDER, operationName + "Paginator")
+        );
+        writer.addRelativeTypeImport(
+            paginationType,
+            paginationType,
+            Paths.get(".", PAGINATION_FOLDER, "Interfaces")
+        );
+        writer.addTypeImport(itemType.isPresent() ? "ItemsPaginator" : "Paginator", null, TypeScriptDependency.SMITHY_TYPES);
+
+        writer.writeDocs("@see {@link " + paginatorName + "}");
+        writer.write(
+            """
+            public $1L(
+              args: $2L,
+              paginationConfig?: Omit<$3L, "client">
+            ): $4L {
+              return $1L({ ...paginationConfig, client: this }, args);
+            }
+            """,
+            paginatorName,
+            inputTypeName,
+            paginationType,
+            returnType
         );
     }
 }

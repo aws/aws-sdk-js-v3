@@ -16,6 +16,7 @@ import software.amazon.smithy.model.knowledge.TopDownIndex;
 import software.amazon.smithy.model.shapes.MemberShape;
 import software.amazon.smithy.model.shapes.OperationShape;
 import software.amazon.smithy.model.shapes.ServiceShape;
+import software.amazon.smithy.model.traits.PaginatedTrait;
 import software.amazon.smithy.typescript.codegen.ApplicationProtocol;
 import software.amazon.smithy.typescript.codegen.TypeScriptSettings;
 import software.amazon.smithy.typescript.codegen.TypeScriptWriter;
@@ -181,6 +182,17 @@ final class DocumentAggregatedClientGenerator implements Runnable {
 
                 if (DocumentClientUtils.getModifiedName(operation.getId().getName()).equals("BatchGet")) {
                     BatchGetPaginatorGenerator.generateAggregatedClientMethod(writer, input, output);
+                }
+                if (operation.hasTrait(PaginatedTrait.ID)) {
+                    DocumentClientPaginationGenerator.generateAggregatedClientMethod(
+                        writer,
+                        model,
+                        service,
+                        operation,
+                        input,
+                        output
+                    );
+                    writer.write("");
                 }
             }
         }

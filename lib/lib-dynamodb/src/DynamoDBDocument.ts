@@ -1,5 +1,5 @@
 // smithy-typescript generated code
-import type { HttpHandlerOptions as __HttpHandlerOptions } from "@smithy/types";
+import type { HttpHandlerOptions as __HttpHandlerOptions, ItemsPaginator } from "@smithy/types";
 
 import {
   type BatchExecuteStatementCommandInput,
@@ -54,7 +54,10 @@ import {
 } from "./commands/TransactWriteCommand";
 import { type UpdateCommandInput, type UpdateCommandOutput, UpdateCommand } from "./commands/UpdateCommand";
 import { DynamoDBDocumentClient, TranslateConfig } from "./DynamoDBDocumentClient";
+import type { DynamoDBDocumentPaginationConfiguration } from "./pagination/Interfaces";
 import { paginatedBatchGet } from "./pagination/PaginatedBatchGet";
+import { paginateQuery } from "./pagination/QueryPaginator";
+import { paginateScan } from "./pagination/ScanPaginator";
 import { DynamoDBClient, type DynamoDBClientConfig } from "@aws-sdk/client-dynamodb";
 
 /**
@@ -543,6 +546,16 @@ export class DynamoDBDocument extends DynamoDBDocumentClient {
   }
 
   /**
+   * @see {@link paginateQuery}
+   */
+  public paginateQuery(
+    args: QueryCommandInput,
+    paginationConfig?: Omit<DynamoDBDocumentPaginationConfiguration, "client">
+  ): ItemsPaginator<QueryCommandOutput, NonNullable<QueryCommandOutput["Items"]>[number]> {
+    return paginateQuery({ ...paginationConfig, client: this }, args);
+  }
+
+  /**
    * Accepts native JavaScript types instead of `AttributeValue`s, and calls
    * ScanCommand operation from {@link @aws-sdk/client-dynamodb#ScanCommand}.
    *
@@ -578,6 +591,16 @@ export class DynamoDBDocument extends DynamoDBDocumentClient {
     } else {
       return this.send(command, optionsOrCb);
     }
+  }
+
+  /**
+   * @see {@link paginateScan}
+   */
+  public paginateScan(
+    args: ScanCommandInput,
+    paginationConfig?: Omit<DynamoDBDocumentPaginationConfiguration, "client">
+  ): ItemsPaginator<ScanCommandOutput, NonNullable<ScanCommandOutput["Items"]>[number]> {
+    return paginateScan({ ...paginationConfig, client: this }, args);
   }
 
   /**
