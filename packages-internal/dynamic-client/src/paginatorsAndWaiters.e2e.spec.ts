@@ -28,18 +28,17 @@ describe("dynamic-client e2e: DynamoDB paginators and waiters", () => {
     ]);
   });
 
-  it("paginates ListTables like the static client", async () => {
-    const tableNames = (pages: any[]) => pages.map((page) => page.TableNames);
+  it("paginates ListTables items like the static client", async () => {
+    const pages = await take(staticDynamoDB.paginateListTables({ client: staticClient, pageSize: 1 }, {}));
+    const viaStatic = await take(staticDynamoDB.paginateListTables({ client: staticClient, pageSize: 1 }, {}).items());
+    const viaDynamic = await take(dynamic.paginateListTables({ client: dynamicClient, pageSize: 1 }, {}).items());
+    const viaStaticAggregate = await take(staticClient.paginateListTables({}, { pageSize: 1 }).items());
+    const viaAggregate = await take(dynamicClient.paginateListTables({}, { pageSize: 1 }).items());
 
-    const viaStatic = await take(staticDynamoDB.paginateListTables({ client: staticClient, pageSize: 1 }, {}));
-    const viaDynamic = await take(dynamic.paginateListTables({ client: dynamicClient, pageSize: 1 }, {}));
-    const viaStaticAggregate = await take(staticClient.paginateListTables({}, { pageSize: 1 }));
-    const viaAggregate = await take(dynamicClient.paginateListTables({}, { pageSize: 1 }));
-
-    expect(viaStatic.length).toBeGreaterThan(0);
-    expect(tableNames(viaDynamic)).toEqual(tableNames(viaStatic));
-    expect(tableNames(viaStaticAggregate)).toEqual(tableNames(viaStatic));
-    expect(tableNames(viaAggregate)).toEqual(tableNames(viaStatic));
+    expect(viaStatic).toEqual(pages.flatMap((page) => page.TableNames).slice(0, 2));
+    expect(viaDynamic).toEqual(viaStatic);
+    expect(viaStaticAggregate).toEqual(viaStatic);
+    expect(viaAggregate).toEqual(viaStatic);
   }, 20_000);
 
   it("waits for an absent table with waitUntilTableNotExists like the static client", async () => {
@@ -103,7 +102,7 @@ describe("dynamic-client e2e: S3 paginators and waiters", () => {
 });
 
 /**
- * Collects at most two pages so that the test stays fast in accounts with many resources.
+ * Collects at most two pages or items so that the test stays fast in accounts with many resources.
  */
 async function take<T>(pages: AsyncIterable<T>): Promise<T[]> {
   const collected: T[] = [];

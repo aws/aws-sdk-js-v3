@@ -16,19 +16,12 @@ const WAITABLE = "smithy.waiters#waitable";
 export function buildWaiters(model: ModelQueries, commands: Record<string, any>): Record<string, DynamicWaiter> {
   const waiters: Record<string, DynamicWaiter> = {};
 
-  for (const operation of model.operations) {
-    const waitable = operation.traits[WAITABLE] as Record<string, WaiterDefinition> | undefined;
-    if (!waitable) {
-      continue;
-    }
-    const Command = commands[operation.name + "Command"];
-    for (const waiterName of Object.keys(waitable)) {
-      const definition = waitable[waiterName];
-      waiters["waitUntil" + waiterName] = async (config, input) => {
-        const { waitUntil } = await import("./waitUntil.js");
-        return waitUntil(waiterName, definition, Command, config, input);
-      };
-    }
+  for (const { name, operation, definition } of getWaiters(model)) {
+    const Command = commands[operation + "Command"];
+    waiters["waitUntil" + name] = async (config, input) => {
+      const { waitUntil } = await import("./waitUntil.js");
+      return waitUntil(name, definition, Command, config, input);
+    };
   }
   return waiters;
 }
@@ -46,3 +39,17 @@ export type WaiterDefinition = {
   minDelay?: number;
   maxDelay?: number;
 };
+
+/**
+ * @internal
+ */
+export function getWaiters(model: ModelQueries): { name: string; operation: string; definition: WaiterDefinition }[] {
+  const waiters: { name: string; operation: string; definition: WaiterDefinition }[] = [];
+  for (const operation of model.operations) {
+    const waitable = operation.traits[WAITABLE] as Record<string, WaiterDefinition> | undefined;
+    for (const name in waitable) {
+      waiters.push({ name, operation: operation.name, definition: waitable[name] });
+    }
+  }
+  return waiters;
+}

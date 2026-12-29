@@ -4,6 +4,8 @@ import { describe, expect, test as it } from "vitest";
 
 import { ModelIndex } from "../ast/ModelIndex";
 import { selectAuthSchemes } from "../auth/authSchemeSelection";
+import { getPagination } from "../pagination/buildPaginators";
+import { getWaiters } from "../waiters/buildWaiters";
 import { commonEndpointParams, operationEndpointParams } from "../endpoint/endpointParameters";
 import { ModelQueries } from "./ModelQueries";
 import { selectCustomizations } from "./registry";
@@ -172,6 +174,36 @@ function readGenerated(clientDir: string): GeneratedClient {
   };
 }
 
+function readGeneratedPaginators(clientDir: string): Record<string, string> {
+  const directory = join(clientDir, "src", "pagination");
+  const paginators: Record<string, string> = {};
+  if (!existsSync(directory)) {
+    return paginators;
+  }
+  for (const file of readdirSync(directory).filter((name) => name.endsWith("Paginator.ts"))) {
+    const m = /\(\w+Client, (\w+)Command, ([^)]*)\);/.exec(readFileSync(join(directory, file), "utf8"));
+    if (m) {
+      paginators[m[1]] = m[2].replace(/"/g, "");
+    }
+  }
+  return paginators;
+}
+
+function readGeneratedWaiters(clientDir: string): Record<string, string> {
+  const directory = join(clientDir, "src", "waiters");
+  const waiters: Record<string, string> = {};
+  if (!existsSync(directory)) {
+    return waiters;
+  }
+  for (const file of readdirSync(directory).filter((name) => name.startsWith("waitFor"))) {
+    const source = readFileSync(join(directory, file), "utf8");
+    const operation = /client\.send\(new (\w+)Command\(input\)\)/.exec(source)![1];
+    const defaults = /serviceDefaults = \{ minDelay: (\d+), maxDelay: (\d+) \}/.exec(source)!;
+    waiters[file.slice("waitFor".length, -".ts".length)] = `${operation}:${defaults[1]}:${defaults[2]}`;
+  }
+  return waiters;
+}
+
 function normalizeArgs(text: string): Record<string, unknown> {
   const json = text
     .replace(/(\w+):/g, '"$1":')
@@ -274,6 +306,29 @@ describe("customization selection parity with generated clients", () => {
         expected.endpointParams
       );
     }
+
+    const paginators: Record<string, string> = {};
+    for (const operation of model.operations) {
+      const pagination = getPagination(model, operation);
+      if (pagination) {
+        const { inputToken, outputToken, pageSizeMember, items } = pagination;
+        paginators[operation.name] = [inputToken, outputToken, pageSizeMember, ...(items ? [items] : [])].join(", ");
+      }
+    }
+    expect(paginators, "paginators").toEqual(
+      Object.fromEntries(
+        Object.entries(readGeneratedPaginators(dir)).map(([operation, args]) => [
+          operation,
+          args.replace(/", "/g, ", "),
+        ])
+      )
+    );
+
+    const waiters: Record<string, string> = {};
+    for (const { name, operation, definition } of getWaiters(model)) {
+      waiters[name] = `${operation}:${definition.minDelay ?? 2}:${definition.maxDelay ?? 120}`;
+    }
+    expect(waiters, "waiters").toEqual(readGeneratedWaiters(dir));
 
     if (generated.authSchemeIds.length > 0) {
       for (const operation of model.operations) {
