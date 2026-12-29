@@ -209,6 +209,8 @@ describe(
       batchExecuteStatementReadBack: null as null | BatchExecuteStatementCommandOutput,
       query: null as null | QueryCommandOutput,
       scan: null as null | ScanCommandOutput,
+      queryItems: [] as any[] | Error,
+      scanItems: [] as any[] | Error,
       update: {} as Record<string, UpdateCommandOutput>,
       updateReadBack: {} as Record<string, GetCommandOutput>,
       delete: {} as Record<string, DeleteItemCommandOutput>,
@@ -539,6 +541,28 @@ describe(
         })
         .catch(passError);
 
+      try {
+        const items = [];
+        for await (const item of doc
+          .paginateQuery({ TableName, KeyConditionExpression: `id = :id`, ExpressionAttributeValues: { ":id": "map" } })
+          .items()) {
+          items.push(item);
+        }
+        log.queryItems = items;
+      } catch (e) {
+        log.queryItems = passError(e);
+      }
+
+      try {
+        const items = [];
+        for await (const item of doc.paginateScan({ TableName }, { pageSize: 10 }).items()) {
+          items.push(item);
+        }
+        log.scanItems = items;
+      } catch (e) {
+        log.scanItems = passError(e);
+      }
+
       log.undefinedColumnWrite = await doc
         .put({
           TableName,
@@ -821,6 +845,17 @@ describe(
         id: "list",
         data: data.list,
       });
+    });
+
+    it("can paginate scan items", () => {
+      throwIfError(log.scanItems);
+      expect(log.scanItems).toContainEqual({ id: "map", data: data.map });
+      expect(log.scanItems).toContainEqual({ id: "list", data: data.list });
+    });
+
+    it("can paginate query items", () => {
+      throwIfError(log.queryItems);
+      expect(log.queryItems).toEqual([{ id: "map", data: data.map }]);
     });
 
     for (const [key, value] of Object.entries(data)) {

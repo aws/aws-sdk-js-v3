@@ -424,43 +424,41 @@ An async iterator is much like an iterator, except that its `next()` method retu
 
 #### Example Pagination Usage
 
-In v3, the clients expose paginateOperationName APIs that are written using async generators, allowing you to use async iterators in a for await..of loop. You can perform the paginateListTables operation from `@aws-sdk/client-dynamodb` as follows:
+In v3, paginators and waiters are available as methods on the aggregated client:
 
 ```javascript
-const {
-  DynamoDBClient,
-  paginateListTables,
-} = require("@aws-sdk/client-dynamodb");
+import { DynamoDB } from "@aws-sdk/client-dynamodb";
 
-...
-const paginatorConfig = {
-  client: new DynamoDBClient({}),
-  pageSize: 25
-};
-const commandParams = {};
-const paginator = paginateListTables(paginatorConfig, commandParams);
+const ddb = new DynamoDB({ region: "us-west-2" });
 
-const tableNames = [];
-for await (const page of paginator) {
-  // page contains a single paginated output.
-  tableNames.push(...page.TableNames);
+// pagination
+for await (const page of ddb.paginateListTables()) {
+  console.log(page.TableNames);
 }
-...
 
+// item pagination
+for await (const tableName of ddb.paginateListTables().items()) {
+  console.log(tableName);
+}
+
+// waiters
+await ddb.waitUntilTableExists({ TableName: "my-table" }, { maxWaitTime: 60 });
 ```
 
-Or simplified:
+They are also exported as standalone functions, which work with the bare-bones client and are tree-shakable:
 
 ```javascript
-...
-const client = new DynamoDBClient({});
+import { DynamoDBClient, paginateListTables } from "@aws-sdk/client-dynamodb";
 
-const tableNames = [];
-for await (const page of paginateListTables({ client }, {})) {
-    // page contains a single paginated output.
-    tableNames.push(...page.TableNames);
+const client = new DynamoDBClient({ region: "us-west-2" });
+
+for await (const page of paginateListTables({ client, pageSize: 25 }, {})) {
+  console.log(page.TableNames);
 }
-...
+
+for await (const tableName of paginateListTables({ client }, {}).items()) {
+  console.log(tableName);
+}
 ```
 
 ### Abort Controller
