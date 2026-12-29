@@ -307,4 +307,20 @@ describe("convertToNative", () => {
       convertToNative({});
     }).toThrowError(`No value defined: {}`);
   });
+
+  it("skips undefined members and uses the first defined one", () => {
+    const data = { S: undefined, N: "1", BOOL: true } as unknown as AttributeValue;
+    expect(convertToNative(data)).toBe(1);
+  });
+
+  it("ignores inherited members", () => {
+    const data = Object.create({ S: "inherited" }) as AttributeValue;
+    expect(() => convertToNative(data)).toThrow(`No value defined: {}`);
+  });
+
+  [null, undefined].forEach((data) => {
+    it(`throws TypeError for ${data}`, () => {
+      expect(() => convertToNative(data as unknown as AttributeValue)).toThrow(TypeError);
+    });
+  });
 });

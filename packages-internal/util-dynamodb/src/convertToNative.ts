@@ -1,6 +1,6 @@
 import type { AttributeValue } from "@aws-sdk/client-dynamodb";
 
-import type { NativeAttributeValue, NumberValue as INumberValue } from "./models";
+import type { NativeAttributeValue } from "./models";
 import { NumberValue } from "./NumberValue";
 import { setKey } from "./setKey";
 import type { unmarshallOptions } from "./unmarshall";
@@ -12,7 +12,8 @@ import type { unmarshallOptions } from "./unmarshall";
  * @param options - An optional configuration object for `convertToNative`.
  */
 export const convertToNative = (data: AttributeValue, options?: unmarshallOptions): NativeAttributeValue => {
-  for (const [key, value] of Object.entries(data)) {
+  for (const key of Object.keys(data)) {
+    const value = data[key as keyof AttributeValue];
     if (value !== undefined) {
       switch (key) {
         case "NULL":
