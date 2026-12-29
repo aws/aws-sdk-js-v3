@@ -140,34 +140,50 @@ export function loadAuthSchemes(
   const endpointRuleSetProvider =
     (endpointProvider: () => (parameters: any) => any) =>
     (parameters: AuthSchemeParameters): HttpAuthOption[] => {
+      const options = modeledProvider(parameters);
       const authSchemes = endpointProvider()(parameters).properties?.authSchemes as any[] | undefined;
-      if (!authSchemes) {
-        return modeledProvider(parameters);
-      }
-      const options: HttpAuthOption[] = [];
-      for (const scheme of authSchemes) {
-        const { name: resolvedName, properties = {}, ...rest } = scheme;
-        const name = resolvedName.toLowerCase();
-        let schemeId: string;
-        if (name === "sigv4a") {
-          schemeId = SIGV4A;
-          const sigv4Present = authSchemes.find((s) => {
-            const other = s.name.toLowerCase();
-            return other !== "sigv4a" && other.startsWith("sigv4");
-          });
-          if (sigv4aDependency() === "none" && sigv4Present) {
-            continue;
+      let preferred = options;
+      let endpointSigv4 = !authSchemes;
+      if (authSchemes) {
+        preferred = [];
+        for (const scheme of authSchemes) {
+          const { name: resolvedName, properties = {}, ...rest } = scheme;
+          const name = resolvedName.toLowerCase();
+          let schemeId: string;
+          if (name === "sigv4a") {
+            schemeId = SIGV4A;
+          } else if (name.startsWith("sigv4")) {
+            schemeId = SIGV4;
+            endpointSigv4 = true;
+          } else {
+            throw new Error(`Unknown HttpAuthScheme found in '@smithy.rules#endpointRuleSet': '${name}'`);
           }
-        } else if (name.startsWith("sigv4")) {
-          schemeId = SIGV4;
-        } else {
-          throw new Error(`Unknown HttpAuthScheme found in '@smithy.rules#endpointRuleSet': '${name}'`);
+          let authOption = options.find((o) => o.schemeId === schemeId);
+          if (!authOption) {
+            if (schemeId !== SIGV4A) {
+              continue;
+            }
+            authOption = option(schemeId, parameters);
+          }
+          authOption.signingProperties = { ...authOption.signingProperties, ...rest, ...properties };
+          if (!preferred.includes(authOption)) {
+            preferred.push(authOption);
+          }
         }
-        const authOption = option(schemeId, parameters);
-        authOption.signingProperties = { ...authOption.signingProperties, ...rest, ...properties };
-        options.push(authOption);
+        for (const authOption of options) {
+          if (!preferred.includes(authOption)) {
+            preferred.push(authOption);
+          }
+        }
       }
-      return options;
+      // sigv4a -> sigv4 fallback.
+      if (endpointSigv4 && sigv4aDependency() === "none") {
+        const sigv4aIndex = preferred.findIndex((o) => o.schemeId === SIGV4A);
+        if (sigv4aIndex !== -1 && preferred.some((o) => o.schemeId === SIGV4)) {
+          preferred.splice(sigv4aIndex, 1);
+        }
+      }
+      return preferred;
     };
 
   return {

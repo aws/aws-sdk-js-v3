@@ -92,13 +92,12 @@ export function selectAuthSchemes(model: ModelQueries): AuthSchemeSelection {
     if ("smithy.api#optionalAuth" in operation.traits || schemes.length === 0) {
       schemes.push(NO_AUTH);
     }
-    // AwsSdkCustomizeEndpointRuleSetHttpAuthSchemeProvider appends sigv4a to the
-    // effective schemes of each operation.
-    if (sigV4Asymmetric && !schemes.includes(SIGV4A)) {
-      schemes.push(SIGV4A);
-    }
     operations[operation.name] = schemes;
     schemes.forEach((scheme) => used.add(scheme));
+  }
+  // Endpoint rule set authSchemes may request sigv4a without the sigv4a trait.
+  if (sigV4Asymmetric) {
+    used.add(SIGV4A);
   }
 
   const signingNames: Record<string, string> = {};

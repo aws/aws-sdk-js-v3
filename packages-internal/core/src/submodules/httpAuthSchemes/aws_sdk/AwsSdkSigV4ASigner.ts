@@ -27,8 +27,9 @@ export class AwsSdkSigV4ASigner extends AwsSdkSigV4Signer {
 
     const multiRegionOverride: string | undefined = (
       configResolvedSigningRegionSet ??
-      signingRegionSet ?? [signingRegion]
-    ).join(",");
+      signingRegionSet ??
+      (signingRegion ? [signingRegion] : undefined)
+    )?.join(",");
 
     const noSkewCorrection = (await config.disableClockSkewCorrection?.()) === true;
     signingProperties._disableClockSkewCorrection = noSkewCorrection;
@@ -39,11 +40,13 @@ export class AwsSdkSigV4ASigner extends AwsSdkSigV4Signer {
       signingProperties._requestSentAt = Date.now();
     }
 
-    const signedRequest = await signer.sign(httpRequest, {
+    const signingArguments = {
       signingDate: noSkewCorrection ? new Date() : getSkewCorrectedDate(config.systemClockOffset),
       signingRegion: multiRegionOverride,
       signingService: signingName,
-    });
+      signingAlgorithm: "sigv4a",
+    };
+    const signedRequest = await signer.sign(httpRequest, signingArguments);
     // Saved per attempt, so errorHandler can invalidate the credentials that signed this request.
     signingProperties._signingAccessKeyId = getSigningAccessKeyId(signedRequest);
     return signedRequest;

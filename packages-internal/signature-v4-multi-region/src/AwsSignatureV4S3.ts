@@ -1,7 +1,12 @@
 import type { AwsCredentialIdentity } from "@aws-sdk/types";
-import type { HttpRequest, RequestPresigningArguments, RequestSigningArguments } from "@smithy/types";
+import type { HttpRequest } from "@smithy/types";
 
 import { AwsSignatureV4MultiRegion } from "./AwsSignatureV4MultiRegion";
+import type {
+  SignatureV4MultiRegionPresigningArguments,
+  SignatureV4MultiRegionSigningArguments,
+} from "./SignatureV4MultiRegion";
+import { isSigV4a } from "./SignatureV4MultiRegion";
 import { SESSION_TOKEN_HEADER, SESSION_TOKEN_QUERY_PARAM } from "./SignatureV4SignWithCredentials";
 
 /**
@@ -13,9 +18,9 @@ export class AwsSignatureV4S3 extends AwsSignatureV4MultiRegion {
   public async signWithCredentials(
     requestToSign: HttpRequest,
     credentials: AwsCredentialIdentity,
-    options: RequestSigningArguments = {}
+    options: SignatureV4MultiRegionSigningArguments = {}
   ): Promise<HttpRequest> {
-    if (options.signingRegion === "*") {
+    if (isSigV4a(options)) {
       return this.getCrtSigner("signWithCredentials").signWithCredentials(requestToSign, credentials, options);
     }
     requestToSign.headers[SESSION_TOKEN_HEADER] = credentials.sessionToken!;
@@ -25,9 +30,9 @@ export class AwsSignatureV4S3 extends AwsSignatureV4MultiRegion {
   public async presignWithCredentials(
     originalRequest: HttpRequest,
     credentials: AwsCredentialIdentity,
-    options: RequestPresigningArguments = {}
+    options: SignatureV4MultiRegionPresigningArguments = {}
   ): Promise<HttpRequest> {
-    if (options.signingRegion === "*") {
+    if (isSigV4a(options)) {
       throw new Error("Method presignWithCredentials is not supported for [signingRegion=*].");
     }
     delete originalRequest.headers[SESSION_TOKEN_HEADER];
