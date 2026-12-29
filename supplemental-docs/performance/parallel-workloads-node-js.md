@@ -130,6 +130,87 @@ and usage scenario.
     operating system. This can manifest as `Error: EMFILE, too many open files`
     in Node.js.
 
+## Reducing CPU time per request
+
+Once sockets are not the limit, throughput in a single Node.js process is bounded by the
+CPU time the SDK spends on each request: endpoint resolution, serialization, signing,
+the middleware stack, and deserialization. The following options reduce that time.
+Each one trades away a behavior that the default configuration keeps, so check the
+caveats against your application before enabling it.
+
+```ts
+// example: configuring an S3 client for low CPU time per request.
+import { S3 } from "@aws-sdk/client-s3";
+import { UndiciHttpHandler } from "@aws-sdk/config/requestHandler";
+import { AwsSignatureV4S3 } from "@aws-sdk/config/signer";
+
+const s3 = new S3({
+  cacheMiddleware: true,
+  cacheEndpoints: true,
+  expectContinueHeader: false,
+  signerConstructor: AwsSignatureV4S3,
+  requestHandler: new UndiciHttpHandler({
+    dispatcher: {
+      /**
+       * The undici equivalent of maxSockets: the maximum number of
+       * connections per origin. Default is no limit.
+       */
+      connections: 50,
+    },
+  }),
+});
+```
+
+### `cacheMiddleware`
+
+Described in the [throughput example](#configuration-options-related-to-throughput) above. The client resolves the middleware stack once per command
+class instead of once per request. A call that passes per-request options as the second argument
+of `send` resolves the stack again and does not use the cache.
+
+### `cacheEndpoints`
+
+Default is `false`. When `true`, the client reads the configuration values used for
+endpoint resolution, such as `useDualstackEndpoint`, once and reuses them for later
+requests.
+
+Do not enable this if you modify the client's `config` object after instantiation in a way that
+affects endpoint resolution, because those modifications will not take effect.
+
+Please note that modifying the client's `config` object after instantiation is not recommended in general,
+regardless of whether you make use of `cacheEndpoints`.
+
+### `expectContinueHeader` (S3 only)
+
+Default is `2_097_152` (2 MB). In Node.js, S3 requests with a body at least this large are sent
+with the `Expect: 100-continue` header. The client then waits for the server to accept the request
+headers before sending the body, which avoids transmitting a large body for a request that would
+be rejected, at the cost of an extra wait.
+
+Setting it to `false` never sends the header. This removes the wait on large uploads and the
+per-request check. Leave the default if your uploads are often rejected, for example due to
+permissions, and transmitting the body is expensive for you.
+
+### `signerConstructor`
+
+The default signers are the `SignatureV4` class from `@smithy/signature-v4` and, for S3,
+`SignatureV4MultiRegion`. `@aws-sdk/config/signer` exports alternative signers that do the same
+signing with less CPU time:
+
+- `AwsSignatureV4` for any client using SigV4.
+- `AwsSignatureV4S3` for S3 clients. It also handles SigV4a (multi-region access points)
+  and S3 Express like the default S3 signer.
+
+With these new signer classes, the client keeps a single signer instance and reuses it as long as the
+`signerConstructor`, signing region, and signing name stay the same. The signer reads credentials
+through the client's configuration, so assigning a new value to `client.config.credentials`
+still takes effect.
+
+### `requestHandler`
+
+`UndiciHttpHandler` from [`@aws-sdk/undici-http-handler`][], also exported from
+`@aws-sdk/config/requestHandler`, uses the [undici][] client instead of `node:https`.
+It spends less CPU time per request than `NodeHttpHandler` in most cases.
+
 ## Avoiding Streaming Deadlock
 
 Because streaming responses stay open until you completely read or abandon the open stream connection,
@@ -235,11 +316,6 @@ In this example we've adhered to the best practices mentioned in this section:
 
 - use one client instance for repeated requests
 - set a `maxSockets` value that is a factor of the batch size
-
-## Alternative: UndiciHttpHandler
-
-If you need even higher throughput, consider trying [`@aws-sdk/undici-http-handler`][] - a compatible request handler
-backed by modern, high performance Node.js [undici][] client instead of `node:https`.
 
 [`@aws-sdk/undici-http-handler`]: https://www.npmjs.com/package/@aws-sdk/undici-http-handler
 [undici]: https://undici.nodejs.org/
