@@ -72,6 +72,7 @@ const _CBL = "ContentBlockList";
 const _CBR = "ConfigurationBundleRef";
 const _CBTE = "ConfigurationBundleToolEntry";
 const _CBTEL = "ConfigurationBundleToolEntryList";
+const _CC = "CompletionCode";
 const _CCPJTT = "CoinbaseCdpPaymentJwtTokenType";
 const _CCTRI = "CoinbaseCdpTokenRequestInput";
 const _CCTRO = "CoinbaseCdpTokenResponseOutput";
@@ -816,10 +817,11 @@ const _cBD = "contentBlockDelta";
 const _cBI = "contentBlockIndex";
 const _cBS = "contentBlockStart";
 const _cBSo = "contentBlockStop";
-const _cC = "clickCount";
+const _cC = "completionCode";
 const _cCTR = "coinbaseCdpTokenRequest";
 const _cCTRo = "coinbaseCdpTokenResponse";
-const _cCl = "clearContext";
+const _cCl = "clickCount";
+const _cCle = "clearContext";
 const _cD = "checkoutDetails";
 const _cDI = "customDataIdentifiers";
 const _cDo = "contentDelta";
@@ -1545,6 +1547,7 @@ var AwsBillingPaymentToken: StaticSimpleSchema = [0, n0, _ABPT, 8, 0];
 var Body: StaticSimpleSchema = [0, n0, _B, 8, 21];
 var BuyerApprovalUrl: StaticSimpleSchema = [0, n0, _BAU, 8, 0];
 var CoinbaseCdpPaymentJwtTokenType: StaticSimpleSchema = [0, n0, _CCPJTT, 8, 0];
+var CompletionCode: StaticSimpleSchema = [0, n0, _CC, 8, 0];
 var CustomRequestValueType: StaticSimpleSchema = [0, n0, _CRVT, 8, 0];
 var Description: StaticSimpleSchema = [0, n0, _D, 8, 0];
 var Email: StaticSimpleSchema = [0, n0, _E, 8, 0];
@@ -1848,8 +1851,8 @@ export var CoinbaseCdpTokenResponseOutput$: StaticStructureSchema = [3, n0, _CCT
 ];
 export var CompleteResourceTokenAuthRequest$: StaticStructureSchema = [3, n0, _CRTAR,
   0,
-  [_uIs, _sUe],
-  [[() => UserIdentifier$, 0], 0], 2
+  [_uIs, _sUe, _cC],
+  [[() => UserIdentifier$, 0], 0, [() => CompletionCode, 0]], 2
 ];
 export var CompleteResourceTokenAuthResponse$: StaticStructureSchema = [3, n0, _CRTARo,
   0,
@@ -3028,7 +3031,7 @@ export var MessageMetadata$: StaticStructureSchema = [3, n0, _MMe,
 ];
 export var MouseClickArguments$: StaticStructureSchema = [3, n0, _MCA,
   0,
-  [_x, _y, _bu, _cC],
+  [_x, _y, _bu, _cCl],
   [1, 1, 0, 1], 2
 ];
 export var MouseClickResult$: StaticStructureSchema = [3, n0, _MCR,
@@ -3508,7 +3511,7 @@ export var TokenUsage$: StaticStructureSchema = [3, n0, _TU,
 ];
 export var ToolArguments$: StaticStructureSchema = [3, n0, _TA,
   0,
-  [_cod, _lan, _cCl, _com, _pat, _pa, _co, _dPi, _tIas, _run],
+  [_cod, _lan, _cCle, _com, _pat, _pa, _co, _dPi, _tIas, _run],
   [0, 0, 2, 0, 0, 64 | 0, [() => InputContentBlockList, 0], 0, 0, 0]
 ];
 export var ToolDescriptionConfigurationBundle$: StaticStructureSchema = [3, n0, _TDCB,

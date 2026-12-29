@@ -39,6 +39,7 @@ export interface CompleteResourceTokenAuthCommandOutput extends CompleteResource
  *     userId: "STRING_VALUE",
  *   },
  *   sessionUri: "STRING_VALUE", // required
+ *   completionCode: "STRING_VALUE",
  * };
  * const command = new CompleteResourceTokenAuthCommand(input);
  * const response = await client.send(command);
