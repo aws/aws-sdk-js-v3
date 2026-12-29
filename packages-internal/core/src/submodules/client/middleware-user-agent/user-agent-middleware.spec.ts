@@ -69,6 +69,24 @@ describe("userAgentMiddleware", () => {
     expect(sdkUserAgent).toEqual(expect.stringContaining("app/test-app-id"));
   });
 
+  it("should include customUserAgent entries added after the first request", async () => {
+    const customUserAgent: UserAgentPair[] = [["custom_ua/abc"]];
+    const middleware = userAgentMiddleware({
+      defaultUserAgentProvider: async () => [["aws-sdk-js", "1.0.0"]],
+      customUserAgent,
+      runtime: "node",
+      userAgentAppId: async () => undefined,
+    });
+    const handler = middleware(mockNextHandler, {});
+    await handler({ input: {}, request: new HttpRequest({ headers: {} }) });
+    customUserAgent.push(["custom_ua/def"]);
+    await handler({ input: {}, request: new HttpRequest({ headers: {} }) });
+
+    const second = mockNextHandler.mock.calls[1][0].request.headers[USER_AGENT];
+    expect(second).toEqual(expect.stringContaining("custom_ua/abc"));
+    expect(second).toEqual(expect.stringContaining("custom_ua/def"));
+  });
+
   it("should include long appId in user agent when provided", async () => {
     const longAppId = "a".repeat(51); // 51 characters, exceeding the 50 character limit
     const middleware = userAgentMiddleware({

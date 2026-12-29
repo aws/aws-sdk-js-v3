@@ -62,7 +62,8 @@ export const userAgentMiddleware =
       )}`
     );
 
-    const customUserAgent = options?.customUserAgent ? getEscapedSections(options.customUserAgent).escaped : [];
+    // The caller owns this array and may modify it between requests, so it is not cached.
+    const customUserAgent = options?.customUserAgent?.map(escapeUserAgent) || [];
     const appId = await options.userAgentAppId();
     if (appId) {
       defaultUserAgent.push(escapeUserAgent([`app`, `${appId}`]));
