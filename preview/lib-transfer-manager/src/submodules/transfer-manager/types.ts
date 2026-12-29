@@ -82,11 +82,16 @@ export interface S3TransferManagerConfig {
    */
   workerThreadCount?: number;
   /**
-   * When enabled, downloaded parts are written with O_DIRECT, bypassing the OS
-   * page cache. Applies to file downloads only. Only available on Linux.
-   * Requires the part size and file offset to be block aligned.
+   * Writes `downloadToFile()` parts with O_DIRECT, which bypasses the OS page cache.
    *
-   * Defaults to false.
+   * By default, O_DIRECT is used only when all of these hold:
+   * - Linux, with worker threads in use
+   * - `multipartDownloadType` is `"RANGE"`
+   * - the object is 1 GiB or larger
+   * - `targetPartSizeBytes` is a multiple of 4096
+   *
+   * `true` uses it for RANGE downloads of any size and throws for PART. If O_DIRECT can't be used,
+   * parts are written buffered and a warning is logged. `false` turns it off.
    */
   useODirect?: boolean;
   /**

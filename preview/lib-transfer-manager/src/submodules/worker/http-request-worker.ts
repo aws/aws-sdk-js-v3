@@ -75,7 +75,7 @@ const buildHttpStatusError = async (
   };
 };
 
-// O_DIRECT support (opt-in via the useODirect Transfer Manager config, Linux-only).
+// O_DIRECT support (Linux-only). The main thread decides per part, see useODirectFor().
 // Buffered writes go through the OS page cache, which on very large downloads
 // can fill faster than it drains and stall the write path. O_DIRECT skips the
 // cache. It requires the file offset, the write length, and the buffer address
@@ -87,8 +87,7 @@ const O_DIRECT_ALIGN = 4096;
 const O_DIRECT_FLAG: number = (fsConstants as unknown as { O_DIRECT?: number }).O_DIRECT ?? 0;
 const O_DIRECT_SUPPORTED = process.platform === "linux" && O_DIRECT_FLAG > 0;
 
-// Set from the config message the handler sends on worker startup.
-let oDirectEnabled = false;
+// True when the user set `useODirect: true`, so fallbacks are logged as warnings instead of debug messages.
 let oDirectRequested = false;
 let oDirectProbed = false;
 let oDirectUsable = false;
@@ -159,9 +158,8 @@ function ensureODirectProbed(dir: string): void {
     // O_DIRECT is supported by the platform but rejected by the filesystem
     // hosting the download (common on tmpfs, overlayfs, some network mounts).
     postLog(
-      "warn",
-      `useODirect was requested but O_DIRECT is not usable on the filesystem at "${dir}"; ` +
-        `falling back to buffered writes.`
+      oDirectRequested ? "warn" : "debug",
+      `O_DIRECT is not usable on the filesystem at "${dir}", falling back to buffered writes.`
     );
   } else {
     postLog("debug", `O_DIRECT probe succeeded for filesystem at "${dir}"; using O_DIRECT writes.`);
@@ -261,6 +259,7 @@ interface HttpWorkerDownloadToFileMessage extends BaseHttpWorkerRequestMessage {
   offset: number;
   expectedLength: number;
   checksumAlgorithm?: ChecksumAlgorithm;
+  useODirect?: boolean;
 }
 
 /**
@@ -644,6 +643,7 @@ if (parentPort) {
 
   const processDownloadToFile = async (msg: HttpWorkerDownloadToFileMessage): Promise<void> => {
     const { id, request: serialized, filePath, offset, expectedLength } = msg;
+    const oDirectEnabled = msg.useODirect === true && O_DIRECT_SUPPORTED;
 
     try {
       // Send the signed HTTP request
@@ -1000,7 +1000,6 @@ if (parentPort) {
     if (msg.type === "config") {
       const { maxSockets, useODirect } = msg as HttpWorkerConfigMessage;
       oDirectRequested = useODirect === true;
-      oDirectEnabled = oDirectRequested && O_DIRECT_SUPPORTED;
       if (oDirectRequested && !O_DIRECT_SUPPORTED) {
         // User configured useODirect but it is not supported on this platform.
         postLog(
