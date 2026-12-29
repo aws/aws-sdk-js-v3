@@ -2,6 +2,7 @@ import { getE2eTestResources } from "@aws-sdk/aws-util-test/src";
 import type { GetObjectCommandOutput } from "@aws-sdk/client-s3";
 import { S3 } from "@aws-sdk/client-s3";
 import { Upload } from "@aws-sdk/lib-storage";
+import { existsSync } from "node:fs";
 import { mkdir, mkdtemp, readdir, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -1192,6 +1193,56 @@ describe(S3TransferManager.name, () => {
       // On a mismatch, the failure shows the first byte that differs.
       expect(file.findIndex((byte, i) => byte !== body[i])).toBe(-1);
     };
+
+    // /dev/shm is tmpfs on Linux, which rejects O_DIRECT.
+    it.skipIf(!existsSync("/dev/shm"))(
+      "probes each filesystem separately, so a tmpfs download doesn't turn O_DIRECT off for the disk",
+      async () => {
+        const body = distinctPartData(80 * MiB + 5000);
+        const Key = `odirect-filesystems-${Date.now()}`;
+        const shmDir = await mkdtemp(join("/dev/shm", "tm-e2e-odirect-"));
+        const logs: string[] = [];
+        const logger = {
+          trace: () => {},
+          debug: (message: string) => logs.push(message),
+          info: () => {},
+          warn: (message: string) => logs.push(message),
+          error: () => {},
+        };
+        const downloadClient = new S3({ region });
+        // Two workers and 11 ranges, so both workers write to tmpfs before the disk.
+        const tm = new S3TransferManager({
+          s3: downloadClient,
+          multipartDownloadType: "RANGE",
+          useODirect: true,
+          workerThreadCount: 2,
+          logger,
+        });
+
+        await client.putObject({ Bucket, Key, Body: body });
+        try {
+          const shmDestination = join(shmDir, "object.bin");
+          await tm.downloadToFile({ Bucket, Key, destination: shmDestination });
+          const diskDestination = join(tmpDir, Key);
+          await tm.downloadToFile({ Bucket, Key, destination: diskDestination });
+
+          expectSameBytes(await readFile(shmDestination), body);
+          expectSameBytes(await readFile(diskDestination), body);
+          expect(
+            logs.some((message) => message.includes(`O_DIRECT is not usable on the filesystem at "${shmDir}"`))
+          ).toBe(true);
+          expect(
+            logs.some((message) => message.includes(`O_DIRECT probe succeeded for filesystem at "${tmpDir}"`))
+          ).toBe(true);
+        } finally {
+          downloadClient.destroy();
+          await client.deleteObject({ Bucket, Key });
+          await rm(shmDir, { recursive: true, force: true });
+          await rm(join(tmpDir, Key), { force: true });
+        }
+      },
+      120_000
+    );
 
     it("writes every part at its offset when the last part ends with a partial block", async () => {
       // 5 full 8 MiB ranges written with O_DIRECT, then a 5000-byte range: 4096 bytes with O_DIRECT and 904 buffered.

@@ -14,7 +14,7 @@ import { HttpRequest } from "@smithy/core/protocols";
 import { concatBytes } from "@smithy/core/serde";
 import { NodeHttpHandler } from "@smithy/node-http-handler";
 import dns from "node:dns";
-import { openSync, readSync, closeSync, writeSync, unlinkSync, constants as fsConstants } from "node:fs";
+import { openSync, readSync, closeSync, writeSync, unlinkSync, statSync, constants as fsConstants } from "node:fs";
 import type { LookupOptions } from "node:dns";
 import type { Checksum } from "@smithy/types";
 import type { ChecksumAlgorithm } from "@aws-sdk/client-s3";
@@ -89,8 +89,8 @@ const O_DIRECT_SUPPORTED = process.platform === "linux" && O_DIRECT_FLAG > 0;
 
 // True when the user set `useODirect: true`, so fallbacks are logged as warnings instead of debug messages.
 let oDirectRequested = false;
-let oDirectProbed = false;
-let oDirectUsable = false;
+// Whether each filesystem accepts O_DIRECT, keyed by device number, so each one is probed once.
+const oDirectUsableByDevice = new Map<number, boolean>();
 
 /**
  * Posts a diagnostic log line to the main thread for forwarding to the TM logger,
@@ -144,17 +144,18 @@ function probeAlignedPad(dir: string, buf: Buffer): number {
 }
 
 /**
- * check whether O_DIRECT is usable on the filesystem hosting `dir`.
+ * Returns whether the filesystem hosting `dir` accepts O_DIRECT, probing it once per filesystem.
  * @internal
  */
-function ensureODirectProbed(dir: string): void {
-  if (oDirectProbed) {
-    return;
+function isODirectUsable(dir: string): boolean {
+  const { dev } = statSync(dir);
+  const cached = oDirectUsableByDevice.get(dev);
+  if (cached !== undefined) {
+    return cached;
   }
-  oDirectProbed = true;
-  const testBuf = Buffer.allocUnsafeSlow(O_DIRECT_ALIGN * 2);
-  oDirectUsable = probeAlignedPad(dir, testBuf) >= 0;
-  if (!oDirectUsable) {
+  const usable = probeAlignedPad(dir, Buffer.allocUnsafeSlow(O_DIRECT_ALIGN * 2)) >= 0;
+  oDirectUsableByDevice.set(dev, usable);
+  if (!usable) {
     // O_DIRECT is supported by the platform but rejected by the filesystem
     // hosting the download (common on tmpfs, overlayfs, some network mounts).
     postLog(
@@ -164,6 +165,7 @@ function ensureODirectProbed(dir: string): void {
   } else {
     postLog("debug", `O_DIRECT probe succeeded for filesystem at "${dir}"; using O_DIRECT writes.`);
   }
+  return usable;
 }
 
 /**
@@ -696,8 +698,7 @@ if (parentPort) {
         let alignedBuf: Buffer | undefined;
         let pad = -1;
         if (oDirectEnabled && writeOffset % O_DIRECT_ALIGN === 0 && targetLength >= O_DIRECT_ALIGN) {
-          ensureODirectProbed(dirname(filePath));
-          if (oDirectUsable) {
+          if (isODirectUsable(dirname(filePath))) {
             alignedBuf = Buffer.allocUnsafeSlow(targetLength + O_DIRECT_ALIGN);
             pad = probeAlignedPad(dirname(filePath), alignedBuf);
           }
