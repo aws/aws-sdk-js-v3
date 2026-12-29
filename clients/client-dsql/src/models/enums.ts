@@ -73,7 +73,8 @@ export const VersionAction = {
    */
   ALLOW: "ALLOW",
   /**
-   * Aurora DSQL removes the version because the upgrade to it was canceled.
+   * Aurora DSQL removes the version because the upgrade to it was canceled. This action appears only in responses. You can't specify it in
+   * an *UpdateCluster* request.
    */
   CANCEL: "CANCEL",
   /**

@@ -23,9 +23,9 @@ export interface UpdateClusterCommandInput extends UpdateClusterInput {}
 export interface UpdateClusterCommandOutput extends UpdateClusterOutput, __MetadataBearer {}
 
 /**
- * The *UpdateCluster* API allows you to modify both single-Region and multi-Region cluster configurations. Use
+ * With the *UpdateCluster* API, you can modify both single-Region and multi-Region cluster configurations. Use
  * the *multiRegionProperties* parameter to set the peer clusters of a multi-Region cluster. For a cluster that has a witness Region, you
- * can also set the witness Region.
+ * can also set the witness Region. Use the *versions* parameter to start and manage a major version upgrade.
  *
  * > **Note:**
  * >
@@ -47,6 +47,13 @@ export interface UpdateClusterCommandOutput extends UpdateClusterOutput, __Metad
  * - **dsql:UpdateClusterRecoveryConfiguration**
  *
  *   With this permission, you can set the cluster's recovery period. You need this permission when you specify `recoveryPeriodInDays`.
+ *
+ *   Resources: `arn:aws:dsql:region:account-id:cluster/cluster-id`
+ *
+ * - **dsql:UpdateClusterVersions**
+ *
+ *   To specify `versions` in *UpdateCluster*, you must have the `dsql:UpdateClusterVersions` permission. You specify `versions` to start
+ *   and manage a major version upgrade of the cluster.
  *
  *   Resources: `arn:aws:dsql:region:account-id:cluster/cluster-id`
  *
@@ -120,6 +127,12 @@ export interface UpdateClusterCommandOutput extends UpdateClusterOutput, __Metad
  *   metricGroups: [ // MetricGroupRequestList
  *     { // MetricGroupRequest
  *       metricGroup: "STATEMENT_STATISTICS", // required
+ *     },
+ *   ],
+ *   versions: [ // VersionEntryRequestList
+ *     { // VersionEntryRequest
+ *       version: "STRING_VALUE", // required
+ *       action: "DEFAULT" || "ALLOW" || "DRAIN" || "CANCEL" || "DECOMMISSION", // required
  *     },
  *   ],
  * };

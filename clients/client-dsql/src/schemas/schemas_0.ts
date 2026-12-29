@@ -77,8 +77,10 @@ const _URI = "UntagResourceInput";
 const _VE = "ValidationException";
 const _VEF = "ValidationExceptionField";
 const _VEFL = "ValidationExceptionFieldList";
-const _VER = "VersionEntryResponse";
-const _VERL = "VersionEntryResponseList";
+const _VER = "VersionEntryRequest";
+const _VERL = "VersionEntryRequestList";
+const _VERLe = "VersionEntryResponseList";
+const _VERe = "VersionEntryResponse";
 const _VL = "VersionList";
 const _a = "arn";
 const _ac = "action";
@@ -462,8 +464,8 @@ export var UntagResourceInput$: StaticStructureSchema = [3, n0, _URI,
 ];
 export var UpdateClusterInput$: StaticStructureSchema = [3, n0, _UCI,
   0,
-  [_i, _dPE, _kEK, _cT, _mRP, _rPID, _mG],
-  [[0, 1], 2, 0, [0, 4], () => MultiRegionProperties$, 1, () => MetricGroupRequestList], 1
+  [_i, _dPE, _kEK, _cT, _mRP, _rPID, _mG, _v],
+  [[0, 1], 2, 0, [0, 4], () => MultiRegionProperties$, 1, () => MetricGroupRequestList, () => VersionEntryRequestList], 1
 ];
 export var UpdateClusterOutput$: StaticStructureSchema = [3, n0, _UCO,
   0,
@@ -475,7 +477,12 @@ export var ValidationExceptionField$: StaticStructureSchema = [3, n0, _VEF,
   [_na, _m],
   [0, 0], 2
 ];
-export var VersionEntryResponse$: StaticStructureSchema = [3, n0, _VER,
+export var VersionEntryRequest$: StaticStructureSchema = [3, n0, _VER,
+  0,
+  [_ve, _ac],
+  [0, 0], 2
+];
+export var VersionEntryResponse$: StaticStructureSchema = [3, n0, _VERe,
   0,
   [_ve, _ac, _st, _sR],
   [0, 0, 0, 0], 3
@@ -499,7 +506,10 @@ var TagKeyList = 64 | 0;
 var ValidationExceptionFieldList: StaticListSchema = [1, n0, _VEFL,
   0, () => ValidationExceptionField$
 ];
-var VersionEntryResponseList: StaticListSchema = [1, n0, _VERL,
+var VersionEntryRequestList: StaticListSchema = [1, n0, _VERL,
+  0, () => VersionEntryRequest$
+];
+var VersionEntryResponseList: StaticListSchema = [1, n0, _VERLe,
   0, () => VersionEntryResponse$
 ];
 var VersionList: StaticListSchema = [1, n0, _VL,

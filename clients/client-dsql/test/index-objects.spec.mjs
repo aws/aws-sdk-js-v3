@@ -111,6 +111,7 @@ import {
   ValidationExceptionField$,
   ValidationExceptionReason,
   VersionAction,
+  VersionEntryRequest$,
   VersionEntryResponse$,
   VersionStatus,
   waitForClusterActive,
@@ -210,6 +211,7 @@ assert(typeof UntagResourceInput$ === "object");
 assert(typeof UpdateClusterInput$ === "object");
 assert(typeof UpdateClusterOutput$ === "object");
 assert(typeof ValidationExceptionField$ === "object");
+assert(typeof VersionEntryRequest$ === "object");
 assert(typeof VersionEntryResponse$ === "object");
 // enums
 assert(typeof ClusterStatus === "object");

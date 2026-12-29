@@ -359,7 +359,9 @@ export interface CreateClusterInput {
    *
    * - **version-upgrades**
    *
-   *   Makes the cluster eligible for a major version upgrade. To upgrade the cluster, use the Aurora DSQL console.
+   *   Makes the cluster eligible for a major version upgrade. To upgrade the cluster, specify `versions` in *UpdateCluster* or use the
+   *   Aurora DSQL console. For more information, see [Upgrading cluster versions in Aurora
+   *   DSQL](https://docs.aws.amazon.com/aurora-dsql/latest/userguide/version-upgrade.html) in the *Aurora DSQL User Guide*.
    *
    * - **preview-versions**
    *
@@ -373,6 +375,9 @@ export interface CreateClusterInput {
    *   can't specify `preview-versions` together with `source`.
    *
    * You can't add or remove early-access features after you create the cluster.
+   *
+   * For more information, see [Early-access features and ephemeral clusters in Aurora
+   * DSQL](https://docs.aws.amazon.com/aurora-dsql/latest/userguide/ephemeral-clusters.html) in the *Aurora DSQL User Guide*.
    *
    * @public
    */
@@ -1192,6 +1197,45 @@ export interface PutClusterPolicyOutput {
 }
 
 /**
+ * A major version of a cluster and the action for that version, in an *UpdateCluster* request.
+ *
+ * @public
+ */
+export interface VersionEntryRequest {
+  /**
+   * The major version, such as `MVR.2026.1`.
+   *
+   * @public
+   */
+  version: string | undefined;
+
+  /**
+   * The action for the version. You can specify the following actions:
+   *
+   * - **DEFAULT**
+   *
+   *   The version accepts connections and is the default for new connections. Exactly one version in the list must have this action.
+   *
+   * - **ALLOW**
+   *
+   *   The version accepts connections that request it, but isn't the default.
+   *
+   * - **DRAIN**
+   *
+   *   The version stops accepting new connections and ends existing connections.
+   *
+   * - **DECOMMISSION**
+   *
+   *   Aurora DSQL retires the version permanently. You can't undo this action.
+   *
+   * You can't specify `CANCEL`, which appears only in responses. To cancel an upgrade, omit the new version from the list.
+   *
+   * @public
+   */
+  action: VersionAction | undefined;
+}
+
+/**
  * @public
  */
 export interface UpdateClusterInput {
@@ -1257,6 +1301,35 @@ export interface UpdateClusterInput {
    * @public
    */
   metricGroups?: MetricGroupRequest[] | undefined;
+
+  /**
+   * The complete list of major versions for the cluster, with the action for each version. This list replaces the current list. If you omit
+   * this parameter, the versions don't change.
+   *
+   * You can specify `versions` only for a cluster that has the `version-upgrades` early-access feature. To enable this feature, specify it
+   * in `earlyAccess` when you create the cluster with *CreateCluster*. You can't add it later. For more information, see [Early-access
+   * features and ephemeral clusters in Aurora DSQL](https://docs.aws.amazon.com/aurora-dsql/latest/userguide/ephemeral-clusters.html) in
+   * the *Aurora DSQL User Guide*.
+   *
+   * The list can contain at most two versions. Each version can appear only once, and exactly one version must have the `DEFAULT` action.
+   * Use this parameter to do the following:
+   *
+   * - To start an upgrade, keep the current version as `DEFAULT` and add the new version with the `ALLOW` action. You can't add a new
+   *   version as `DEFAULT`.
+   * - To make the new version the default for new connections, specify `DEFAULT` for the new version and `ALLOW` for the previous version.
+   * - To retire the previous version, specify `DRAIN` for it. After the drain is complete, specify `DECOMMISSION`. You can't undo
+   *   `DECOMMISSION`. After the decommission is complete, *GetCluster* continues to return the most recently decommissioned version, with
+   *   the `DECOMMISSION` action and the `COMPLETE` status.
+   * - To cancel an upgrade, omit the new version from the list. You can't specify `CANCEL`.
+   *
+   * *UpdateCluster* returns before the change is complete. To view the action and status of each version, use *GetCluster*.
+   *
+   * For more information, see [Upgrading cluster versions in Aurora
+   * DSQL](https://docs.aws.amazon.com/aurora-dsql/latest/userguide/version-upgrade.html) in the *Aurora DSQL User Guide*.
+   *
+   * @public
+   */
+  versions?: VersionEntryRequest[] | undefined;
 }
 
 /**

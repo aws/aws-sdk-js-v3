@@ -112,6 +112,7 @@ export type {
   UpdateClusterInput,
   UpdateClusterOutput,
   ValidationExceptionField,
+  VersionEntryRequest,
   VersionEntryResponse,
   AccessDeniedException,
   ConflictException,
