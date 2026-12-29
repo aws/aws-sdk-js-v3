@@ -46,6 +46,7 @@ export interface UpdateGraphCommandOutput extends UpdateGraphOutput, __MetadataB
  *     },
  *   },
  *   deletionProtection: true || false,
+ *   replicaCount: Number("int"),
  * };
  * const command = new UpdateGraphCommand(input);
  * const response = await client.send(command);

@@ -548,7 +548,7 @@ export interface CreateGraphInput {
    *
    * @public
    */
-  computeConfiguration?: ComputeConfiguration | undefined;
+  computeConfiguration: ComputeConfiguration | undefined;
 }
 
 /**
@@ -618,7 +618,7 @@ export interface CreateGraphOutput {
    *
    * @public
    */
-  computeConfiguration?: ComputeConfiguration | undefined;
+  computeConfiguration: ComputeConfiguration | undefined;
 
   /**
    * The graph endpoint.
@@ -764,7 +764,7 @@ export interface DeleteGraphOutput {
    *
    * @public
    */
-  computeConfiguration?: ComputeConfiguration | undefined;
+  computeConfiguration: ComputeConfiguration | undefined;
 
   /**
    * The graph endpoint.
@@ -897,7 +897,7 @@ export interface GetGraphOutput {
    *
    * @public
    */
-  computeConfiguration?: ComputeConfiguration | undefined;
+  computeConfiguration: ComputeConfiguration | undefined;
 
   /**
    * The graph endpoint.
@@ -1067,7 +1067,7 @@ export interface GraphSummary {
    *
    * @public
    */
-  computeConfiguration?: ComputeConfiguration | undefined;
+  computeConfiguration: ComputeConfiguration | undefined;
 }
 
 /**
@@ -1174,7 +1174,7 @@ export interface ResetGraphOutput {
    *
    * @public
    */
-  computeConfiguration?: ComputeConfiguration | undefined;
+  computeConfiguration: ComputeConfiguration | undefined;
 
   /**
    * The graph endpoint.
@@ -1273,7 +1273,7 @@ export interface RestoreGraphFromSnapshotInput {
    *
    * @public
    */
-  computeConfiguration?: ComputeConfiguration | undefined;
+  computeConfiguration: ComputeConfiguration | undefined;
 
   /**
    * A value that indicates whether the graph has deletion protection enabled. The graph can't be deleted when deletion protection is
@@ -1371,7 +1371,7 @@ export interface RestoreGraphFromSnapshotOutput {
    *
    * @public
    */
-  computeConfiguration?: ComputeConfiguration | undefined;
+  computeConfiguration: ComputeConfiguration | undefined;
 
   /**
    * The graph endpoint.
@@ -1504,7 +1504,7 @@ export interface StartGraphOutput {
    *
    * @public
    */
-  computeConfiguration?: ComputeConfiguration | undefined;
+  computeConfiguration: ComputeConfiguration | undefined;
 
   /**
    * The graph endpoint.
@@ -1637,7 +1637,7 @@ export interface StopGraphOutput {
    *
    * @public
    */
-  computeConfiguration?: ComputeConfiguration | undefined;
+  computeConfiguration: ComputeConfiguration | undefined;
 
   /**
    * The graph endpoint.
@@ -1742,6 +1742,16 @@ export interface UpdateGraphInput {
    * @public
    */
   deletionProtection?: boolean | undefined;
+
+  /**
+   * The number of replicas to run for the graph in other Availability Zones. For example, set this to `2` to run two replicas alongside the
+   * primary.
+   *
+   * > **Important:** Additional charges equivalent to the m-NCUs selected for the graph apply for each replica.
+   *
+   * @public
+   */
+  replicaCount?: number | undefined;
 }
 
 /**
@@ -1806,7 +1816,7 @@ export interface UpdateGraphOutput {
    *
    * @public
    */
-  computeConfiguration?: ComputeConfiguration | undefined;
+  computeConfiguration: ComputeConfiguration | undefined;
 
   /**
    * The graph endpoint.

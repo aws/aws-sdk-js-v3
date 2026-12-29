@@ -384,13 +384,13 @@ export var CancelQueryInput$: StaticStructureSchema = [3, n0, _CQI,
 ];
 export var CreateGraphInput$: StaticStructureSchema = [3, n0, _CGI,
   0,
-  [_gN, _t, _pC, _kKI, _vSC, _rC, _dP, _pM, _cC],
-  [0, 128 | 0, 2, 0, () => VectorSearchConfiguration$, 1, 2, 1, () => ComputeConfiguration$], 1
+  [_gN, _cC, _t, _pC, _kKI, _vSC, _rC, _dP, _pM],
+  [0, () => ComputeConfiguration$, 128 | 0, 2, 0, () => VectorSearchConfiguration$, 1, 2, 1], 2
 ];
 export var CreateGraphOutput$: StaticStructureSchema = [3, n0, _CGO,
   0,
-  [_i, _n, _a, _sta, _sR, _cT, _pM, _cC, _en, _pC, _vSC, _rC, _kKI, _sSI, _dP, _bN],
-  [0, 0, 0, 0, 0, 4, 1, () => ComputeConfiguration$, 0, 2, () => VectorSearchConfiguration$, 1, 0, 0, 2, 0], 3
+  [_i, _n, _a, _cC, _sta, _sR, _cT, _pM, _en, _pC, _vSC, _rC, _kKI, _sSI, _dP, _bN],
+  [0, 0, 0, () => ComputeConfiguration$, 0, 0, 4, 1, 0, 2, () => VectorSearchConfiguration$, 1, 0, 0, 2, 0], 4
 ];
 export var CreateGraphSnapshotInput$: StaticStructureSchema = [3, n0, _CGSI,
   0,
@@ -429,8 +429,8 @@ export var DeleteGraphInput$: StaticStructureSchema = [3, n0, _DGI,
 ];
 export var DeleteGraphOutput$: StaticStructureSchema = [3, n0, _DGO,
   0,
-  [_i, _n, _a, _sta, _sR, _cT, _pM, _cC, _en, _pC, _vSC, _rC, _kKI, _sSI, _dP, _bN],
-  [0, 0, 0, 0, 0, 4, 1, () => ComputeConfiguration$, 0, 2, () => VectorSearchConfiguration$, 1, 0, 0, 2, 0], 3
+  [_i, _n, _a, _cC, _sta, _sR, _cT, _pM, _en, _pC, _vSC, _rC, _kKI, _sSI, _dP, _bN],
+  [0, 0, 0, () => ComputeConfiguration$, 0, 0, 4, 1, 0, 2, () => VectorSearchConfiguration$, 1, 0, 0, 2, 0], 4
 ];
 export var DeleteGraphSnapshotInput$: StaticStructureSchema = [3, n0, _DGSI,
   0,
@@ -509,8 +509,8 @@ export var GetGraphInput$: StaticStructureSchema = [3, n0, _GGI,
 ];
 export var GetGraphOutput$: StaticStructureSchema = [3, n0, _GGO,
   0,
-  [_i, _n, _a, _sta, _sR, _cT, _pM, _cC, _en, _pC, _vSC, _rC, _kKI, _sSI, _dP, _bN],
-  [0, 0, 0, 0, 0, 4, 1, () => ComputeConfiguration$, 0, 2, () => VectorSearchConfiguration$, 1, 0, 0, 2, 0], 3
+  [_i, _n, _a, _cC, _sta, _sR, _cT, _pM, _en, _pC, _vSC, _rC, _kKI, _sSI, _dP, _bN],
+  [0, 0, 0, () => ComputeConfiguration$, 0, 0, 4, 1, 0, 2, () => VectorSearchConfiguration$, 1, 0, 0, 2, 0], 4
 ];
 export var GetGraphSnapshotInput$: StaticStructureSchema = [3, n0, _GGSI,
   0,
@@ -579,8 +579,8 @@ export var GraphSnapshotSummary$: StaticStructureSchema = [3, n0, _GSS,
 ];
 export var GraphSummary$: StaticStructureSchema = [3, n0, _GS,
   0,
-  [_i, _n, _a, _sta, _pM, _pC, _en, _rC, _kKI, _dP, _cC],
-  [0, 0, 0, 0, 1, 2, 0, 1, 0, 2, () => ComputeConfiguration$], 3
+  [_i, _n, _a, _cC, _sta, _pM, _pC, _en, _rC, _kKI, _dP],
+  [0, 0, 0, () => ComputeConfiguration$, 0, 1, 2, 0, 1, 0, 2], 4
 ];
 export var ImportTaskDetails$: StaticStructureSchema = [3, n0, _ITD,
   0,
@@ -694,18 +694,18 @@ export var ResetGraphInput$: StaticStructureSchema = [3, n0, _RGI,
 ];
 export var ResetGraphOutput$: StaticStructureSchema = [3, n0, _RGO,
   0,
-  [_i, _n, _a, _sta, _sR, _cT, _pM, _cC, _en, _pC, _vSC, _rC, _kKI, _sSI, _dP, _bN],
-  [0, 0, 0, 0, 0, 4, 1, () => ComputeConfiguration$, 0, 2, () => VectorSearchConfiguration$, 1, 0, 0, 2, 0], 3
+  [_i, _n, _a, _cC, _sta, _sR, _cT, _pM, _en, _pC, _vSC, _rC, _kKI, _sSI, _dP, _bN],
+  [0, 0, 0, () => ComputeConfiguration$, 0, 0, 4, 1, 0, 2, () => VectorSearchConfiguration$, 1, 0, 0, 2, 0], 4
 ];
 export var RestoreGraphFromSnapshotInput$: StaticStructureSchema = [3, n0, _RGFSI,
   0,
-  [_sIn, _gN, _pM, _cC, _dP, _t, _rC, _pC],
-  [[0, 1], 0, 1, () => ComputeConfiguration$, 2, 128 | 0, 1, 2], 2
+  [_sIn, _gN, _cC, _pM, _dP, _t, _rC, _pC],
+  [[0, 1], 0, () => ComputeConfiguration$, 1, 2, 128 | 0, 1, 2], 3
 ];
 export var RestoreGraphFromSnapshotOutput$: StaticStructureSchema = [3, n0, _RGFSO,
   0,
-  [_i, _n, _a, _sta, _sR, _cT, _pM, _cC, _en, _pC, _vSC, _rC, _kKI, _sSI, _dP, _bN],
-  [0, 0, 0, 0, 0, 4, 1, () => ComputeConfiguration$, 0, 2, () => VectorSearchConfiguration$, 1, 0, 0, 2, 0], 3
+  [_i, _n, _a, _cC, _sta, _sR, _cT, _pM, _en, _pC, _vSC, _rC, _kKI, _sSI, _dP, _bN],
+  [0, 0, 0, () => ComputeConfiguration$, 0, 0, 4, 1, 0, 2, () => VectorSearchConfiguration$, 1, 0, 0, 2, 0], 4
 ];
 export var StartExportTaskInput$: StaticStructureSchema = [3, n0, _SETI,
   0,
@@ -724,8 +724,8 @@ export var StartGraphInput$: StaticStructureSchema = [3, n0, _SGI,
 ];
 export var StartGraphOutput$: StaticStructureSchema = [3, n0, _SGO,
   0,
-  [_i, _n, _a, _sta, _sR, _cT, _pM, _cC, _en, _pC, _vSC, _rC, _kKI, _sSI, _dP, _bN],
-  [0, 0, 0, 0, 0, 4, 1, () => ComputeConfiguration$, 0, 2, () => VectorSearchConfiguration$, 1, 0, 0, 2, 0], 3
+  [_i, _n, _a, _cC, _sta, _sR, _cT, _pM, _en, _pC, _vSC, _rC, _kKI, _sSI, _dP, _bN],
+  [0, 0, 0, () => ComputeConfiguration$, 0, 0, 4, 1, 0, 2, () => VectorSearchConfiguration$, 1, 0, 0, 2, 0], 4
 ];
 export var StartImportTaskInput$: StaticStructureSchema = [3, n0, _SITI,
   0,
@@ -744,8 +744,8 @@ export var StopGraphInput$: StaticStructureSchema = [3, n0, _SGIt,
 ];
 export var StopGraphOutput$: StaticStructureSchema = [3, n0, _SGOt,
   0,
-  [_i, _n, _a, _sta, _sR, _cT, _pM, _cC, _en, _pC, _vSC, _rC, _kKI, _sSI, _dP, _bN],
-  [0, 0, 0, 0, 0, 4, 1, () => ComputeConfiguration$, 0, 2, () => VectorSearchConfiguration$, 1, 0, 0, 2, 0], 3
+  [_i, _n, _a, _cC, _sta, _sR, _cT, _pM, _en, _pC, _vSC, _rC, _kKI, _sSI, _dP, _bN],
+  [0, 0, 0, () => ComputeConfiguration$, 0, 0, 4, 1, 0, 2, () => VectorSearchConfiguration$, 1, 0, 0, 2, 0], 4
 ];
 export var TagResourceInput$: StaticStructureSchema = [3, n0, _TRI,
   0,
@@ -769,13 +769,13 @@ export var UntagResourceOutput$: StaticStructureSchema = [3, n0, _URO,
 ];
 export var UpdateGraphInput$: StaticStructureSchema = [3, n0, _UGI,
   0,
-  [_gIr, _pC, _pM, _cC, _dP],
-  [[0, 1], 2, 1, () => ComputeConfiguration$, 2], 1
+  [_gIr, _pC, _pM, _cC, _dP, _rC],
+  [[0, 1], 2, 1, () => ComputeConfiguration$, 2, 1], 1
 ];
 export var UpdateGraphOutput$: StaticStructureSchema = [3, n0, _UGO,
   0,
-  [_i, _n, _a, _sta, _sR, _cT, _pM, _cC, _en, _pC, _vSC, _rC, _kKI, _sSI, _dP, _bN],
-  [0, 0, 0, 0, 0, 4, 1, () => ComputeConfiguration$, 0, 2, () => VectorSearchConfiguration$, 1, 0, 0, 2, 0], 3
+  [_i, _n, _a, _cC, _sta, _sR, _cT, _pM, _en, _pC, _vSC, _rC, _kKI, _sSI, _dP, _bN],
+  [0, 0, 0, () => ComputeConfiguration$, 0, 0, 4, 1, 0, 2, () => VectorSearchConfiguration$, 1, 0, 0, 2, 0], 4
 ];
 export var VectorSearchConfiguration$: StaticStructureSchema = [3, n0, _VSC,
   0,
