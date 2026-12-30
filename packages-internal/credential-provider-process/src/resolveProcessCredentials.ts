@@ -21,7 +21,7 @@ export const resolveProcessCredentials = async (
     if (credentialProcess !== undefined) {
       const execPromise = promisify(externalDataInterceptor?.getTokenRecord?.().exec ?? exec);
       try {
-        const { stdout } = await execPromise(credentialProcess);
+        const { stdout } = await execPromise(credentialProcess, { windowsHide: true });
         let data;
         try {
           data = JSON.parse(stdout.trim());
