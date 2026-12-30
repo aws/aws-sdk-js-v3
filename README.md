@@ -116,11 +116,14 @@ Specifically Metro bundler used by react-native, enable Package Exports Support:
 - https://metrobundler.dev/docs/package-exports/
 - https://reactnative.dev/blog/2023/06/21/package-exports-support
 
-When bundling with a browser platform target, [DOMParser](https://developer.mozilla.org/en-US/docs/Web/API/DOMParser)
-is used to parse XML returned by AWS services. If you want to use the browser target but your execution
-environment does not have `DOMParser`, add it as a polyfill or use a bundler directive to replace the linking
-of `@aws-sdk/xml-builder/dist-es/xml-parser.browser.js` with `@aws-sdk/xml-builder/dist-es/xml-parser.js`, the
-JavaScript implementation used in Node.js (no Node.js dependencies).
+For `@aws-sdk/core` versions `3.894.0` through `3.982.3`, when bundling with a browser platform target,
+[DOMParser](https://developer.mozilla.org/en-US/docs/Web/API/DOMParser) is used to parse XML returned by AWS services.
+If you want to use the browser target but your execution environment does not have `DOMParser`, add it as a polyfill
+or use a bundler directive to replace the linking of `@aws-sdk/xml-builder/dist-es/xml-parser.browser.js` with
+`@aws-sdk/xml-builder/dist-es/xml-parser.js`, the JavaScript implementation used in Node.js (no Node.js dependencies).
+
+Since `@aws-sdk/core` version `3.982.4`, the XML protocols parse XML in JavaScript on all platforms and do not
+use `DOMParser`.
 
 ## New features
 
