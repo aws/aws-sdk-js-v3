@@ -28,7 +28,7 @@ import type { Command as $Command } from "@smithy/core/client";
 import type { Logger } from "@smithy/types";
 import type { StreamingBlobPayloadOutputTypes } from "@smithy/types";
 import type { SdkError } from "@smithy/types";
-import { isThrottlingError, isTransientError } from "@smithy/core/retry";
+import { isThrottlingError, isTransientError, StandardRetryStrategy } from "@smithy/core/retry";
 import { createReadStream, existsSync } from "node:fs";
 import { open, opendir, realpath, stat } from "node:fs/promises";
 import { isAbsolute, join, relative, resolve, sep } from "node:path";
@@ -181,6 +181,8 @@ abstract class S3TransferManagerBase implements IS3TransferManager {
   private readonly workerHttpHandler: IWorkerHttpHandler | undefined;
   private readonly useODirect: boolean | undefined;
   private readonly logger: Logger;
+  // Retries file download requests whose body fails checksum validation, separate from the S3 client's retries.
+  private readonly downloadRetryStrategy = new StandardRetryStrategy(() => this.getWorkerUploadMaxAttempts());
 
   /**
    * @internal
@@ -763,7 +765,12 @@ abstract class S3TransferManagerBase implements IS3TransferManager {
         fileManager.registerCleanupHandler(tempFilePath);
 
         // Write the whole object body, which starts at byte 0.
-        await this.writeResponseBodyToFile(initialResponse.Body, tempFilePath, initialResponse.ContentRange, 0);
+        await this.retryOnChecksumMismatch(`GetObject for ${request.Key}`, async (isRetry) => {
+          const response = isRetry
+            ? await this.resendInitialRequest(initialPartRequest, eTag, transferOptions)
+            : initialResponse;
+          await this.writeResponseBodyToFile(response.Body, tempFilePath!, response.ContentRange, 0);
+        });
 
         if (emitEvents) {
           this.dispatchEvent(
@@ -794,7 +801,12 @@ abstract class S3TransferManagerBase implements IS3TransferManager {
 
       // Write Part 1 body, which starts at byte 0.
       const partSize = initialResponse.ContentLength ?? 0;
-      await this.writeResponseBodyToFile(initialResponse.Body, tempFilePath, initialResponse.ContentRange, 0);
+      await this.retryOnChecksumMismatch(`part 1 of ${request.Key}`, async (isRetry) => {
+        const response = isRetry
+          ? await this.resendInitialRequest(initialPartRequest, eTag, transferOptions)
+          : initialResponse;
+        await this.writeResponseBodyToFile(response.Body, tempFilePath!, response.ContentRange, 0);
+      });
 
       transferredBytes += partSize;
       if (emitEvents) {
@@ -865,53 +877,57 @@ abstract class S3TransferManagerBase implements IS3TransferManager {
 
         const task = (async () => {
           try {
-            let bytesWritten: number;
-            if (this.workerHttpHandler) {
-              // Worker-thread path: dispatch via WorkerHttpHandler for direct file-offset write
-              const resultToken = `download-${partNumber}-${Date.now()}`;
-              const downloadOptions: DownloadDataToFile = {
-                filePath: tempFilePath!,
-                offset: partOffset,
-                expectedLength,
-                resultToken,
-              };
+            const bytesWritten = await this.retryOnChecksumMismatch(
+              `part ${partNumber} of ${request.Key}`,
+              async () => {
+                if (this.workerHttpHandler) {
+                  // Worker-thread path: dispatch via WorkerHttpHandler for direct file-offset write
+                  const resultToken = `download-${partNumber}-${Date.now()}`;
+                  const downloadOptions: DownloadDataToFile = {
+                    filePath: tempFilePath!,
+                    offset: partOffset,
+                    expectedLength,
+                    resultToken,
+                  };
 
-              // Send through S3Client with downloadDataToFile options.
-              // The WorkerHttpHandler intercepts requests with downloadDataToFile
-              // and dispatches them to worker threads for direct file writes.
-              // The handler returns a proper HttpResponse (with body omitted since
-              // it was written to disk) so the SDK middleware pipeline processes
-              // the response normally.
-              await this.send(new GetObjectCommand(partGetRequest), {
-                ...transferOptions,
-                downloadDataToFile: downloadOptions,
-              } as any);
+                  // Send through S3Client with downloadDataToFile options.
+                  // The WorkerHttpHandler intercepts requests with downloadDataToFile
+                  // and dispatches them to worker threads for direct file writes.
+                  // The handler returns a proper HttpResponse (with body omitted since
+                  // it was written to disk) so the SDK middleware pipeline processes
+                  // the response normally.
+                  await this.send(new GetObjectCommand(partGetRequest), {
+                    ...transferOptions,
+                    downloadDataToFile: downloadOptions,
+                  } as any);
 
-              // Retrieve the download result from the WorkerHttpHandler's side-channel.
-              const downloadResult = (this.s3.config.requestHandler as unknown as IWorkerHttpHandler).getDownloadResult(
-                resultToken
-              );
-              if (!downloadResult) {
-                throw new Error(`Missing download result for part ${partNumber}`);
+                  // Retrieve the download result from the WorkerHttpHandler's side-channel.
+                  const downloadResult = (
+                    this.s3.config.requestHandler as unknown as IWorkerHttpHandler
+                  ).getDownloadResult(resultToken);
+                  if (!downloadResult) {
+                    throw new Error(`Missing download result for part ${partNumber}`);
+                  }
+
+                  return downloadResult.bytesWritten;
+                } else {
+                  // Main-thread fallback (workerThreadCount === 1)
+                  const partResponse = await this.send(new GetObjectCommand(partGetRequest), transferOptions);
+                  if (partResponse.Body && partResponse.Body instanceof Readable) {
+                    partResponse.Body.on("error", () => {});
+                  }
+                  await validatePart(partNumber, Promise.resolve(partResponse.ContentRange));
+                  await this.writeResponseBodyToFile(
+                    partResponse.Body,
+                    tempFilePath!,
+                    partResponse.ContentRange,
+                    partOffset
+                  );
+
+                  return partResponse.ContentLength ?? expectedLength;
+                }
               }
-
-              bytesWritten = downloadResult.bytesWritten;
-            } else {
-              // Main-thread fallback (workerThreadCount === 1)
-              const partResponse = await this.send(new GetObjectCommand(partGetRequest), transferOptions);
-              if (partResponse.Body && partResponse.Body instanceof Readable) {
-                partResponse.Body.on("error", () => {});
-              }
-              await validatePart(partNumber, Promise.resolve(partResponse.ContentRange));
-              await this.writeResponseBodyToFile(
-                partResponse.Body,
-                tempFilePath!,
-                partResponse.ContentRange,
-                partOffset
-              );
-
-              bytesWritten = partResponse.ContentLength ?? expectedLength;
-            }
+            );
             partResults.push({ partNumber, bytesWritten });
 
             // Dispatch cumulative bytesTransferred event
@@ -1061,7 +1077,12 @@ abstract class S3TransferManagerBase implements IS3TransferManager {
         tempFilePath = await fileManager.createTempFile(resolvedDestination, totalContentLength);
         fileManager.registerCleanupHandler(tempFilePath);
 
-        await this.writeResponseBodyToFile(initialResponse.Body, tempFilePath, initialResponse.ContentRange, 0);
+        await this.retryOnChecksumMismatch(`GetObject for ${request.Key}`, async (isRetry) => {
+          const response = isRetry
+            ? await this.resendInitialRequest(initialRangeRequest, initialResponse.ETag ?? undefined, transferOptions)
+            : initialResponse;
+          await this.writeResponseBodyToFile(response.Body, tempFilePath!, response.ContentRange, 0);
+        });
 
         await fileManager.atomicRename(tempFilePath, resolvedDestination);
         fileManager.unregisterCleanupHandler(tempFilePath);
@@ -1093,7 +1114,13 @@ abstract class S3TransferManagerBase implements IS3TransferManager {
       tempFilePath = await fileManager.createTempFile(resolvedDestination, totalContentLength);
       fileManager.registerCleanupHandler(tempFilePath);
 
-      await this.writeResponseBodyToFile(initialResponse.Body, tempFilePath, initialResponse.ContentRange, 0);
+      await this.retryOnChecksumMismatch(`range bytes=0-${rangeSize - 1} of ${request.Key}`, async (isRetry) => {
+        const response = isRetry
+          ? await this.resendInitialRequest(initialRangeRequest, eTag, transferOptions)
+          : initialResponse;
+        this.validateRangeDownload(`bytes=0-${rangeSize - 1}`, response.ContentRange);
+        await this.writeResponseBodyToFile(response.Body, tempFilePath!, response.ContentRange, 0);
+      });
 
       const rangeResults: Array<{ index: number; bytesWritten: number }> = [];
       rangeResults.push({ index: 0, bytesWritten: responseContentLength });
@@ -1160,54 +1187,61 @@ abstract class S3TransferManagerBase implements IS3TransferManager {
           try {
             const expectedLength = end - start + 1;
 
-            if (this.workerHttpHandler) {
-              // Worker-thread path: dispatch via WorkerHttpHandler for direct file-offset write
-              const resultToken = `download-range-${currentIndex}-${Date.now()}`;
-              const downloadOptions: DownloadDataToFile = {
-                filePath: tempFilePath!,
-                offset: start,
-                expectedLength,
-                resultToken,
-                useODirect,
-              };
+            await this.retryOnChecksumMismatch(`range bytes=${start}-${end} of ${request.Key}`, async () => {
+              if (this.workerHttpHandler) {
+                // Worker-thread path: dispatch via WorkerHttpHandler for direct file-offset write
+                const resultToken = `download-range-${currentIndex}-${Date.now()}`;
+                const downloadOptions: DownloadDataToFile = {
+                  filePath: tempFilePath!,
+                  offset: start,
+                  expectedLength,
+                  resultToken,
+                  useODirect,
+                };
 
-              const rangeResponse = await this.send(new GetObjectCommand(rangeGetRequest), {
-                ...transferOptions,
-                downloadDataToFile: downloadOptions,
-              } as any);
+                const rangeResponse = await this.send(new GetObjectCommand(rangeGetRequest), {
+                  ...transferOptions,
+                  downloadDataToFile: downloadOptions,
+                } as any);
 
-              // Validate ContentRange matches the requested range
-              this.validateRangeDownload(`bytes=${start}-${end}`, rangeResponse.ContentRange);
+                // Validate ContentRange matches the requested range
+                this.validateRangeDownload(`bytes=${start}-${end}`, rangeResponse.ContentRange);
 
-              // Retrieve the download result from the WorkerHttpHandler's side-channel.
-              const downloadResult = (this.s3.config.requestHandler as unknown as IWorkerHttpHandler).getDownloadResult(
-                resultToken
-              );
-              if (!downloadResult) {
-                throw new Error(`Missing download result for range ${start}-${end}`);
+                // Retrieve the download result from the WorkerHttpHandler's side-channel.
+                const downloadResult = (
+                  this.s3.config.requestHandler as unknown as IWorkerHttpHandler
+                ).getDownloadResult(resultToken);
+                if (!downloadResult) {
+                  throw new Error(`Missing download result for range ${start}-${end}`);
+                }
+
+                rangeResults.push({
+                  index: currentIndex,
+                  bytesWritten: downloadResult.bytesWritten,
+                });
+              } else {
+                // Main-thread fallback (workerThreadCount === 1)
+                const rangeResponse = await this.send(new GetObjectCommand(rangeGetRequest), transferOptions);
+
+                // Validate ContentRange matches the requested range
+                this.validateRangeDownload(`bytes=${start}-${end}`, rangeResponse.ContentRange);
+
+                if (rangeResponse.Body && rangeResponse.Body instanceof Readable) {
+                  rangeResponse.Body.on("error", () => {});
+                }
+                await this.writeResponseBodyToFile(
+                  rangeResponse.Body,
+                  tempFilePath!,
+                  rangeResponse.ContentRange,
+                  start
+                );
+
+                rangeResults.push({
+                  index: currentIndex,
+                  bytesWritten: rangeResponse.ContentLength ?? expectedLength,
+                });
               }
-
-              rangeResults.push({
-                index: currentIndex,
-                bytesWritten: downloadResult.bytesWritten,
-              });
-            } else {
-              // Main-thread fallback (workerThreadCount === 1)
-              const rangeResponse = await this.send(new GetObjectCommand(rangeGetRequest), transferOptions);
-
-              // Validate ContentRange matches the requested range
-              this.validateRangeDownload(`bytes=${start}-${end}`, rangeResponse.ContentRange);
-
-              if (rangeResponse.Body && rangeResponse.Body instanceof Readable) {
-                rangeResponse.Body.on("error", () => {});
-              }
-              await this.writeResponseBodyToFile(rangeResponse.Body, tempFilePath!, rangeResponse.ContentRange, start);
-
-              rangeResults.push({
-                index: currentIndex,
-                bytesWritten: rangeResponse.ContentLength ?? expectedLength,
-              });
-            }
+            });
 
             transferredBytes += end - start + 1;
             if (emitEvents) {
@@ -1311,6 +1345,22 @@ abstract class S3TransferManagerBase implements IS3TransferManager {
    * @returns The number of bytes written.
    *
    */
+  /**
+   * Sends the first GetObject request of a file download again, pinned to the object's ETag, for a retry.
+   * @internal
+   */
+  private async resendInitialRequest(
+    initialRequest: GetObjectCommandInput,
+    eTag: string | undefined,
+    transferOptions: TransferManagerRequestOptions | undefined
+  ): Promise<DownloadResponse> {
+    const response = await this.send(new GetObjectCommand({ ...initialRequest, IfMatch: eTag }), transferOptions);
+    if (response.Body instanceof Readable) {
+      response.Body.on("error", () => {});
+    }
+    return response;
+  }
+
   private async writeResponseBodyToFile(
     body: DownloadResponse["Body"],
     filePath: string,
@@ -3206,6 +3256,34 @@ abstract class S3TransferManagerBase implements IS3TransferManager {
   }
 
   /**
+   * Runs `send`, which sends one GetObject request of a file download and writes its body, and runs it
+   * again with `isRetry` true while its body fails checksum validation, following the standard retry strategy.
+   * @internal
+   */
+  private async retryOnChecksumMismatch<T>(description: string, send: (isRetry: boolean) => Promise<T>): Promise<T> {
+    let token = await this.downloadRetryStrategy.acquireInitialRetryToken("downloadToFile");
+    let isRetry = false;
+    while (true) {
+      try {
+        const result = await send(isRetry);
+        this.downloadRetryStrategy.recordSuccess(token);
+        return result;
+      } catch (error) {
+        if (!isChecksumMismatch(error)) {
+          throw error;
+        }
+        try {
+          token = await this.downloadRetryStrategy.refreshRetryTokenForRetry(token, { errorType: "TRANSIENT" });
+        } catch {
+          throw error;
+        }
+        isRetry = true;
+        this.logger.warn?.(`Retrying ${description} after a checksum mismatch (retry ${token.getRetryCount()}).`);
+      }
+    }
+  }
+
+  /**
    * Common implementation for threaded multipart uploads.
    * Handles CreateMPU, concurrent UploadPart dispatch, and CompleteMPU/AbortMPU.
    * `getParts` yields the parts in order, each with the data source the WorkerHttpHandler reads it from.
@@ -3804,6 +3882,16 @@ function parseContentRangeStart(contentRange: string | undefined): number | unde
   }
   const match = contentRange.match(/^bytes\s+(\d+)-/);
   return match ? Number(match[1]) : undefined;
+}
+
+/**
+ * True if a GetObject response body failed checksum validation, in the S3 client or in a worker.
+ * Both report it as an Error whose message starts with "Checksum mismatch".
+ *
+ * @internal
+ */
+function isChecksumMismatch(error: unknown): boolean {
+  return error instanceof Error && error.message.startsWith("Checksum mismatch");
 }
 
 /**

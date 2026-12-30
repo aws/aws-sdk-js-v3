@@ -1,6 +1,8 @@
 import type { S3ClientConfig } from "@aws-sdk/client-s3";
 import { S3, S3Client } from "@aws-sdk/client-s3";
+import { HttpResponse } from "@smithy/core/protocols";
 import { createReadStream, existsSync, readFileSync } from "node:fs";
+import { crc32 as zlibCrc32 } from "node:zlib";
 import { mkdir, mkdtemp, readdir, readFile, rm, stat, symlink, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -14,6 +16,7 @@ import type { CannedFailurePolicy } from "./types";
 import { WorkerHttpHandler } from "./worker-http-handler";
 
 describe("S3TransferManager Unit Tests", () => {
+  const silentLogger = { trace() {}, debug() {}, info() {}, warn() {}, error() {} };
   let client: S3;
   let Bucket: string;
   let region: string;
@@ -3558,6 +3561,184 @@ describe("S3TransferManager Unit Tests", () => {
         expect((await download.Body!.transformToByteArray()).length).toBe(totalSize);
       });
     }
+  });
+
+  describe("downloadToFile retries a request whose body fails checksum validation", () => {
+    let tmpDir: string;
+
+    beforeEach(async () => {
+      tmpDir = await mkdtemp(join(tmpdir(), "tm-checksum-retry-"));
+    });
+
+    afterEach(async () => {
+      await rm(tmpDir, { recursive: true, force: true });
+    });
+
+    const crc32 = (bytes: Buffer) => {
+      const value = Buffer.alloc(4);
+      value.writeUInt32BE(zlibCrc32(bytes));
+      return value.toString("base64");
+    };
+
+    // A real S3 client, so its checksum validation runs. `corrupt` returns the body to send for each request.
+    const createClient = (
+      parts: Buffer[],
+      corrupt: (request: { partNumber?: number; start: number; attempt: number }) => Buffer | undefined
+    ) => {
+      const total = parts.reduce((sum, part) => sum + part.length, 0);
+      const starts = parts.map((_, i) => parts.slice(0, i).reduce((sum, part) => sum + part.length, 0));
+      const body = Buffer.concat(parts);
+      const attempts = new Map<string, number>();
+      const requests: Array<{ partNumber?: number; range?: string; ifMatch?: string }> = [];
+      const s3 = new S3Client({
+        region: "us-west-2",
+        credentials: { accessKeyId: "access-key-id", secretAccessKey: "secret-access-key" },
+        requestHandler: {
+          async handle(request: any) {
+            const partNumber = request.query?.partNumber ? Number(request.query.partNumber) : undefined;
+            const range: string | undefined = request.headers.range;
+            requests.push({ partNumber, range, ifMatch: request.headers["if-match"] });
+            let start: number;
+            let bytes: Buffer;
+            if (range) {
+              const [first, last] = range.replace("bytes=", "").split("-").map(Number);
+              start = first;
+              bytes = body.subarray(first, Math.min(last, total - 1) + 1);
+            } else {
+              const index = (partNumber ?? 1) - 1;
+              start = starts[index];
+              bytes = parts[index];
+            }
+            const key = `${partNumber}:${start}`;
+            const attempt = (attempts.get(key) ?? 0) + 1;
+            attempts.set(key, attempt);
+            return {
+              response: new HttpResponse({
+                statusCode: 206,
+                headers: {
+                  "content-length": String(bytes.length),
+                  "content-range": `bytes ${start}-${start + bytes.length - 1}/${total}`,
+                  "x-amz-mp-parts-count": String(parts.length),
+                  etag: '"a1b2c3d4e5f6g7h8i9j0k1l2m3n4o5p6"',
+                  "x-amz-checksum-crc32": crc32(bytes),
+                },
+                body: Readable.from(corrupt({ partNumber, start, attempt }) ?? bytes),
+              }),
+            };
+          },
+        } as any,
+      });
+      return { s3, requests };
+    };
+
+    // download-single-object.json: "Test download with part GET - retry on checksum validation failure when downloading to a file"
+    it("retries a single-part object and writes only the retried body", async () => {
+      const { s3, requests } = createClient([Buffer.from("VALIDATED_DATA")], ({ attempt }) =>
+        attempt === 1 ? Buffer.from("CORRUPTED_DATA") : undefined
+      );
+      const tm = new S3TransferManager({
+        s3,
+        workerThreadCount: 1,
+        multipartDownloadType: "PART",
+        logger: silentLogger,
+      });
+      const destination = join(tmpDir, "example-object");
+
+      const response = await tm.downloadToFile({
+        Bucket: "example-bucket",
+        Key: "example-object",
+        ChecksumMode: "ENABLED",
+        destination,
+      });
+
+      expect(response.bytesWritten).toBe(14);
+      expect((await readFile(destination)).toString()).toBe("VALIDATED_DATA");
+      expect(requests.map((r) => r.partNumber)).toEqual([1, 1]);
+      expect(requests[1].ifMatch).toBe('"a1b2c3d4e5f6g7h8i9j0k1l2m3n4o5p6"');
+    });
+
+    for (const multipartDownloadType of ["PART", "RANGE"] as const) {
+      it(`retries only the failed ${multipartDownloadType} request and counts its bytes once`, async () => {
+        const MiB = 1024 * 1024;
+        const parts = [Buffer.alloc(5 * MiB, 0x41), Buffer.alloc(5 * MiB, 0x42), Buffer.alloc(100, 0x43)];
+        // The second part or range is corrupted on its first attempt.
+        const { s3, requests } = createClient(parts, ({ start, attempt }) =>
+          start === 5 * MiB && attempt === 1 ? Buffer.alloc(5 * MiB, 0x58) : undefined
+        );
+        const tm = new S3TransferManager({
+          s3,
+          workerThreadCount: 1,
+          multipartDownloadType,
+          targetPartSizeBytes: 5 * MiB,
+          logger: silentLogger,
+        });
+        const destination = join(tmpDir, "object.bin");
+        const transferred: number[] = [];
+
+        await tm.downloadToFile(
+          { Bucket: "bucket", Key: "key", destination },
+          { eventListeners: { bytesTransferred: [({ snapshot }) => transferred.push(snapshot.transferredBytes)] } }
+        );
+
+        expect((await readFile(destination)).equals(Buffer.concat(parts))).toBe(true);
+        expect(requests).toHaveLength(4);
+        expect(transferred.at(-1)).toBe(10 * MiB + 100);
+        expect(Math.max(...transferred)).toBe(10 * MiB + 100);
+      });
+    }
+
+    it("fails after maxAttempts when every attempt fails checksum validation", async () => {
+      const { s3, requests } = createClient([Buffer.from("VALIDATED_DATA")], () => Buffer.from("CORRUPTED_DATA"));
+      const tm = new S3TransferManager({
+        s3,
+        workerThreadCount: 1,
+        multipartDownloadType: "PART",
+        logger: silentLogger,
+      });
+      const destination = join(tmpDir, "example-object");
+
+      await expect(tm.downloadToFile({ Bucket: "bucket", Key: "key", destination })).rejects.toThrow(
+        "Checksum mismatch"
+      );
+      expect(requests).toHaveLength(3);
+      expect(existsSync(destination)).toBe(false);
+    });
+
+    it("retries a part that a worker reports as failing checksum validation", async () => {
+      const MiB = 1024 * 1024;
+      const totalSize = 10 * MiB;
+      let part2Attempts = 0;
+      const send = vi.fn(async (command: any) => {
+        const partNumber = command.input.PartNumber;
+        const start = (partNumber - 1) * 5 * MiB;
+        const length = Math.min(5 * MiB, totalSize - start);
+        if (partNumber === 2 && ++part2Attempts === 1) {
+          throw Object.assign(new Error("Checksum mismatch: computed AAAA, S3 returned BBBB"), {
+            name: "ChecksumValidationError",
+            code: "CHECKSUM_MISMATCH",
+          });
+        }
+        return {
+          Body: partNumber === 1 ? Readable.from(Buffer.alloc(length)) : undefined,
+          ContentLength: length,
+          ContentRange: `bytes ${start}-${start + length - 1}/${totalSize}`,
+          PartsCount: 2,
+          ETag: '"etag"',
+          $metadata: { httpStatusCode: 206 },
+        };
+      });
+      const tm = new S3TransferManager({
+        s3: { send, config: { maxAttempts: () => 3 } } as any,
+        workerThreadCount: 5,
+        multipartDownloadType: "PART",
+        logger: silentLogger,
+      }) as any;
+      vi.spyOn(tm.workerHttpHandler, "getDownloadResult").mockImplementation(() => ({ bytesWritten: 5 * MiB }));
+
+      await tm.downloadToFile({ Bucket: "bucket", Key: "key", destination: join(tmpDir, "object.bin") });
+
+      expect(part2Attempts).toBe(2);
+    });
   });
 
   describe("downloadToFile", () => {
