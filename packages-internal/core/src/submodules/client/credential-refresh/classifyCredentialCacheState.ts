@@ -24,13 +24,6 @@ export const classifyCredentialCacheState = (
   const expiresAtMs = credentials.expiration?.getTime?.();
 
   if (expiresAtMs !== undefined) {
-    // An unparseable expiration (Invalid Date) makes every comparison below
-    // false, so the credentials would look valid forever and never refresh.
-    // Treat them as expired so the next call refreshes.
-    if (Number.isNaN(expiresAtMs)) {
-      return "expired";
-    }
-
     const remainingMs = expiresAtMs - nowMs;
 
     if (remainingMs <= 0) {
