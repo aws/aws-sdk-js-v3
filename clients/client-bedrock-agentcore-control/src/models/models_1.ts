@@ -14,6 +14,7 @@ import type {
   ExceptionLevel,
   ExtractionType,
   FilterOperator,
+  GatewayPolicyEngineMode,
   GatewayProtocolType,
   GatewayRuleStatus,
   GatewayStatus,
@@ -61,7 +62,6 @@ import type {
   DomainOverride,
   FilesystemConfiguration,
   GatewayInterceptorConfiguration,
-  GatewayPolicyEngineConfiguration,
   LifecycleConfiguration,
   NetworkConfiguration,
   PrivateEndpoint,
@@ -71,6 +71,36 @@ import type {
   Unit,
   WorkloadIdentityDetails,
 } from "./models_0";
+
+/**
+ * The configuration for a policy engine associated with a gateway. A policy engine is a collection of policies that evaluates and
+ * authorizes agent tool calls. When associated with a gateway, the policy engine intercepts all agent requests and determines whether to
+ * allow or deny each action based on the defined policies.
+ *
+ * @public
+ */
+export interface GatewayPolicyEngineConfiguration {
+  /**
+   * The ARN of the policy engine. The policy engine contains Cedar or Dogwood policies that define fine-grained authorization rules
+   * specifying who can perform what actions on which resources as agents interact through the gateway.
+   *
+   * @public
+   */
+  arn: string | undefined;
+
+  /**
+   * The enforcement mode for the policy engine. Valid values include:
+   *
+   * - `LOG_ONLY` - The policy engine evaluates each action against your policies and adds traces on whether tool calls would be allowed or
+   *   denied, but does not enforce the decision. Use this mode to test and validate policies before enabling enforcement.
+   * - `ENFORCE` - The policy engine evaluates actions against your policies and enforces decisions by allowing or denying agent operations.
+   *   Test and validate policies in `LOG_ONLY` mode before enabling enforcement to avoid unintended denials or adversely affecting
+   *   production traffic.
+   *
+   * @public
+   */
+  mode: GatewayPolicyEngineMode | undefined;
+}
 
 /**
  * The session configuration for an MCP gateway. This structure defines settings that control session behavior.
@@ -146,8 +176,10 @@ export interface MCPGatewayConfiguration {
 
   /**
    * Specifies whether the gateway disables pagination for the Model Context Protocol (MCP) `tools/list` operation. When set to `true`, the
-   * gateway returns the complete list of tools in a single response without a pagination cursor. When set to `false` or omitted, the
-   * gateway returns tools in paginated responses. For information about changing this value on an existing gateway, see
+   * gateway returns the complete list of tools (up to 200) in a single response without a pagination cursor. When set to `false` or
+   * omitted, the gateway returns tools in paginated responses. To set this value to `true`, the account must be allowlisted. The
+   * `tools/list` request with pagination disabled fails if the gateway has more than 200 tools. For information about changing this value
+   * on an existing gateway, see
    * [UpdateGateway](https://docs.aws.amazon.com/bedrock-agentcore-control/latest/APIReference/API_UpdateGateway.html).
    *
    * @public
@@ -9863,7 +9895,7 @@ export interface TokenRefreshConfigType {
   /**
    * The number of seconds before the access token expires at which AgentCore Identity attempts to obtain a new access token. When the
    * remaining lifetime of a stored access token is at or below this value, AgentCore Identity no longer returns the stored access token
-   * from the token vault. Instead, AgentCore Identity attempts to obtain a new access token. Valid values are 0 to 3600.
+   * from the token vault. Instead, AgentCore Identity attempts to obtain a new access token.
    *
    * @public
    */
@@ -11651,19 +11683,4 @@ export interface SamplingConfig {
    * @public
    */
   samplingPercentage: number | undefined;
-}
-
-/**
- * The configuration that defines how agent sessions are detected and when they are considered complete for evaluation.
- *
- * @public
- */
-export interface SessionConfig {
-  /**
-   * The number of minutes of inactivity after which an agent session is considered complete and ready for evaluation. Default is 15
-   * minutes.
-   *
-   * @public
-   */
-  sessionTimeoutMinutes: number | undefined;
 }

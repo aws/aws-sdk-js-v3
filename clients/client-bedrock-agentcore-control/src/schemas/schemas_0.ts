@@ -830,6 +830,7 @@ const _OREMC = "OpenResponsesEvaluatorModelConfig";
 const _OSC = "OperatingSystemConfiguration";
 const _P = "Prompt";
 const _PC = "PermissionsConfiguration";
+const _PCC = "PromptCachingConfiguration";
 const _PCP = "PaymentCredentialProviders";
 const _PCPC = "PaymentCredentialProviderConfiguration";
 const _PCPI = "PaymentCredentialProviderItem";
@@ -1676,6 +1677,7 @@ const _pA = "profileArn";
 const _pAo = "policyArn";
 const _pAr = "providerArn";
 const _pC = "protocolConfiguration";
+const _pCC = "promptCachingConfig";
 const _pCI = "paymentConnectorId";
 const _pCIr = "providerConfigurationInput";
 const _pCO = "providerConfigurationOutput";
@@ -2293,8 +2295,8 @@ export var BatchPutLimitEntry$: StaticStructureSchema = [3, n0, _BPLE,
 ];
 export var BedrockEvaluatorModelConfig$: StaticStructureSchema = [3, n0, _BEMC,
   0,
-  [_mIo, _iCn, _aMRF],
-  [0, () => InferenceConfiguration$, 15], 1
+  [_mIo, _iCn, _aMRF, _pCC],
+  [0, () => InferenceConfiguration$, 15, () => PromptCachingConfiguration$], 1
 ];
 export var BrowserEnterprisePolicy$: StaticStructureSchema = [3, n0, _BEP,
   0,
@@ -4698,8 +4700,8 @@ export var OnlineEvaluationConfigSummary$: StaticStructureSchema = [3, n0, _OECS
 ];
 export var OpenResponsesEvaluatorModelConfig$: StaticStructureSchema = [3, n0, _OREMC,
   0,
-  [_mIo, _mOT, _te, _tP, _rea],
-  [0, 1, 1, 1, () => ReasoningConfiguration$], 1
+  [_mIo, _mOT, _te, _tP, _rea, _pCC],
+  [0, 1, 1, 1, () => ReasoningConfiguration$, () => PromptCachingConfiguration$], 1
 ];
 export var OutputConfig$: StaticStructureSchema = [3, n0, _OC,
   0,
@@ -4835,6 +4837,11 @@ export var PrivateKeyJwtConfig$: StaticStructureSchema = [3, n0, _PKJC,
   0,
   [_pKS, _sA, _aHC, _aPC],
   [() => PrivateKeySource$, 0, [() => AdditionalClaims, 0], [() => AdditionalClaims, 0]]
+];
+export var PromptCachingConfiguration$: StaticStructureSchema = [3, n0, _PCC,
+  0,
+  [_mo],
+  [0], 1
 ];
 export var ProtocolConfiguration$: StaticStructureSchema = [3, n0, _PCr,
   0,

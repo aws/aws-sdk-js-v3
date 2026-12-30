@@ -676,6 +676,20 @@ export type ExampleField = (typeof ExampleField)[keyof typeof ExampleField];
  * @public
  * @enum
  */
+export const PromptCachingMode = {
+  DISABLED: "DISABLED",
+  MODEL_DEFAULT: "MODEL_DEFAULT",
+  SERVICE_MANAGED: "SERVICE_MANAGED",
+} as const;
+/**
+ * @public
+ */
+export type PromptCachingMode = (typeof PromptCachingMode)[keyof typeof PromptCachingMode];
+
+/**
+ * @public
+ * @enum
+ */
 export const EvaluatorLevel = {
   SESSION: "SESSION",
   TOOL_CALL: "TOOL_CALL",

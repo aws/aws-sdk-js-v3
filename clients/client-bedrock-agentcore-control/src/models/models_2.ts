@@ -67,9 +67,23 @@ import type {
   OutputConfig,
   S3Configuration,
   SamplingConfig,
-  SessionConfig,
   UpdatedAuthorizerConfiguration,
 } from "./models_1";
+
+/**
+ * The configuration that defines how agent sessions are detected and when they are considered complete for evaluation.
+ *
+ * @public
+ */
+export interface SessionConfig {
+  /**
+   * The number of minutes of inactivity after which an agent session is considered complete and ready for evaluation. Default is 15
+   * minutes.
+   *
+   * @public
+   */
+  sessionTimeoutMinutes: number | undefined;
+}
 
 /**
  * The evaluation rule that defines sampling configuration, filtering criteria, and session detection settings for online evaluation.

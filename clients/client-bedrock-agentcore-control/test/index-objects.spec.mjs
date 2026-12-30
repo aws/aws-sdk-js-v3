@@ -1040,6 +1040,8 @@ import {
   PrivateKeyJwtConfig$,
   PrivateKeySource$,
   PrivilegeMode,
+  PromptCachingConfiguration$,
+  PromptCachingMode,
   PropagatedHeadersEncoding,
   ProtocolConfiguration$,
   Provider,
@@ -2345,6 +2347,7 @@ assert(typeof PrivateEndpoint$ === "object");
 assert(typeof PrivateEndpointOverride$ === "object");
 assert(typeof PrivateKeyJwtConfig$ === "object");
 assert(typeof PrivateKeySource$ === "object");
+assert(typeof PromptCachingConfiguration$ === "object");
 assert(typeof ProtocolConfiguration$ === "object");
 assert(typeof ProviderPrefix$ === "object");
 assert(typeof PutResourcePolicyRequest$ === "object");
@@ -2656,6 +2659,7 @@ assert(typeof PolicyStatus === "object");
 assert(typeof PolicyValidationMode === "object");
 assert(typeof PrincipalMatchOperator === "object");
 assert(typeof PrivilegeMode === "object");
+assert(typeof PromptCachingMode === "object");
 assert(typeof PropagatedHeadersEncoding === "object");
 assert(typeof Provider === "object");
 assert(typeof RecordExpiryAction === "object");

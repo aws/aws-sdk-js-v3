@@ -23,8 +23,9 @@ export interface ListAgentInsightStoresCommandInput extends ListAgentInsightStor
 export interface ListAgentInsightStoresCommandOutput extends ListAgentInsightStoresResponse, __MetadataBearer {}
 
 /**
- * Lists the account's service-defined default Agent Insight Store. The
- * singleton backing state may be initialized on first access.
+ * Lists the Agent Insight Stores in your account. Each account has one default Agent Insight Store, so the response contains at most one
+ * store.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript

@@ -96,6 +96,9 @@ export interface GetEvaluatorCommandOutput extends GetEvaluatorResponse, __Metad
  * //             ],
  * //           },
  * //           additionalModelRequestFields: "DOCUMENT_VALUE",
+ * //           promptCachingConfig: { // PromptCachingConfiguration
+ * //             mode: "MODEL_DEFAULT" || "SERVICE_MANAGED" || "DISABLED", // required
+ * //           },
  * //         },
  * //         responsesEvaluatorModelConfig: { // OpenResponsesEvaluatorModelConfig
  * //           modelId: "STRING_VALUE", // required
@@ -104,6 +107,9 @@ export interface GetEvaluatorCommandOutput extends GetEvaluatorResponse, __Metad
  * //           topP: Number("float"),
  * //           reasoning: { // ReasoningConfiguration
  * //             effort: "STRING_VALUE",
+ * //           },
+ * //           promptCachingConfig: {
+ * //             mode: "MODEL_DEFAULT" || "SERVICE_MANAGED" || "DISABLED", // required
  * //           },
  * //         },
  * //       },
@@ -128,6 +134,9 @@ export interface GetEvaluatorCommandOutput extends GetEvaluatorResponse, __Metad
  * //             ],
  * //           },
  * //           additionalModelRequestFields: "DOCUMENT_VALUE",
+ * //           promptCachingConfig: {
+ * //             mode: "MODEL_DEFAULT" || "SERVICE_MANAGED" || "DISABLED", // required
+ * //           },
  * //         },
  * //         responsesEvaluatorModelConfig: {
  * //           modelId: "STRING_VALUE", // required
@@ -136,6 +145,9 @@ export interface GetEvaluatorCommandOutput extends GetEvaluatorResponse, __Metad
  * //           topP: Number("float"),
  * //           reasoning: {
  * //             effort: "STRING_VALUE",
+ * //           },
+ * //           promptCachingConfig: {
+ * //             mode: "MODEL_DEFAULT" || "SERVICE_MANAGED" || "DISABLED", // required
  * //           },
  * //         },
  * //       },

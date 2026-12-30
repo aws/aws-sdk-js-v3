@@ -23,9 +23,9 @@ export interface GetAgentInsightStoreCommandInput extends GetAgentInsightStoreRe
 export interface GetAgentInsightStoreCommandOutput extends GetAgentInsightStoreResponse, __MetadataBearer {}
 
 /**
- * Returns the account's service-defined default Agent Insight Store. The
- * logical default exists for every enrolled account; its backing state may be
- * initialized on first access.
+ * Gets the default Agent Insight Store for your account. AgentCore provides one Agent Insight Store for each account, so you don't create
+ * it yourself.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
