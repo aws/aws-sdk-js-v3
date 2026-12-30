@@ -1,5 +1,5 @@
 import { sdkStreamMixin } from "@smithy/core/serde";
-import { describe, expect, test as it } from "vitest";
+import { describe, expect, test as it, vi } from "vitest";
 
 import { joinStreams } from "./join-streams.browser";
 
@@ -377,5 +377,30 @@ describe(joinStreams.name, () => {
     }
 
     expect(chunks).toEqual(["abcd", "efgh", "ijkl"]);
+  });
+
+  it("fails when the streams have fewer bytes than expectedBytes, and reports failure instead of completion", async () => {
+    const streams = ["abcd", "efg"].map((text) =>
+      Promise.resolve(
+        sdkStreamMixin(
+          new ReadableStream({
+            start(controller) {
+              controller.enqueue(new TextEncoder().encode(text));
+              controller.close();
+            },
+          })
+        )
+      )
+    );
+    const onCompletion = vi.fn();
+    const onFailure = vi.fn();
+
+    const joined = await joinStreams(streams, { onCompletion, onFailure }, 8);
+
+    await expect((joined as any).transformToByteArray()).rejects.toThrow(
+      "Bytes downloaded (7) does not match the object size (8)"
+    );
+    expect(onFailure).toHaveBeenCalledTimes(1);
+    expect(onCompletion).not.toHaveBeenCalled();
   });
 });
