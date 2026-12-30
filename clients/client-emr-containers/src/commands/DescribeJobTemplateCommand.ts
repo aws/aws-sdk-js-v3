@@ -79,6 +79,11 @@ export interface DescribeJobTemplateCommandOutput extends DescribeJobTemplateRes
  * //           },
  * //           s3MonitoringConfiguration: { // ParametricS3MonitoringConfiguration
  * //             logUri: "STRING_VALUE",
+ * //             encryptionKeyArn: "STRING_VALUE",
+ * //           },
+ * //           managedLogs: { // ManagedLogs
+ * //             allowAWSToRetainLogs: "ENABLED" || "DISABLED",
+ * //             encryptionKeyArn: "STRING_VALUE",
  * //           },
  * //         },
  * //       },

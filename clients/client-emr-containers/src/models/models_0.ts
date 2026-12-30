@@ -270,6 +270,27 @@ export interface ParametricCloudWatchMonitoringConfiguration {
 }
 
 /**
+ * The entity that provides configuration control over managed logs.
+ *
+ * @public
+ */
+export interface ManagedLogs {
+  /**
+   * Determines whether Amazon Web Services can retain logs.
+   *
+   * @public
+   */
+  allowAWSToRetainLogs?: AllowAWSToRetainLogs | undefined;
+
+  /**
+   * The Amazon resource name (ARN) of the encryption key for logs.
+   *
+   * @public
+   */
+  encryptionKeyArn?: string | undefined;
+}
+
+/**
  * Amazon S3 configuration for monitoring log publishing. You can configure your jobs to send log information to Amazon S3. This data type
  * allows job template parameters to be specified within.
  *
@@ -282,6 +303,14 @@ export interface ParametricS3MonitoringConfiguration {
    * @public
    */
   logUri?: string | undefined;
+
+  /**
+   * The Amazon Resource Name (ARN) of the encryption key used to encrypt the logs stored in Amazon S3, specified using job template
+   * parameters.
+   *
+   * @public
+   */
+  encryptionKeyArn?: string | undefined;
 }
 
 /**
@@ -310,6 +339,14 @@ export interface ParametricMonitoringConfiguration {
    * @public
    */
   s3MonitoringConfiguration?: ParametricS3MonitoringConfiguration | undefined;
+
+  /**
+   * The managed logs configuration for the job run. Use this parameter to configure managed logs settings, such as whether logs can be
+   * retained by Amazon Web Services and the encryption key to use, through job template parameters.
+   *
+   * @public
+   */
+  managedLogs?: ManagedLogs | undefined;
 }
 
 /**
@@ -477,27 +514,6 @@ export interface ContainerLogRotationConfiguration {
    * @public
    */
   maxFilesToKeep: number | undefined;
-}
-
-/**
- * The entity that provides configuration control over managed logs.
- *
- * @public
- */
-export interface ManagedLogs {
-  /**
-   * Determines whether Amazon Web Services can retain logs.
-   *
-   * @public
-   */
-  allowAWSToRetainLogs?: AllowAWSToRetainLogs | undefined;
-
-  /**
-   * The Amazon resource name (ARN) of the encryption key for logs.
-   *
-   * @public
-   */
-  encryptionKeyArn?: string | undefined;
 }
 
 /**

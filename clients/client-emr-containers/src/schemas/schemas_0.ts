@@ -663,13 +663,13 @@ export var ParametricConfigurationOverrides$: StaticStructureSchema = [3, n0, _P
 ];
 export var ParametricMonitoringConfiguration$: StaticStructureSchema = [3, n0, _PMC,
   0,
-  [_pAUI, _cWMC, _sMC],
-  [0, () => ParametricCloudWatchMonitoringConfiguration$, () => ParametricS3MonitoringConfiguration$]
+  [_pAUI, _cWMC, _sMC, _mL],
+  [0, () => ParametricCloudWatchMonitoringConfiguration$, () => ParametricS3MonitoringConfiguration$, () => ManagedLogs$]
 ];
 export var ParametricS3MonitoringConfiguration$: StaticStructureSchema = [3, n0, _PSMC,
   0,
-  [_lU],
-  [0]
+  [_lU, _eKA],
+  [0, 0]
 ];
 export var RetryPolicyConfiguration$: StaticStructureSchema = [3, n0, _RPC,
   0,
