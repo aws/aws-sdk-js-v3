@@ -84,6 +84,16 @@ const TRANSFER_MANAGER_DIRECTORY_FEATURE = Symbol("transferManagerDirectoryFeatu
 type TransferManagerDirectoryFeature = "S3_TRANSFER_UPLOAD_DIRECTORY" | "S3_TRANSFER_DOWNLOAD_DIRECTORY";
 
 /**
+ * Smallest object that gets O_DIRECT writes when `useODirect` is unset. Below it, buffered writes were fast in benchmarks.
+ */
+const O_DIRECT_MIN_OBJECT_SIZE = 1024 * 1024 * 1024;
+
+/**
+ * O_DIRECT needs offsets and lengths aligned to this block size.
+ */
+const O_DIRECT_ALIGN = 4096;
+
+/**
  * @internal
  */
 type TransferManagerRequestOptions = TransferOptions & {
@@ -169,6 +179,7 @@ abstract class S3TransferManagerBase implements IS3TransferManager {
   private readonly maxConcurrentUploads: number;
   private readonly workerThreadCount: number;
   private readonly workerHttpHandler: IWorkerHttpHandler | undefined;
+  private readonly useODirect: boolean | undefined;
   private readonly logger: Logger;
 
   /**
@@ -186,6 +197,7 @@ abstract class S3TransferManagerBase implements IS3TransferManager {
     this.maxConcurrentDownloads = config.maxConcurrentDownloads ?? 32;
     this.maxInMemoryBytes = config.maxInMemoryBytes ?? 8 * 1024 * 1024 * 1024; // 8 GB
     this.workerThreadCount = config.workerThreadCount ?? this.deps.defaultWorkerCount();
+    this.useODirect = config.useODirect;
     this.logger = config.logger ?? new LogLevel("warn");
 
     this.s3 =
@@ -222,6 +234,16 @@ abstract class S3TransferManagerBase implements IS3TransferManager {
     };
 
     this.validateConfig();
+
+    if (config.useODirect === true) {
+      if (this.workerThreadCount <= 1) {
+        this.logger.warn?.("useODirect is ignored without worker threads.");
+      } else if (this.multipartDownloadType !== "RANGE") {
+        this.logger.warn?.("useODirect only applies to RANGE downloads.");
+      } else if (this.targetPartSizeBytes % O_DIRECT_ALIGN !== 0) {
+        this.logger.warn?.(`useODirect needs targetPartSizeBytes to be a multiple of ${O_DIRECT_ALIGN}.`);
+      }
+    }
   }
 
   private send<Input extends object, Output extends object>(
@@ -974,6 +996,21 @@ abstract class S3TransferManagerBase implements IS3TransferManager {
   }
 
   /**
+   * Checks whether O_DIRECT should be used for a `downloadToFile()` of `totalSize` bytes.
+   * Uses `useODirect` if set, otherwise checks the default conditions.
+   * @internal
+   */
+  private useODirectFor(totalSize: number): boolean {
+    if (!this.workerHttpHandler || this.multipartDownloadType !== "RANGE") {
+      return false;
+    }
+    if (this.useODirect !== undefined) {
+      return this.useODirect;
+    }
+    return totalSize >= O_DIRECT_MIN_OBJECT_SIZE && this.targetPartSizeBytes % O_DIRECT_ALIGN === 0;
+  }
+
+  /**
    * Downloads an S3 object to a local file using Range-based GET requests.
    */
   private async downloadToFileByRange(
@@ -1086,6 +1123,7 @@ abstract class S3TransferManagerBase implements IS3TransferManager {
 
       const rangeTasks: Promise<void>[] = [];
       let rangeIndex = 1;
+      const useODirect = this.useODirectFor(totalContentLength);
 
       for (let offset = rangeSize; offset < totalContentLength; offset += rangeSize) {
         if (failed || abortController.signal.aborted) {
@@ -1125,6 +1163,7 @@ abstract class S3TransferManagerBase implements IS3TransferManager {
                 offset: start,
                 expectedLength,
                 resultToken,
+                useODirect,
               };
 
               const rangeResponse = await this.send(new GetObjectCommand(rangeGetRequest), {

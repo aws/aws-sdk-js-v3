@@ -99,6 +99,7 @@ export interface HttpWorkerDownloadToFileMessage extends BaseHttpWorkerRequestMe
   offset: number;
   expectedLength: number;
   checksumAlgorithm?: ChecksumAlgorithm;
+  useODirect?: boolean;
 }
 
 /**
@@ -336,6 +337,10 @@ export interface DownloadDataToFile {
    * Unique token for correlating the download result with the caller.
    */
   resultToken?: string;
+  /**
+   * Writes this part with O_DIRECT when the platform and filesystem support it.
+   */
+  useODirect?: boolean;
 }
 
 /**
@@ -797,6 +802,7 @@ export class WorkerHttpHandler {
         offset: downloadDataToFile.offset,
         expectedLength: downloadDataToFile.expectedLength,
         checksumAlgorithm: downloadDataToFile.checksumAlgorithm,
+        useODirect: downloadDataToFile.useODirect,
       };
 
       const result = await this.dispatchDownloadToWorker(id, message);

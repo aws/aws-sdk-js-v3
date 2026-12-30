@@ -2,6 +2,7 @@ import { getE2eTestResources } from "@aws-sdk/aws-util-test/src";
 import type { GetObjectCommandOutput } from "@aws-sdk/client-s3";
 import { S3 } from "@aws-sdk/client-s3";
 import { Upload } from "@aws-sdk/lib-storage";
+import { existsSync } from "node:fs";
 import { mkdir, mkdtemp, readdir, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -1137,6 +1138,140 @@ describe(S3TransferManager.name, () => {
         await rm(tmpDir, { recursive: true });
       }
     }, 60_000);
+  });
+
+  describe("downloadToFile with O_DIRECT", () => {
+    const MiB = 1024 * 1024;
+    let tmpDir: string;
+
+    beforeAll(async () => {
+      tmpDir = await mkdtemp(join(tmpdir(), "tm-e2e-odirect-"));
+    });
+
+    afterAll(async () => {
+      await rm(tmpDir, { recursive: true, force: true });
+    });
+
+    // Uploads `body`, downloads it in RANGE mode with useODirect true, and returns the file and the worker logs.
+    const downloadWithODirect = async (body: Uint8Array, options: { existing?: Buffer } = {}) => {
+      const Key = `odirect-${body.length}-${Date.now()}`;
+      const destination = join(tmpDir, Key);
+      const logs: string[] = [];
+      const logger = {
+        trace: () => {},
+        debug: (message: string) => logs.push(message),
+        info: () => {},
+        warn: (message: string) => logs.push(message),
+        error: () => {},
+      };
+      // A separate client, so the worker handler isn't installed on the shared one.
+      const downloadClient = new S3({ region });
+      const tm = new S3TransferManager({
+        s3: downloadClient,
+        multipartDownloadType: "RANGE",
+        useODirect: true,
+        workerThreadCount: 5,
+        logger,
+      });
+
+      await client.putObject({ Bucket, Key, Body: body });
+      try {
+        if (options.existing) {
+          await writeFile(destination, options.existing);
+        }
+        const response = await tm.downloadToFile({ Bucket, Key, destination });
+        return { response, file: await readFile(destination), logs, files: await readdir(tmpDir) };
+      } finally {
+        downloadClient.destroy();
+        await client.deleteObject({ Bucket, Key });
+        await rm(destination, { force: true });
+      }
+    };
+
+    const expectSameBytes = (file: Buffer, body: Uint8Array) => {
+      expect(file.length).toBe(body.length);
+      // On a mismatch, the failure shows the first byte that differs.
+      expect(file.findIndex((byte, i) => byte !== body[i])).toBe(-1);
+    };
+
+    // /dev/shm is tmpfs on Linux, which rejects O_DIRECT.
+    it.skipIf(!existsSync("/dev/shm"))(
+      "probes each filesystem separately, so a tmpfs download doesn't turn O_DIRECT off for the disk",
+      async () => {
+        const body = distinctPartData(80 * MiB + 5000);
+        const Key = `odirect-filesystems-${Date.now()}`;
+        const shmDir = await mkdtemp(join("/dev/shm", "tm-e2e-odirect-"));
+        const logs: string[] = [];
+        const logger = {
+          trace: () => {},
+          debug: (message: string) => logs.push(message),
+          info: () => {},
+          warn: (message: string) => logs.push(message),
+          error: () => {},
+        };
+        const downloadClient = new S3({ region });
+        // Two workers and 11 ranges, so both workers write to tmpfs before the disk.
+        const tm = new S3TransferManager({
+          s3: downloadClient,
+          multipartDownloadType: "RANGE",
+          useODirect: true,
+          workerThreadCount: 2,
+          logger,
+        });
+
+        await client.putObject({ Bucket, Key, Body: body });
+        try {
+          const shmDestination = join(shmDir, "object.bin");
+          await tm.downloadToFile({ Bucket, Key, destination: shmDestination });
+          const diskDestination = join(tmpDir, Key);
+          await tm.downloadToFile({ Bucket, Key, destination: diskDestination });
+
+          expectSameBytes(await readFile(shmDestination), body);
+          expectSameBytes(await readFile(diskDestination), body);
+          expect(
+            logs.some((message) => message.includes(`O_DIRECT is not usable on the filesystem at "${shmDir}"`))
+          ).toBe(true);
+          expect(
+            logs.some((message) => message.includes(`O_DIRECT probe succeeded for filesystem at "${tmpDir}"`))
+          ).toBe(true);
+        } finally {
+          downloadClient.destroy();
+          await client.deleteObject({ Bucket, Key });
+          await rm(shmDir, { recursive: true, force: true });
+          await rm(join(tmpDir, Key), { force: true });
+        }
+      },
+      120_000
+    );
+
+    it("writes every part at its offset when the last part ends with a partial block", async () => {
+      // 5 full 8 MiB ranges written with O_DIRECT, then a 5000-byte range: 4096 bytes with O_DIRECT and 904 buffered.
+      const body = distinctPartData(40 * MiB + 5000);
+
+      const { response, file, logs, files } = await downloadWithODirect(body);
+
+      expect(response.bytesWritten).toBe(body.length);
+      expectSameBytes(file, body);
+      // The workers received the flag and tried O_DIRECT. Whether the filesystem accepts it depends on the host.
+      expect(logs.some((message) => /O_DIRECT (probe succeeded|is not usable)/.test(message))).toBe(true);
+      expect(files.filter((name) => name.includes(".s3tmp."))).toHaveLength(0);
+    }, 120_000);
+
+    it("writes an object that fits in the first range", async () => {
+      const body = distinctPartData(3 * MiB + 7);
+
+      const { file } = await downloadWithODirect(body);
+
+      expectSameBytes(file, body);
+    }, 60_000);
+
+    it("replaces a larger existing file with exactly the object's bytes", async () => {
+      const body = distinctPartData(16 * MiB + 100);
+
+      const { file } = await downloadWithODirect(body, { existing: Buffer.alloc(2 * body.length, 0x78) });
+
+      expectSameBytes(file, body);
+    }, 120_000);
   });
 
   describe("per-part checksum validation on download", () => {
