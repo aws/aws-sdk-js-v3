@@ -54,7 +54,7 @@ export const fromEnv =
       if (expiry && Number.isNaN(new Date(expiry).getTime())) {
         throw new CredentialsProviderError(
           `Invalid AWS_CREDENTIAL_EXPIRATION environment variable: "${expiry}" is not a valid date.`,
-          { logger: init?.logger }
+          { logger: init?.logger, tryNextLink: false }
         );
       }
       const credentials = {

@@ -70,9 +70,11 @@ describe(fromEnv.name, () => {
     process.env[ENV_EXPIRATION] = "not-a-date";
     await expect(fromEnv()()).rejects.toThrow(
       new CredentialsProviderError(
-        'Invalid AWS_CREDENTIAL_EXPIRATION environment variable: "not-a-date" is not a valid date.'
+        'Invalid AWS_CREDENTIAL_EXPIRATION environment variable: "not-a-date" is not a valid date.',
+        { tryNextLink: false }
       )
     );
+    await expect(fromEnv()()).rejects.toMatchObject({ tryNextLink: false });
   });
 
   it.each([ENV_KEY, ENV_SECRET])("throws if env['%s'] is not found", async (key) => {
