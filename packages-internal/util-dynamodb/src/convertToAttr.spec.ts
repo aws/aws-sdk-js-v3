@@ -254,6 +254,14 @@ describe("convertToAttr", () => {
       expect(convertToAttr(set)).toEqual({ NS: Array.from(set).map((num) => num.toString()) });
     });
 
+    [Number.NaN, Number.POSITIVE_INFINITY, Number.NEGATIVE_INFINITY].forEach((num) => {
+      it(`throws for number set with special numeric value: ${num}`, () => {
+        expect(() => {
+          convertToAttr(new Set([1, num]));
+        }).toThrow(`Special numeric value ${num} is not allowed`);
+      });
+    });
+
     it("bigint set", () => {
       const bigNum = BigInt(Number.MAX_SAFE_INTEGER) + 2n;
       const set = new Set([bigNum, -bigNum]);
@@ -505,10 +513,28 @@ describe("convertToAttr", () => {
     });
   });
 
+  it("keeps falsy primitives other than the empty string when options.convertEmptyValues=true", () => {
+    expect(convertToAttr(["", 0, -0, 0n, false], { convertEmptyValues: true })).toEqual({
+      L: [{ NULL: true }, { N: "0" }, { N: "0" }, { N: "0" }, { BOOL: false }],
+    });
+  });
+
   describe(`unsupported type`, () => {
     class FooClass {
       constructor(private readonly foo: string) {}
     }
+
+    class StringSubclass extends String {}
+    class NumberSubclass extends Number {}
+    class BooleanSubclass extends Boolean {}
+
+    [new StringSubclass("foo"), new NumberSubclass(1), new BooleanSubclass(true)].forEach((data) => {
+      it(`throws for: ${data.constructor.name}`, () => {
+        expect(() => {
+          convertToAttr(data);
+        }).toThrow(`Unsupported type passed: ${data}.`);
+      });
+    });
 
     it(`throws for: undefined`, () => {
       expect(() => {
@@ -640,6 +666,14 @@ describe("convertToAttr", () => {
       impreciseNumbers.forEach(({ val, str }) => {
         it(`allows imprecise number: ${val}`, () => {
           expect(convertToAttr(val, { allowImpreciseNumbers: true })).toEqual({ N: str });
+        });
+      });
+
+      [Number.NaN, Number.POSITIVE_INFINITY, Number.NEGATIVE_INFINITY].forEach((val) => {
+        it(`still throws for special numeric value: ${val}`, () => {
+          expect(() => {
+            convertToAttr(val, { allowImpreciseNumbers: true });
+          }).toThrow(`Special numeric value ${val} is not allowed`);
         });
       });
     });
