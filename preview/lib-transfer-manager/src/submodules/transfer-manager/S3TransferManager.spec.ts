@@ -3713,10 +3713,15 @@ describe("S3TransferManager Unit Tests", () => {
         const start = (partNumber - 1) * 5 * MiB;
         const length = Math.min(5 * MiB, totalSize - start);
         if (partNumber === 2 && ++part2Attempts === 1) {
-          throw Object.assign(new Error("Checksum mismatch: computed AAAA, S3 returned BBBB"), {
-            name: "ChecksumValidationError",
-            code: "CHECKSUM_MISMATCH",
-          });
+          throw Object.assign(
+            new Error(
+              "Checksum mismatch detected. Algorithm: CRC32, expected checksum: BBBB, calculated checksum: AAAA."
+            ),
+            {
+              name: "ChecksumValidationError",
+              code: "CHECKSUM_MISMATCH",
+            }
+          );
         }
         return {
           Body: partNumber === 1 ? Readable.from(Buffer.alloc(length)) : undefined,

@@ -446,6 +446,14 @@ function createChecksum(algorithm: ChecksumAlgorithm): Checksum | undefined {
   }
 }
 
+/**
+ * Builds the checksum mismatch error message in the format the checksum specification requires.
+ * @internal
+ */
+function checksumMismatchMessage(algorithm: ChecksumAlgorithm, expected: string, calculated: string): string {
+  return `Checksum mismatch detected. Algorithm: ${algorithm}, expected checksum: ${expected}, calculated checksum: ${calculated}.`;
+}
+
 async function finalizeChecksumToBase64(checksum: Checksum): Promise<string> {
   const bytes = await checksum.digest();
   return Buffer.from(bytes).toString("base64");
@@ -812,7 +820,7 @@ if (parentPort) {
             port.postMessage({
               type: "httpDownloadError",
               id,
-              error: `Checksum mismatch: computed ${checksumBase64}, S3 returned ${s3ChecksumValue}`,
+              error: checksumMismatchMessage(verifiableDownloadChecksumAlgorithm, s3ChecksumValue, checksumBase64),
               code: "CHECKSUM_MISMATCH",
               name: "ChecksumValidationError",
             } satisfies HttpWorkerDownloadErrorMessage);
@@ -947,7 +955,7 @@ if (parentPort) {
           port.postMessage({
             type: "httpDownloadError",
             id,
-            error: `Checksum mismatch: computed ${checksumBase64}, S3 returned ${s3ChecksumValue}`,
+            error: checksumMismatchMessage(verifiableDownloadChecksumAlgorithm, s3ChecksumValue, checksumBase64),
             code: "CHECKSUM_MISMATCH",
             name: "ChecksumValidationError",
           } satisfies HttpWorkerDownloadErrorMessage);

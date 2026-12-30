@@ -181,8 +181,8 @@ abstract class S3TransferManagerBase implements IS3TransferManager {
   private readonly workerHttpHandler: IWorkerHttpHandler | undefined;
   private readonly useODirect: boolean | undefined;
   private readonly logger: Logger;
-  // Retries file download requests whose body fails checksum validation, separate from the S3 client's retries.
-  private readonly downloadRetryStrategy = new StandardRetryStrategy(() => this.getWorkerUploadMaxAttempts());
+  // Retries file download requests whose body fails checksum validation, with the standard retry strategy and its own retry quota, separate from the S3 client's retries.
+  private readonly downloadRetryStrategy = new StandardRetryStrategy(() => this.getClientMaxAttempts());
 
   /**
    * @internal
@@ -3237,7 +3237,7 @@ abstract class S3TransferManagerBase implements IS3TransferManager {
     }
   }
 
-  private async getWorkerUploadMaxAttempts(): Promise<number> {
+  private async getClientMaxAttempts(): Promise<number> {
     const maxAttemptsProvider = (this.s3.config as { maxAttempts: () => Promise<number> | number }).maxAttempts;
     return maxAttemptsProvider();
   }
@@ -3328,7 +3328,7 @@ abstract class S3TransferManagerBase implements IS3TransferManager {
 
     const abortController = new AbortController();
     const uploadAbortSignal = abortController.signal;
-    const maxWorkerUploadAttempts = await this.getWorkerUploadMaxAttempts();
+    const maxWorkerUploadAttempts = await this.getClientMaxAttempts();
 
     const sendUploadPart = async (partNumber: number, length: number, dataSource: DataSource) => {
       for (let attempt = 1; ; attempt++) {
