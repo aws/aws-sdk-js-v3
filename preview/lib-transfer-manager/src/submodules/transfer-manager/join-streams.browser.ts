@@ -10,13 +10,14 @@ import type { JoinStreamIterationEvents } from "./types";
  */
 export async function joinStreams(
   streams: Promise<StreamingBlobPayloadOutputTypes>[],
-  eventListeners?: JoinStreamIterationEvents
+  eventListeners?: JoinStreamIterationEvents,
+  expectedBytes?: number
 ): Promise<StreamingBlobPayloadOutputTypes> {
   const firstStream = await streams[0];
   if (isReadableStream(firstStream) || firstStream instanceof Blob) {
     const newReadableStream = new ReadableStream({
       async start(controller) {
-        for await (const chunk of iterateStreams(streams, eventListeners)) {
+        for await (const chunk of iterateStreams(streams, eventListeners, expectedBytes)) {
           controller.enqueue(chunk);
         }
         controller.close();
@@ -35,7 +36,8 @@ export async function joinStreams(
  */
 export async function* iterateStreams(
   promises: Promise<StreamingBlobPayloadOutputTypes>[],
-  eventListeners?: JoinStreamIterationEvents
+  eventListeners?: JoinStreamIterationEvents,
+  expectedBytes?: number
 ): AsyncIterable<Uint8Array, void, void> {
   let bytesTransferred = 0;
   let index = 0;
@@ -99,6 +101,11 @@ export async function* iterateStreams(
     // Signal that this stream has been fully consumed, triggering next prefetch
     eventListeners?.onStreamConsumed?.(index);
     index++;
+  }
+  if (expectedBytes !== undefined && bytesTransferred !== expectedBytes) {
+    const error = new Error(`Bytes downloaded (${bytesTransferred}) does not match the object size (${expectedBytes})`);
+    eventListeners?.onFailure?.(error, index - 1);
+    throw error;
   }
   eventListeners?.onCompletion?.(bytesTransferred, index - 1);
 }

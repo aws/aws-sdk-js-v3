@@ -3499,6 +3499,67 @@ describe("S3TransferManager Unit Tests", () => {
     });
   });
 
+  describe("download() checks the Body length against the object size", () => {
+    const partSize = 5 * 1024 * 1024;
+    const totalSize = 2 * partSize + 100;
+
+    // Answers every part or range request with its real Content-Range. `shortBy` drops bytes from the last part's body.
+    const createClient = (shortBy: number) => {
+      const send = vi.fn(async (command: any) => {
+        const { Range, PartNumber } = command.input;
+        const start = Range ? Number(Range.split("=")[1].split("-")[0]) : ((PartNumber ?? 1) - 1) * partSize;
+        const length = Math.min(partSize, totalSize - start);
+        const isLast = start + length === totalSize;
+        return {
+          Body: Readable.from(Buffer.alloc(isLast ? length - shortBy : length, 1)),
+          ContentLength: length,
+          ContentRange: `bytes ${start}-${start + length - 1}/${totalSize}`,
+          PartsCount: 3,
+          ETag: '"etag"',
+          $metadata: { httpStatusCode: 206 },
+        };
+      });
+      return { send, config: { maxAttempts: () => 3 } } as any;
+    };
+
+    for (const multipartDownloadType of ["PART", "RANGE"] as const) {
+      it(`fails a ${multipartDownloadType} download whose parts add up to fewer bytes than the object`, async () => {
+        const transferFailed = vi.fn();
+        const transferComplete = vi.fn();
+        const tm = new S3TransferManager({
+          s3: createClient(10),
+          workerThreadCount: 1,
+          multipartDownloadType,
+          targetPartSizeBytes: partSize,
+        });
+
+        const download = await tm.download(
+          { Bucket: "bucket", Key: "key" },
+          { eventListeners: { transferFailed: [transferFailed], transferComplete: [transferComplete] } }
+        );
+
+        await expect(download.Body!.transformToByteArray()).rejects.toThrow(
+          `Bytes downloaded (${totalSize - 10}) does not match the object size (${totalSize})`
+        );
+        expect(transferFailed).toHaveBeenCalledTimes(1);
+        expect(transferComplete).not.toHaveBeenCalled();
+      });
+
+      it(`completes a ${multipartDownloadType} download whose parts add up to the object size`, async () => {
+        const tm = new S3TransferManager({
+          s3: createClient(0),
+          workerThreadCount: 1,
+          multipartDownloadType,
+          targetPartSizeBytes: partSize,
+        });
+
+        const download = await tm.download({ Bucket: "bucket", Key: "key" });
+
+        expect((await download.Body!.transformToByteArray()).length).toBe(totalSize);
+      });
+    }
+  });
+
   describe("downloadToFile", () => {
     let mockSend: any;
     let tmpDir: string;

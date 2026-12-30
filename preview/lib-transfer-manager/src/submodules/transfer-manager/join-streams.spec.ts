@@ -1,6 +1,6 @@
 import { sdkStreamMixin } from "@smithy/core/serde";
 import { Readable } from "node:stream";
-import { describe, expect, test as it } from "vitest";
+import { describe, expect, test as it, vi } from "vitest";
 
 import { joinStreams } from "./join-streams";
 
@@ -363,5 +363,58 @@ describe(joinStreams.name, () => {
     await joined.cancel();
 
     expect(unreadCancelled).toBe(true);
+  });
+
+  describe("expectedBytes", () => {
+    const nodeStreams = () => [
+      Promise.resolve(sdkStreamMixin(Readable.from(Buffer.from("abcd")))),
+      Promise.resolve(sdkStreamMixin(Readable.from(Buffer.from("efg")))),
+    ];
+    const webStreams = () =>
+      ["abcd", "efg"].map((text) =>
+        Promise.resolve(
+          sdkStreamMixin(
+            new ReadableStream({
+              start(controller) {
+                controller.enqueue(Buffer.from(text));
+                controller.close();
+              },
+            })
+          )
+        )
+      );
+
+    for (const [name, createStreams] of [
+      ["Node.js Readable", nodeStreams],
+      ["web ReadableStream", webStreams],
+    ] as const) {
+      it(`fails a ${name} with fewer bytes than expected, and reports failure instead of completion`, async () => {
+        const onCompletion = vi.fn();
+        const onFailure = vi.fn();
+
+        const joined = await joinStreams(createStreams(), { onCompletion, onFailure }, 8);
+
+        await expect((joined as any).transformToByteArray()).rejects.toThrow(
+          "Bytes downloaded (7) does not match the object size (8)"
+        );
+        expect(onFailure).toHaveBeenCalledTimes(1);
+        expect(onCompletion).not.toHaveBeenCalled();
+      });
+
+      it(`completes a ${name} with exactly the expected bytes`, async () => {
+        const onCompletion = vi.fn();
+
+        const joined = await joinStreams(createStreams(), { onCompletion }, 7);
+
+        expect(Buffer.from(await (joined as any).transformToByteArray()).toString()).toBe("abcdefg");
+        expect(onCompletion).toHaveBeenCalledWith(7, 1);
+      });
+    }
+
+    it("doesn't check the length when expectedBytes is undefined", async () => {
+      const joined = await joinStreams(nodeStreams());
+
+      expect(Buffer.from(await (joined as any).transformToByteArray()).toString()).toBe("abcdefg");
+    });
   });
 });

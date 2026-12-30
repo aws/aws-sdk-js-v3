@@ -605,45 +605,50 @@ abstract class S3TransferManagerBase implements IS3TransferManager {
 
     const response = {
       ...metadata,
-      Body: await this.deps.joinStreams(streams, {
-        onBytes: (byteLength: number, index) => {
-          this.dispatchEvent(
-            Object.assign(new Event("bytesTransferred"), {
-              request: requests[index],
-              snapshot: {
-                transferredBytes: byteLength,
-                totalBytes: totalSize,
-              },
-            })
-          );
+      Body: await this.deps.joinStreams(
+        streams,
+        {
+          onBytes: (byteLength: number, index) => {
+            this.dispatchEvent(
+              Object.assign(new Event("bytesTransferred"), {
+                request: requests[index],
+                snapshot: {
+                  transferredBytes: byteLength,
+                  totalBytes: totalSize,
+                },
+              })
+            );
+          },
+          onCompletion: (byteLength: number, index) => {
+            this.dispatchEvent(
+              Object.assign(new Event("transferComplete"), {
+                request: requests[index],
+                response,
+                snapshot: {
+                  transferredBytes: byteLength,
+                  totalBytes: totalSize,
+                },
+              })
+            );
+            removeLocalEventListeners();
+          },
+          onFailure: (error: unknown, index) => {
+            this.dispatchEvent(
+              Object.assign(new Event("transferFailed"), {
+                request: requests[index],
+                snapshot: {
+                  transferredBytes: error,
+                  totalBytes: totalSize,
+                },
+              })
+            );
+            removeLocalEventListeners();
+          },
+          onStreamConsumed,
         },
-        onCompletion: (byteLength: number, index) => {
-          this.dispatchEvent(
-            Object.assign(new Event("transferComplete"), {
-              request: requests[index],
-              response,
-              snapshot: {
-                transferredBytes: byteLength,
-                totalBytes: totalSize,
-              },
-            })
-          );
-          removeLocalEventListeners();
-        },
-        onFailure: (error: unknown, index) => {
-          this.dispatchEvent(
-            Object.assign(new Event("transferFailed"), {
-              request: requests[index],
-              snapshot: {
-                transferredBytes: error,
-                totalBytes: totalSize,
-              },
-            })
-          );
-          removeLocalEventListeners();
-        },
-        onStreamConsumed,
-      }),
+        // Checks the Body's length only for whole-object downloads, where totalSize is the object size.
+        request.Range == null && totalSize ? totalSize : undefined
+      ),
     };
 
     return response;
