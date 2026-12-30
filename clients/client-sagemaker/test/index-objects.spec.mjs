@@ -1554,6 +1554,7 @@ import {
   HubContentType,
   HubInfo$,
   HubS3StorageConfig$,
+  HubSecurityConfig$,
   HubSortBy,
   HubStatus,
   HumanLoopActivationConditionsConfig$,
@@ -5000,6 +5001,7 @@ assert(typeof HubContentInfo$ === "object");
 assert(typeof HubContentStepMetadata$ === "object");
 assert(typeof HubInfo$ === "object");
 assert(typeof HubS3StorageConfig$ === "object");
+assert(typeof HubSecurityConfig$ === "object");
 assert(typeof HumanLoopActivationConditionsConfig$ === "object");
 assert(typeof HumanLoopActivationConfig$ === "object");
 assert(typeof HumanLoopConfig$ === "object");

@@ -49,6 +49,9 @@ export interface DescribeHubCommandOutput extends DescribeHubResponse, __Metadat
  * //   S3StorageConfig: { // HubS3StorageConfig
  * //     S3OutputPath: "STRING_VALUE",
  * //   },
+ * //   SecurityConfig: { // HubSecurityConfig
+ * //     KmsKeyId: "STRING_VALUE",
+ * //   },
  * //   HubStatus: "InService" || "Creating" || "Updating" || "Deleting" || "CreateFailed" || "UpdateFailed" || "DeleteFailed", // required
  * //   FailureReason: "STRING_VALUE",
  * //   CreationTime: new Date("TIMESTAMP"), // required

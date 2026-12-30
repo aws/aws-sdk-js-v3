@@ -19,6 +19,7 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
     "__member__"
   ],
   "S3StorageConfig": {},
+  "SecurityConfig": {},
   "FailureReason": "__FailureReason__",
   "CreatedBy": {},
   "LastModifiedBy": {}
@@ -40,6 +41,7 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
     "__member__"
   ],
   S3StorageConfig: {},
+  SecurityConfig: {},
   FailureReason: "__FailureReason__",
   CreatedBy: {},
   LastModifiedBy: {},
@@ -75,6 +77,9 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
   ],
   "S3StorageConfig": {
     "S3OutputPath": "__S3OutputPath__"
+  },
+  "SecurityConfig": {
+    "KmsKeyId": "__KmsKeyId__"
   },
   "FailureReason": "__FailureReason__",
   "CreatedBy": {
@@ -116,6 +121,9 @@ x-amzn-requestid: 1111amzn-requ-stid-uuid-000000001111
   ],
   S3StorageConfig: {
     S3OutputPath: "__S3OutputPath__"
+  },
+  SecurityConfig: {
+    KmsKeyId: "__KmsKeyId__"
   },
   FailureReason: "__FailureReason__",
   CreatedBy: {

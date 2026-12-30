@@ -5590,6 +5590,19 @@ export type HubStatus = (typeof HubStatus)[keyof typeof HubStatus];
  * @public
  * @enum
  */
+export const IncludedData = {
+  ALL_DATA: "AllData",
+  METADATA_ONLY: "MetadataOnly",
+} as const;
+/**
+ * @public
+ */
+export type IncludedData = (typeof IncludedData)[keyof typeof IncludedData];
+
+/**
+ * @public
+ * @enum
+ */
 export const HubContentStatus = {
   AVAILABLE: "Available",
   DELETE_FAILED: "DeleteFailed",
@@ -5974,19 +5987,6 @@ export const TrackingServerStatus = {
  * @public
  */
 export type TrackingServerStatus = (typeof TrackingServerStatus)[keyof typeof TrackingServerStatus];
-
-/**
- * @public
- * @enum
- */
-export const IncludedData = {
-  ALL_DATA: "AllData",
-  METADATA_ONLY: "MetadataOnly",
-} as const;
-/**
- * @public
- */
-export type IncludedData = (typeof IncludedData)[keyof typeof IncludedData];
 
 /**
  * @public

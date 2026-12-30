@@ -99,7 +99,6 @@ import type {
   LabelingJobAlgorithmsConfig,
   LabelingJobInputConfig,
   LabelingJobOutputConfig,
-  LabelingJobStoppingConditions,
   MetadataProperties,
   MonitoringConstraintsResource,
   MonitoringNetworkConfig,
@@ -110,6 +109,30 @@ import type {
   RetryStrategy,
   UserSettings,
 } from "./models_1";
+
+/**
+ * A set of conditions for stopping a labeling job. If any of the conditions are met, the job is automatically stopped. You can use these
+ * conditions to control the cost of data labeling.
+ *
+ * > **Note:** Labeling jobs fail after 30 days with an appropriate client error message.
+ *
+ * @public
+ */
+export interface LabelingJobStoppingConditions {
+  /**
+   * The maximum number of objects that can be labeled by human workers.
+   *
+   * @public
+   */
+  MaxHumanLabeledObjectCount?: number | undefined;
+
+  /**
+   * The maximum number of input data objects that should be labeled.
+   *
+   * @public
+   */
+  MaxPercentageOfInputDatasetLabeled?: number | undefined;
+}
 
 /**
  * @public
@@ -8508,15 +8531,3 @@ export interface DeleteTagsInput {
  * @public
  */
 export interface DeleteTagsOutput {}
-
-/**
- * @public
- */
-export interface DeleteTrainingJobRequest {
-  /**
-   * The name of the training job to delete.
-   *
-   * @public
-   */
-  TrainingJobName: string | undefined;
-}

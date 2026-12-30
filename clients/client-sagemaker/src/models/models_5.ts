@@ -60,6 +60,7 @@ import type {
   SortOrder,
   SortTrialComponentsBy,
   SortTrialsBy,
+  SpaceSortKey,
   SpaceStatus,
   StorageType,
   StudioLifecycleConfigAppType,
@@ -233,6 +234,56 @@ import type {
   MonitoringAlertSummary,
   Parameter,
 } from "./models_4";
+
+/**
+ * @public
+ */
+export interface ListSpacesRequest {
+  /**
+   * If the previous response was truncated, you will receive this token. Use it in your next request to receive the next set of results.
+   *
+   * @public
+   */
+  NextToken?: string | undefined;
+
+  /**
+   * This parameter defines the maximum number of results that can be return in a single response. The `MaxResults` parameter is an upper
+   * bound, not a target. If there are more results available than the value specified, a `NextToken` is provided in the response. The
+   * `NextToken` indicates that the user should get the next set of results by providing this token as a part of a subsequent call. The
+   * default value for `MaxResults` is 10.
+   *
+   * @public
+   */
+  MaxResults?: number | undefined;
+
+  /**
+   * The sort order for the results. The default is `Ascending`.
+   *
+   * @public
+   */
+  SortOrder?: SortOrder | undefined;
+
+  /**
+   * The parameter by which to sort the results. The default is `CreationTime`.
+   *
+   * @public
+   */
+  SortBy?: SpaceSortKey | undefined;
+
+  /**
+   * A parameter to search for the domain ID.
+   *
+   * @public
+   */
+  DomainIdEquals?: string | undefined;
+
+  /**
+   * A parameter by which to filter the results.
+   *
+   * @public
+   */
+  SpaceNameContains?: string | undefined;
+}
 
 /**
  * Specifies summary information about the ownership settings.

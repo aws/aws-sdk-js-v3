@@ -146,7 +146,6 @@ import type {
   SortPipelinesBy,
   SortQuotaBy,
   SortTrackingServerBy,
-  SpaceSortKey,
   StepStatus,
   TrackingServerStatus,
 } from "./enums";
@@ -224,7 +223,6 @@ import type {
   EdgePackagingJobSummary,
   EMRServerlessStepMetadata,
   EMRStepMetadata,
-  EndpointConfigStepMetadata,
   EndpointOutputConfiguration,
   ExperimentSource,
   FeatureParameter,
@@ -245,6 +243,20 @@ import type {
   TrainingJobStatusCounters,
   TrainingPlanExtension,
 } from "./models_3";
+
+/**
+ * Metadata for an endpoint configuration step.
+ *
+ * @public
+ */
+export interface EndpointConfigStepMetadata {
+  /**
+   * The Amazon Resource Name (ARN) of the endpoint configuration used in the step.
+   *
+   * @public
+   */
+  Arn?: string | undefined;
+}
 
 /**
  * Provides summary information for an endpoint configuration.
@@ -12832,54 +12844,4 @@ export interface ListResourceCatalogsResponse {
    * @public
    */
   NextToken?: string | undefined;
-}
-
-/**
- * @public
- */
-export interface ListSpacesRequest {
-  /**
-   * If the previous response was truncated, you will receive this token. Use it in your next request to receive the next set of results.
-   *
-   * @public
-   */
-  NextToken?: string | undefined;
-
-  /**
-   * This parameter defines the maximum number of results that can be return in a single response. The `MaxResults` parameter is an upper
-   * bound, not a target. If there are more results available than the value specified, a `NextToken` is provided in the response. The
-   * `NextToken` indicates that the user should get the next set of results by providing this token as a part of a subsequent call. The
-   * default value for `MaxResults` is 10.
-   *
-   * @public
-   */
-  MaxResults?: number | undefined;
-
-  /**
-   * The sort order for the results. The default is `Ascending`.
-   *
-   * @public
-   */
-  SortOrder?: SortOrder | undefined;
-
-  /**
-   * The parameter by which to sort the results. The default is `CreationTime`.
-   *
-   * @public
-   */
-  SortBy?: SpaceSortKey | undefined;
-
-  /**
-   * A parameter to search for the domain ID.
-   *
-   * @public
-   */
-  DomainIdEquals?: string | undefined;
-
-  /**
-   * A parameter by which to filter the results.
-   *
-   * @public
-   */
-  SpaceNameContains?: string | undefined;
 }

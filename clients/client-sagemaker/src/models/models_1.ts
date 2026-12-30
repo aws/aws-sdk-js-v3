@@ -9184,6 +9184,24 @@ export interface HubS3StorageConfig {
 }
 
 /**
+ * The security settings for a hub, such as the customer managed key that encrypts hub content.
+ *
+ * @public
+ */
+export interface HubSecurityConfig {
+  /**
+   * The Key Management Service (KMS) customer managed key that encrypts hub content. The key must be an enabled, symmetric encryption,
+   * customer managed key in the same Amazon Web Services Region as the hub. In a `CreateHub` request, you can specify a key ID, key ARN,
+   * alias name, or alias ARN. For a key in another account, specify a key ARN or an alias ARN. `DescribeHub` returns the key ARN. For more
+   * information about key identifiers, see [Key identifiers
+   * (KeyId)](https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html#key-id).
+   *
+   * @public
+   */
+  KmsKeyId?: string | undefined;
+}
+
+/**
  * @public
  */
 export interface CreateHubRequest {
@@ -9221,6 +9239,14 @@ export interface CreateHubRequest {
    * @public
    */
   S3StorageConfig?: HubS3StorageConfig | undefined;
+
+  /**
+   * The security configuration for the hub, including the customer managed key that encrypts hub content. If you don't specify a customer
+   * managed key, an Amazon Web Services owned key encrypts hub content. You can't add, change, or remove the key after you create the hub.
+   *
+   * @public
+   */
+  SecurityConfig?: HubSecurityConfig | undefined;
 
   /**
    * Any tags to associate with the hub.
@@ -12814,28 +12840,4 @@ export interface LabelingJobOutputConfig {
    * @public
    */
   SnsTopicArn?: string | undefined;
-}
-
-/**
- * A set of conditions for stopping a labeling job. If any of the conditions are met, the job is automatically stopped. You can use these
- * conditions to control the cost of data labeling.
- *
- * > **Note:** Labeling jobs fail after 30 days with an appropriate client error message.
- *
- * @public
- */
-export interface LabelingJobStoppingConditions {
-  /**
-   * The maximum number of objects that can be labeled by human workers.
-   *
-   * @public
-   */
-  MaxHumanLabeledObjectCount?: number | undefined;
-
-  /**
-   * The maximum number of input data objects that should be labeled.
-   *
-   * @public
-   */
-  MaxPercentageOfInputDatasetLabeled?: number | undefined;
 }

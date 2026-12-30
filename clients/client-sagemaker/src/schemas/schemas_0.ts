@@ -1934,7 +1934,8 @@ const _HPTRC = "HyperParameterTuningResourceConfig";
 const _HPo = "HookParameters";
 const _HPy = "HyperParameters";
 const _HS = "HubStatus";
-const _HSC = "HyperbandStrategyConfig";
+const _HSC = "HubSecurityConfig";
+const _HSCy = "HyperbandStrategyConfig";
 const _HSF = "HiddenSpaceFeatures";
 const _HSK = "HubSearchKeywords";
 const _HSMI = "HiddenSageMakerImage";
@@ -5898,8 +5899,8 @@ export var CreateHubContentReferenceResponse$: StaticStructureSchema = [3, n0, _
 ];
 export var CreateHubRequest$: StaticStructureSchema = [3, n0, _CHRr,
   0,
-  [_HN, _HD, _HDN, _HSK, _SSC, _Ta],
-  [0, 0, 0, 64 | 0, () => HubS3StorageConfig$, () => TagList], 2
+  [_HN, _HD, _HDN, _HSK, _SSC, _SCe, _Ta],
+  [0, 0, 0, 64 | 0, () => HubS3StorageConfig$, () => HubSecurityConfig$, () => TagList], 2
 ];
 export var CreateHubResponse$: StaticStructureSchema = [3, n0, _CHRre,
   0,
@@ -7368,8 +7369,8 @@ export var DescribeGlobalInferenceGatewayResponse$: StaticStructureSchema = [3, 
 ];
 export var DescribeHubContentRequest$: StaticStructureSchema = [3, n0, _DHCRe,
   0,
-  [_HN, _HCT, _HCN, _HCV],
-  [0, 0, 0, 0], 3
+  [_HN, _HCT, _HCN, _HCV, _IDn],
+  [0, 0, 0, 0, 0], 3
 ];
 export var DescribeHubContentResponse$: StaticStructureSchema = [3, n0, _DHCRes,
   0,
@@ -7383,8 +7384,8 @@ export var DescribeHubRequest$: StaticStructureSchema = [3, n0, _DHRe,
 ];
 export var DescribeHubResponse$: StaticStructureSchema = [3, n0, _DHRes,
   0,
-  [_HN, _HA, _HS, _CT, _LMT, _HDN, _HD, _HSK, _SSC, _FR, _CB, _LMB],
-  [0, 0, 0, 4, 4, 0, 0, 64 | 0, () => HubS3StorageConfig$, 0, () => UserContext$, () => UserContext$], 5
+  [_HN, _HA, _HS, _CT, _LMT, _HDN, _HD, _HSK, _SSC, _SCe, _FR, _CB, _LMB],
+  [0, 0, 0, 4, 4, 0, 0, 64 | 0, () => HubS3StorageConfig$, () => HubSecurityConfig$, 0, () => UserContext$, () => UserContext$], 5
 ];
 export var DescribeHumanTaskUiRequest$: StaticStructureSchema = [3, n0, _DHTURes,
   0,
@@ -8571,6 +8572,11 @@ export var HubS3StorageConfig$: StaticStructureSchema = [3, n0, _HSSC,
   [_SOP],
   [0]
 ];
+export var HubSecurityConfig$: StaticStructureSchema = [3, n0, _HSC,
+  0,
+  [_KKI],
+  [0]
+];
 export var HumanLoopActivationConditionsConfig$: StaticStructureSchema = [3, n0, _HLACC,
   0,
   [_HLAC],
@@ -8601,7 +8607,7 @@ export var HumanTaskUiSummary$: StaticStructureSchema = [3, n0, _HTUSu,
   [_HTUN, _HTUA, _CT],
   [0, 0, 4], 3
 ];
-export var HyperbandStrategyConfig$: StaticStructureSchema = [3, n0, _HSC,
+export var HyperbandStrategyConfig$: StaticStructureSchema = [3, n0, _HSCy,
   0,
   [_MRi, _MRa],
   [1, 1]
@@ -8658,7 +8664,7 @@ export var HyperParameterTuningJobSearchEntity$: StaticStructureSchema = [3, n0,
 ];
 export var HyperParameterTuningJobStrategyConfig$: StaticStructureSchema = [3, n0, _HPTJSC,
   0,
-  [_HSC],
+  [_HSCy],
   [() => HyperbandStrategyConfig$]
 ];
 export var HyperParameterTuningJobSummary$: StaticStructureSchema = [3, n0, _HPTJSyp,

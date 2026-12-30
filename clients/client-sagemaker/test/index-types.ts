@@ -2649,6 +2649,7 @@ export type {
   HubContentStepMetadata,
   HubInfo,
   HubS3StorageConfig,
+  HubSecurityConfig,
   HumanLoopActivationConditionsConfig,
   HumanLoopActivationConfig,
   HumanLoopConfig,

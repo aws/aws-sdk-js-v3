@@ -43,6 +43,9 @@ export interface CreateHubCommandOutput extends CreateHubResponse, __MetadataBea
  *   S3StorageConfig: { // HubS3StorageConfig
  *     S3OutputPath: "STRING_VALUE",
  *   },
+ *   SecurityConfig: { // HubSecurityConfig
+ *     KmsKeyId: "STRING_VALUE",
+ *   },
  *   Tags: [ // TagList
  *     { // Tag
  *       Key: "STRING_VALUE", // required

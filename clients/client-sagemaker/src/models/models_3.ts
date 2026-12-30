@@ -231,6 +231,7 @@ import type {
   GitConfig,
   GlobalInferenceGatewayRouting,
   HubS3StorageConfig,
+  HubSecurityConfig,
   HumanLoopActivationConfig,
   HumanLoopConfig,
   HumanLoopRequestSource,
@@ -247,7 +248,6 @@ import type {
   LabelingJobAlgorithmsConfig,
   LabelingJobInputConfig,
   LabelingJobOutputConfig,
-  LabelingJobStoppingConditions,
   MetadataProperties,
   MetricsConfig,
   ModelDeployConfig,
@@ -290,6 +290,7 @@ import type {
   InfraCheckConfig,
   InstanceGroupHealthCheckConfiguration,
   InstanceMetadataServiceConfiguration,
+  LabelingJobStoppingConditions,
   LoraConfig,
   ManagedConfiguration,
   MemberDefinition,
@@ -346,6 +347,18 @@ import type {
   TrialComponentStatus,
   WorkerAccessConfiguration,
 } from "./models_2";
+
+/**
+ * @public
+ */
+export interface DeleteTrainingJobRequest {
+  /**
+   * The name of the training job to delete.
+   *
+   * @public
+   */
+  TrainingJobName: string | undefined;
+}
 
 /**
  * @public
@@ -5176,6 +5189,14 @@ export interface DescribeHubResponse {
   S3StorageConfig?: HubS3StorageConfig | undefined;
 
   /**
+   * The security configuration used to protect hub content, including the customer managed key that encrypts it. If the hub uses an Amazon
+   * Web Services owned key, the response doesn't include `SecurityConfig`.
+   *
+   * @public
+   */
+  SecurityConfig?: HubSecurityConfig | undefined;
+
+  /**
    * The status of the hub.
    *
    * @public
@@ -5249,6 +5270,27 @@ export interface DescribeHubContentRequest {
    * @public
    */
   HubContentVersion?: string | undefined;
+
+  /**
+   * The hub content data to include in the response. Use this parameter to call `DescribeHubContent` without `kms:Decrypt` permission on
+   * the hub's customer managed key in KMS.
+   *
+   * - `AllData`: Returns the full hub content, including the full `HubContentDocument` and `HubContentMarkdown`. If the hub uses a customer
+   *   managed key, you need `kms:Decrypt` permission on the key. This is the default.
+   * - `MetadataOnly`: Returns a `HubContentDocument` that holds only the document fields that a customer managed key doesn't protect, and
+   *   no `HubContentMarkdown`. For hub content encrypted with a customer managed key, it also returns no `HubContentDependencies`. The
+   *   response includes every other member that `AllData` returns. This option makes no call to the key, so you don't need any KMS
+   *   permission. For the document fields that it returns, see `HubContentDocument`.
+   *
+   * If you don't specify a value, SageMaker returns `AllData`.
+   *
+   * If a hub that another account shares with you uses a customer managed key, SageMaker doesn't support `MetadataOnly` for DataSet content
+   * in that hub and returns a `ValidationException`. To read that content, set `IncludedData` to `AllData`. For that read, you need
+   * `kms:Decrypt` permission on the hub's customer managed key.
+   *
+   * @public
+   */
+  IncludedData?: IncludedData | undefined;
 }
 
 /**
@@ -5348,6 +5390,13 @@ export interface DescribeHubContentResponse {
 
   /**
    * The hub content document that describes information about the hub content such as type, associated containers, scripts, and more.
+   *
+   * When you set `IncludedData` to `MetadataOnly` in the request, `HubContentDocument` holds only the document fields that a customer
+   * managed key doesn't protect, and can be an empty JSON object (`\{\}`). For JsonDoc content, SageMaker returns `SubType`,
+   * `ArtifactType`, and `Metadata`, and doesn't return `JsonContent`. For other content types, SageMaker returns at most the top-level
+   * `Metadata` object.
+   *
+   * To retrieve the complete document, set `IncludedData` to `AllData` or omit the parameter.
    *
    * @public
    */
@@ -14578,18 +14627,4 @@ export interface Endpoint {
    * @public
    */
   ShadowProductionVariants?: ProductionVariantSummary[] | undefined;
-}
-
-/**
- * Metadata for an endpoint configuration step.
- *
- * @public
- */
-export interface EndpointConfigStepMetadata {
-  /**
-   * The Amazon Resource Name (ARN) of the endpoint configuration used in the step.
-   *
-   * @public
-   */
-  Arn?: string | undefined;
 }

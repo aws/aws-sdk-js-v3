@@ -25,6 +25,10 @@ export interface DescribeHubContentCommandOutput extends DescribeHubContentRespo
 /**
  * Describe the content of a hub.
  *
+ * > **Important:** To read hub content metadata without `kms:Decrypt` permission on the hub's customer managed key in KMS, set
+ * > `IncludedData` to `MetadataOnly`. The default is `AllData`, which returns the full hub content. If the hub uses a customer managed
+ * > key, you need `kms:Decrypt` permission on the key for `AllData`.
+ *
  * @example
  * Use a bare-bones client and the command you need to make an API call.
  * ```javascript
@@ -38,6 +42,7 @@ export interface DescribeHubContentCommandOutput extends DescribeHubContentRespo
  *   HubContentType: "Model" || "Notebook" || "ModelReference" || "DataSet" || "JsonDoc", // required
  *   HubContentName: "STRING_VALUE", // required
  *   HubContentVersion: "STRING_VALUE",
+ *   IncludedData: "AllData" || "MetadataOnly",
  * };
  * const command = new DescribeHubContentCommand(input);
  * const response = await client.send(command);
