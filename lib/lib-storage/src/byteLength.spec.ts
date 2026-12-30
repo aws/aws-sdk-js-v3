@@ -62,6 +62,33 @@ describe("byteLength", () => {
   });
 
   describe("start end differentials", () => {
+    for (const { description, options, expected } of [
+      { description: "start only", options: { start: 20 }, expected: 80 },
+      { description: "end only", options: { end: 39 }, expected: 40 },
+      { description: "explicit infinite end", options: { start: 20, end: Infinity }, expected: 80 },
+      { description: "start beyond EOF", options: { start: 120 }, expected: 0 },
+      { description: "end only beyond EOF", options: { end: 200 }, expected: 100 },
+    ]) {
+      it(`should report the actual bytes for a stream with ${description}`, async () => {
+        const directory = fs.mkdtempSync(path.join(os.tmpdir(), "lib-storage-stream-range-"));
+        const filename = path.join(directory, "fixture.bin");
+        fs.writeFileSync(filename, Buffer.alloc(100));
+        const stream = fs.createReadStream(filename, options);
+        try {
+          const length = byteLength(stream);
+          let actualLength = 0;
+          for await (const chunk of stream) {
+            actualLength += chunk.byteLength;
+          }
+          expect(actualLength).toBe(expected);
+          expect(length).toBe(actualLength);
+        } finally {
+          stream.destroy();
+          fs.rmSync(directory, { recursive: true, force: true });
+        }
+      });
+    }
+
     it("should handle readable streams", () => {
       const stream = fs.createReadStream(__filename, {
         start: 1000,

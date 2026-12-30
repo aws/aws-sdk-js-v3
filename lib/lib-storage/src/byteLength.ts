@@ -27,12 +27,14 @@ export const byteLength = (input: any): number | undefined => {
   } else if (typeof input.size === "number") {
     // todo: unclear in what cases this is a valid byte count.
     return input.size;
-  } else if (typeof input.start === "number" && typeof input.end === "number") {
+  } else if (typeof input.start === "number" && typeof input.end === "number" && Number.isFinite(input.end)) {
     // file read stream with range.
     return input.end + 1 - input.start;
   } else if (runtimeConfig.isFileReadStream(input)) {
     try {
-      return runtimeConfig.statSync(input.path).size;
+      const size = runtimeConfig.statSync(input.path).size;
+      const { start = 0, end = Infinity } = input as { start?: number; end?: number };
+      return Math.max(0, Math.min(end + 1, size) - start);
     } catch (error) {
       return undefined;
     }
