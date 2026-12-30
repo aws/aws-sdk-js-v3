@@ -80,6 +80,13 @@
 
 
 
+
+# 3.0.81 (2026-12-30)
+### Chores
+* **snapshot-testing:** update dependencies.
+
+
+
 # 3.0.80 (2026-12-29)
 ### Chores
 * **snapshot-testing:** update dependencies.

@@ -3,6 +3,32 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [3.1200.0](https://github.com/aws/aws-sdk-js-v3/compare/v3.1199.0...v3.1200.0) (2026-12-30)
+
+
+### Bug Fixes
+
+* **clients:** fix interaction between authSchemePreference config, sigv4a, and signingRegionSet config ([#8526](https://github.com/aws/aws-sdk-js-v3/issues/8526)) ([384b611](https://github.com/aws/aws-sdk-js-v3/commit/384b6117f2b034e11676b7a2952da8960afa1c30))
+* **credential-provider-process:** hide console window on windows ([#8520](https://github.com/aws/aws-sdk-js-v3/issues/8520)) ([b76e3bb](https://github.com/aws/aws-sdk-js-v3/commit/b76e3bb008407c43356f3f2c1c6353ca22814253))
+* **lib-transfer-manager:** verify stream download size matches the object ([#8533](https://github.com/aws/aws-sdk-js-v3/issues/8533)) ([889d4d1](https://github.com/aws/aws-sdk-js-v3/commit/889d4d176a6f46bb6ea23fece2634b793d632417))
+* **util-dynamodb:** reduce allocations during unmarshalling ([#8521](https://github.com/aws/aws-sdk-js-v3/issues/8521)) ([f58a963](https://github.com/aws/aws-sdk-js-v3/commit/f58a9634d88b3b67626d35367ea54cead506383f))
+
+
+### Features
+
+* **client-bedrock-agentcore-control:** Prompt Caching support for custom evaluators ([311a477](https://github.com/aws/aws-sdk-js-v3/commit/311a477861eb1000446a647efe18858f6e7c6a1f))
+* **client-connect:** Amazon Connect now supports agent proficiency levels from 0 to 10. New SearchTaskTemplates API allows for users to search for task templates based on task template name, task template description, field names, and field descriptions. CreateTaskTemplate now supports tag-on-create capabilities. ([8653a22](https://github.com/aws/aws-sdk-js-v3/commit/8653a22326d75b114c8486eeec4adabb8a883a06))
+* **client-emr-containers:** This feature adds managedLogs and the S3 log encryptionKeyArn to job template monitoring configuration. ([70311e4](https://github.com/aws/aws-sdk-js-v3/commit/70311e4873683bf86f6263d6fe81ef2b27c7a33f))
+* **client-sagemaker:** Adds the SecurityConfig parameter to CreateHub and DescribeHub to encrypt hub content with a customer managed AWS KMS key. Adds the IncludedData parameter to DescribeHubContent. Set it to MetadataOnly to retrieve metadata without decrypt permission on the key (default AllData returns full content). ([5ba0572](https://github.com/aws/aws-sdk-js-v3/commit/5ba057248646330e7635f87c7d3bdc20f9886fd1))
+* **clients:** update client endpoints as of 2026-12-30 ([c95d192](https://github.com/aws/aws-sdk-js-v3/commit/c95d1928f53af5ea3ea221be9d171755cc8573bd))
+* **dynamic-client:** add items to paginators ([#8528](https://github.com/aws/aws-sdk-js-v3/issues/8528)) ([20ce00e](https://github.com/aws/aws-sdk-js-v3/commit/20ce00eef375bb2c585ab701f441e261d6e46622))
+* **lib-dynamodb:** add items() to paginators ([#8497](https://github.com/aws/aws-sdk-js-v3/issues/8497)) ([ee66b06](https://github.com/aws/aws-sdk-js-v3/commit/ee66b06a0ba7100231843f05e22e6ece4a12ea01))
+* **lib-transfer-manager:** use O_DIRECT by default for RANGE downloadToFile above 1GiB ([#8525](https://github.com/aws/aws-sdk-js-v3/issues/8525)) ([04ce90c](https://github.com/aws/aws-sdk-js-v3/commit/04ce90c5a52f226da99bbdb6bc5885362bf1c3d6))
+
+
+
+
+
 # [3.1199.0](https://github.com/aws/aws-sdk-js-v3/compare/v3.1198.0...v3.1199.0) (2026-12-29)
 
 

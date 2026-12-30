@@ -1,6 +1,6 @@
 {
   "name": "@aws-sdk/nested-clients",
-  "version": "3.998.12",
+  "version": "3.998.13",
   "description": "Nested clients for AWS SDK packages.",
   "homepage": "https://github.com/aws/aws-sdk-js-v3/tree/main/packages/nested-clients",
   "license": "Apache-2.0",
@@ -100,8 +100,8 @@
     "test:watch": "yarn g:vitest watch"
   },
   "dependencies": {
-    "@aws-sdk/core": "workspace:^3.982.4",
-    "@aws-sdk/signature-v4-multi-region": "workspace:^3.996.55",
+    "@aws-sdk/core": "workspace:^3.982.5",
+    "@aws-sdk/signature-v4-multi-region": "workspace:^3.996.56",
     "@aws-sdk/types": "workspace:^3.975.3",
     "@smithy/core": "^3.44.0",
     "@smithy/fetch-http-handler": "^5.8.1",

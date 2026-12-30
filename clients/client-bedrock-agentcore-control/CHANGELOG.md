@@ -3,6 +3,17 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [3.1200.0](https://github.com/aws/aws-sdk-js-v3/compare/v3.1199.0...v3.1200.0) (2026-12-30)
+
+
+### Features
+
+* **client-bedrock-agentcore-control:** Prompt Caching support for custom evaluators ([311a477](https://github.com/aws/aws-sdk-js-v3/commit/311a477861eb1000446a647efe18858f6e7c6a1f))
+
+
+
+
+
 # [3.1199.0](https://github.com/aws/aws-sdk-js-v3/compare/v3.1198.0...v3.1199.0) (2026-12-29)
 
 

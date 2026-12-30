@@ -99,6 +99,13 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 
 
 
+
+# 3.982.5 (2026-12-30)
+### Bug Fixes
+* **clients:** fix interaction between authSchemePreference config, sigv4a, and signingRegionSet config ([#8526](https://github.com/aws/aws-sdk-js-v3/issues/8526)) ([384b611](https://github.com/aws/aws-sdk-js-v3/commit/384b6117f2b034e11676b7a2952da8960afa1c30))
+
+
+
 # 3.982.4 (2026-12-29)
 ### Chores
 * **core/protocols:** sigv4 and xml codec performance improvements ([#8511](https://github.com/aws/aws-sdk-js-v3/issues/8511)) ([68f7e2e](https://github.com/aws/aws-sdk-js-v3/commit/68f7e2e5f707deb5567f48d0139735beba0cd491))

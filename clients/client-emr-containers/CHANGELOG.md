@@ -3,6 +3,17 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [3.1200.0](https://github.com/aws/aws-sdk-js-v3/compare/v3.1199.0...v3.1200.0) (2026-12-30)
+
+
+### Features
+
+* **client-emr-containers:** This feature adds managedLogs and the S3 log encryptionKeyArn to job template monitoring configuration. ([70311e4](https://github.com/aws/aws-sdk-js-v3/commit/70311e4873683bf86f6263d6fe81ef2b27c7a33f))
+
+
+
+
+
 # [3.1199.0](https://github.com/aws/aws-sdk-js-v3/compare/v3.1198.0...v3.1199.0) (2026-12-29)
 
 **Note:** Version bump only for package @aws-sdk/client-emr-containers

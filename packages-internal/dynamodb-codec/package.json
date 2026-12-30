@@ -1,6 +1,6 @@
 {
   "name": "@aws-sdk/dynamodb-codec",
-  "version": "3.973.69",
+  "version": "3.973.70",
   "homepage": "https://github.com/aws/aws-sdk-js-v3/tree/main/packages-internal/dynamodb-codec",
   "license": "Apache-2.0",
   "author": {
@@ -38,7 +38,7 @@
     "test:watch": "yarn g:vitest watch"
   },
   "dependencies": {
-    "@aws-sdk/core": "workspace:^3.982.4",
+    "@aws-sdk/core": "workspace:^3.982.5",
     "@smithy/core": "^3.44.0",
     "@smithy/types": "^4.22.0",
     "tslib": "^2.6.2"

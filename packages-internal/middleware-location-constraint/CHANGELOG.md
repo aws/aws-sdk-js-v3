@@ -70,6 +70,13 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 
 
 
+
+# 3.972.68 (2026-12-30)
+### Chores
+* **middleware-location-constraint:** update dependencies.
+
+
+
 # 3.972.67 (2026-12-29)
 ### Chores
 * **middleware-location-constraint:** update dependencies.

@@ -96,6 +96,13 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 
 
 
+
+# 3.972.94 (2026-12-31)
+### Bug Fixes
+* **credential-provider-process:** hide console window on windows ([#8520](https://github.com/aws/aws-sdk-js-v3/issues/8520)) ([b76e3bb](https://github.com/aws/aws-sdk-js-v3/commit/b76e3bb008407c43356f3f2c1c6353ca22814253))
+
+
+
 # 3.972.93 (2026-12-29)
 ### Chores
 * **credential-provider-process:** update dependencies.

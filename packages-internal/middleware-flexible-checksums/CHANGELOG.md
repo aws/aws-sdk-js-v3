@@ -99,6 +99,13 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 
 
 
+
+# 3.974.78 (2026-12-30)
+### Chores
+* **middleware-flexible-checksums:** update dependencies.
+
+
+
 # 3.974.77 (2026-12-29)
 ### Chores
 * **middleware-flexible-checksums:** update dependencies.

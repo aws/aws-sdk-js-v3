@@ -92,6 +92,13 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 
 
 
+
+# 3.998.13 (2026-12-30)
+### Bug Fixes
+* **clients:** fix interaction between authSchemePreference config, sigv4a, and signingRegionSet config ([#8526](https://github.com/aws/aws-sdk-js-v3/issues/8526)) ([384b611](https://github.com/aws/aws-sdk-js-v3/commit/384b6117f2b034e11676b7a2952da8960afa1c30))
+
+
+
 # 3.998.12 (2026-12-29)
 ### Chores
 * **nested-clients:** update dependencies.

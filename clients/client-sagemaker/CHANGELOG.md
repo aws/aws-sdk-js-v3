@@ -3,6 +3,17 @@
 All notable changes to this project will be documented in this file.
 See [Conventional Commits](https://conventionalcommits.org) for commit guidelines.
 
+# [3.1200.0](https://github.com/aws/aws-sdk-js-v3/compare/v3.1199.0...v3.1200.0) (2026-12-30)
+
+
+### Features
+
+* **client-sagemaker:** Adds the SecurityConfig parameter to CreateHub and DescribeHub to encrypt hub content with a customer managed AWS KMS key. Adds the IncludedData parameter to DescribeHubContent. Set it to MetadataOnly to retrieve metadata without decrypt permission on the key (default AllData returns full content). ([5ba0572](https://github.com/aws/aws-sdk-js-v3/commit/5ba057248646330e7635f87c7d3bdc20f9886fd1))
+
+
+
+
+
 # [3.1199.0](https://github.com/aws/aws-sdk-js-v3/compare/v3.1198.0...v3.1199.0) (2026-12-29)
 
 **Note:** Version bump only for package @aws-sdk/client-sagemaker

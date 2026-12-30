@@ -34,6 +34,15 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 
 
 
+
+# 0.5.0 (2026-12-30)
+### Features
+* **lib-transfer-manager:** use O_DIRECT by default for RANGE downloadToFile above 1GiB ([#8525](https://github.com/aws/aws-sdk-js-v3/issues/8525)) ([04ce90c](https://github.com/aws/aws-sdk-js-v3/commit/04ce90c5a52f226da99bbdb6bc5885362bf1c3d6))
+### Bug Fixes
+* **lib-transfer-manager:** verify stream download size matches the object ([#8533](https://github.com/aws/aws-sdk-js-v3/issues/8533)) ([889d4d1](https://github.com/aws/aws-sdk-js-v3/commit/889d4d176a6f46bb6ea23fece2634b793d632417))
+
+
+
 # 0.4.3 (2026-12-29)
 ### Chores
 * **lib-transfer-manager:** update dependencies.

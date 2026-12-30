@@ -1,6 +1,6 @@
 {
   "name": "@aws-sdk/weather",
-  "version": "3.1199.0",
+  "version": "3.1200.0",
   "private": true,
   "description": "@aws-sdk/weather client",
   "homepage": "https://github.com/aws/aws-sdk-js-v3/tree/main/clients/weather",
@@ -46,8 +46,8 @@
     "test:watch": "yarn g:vitest watch --passWithNoTests"
   },
   "dependencies": {
-    "@aws-sdk/core": "workspace:^3.982.4",
-    "@aws-sdk/credential-provider-node": "workspace:^3.973.4",
+    "@aws-sdk/core": "workspace:^3.982.5",
+    "@aws-sdk/credential-provider-node": "workspace:^3.973.5",
     "@aws-sdk/types": "workspace:^3.975.3",
     "@smithy/core": "^3.44.0",
     "@smithy/experimental-identity-and-auth": "^0.8.3",

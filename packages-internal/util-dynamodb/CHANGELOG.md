@@ -14,6 +14,13 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 
 
 
+
+# 3.996.12 (2026-12-30)
+### Bug Fixes
+* **util-dynamodb:** reduce allocations during unmarshalling ([#8521](https://github.com/aws/aws-sdk-js-v3/issues/8521)) ([f58a963](https://github.com/aws/aws-sdk-js-v3/commit/f58a9634d88b3b67626d35367ea54cead506383f))
+
+
+
 # 3.996.11 (2026-12-16)
 ### Chores
 * use caret ranges for internal deps ([#8482](https://github.com/aws/aws-sdk-js-v3/issues/8482)) ([da5dec9](https://github.com/aws/aws-sdk-js-v3/commit/da5dec94ab0cfb82027ae1ea618682d6d3ab93b5))

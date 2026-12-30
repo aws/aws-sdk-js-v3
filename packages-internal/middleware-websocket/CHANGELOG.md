@@ -78,6 +78,13 @@ See [Conventional Commits](https://conventionalcommits.org) for commit guideline
 
 
 
+
+# 3.972.76 (2026-12-30)
+### Chores
+* **middleware-websocket:** update dependencies.
+
+
+
 # 3.972.75 (2026-12-29)
 ### Chores
 * **middleware-websocket:** update dependencies.
