@@ -16,6 +16,17 @@ export const convertToAttr = (data: NativeAttributeValue, options?: marshallOpti
     throw new Error(`Pass options.removeUndefinedValues=true to remove undefined values from map/array/set.`);
   } else if (data === null && typeof data === "object") {
     return convertToNullAttr();
+  } else if (typeof data === "string") {
+    if (data.length === 0 && options?.convertEmptyValues) {
+      return convertToNullAttr();
+    }
+    return convertToStringAttr(data);
+  } else if (typeof data === "number") {
+    return convertToNumberAttr(data, options);
+  } else if (typeof data === "boolean") {
+    return { BOOL: data };
+  } else if (typeof data === "bigint") {
+    return convertToBigIntAttr(data);
   } else if (Array.isArray(data)) {
     return convertToListAttr(data, options);
   } else if (data?.constructor?.name === "Set") {
@@ -35,15 +46,16 @@ export const convertToAttr = (data: NativeAttributeValue, options?: marshallOpti
     // Do not alter binary data passed https://github.com/aws/aws-sdk-js-v3/issues/1530
     // @ts-expect-error Type '{ B: NativeAttributeBinary; }' is not assignable to type 'AttributeValue'
     return convertToBinaryAttr(data);
-  } else if (typeof data === "boolean" || data?.constructor?.name === "Boolean") {
+  }
+
+  // Boxed primitives, e.g. new String("a"), are rare, so they are checked after the common types.
+  if (data?.constructor?.name === "Boolean") {
     return { BOOL: data.valueOf() };
-  } else if (typeof data === "number" || data?.constructor?.name === "Number") {
+  } else if (data?.constructor?.name === "Number") {
     return convertToNumberAttr(data, options);
   } else if (data instanceof NumberValue) {
     return data.toAttributeValue();
-  } else if (typeof data === "bigint") {
-    return convertToBigIntAttr(data);
-  } else if (typeof data === "string" || data?.constructor?.name === "String") {
+  } else if (data?.constructor?.name === "String") {
     if (data.length === 0 && options?.convertEmptyValues) {
       return convertToNullAttr();
     }
@@ -161,22 +173,19 @@ const validateBigIntAndThrow = (errorPrefix: string) => {
   throw new Error(`${errorPrefix} Use NumberValue from @aws-sdk/lib-dynamodb.`);
 };
 
-const convertToNumberAttr = (num: number | number, options?: marshallOptions): { N: string } => {
-  if (
-    [Number.NaN, Number.POSITIVE_INFINITY, Number.NEGATIVE_INFINITY]
-      .map((val) => val.toString())
-      .includes(num.toString())
-  ) {
-    throw new Error(`Special numeric value ${num.toString()} is not allowed`);
+const convertToNumberAttr = (num: number, options?: marshallOptions): { N: string } => {
+  const str = num.toString();
+  if (str === "NaN" || str === "Infinity" || str === "-Infinity") {
+    throw new Error(`Special numeric value ${str} is not allowed`);
   } else if (!options?.allowImpreciseNumbers) {
     // Only perform these checks if allowImpreciseNumbers is false
     if (Number(num) > Number.MAX_SAFE_INTEGER) {
-      validateBigIntAndThrow(`Number ${num.toString()} is greater than Number.MAX_SAFE_INTEGER.`);
+      validateBigIntAndThrow(`Number ${str} is greater than Number.MAX_SAFE_INTEGER.`);
     } else if (Number(num) < Number.MIN_SAFE_INTEGER) {
-      validateBigIntAndThrow(`Number ${num.toString()} is lesser than Number.MIN_SAFE_INTEGER.`);
+      validateBigIntAndThrow(`Number ${str} is lesser than Number.MIN_SAFE_INTEGER.`);
     }
   }
-  return { N: num.toString() };
+  return { N: str };
 };
 
 const isBinary = (data: any): boolean => {
