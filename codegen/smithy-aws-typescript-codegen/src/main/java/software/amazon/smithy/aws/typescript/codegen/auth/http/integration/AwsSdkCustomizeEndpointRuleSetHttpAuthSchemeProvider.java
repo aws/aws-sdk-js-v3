@@ -451,6 +451,7 @@ public final class AwsSdkCustomizeEndpointRuleSetHttpAuthSchemeProvider implemen
                             const authSchemes = endpoint.properties?.authSchemes;
                             let preferred: HttpAuthOption[] = options;
                             let endpointSigv4 = !authSchemes;
+                            let endpointSigv4a = false;
                             if (authSchemes) {
                               // We treat endpoint authschemes like a preference (lower priority than any client-configured authSchemePreference) because sigv4a is opt-in.
                               preferred = [];
@@ -463,6 +464,7 @@ public final class AwsSdkCustomizeEndpointRuleSetHttpAuthSchemeProvider implemen
                                 let schemeId;
                                 if (name === "sigv4a") {
                                   schemeId = "aws.auth#sigv4a";
+                                  endpointSigv4a = true;
                                 } else if (name.startsWith("sigv4")) {
                                   schemeId = "aws.auth#sigv4";
                                   endpointSigv4 = true;
@@ -493,8 +495,10 @@ public final class AwsSdkCustomizeEndpointRuleSetHttpAuthSchemeProvider implemen
                                   preferred.push(option);
                                 }
                               }
+                              // An endpoint requesting sigv4a without sigv4, such as an S3 Multi-Region Access Point, rejects sigv4.
+                              const sigv4Rejected = endpointSigv4a && !endpointSigv4;
                               for (const option of options) {
-                                if (!preferred.includes(option)) {
+                                if (!preferred.includes(option) && !(sigv4Rejected && option.schemeId === "aws.auth#sigv4")) {
                                   preferred.push(option);
                                 }
                               }

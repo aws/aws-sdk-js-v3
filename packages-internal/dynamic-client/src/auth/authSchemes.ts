@@ -144,6 +144,7 @@ export function loadAuthSchemes(
       const authSchemes = endpointProvider()(parameters).properties?.authSchemes as any[] | undefined;
       let preferred = options;
       let endpointSigv4 = !authSchemes;
+      let endpointSigv4a = false;
       if (authSchemes) {
         preferred = [];
         for (const scheme of authSchemes) {
@@ -152,6 +153,7 @@ export function loadAuthSchemes(
           let schemeId: string;
           if (name === "sigv4a") {
             schemeId = SIGV4A;
+            endpointSigv4a = true;
           } else if (name.startsWith("sigv4")) {
             schemeId = SIGV4;
             endpointSigv4 = true;
@@ -170,8 +172,10 @@ export function loadAuthSchemes(
             preferred.push(authOption);
           }
         }
+        // An endpoint requesting sigv4a without sigv4, such as an S3 Multi-Region Access Point, rejects sigv4.
+        const sigv4Rejected = endpointSigv4a && !endpointSigv4;
         for (const authOption of options) {
-          if (!preferred.includes(authOption)) {
+          if (!preferred.includes(authOption) && !(sigv4Rejected && authOption.schemeId === SIGV4)) {
             preferred.push(authOption);
           }
         }
