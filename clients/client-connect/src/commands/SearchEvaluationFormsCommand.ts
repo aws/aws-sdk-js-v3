@@ -65,7 +65,7 @@ export interface SearchEvaluationFormsCommandOutput extends SearchEvaluationForm
  *         StringCondition: { // StringCondition
  *           FieldName: "STRING_VALUE",
  *           Value: "STRING_VALUE",
- *           ComparisonType: "STARTS_WITH" || "CONTAINS" || "EXACT",
+ *           ComparisonType: "STARTS_WITH" || "CONTAINS" || "EXACT" || "RELEVANCE",
  *         },
  *         NumberCondition: { // NumberCondition
  *           FieldName: "STRING_VALUE",
@@ -91,7 +91,7 @@ export interface SearchEvaluationFormsCommandOutput extends SearchEvaluationForm
  *     StringCondition: {
  *       FieldName: "STRING_VALUE",
  *       Value: "STRING_VALUE",
- *       ComparisonType: "STARTS_WITH" || "CONTAINS" || "EXACT",
+ *       ComparisonType: "STARTS_WITH" || "CONTAINS" || "EXACT" || "RELEVANCE",
  *     },
  *     NumberCondition: {
  *       FieldName: "STRING_VALUE",

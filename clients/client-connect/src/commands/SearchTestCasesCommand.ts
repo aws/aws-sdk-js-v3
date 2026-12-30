@@ -69,7 +69,7 @@ export interface SearchTestCasesCommandOutput extends SearchTestCasesResponse, _
  *         StringCondition: { // StringCondition
  *           FieldName: "STRING_VALUE",
  *           Value: "STRING_VALUE",
- *           ComparisonType: "STARTS_WITH" || "CONTAINS" || "EXACT",
+ *           ComparisonType: "STARTS_WITH" || "CONTAINS" || "EXACT" || "RELEVANCE",
  *         },
  *         StatusCondition: "PUBLISHED" || "SAVED",
  *       },
@@ -80,7 +80,7 @@ export interface SearchTestCasesCommandOutput extends SearchTestCasesResponse, _
  *     StringCondition: {
  *       FieldName: "STRING_VALUE",
  *       Value: "STRING_VALUE",
- *       ComparisonType: "STARTS_WITH" || "CONTAINS" || "EXACT",
+ *       ComparisonType: "STARTS_WITH" || "CONTAINS" || "EXACT" || "RELEVANCE",
  *     },
  *     StatusCondition: "PUBLISHED" || "SAVED",
  *   },

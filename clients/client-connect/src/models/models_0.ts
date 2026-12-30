@@ -2406,7 +2406,10 @@ export interface UserProficiency {
   AttributeValue: string | undefined;
 
   /**
-   * The level of the proficiency. The valid values are 1, 2, 3, 4 and 5.
+   * The level of the proficiency. Valid values are whole numbers from 0 to 10:
+   *
+   * - `0` - The lowest proficiency level.
+   * - `10` - The highest proficiency level.
    *
    * @public
    */

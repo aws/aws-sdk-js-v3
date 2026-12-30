@@ -44,8 +44,8 @@ export interface SearchResourceTagsCommandOutput extends SearchResourceTagsRespo
  *     TagSearchCondition: { // TagSearchCondition
  *       tagKey: "STRING_VALUE",
  *       tagValue: "STRING_VALUE",
- *       tagKeyComparisonType: "STARTS_WITH" || "CONTAINS" || "EXACT",
- *       tagValueComparisonType: "STARTS_WITH" || "CONTAINS" || "EXACT",
+ *       tagKeyComparisonType: "STARTS_WITH" || "CONTAINS" || "EXACT" || "RELEVANCE",
+ *       tagValueComparisonType: "STARTS_WITH" || "CONTAINS" || "EXACT" || "RELEVANCE",
  *     },
  *   },
  * };

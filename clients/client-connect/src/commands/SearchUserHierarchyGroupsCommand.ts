@@ -76,7 +76,7 @@ export interface SearchUserHierarchyGroupsCommandOutput extends SearchUserHierar
  *         StringCondition: { // StringCondition
  *           FieldName: "STRING_VALUE",
  *           Value: "STRING_VALUE",
- *           ComparisonType: "STARTS_WITH" || "CONTAINS" || "EXACT",
+ *           ComparisonType: "STARTS_WITH" || "CONTAINS" || "EXACT" || "RELEVANCE",
  *         },
  *       },
  *     ],
@@ -86,7 +86,7 @@ export interface SearchUserHierarchyGroupsCommandOutput extends SearchUserHierar
  *     StringCondition: {
  *       FieldName: "STRING_VALUE",
  *       Value: "STRING_VALUE",
- *       ComparisonType: "STARTS_WITH" || "CONTAINS" || "EXACT",
+ *       ComparisonType: "STARTS_WITH" || "CONTAINS" || "EXACT" || "RELEVANCE",
  *     },
  *   },
  * };

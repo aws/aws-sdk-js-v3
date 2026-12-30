@@ -74,7 +74,7 @@ export interface SearchDataTablesCommandOutput extends SearchDataTablesResponse,
  *         StringCondition: { // StringCondition
  *           FieldName: "STRING_VALUE",
  *           Value: "STRING_VALUE",
- *           ComparisonType: "STARTS_WITH" || "CONTAINS" || "EXACT",
+ *           ComparisonType: "STARTS_WITH" || "CONTAINS" || "EXACT" || "RELEVANCE",
  *         },
  *       },
  *     ],
@@ -84,7 +84,7 @@ export interface SearchDataTablesCommandOutput extends SearchDataTablesResponse,
  *     StringCondition: {
  *       FieldName: "STRING_VALUE",
  *       Value: "STRING_VALUE",
- *       ComparisonType: "STARTS_WITH" || "CONTAINS" || "EXACT",
+ *       ComparisonType: "STARTS_WITH" || "CONTAINS" || "EXACT" || "RELEVANCE",
  *     },
  *   },
  * };

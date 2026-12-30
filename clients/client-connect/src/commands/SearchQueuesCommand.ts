@@ -69,7 +69,7 @@ export interface SearchQueuesCommandOutput extends SearchQueuesResponse, __Metad
  *         StringCondition: { // StringCondition
  *           FieldName: "STRING_VALUE",
  *           Value: "STRING_VALUE",
- *           ComparisonType: "STARTS_WITH" || "CONTAINS" || "EXACT",
+ *           ComparisonType: "STARTS_WITH" || "CONTAINS" || "EXACT" || "RELEVANCE",
  *         },
  *         QueueTypeCondition: "STANDARD",
  *       },
@@ -80,7 +80,7 @@ export interface SearchQueuesCommandOutput extends SearchQueuesResponse, __Metad
  *     StringCondition: {
  *       FieldName: "STRING_VALUE",
  *       Value: "STRING_VALUE",
- *       ComparisonType: "STARTS_WITH" || "CONTAINS" || "EXACT",
+ *       ComparisonType: "STARTS_WITH" || "CONTAINS" || "EXACT" || "RELEVANCE",
  *     },
  *     QueueTypeCondition: "STANDARD",
  *   },

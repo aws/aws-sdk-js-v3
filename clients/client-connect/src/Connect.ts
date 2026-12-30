@@ -1518,6 +1518,11 @@ import {
   SearchSecurityProfilesCommand,
 } from "./commands/SearchSecurityProfilesCommand";
 import {
+  type SearchTaskTemplatesCommandInput,
+  type SearchTaskTemplatesCommandOutput,
+  SearchTaskTemplatesCommand,
+} from "./commands/SearchTaskTemplatesCommand";
+import {
   type SearchTestCasesCommandInput,
   type SearchTestCasesCommandOutput,
   SearchTestCasesCommand,
@@ -2183,6 +2188,7 @@ import { paginateSearchResourceTags } from "./pagination/SearchResourceTagsPagin
 import { paginateSearchRoutingProfiles } from "./pagination/SearchRoutingProfilesPaginator";
 import { paginateSearchRules } from "./pagination/SearchRulesPaginator";
 import { paginateSearchSecurityProfiles } from "./pagination/SearchSecurityProfilesPaginator";
+import { paginateSearchTaskTemplates } from "./pagination/SearchTaskTemplatesPaginator";
 import { paginateSearchTestCases } from "./pagination/SearchTestCasesPaginator";
 import { paginateSearchUserHierarchyGroups } from "./pagination/SearchUserHierarchyGroupsPaginator";
 import { paginateSearchUsers } from "./pagination/SearchUsersPaginator";
@@ -2497,6 +2503,7 @@ const commands = {
   SearchRoutingProfilesCommand,
   SearchRulesCommand,
   SearchSecurityProfilesCommand,
+  SearchTaskTemplatesCommand,
   SearchTestCasesCommand,
   SearchUserHierarchyGroupsCommand,
   SearchUsersCommand,
@@ -2704,6 +2711,7 @@ const paginators = {
   paginateSearchRoutingProfiles,
   paginateSearchRules,
   paginateSearchSecurityProfiles,
+  paginateSearchTaskTemplates,
   paginateSearchTestCases,
   paginateSearchUserHierarchyGroups,
   paginateSearchUsers,
@@ -7910,6 +7918,23 @@ export interface Connect {
   ): void;
 
   /**
+   * @see {@link SearchTaskTemplatesCommand}
+   */
+  searchTaskTemplates(
+    args: SearchTaskTemplatesCommandInput,
+    options?: ConnectRequestOptions
+  ): Promise<SearchTaskTemplatesCommandOutput>;
+  searchTaskTemplates(
+    args: SearchTaskTemplatesCommandInput,
+    cb: (err: any, data?: SearchTaskTemplatesCommandOutput) => void
+  ): void;
+  searchTaskTemplates(
+    args: SearchTaskTemplatesCommandInput,
+    options: ConnectRequestOptions,
+    cb: (err: any, data?: SearchTaskTemplatesCommandOutput) => void
+  ): void;
+
+  /**
    * @see {@link SearchTestCasesCommand}
    */
   searchTestCases(
@@ -10849,6 +10874,17 @@ export interface Connect {
     args: SearchSecurityProfilesCommandInput,
     paginationConfig?: Omit<PaginationConfiguration, "client">
   ): ItemsPaginator<SearchSecurityProfilesCommandOutput, NonNullable<SearchSecurityProfilesCommandOutput["SecurityProfiles"]>[number]>;
+
+  /**
+   * @see {@link SearchTaskTemplatesCommand}
+   * @param args - command input.
+   * @param paginationConfig - optional pagination config.
+   * @returns AsyncIterable of {@link SearchTaskTemplatesCommandOutput}.
+   */
+  paginateSearchTaskTemplates(
+    args: SearchTaskTemplatesCommandInput,
+    paginationConfig?: Omit<PaginationConfiguration, "client">
+  ): ItemsPaginator<SearchTaskTemplatesCommandOutput, NonNullable<SearchTaskTemplatesCommandOutput["TaskTemplates"]>[number]>;
 
   /**
    * @see {@link SearchTestCasesCommand}

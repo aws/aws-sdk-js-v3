@@ -70,7 +70,7 @@ export interface SearchMetricsCommandOutput extends SearchMetricsResponse, __Met
  *         StringCondition: { // StringCondition
  *           FieldName: "STRING_VALUE",
  *           Value: "STRING_VALUE",
- *           ComparisonType: "STARTS_WITH" || "CONTAINS" || "EXACT",
+ *           ComparisonType: "STARTS_WITH" || "CONTAINS" || "EXACT" || "RELEVANCE",
  *         },
  *         BooleanCondition: { // BooleanCondition
  *           FieldName: "STRING_VALUE",
@@ -90,7 +90,7 @@ export interface SearchMetricsCommandOutput extends SearchMetricsResponse, __Met
  *     StringCondition: {
  *       FieldName: "STRING_VALUE",
  *       Value: "STRING_VALUE",
- *       ComparisonType: "STARTS_WITH" || "CONTAINS" || "EXACT",
+ *       ComparisonType: "STARTS_WITH" || "CONTAINS" || "EXACT" || "RELEVANCE",
  *     },
  *     BooleanCondition: {
  *       FieldName: "STRING_VALUE",

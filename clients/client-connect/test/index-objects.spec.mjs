@@ -1759,6 +1759,7 @@ import {
   paginateSearchRoutingProfiles,
   paginateSearchRules,
   paginateSearchSecurityProfiles,
+  paginateSearchTaskTemplates,
   paginateSearchTestCases,
   paginateSearchUserHierarchyGroups,
   paginateSearchUsers,
@@ -2074,6 +2075,10 @@ import {
   SearchSecurityProfilesCommand,
   SearchSecurityProfilesRequest$,
   SearchSecurityProfilesResponse$,
+  SearchTaskTemplates$,
+  SearchTaskTemplatesCommand,
+  SearchTaskTemplatesRequest$,
+  SearchTaskTemplatesResponse$,
   SearchTestCases$,
   SearchTestCasesCommand,
   SearchTestCasesRequest$,
@@ -2268,6 +2273,8 @@ import {
   TargetListType,
   TaskActionDefinition$,
   TaskAttachment$,
+  TaskTemplateAttributeAndCondition$,
+  TaskTemplateAttributeFilter$,
   TaskTemplateConstraints$,
   TaskTemplateContactHooks$,
   TaskTemplateDefaultFieldValue$,
@@ -2277,6 +2284,9 @@ import {
   TaskTemplateFieldType,
   TaskTemplateInfoV2$,
   TaskTemplateMetadata$,
+  TaskTemplateSearchCriteria$,
+  TaskTemplateSearchFilter$,
+  TaskTemplateSearchSummary$,
   TaskTemplateStatus,
   TelephonyConfig$,
   TemplateAttributes$,
@@ -3276,6 +3286,8 @@ assert(typeof SearchRulesCommand === "function");
 assert(typeof SearchRules$ === "object");
 assert(typeof SearchSecurityProfilesCommand === "function");
 assert(typeof SearchSecurityProfiles$ === "object");
+assert(typeof SearchTaskTemplatesCommand === "function");
+assert(typeof SearchTaskTemplates$ === "object");
 assert(typeof SearchTestCasesCommand === "function");
 assert(typeof SearchTestCases$ === "object");
 assert(typeof SearchUserHierarchyGroupsCommand === "function");
@@ -4616,6 +4628,8 @@ assert(typeof SearchRulesRequest$ === "object");
 assert(typeof SearchRulesResponse$ === "object");
 assert(typeof SearchSecurityProfilesRequest$ === "object");
 assert(typeof SearchSecurityProfilesResponse$ === "object");
+assert(typeof SearchTaskTemplatesRequest$ === "object");
+assert(typeof SearchTaskTemplatesResponse$ === "object");
 assert(typeof SearchTestCasesRequest$ === "object");
 assert(typeof SearchTestCasesResponse$ === "object");
 assert(typeof SearchUserHierarchyGroupsRequest$ === "object");
@@ -4722,6 +4736,8 @@ assert(typeof TagSearchCondition$ === "object");
 assert(typeof TagSet$ === "object");
 assert(typeof TaskActionDefinition$ === "object");
 assert(typeof TaskAttachment$ === "object");
+assert(typeof TaskTemplateAttributeAndCondition$ === "object");
+assert(typeof TaskTemplateAttributeFilter$ === "object");
 assert(typeof TaskTemplateConstraints$ === "object");
 assert(typeof TaskTemplateContactHooks$ === "object");
 assert(typeof TaskTemplateDefaultFieldValue$ === "object");
@@ -4730,6 +4746,9 @@ assert(typeof TaskTemplateField$ === "object");
 assert(typeof TaskTemplateFieldIdentifier$ === "object");
 assert(typeof TaskTemplateInfoV2$ === "object");
 assert(typeof TaskTemplateMetadata$ === "object");
+assert(typeof TaskTemplateSearchCriteria$ === "object");
+assert(typeof TaskTemplateSearchFilter$ === "object");
+assert(typeof TaskTemplateSearchSummary$ === "object");
 assert(typeof TelephonyConfig$ === "object");
 assert(typeof TemplateAttributes$ === "object");
 assert(typeof TemplatedMessageConfig$ === "object");
@@ -5322,6 +5341,7 @@ assert(typeof paginateSearchResourceTags === "function");
 assert(typeof paginateSearchRoutingProfiles === "function");
 assert(typeof paginateSearchRules === "function");
 assert(typeof paginateSearchSecurityProfiles === "function");
+assert(typeof paginateSearchTaskTemplates === "function");
 assert(typeof paginateSearchTestCases === "function");
 assert(typeof paginateSearchUserHierarchyGroups === "function");
 assert(typeof paginateSearchUsers === "function");

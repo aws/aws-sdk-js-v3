@@ -2727,6 +2727,9 @@ const _STCRt = "StartTaskContactRequest";
 const _STCRta = "StartTaskContactResponse";
 const _STCt = "StartTaskContact";
 const _STL = "SearchTextList";
+const _STT = "SearchTaskTemplates";
+const _STTR = "SearchTaskTemplatesRequest";
+const _STTRe = "SearchTaskTemplatesResponse";
 const _STc = "ScheduledTimestamp";
 const _STch = "ScheduledTime";
 const _STco = "ScoreThresholds";
@@ -2882,6 +2885,9 @@ const _TSM = "TargetSlaMinutes";
 const _TSa = "TagSet";
 const _TSr = "TranscriptSegment";
 const _TT = "TemplateType";
+const _TTAAC = "TaskTemplateAttributeAndCondition";
+const _TTAF = "TaskTemplateAttributeFilter";
+const _TTAOCL = "TaskTemplateAttributeOrConditionList";
 const _TTC = "TaskTemplateConstraints";
 const _TTCH = "TaskTemplateContactHooks";
 const _TTD = "TaskTemplateDefaults";
@@ -2895,6 +2901,11 @@ const _TTIV = "TaskTemplateInfoV2";
 const _TTIa = "TaskTemplateId";
 const _TTL = "TaskTemplateList";
 const _TTM = "TaskTemplateMetadata";
+const _TTSC = "TaskTemplateSearchCriteria";
+const _TTSCL = "TaskTemplateSearchConditionList";
+const _TTSF = "TaskTemplateSearchFilter";
+const _TTSS = "TaskTemplateSearchSummary";
+const _TTSSL = "TaskTemplateSearchSummaryList";
 const _TTa = "TaskTemplates";
 const _TTi = "TimerType";
 const _TTr = "TranscriptType";
@@ -5012,8 +5023,8 @@ export var CreateSecurityProfileResponse$: StaticStructureSchema = [3, n0, _CSPR
 ];
 export var CreateTaskTemplateRequest$: StaticStructureSchema = [3, n0, _CTTR,
   0,
-  [_II, _N, _Fie, _D, _CFI, _SAFI, _CH, _Cons, _Def, _St, _CTl],
-  [[0, 1], 0, () => TaskTemplateFields, 0, 0, 0, () => TaskTemplateContactHooks$, () => TaskTemplateConstraints$, () => TaskTemplateDefaults$, 0, [0, 4]], 3
+  [_II, _N, _Fie, _D, _CFI, _SAFI, _CH, _Cons, _Def, _St, _CTl, _Ta],
+  [[0, 1], 0, () => TaskTemplateFields, 0, 0, 0, () => TaskTemplateContactHooks$, () => TaskTemplateConstraints$, () => TaskTemplateDefaults$, 0, [0, 4], 128 | 0], 3
 ];
 export var CreateTaskTemplateResponse$: StaticStructureSchema = [3, n0, _CTTRr,
   0,
@@ -9055,6 +9066,16 @@ export var SearchSecurityProfilesResponse$: StaticStructureSchema = [3, n0, _SSP
   [_SP, _NT, _ATC],
   [() => SecurityProfilesSearchSummaryList, 0, 1]
 ];
+export var SearchTaskTemplatesRequest$: StaticStructureSchema = [3, n0, _STTR,
+  0,
+  [_II, _NT, _MR, _SF, _SCea],
+  [0, 0, 1, () => TaskTemplateSearchFilter$, () => TaskTemplateSearchCriteria$], 1
+];
+export var SearchTaskTemplatesResponse$: StaticStructureSchema = [3, n0, _STTRe,
+  0,
+  [_TTa, _NT, _ATC],
+  [() => TaskTemplateSearchSummaryList, 0, 1], 1
+];
 export var SearchTestCasesRequest$: StaticStructureSchema = [3, n0, _STCR,
   0,
   [_II, _NT, _MR, _SF, _SCea],
@@ -9580,6 +9601,16 @@ export var TaskAttachment$: StaticStructureSchema = [3, n0, _TAas,
   [_FN, _SUr],
   [0, 0], 2
 ];
+export var TaskTemplateAttributeAndCondition$: StaticStructureSchema = [3, n0, _TTAAC,
+  0,
+  [_TCa],
+  [() => TagAndConditionList]
+];
+export var TaskTemplateAttributeFilter$: StaticStructureSchema = [3, n0, _TTAF,
+  0,
+  [_OC, _ACnd, _TC],
+  [() => TaskTemplateAttributeOrConditionList, () => TaskTemplateAttributeAndCondition$, () => TagCondition$]
+];
 export var TaskTemplateConstraints$: StaticStructureSchema = [3, n0, _TTC,
   0,
   [_RFe, _ROF, _IF],
@@ -9619,6 +9650,21 @@ export var TaskTemplateMetadata$: StaticStructureSchema = [3, n0, _TTM,
   0,
   [_I, _A, _N, _D, _St, _LMT, _CT],
   [0, 0, 0, 0, 0, 4, 4]
+];
+export var TaskTemplateSearchCriteria$: StaticStructureSchema = [3, n0, _TTSC,
+  0,
+  [_OC, _ACn, _SC],
+  [() => TaskTemplateSearchConditionList, () => TaskTemplateSearchConditionList, () => StringCondition$]
+];
+export var TaskTemplateSearchFilter$: StaticStructureSchema = [3, n0, _TTSF,
+  0,
+  [_AFt, _TTAF],
+  [() => ControlPlaneAttributeFilter$, () => TaskTemplateAttributeFilter$]
+];
+export var TaskTemplateSearchSummary$: StaticStructureSchema = [3, n0, _TTSS,
+  0,
+  [_I, _A, _N, _II, _D, _St, _CFI, _SAFI, _Fie, _Ta, _LMT, _CT],
+  [0, 0, 0, 0, 0, 0, 0, 0, () => TaskTemplateFields, 128 | 0, 4, 4], 3
 ];
 export var TelephonyConfig$: StaticStructureSchema = [3, n0, _TCel,
   0,
@@ -11473,6 +11519,9 @@ var TagsList: StaticListSchema = [1, n0, _TLa,
 var TaskAttachments: StaticListSchema = [1, n0, _TAask,
   8, () => TaskAttachment$
 ];
+var TaskTemplateAttributeOrConditionList: StaticListSchema = [1, n0, _TTAOCL,
+  0, () => TaskTemplateAttributeAndCondition$
+];
 var TaskTemplateDefaultFieldValueList: StaticListSchema = [1, n0, _TTDFVL,
   0, () => TaskTemplateDefaultFieldValue$
 ];
@@ -11481,6 +11530,12 @@ var TaskTemplateFields: StaticListSchema = [1, n0, _TTFa,
 ];
 var TaskTemplateList: StaticListSchema = [1, n0, _TTL,
   0, () => TaskTemplateMetadata$
+];
+var TaskTemplateSearchConditionList: StaticListSchema = [1, n0, _TTSCL,
+  0, () => TaskTemplateSearchCriteria$
+];
+var TaskTemplateSearchSummaryList: StaticListSchema = [1, n0, _TTSSL,
+  0, () => TaskTemplateSearchSummary$
 ];
 var TestCaseExecutionList: StaticListSchema = [1, n0, _TCEL,
   0, () => TestCaseExecution$
@@ -12659,6 +12714,9 @@ export var SearchRules$: StaticOperationSchema = [9, n0, _SRea,
 ];
 export var SearchSecurityProfiles$: StaticOperationSchema = [9, n0, _SSP,
   { [_h]: ["POST", "/search-security-profiles", 200] }, () => SearchSecurityProfilesRequest$, () => SearchSecurityProfilesResponse$
+];
+export var SearchTaskTemplates$: StaticOperationSchema = [9, n0, _STT,
+  { [_h]: ["POST", "/search-task-templates", 200] }, () => SearchTaskTemplatesRequest$, () => SearchTaskTemplatesResponse$
 ];
 export var SearchTestCases$: StaticOperationSchema = [9, n0, _STC,
   { [_h]: ["POST", "/search-test-cases", 200] }, () => SearchTestCasesRequest$, () => SearchTestCasesResponse$

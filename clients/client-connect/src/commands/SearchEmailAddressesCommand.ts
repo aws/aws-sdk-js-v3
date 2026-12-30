@@ -50,7 +50,7 @@ export interface SearchEmailAddressesCommandOutput extends SearchEmailAddressesR
  *         StringCondition: { // StringCondition
  *           FieldName: "STRING_VALUE",
  *           Value: "STRING_VALUE",
- *           ComparisonType: "STARTS_WITH" || "CONTAINS" || "EXACT",
+ *           ComparisonType: "STARTS_WITH" || "CONTAINS" || "EXACT" || "RELEVANCE",
  *         },
  *       },
  *     ],
@@ -60,7 +60,7 @@ export interface SearchEmailAddressesCommandOutput extends SearchEmailAddressesR
  *     StringCondition: {
  *       FieldName: "STRING_VALUE",
  *       Value: "STRING_VALUE",
- *       ComparisonType: "STARTS_WITH" || "CONTAINS" || "EXACT",
+ *       ComparisonType: "STARTS_WITH" || "CONTAINS" || "EXACT" || "RELEVANCE",
  *     },
  *   },
  *   SearchFilter: { // EmailAddressSearchFilter

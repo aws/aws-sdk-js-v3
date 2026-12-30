@@ -91,7 +91,7 @@ export interface SearchUsersCommandOutput extends SearchUsersResponse, __Metadat
  *         StringCondition: { // StringCondition
  *           FieldName: "STRING_VALUE",
  *           Value: "STRING_VALUE",
- *           ComparisonType: "STARTS_WITH" || "CONTAINS" || "EXACT",
+ *           ComparisonType: "STARTS_WITH" || "CONTAINS" || "EXACT" || "RELEVANCE",
  *         },
  *         ListCondition: { // ListCondition
  *           TargetListType: "PROFICIENCIES",
@@ -100,7 +100,7 @@ export interface SearchUsersCommandOutput extends SearchUsersResponse, __Metadat
  *               StringCondition: {
  *                 FieldName: "STRING_VALUE",
  *                 Value: "STRING_VALUE",
- *                 ComparisonType: "STARTS_WITH" || "CONTAINS" || "EXACT",
+ *                 ComparisonType: "STARTS_WITH" || "CONTAINS" || "EXACT" || "RELEVANCE",
  *               },
  *               NumberCondition: { // NumberCondition
  *                 FieldName: "STRING_VALUE",

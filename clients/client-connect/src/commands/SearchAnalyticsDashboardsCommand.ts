@@ -69,7 +69,7 @@ export interface SearchAnalyticsDashboardsCommandOutput extends SearchAnalyticsD
  *         StringCondition: { // StringCondition
  *           FieldName: "STRING_VALUE",
  *           Value: "STRING_VALUE",
- *           ComparisonType: "STARTS_WITH" || "CONTAINS" || "EXACT",
+ *           ComparisonType: "STARTS_WITH" || "CONTAINS" || "EXACT" || "RELEVANCE",
  *         },
  *         DateTimeCondition: { // DateTimeCondition
  *           FieldName: "STRING_VALUE",
@@ -85,7 +85,7 @@ export interface SearchAnalyticsDashboardsCommandOutput extends SearchAnalyticsD
  *     StringCondition: {
  *       FieldName: "STRING_VALUE",
  *       Value: "STRING_VALUE",
- *       ComparisonType: "STARTS_WITH" || "CONTAINS" || "EXACT",
+ *       ComparisonType: "STARTS_WITH" || "CONTAINS" || "EXACT" || "RELEVANCE",
  *     },
  *     DateTimeCondition: {
  *       FieldName: "STRING_VALUE",

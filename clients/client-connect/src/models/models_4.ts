@@ -1,6 +1,7 @@
 // smithy-typescript generated code
 import type {
   AgentAvailabilityTimer,
+  AgentStatusState,
   AnalyticsDashboardStatus,
   AnalyticsDashboardType,
   AnalyticsWidgetStatus,
@@ -192,6 +193,7 @@ import type {
   RulesSearchFilter,
   SecurityProfilesSearchFilter,
   TaskAttachment,
+  TaskTemplateSearchFilter,
   TemplatedMessageConfig,
   TestCaseSearchFilter,
   UserHierarchyGroupSearchFilter,
@@ -200,6 +202,117 @@ import type {
   WorkspaceAssociationSearchFilter,
   WorkspaceSearchFilter,
 } from "./models_3";
+
+/**
+ * @public
+ */
+export interface UntagContactRequest {
+  /**
+   * The identifier of the contact in this instance of Connect Customer.
+   *
+   * @public
+   */
+  ContactId: string | undefined;
+
+  /**
+   * The identifier of the Connect Customer instance. You can [find the instance
+   * ID](https://docs.aws.amazon.com/connect/latest/adminguide/find-instance-arn.html) in the Amazon Resource Name (ARN) of the instance.
+   *
+   * @public
+   */
+  InstanceId: string | undefined;
+
+  /**
+   * A list of tag keys. Existing tags on the contact whose keys are members of this list will be removed.
+   *
+   * @public
+   */
+  TagKeys: string[] | undefined;
+}
+
+/**
+ * @public
+ */
+export interface UntagContactResponse {}
+
+/**
+ * @public
+ */
+export interface UntagResourceRequest {
+  /**
+   * The Amazon Resource Name (ARN) of the resource.
+   *
+   * @public
+   */
+  resourceArn: string | undefined;
+
+  /**
+   * The tag keys.
+   *
+   * @public
+   */
+  tagKeys: string[] | undefined;
+}
+
+/**
+ * @public
+ */
+export interface UpdateAgentStatusRequest {
+  /**
+   * The identifier of the Connect Customer instance. You can [find the instance
+   * ID](https://docs.aws.amazon.com/connect/latest/adminguide/find-instance-arn.html) in the Amazon Resource Name (ARN) of the instance.
+   *
+   * @public
+   */
+  InstanceId: string | undefined;
+
+  /**
+   * The identifier of the agent status.
+   *
+   * @public
+   */
+  AgentStatusId: string | undefined;
+
+  /**
+   * The name of the agent status.
+   *
+   * @public
+   */
+  Name?: string | undefined;
+
+  /**
+   * The description of the agent status.
+   *
+   * @public
+   */
+  Description?: string | undefined;
+
+  /**
+   * The state of the agent status.
+   *
+   * @public
+   */
+  State?: AgentStatusState | undefined;
+
+  /**
+   * The display order of the agent status.
+   *
+   * @public
+   */
+  DisplayOrder?: number | undefined;
+
+  /**
+   * A number indicating the reset order of the agent status.
+   *
+   * @public
+   */
+  ResetOrderNumber?: boolean | undefined;
+}
+
+/**
+ * @public
+ */
+export interface UpdateAnalyticsDashboardContentResponse {}
 
 /**
  * @public
@@ -4720,6 +4833,34 @@ export interface SingleSelectQuestionAutomationRule {
 }
 
 /**
+ * The search criteria to be used to return task templates.
+ *
+ * @public
+ */
+export interface TaskTemplateSearchCriteria {
+  /**
+   * A list of conditions which would be applied together with an `OR` condition.
+   *
+   * @public
+   */
+  OrConditions?: TaskTemplateSearchCriteria[] | undefined;
+
+  /**
+   * A list of conditions which would be applied together with an `AND` condition.
+   *
+   * @public
+   */
+  AndConditions?: TaskTemplateSearchCriteria[] | undefined;
+
+  /**
+   * A leaf node condition which can be used to specify a string condition.
+   *
+   * @public
+   */
+  StringCondition?: StringCondition | undefined;
+}
+
+/**
  * The search criteria to be used to return test cases.
  *
  * @public
@@ -5899,6 +6040,55 @@ export interface SearchSecurityProfilesRequest {
    * @public
    */
   SearchFilter?: SecurityProfilesSearchFilter | undefined;
+}
+
+/**
+ * @public
+ */
+export interface SearchTaskTemplatesRequest {
+  /**
+   * The identifier of the Connect Customer instance. You can [find the instance
+   * ID](https://docs.aws.amazon.com/connect/latest/adminguide/find-instance-arn.html) in the Amazon Resource Name (ARN) of the instance.
+   *
+   * @public
+   */
+  InstanceId: string | undefined;
+
+  /**
+   * The token for the next set of results. Use the value returned in the previous response in the next request to retrieve the next set of
+   * results.
+   *
+   * @public
+   */
+  NextToken?: string | undefined;
+
+  /**
+   * The maximum number of results to return per page.
+   *
+   * @public
+   */
+  MaxResults?: number | undefined;
+
+  /**
+   * Filters to be applied to search results.
+   *
+   * @public
+   */
+  SearchFilter?: TaskTemplateSearchFilter | undefined;
+
+  /**
+   * The search criteria to be used to return task templates. Supports STARTS_WITH, CONTAINS, EXACT, and RELEVANCE comparison types.
+   *
+   * > **Note:** The `name` and `description` fields support "contains" queries with a minimum of 2 characters and a maximum of 25
+   * > characters. Any queries with character lengths outside of this range will throw invalid results.
+   *
+   * The `RELEVANCE` comparison type cannot find words that are not separated by a supported delimiter. Supported delimiters include space,
+   * tab, newline, hyphen, forward slash, and backslash. They also include pipe, parentheses, brackets, and curly braces. Other supported
+   * delimiters are `<`, `>`, `"`, `!`, `?`, `#`, `@`, `&`, `*`, `+`, `=`, `%`, `^`, `~`, comma, and semicolon.
+   *
+   * @public
+   */
+  SearchCriteria?: TaskTemplateSearchCriteria | undefined;
 }
 
 /**

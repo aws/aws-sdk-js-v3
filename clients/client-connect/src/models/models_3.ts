@@ -1,6 +1,5 @@
 // smithy-typescript generated code
 import type {
-  AgentStatusState,
   AiUseCase,
   AnalyticsMode,
   AutoEvaluationStatus,
@@ -114,6 +113,7 @@ import type {
   QuickConnect,
   RoutingProfile,
   RuleTriggerEventSource,
+  TaskTemplateField,
   TestCase,
   UserPhoneConfig,
   View,
@@ -5425,6 +5425,203 @@ export interface SearchSecurityProfilesResponse {
 }
 
 /**
+ * A list of conditions which would be applied together with an `AND` condition.
+ *
+ * @public
+ */
+export interface TaskTemplateAttributeAndCondition {
+  /**
+   * A leaf node condition which can be used to specify a tag condition.
+   *
+   * @public
+   */
+  TagConditions?: TagCondition[] | undefined;
+}
+
+/**
+ * An object that can be used to specify Tag conditions inside the `SearchFilter`. This accepts an `OR` of `AND` input, expressed as a
+ * list of lists, where:
+ *
+ * - The top level list specifies conditions that need to be applied with `OR` operator.
+ * - The inner list specifies conditions that need to be applied with `AND` operator.
+ *
+ * @public
+ */
+export interface TaskTemplateAttributeFilter {
+  /**
+   * A list of conditions which would be applied together with an `OR` condition.
+   *
+   * @public
+   */
+  OrConditions?: TaskTemplateAttributeAndCondition[] | undefined;
+
+  /**
+   * A list of conditions which would be applied together with an `AND` condition.
+   *
+   * @public
+   */
+  AndCondition?: TaskTemplateAttributeAndCondition | undefined;
+
+  /**
+   * A leaf node condition which can be used to specify a tag condition, for example, `HAVE BPO = 123`.
+   *
+   * @public
+   */
+  TagCondition?: TagCondition | undefined;
+}
+
+/**
+ * Filters to be applied to search results.
+ *
+ * @public
+ */
+export interface TaskTemplateSearchFilter {
+  /**
+   * An object that can be used to specify Tag conditions inside the `SearchFilter`. This accepts an `OR` or `AND` (List of List) input
+   * where:
+   *
+   * - The top level list specifies conditions that need to be applied with `OR` operator.
+   * - The inner list specifies conditions that need to be applied with `AND` operator.
+   *
+   * @public
+   */
+  AttributeFilter?: ControlPlaneAttributeFilter | undefined;
+
+  /**
+   * An object that can be used to specify Tag conditions inside the `SearchFilter`.
+   *
+   * This accepts an `OR` of `AND` input, expressed as a list of lists, where:
+   *
+   * - The top level list specifies conditions that need to be applied with `OR` operator.
+   * - The inner list specifies conditions that need to be applied with `AND` operator.
+   *
+   * > **Note:** Only one of `AttributeFilter` or `TaskTemplateAttributeFilter` can be specified in the `SearchFilter`. A combination of
+   * > both is not supported.
+   *
+   * @public
+   */
+  TaskTemplateAttributeFilter?: TaskTemplateAttributeFilter | undefined;
+}
+
+/**
+ * Contains summary information about the task template.
+ *
+ * @public
+ */
+export interface TaskTemplateSearchSummary {
+  /**
+   * A unique identifier for the task template.
+   *
+   * @public
+   */
+  Id: string | undefined;
+
+  /**
+   * The Amazon Resource Name (ARN) of the task template.
+   *
+   * @public
+   */
+  Arn: string | undefined;
+
+  /**
+   * The identifier of the Connect Customer instance.
+   *
+   * @public
+   */
+  InstanceId?: string | undefined;
+
+  /**
+   * The name of the task template.
+   *
+   * @public
+   */
+  Name: string | undefined;
+
+  /**
+   * The description of the task template.
+   *
+   * @public
+   */
+  Description?: string | undefined;
+
+  /**
+   * Marks a template as `ACTIVE` or `INACTIVE` for a task to refer to it. Tasks can only be created from `ACTIVE` templates. If a template
+   * is marked as `INACTIVE`, then a task that refers to this template cannot be created.
+   *
+   * @public
+   */
+  Status?: TaskTemplateStatus | undefined;
+
+  /**
+   * The identifier of the flow that runs by default when a task is created by referencing this template.
+   *
+   * @public
+   */
+  ContactFlowId?: string | undefined;
+
+  /**
+   * The ContactFlowId for the flow that will be run if this template is used to create a self-assigned task.
+   *
+   * @public
+   */
+  SelfAssignFlowId?: string | undefined;
+
+  /**
+   * Fields that are part of the template.
+   *
+   * @public
+   */
+  Fields?: TaskTemplateField[] | undefined;
+
+  /**
+   * The tags used to organize, track, or control access for this resource.
+   *
+   * @public
+   */
+  Tags?: Record<string, string> | undefined;
+
+  /**
+   * The timestamp when the task template was last modified.
+   *
+   * @public
+   */
+  LastModifiedTime?: Date | undefined;
+
+  /**
+   * The timestamp when the task template was created.
+   *
+   * @public
+   */
+  CreatedTime?: Date | undefined;
+}
+
+/**
+ * @public
+ */
+export interface SearchTaskTemplatesResponse {
+  /**
+   * Information about the task templates.
+   *
+   * @public
+   */
+  TaskTemplates: TaskTemplateSearchSummary[] | undefined;
+
+  /**
+   * If there are additional results, this is the token for the next set of results.
+   *
+   * @public
+   */
+  NextToken?: string | undefined;
+
+  /**
+   * The total number of task templates which matched your search query.
+   *
+   * @public
+   */
+  ApproximateTotalCount?: number | undefined;
+}
+
+/**
  * Filters to be applied to search results.
  *
  * @public
@@ -8862,114 +9059,3 @@ export interface TransferContactResponse {
    */
   ContactArn?: string | undefined;
 }
-
-/**
- * @public
- */
-export interface UntagContactRequest {
-  /**
-   * The identifier of the contact in this instance of Connect Customer.
-   *
-   * @public
-   */
-  ContactId: string | undefined;
-
-  /**
-   * The identifier of the Connect Customer instance. You can [find the instance
-   * ID](https://docs.aws.amazon.com/connect/latest/adminguide/find-instance-arn.html) in the Amazon Resource Name (ARN) of the instance.
-   *
-   * @public
-   */
-  InstanceId: string | undefined;
-
-  /**
-   * A list of tag keys. Existing tags on the contact whose keys are members of this list will be removed.
-   *
-   * @public
-   */
-  TagKeys: string[] | undefined;
-}
-
-/**
- * @public
- */
-export interface UntagContactResponse {}
-
-/**
- * @public
- */
-export interface UntagResourceRequest {
-  /**
-   * The Amazon Resource Name (ARN) of the resource.
-   *
-   * @public
-   */
-  resourceArn: string | undefined;
-
-  /**
-   * The tag keys.
-   *
-   * @public
-   */
-  tagKeys: string[] | undefined;
-}
-
-/**
- * @public
- */
-export interface UpdateAgentStatusRequest {
-  /**
-   * The identifier of the Connect Customer instance. You can [find the instance
-   * ID](https://docs.aws.amazon.com/connect/latest/adminguide/find-instance-arn.html) in the Amazon Resource Name (ARN) of the instance.
-   *
-   * @public
-   */
-  InstanceId: string | undefined;
-
-  /**
-   * The identifier of the agent status.
-   *
-   * @public
-   */
-  AgentStatusId: string | undefined;
-
-  /**
-   * The name of the agent status.
-   *
-   * @public
-   */
-  Name?: string | undefined;
-
-  /**
-   * The description of the agent status.
-   *
-   * @public
-   */
-  Description?: string | undefined;
-
-  /**
-   * The state of the agent status.
-   *
-   * @public
-   */
-  State?: AgentStatusState | undefined;
-
-  /**
-   * The display order of the agent status.
-   *
-   * @public
-   */
-  DisplayOrder?: number | undefined;
-
-  /**
-   * A number indicating the reset order of the agent status.
-   *
-   * @public
-   */
-  ResetOrderNumber?: boolean | undefined;
-}
-
-/**
- * @public
- */
-export interface UpdateAnalyticsDashboardContentResponse {}

@@ -232,6 +232,7 @@ export type AgentStatusType = (typeof AgentStatusType)[keyof typeof AgentStatusT
 export const StringComparisonType = {
   CONTAINS: "CONTAINS",
   EXACT: "EXACT",
+  RELEVANCE: "RELEVANCE",
   STARTS_WITH: "STARTS_WITH",
 } as const;
 /**

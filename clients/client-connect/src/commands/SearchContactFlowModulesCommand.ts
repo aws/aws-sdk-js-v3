@@ -69,7 +69,7 @@ export interface SearchContactFlowModulesCommandOutput extends SearchContactFlow
  *         StringCondition: { // StringCondition
  *           FieldName: "STRING_VALUE",
  *           Value: "STRING_VALUE",
- *           ComparisonType: "STARTS_WITH" || "CONTAINS" || "EXACT",
+ *           ComparisonType: "STARTS_WITH" || "CONTAINS" || "EXACT" || "RELEVANCE",
  *         },
  *         StateCondition: "ACTIVE" || "ARCHIVED",
  *         StatusCondition: "PUBLISHED" || "SAVED",
@@ -81,7 +81,7 @@ export interface SearchContactFlowModulesCommandOutput extends SearchContactFlow
  *     StringCondition: {
  *       FieldName: "STRING_VALUE",
  *       Value: "STRING_VALUE",
- *       ComparisonType: "STARTS_WITH" || "CONTAINS" || "EXACT",
+ *       ComparisonType: "STARTS_WITH" || "CONTAINS" || "EXACT" || "RELEVANCE",
  *     },
  *     StateCondition: "ACTIVE" || "ARCHIVED",
  *     StatusCondition: "PUBLISHED" || "SAVED",

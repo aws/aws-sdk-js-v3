@@ -89,6 +89,9 @@ export interface CreateTaskTemplateCommandOutput extends CreateTaskTemplateRespo
  *     },
  *   ],
  *   ClientToken: "STRING_VALUE",
+ *   Tags: { // TagMap
+ *     "<keys>": "STRING_VALUE",
+ *   },
  * };
  * const command = new CreateTaskTemplateCommand(input);
  * const response = await client.send(command);

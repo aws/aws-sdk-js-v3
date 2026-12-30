@@ -69,7 +69,7 @@ export interface SearchHoursOfOperationOverridesCommandOutput extends SearchHour
  *         StringCondition: { // StringCondition
  *           FieldName: "STRING_VALUE",
  *           Value: "STRING_VALUE",
- *           ComparisonType: "STARTS_WITH" || "CONTAINS" || "EXACT",
+ *           ComparisonType: "STARTS_WITH" || "CONTAINS" || "EXACT" || "RELEVANCE",
  *         },
  *         DateCondition: { // DateCondition
  *           FieldName: "STRING_VALUE",
@@ -84,7 +84,7 @@ export interface SearchHoursOfOperationOverridesCommandOutput extends SearchHour
  *     StringCondition: {
  *       FieldName: "STRING_VALUE",
  *       Value: "STRING_VALUE",
- *       ComparisonType: "STARTS_WITH" || "CONTAINS" || "EXACT",
+ *       ComparisonType: "STARTS_WITH" || "CONTAINS" || "EXACT" || "RELEVANCE",
  *     },
  *     DateCondition: {
  *       FieldName: "STRING_VALUE",

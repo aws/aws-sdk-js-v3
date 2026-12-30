@@ -1049,6 +1049,10 @@ import type {
   SearchSecurityProfilesCommandInput,
   SearchSecurityProfilesCommandOutput,
 } from "./commands/SearchSecurityProfilesCommand";
+import type {
+  SearchTaskTemplatesCommandInput,
+  SearchTaskTemplatesCommandOutput,
+} from "./commands/SearchTaskTemplatesCommand";
 import type { SearchTestCasesCommandInput, SearchTestCasesCommandOutput } from "./commands/SearchTestCasesCommand";
 import type {
   SearchUserHierarchyGroupsCommandInput,
@@ -1771,6 +1775,7 @@ export type ServiceInputTypes =
   | SearchRoutingProfilesCommandInput
   | SearchRulesCommandInput
   | SearchSecurityProfilesCommandInput
+  | SearchTaskTemplatesCommandInput
   | SearchTestCasesCommandInput
   | SearchUserHierarchyGroupsCommandInput
   | SearchUsersCommandInput
@@ -2195,6 +2200,7 @@ export type ServiceOutputTypes =
   | SearchRoutingProfilesCommandOutput
   | SearchRulesCommandOutput
   | SearchSecurityProfilesCommandOutput
+  | SearchTaskTemplatesCommandOutput
   | SearchTestCasesCommandOutput
   | SearchUserHierarchyGroupsCommandOutput
   | SearchUsersCommandOutput

@@ -91,6 +91,7 @@ export * from "./SearchResourceTagsPaginator";
 export * from "./SearchRoutingProfilesPaginator";
 export * from "./SearchRulesPaginator";
 export * from "./SearchSecurityProfilesPaginator";
+export * from "./SearchTaskTemplatesPaginator";
 export * from "./SearchTestCasesPaginator";
 export * from "./SearchUserHierarchyGroupsPaginator";
 export * from "./SearchUsersPaginator";
