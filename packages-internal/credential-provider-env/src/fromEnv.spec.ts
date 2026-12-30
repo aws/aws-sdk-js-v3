@@ -66,6 +66,17 @@ describe(fromEnv.name, () => {
     expect(receivedCreds).not.toHaveProperty("accountId");
   });
 
+  it("throws if AWS_CREDENTIAL_EXPIRATION is not a valid date", async () => {
+    process.env[ENV_EXPIRATION] = "not-a-date";
+    await expect(fromEnv()()).rejects.toThrow(
+      new CredentialsProviderError(
+        'Invalid AWS_CREDENTIAL_EXPIRATION environment variable: "not-a-date" is not a valid date.',
+        { tryNextLink: false }
+      )
+    );
+    await expect(fromEnv()()).rejects.toMatchObject({ tryNextLink: false });
+  });
+
   it.each([ENV_KEY, ENV_SECRET])("throws if env['%s'] is not found", async (key) => {
     delete process.env[key];
     const expectedError = new CredentialsProviderError("Unable to find environment variable credentials.");
