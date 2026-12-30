@@ -316,6 +316,37 @@ describe("convertToAttr", () => {
           convertToAttr(new Set([true, false]));
         }).toThrowError(`Only Number Set (NS), Binary Set (BS) or String Set (SS) are allowed.`);
       });
+
+      it.each([
+        new Set<any>([1, "two"]),
+        new Set<any>([1n, "two"]),
+        new Set<any>([NumberValue.from("1"), "two"]),
+        new Set<any>(["a", 2]),
+        new Set<any>(["a", true]),
+        new Set<any>([new Uint8Array([1]), "two"]),
+        new Set<any>([new Uint8Array([1]), 2]),
+      ])("throws error for mixed-type set %#", (mixedSet) => {
+        expect(() => {
+          convertToAttr(mixedSet);
+        }).toThrowError(`Only Number Set (NS), Binary Set (BS) or String Set (SS) are allowed.`);
+      });
+
+      it("validates special and imprecise numbers regardless of element order in numeric sets", () => {
+        expect(() => convertToAttr(new Set<any>([1n, Number.NaN]))).toThrowError(
+          `Special numeric value NaN is not allowed`
+        );
+        expect(() => convertToAttr(new Set<any>([Number.NaN, 1n]))).toThrowError(
+          `Special numeric value NaN is not allowed`
+        );
+        expect(() => convertToAttr(new Set<any>([1n, Number.MAX_SAFE_INTEGER + 1]))).toThrowError(
+          /greater than Number\.MAX_SAFE_INTEGER/
+        );
+      });
+    });
+
+    it("mixed numeric types set (number, bigint, NumberValue)", () => {
+      const set = new Set<any>([1, 2n, NumberValue.from("9007199254740993")]);
+      expect(convertToAttr(set)).toEqual({ NS: ["1", "2", "9007199254740993"] });
     });
   });
 
