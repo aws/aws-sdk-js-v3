@@ -7,9 +7,7 @@ import type {
   HttpRequest,
   MessageSigningArguments,
   RequestPresigner,
-  RequestPresigningArguments,
   RequestSigner,
-  RequestSigningArguments,
   SignableMessage,
   SignedMessage,
   SigningArguments,
@@ -17,10 +15,15 @@ import type {
 
 import type { OptionalCrtSignerV4 } from "./signature-v4-crt-container";
 import { signatureV4CrtContainer } from "./signature-v4-crt-container";
-import type { SignatureV4MultiRegionInit } from "./SignatureV4MultiRegion";
+import type {
+  SignatureV4MultiRegionInit,
+  SignatureV4MultiRegionPresigningArguments,
+  SignatureV4MultiRegionSigningArguments,
+} from "./SignatureV4MultiRegion";
+import { isSigV4a } from "./SignatureV4MultiRegion";
 
 /**
- * SigV4 signer that delegates to SigV4a for the `*` signing region.
+ * SigV4 signer that delegates to SigV4a.
  *
  * @internal
  */
@@ -36,16 +39,19 @@ export class AwsSignatureV4MultiRegion extends AwsSignatureV4 implements Request
   public async sign(stringToSign: string, options?: SigningArguments): Promise<string>;
   public async sign(event: FormattedEvent, options: EventSigningArguments): Promise<string>;
   public async sign(event: SignableMessage, options: MessageSigningArguments): Promise<SignedMessage>;
-  public async sign(requestToSign: HttpRequest, options?: RequestSigningArguments): Promise<HttpRequest>;
+  public async sign(requestToSign: HttpRequest, options?: SignatureV4MultiRegionSigningArguments): Promise<HttpRequest>;
   public async sign(toSign: any, options?: any): Promise<any> {
-    if (options?.signingRegion === "*") {
+    if (isSigV4a(options)) {
       return this.getSigv4aSigner().sign(toSign, options);
     }
     return super.sign(toSign, options);
   }
 
-  public async presign(originalRequest: HttpRequest, options: RequestPresigningArguments = {}): Promise<HttpRequest> {
-    if (options.signingRegion === "*") {
+  public async presign(
+    originalRequest: HttpRequest,
+    options: SignatureV4MultiRegionPresigningArguments = {}
+  ): Promise<HttpRequest> {
+    if (isSigV4a(options)) {
       return this.getCrtSigner("presign").presign(originalRequest, options);
     }
     return super.presign(originalRequest, options);

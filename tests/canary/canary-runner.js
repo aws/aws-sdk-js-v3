@@ -29,7 +29,7 @@ for (const file of e2eFiles) {
     fs.mkdirSync(path.dirname(dest), { recursive: true });
     fs.copyFileSync(path.join(root, file), dest);
 
-    const importMatches = content.matchAll(/from ["']([^."'][^"']*)["']/g);
+    const importMatches = content.matchAll(/(?:from|import) ["']([^."'][^"']*)["']/g);
     for (const match of importMatches) {
       if (!match[1].startsWith("node:")) {
         const pkg = match[1].startsWith("@") ? match[1].split("/").slice(0, 2).join("/") : match[1].split("/")[0];

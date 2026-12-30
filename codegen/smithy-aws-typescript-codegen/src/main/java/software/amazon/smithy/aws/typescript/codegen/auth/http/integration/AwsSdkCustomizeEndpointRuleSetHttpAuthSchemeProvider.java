@@ -18,10 +18,8 @@ import software.amazon.smithy.model.Model;
 import software.amazon.smithy.model.knowledge.ServiceIndex;
 import software.amazon.smithy.model.knowledge.ServiceIndex.AuthSchemeMode;
 import software.amazon.smithy.model.knowledge.TopDownIndex;
-import software.amazon.smithy.model.node.ObjectNode;
 import software.amazon.smithy.model.shapes.OperationShape;
 import software.amazon.smithy.model.shapes.ShapeId;
-import software.amazon.smithy.model.traits.DynamicTrait;
 import software.amazon.smithy.typescript.codegen.CodegenUtils;
 import software.amazon.smithy.typescript.codegen.LanguageTarget;
 import software.amazon.smithy.typescript.codegen.SmithyCoreSubmodules;
@@ -448,44 +446,80 @@ public final class AwsSdkCustomizeEndpointRuleSetHttpAuthSchemeProvider implemen
                             EndpointParametersT,
                             HttpAuthSchemeParametersT
                           > = (authParameters) => {
+                            const options = defaultHttpAuthSchemeResolver(authParameters);
                             const endpoint: EndpointV2 = defaultEndpointResolver(authParameters);
                             const authSchemes = endpoint.properties?.authSchemes;
-                            if (!authSchemes) {
-                              return defaultHttpAuthSchemeResolver(authParameters);
-                            }
-                            const options: HttpAuthOption[] = [];
-                            for (const scheme of authSchemes) {
-                              const { name: resolvedName, properties = {}, ...rest } = scheme;
-                              const name = resolvedName.toLowerCase();
-                              if (resolvedName !== name) {
-                                console.warn(`HttpAuthScheme has been normalized with lowercasing: '$${resolvedName}' to '$${name}'`);
-                              }
-                              let schemeId;
-                              if (name === "sigv4a") {
-                                schemeId = "aws.auth#sigv4a";
-                                const sigv4Present = authSchemes.find((s) => {
-                                  const name = s.name.toLowerCase();
-                                  return name !== "sigv4a" && name.startsWith("sigv4");
-                                });
-                                if (SignatureV4MultiRegion.sigv4aDependency() === "none" && sigv4Present) {
-                                  // sigv4a -> sigv4 fallback.
-                                  continue;
+                            let preferred: HttpAuthOption[] = options;
+                            let endpointSigv4 = !authSchemes;
+                            let endpointSigv4a = false;
+                            if (authSchemes) {
+                              // We treat endpoint authschemes like a preference (lower priority than any client-configured authSchemePreference) because sigv4a is opt-in.
+                              preferred = [];
+                              for (const scheme of authSchemes) {
+                                const { name: resolvedName, properties = {}, ...rest } = scheme;
+                                const name = resolvedName.toLowerCase();
+                                if (resolvedName !== name) {
+                                  console.warn(`HttpAuthScheme has been normalized with lowercasing: '$${resolvedName}' to '$${name}'`);
                                 }
-                              } else if (name.startsWith("sigv4")) {
-                                schemeId = "aws.auth#sigv4";
-                              } else {
-                                throw new Error(`Unknown HttpAuthScheme found in '@smithy.rules#endpointRuleSet': '$${name}'`);
+                                let schemeId;
+                                if (name === "sigv4a") {
+                                  schemeId = "aws.auth#sigv4a";
+                                  endpointSigv4a = true;
+                                } else if (name.startsWith("sigv4")) {
+                                  schemeId = "aws.auth#sigv4";
+                                  endpointSigv4 = true;
+                                } else {
+                                  throw new Error(`Unknown HttpAuthScheme found in '@smithy.rules#endpointRuleSet': '$${name}'`);
+                                }
+                                let option: HttpAuthOption | undefined;
+                                for (const o of options) {
+                                  if (o.schemeId === schemeId) {
+                                    option = o;
+                                    break;
+                                  }
+                                }
+                                if (!option) {
+                                  // endpoints requesting sigv4a are allowed to grant the behavior like the sigv4a trait even in its absence, for backwards compatibility.
+                                  if (schemeId !== "aws.auth#sigv4a") {
+                                    continue;
+                                  }
+                                  const createOption = createHttpAuthOptionFunctions[schemeId];
+                                  if (!createOption) {
+                                    throw new Error(`Could not find HttpAuthOption create function for '$${schemeId}'`);
+                                  }
+                                  option = createOption(authParameters);
+                                  option.schemeId = schemeId;
+                                }
+                                option.signingProperties = { ...(option.signingProperties || {}), ...rest, ...properties };
+                                if (!preferred.includes(option)) {
+                                  preferred.push(option);
+                                }
                               }
-                              const createOption = createHttpAuthOptionFunctions[schemeId];
-                              if (!createOption) {
-                                throw new Error(`Could not find HttpAuthOption create function for '$${schemeId}'`);
+                              // An endpoint requesting sigv4a without sigv4, such as an S3 Multi-Region Access Point, rejects sigv4.
+                              const sigv4Rejected = endpointSigv4a && !endpointSigv4;
+                              for (const option of options) {
+                                if (!preferred.includes(option) && !(sigv4Rejected && option.schemeId === "aws.auth#sigv4")) {
+                                  preferred.push(option);
+                                }
                               }
-                              const option = createOption(authParameters);
-                              option.schemeId = schemeId;
-                              option.signingProperties = { ...(option.signingProperties || {}), ...rest, ...properties };
-                              options.push(option);
                             }
-                            return options;
+                            // sigv4a -> sigv4 fallback.
+                            if (endpointSigv4 && SignatureV4MultiRegion.sigv4aDependency() === "none") {
+                              let sigv4aIndex = -1;
+                              let sigv4 = false;
+                              for (let i = 0; i < preferred.length; ++i) {
+                                const schemeId = preferred[i].schemeId;
+                                if (schemeId === "aws.auth#sigv4a") {
+                                  sigv4aIndex = i;
+                                } else if (schemeId === "aws.auth#sigv4") {
+                                  sigv4 = true;
+                                }
+                              }
+                              if (sigv4aIndex !== -1 && sigv4) {
+                                preferred.splice(sigv4aIndex, 1);
+                              }
+                            }
+                            return preferred;
                           };
 
                           return endpointRuleSetHttpAuthSchemeProvider;
@@ -505,10 +539,6 @@ public final class AwsSdkCustomizeEndpointRuleSetHttpAuthSchemeProvider implemen
                                     s.getService(),
                                     AuthSchemeMode.NO_AUTH_AWARE
                                 );
-                                serviceAuthSchemes.put(
-                                    SIGV4A_ID,
-                                    new DynamicTrait(SIGV4A_ID, ObjectNode.objectNode())
-                                );
                                 for (
                                     OperationShape operationShape : topDownIndex.getContainedOperations(s.getService())
                                 ) {
@@ -517,10 +547,6 @@ public final class AwsSdkCustomizeEndpointRuleSetHttpAuthSchemeProvider implemen
                                         s.getService(),
                                         operationShapeId,
                                         AuthSchemeMode.NO_AUTH_AWARE
-                                    );
-                                    operationAuthSchemes.put(
-                                        SIGV4A_ID,
-                                        new DynamicTrait(SIGV4A_ID, ObjectNode.objectNode())
                                     );
                                     // Skip operation generation if operation auth schemes are equivalent to the default
                                     // service auth schemes.

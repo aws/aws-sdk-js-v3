@@ -22,10 +22,23 @@ export type SignatureV4MultiRegionInit = SignatureV4Init &
   };
 
 /**
- * A SigV4-compatible signer for Sigv4a. In order to support SigV4a algorithm according to the operation input
- * dynamically, the signer wraps native module SigV4a signer and JS SigV4 signer. It signs the request with SigV4a
- * algorithm if the request needs to be signed with `*` region. Otherwise, it signs the request with normal SigV4
- * signer.
+ * @internal
+ */
+export type SignatureV4MultiRegionSigningArguments = RequestSigningArguments & {
+  /**
+   * This field instructs the signer to use sigv4a because the signingRegion is ambiguous when it isn't `*`, and is for example a single region.
+   */
+  signingAlgorithm?: "sigv4a";
+};
+
+/**
+ * @internal
+ */
+export type SignatureV4MultiRegionPresigningArguments = RequestPresigningArguments &
+  Pick<SignatureV4MultiRegionSigningArguments, "signingAlgorithm">;
+
+/**
+ * A SigV4-compatible signer for Sigv4a.
  * @internal
  */
 export class SignatureV4MultiRegion implements RequestPresigner, RequestSigner {
@@ -47,8 +60,11 @@ export class SignatureV4MultiRegion implements RequestPresigner, RequestSigner {
     this.signerOptions = options;
   }
 
-  public async sign(requestToSign: HttpRequest, options: RequestSigningArguments = {}): Promise<HttpRequest> {
-    if (options.signingRegion === "*") {
+  public async sign(
+    requestToSign: HttpRequest,
+    options: SignatureV4MultiRegionSigningArguments = {}
+  ): Promise<HttpRequest> {
+    if (isSigV4a(options)) {
       return this.getSigv4aSigner().sign(requestToSign, options);
     }
     return this.sigv4Signer.sign(requestToSign, options);
@@ -61,9 +77,9 @@ export class SignatureV4MultiRegion implements RequestPresigner, RequestSigner {
   public async signWithCredentials(
     requestToSign: HttpRequest,
     credentials: AwsCredentialIdentity,
-    options: RequestSigningArguments = {}
+    options: SignatureV4MultiRegionSigningArguments = {}
   ): Promise<HttpRequest> {
-    if (options.signingRegion === "*") {
+    if (isSigV4a(options)) {
       const signer = this.getSigv4aSigner();
       const CrtSignerV4 = signatureV4CrtContainer.CrtSignerV4;
       // Check if the SigV4a signer is the CRT implementation, as JS doesn't support signWithCredentials
@@ -86,8 +102,11 @@ export class SignatureV4MultiRegion implements RequestPresigner, RequestSigner {
    * Presign a request.
    * Note: This is only supported for SigV4a when using the CRT implementation.
    */
-  public async presign(originalRequest: HttpRequest, options: RequestPresigningArguments = {}): Promise<HttpRequest> {
-    if (options.signingRegion === "*") {
+  public async presign(
+    originalRequest: HttpRequest,
+    options: SignatureV4MultiRegionPresigningArguments = {}
+  ): Promise<HttpRequest> {
+    if (isSigV4a(options)) {
       const signer = this.getSigv4aSigner();
       const CrtSignerV4 = signatureV4CrtContainer.CrtSignerV4;
       // Check if the SigV4a signer is the CRT implementation, as JS doesn't support presign
@@ -109,9 +128,9 @@ export class SignatureV4MultiRegion implements RequestPresigner, RequestSigner {
   public async presignWithCredentials(
     originalRequest: HttpRequest,
     credentials: AwsCredentialIdentity,
-    options: RequestPresigningArguments = {}
+    options: SignatureV4MultiRegionPresigningArguments = {}
   ): Promise<HttpRequest> {
-    if (options.signingRegion === "*") {
+    if (isSigV4a(options)) {
       throw new Error("Method presignWithCredentials is not supported for [signingRegion=*].");
     }
     return this.sigv4Signer.presignWithCredentials(originalRequest, credentials, options);
@@ -168,4 +187,11 @@ export class SignatureV4MultiRegion implements RequestPresigner, RequestSigner {
     }
     return this.sigv4aSigner;
   }
+}
+
+/**
+ * @internal
+ */
+export function isSigV4a(options: SignatureV4MultiRegionSigningArguments = {}): boolean {
+  return options.signingAlgorithm === "sigv4a" || options.signingRegion === "*";
 }

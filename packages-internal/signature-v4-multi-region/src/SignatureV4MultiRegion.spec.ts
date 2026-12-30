@@ -109,6 +109,26 @@ describe("SignatureV4MultiRegion", () => {
     expect(SignatureV4a.prototype.sign).toBeCalledTimes(0); // Ensure JS signer was not called
   });
 
+  it.each(["us-foo-1", "us-foo-1,us-bar-1", "us-*"])(
+    "should sign with SigV4a signer if signingAlgorithm is 'sigv4a' and signingRegion is '%s'",
+    async (signingRegion) => {
+      const signer = new SignatureV4MultiRegion(params);
+      await signer.sign(minimalRequest, { signingRegion, signingAlgorithm: "sigv4a" });
+      //@ts-ignore
+      expect(CrtSignerV4.mock.instances[0].sign).toBeCalledTimes(1);
+      //@ts-ignore
+      expect(SignatureV4SignWithCredentials.mock.instances[0].sign).toBeCalledTimes(0);
+    }
+  );
+
+  it("should sign with SigV4 signer if signingRegion is a region set without signingAlgorithm", async () => {
+    const signer = new SignatureV4MultiRegion(params);
+    await signer.sign(minimalRequest, { signingRegion: "us-foo-1,us-bar-1" });
+    //@ts-ignore
+    expect(SignatureV4SignWithCredentials.mock.instances[0].sign).toBeCalledTimes(1);
+    expect(CrtSignerV4).toBeCalledTimes(0);
+  });
+
   it("should use SignatureV4a if CrtSignerV4 is not available", async () => {
     signatureV4CrtContainer.CrtSignerV4 = null;
     const signer = new SignatureV4MultiRegion(params);
