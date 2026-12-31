@@ -100,6 +100,12 @@ module.exports = class Inliner {
             return (externalityAssessments[id] = false);
           }
 
+          // keep the version current if package.json is bumped after the build.
+          if (path.basename(id) === "package.json") {
+            this.verbose && console.log("EXTERN (package.json)", id);
+            return (externalityAssessments[id] = true);
+          }
+
           const local =
             id.includes(`/dist-es/`) &&
             ((id.includes(`/packages/`) && !id.includes(`packages/${this.package}/`)) ||
