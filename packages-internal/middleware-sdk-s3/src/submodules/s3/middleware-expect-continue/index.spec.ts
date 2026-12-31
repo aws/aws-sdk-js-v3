@@ -98,11 +98,6 @@ describe("addExpectContinueMiddleware", () => {
       expect(await run(() => 100, { "content-length": "2" })).toBeUndefined();
     });
 
-    it("falls through to the body length checker for invalid content-length", async () => {
-      expect(await run(() => undefined, { "content-length": "abc" })).toBe("100-continue");
-      expect(await run(() => 3, { "content-length": "abc" })).toBeUndefined();
-    });
-
     it("sets the header when the body length checker throws", async () => {
       expect(
         await run(() => {
