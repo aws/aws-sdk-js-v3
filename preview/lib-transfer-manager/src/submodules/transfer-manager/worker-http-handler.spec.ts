@@ -197,6 +197,7 @@ describe(WorkerHttpHandler.name, () => {
     ).rejects.toMatchObject({
       name: "ChecksumValidationError",
       code: "CHECKSUM_MISMATCH",
+      message: `Checksum mismatch detected. Algorithm: SHA256, expected checksum: ${incorrectSha256}, calculated checksum: ${correctSha256}.`,
     });
   });
 
@@ -212,6 +213,7 @@ describe(WorkerHttpHandler.name, () => {
     ).rejects.toMatchObject({
       name: "ChecksumValidationError",
       code: "CHECKSUM_MISMATCH",
+      message: `Checksum mismatch detected. Algorithm: SHA256, expected checksum: ${incorrectSha256}, calculated checksum: ${correctSha256}.`,
     });
   });
 });
