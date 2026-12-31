@@ -27,8 +27,28 @@ describe(getCredentials.name, () => {
       accessKeyId: data.AccessKeyId,
       secretAccessKey: data.SecretAccessKey,
       sessionToken: data.Token,
+      accountId: data.AccountId,
       expiration: parseRfc3339DateTime(data.Expiration),
     });
+  });
+
+  it("omits accountId when the response has no usable AccountId", async () => {
+    for (const AccountId of [undefined, null, "", 123456789012]) {
+      const response = new HttpResponse({
+        statusCode: 200,
+        headers: {
+          "content-type": "application/json",
+        },
+        body: Readable.from(JSON.stringify({ ...data, AccountId })),
+      });
+      const credentials = await getCredentials(response);
+      expect(credentials).toStrictEqual({
+        accessKeyId: data.AccessKeyId,
+        secretAccessKey: data.SecretAccessKey,
+        sessionToken: data.Token,
+        expiration: parseRfc3339DateTime(data.Expiration),
+      });
+    }
   });
 
   it("throws CredentialsProviderError for status 4xx and tries to parse the error body", async () => {

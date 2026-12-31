@@ -55,6 +55,9 @@ export async function getCredentials(response: HttpResponse, logger?: Logger): P
       secretAccessKey: parsed.SecretAccessKey,
       sessionToken: parsed.Token,
       expiration: parseRfc3339DateTime(parsed.Expiration),
+      // Optional. Only a non-empty string is passed on, so that a malformed
+      // value never reaches the accountId?: string field of the credentials.
+      ...(typeof parsed.AccountId === "string" && parsed.AccountId !== "" && { accountId: parsed.AccountId }),
     };
   }
   if (response.statusCode >= 400 && response.statusCode < 500) {
