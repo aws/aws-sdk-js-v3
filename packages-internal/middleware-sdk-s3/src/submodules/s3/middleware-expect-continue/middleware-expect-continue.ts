@@ -34,8 +34,9 @@ export function addExpectContinueMiddleware(options: PreviouslyResolved): BuildM
         let sendHeader = true;
         if (typeof options.expectContinueHeader === "number") {
           try {
-            const bodyLength =
-              Number(request.headers?.["content-length"]) ?? options.bodyLengthChecker?.(request.body) ?? Infinity;
+            const bodyLength = Number(
+              request.headers?.["content-length"] ?? options.bodyLengthChecker?.(request.body) ?? Infinity
+            );
             sendHeader = bodyLength >= options.expectContinueHeader;
           } catch (e) {}
         } else {
