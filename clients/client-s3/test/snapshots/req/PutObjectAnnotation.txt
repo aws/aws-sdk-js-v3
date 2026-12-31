@@ -17,6 +17,7 @@ content-md5: __ContentMD5__
 x-amz-request-payer: __RequestPayer__
 x-amz-expected-bucket-owner: __ExpectedBucketOwner__
 content-type: application/octet-stream
+Expect: 100-continue
 x-amz-user-agent: aws-sdk-js/3.___._
 user-agent: aws-sdk-js/3.___._ ua/2.1 lang/js md/nodejs#_.__ api/s3#_.__ m/Z,b,E,e
 host: s3.us-east-1.amazonaws.com
