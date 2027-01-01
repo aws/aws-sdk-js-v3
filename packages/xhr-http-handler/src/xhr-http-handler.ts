@@ -165,7 +165,11 @@ export class XhrHttpHandler extends EventEmitter implements HttpHandler<XhrHttpH
           reject(new Error("XMLHttpRequest timed out."));
         });
         xhr.addEventListener("readystatechange", () => {
-          const isArrayBuffer: boolean = xhr.responseType === "arraybuffer" && xhr.response;
+          // Determine binary mode from responseType alone: xhr.response is
+          // still null before DONE, and reading responseText throws
+          // InvalidStateError while responseType is "arraybuffer".
+          // See https://github.com/aws/aws-sdk-js-v3/issues/8398.
+          const isArrayBuffer: boolean = xhr.responseType === "arraybuffer";
           const isText = !isArrayBuffer && typeof xhr.responseText === "string";
 
           if (isText && !stream) {

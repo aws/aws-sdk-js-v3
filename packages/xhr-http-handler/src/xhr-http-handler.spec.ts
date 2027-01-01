@@ -55,6 +55,46 @@ class XhrMock {
   }
 }
 
+/**
+ * Mock for arraybuffer downloads, see https://github.com/aws/aws-sdk-js-v3/issues/8398.
+ * Mimics a real browser: reading responseText throws InvalidStateError while
+ * responseType is "arraybuffer", and response stays null until DONE.
+ */
+class ArrayBufferXhrMock extends XhrMock {
+  public static LOADING = 3;
+  public static nextResponse: ArrayBuffer = new ArrayBuffer(0);
+
+  public response: any = null;
+
+  constructor() {
+    super();
+    Object.defineProperty(this, "responseText", {
+      get: () => {
+        if (this.responseType === "arraybuffer") {
+          const error = new Error(
+            "Failed to read the 'responseText' property from 'XMLHttpRequest': " +
+              "The value is only accessible if the object's 'responseType' is '' or 'text' (was 'arraybuffer')."
+          );
+          error.name = "InvalidStateError";
+          throw error;
+        }
+        return "";
+      },
+    });
+  }
+
+  send(...args: any[]) {
+    this.captureArgs("send")(...args);
+    // LOADING: response not yet available, as in a real browser.
+    this.readyState = 3;
+    (this as any).eventListeners["readystatechange"][0]();
+    // DONE: response now populated.
+    this.response = ArrayBufferXhrMock.nextResponse;
+    this.readyState = 4;
+    (this as any).eventListeners["readystatechange"][0]();
+  }
+}
+
 describe(XhrHttpHandler.name, () => {
   beforeAll(() => {
     (global as any).XMLHttpRequest = XhrMock;
@@ -243,6 +283,58 @@ describe(XhrHttpHandler.name, () => {
       ["send", "hello"],
       ["getAllResponseHeaders"],
     ]);
+  });
+
+  describe("arraybuffer responses", () => {
+    const arrayBufferRequest = () =>
+      new HttpRequest({
+        method: "GET",
+        hostname: "example.com",
+        protocol: "https:",
+        path: "/",
+        headers: {},
+      });
+
+    it("should not read responseText when responseType is arraybuffer", async () => {
+      const handler = new XhrHttpHandler();
+      handler.on(XhrHttpHandler.EVENTS.BEFORE_XHR_SEND, (xhr) => {
+        // e.g. a caller downloading binary data sets the response type here.
+        xhr.responseType = "arraybuffer";
+      });
+
+      // "hello, world"
+      const bytes = new Uint8Array([104, 101, 108, 108, 111, 44, 32, 119, 111, 114, 108, 100]);
+      ArrayBufferXhrMock.nextResponse = bytes.buffer;
+
+      (global as any).XMLHttpRequest = ArrayBufferXhrMock;
+      try {
+        const { response } = await handler.handle(arrayBufferRequest());
+        expect(response.statusCode).toBe(200);
+        expect(response.body).toBeInstanceOf(Blob);
+        expect(new Uint8Array(await (response.body as Blob).arrayBuffer())).toEqual(bytes);
+      } finally {
+        (global as any).XMLHttpRequest = XhrMock;
+      }
+    });
+
+    it("should resolve an empty arraybuffer response", async () => {
+      const handler = new XhrHttpHandler();
+      handler.on(XhrHttpHandler.EVENTS.BEFORE_XHR_SEND, (xhr) => {
+        xhr.responseType = "arraybuffer";
+      });
+
+      ArrayBufferXhrMock.nextResponse = new ArrayBuffer(0);
+
+      (global as any).XMLHttpRequest = ArrayBufferXhrMock;
+      try {
+        const { response } = await handler.handle(arrayBufferRequest());
+        expect(response.statusCode).toBe(200);
+        expect(response.body).toBeInstanceOf(Blob);
+        expect((response.body as Blob).size).toBe(0);
+      } finally {
+        (global as any).XMLHttpRequest = XhrMock;
+      }
+    });
   });
 
   describe("per-request requestTimeout", () => {
