@@ -52,3 +52,39 @@ if (fs.existsSync(dynamoIndexPath)) {
 }
 
 console.log("PASS: Inliner.js has externalLiveBindings: false.");
+
+// Test 3: package.json must be read at runtime, not inlined into dist-cjs.
+// See: https://github.com/aws/aws-sdk-js-v3/issues/8542
+(async () => {
+  const Inliner = require("./Inliner");
+  const fixture = "inliner-spec-fixture";
+  const fixtureDir = path.join(__dirname, "..", "..", "private", fixture);
+  fs.rmSync(fixtureDir, { recursive: true, force: true });
+  fs.mkdirSync(path.join(fixtureDir, "dist-es", "customizations"), { recursive: true });
+  const writePkg = (version) =>
+    fs.writeFileSync(path.join(fixtureDir, "package.json"), JSON.stringify({ name: fixture, version }));
+  try {
+    writePkg("1.0.0");
+    fs.writeFileSync(path.join(fixtureDir, "dist-es", "index.js"), `export { version } from "./customizations/ua";\n`);
+    fs.writeFileSync(
+      path.join(fixtureDir, "dist-es", "customizations", "ua.js"),
+      `import packageInfo from "../../package.json";\nexport const version = packageInfo.version;\n`
+    );
+
+    await new Inliner(fixture).bundle();
+    writePkg("1.0.1");
+
+    // Inliner already required package.json, so read the bundle in a fresh process.
+    const indexPath = path.join(fixtureDir, "dist-cjs", "index.js");
+    const version = require("node:child_process")
+      .execFileSync(process.execPath, ["-p", `require(${JSON.stringify(indexPath)}).version`], { encoding: "utf-8" })
+      .trim();
+    assert.strictEqual(version, "1.0.1", "dist-cjs/index.js must read the version from package.json at runtime");
+    console.log("PASS: dist-cjs/index.js reads package.json at runtime.");
+  } finally {
+    fs.rmSync(fixtureDir, { recursive: true, force: true });
+  }
+})().catch((e) => {
+  console.error(e);
+  process.exit(1);
+});
