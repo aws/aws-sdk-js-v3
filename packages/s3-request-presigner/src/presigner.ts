@@ -34,15 +34,17 @@ export class S3RequestPresigner implements RequestPresigner {
       ...options
     }: RequestPresigningArguments = {}
   ): Promise<IHttpRequest> {
+    const normalizedHoistableHeaders = new Set(Array.from(hoistableHeaders, (header) => header.toLowerCase()));
     this.prepareRequest(requestToSign, {
       unsignableHeaders,
       unhoistableHeaders,
-      hoistableHeaders,
+      hoistableHeaders: normalizedHoistableHeaders,
     });
     return this.signer.presign(requestToSign, {
       expiresIn: 900,
       unsignableHeaders,
       unhoistableHeaders,
+      hoistableHeaders: normalizedHoistableHeaders,
       ...options,
     });
   }
@@ -57,15 +59,17 @@ export class S3RequestPresigner implements RequestPresigner {
       ...options
     }: RequestPresigningArguments = {}
   ): Promise<IHttpRequest> {
+    const normalizedHoistableHeaders = new Set(Array.from(hoistableHeaders, (header) => header.toLowerCase()));
     this.prepareRequest(requestToSign, {
       unsignableHeaders,
       unhoistableHeaders,
-      hoistableHeaders,
+      hoistableHeaders: normalizedHoistableHeaders,
     });
     return this.signer.presignWithCredentials(requestToSign, credentials, {
       expiresIn: 900,
       unsignableHeaders,
       unhoistableHeaders,
+      hoistableHeaders: normalizedHoistableHeaders,
       ...options,
     });
   }
