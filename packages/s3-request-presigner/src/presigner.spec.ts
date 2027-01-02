@@ -132,6 +132,55 @@ describe("s3 presigner", () => {
     expect(signedHeaders).not.toContain("x-amz-server-side-encryption-customer-algorithm");
   });
 
+  it("should forward hoistableHeaders and normalize header casing in presign", async () => {
+    const signer = new S3RequestPresigner(s3ResolvedConfig);
+    const signed = await signer.presign(
+      {
+        ...minimalRequest,
+        headers: {
+          ...minimalRequest.headers,
+          "x-custom-header": "custom-value",
+          "x-amz-server-side-encryption": "kms",
+        },
+      },
+      {
+        ...presigningOptions,
+        hoistableHeaders: new Set(["X-Custom-Header", "X-Amz-Server-Side-Encryption"]),
+      }
+    );
+    expect(signed.query).toMatchObject({
+      "x-custom-header": "custom-value",
+      "x-amz-server-side-encryption": "kms",
+    });
+    expect(signed.headers["x-custom-header"]).toBeUndefined();
+    expect(signed.headers["x-amz-server-side-encryption"]).toBeUndefined();
+  });
+
+  it("should forward hoistableHeaders and normalize header casing in presignWithCredentials", async () => {
+    const signer = new S3RequestPresigner(s3ResolvedConfig);
+    const signed = await signer.presignWithCredentials(
+      {
+        ...minimalRequest,
+        headers: {
+          ...minimalRequest.headers,
+          "x-custom-header": "custom-value",
+          "x-amz-server-side-encryption": "kms",
+        },
+      },
+      { accessKeyId: "akid", secretAccessKey: "skey" },
+      {
+        ...presigningOptions,
+        hoistableHeaders: new Set(["X-Custom-Header", "X-Amz-Server-Side-Encryption"]),
+      }
+    );
+    expect(signed.query).toMatchObject({
+      "x-custom-header": "custom-value",
+      "x-amz-server-side-encryption": "kms",
+    });
+    expect(signed.headers["x-custom-header"]).toBeUndefined();
+    expect(signed.headers["x-amz-server-side-encryption"]).toBeUndefined();
+  });
+
   it("should inject host header with port if not supplied", async () => {
     const signer = new S3RequestPresigner(s3ResolvedConfig);
     const port = 12345;
